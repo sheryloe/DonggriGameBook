@@ -1,0 +1,2527 @@
+{
+  "schema": "donggrol.p1_immutable_media_index.v1",
+  "status": "provisional-local-not-uploaded",
+  "generated_from": "../../storage/codex-control/reports/DonggrolGameBook/2026-09-18/p1-cloudflare-staging-handoff/upload-manifest.json",
+  "source_manifest_sha256": "9e1de180cafd821295a65870cae8b69344266cc62507f3073e16bb5999fb912f",
+  "source_manifest_schema": "donggrol.p1_cloudflare_upload_manifest.v1",
+  "source_deploy_status": "not_uploaded",
+  "object_prefix": "p1/9d6aba1ec148a654",
+  "closure_sha256": "9d6aba1ec148a654e1ca451ad2c5b9036d0eacd3fd1d3bcb237e0b1f325b082d",
+  "files": 359,
+  "bytes": 69691897,
+  "rows": [
+    {
+      "runtime_path": "/audio/story1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/audio/story1.mp3",
+      "bytes": 2125994,
+      "sha256": "ba5ae228e1ffb00d362d5a3b3814b04b0f15a0968de88b50ec618ef3d03a3b9d",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/bgm/P1/ending/ending_coda_p1_ashen_escape.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/bgm/P1/ending/ending_coda_p1_ashen_escape.mp3",
+      "bytes": 2883962,
+      "sha256": "5f5652cb7b0b4341f46f50143d71e7315a66d538cf6b23c54435f8287fc0d44e",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/bgm/P1/ending/ending_coda_p1_controlled_passage.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/bgm/P1/ending/ending_coda_p1_controlled_passage.mp3",
+      "bytes": 2494633,
+      "sha256": "72f5aac609a3d2b686df9d1332c07b0788389f6cf66b718a02cc3eff050e3c41",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/bgm/P1/ending/ending_coda_p1_mirror_witness.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/bgm/P1/ending/ending_coda_p1_mirror_witness.mp3",
+      "bytes": 2294013,
+      "sha256": "8a0e4449c9eebf4745299a3ac5ba0217337f24595ee1a31fbe51093e2dcfd011",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/bgm/P1/ending/ending_coda_p1_signal_keepers.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/bgm/P1/ending/ending_coda_p1_signal_keepers.mp3",
+      "bytes": 2477706,
+      "sha256": "c663d7d6fde6a5d7ddb0f8eb7ae9b3365cd3a2d6496f140df87e7ac54058ed1a",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/bgm/P1/ending/ending_coda_p1_smuggler_tide.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/bgm/P1/ending/ending_coda_p1_smuggler_tide.mp3",
+      "bytes": 2327867,
+      "sha256": "7a14fd5e8bb15c615c42efab1f080c1478c12d62e7639158d0814feae2e7842e",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/bgm/P1/system/P1_BGM_01_BENEATH_THE_CONCRETE.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/bgm/P1/system/P1_BGM_01_BENEATH_THE_CONCRETE.mp3",
+      "bytes": 1941046,
+      "sha256": "6e4de61fe140b5a0d05befd671f967244f8a670ed32b46b9b66df46ee4f464e5",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/bgm/P1/system/P1_BGM_02_TERMINAL_ROOM.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/bgm/P1/system/P1_BGM_02_TERMINAL_ROOM.mp3",
+      "bytes": 1619426,
+      "sha256": "1a18d499ac713beaea633e0153e5a2323a8a52757448364e661a57f4ca23af93",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/bgm/P1/system/P1_BGM_03_UNDER_OBSERVATION.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/bgm/P1/system/P1_BGM_03_UNDER_OBSERVATION.mp3",
+      "bytes": 2631933,
+      "sha256": "d0ddc80b11aa8337bd817f04251410f918edc12aa75522b93702aefa20c41fe7",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/bgm/P1/system/P1_BGM_04_HYDRAULIC_STALKING.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/bgm/P1/system/P1_BGM_04_HYDRAULIC_STALKING.mp3",
+      "bytes": 1984305,
+      "sha256": "f04929ed44bd4184656511936357e16f48de38d3b732aa82deaff068bfbce847",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/bgm/P1/system/P1_BGM_05_QUIET_AT_THIRTY_STORIES.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/bgm/P1/system/P1_BGM_05_QUIET_AT_THIRTY_STORIES.mp3",
+      "bytes": 1941046,
+      "sha256": "ba445f64dceee63b615884c822bbf7a214e64aeb9aa5a1916dd6cc36f9bd6db4",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/bgm/P1/system/P1_BGM_06_BENEATH_THE_SURFACE.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/bgm/P1/system/P1_BGM_06_BENEATH_THE_SURFACE.mp3",
+      "bytes": 1599991,
+      "sha256": "20a34e8423358f13f977e9173ae8b07c7faf4eed0208a3d10128522e7ec6d5a1",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/bgm/P1/system/P1_BGM_07_ONE_QUIET_ROOM.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/bgm/P1/system/P1_BGM_07_ONE_QUIET_ROOM.mp3",
+      "bytes": 2530995,
+      "sha256": "62d315f8cbac4cc2c303676832d00cbf6c1668e5caf1ec462a9f0a12070deeaf",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/bgm/P1/system/P1_BGM_08_THE_MIDNIGHT_BROADCAST.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/bgm/P1/system/P1_BGM_08_THE_MIDNIGHT_BROADCAST.mp3",
+      "bytes": 1854529,
+      "sha256": "e480cd983d741a5a578acb0c4a9d3625358e05f71403f07bf8109775f885aee6",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/sfx/P1/CH01/P1_CH01_ARCHIVE_CONFIRM_BEEP.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/sfx/P1/CH01/P1_CH01_ARCHIVE_CONFIRM_BEEP.mp3",
+      "bytes": 2342,
+      "sha256": "fb40e978200e3383ec07c1e88a4dddd498575b8015d19e7cf7920f8b9b2f6c8b",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/sfx/P1/CH01/P1_CH01_CHOICE_SIGNAL_CUT.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/sfx/P1/CH01/P1_CH01_CHOICE_SIGNAL_CUT.mp3",
+      "bytes": 4641,
+      "sha256": "54fec38c8adb02103305735e03870bcb95d624020667a2c10609962b5318473e",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/sfx/P1/CH01/P1_CH01_CORRUPTED_SIGNAL_BURST.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/sfx/P1/CH01/P1_CH01_CORRUPTED_SIGNAL_BURST.mp3",
+      "bytes": 7985,
+      "sha256": "51d664dbdad6c2aee4dfd68deaaee34132d46f0db67f38cef27bb3cde7a87d02",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/sfx/P1/CH01/P1_CH01_LOW_EMERGENCY_HUM_LOOP.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/sfx/P1/CH01/P1_CH01_LOW_EMERGENCY_HUM_LOOP.mp3",
+      "bytes": 80501,
+      "sha256": "71dc6fa912a46edfe8cb694791ef75eba593fba24decba1c17961d80d34422eb",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/sfx/P1/CH01/P1_CH01_RADIO_STATIC_CHIRP.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/sfx/P1/CH01/P1_CH01_RADIO_STATIC_CHIRP.mp3",
+      "bytes": 3387,
+      "sha256": "e16f13f71f40d524883089b7f2f5981ecd740987959d21ba995909b882b1cb2f",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/sfx/P1/CH01/P1_CH01_TEXT_TICK.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/sfx/P1/CH01/P1_CH01_TEXT_TICK.mp3",
+      "bytes": 1088,
+      "sha256": "8179b5344218fd106c984f865300866eded56e40a4694653bb8b3d4d24a6e43d",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_APPROACH_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_APPROACH_lit_dialogue_L1.mp3",
+      "bytes": 40320,
+      "sha256": "357dbdd0e07cf08777321f96c75a51849efd32ac4d5a940cc540421738560a52",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_APPROACH_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_APPROACH_lit_dialogue_L2.mp3",
+      "bytes": 57984,
+      "sha256": "2e94c5541bc2142c41d4431f55120985bbda984dc3033fa9a564c4cc4cf1f7e1",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_ARCHIVE_DECISION_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_ARCHIVE_DECISION_lit_dialogue_L1.mp3",
+      "bytes": 44928,
+      "sha256": "2ea93ab600ca4cd21a4e26cd9f6c082f78ff6b6e798c482dc170ff5a669a9a51",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_ARCHIVE_DECISION_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_ARCHIVE_DECISION_lit_dialogue_L2.mp3",
+      "bytes": 53376,
+      "sha256": "029e202927b5b27417c46d27b40680c23098e0296b56763e2781b693cbd14092",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_BOSS_BROADCAST_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_BOSS_BROADCAST_lit_dialogue_L1.mp3",
+      "bytes": 34560,
+      "sha256": "3857c32c1fef0e4fbdc8d0bf929eef5e07f960c4d5621dc0637e4c98c23fd1e2",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_BOSS_BROADCAST_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_BOSS_BROADCAST_lit_dialogue_L2.mp3",
+      "bytes": 69504,
+      "sha256": "12049e31fa7e3f1a1a4e494609649ebe2fa84a44227178da18bd5f8308610c30",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_hub_han_yeji_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_hub_han_yeji_L1.mp3",
+      "bytes": 58368,
+      "sha256": "b00358c5c4b006595ff9f2446beea39b71b546839cb444397934898f0a370d38",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_hub_han_yeji_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_hub_han_yeji_L2.mp3",
+      "bytes": 65280,
+      "sha256": "568edacf73ba0eca48b70a60ff51a57dba3c052248e8a29cebf1457e7be313f0",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_hub_oh_taesik_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_hub_oh_taesik_L1.mp3",
+      "bytes": 75648,
+      "sha256": "6481a4ceda97bb164fb97e4ce763754bfae2f94797fcd4092de2b49ea21241a7",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_hub_oh_taesik_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_hub_oh_taesik_L2.mp3",
+      "bytes": 62208,
+      "sha256": "2b2a726a8b7390c16d36f1b11f4a2690b0379234c9ec123ab8ec4944c71e3192",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_lit_dialogue_L1.mp3",
+      "bytes": 33408,
+      "sha256": "66b74552757b953e37f79ede22f80ceb79116a4a0cf0cd59e361e25ee369df68",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_lit_dialogue_L2.mp3",
+      "bytes": 74112,
+      "sha256": "2f025606e124e76df75591de648821560240557215a1fd46b6ff265382e6312f",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_yoon_reply_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_yoon_reply_L1.mp3",
+      "bytes": 74496,
+      "sha256": "5e48fffcac582aeee652a24615af251bd31756cbf2a4b783f9c4f39b5f599159",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_yoon_reply_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_yoon_reply_L2.mp3",
+      "bytes": 45312,
+      "sha256": "02fa798f9e9c91071ebfa5f6d1dbd7d0ad4d37852963b99fe5a7664558c6ac7c",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_yoon_rooftop_notice_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_yoon_rooftop_notice_L1.mp3",
+      "bytes": 60288,
+      "sha256": "5bdfe0627390dde8a765bfb7e81ae32f621b5b2c7aa5f616d9cf5177429d1f20",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_yoon_rooftop_notice_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_yoon_rooftop_notice_L2.mp3",
+      "bytes": 64128,
+      "sha256": "840d341673ee296df14467d53e742855d9cb6b44d5cd3533e48e6c01f6a41d20",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_ESCAPE_RUN_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_ESCAPE_RUN_lit_dialogue_L1.mp3",
+      "bytes": 64896,
+      "sha256": "115a71bd5d921d842e0beefc1234e6dfb0f5cd54df05a4f9f96695e08e921d1b",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_EXIT_CHECK_npc_jung_noah_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_EXIT_CHECK_npc_jung_noah_L1.mp3",
+      "bytes": 47616,
+      "sha256": "0a07c5618409845da0c0624a106e348a713951f39dd348fd00e5107b12f83415",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_EXIT_CHECK_npc_jung_noah_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_EXIT_CHECK_npc_jung_noah_L2.mp3",
+      "bytes": 86784,
+      "sha256": "1a3195e3c42fb315d57b9e04d35e29398359078061419e2accee8b18db170353",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_PREP_noah_reply_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_PREP_noah_reply_L1.mp3",
+      "bytes": 85632,
+      "sha256": "02094656b949fe23a08888a5c3f05ce8726ec8b193b28cb62c07cb2ea2861696",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_PREP_noah_terms_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_PREP_noah_terms_L1.mp3",
+      "bytes": 62208,
+      "sha256": "a6840b2db3b6595f73c8663b66553809f43313efae14e7f5f6c1f986134d2bee",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_PREP_noah_terms_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_PREP_noah_terms_L2.mp3",
+      "bytes": 62976,
+      "sha256": "6e89d4964110c0162b7b69957bf2f96b456a895a9632e15ddaa94c03e73d0104",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_PREP_npc_jung_noah_2_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_PREP_npc_jung_noah_2_L1.mp3",
+      "bytes": 86400,
+      "sha256": "21ee76e99d8b6e9fe0c6a856bb6038047d6a1d56e6450bb5f1a56e9d9cf8f4a9",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_PREP_npc_jung_noah_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_PREP_npc_jung_noah_L1.mp3",
+      "bytes": 68352,
+      "sha256": "bd5cb91aca724302bb3ed501e91acd48ac1d486f06de8bed9c87b149d24522c6",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_PREP_npc_jung_noah_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_PREP_npc_jung_noah_L2.mp3",
+      "bytes": 74112,
+      "sha256": "6735fb8790457eb2b35006fb14b529034da367b17d2e7c7d0fb63d0ba62c7c4b",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_PREP_yoon_terms_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_PREP_yoon_terms_L1.mp3",
+      "bytes": 100608,
+      "sha256": "2e2b4f37a3a40a0ded2c0029f296fb60763baa331108b9e1f2de29b60369c844",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_han_yeji_admission_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_han_yeji_admission_L1.mp3",
+      "bytes": 90240,
+      "sha256": "8882e6dc08b8e0711ed2818daa5baf99e3fef38db6287612d58364e28dc0602b",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_han_yeji_admission_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_han_yeji_admission_L2.mp3",
+      "bytes": 62976,
+      "sha256": "070c2c34a5904014308947a0ee9a8bca34f4aa068670119d11b9276fa954f36b",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_han_yeji_receipt_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_han_yeji_receipt_L1.mp3",
+      "bytes": 83712,
+      "sha256": "35c762edf334b8c6f8e57f8d461741ce7f3a04728861745b21c8a0a225ee968c",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_han_yeji_receipt_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_han_yeji_receipt_L2.mp3",
+      "bytes": 57984,
+      "sha256": "d1b8b8dd9fb6a3f870b193c36668abff475a908c53591c15d36ea466b1aca7c1",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_lit_dialogue_L1.mp3",
+      "bytes": 60288,
+      "sha256": "6ef1abf65e6531746b23bf76a28bc76693ec0ffa9dfb91a17ffca86e03ce1117",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_lit_dialogue_L2.mp3",
+      "bytes": 71040,
+      "sha256": "0ec919fb72b556d52504f81a6d76fd55caeea4b49774d1e34621519c7afd52ac",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_oh_taesik_receipt_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_oh_taesik_receipt_L1.mp3",
+      "bytes": 84096,
+      "sha256": "6dfb407960c6e0a2789cfd4844a356c1a81f7e55dd5a003a1a52e8c24fbe0bcc",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_oh_taesik_receipt_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_oh_taesik_receipt_L2.mp3",
+      "bytes": 111360,
+      "sha256": "8dc7e1fe02e4e569593c6dcdff169590a003987b088515a38e514078c566e5b6",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_yoon_close_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_yoon_close_L1.mp3",
+      "bytes": 101376,
+      "sha256": "1d83893efcec9424023e5a46050e105ce3e67390d4a2493879ebac2334a38504",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_ROOFTOP_SIGNAL_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_ROOFTOP_SIGNAL_lit_dialogue_L1.mp3",
+      "bytes": 35712,
+      "sha256": "fbe3384c9f7eea5504aead7d49a5ffd4f8cb9a377282a54f08bde13175ce3c70",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_ROOFTOP_SIGNAL_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_ROOFTOP_SIGNAL_lit_dialogue_L2.mp3",
+      "bytes": 93696,
+      "sha256": "d6f9a670abfedec4b95c8c06cbe49f3d6600c5a7bf4845b27a991730f5cc4be7",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_WRITER_RESCUE_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_WRITER_RESCUE_lit_dialogue_L1.mp3",
+      "bytes": 65664,
+      "sha256": "175fe012050df7f2751475902ea954ef604f12dfcec39726f5c031be261f99a2",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/EV_CH01_WRITER_RESCUE_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/EV_CH01_WRITER_RESCUE_lit_dialogue_L2.mp3",
+      "bytes": 39552,
+      "sha256": "d52db670e3a8a78bd209b00002a3dd1252605435e960515f512f521dbe46d0bf",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH01/FIRST_SCREEN_CH01.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH01/FIRST_SCREEN_CH01.mp3",
+      "bytes": 100652,
+      "sha256": "40a747ba4c3dd7d57e0f6d62b63258c1344bcf12cd2b114e33dc16cfba0ece81",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_LEDGER_BAEK_VERDICT_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_LEDGER_BAEK_VERDICT_L2.mp3",
+      "bytes": 57600,
+      "sha256": "7cc8fd25f5bd975dc3d265566d81f89523d62f35259e0b8be95b2791e771d9ff",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_LEDGER_baek_verdict_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_LEDGER_baek_verdict_L1.mp3",
+      "bytes": 39168,
+      "sha256": "27a4a42993ad46328389dfd4161915b9fc758c5dd9896a628fc56aec9d6fad37",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_LEDGER_baek_verdict_line_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_LEDGER_baek_verdict_line_L2.mp3",
+      "bytes": 57600,
+      "sha256": "7cc8fd25f5bd975dc3d265566d81f89523d62f35259e0b8be95b2791e771d9ff",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_LEDGER_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_LEDGER_lit_dialogue_L1.mp3",
+      "bytes": 57216,
+      "sha256": "1558d74bc1d0eca33fb41783086a9a6dddddaa086d3418e5bfbe96b0a01879d4",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_LEDGER_noah_verdict_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_LEDGER_noah_verdict_L1.mp3",
+      "bytes": 99456,
+      "sha256": "668b2902deb136ee4a3ae9e6f1613540a370821487bf4eb690cdef0bc37358fc",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_LEDGER_yoon_disclosure_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_LEDGER_yoon_disclosure_L1.mp3",
+      "bytes": 115584,
+      "sha256": "9f8c57e92ba33077c1d3a60f59af45f9f28528b1332dbdf831d84eb553c54cd3",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_baek_accountability_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_baek_accountability_L1.mp3",
+      "bytes": 57600,
+      "sha256": "244fd79ee3bb9cfef123f9c028928a56ad5a20e7e23657d9a096e2290b40f3c5",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_baek_accountability_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_baek_accountability_L2.mp3",
+      "bytes": 59520,
+      "sha256": "0320eca77a9a16b27de8fa138e0075e1d7e200f5b14b958db4241e5790ce7eb4",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_lit_dialogue_L1.mp3",
+      "bytes": 56448,
+      "sha256": "56761fa0c119438b255993d0bca2c130acf177424eb48c52524f48e5d4d38545",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_lit_dialogue_L2.mp3",
+      "bytes": 76800,
+      "sha256": "205151cd948261fe47430ae5a01f387e24862c1d7373b996e95c80de3d7866d6",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_noah_reply_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_BLACKMARKET_noah_reply_L1.mp3",
+      "bytes": 94464,
+      "sha256": "65ed2b35e11b504b047d5a325f30daf06449ad47adb115c0a20dc8e8c200eb04",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_DRAINAGE_CTRL_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_DRAINAGE_CTRL_lit_dialogue_L1.mp3",
+      "bytes": 41472,
+      "sha256": "b7f4071ae9c07bdd6a65e5f5e6236510def8ade1a368297133af5857a9b97afa",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_DRAINAGE_CTRL_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_DRAINAGE_CTRL_lit_dialogue_L2.mp3",
+      "bytes": 63360,
+      "sha256": "782ba2ceb58e23a2ec32f404b9600689f44b44bddd9d86191bfc18304ee49373",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_ENTRY_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_ENTRY_lit_dialogue_L1.mp3",
+      "bytes": 45312,
+      "sha256": "f0494b9b0965c51989a187bc976b87b234479ca947ecffe3f3b5e630b4c08361",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_ENTRY_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_ENTRY_lit_dialogue_L2.mp3",
+      "bytes": 93312,
+      "sha256": "9231a9fce6b9ef9f485f99eb5e4d3cf7693bd81069ca0dd48da15bbd19bc47e1",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_EXTRACTION_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_EXTRACTION_lit_dialogue_L1.mp3",
+      "bytes": 44544,
+      "sha256": "8a1d21d00d7a9f0e85c014df3f66a89a926edf6034431b7068fbe354c6c6431f",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_EXTRACTION_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_EXTRACTION_lit_dialogue_L2.mp3",
+      "bytes": 59520,
+      "sha256": "8cdc6131f2349f89c1dbba8adb0bc04a3c2424af9999ec4518a0274e07c20d5d",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_EXTRACTION_noah_close_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_EXTRACTION_noah_close_L1.mp3",
+      "bytes": 95232,
+      "sha256": "56ed1d44c438bb1235dc4652db2fbe0c70fc9d5c3acab07c6564557704d98a5f",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_EXTRACTION_seo_jinseo_receipt_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_EXTRACTION_seo_jinseo_receipt_L1.mp3",
+      "bytes": 77952,
+      "sha256": "ef679b1e62ee3f04849c691553ae53f2f95a85b5c06f86348783a0cb820d8a96",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_EXTRACTION_seo_jinseo_receipt_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_EXTRACTION_seo_jinseo_receipt_L2.mp3",
+      "bytes": 90240,
+      "sha256": "b0405b74b091df6a4afb803264bd9a7aa52699467f5d51b59f3dcf781d5d0be8",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_EXTRACTION_yoon_reaction_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_EXTRACTION_yoon_reaction_L1.mp3",
+      "bytes": 97152,
+      "sha256": "37445e72d742b74f4942d8aea07f42c42ca5103f8ae28e9d6d4fab4063087a92",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_FLOOD_AMBUSH_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_FLOOD_AMBUSH_lit_dialogue_L1.mp3",
+      "bytes": 19200,
+      "sha256": "6fbe3dc88d6e28a53c7d6fa259d1d71140df654edc52d4b896ae0e1af5b6c4ce",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_FLOOD_AMBUSH_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_FLOOD_AMBUSH_lit_dialogue_L2.mp3",
+      "bytes": 60672,
+      "sha256": "73dbd1a3e9291a04f206e2df80552ee4ce31f0d4a84a276da4dcf7a01cb68930",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_MARKET_SWEEP_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_MARKET_SWEEP_lit_dialogue_L1.mp3",
+      "bytes": 66432,
+      "sha256": "c8165037d9bc14b15960e3312b1711e9fdcf1a83e03eec1a4416482928d681e9",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_MARKET_SWEEP_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_MARKET_SWEEP_lit_dialogue_L2.mp3",
+      "bytes": 65664,
+      "sha256": "401e4062c16355e523134098713317baec992a53fa673b22d3ea36c265075ace",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_PIER_BARGAIN_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_PIER_BARGAIN_lit_dialogue_L1.mp3",
+      "bytes": 28032,
+      "sha256": "a1fa6c5342e6a4efa3a676fa471a2c464e365e4ccdfd5009117f3a00535811b4",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_PIER_BARGAIN_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_PIER_BARGAIN_lit_dialogue_L2.mp3",
+      "bytes": 48000,
+      "sha256": "d970ac14042803c100c0bf27d88419d74b27c4aff4de16ae6782666b85c05ca1",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_PIER_BARGAIN_seo_stake_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_PIER_BARGAIN_seo_stake_L1.mp3",
+      "bytes": 99456,
+      "sha256": "7012f41e521b5acaa77eab4f9d20eb09c788259267b572ecaa0027492bc5871a",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_PIER_BARGAIN_seo_stake_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_PIER_BARGAIN_seo_stake_L2.mp3",
+      "bytes": 90240,
+      "sha256": "631ee3c47e6f912351568031e1ac71514837901aeee9f07b904b1649dfb1038c",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_SLUICE_BOSS_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_SLUICE_BOSS_lit_dialogue_L1.mp3",
+      "bytes": 40704,
+      "sha256": "a446ea56f3752724387d90dfa67d6ba7012e90ac0c8ca1fc1b484e2f504cf957",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_SLUICE_BOSS_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_SLUICE_BOSS_lit_dialogue_L2.mp3",
+      "bytes": 67968,
+      "sha256": "8a01b9dc3c747767a6fe38ac72f024689343b4a8e3602d6d8934c393db30d481",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_SLUICE_BOSS_yoon_count_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_SLUICE_BOSS_yoon_count_L1.mp3",
+      "bytes": 88320,
+      "sha256": "dce2ec2e0935869c4ecca7786f8638b8dc7038ceb1b5739774d93ccc9ce50f39",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH02/EV_CH02_SLUICE_BOSS_yoon_count_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH02/EV_CH02_SLUICE_BOSS_yoon_count_L2.mp3",
+      "bytes": 80640,
+      "sha256": "f841e8c75513649d33e37a746adfc874b748edbda2df3593a1246edef07fb6d2",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_BASEMENT_MEET_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_BASEMENT_MEET_lit_dialogue_L1.mp3",
+      "bytes": 72192,
+      "sha256": "e0d9a77855cf1f4ae510fb9d1ca7a21492f572e4092590538a38b8105c6b61fa",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_BASEMENT_MEET_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_BASEMENT_MEET_lit_dialogue_L2.mp3",
+      "bytes": 60288,
+      "sha256": "39ab0d15fa74eab5fd5d46f2ad375760e7f988b256ca61f9ea4f0964154f1672",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_BASEMENT_SURVEY_npc_ahn_bogyeong_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_BASEMENT_SURVEY_npc_ahn_bogyeong_L1.mp3",
+      "bytes": 54144,
+      "sha256": "5c13d02dc659fafcab36ef87e1b012a2157077064638db1fea3d599c27248a47",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_BASEMENT_SURVEY_npc_ahn_bogyeong_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_BASEMENT_SURVEY_npc_ahn_bogyeong_L2.mp3",
+      "bytes": 67968,
+      "sha256": "c5888178c8afd2ad3a578e55d8e1453badc26b9f88f54a151fdec02ed173cf4d",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_BLACKOUT_REPAIR_npc_ahn_bogyeong_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_BLACKOUT_REPAIR_npc_ahn_bogyeong_L1.mp3",
+      "bytes": 58752,
+      "sha256": "bdf040f0763a75ce37d49521c63b56b186a485f917fd57c8b3d07534b6a031a5",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_BLACKOUT_REPAIR_npc_ahn_bogyeong_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_BLACKOUT_REPAIR_npc_ahn_bogyeong_L2.mp3",
+      "bytes": 69120,
+      "sha256": "accd3dc7f300a2fee1baab0c12c2772a05cc62e4778dfd8a4a00e8c4007d72ec",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_BOSS_GARDEN_ahn_people_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_BOSS_GARDEN_ahn_people_L1.mp3",
+      "bytes": 82176,
+      "sha256": "90601eff8d5346c43f1ed163d95e837940b96cc7fd64acb030583578e3def2c8",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_BOSS_GARDEN_ahn_people_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_BOSS_GARDEN_ahn_people_L2.mp3",
+      "bytes": 61056,
+      "sha256": "4f943ad57352aa2096ea5dc9361829ad3a9b87e50ac291e452d404126e6f6898",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_BOSS_GARDEN_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_BOSS_GARDEN_lit_dialogue_L1.mp3",
+      "bytes": 108288,
+      "sha256": "82890446db5e1f674410cc8bc85055c12d17c47b8df36a55c5326b64df1a43a3",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_BOSS_GARDEN_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_BOSS_GARDEN_lit_dialogue_L2.mp3",
+      "bytes": 125568,
+      "sha256": "66e1b854afca912f42828a032b6a0cd9f17438c7389dd3f1e07cb1695c707188",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_ENTRY_ahn_position_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_ENTRY_ahn_position_L1.mp3",
+      "bytes": 89472,
+      "sha256": "91d8b5b53d0c7f5ca882031f82d245e75d8e7e4543b1251b73c998b1b8230265",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_ENTRY_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_ENTRY_lit_dialogue_L1.mp3",
+      "bytes": 59904,
+      "sha256": "c3fc12ecdb7b14a702d4d56a8cde65ed226a1619423d412833d7525c30c268e8",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_ENTRY_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_ENTRY_lit_dialogue_L2.mp3",
+      "bytes": 84864,
+      "sha256": "5cfcb949dabecedf616c135525d87ee4ec0175401d82457ba0d3eab189be81f8",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_ENTRY_ryu_reply_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_ENTRY_ryu_reply_L1.mp3",
+      "bytes": 108288,
+      "sha256": "f8b93913afb9afeaff38f8b865ec7162440729843a68bcf988b1d330c2c2998d",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION_ahn_reaction_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION_ahn_reaction_L1.mp3",
+      "bytes": 88320,
+      "sha256": "2abe7a4c6ff77adf2e39b6773ee46e2474fd65899e6eece8802072a9afb48ad9",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION_han_yeji_testimony_2_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION_han_yeji_testimony_2_L1.mp3",
+      "bytes": 46080,
+      "sha256": "756a31a85e12733909dfa6efc008e57329b011b9c32484e9f60d415345e6eddc",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION_han_yeji_testimony_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION_han_yeji_testimony_L1.mp3",
+      "bytes": 75648,
+      "sha256": "f05d78beb759e942ea90775584f439c0b03523588ff4899667fd13b45925542b",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION_han_yeji_testimony_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION_han_yeji_testimony_L2.mp3",
+      "bytes": 43392,
+      "sha256": "97065331365c23822381cec9122cc1029eca078107b88607f88c6266835aeacc",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION_lit_dialogue_L1.mp3",
+      "bytes": 52608,
+      "sha256": "31bb75cd0ae8af5454c53faecf3f98ff76825d7b784ed9fa0c5f24a97f14ac6a",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION_lit_dialogue_L2.mp3",
+      "bytes": 91776,
+      "sha256": "221a53a33bf3eb621bc5e0871ee44ffdbe9a8e064838a48c00d79a31ad7b91e7",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION_ryu_reaction_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION_ryu_reaction_L1.mp3",
+      "bytes": 89856,
+      "sha256": "0180a49d3dde866a1cfbb2d0098998ab1ac4ff92c74932d557b5e77ed36835b3",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_POWER_ROUTING_ahn_reply_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_POWER_ROUTING_ahn_reply_L1.mp3",
+      "bytes": 95232,
+      "sha256": "561d3619761930cdee5f31930426601feaca1c5c07789e356315b4a9917f4cc8",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_POWER_ROUTING_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_POWER_ROUTING_lit_dialogue_L1.mp3",
+      "bytes": 41472,
+      "sha256": "14eea1ab70d82300ffd19c99fa7382e124912341ffbf8cb3362ff3fe489c9501",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_POWER_ROUTING_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_POWER_ROUTING_lit_dialogue_L2.mp3",
+      "bytes": 56448,
+      "sha256": "f875eb552718546d78d9fd5d1f3d604e4ba6f876b140124142883e8b50512705",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_POWER_ROUTING_npc_ahn_bogyeong_2_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_POWER_ROUTING_npc_ahn_bogyeong_2_L1.mp3",
+      "bytes": 73728,
+      "sha256": "11878411307248ca0f190ad4863c36f35a4e792528b9ea85d5e8d7f128d9e588",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_POWER_ROUTING_npc_ahn_bogyeong_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_POWER_ROUTING_npc_ahn_bogyeong_L1.mp3",
+      "bytes": 74880,
+      "sha256": "4d34a77b414bbcef0d241d8971d360084e0809e5697f1052d8c288e3300dfa7d",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_POWER_ROUTING_npc_ahn_bogyeong_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_POWER_ROUTING_npc_ahn_bogyeong_L2.mp3",
+      "bytes": 59136,
+      "sha256": "0b426812a19bc577fe2cbc25734309b66bcc2849ed6075f21a950254229a8207",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_POWER_ROUTING_ryu_conflict_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_POWER_ROUTING_ryu_conflict_L1.mp3",
+      "bytes": 94464,
+      "sha256": "9b4bbd95b0409324f5f8cac14fee0cd92f280682e487d85420911063f2b58411",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_SKYBRIDGE_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_SKYBRIDGE_lit_dialogue_L1.mp3",
+      "bytes": 86016,
+      "sha256": "7cb647b59669793e4e4c10eccb71e20d8e2da8a6fb2dbb83e2e69e7586eeadf0",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_SKYBRIDGE_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_SKYBRIDGE_lit_dialogue_L2.mp3",
+      "bytes": 72960,
+      "sha256": "48ab3f2a21c1a074f2daba00916e3b68d99264572940974c250d01d9b63bc1e5",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_UPPER_NEGOTIATION_ahn_rebuttal_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_UPPER_NEGOTIATION_ahn_rebuttal_L1.mp3",
+      "bytes": 100992,
+      "sha256": "fd0903663e4ad727202b91db2ef91955cddb3bac4242787cb7863baf2ca1004b",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_UPPER_NEGOTIATION_ahn_rebuttal_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_UPPER_NEGOTIATION_ahn_rebuttal_L2.mp3",
+      "bytes": 69120,
+      "sha256": "a3a395b51a89d65865115d4c257e8b8adb398ccf916d6a4927cfe2a94a5c9be7",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_UPPER_NEGOTIATION_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_UPPER_NEGOTIATION_lit_dialogue_L1.mp3",
+      "bytes": 91776,
+      "sha256": "c0241256c9751e2a5f81980cf3109622abbf1e3ddd4825bb128f15ffe999c64d",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_UPPER_NEGOTIATION_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_UPPER_NEGOTIATION_lit_dialogue_L2.mp3",
+      "bytes": 62976,
+      "sha256": "2cedbeb15c928f04a1b52f0e3794fe5a24d38338f3fe9dd569ff9082ed411ee6",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_VERTICAL_ROUTE_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_VERTICAL_ROUTE_lit_dialogue_L1.mp3",
+      "bytes": 40704,
+      "sha256": "645769f46ef762714a794d9271daf31ac6c6b51800f2924b6507bb195a4a9026",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH03/EV_CH03_VERTICAL_ROUTE_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH03/EV_CH03_VERTICAL_ROUTE_lit_dialogue_L2.mp3",
+      "bytes": 79104,
+      "sha256": "4434f71f2b383114546ab6ac1f3f96bfd353eaf4b8371a156e383115df812051",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_BOSS_PICKER_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_BOSS_PICKER_lit_dialogue_L1.mp3",
+      "bytes": 77568,
+      "sha256": "753a85b9e412fd7daebd560985cd5870214e6c6932ca8d93406e150950470754",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_BOSS_PICKER_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_BOSS_PICKER_lit_dialogue_L2.mp3",
+      "bytes": 83712,
+      "sha256": "d9de725f8b9faebfadc9cedabe0118edc5cd6bac812f03d7cf8a50bbbaea89e4",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_COLD_ALLOC_han_rebuttal_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_COLD_ALLOC_han_rebuttal_L1.mp3",
+      "bytes": 96768,
+      "sha256": "aa5349104498aefe0a8dc9bfab58babd42ad88f6895c720a0db7724a6480a484",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_COLD_ALLOC_han_rebuttal_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_COLD_ALLOC_han_rebuttal_L2.mp3",
+      "bytes": 58368,
+      "sha256": "3ed17c92c967c0f8993a207c495023c05621f0fdb7a2b680ae3a24646518cb2b",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_COLD_ALLOC_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_COLD_ALLOC_lit_dialogue_L1.mp3",
+      "bytes": 48768,
+      "sha256": "42ce186da6838b792443016e678058bf871da2f8734726c855f1e2637a767bd7",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_COLD_ALLOC_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_COLD_ALLOC_lit_dialogue_L2.mp3",
+      "bytes": 66816,
+      "sha256": "3d96980c4fb3b86b5b1c551a660c4543d7ac7a33cc157c243a68db43a0e5e9a4",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_ENTRY_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_ENTRY_lit_dialogue_L1.mp3",
+      "bytes": 57600,
+      "sha256": "e5245dcce58984269cf01c9d756b64895b270adfc8b0a6db3c212bd298f64245",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_ENTRY_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_ENTRY_lit_dialogue_L2.mp3",
+      "bytes": 71040,
+      "sha256": "2c9e0942aabe7cb6786496fe945812dbddc4afdcadb30e0ac8bd1f66f8fef83c",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_EXTRACTION_PREP_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_EXTRACTION_PREP_lit_dialogue_L1.mp3",
+      "bytes": 54144,
+      "sha256": "3bf0138ed93358f70dcd0a48ea628d77856fd91e77ae27ff61e22028718138ca",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_EXTRACTION_PREP_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_EXTRACTION_PREP_lit_dialogue_L2.mp3",
+      "bytes": 80256,
+      "sha256": "10ea3d395c9a489e30ffe57de36c3e66918e5ba24070f8bcfda2ba2ba818b200",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_EXTRACTION_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_EXTRACTION_lit_dialogue_L1.mp3",
+      "bytes": 64128,
+      "sha256": "da4153e3b998560607e8c1189a7e2f50c201c3217c350edbe41f16418b25b0bc",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_EXTRACTION_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_EXTRACTION_lit_dialogue_L2.mp3",
+      "bytes": 60672,
+      "sha256": "f83762284717b80a6e1d86bd7fd445a66e166a640fff3ac46f4a22ebb23fd3dd",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_LINE_DECISION_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_LINE_DECISION_lit_dialogue_L1.mp3",
+      "bytes": 76416,
+      "sha256": "d818701f27d3283b4b7bf1e51c1cdd4e906c1ba6d48f2cdc35f2d74e36d4891c",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_LINE_DECISION_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_LINE_DECISION_lit_dialogue_L2.mp3",
+      "bytes": 54528,
+      "sha256": "7026ba8a21c927f3560583f2dc83b94dbb8b9a456211afe3a131238a0cd8f518",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_ROUTE_SELECTION_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_ROUTE_SELECTION_lit_dialogue_L1.mp3",
+      "bytes": 82944,
+      "sha256": "cb567549271a37361b7e2d7ec7d2631cb7f8b293e3ec72c4eb500470abfd1f59",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_ROUTE_SELECTION_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_ROUTE_SELECTION_lit_dialogue_L2.mp3",
+      "bytes": 89088,
+      "sha256": "e34b43d0b1f2718e104142620372a7efe46caed7a6184c4f64fd6ee3fb6b573d",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_SECURITY_BADGES_han_origin_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_SECURITY_BADGES_han_origin_L1.mp3",
+      "bytes": 88704,
+      "sha256": "36bb31bf6eb61502ad799b083c1a5817c72576c2215fe37ad2a8c0f58e2f741b",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_SECURITY_BADGES_han_origin_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_SECURITY_BADGES_han_origin_L2.mp3",
+      "bytes": 86400,
+      "sha256": "d39ff2c387eaf0b61fbf63d4530f91323e67dd46303477e4f2b467f23e13eee2",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_SECURITY_BADGES_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_SECURITY_BADGES_lit_dialogue_L1.mp3",
+      "bytes": 51072,
+      "sha256": "5348c6a09f6d2f34b31a742a2244b1f01b0aa9b3b670cd16ac4d6ffe1887466a",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_SECURITY_BADGES_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_SECURITY_BADGES_lit_dialogue_L2.mp3",
+      "bytes": 81024,
+      "sha256": "9be71d8811ffd9cccb5af95773ef360d346d0baaf14f3a112380224ca5256727",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_TUNNEL_AMBUSH_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_TUNNEL_AMBUSH_lit_dialogue_L1.mp3",
+      "bytes": 57984,
+      "sha256": "47c76208d2f113fae73f69b1936815c6c5c1fa8aa211882f2e9fdf4cca44c450",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH04/EV_CH04_TUNNEL_AMBUSH_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH04/EV_CH04_TUNNEL_AMBUSH_lit_dialogue_L2.mp3",
+      "bytes": 43008,
+      "sha256": "337734888a94031223463b72b9c711448f4289a5e66696ae8d1dfc92e2ec4cd4",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_ARC_RELAY_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_ARC_RELAY_lit_dialogue_L1.mp3",
+      "bytes": 68736,
+      "sha256": "f1ef2e9699b09427db3aa52d89cd680754afdcb7997a92516d3006875417b201",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_BOSS_LINES_kim_origin_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_BOSS_LINES_kim_origin_L1.mp3",
+      "bytes": 86784,
+      "sha256": "bb742d8c1d7ed22d67aa2b3b841d54dbd73d6597bd4158fea9e0b2e418c7df09",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_BOSS_LINES_kim_origin_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_BOSS_LINES_kim_origin_L2.mp3",
+      "bytes": 106752,
+      "sha256": "b29b195d6276d4205ebfd675617c4ba08c13d98113ebcaa1963546828303faa3",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_BOSS_LINES_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_BOSS_LINES_lit_dialogue_L1.mp3",
+      "bytes": 36480,
+      "sha256": "5e65b0521f13294c25308b03f4d117edf9fc668a65cfb3b7785a52706905c360",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_BOSS_LINES_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_BOSS_LINES_lit_dialogue_L2.mp3",
+      "bytes": 63744,
+      "sha256": "4c37c5a6614187ab12188e57878e7b13548865fbb8725d2c9cb0418653beec75",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_COOLING_BREACH_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_COOLING_BREACH_lit_dialogue_L1.mp3",
+      "bytes": 43776,
+      "sha256": "43ab0acbaaa3b3fe6c1ae5785aea3b822b45f7c5a921fab1af7c9f52813b5431",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_COOLING_BREACH_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_COOLING_BREACH_lit_dialogue_L2.mp3",
+      "bytes": 48768,
+      "sha256": "23a3d05a5eccefbc138d825c3ffb139fc5b8dd7a1399ff23b10bdbf997d0a16b",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_COOLING_ROUTE_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_COOLING_ROUTE_lit_dialogue_L1.mp3",
+      "bytes": 107520,
+      "sha256": "255562655ffd68505f6ee07bf8e888745016273c9cf21961e7aaef73d965f83d",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_COOLING_ROUTE_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_COOLING_ROUTE_lit_dialogue_L2.mp3",
+      "bytes": 66048,
+      "sha256": "f2263b11b9f5895e5d2ca48f72089130f67621544799a6484cd2efeb96150f97",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_CORE_PREP_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_CORE_PREP_lit_dialogue_L1.mp3",
+      "bytes": 57600,
+      "sha256": "f1e9cc721d5fb0d300c644fb558fd1db3f085bc24adbf5189df25594db93bccf",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_DATA_ACCESS_han_conflict_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_DATA_ACCESS_han_conflict_L1.mp3",
+      "bytes": 88704,
+      "sha256": "7f1c42271fc14790a39dcc66e68aa607adfc7ee5e2421c30f4ac1f6ff23bb59e",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_DATA_ACCESS_han_reply_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_DATA_ACCESS_han_reply_L1.mp3",
+      "bytes": 59904,
+      "sha256": "618cd130bda8d59a90a315897b174ebf00f9e1a895ff785d111a507a38cb2460",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_DATA_ACCESS_kim_reply_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_DATA_ACCESS_kim_reply_L1.mp3",
+      "bytes": 101760,
+      "sha256": "6eddf3c69ba14506132fc519f46ae5a3566da9943dd350849c15314756aa8c04",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_DATA_ACCESS_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_DATA_ACCESS_lit_dialogue_L1.mp3",
+      "bytes": 72192,
+      "sha256": "a7ee0e0f31d211ebf1a77a2a9de8b126ddbca7725b7d71f8fa7ce3fce1c2faf6",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_DATA_ACCESS_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_DATA_ACCESS_lit_dialogue_L2.mp3",
+      "bytes": 84096,
+      "sha256": "4b5ae4bb4d0f1d030a56807bab88868cf9a9490c112f3b41d4f58d92693069fd",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_DATA_SANITIZE_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_DATA_SANITIZE_lit_dialogue_L1.mp3",
+      "bytes": 46464,
+      "sha256": "edc692806949251bcdea405f577f9a9438fcae0865ec424b9652868a7f789966",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_DATA_SANITIZE_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_DATA_SANITIZE_lit_dialogue_L2.mp3",
+      "bytes": 72192,
+      "sha256": "01f0038786d9ade7847609b4e57d0d4fadf0e2e9b29ea4290aa144b4dc59a2fa",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_ENTRY_han_somyeong_boundary_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_ENTRY_han_somyeong_boundary_L1.mp3",
+      "bytes": 86016,
+      "sha256": "07c9e2b2a75569b4004ebdc38338cc351dbdb8ef1bf1eb8a604266b20a1a4efa",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_ENTRY_kim_reply_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_ENTRY_kim_reply_L1.mp3",
+      "bytes": 107520,
+      "sha256": "5a78922e2d60ea12925be294d57a400c49ab79b5e2390834d566d5cdae9d44e7",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_ENTRY_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_ENTRY_lit_dialogue_L1.mp3",
+      "bytes": 114048,
+      "sha256": "26686bc1bdac9d21a8f6b0508a2d8f493e7d13422819ac2dfc6dcb98cb5f4b58",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_ENTRY_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_ENTRY_lit_dialogue_L2.mp3",
+      "bytes": 98688,
+      "sha256": "cc55af95fa3d2ebeec7c98a65586ea965dee98c99877552a4e80678e859cb7a3",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_EXTRACTION_han_reaction_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_EXTRACTION_han_reaction_L1.mp3",
+      "bytes": 92160,
+      "sha256": "1105313ea7e6d7c6bdc9f3b4c1fa67d65147abf44d386ef4fa19a03430605a04",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_EXTRACTION_kim_close_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_EXTRACTION_kim_close_L1.mp3",
+      "bytes": 87936,
+      "sha256": "0a5a8c1d6cfc1e395cf5678aa904964911357d539f9fc66930f80be948758e27",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_EXTRACTION_kim_reaction_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_EXTRACTION_kim_reaction_L1.mp3",
+      "bytes": 96000,
+      "sha256": "82f3ac7fad7f2d4c17ff7e4e727c24ff2a2ac0d1c5e1ca7973dbd5b978a19e7d",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_EXTRACTION_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_EXTRACTION_lit_dialogue_L1.mp3",
+      "bytes": 56448,
+      "sha256": "16bbab45e5d1ed225299e868f0a06e6d33e5eab2d9111b0b65412d08598131d3",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_EXTRACTION_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_EXTRACTION_lit_dialogue_L2.mp3",
+      "bytes": 70656,
+      "sha256": "089ad7ae1aab4da323699d2b403b6f3ea039457a7f5aa217c3312a9830c0f77a",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_EXTRACTION_oh_taesik_stay_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_EXTRACTION_oh_taesik_stay_L1.mp3",
+      "bytes": 82176,
+      "sha256": "6db9b654404636c9b2058bb9dfe3d5962f023225b1ca30e654431ac26db23e2b",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_EXTRACTION_oh_taesik_stay_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_EXTRACTION_oh_taesik_stay_L2.mp3",
+      "bytes": 84480,
+      "sha256": "5f1d4c2b4095324f2ff33333cebf84e5d191cbd3d88f447a4fd69610d0fd756c",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_KIM_ARA_han_stand_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_KIM_ARA_han_stand_L1.mp3",
+      "bytes": 64512,
+      "sha256": "d64a6554252f2438e690adc06ff4b6ab3c71fb896a8c3c1d239b491de2aa3878",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_KIM_ARA_han_stand_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_KIM_ARA_han_stand_L2.mp3",
+      "bytes": 92544,
+      "sha256": "bb41248d156190b757a896c279779cc4a5437f7e1545934cc672a056b08b702e",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_KIM_ARA_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_KIM_ARA_lit_dialogue_L1.mp3",
+      "bytes": 42240,
+      "sha256": "25ca8807997c4f0818dc0b45fc023070227a5739f25c1dde0caf201177f34100",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_KIM_ARA_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_KIM_ARA_lit_dialogue_L2.mp3",
+      "bytes": 63744,
+      "sha256": "22c5c504314ef243553200ccce335856238dae25d8d713c739aa13b5017dc694",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_LOBBY_CHECKPOINT_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_LOBBY_CHECKPOINT_lit_dialogue_L1.mp3",
+      "bytes": 77568,
+      "sha256": "a2a8590e7d3688c3c382944076cb6c04f620dad63419124c14d0ad4a739c4622",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_LOBBY_MAPPING_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_LOBBY_MAPPING_lit_dialogue_L1.mp3",
+      "bytes": 39552,
+      "sha256": "60b18ddbe3b432302ca1f961855dfe31b810d5821b3da3ef34183a3da200dcfb",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_LOBBY_MAPPING_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_LOBBY_MAPPING_lit_dialogue_L2.mp3",
+      "bytes": 61056,
+      "sha256": "f7e77a37456ed56679dcb2679126b75c630d1906c98b6aafaf492e0662d748de",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_LOBBY_SCAN_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_LOBBY_SCAN_lit_dialogue_L1.mp3",
+      "bytes": 65280,
+      "sha256": "5936b0fac18d8be5c5a9cf3cfc059d414982a295129174e4ffc7be2e3267fcfa",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_RAMP_SWARM_lit_dialogue_L1.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_RAMP_SWARM_lit_dialogue_L1.mp3",
+      "bytes": 43392,
+      "sha256": "78d374084318e999e646e06aefe8b7bf6b0d38752e180ccdb60279ee5a4f31b9",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/audio/tts/P1/CH05/EV_CH05_RAMP_SWARM_lit_dialogue_L2.mp3",
+      "object_key": "p1/9d6aba1ec148a654/generated/audio/tts/P1/CH05/EV_CH05_RAMP_SWARM_lit_dialogue_L2.mp3",
+      "bytes": 57984,
+      "sha256": "df4465797d9c4a9286bfacca2b9e3c03526a395b0907d4ccd811de02d38ac95a",
+      "mime": "audio/mpeg"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch01_broadcast_corridor_v01_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch01_broadcast_corridor_v01_v02.webp",
+      "bytes": 146734,
+      "sha256": "1ef5dc5afe80973a888d603def01a50032dacd7389a5d9537d7681ecead73e72",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch01_saetgang_entry_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch01_saetgang_entry_v01.webp",
+      "bytes": 64922,
+      "sha256": "ede32472186a15ace8cb01c2c877e306a62f6143bc9c1dcb349c30de1878d645",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch01_security_office_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch01_security_office_v01.webp",
+      "bytes": 83662,
+      "sha256": "3fdaab95245a13c6fa8fa63722489c8ca7ab7d7f352b6ea7238942f1f4d4766c",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch01_service_stair_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch01_service_stair_v01.webp",
+      "bytes": 43560,
+      "sha256": "2abe0fac2312800094bc68270d8c66609a455ba769e1c04092385a90fb7b7466",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch01_sorting_hall_v01_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch01_sorting_hall_v01_v02.webp",
+      "bytes": 123148,
+      "sha256": "56648308645bf032d38e1799360cd1caec3d64d58d9c18331536cf0a9806be02",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch01_yeouido_ash_primary.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch01_yeouido_ash_primary.webp",
+      "bytes": 97070,
+      "sha256": "b472ae68ef7140366e9a48fdc91bfee811952b3335dc46d9791b2fb91a1f2906",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch01_yeouido_ash_primary_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch01_yeouido_ash_primary_step16_v01.webp",
+      "bytes": 192030,
+      "sha256": "d21c0d24202e4c2297f5d5d7564c023fdf2086cad7fadd48b90d448676257679",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch01_yeouido_ash_primary_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch01_yeouido_ash_primary_v01.webp",
+      "bytes": 132702,
+      "sha256": "e65547b935db2bfbfef37f14dc1119d945781c5dac293bd48b5730cc05b98009",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch01_yeouido_ash_primary_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch01_yeouido_ash_primary_v02.webp",
+      "bytes": 110364,
+      "sha256": "47c84c244759b87aad89e1c7173ae2ca5726da102e33704141562ed2377288f9",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch01_yeouido_ash_secondary.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch01_yeouido_ash_secondary.webp",
+      "bytes": 69116,
+      "sha256": "e254631a0fc8436ce5bc50329e7b1224d1c242a3d419a69b919d7667ee4afff6",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch01_yeouido_ash_secondary_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch01_yeouido_ash_secondary_step16_v01.webp",
+      "bytes": 199732,
+      "sha256": "367aab6ec503ab0aff89586cbcf7469f82d64a2712f655a2ffbaab75704f9854",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch01_yeouido_ash_secondary_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch01_yeouido_ash_secondary_v01.webp",
+      "bytes": 206094,
+      "sha256": "96b1282201f68ef582f653f1666efbfbb325114c6c2886ca6287a661a4fa9339",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch01_yeouido_ash_secondary_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch01_yeouido_ash_secondary_v02.webp",
+      "bytes": 101536,
+      "sha256": "fc0a7c8caa7827cc4f1aa0603bdbc9ca1d6bc65e25b59ef326f2d443e326f4f6",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch02_dongjak_culvert_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch02_dongjak_culvert_v01.webp",
+      "bytes": 85916,
+      "sha256": "275181985f77fdded69abfdb1aa73e75f386d5542ce63f2037bab3d17adc4372",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch02_flooded_market_primary.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch02_flooded_market_primary.webp",
+      "bytes": 88766,
+      "sha256": "8305b88bed112619a51b771a8963c4470a7c35fa146d2d84b5783c50542f0dc2",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch02_flooded_market_primary_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch02_flooded_market_primary_step16_v01.webp",
+      "bytes": 237090,
+      "sha256": "c80df1073694405f5e06aeee606be48dca04dd47c990d71c0f6f0e77fe7fe99f",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch02_flooded_market_primary_step16_v01_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch02_flooded_market_primary_step16_v01_v02.webp",
+      "bytes": 105408,
+      "sha256": "cfb808783521be7309b1b8cc65eeb38c036f32e0331f7f31a931e233840496f8",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch02_flooded_market_primary_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch02_flooded_market_primary_v01.webp",
+      "bytes": 194802,
+      "sha256": "eb2b848b061ca9ec7ba058eb08aa4de9d3f4a569343158ec758778c13860c5f3",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch02_flooded_market_secondary.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch02_flooded_market_secondary.webp",
+      "bytes": 95074,
+      "sha256": "20bd0153db28a053173c4a8226c411abb3ac8fa0863dd880c6eb2b8136110702",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch02_flooded_market_secondary_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch02_flooded_market_secondary_step16_v01.webp",
+      "bytes": 342476,
+      "sha256": "f1d60767f9ac7a589811d7485f72309cd489a3f3a53c8a03c2264f5e75b8b86e",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch02_flooded_market_secondary_step16_v01_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch02_flooded_market_secondary_step16_v01_v02.webp",
+      "bytes": 96634,
+      "sha256": "871a3198025fb84fcf975241586bf4f7c169119390df8c2ba1b394ed4000a16e",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch02_flooded_market_secondary_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch02_flooded_market_secondary_v01.webp",
+      "bytes": 178648,
+      "sha256": "70965ae42d4c5fa32f57fc59ccf945b25f9d6f0e61c6c1babc7c3cb0de14a664",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch02_flooded_market_secondary_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch02_flooded_market_secondary_v02.webp",
+      "bytes": 140806,
+      "sha256": "527df27b7936052ecdb418c3a7923b8cd50135d95ba9e35a5e3a03c78b846297",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch02_flooded_market_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch02_flooded_market_v01.webp",
+      "bytes": 67340,
+      "sha256": "fec5f0703cd4a8f58d8b9b9af4e4429c9a8332187b0d4cd7d1dcff5acd856ad4",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch02_flooded_pier_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch02_flooded_pier_v01.webp",
+      "bytes": 42234,
+      "sha256": "533907ccab0f1d284972dec221e3e2f9ff59bab09ef74a749723cf79f94d0b8c",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch02_saetgang_entry_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch02_saetgang_entry_v01.webp",
+      "bytes": 39860,
+      "sha256": "41b3d851fcd01c37a62cc0c5a9c6390ec911899c9739b55a9cd56924056f0c7f",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch02_sluice_control_v01_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch02_sluice_control_v01_v02.webp",
+      "bytes": 126648,
+      "sha256": "0f27c778db445b6f0452bf5d92c1ebe87a27bb4397a8994097b8f101b4949898",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch03_basement_cache_v01_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch03_basement_cache_v01_v02.webp",
+      "bytes": 94062,
+      "sha256": "5f36579d07bc13be1782b9bad634cd6aa6d6880a7440a3025da9b3a7242851da",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch03_jamsil_lobby_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch03_jamsil_lobby_v01.webp",
+      "bytes": 85706,
+      "sha256": "9a0be5b9e4681d1a4550a82460f13c7f494fcdece8f00f6dd9bbe72a0acffe78",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch03_jamsil_vertical_primary.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch03_jamsil_vertical_primary.webp",
+      "bytes": 108320,
+      "sha256": "6c5cac587f84506c0b52cca2d4f53422a329223d920aa2defbabe0ae7f80c27f",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch03_jamsil_vertical_primary_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch03_jamsil_vertical_primary_step16_v01.webp",
+      "bytes": 305506,
+      "sha256": "805e0b8672acf9e0e46cd53dc7334a4e7e2486efb56da36aaf2e0699c17b293d",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch03_jamsil_vertical_primary_step16_v01_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch03_jamsil_vertical_primary_step16_v01_v02.webp",
+      "bytes": 89106,
+      "sha256": "f2b8440c674e4e8439f6aeab7e15597a90bb2089a9a03592dcb90b210e318d30",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch03_jamsil_vertical_primary_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch03_jamsil_vertical_primary_v01.webp",
+      "bytes": 35286,
+      "sha256": "cfcd4d7c864802bc6041302974407e0f035e19889587ec3bb697436be515c6e5",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch03_jamsil_vertical_primary_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch03_jamsil_vertical_primary_v02.webp",
+      "bytes": 104160,
+      "sha256": "798efbff62aadf63a258e9c003bd17728c93d036fa44dd872237ecb91712e44a",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch03_jamsil_vertical_secondary.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch03_jamsil_vertical_secondary.webp",
+      "bytes": 66356,
+      "sha256": "8f582964796b06bafde13f064fb87a8c62cd965617face86fad32afde3fa7dce",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch03_jamsil_vertical_secondary_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch03_jamsil_vertical_secondary_step16_v01.webp",
+      "bytes": 247254,
+      "sha256": "3113ab88db5668520b9488ddb8b9eda1b0a517244efa4a8d00106737138c5102",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch03_jamsil_vertical_secondary_step16_v01_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch03_jamsil_vertical_secondary_step16_v01_v02.webp",
+      "bytes": 101164,
+      "sha256": "9550e5a64dd0e21f1671835148b26b3731567225ee5e637b2c12a858bbefb3fd",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch03_jamsil_vertical_secondary_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch03_jamsil_vertical_secondary_v01.webp",
+      "bytes": 36142,
+      "sha256": "b7f722a4c6d2b5e0afde1bdd608bca3edea4ae92daa928233da1e53e205ef9f2",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch03_jamsil_vertical_secondary_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch03_jamsil_vertical_secondary_v02.webp",
+      "bytes": 144504,
+      "sha256": "d378a637a67a964b1a288c383c3d5010711c9ba2c959352f68281c904184830b",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch03_rooftop_escape_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch03_rooftop_escape_v01.webp",
+      "bytes": 34848,
+      "sha256": "5286b040449bfee2bf974655faf6db02b346d13eda33990237328da481a8def1",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch03_service_stair_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch03_service_stair_v01.webp",
+      "bytes": 52044,
+      "sha256": "18aabca59a521b7c23300d7d94925b92c0e564ded710ff2a370b60ff418ce069",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch03_skybridge_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch03_skybridge_v01.webp",
+      "bytes": 93584,
+      "sha256": "7f2047678978a3da2951130caae56ff8868490d90ac5446a3b2b534472b7f5ad",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch04_cold_storage_v01_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch04_cold_storage_v01_v02.webp",
+      "bytes": 151920,
+      "sha256": "80fdc91dcee92312bdb7e6b4982a2653b4935f5fd24af9705d3d6f1e142e2a27",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch04_cold_warehouse_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch04_cold_warehouse_v01.webp",
+      "bytes": 62218,
+      "sha256": "a56b7d32c52392deae8a8d45e0984bfd1aba86911fb0a2803f8e67fd7645d05d",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch04_logistics_main_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch04_logistics_main_v01.webp",
+      "bytes": 73294,
+      "sha256": "5eb64b1651db407b940460be657fd3ffd9b8e6988510f12969a33e412ec72348",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch04_munjeong_logistics_primary.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch04_munjeong_logistics_primary.webp",
+      "bytes": 103820,
+      "sha256": "ab4f54b7b2a3bacb196c6a2c94bd98ba2339908c6d6737602a546e9757c1d1d9",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch04_munjeong_logistics_primary_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch04_munjeong_logistics_primary_step16_v01.webp",
+      "bytes": 148732,
+      "sha256": "5e8a9191e8735c77bc5fa5a59079cf3aeb3501b25c5621a85c22bd9986a8b628",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch04_munjeong_logistics_primary_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch04_munjeong_logistics_primary_v01.webp",
+      "bytes": 35066,
+      "sha256": "e5f07865384209734bae611b7ba080d547afc4e155f43afa3cf28c97fc60cab6",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch04_munjeong_logistics_secondary.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch04_munjeong_logistics_secondary.webp",
+      "bytes": 44520,
+      "sha256": "e14a56188fdc088669c6c848d174e8df3573e98175b1c1cb1a2f91729480731a",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch04_munjeong_logistics_secondary_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch04_munjeong_logistics_secondary_step16_v01.webp",
+      "bytes": 218466,
+      "sha256": "a367e91f6784e7b2b12a780552dd3a2ae64c3f7fc1f4b6ad9783d6d1a5f5b022",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch04_munjeong_logistics_secondary_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch04_munjeong_logistics_secondary_v01.webp",
+      "bytes": 37182,
+      "sha256": "d846e54d84e2ace2e2d851581f609e5ec072784f5c3c67494585e08b31c3161e",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch04_rail_transfer_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch04_rail_transfer_v01.webp",
+      "bytes": 48218,
+      "sha256": "57795ba2fc8e1dc6ce45c678b4d19955bd1a9fbe7e659915a34a144cbce48c38",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch04_security_office_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch04_security_office_v01.webp",
+      "bytes": 159054,
+      "sha256": "95581772769c4b72dc792214619455499b73502bcb6c5b138b21f48835284d1a",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch04_tancheon_embankment_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch04_tancheon_embankment_v01.webp",
+      "bytes": 68726,
+      "sha256": "e5bd8b2f143327cd362ea64ba7095a3b44d332557d248137c9267c6194e21ebf",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch05_arkp_exit_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch05_arkp_exit_v01.webp",
+      "bytes": 49314,
+      "sha256": "485306dcebe315909f3007242f5091b386893d37420202ab3d9f49ae472081fa",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch05_pangyo_interchange_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch05_pangyo_interchange_v01.webp",
+      "bytes": 45502,
+      "sha256": "773ee0f7ceb1000fc744d00bacbf2e9fe0b0429335b825fca798ddb02d389d5f",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch05_pangyo_lobby_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch05_pangyo_lobby_v01.webp",
+      "bytes": 87682,
+      "sha256": "646618413c2b4cd16371fc78ac792d3d28843264ab55f9ac386eab5bbaefb34c",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch05_pangyo_server_primary.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch05_pangyo_server_primary.webp",
+      "bytes": 87600,
+      "sha256": "1eac5e370d1c29a91b1395502469d0cdf6c09218703c38db1d3d85a442264f4f",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch05_pangyo_server_primary_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch05_pangyo_server_primary_step16_v01.webp",
+      "bytes": 300432,
+      "sha256": "0cb6101e07d8731fccab267453707f09d921137c777a4739a58b53c367321da5",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch05_pangyo_server_primary_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch05_pangyo_server_primary_v01.webp",
+      "bytes": 36620,
+      "sha256": "a49d68b04280832046c34a18739bc96a2748c3da2dee2e7bcd924f864929b722",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch05_pangyo_server_primary_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch05_pangyo_server_primary_v02.webp",
+      "bytes": 123790,
+      "sha256": "63dbc0091104ee7aa40fae5bbc8f43a631e9f0eacaf93ddab3d9ecbfc2d1a90e",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch05_pangyo_server_secondary.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch05_pangyo_server_secondary.webp",
+      "bytes": 54536,
+      "sha256": "5f1922d39dcd973209d633fd366c6949671572db6f8a2e717b2098c63bab4e47",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch05_pangyo_server_secondary_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch05_pangyo_server_secondary_v01.webp",
+      "bytes": 36770,
+      "sha256": "b276b90f81cf2b990a264af56d451bd75aec36704bacbe80e9741ab5b84247fd",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch05_pangyo_server_secondary_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch05_pangyo_server_secondary_v02.webp",
+      "bytes": 118810,
+      "sha256": "bd9d7bcba2d47aa4ebede7c7e6dd5e8bbc6e958f59b1dc4ab75ee9fe2a2c4ac5",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch05_pangyo_skywalk_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch05_pangyo_skywalk_v01.webp",
+      "bytes": 98372,
+      "sha256": "4e1cdf43d2d8e38dcc23db6ccd347fa8e14b172d827f009f420337a6879d6fe0",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/bg_ch05_server_hall_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bg_ch05_server_hall_v01.webp",
+      "bytes": 113244,
+      "sha256": "d9d3a4f06fce694af6533e62ddf6a12cba45af6dc10b19359d7dfefcf1dc569c",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/boss_cheongeum_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/boss_cheongeum_step16_v01.webp",
+      "bytes": 395164,
+      "sha256": "aa24e796aaad59b76dcf7623da1dbab76647c77ea8e7dbfdaf84816b74fb26fb",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/boss_cheongeum_step16_v01_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/boss_cheongeum_step16_v01_v02.webp",
+      "bytes": 192942,
+      "sha256": "1236a765c68a6e4542f8fcbcf4176462333984f9987bd43a47801ed9a4ff8cc8",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/boss_editing_aberration_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/boss_editing_aberration_step16_v01.webp",
+      "bytes": 238718,
+      "sha256": "4ee9b975be9418845796197fbe6980aaafb3fbc4e6e0baf017ae628253a3cf3f",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/boss_glassgarden_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/boss_glassgarden_step16_v01.webp",
+      "bytes": 377074,
+      "sha256": "4792241f705e0e615f8d0d6f32fede547ae4053f5a6c0d12e95f3dd9ed0564ee",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/boss_glassgarden_step16_v01_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/boss_glassgarden_step16_v01_v02.webp",
+      "bytes": 140254,
+      "sha256": "66cb57fbddace47a6687ef17f10b02cc1d3141f9529e0943437b31610d88a20f",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/boss_p1_ch01_editing_room_infected.jpg",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/boss_p1_ch01_editing_room_infected.jpg",
+      "bytes": 135101,
+      "sha256": "d4a876961a62f6ecf74e7340e2a771f5f3fe31503edc1caddaf6592573d8a818",
+      "mime": "image/jpeg"
+    },
+    {
+      "runtime_path": "/generated/images/bust_npc_oh_taesik.png",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/bust_npc_oh_taesik.png",
+      "bytes": 1220581,
+      "sha256": "70af888769566f46c2f1b7e27d582e5100b9f7dfb7585b35b9fc91e115a310b5",
+      "mime": "image/png"
+    },
+    {
+      "runtime_path": "/generated/images/ending_p1_ashen_escape_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/ending_p1_ashen_escape_step16_v01.webp",
+      "bytes": 214154,
+      "sha256": "d2f54b839366cb22de1de79cf7e16b99e8154c107934b1882b89b0113e27ce74",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/ending_p1_controlled_passage_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/ending_p1_controlled_passage_step16_v01.webp",
+      "bytes": 232476,
+      "sha256": "c770203c39bb8d22e29c399dc58a34bd369737fbda811f086e545a866635a3ac",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/ending_p1_mirror_witness_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/ending_p1_mirror_witness_step16_v01.webp",
+      "bytes": 262404,
+      "sha256": "2bc96331ee5621f09f8ad028dcbc1dcd04e9679f23bc263e40d8d4fc3fb2f349",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/ending_p1_signal_keepers_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/ending_p1_signal_keepers_step16_v01.webp",
+      "bytes": 220398,
+      "sha256": "bf572a0745f42b907263b30a519f2d53d77f95ee09ca512ad767e6347609fe7e",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/ending_p1_smuggler_tide_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/ending_p1_smuggler_tide_step16_v01.webp",
+      "bytes": 164604,
+      "sha256": "3f20c63d6e96fbf0e2048f4506ef70bbd4a001aaadf2b8d626d2e7149d5bf0ab",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch01_yeouido_routes_v02-1280w.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch01_yeouido_routes_v02-1280w.webp",
+      "bytes": 157664,
+      "sha256": "050e1568da2a503bd5ce0af8facc9760bc7d2d9d6c969f3be73350ea08f9ce11",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch01_yeouido_routes_v02-480w.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch01_yeouido_routes_v02-480w.webp",
+      "bytes": 30176,
+      "sha256": "00cb5d8e488340edafac6e3070424ed2a861a332ed84cbc3a42312e06f7814b6",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch01_yeouido_routes_v02-768w.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch01_yeouido_routes_v02-768w.webp",
+      "bytes": 70654,
+      "sha256": "2ba15cfa14bc73c9be7e5647c68d082976a70df8463c08dcf16f20313f136212",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch01_yeouido_routes_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch01_yeouido_routes_v02.webp",
+      "bytes": 219506,
+      "sha256": "f5c0896f22231c9fcf4b8f399ffcd6b172644c23e33d352fb555a8467cde4c6b",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch02_flooded_market_routes_v02-1280w.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch02_flooded_market_routes_v02-1280w.webp",
+      "bytes": 203114,
+      "sha256": "9ef96696a2493e2772c06878bc5e5a494e67cefd37a29a0440ce4013da3ce9ad",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch02_flooded_market_routes_v02-480w.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch02_flooded_market_routes_v02-480w.webp",
+      "bytes": 34080,
+      "sha256": "88fef50b0c6229a56d7a3d76541fc6d17915526e2ba55a4147383428319c3355",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch02_flooded_market_routes_v02-768w.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch02_flooded_market_routes_v02-768w.webp",
+      "bytes": 82978,
+      "sha256": "4d74e1f1773f0e57e186b610ac4484f6fa2246443c62143dc4fc4cdde61e9700",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch02_flooded_market_routes_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch02_flooded_market_routes_v02.webp",
+      "bytes": 312678,
+      "sha256": "e2201bbc282ad4e5efe2a696bf815fbbd2c3947e3517bf4f61c6117729684606",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch03_jamsil_vertical_routes_v02-1280w.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch03_jamsil_vertical_routes_v02-1280w.webp",
+      "bytes": 202530,
+      "sha256": "0e5cd0485bbd895b2c610d2f13ffd86d1c5248b4d6ad7b8fa03cc002a7a7cb08",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch03_jamsil_vertical_routes_v02-480w.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch03_jamsil_vertical_routes_v02-480w.webp",
+      "bytes": 40744,
+      "sha256": "bc307cc32e09fd838f4cf6b3ce376ff4c589b9ba6bef7b8c6a10e629900a36e2",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch03_jamsil_vertical_routes_v02-768w.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch03_jamsil_vertical_routes_v02-768w.webp",
+      "bytes": 93796,
+      "sha256": "f9880a4b24dbf1b3247a4a5ff433d02bbdb8e8e0119f7b31846975931d0bad7e",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch03_jamsil_vertical_routes_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch03_jamsil_vertical_routes_v02.webp",
+      "bytes": 285826,
+      "sha256": "20554b2f7c6b7cd16ad57ed21e6e8db8035e3bbf603c8916d8be0e141c55390b",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch04_munjeong_logistics_routes_v02-1280w.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch04_munjeong_logistics_routes_v02-1280w.webp",
+      "bytes": 238148,
+      "sha256": "36c81f11aa72ed9843cf391a57164a766c67bf473fe5210a36e28cdf2f99c3a0",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch04_munjeong_logistics_routes_v02-480w.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch04_munjeong_logistics_routes_v02-480w.webp",
+      "bytes": 45080,
+      "sha256": "d93fe112f63f3a97eefb9cf5e6ea76741b196c7638671328a5e3a78c4cf208ea",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch04_munjeong_logistics_routes_v02-768w.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch04_munjeong_logistics_routes_v02-768w.webp",
+      "bytes": 106764,
+      "sha256": "44524c0f49ed9ab8f1322510e2efe27d0aff29a22a1cbe1deaef8e2de57d3101",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch04_munjeong_logistics_routes_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch04_munjeong_logistics_routes_v02.webp",
+      "bytes": 334884,
+      "sha256": "86db0309695d409ffae922fcdadf85647576c78c5ebfadc160c2293b63d44b19",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch05_pangyo_server_routes_v02-1280w.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch05_pangyo_server_routes_v02-1280w.webp",
+      "bytes": 260124,
+      "sha256": "392ed25330d400c68be5d7ecc9046b723765d89c97775994ba2bd9a017ce35eb",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch05_pangyo_server_routes_v02-480w.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch05_pangyo_server_routes_v02-480w.webp",
+      "bytes": 43882,
+      "sha256": "1949f23425f1f703ae9671e8814cd67c897e6edc75e7252fa1208b36c70c622e",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch05_pangyo_server_routes_v02-768w.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch05_pangyo_server_routes_v02-768w.webp",
+      "bytes": 109094,
+      "sha256": "c894982d632db67fff76171419102c3c0c585d9f43bb980892dc54a0082288d0",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/map_ch05_pangyo_server_routes_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/map_ch05_pangyo_server_routes_v02.webp",
+      "bytes": 378716,
+      "sha256": "0595a59066de0a0e85b69f9f48d2f1de38681b30311e1a3213bd3869edabe90d",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/p1_ch01_abandoned_broadcast_lobby_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/p1_ch01_abandoned_broadcast_lobby_v02.webp",
+      "bytes": 119796,
+      "sha256": "4b502c106cc749d5d61eb990cf7d49c00adf6400c5fe1b11b276521c5c2ea35f",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/p1_ch01_archive_stacks_deep_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/p1_ch01_archive_stacks_deep_v02.webp",
+      "bytes": 147812,
+      "sha256": "dc7a8beebbfb4a38096af540c73c4be0c780e537639edddbc3e7ca44acbf3b09",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/p1_ch01_flooded_archive_room_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/p1_ch01_flooded_archive_room_v02.webp",
+      "bytes": 99620,
+      "sha256": "fa53a4f783280fdce233ef58fcf6690ee8af54403c82c942702478625d7deb52",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/p1_ch01_rooftop_transmitter_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/p1_ch01_rooftop_transmitter_v02.webp",
+      "bytes": 77708,
+      "sha256": "85ff3bb56af9429cbc4d0c8d93fe451a2a7ebe09e22385eead1918bfe7e674bb",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/p1_ch01_yellow_radio_record_warning_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/p1_ch01_yellow_radio_record_warning_step16_v01.webp",
+      "bytes": 168382,
+      "sha256": "ccea08300fc37d5894b4ba48c09d39cb6e103b27b6886829b4fe8be9ab8cd1bd",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/p1_ch02_market_backlane.jpg",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/p1_ch02_market_backlane.jpg",
+      "bytes": 159438,
+      "sha256": "a28d391ff9c159b52fb6551510716afae1ecc574e5d812dedda95d5b83a72c41",
+      "mime": "image/jpeg"
+    },
+    {
+      "runtime_path": "/generated/images/p1_ch03_atrium_upper_gallery.jpg",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/p1_ch03_atrium_upper_gallery.jpg",
+      "bytes": 173237,
+      "sha256": "0d8876739348095c3b8ad5224531ae3e0282c885934aa836d498d1f8bf4a736a",
+      "mime": "image/jpeg"
+    },
+    {
+      "runtime_path": "/generated/images/p1_ch04_sorting_junction.jpg",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/p1_ch04_sorting_junction.jpg",
+      "bytes": 168212,
+      "sha256": "60a87b543f33b69b5ce87f1a65199757e6607cca27d502f089c9bafba9481aa5",
+      "mime": "image/jpeg"
+    },
+    {
+      "runtime_path": "/generated/images/p1_ch05_cold_aisle_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/p1_ch05_cold_aisle_v02.webp",
+      "bytes": 111554,
+      "sha256": "cd91e0612e2937928839e0e99c02783887b6ef6147f74b65a3035cbbaf32e081",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/p1_ch05_isolation_window_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/p1_ch05_isolation_window_v02.webp",
+      "bytes": 126868,
+      "sha256": "9184e46a3393891a1cce9882d3b3e623e2d18db24e42224f453630a7a3bb366f",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/p1_survival_failure_human.jpg",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/p1_survival_failure_human.jpg",
+      "bytes": 125984,
+      "sha256": "c444838a37b8063d6cacba9448b7f95601723a6be4e0db1415c5b86b43151621",
+      "mime": "image/jpeg"
+    },
+    {
+      "runtime_path": "/generated/images/p1_survival_failure_infected.jpg",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/p1_survival_failure_infected.jpg",
+      "bytes": 89651,
+      "sha256": "0d853e3b33195f5604bcae2c331f4b18b6eb0d0133711835bafdc21b6fd5f61e",
+      "mime": "image/jpeg"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_ahn_bogyeong_ch03_anchor_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_ahn_bogyeong_ch03_anchor_step16_v01.webp",
+      "bytes": 132714,
+      "sha256": "755f7c0227cae91ba5d8bd7682ca469d9e39afdcab73da00e62e9fc287617665",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_ahn_bogyeong_ch03_anchor_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_ahn_bogyeong_ch03_anchor_v01.webp",
+      "bytes": 137052,
+      "sha256": "33d57098f317fe1d94e90453f5283522e4fd0d965b72611a689885138b0211a3",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_ahn_bogyeong_ch03_anchor_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_ahn_bogyeong_ch03_anchor_v02.webp",
+      "bytes": 103072,
+      "sha256": "0cef1c59c1b26b1c87c24da12c50efe8f679223a40223c2211dc4796647a0fb0",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_baek_dohyeong_ch02_support_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_baek_dohyeong_ch02_support_v02.webp",
+      "bytes": 110410,
+      "sha256": "de5ac7a542de688d021e0f71a92f8d87ae2eed38df3d7ee58fa3867fb3202fac",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_han_somyeong_ch04_anchor_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_han_somyeong_ch04_anchor_step16_v01.webp",
+      "bytes": 170264,
+      "sha256": "974d6bb04caafb41be260141df0070f5db487908be5cb8b77895e801883d858e",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_han_somyeong_ch04_anchor_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_han_somyeong_ch04_anchor_v01.webp",
+      "bytes": 151768,
+      "sha256": "8b562008f2ce26e97e8af5b153f204605e6ce8830ef94c960b906f5dd764175b",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_han_somyeong_ch04_anchor_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_han_somyeong_ch04_anchor_v02.webp",
+      "bytes": 167094,
+      "sha256": "a68bb0681a05f87c7d024ecba94b85ea653c4106fd4b92398736263976da8506",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_han_yeji_ch01_support_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_han_yeji_ch01_support_v02.webp",
+      "bytes": 94864,
+      "sha256": "51a6ba1a70848af2c29327ac660c39a92b23f69ac881026fa7bfae36206000af",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_jung_noah_ch01_support_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_jung_noah_ch01_support_step16_v01.webp",
+      "bytes": 149280,
+      "sha256": "5055998f11b0ce0bf5eb7397d053d63d5b731a228187bcfe991371c277f5de8a",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_jung_noah_ch01_support_step16_v01_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_jung_noah_ch01_support_step16_v01_v02.webp",
+      "bytes": 146592,
+      "sha256": "65eda9b4c814ffc0bc4792234eb22796d89ffb156cf6e760a23737cf4a516219",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_jung_noah_ch01_support_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_jung_noah_ch01_support_v01.webp",
+      "bytes": 148558,
+      "sha256": "7e96461d2500634df378364ee4a7c85b04371f8722a71ff350a076a7c7066afe",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_jung_noah_ch01_support_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_jung_noah_ch01_support_v02.webp",
+      "bytes": 122624,
+      "sha256": "f1b7d393f84abe4770938a6acd1dcd145d62a8cff1eb5966c1b167fd6768ca62",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_jung_noah_ch02_anchor_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_jung_noah_ch02_anchor_step16_v01.webp",
+      "bytes": 194844,
+      "sha256": "b3236e17c6ffd8bda5629cb7c242b1591a19b3623115398fca656867b8812c84",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_jung_noah_ch02_anchor_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_jung_noah_ch02_anchor_v01.webp",
+      "bytes": 169510,
+      "sha256": "40497476f76fba85dc90a9a7dd466905b6338493894b0b6555fc201b3966d281",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_jung_noah_ch02_anchor_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_jung_noah_ch02_anchor_v02.webp",
+      "bytes": 190838,
+      "sha256": "185ff782e9ee1159ac914379d84f8f03e33d88363bd6a1325a48c5c332472e29",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_kim_ara_ch05_anchor_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_kim_ara_ch05_anchor_step16_v01.webp",
+      "bytes": 153722,
+      "sha256": "b46d29c5e75ffddec271c9dc5e1d2cb385cb6dd90c0606c9bd36d8fe330827c6",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_kim_ara_ch05_anchor_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_kim_ara_ch05_anchor_v01.webp",
+      "bytes": 154090,
+      "sha256": "e7bbf75ebcfaecbdd28f370da6d5a72d30395f3ff55695a731f7c29eaefcd153",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_kim_ara_ch05_anchor_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_kim_ara_ch05_anchor_v02.webp",
+      "bytes": 132514,
+      "sha256": "cdf5486bd66e7c0ab55d83043276e5d8d86cee310779f5b554386742f53b816b",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_ryu_seon_ch03_support_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_ryu_seon_ch03_support_step16_v01.webp",
+      "bytes": 128938,
+      "sha256": "40734388d20b5ccb0aa53bc022478c48e057d38e5d372c2abfad2c73ae3a3eaa",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_ryu_seon_ch03_support_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_ryu_seon_ch03_support_v01.webp",
+      "bytes": 155954,
+      "sha256": "7472071c411fdd52cdad88aba4c5e692c8e87dea4297f055a1a3dd68fc77b5ae",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_ryu_seon_ch03_support_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_ryu_seon_ch03_support_v02.webp",
+      "bytes": 94686,
+      "sha256": "d9c3b5b361e08c1c508f25455ff0f749684859c92ab585b7f26890cc9ed5162e",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_seo_jinseo_ch02_support_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_seo_jinseo_ch02_support_step16_v01.webp",
+      "bytes": 164886,
+      "sha256": "1d3c7810627d26238106594faddf0f47729b49225e06d7d9139057cc748667ff",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_seo_jinseo_ch02_support_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_seo_jinseo_ch02_support_v01.webp",
+      "bytes": 179678,
+      "sha256": "d0d5f7ae236d5d85ae4317354156b941cb8d9adcfbb16022592725a009eb6b3d",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_seo_jinseo_ch02_support_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_seo_jinseo_ch02_support_v02.webp",
+      "bytes": 210702,
+      "sha256": "0b63c3219812c14b2a7938a574c5589634f734400161c03b0a0807e93d2b29cc",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_yoon_haein_ch01_anchor.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_yoon_haein_ch01_anchor.webp",
+      "bytes": 179244,
+      "sha256": "739d93596b300d31449f2e25fea75b427ca121f8cf62e63406e4cc5962f800ab",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_yoon_haein_ch01_anchor_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_yoon_haein_ch01_anchor_v01.webp",
+      "bytes": 152926,
+      "sha256": "a4f9aec824710e999166dc8636e99ed6a03b173c23423329f8cc2ec05b6ca74b",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_yoon_haein_ch04_support.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_yoon_haein_ch04_support.webp",
+      "bytes": 180796,
+      "sha256": "58052a95bbe0fbf0d2bf065752068c84937cb68fd976457c842da41bbdbd2281",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_yoon_haein_ch04_support_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_yoon_haein_ch04_support_step16_v01.webp",
+      "bytes": 159934,
+      "sha256": "3c2aaa7e4cc4328dd9dec1bcefb6d059f88311ccf51ae6ecc1bacd2349c2a561",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_yoon_haein_ch04_support_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_yoon_haein_ch04_support_v01.webp",
+      "bytes": 161720,
+      "sha256": "097ecd678f739053f1f6a9f5269068662d28082fb7893a9ed55090b5f9a61c22",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_yoon_haein_ch05_support.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_yoon_haein_ch05_support.webp",
+      "bytes": 221542,
+      "sha256": "bc357b1218a3367e034def152a23600a3cd6a1ee87a1aefac687e3f27809b47b",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_yoon_haein_ch05_support_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_yoon_haein_ch05_support_step16_v01.webp",
+      "bytes": 171478,
+      "sha256": "333dc797503caee162d8db63d290f21997bb6724e51cbd7b5e0f6841fda0c19f",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/portrait_npc_yoon_haein_ch05_support_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/portrait_npc_yoon_haein_ch05_support_v01.webp",
+      "bytes": 186304,
+      "sha256": "8beb5333e597047c7f562beb3995b99d24f61fe0d4108e6d95d86363d505b7ad",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/poster_ch01_yeouido_ash.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/poster_ch01_yeouido_ash.webp",
+      "bytes": 210510,
+      "sha256": "857e6c31a0a03c1aec4d2d2f5b5a6b0b858acb1b5994d9d75a95bde149c33203",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/poster_ch02_flooded_market.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/poster_ch02_flooded_market.webp",
+      "bytes": 147602,
+      "sha256": "7ff01581ef329545a746546b08e9eca455aa0913eca960c8918c87a2bd93314c",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/poster_ch03_jamsil_vertical.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/poster_ch03_jamsil_vertical.webp",
+      "bytes": 217978,
+      "sha256": "f7d7b907504a9d940f07e362745b6f3d3e2558a271c98245cbdacebfe507827c",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/poster_ch04_munjeong_logistics.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/poster_ch04_munjeong_logistics.webp",
+      "bytes": 130216,
+      "sha256": "f64a79adfc1c39c3939568c3efe02ce31f3a85d6d0c4ad41a7ca3a2aac7b443d",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/poster_ch04_munjeong_logistics_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/poster_ch04_munjeong_logistics_v02.webp",
+      "bytes": 224426,
+      "sha256": "2839122a03ea84d753b342d92fd70b0df5e28fa82979bc637b5549ae5ae3ebe2",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/poster_ch05_pangyo_server.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/poster_ch05_pangyo_server.webp",
+      "bytes": 168478,
+      "sha256": "ddc0b14f336db038aa094f91b5e9075eeed4e86b94e2e50e9338768f8a9716b0",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/poster_ch05_pangyo_server_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/poster_ch05_pangyo_server_v01.webp",
+      "bytes": 203714,
+      "sha256": "4ba280ba24daa0df49d03bc8a359329710f672735e6ce094aa88d85cc90513da",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/poster_ch05_pangyo_server_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/poster_ch05_pangyo_server_v02.webp",
+      "bytes": 167198,
+      "sha256": "dc31b8b32b717b757b210834b6955b9a28a614c81bd7bce5f931fd6485d3485f",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/result_p1_ch01_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/result_p1_ch01_step16_v01.webp",
+      "bytes": 251132,
+      "sha256": "3fc065c6780ab2870a66a68812f9a0ee008c0883508f37dc22b2bc78ddf0d5b9",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/result_p1_ch02_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/result_p1_ch02_step16_v01.webp",
+      "bytes": 281942,
+      "sha256": "ad94d7da9b0073de1fdc3c14c2eb7dd0f032969ab7c6baff004ac5427b75817f",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/result_p1_ch03_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/result_p1_ch03_step16_v01.webp",
+      "bytes": 375414,
+      "sha256": "93a142848e0285ce498ecf3f483ec6914f2828c997d24f816c17ccdfc6c679d5",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/result_p1_ch04_step16_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/result_p1_ch04_step16_v01.webp",
+      "bytes": 242422,
+      "sha256": "f175cc2513e22197945fd8cacf43111642a218109f0e71f7de925fdbb2f8030e",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/teaser_ch01_entry.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/teaser_ch01_entry.webp",
+      "bytes": 72708,
+      "sha256": "bbe12bc8ce7c4b4ed40ede9b9d7c593f0a853cc0d8d808e90b420cdcbc23a6de",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/teaser_ch01_preclimax.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/teaser_ch01_preclimax.webp",
+      "bytes": 75282,
+      "sha256": "3f50d401a5ea022735b04bc653dbf5736372d728585fc524d4a66546b7a95d73",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/teaser_ch01_pressure.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/teaser_ch01_pressure.webp",
+      "bytes": 92588,
+      "sha256": "8df4073e00d6fdd8f98faf63cb4abe70282bfa07f8d05bd529f75ab16e0048e8",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/teaser_ch02_entry.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/teaser_ch02_entry.webp",
+      "bytes": 74852,
+      "sha256": "c5a0837cdf42cd247587de9604c4c53afd1e5f262066bb3b325957a373b8d035",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/teaser_ch02_preclimax.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/teaser_ch02_preclimax.webp",
+      "bytes": 66644,
+      "sha256": "15f57e1d5ea062099b254aff50115a8547eec8634b066da43ea28d1ef05232b2",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/teaser_ch03_entry.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/teaser_ch03_entry.webp",
+      "bytes": 138702,
+      "sha256": "9e239e36722e46eb41d90f39f3c21557f3d487a827f804fd275d57c752e99859",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/teaser_ch03_preclimax.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/teaser_ch03_preclimax.webp",
+      "bytes": 127082,
+      "sha256": "3d2ea5bef008890bb444aa0773990e41198731c2ffeaf2d434df6eb02cf237ea",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/teaser_ch04_entry.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/teaser_ch04_entry.webp",
+      "bytes": 115578,
+      "sha256": "a05a45c8179c46083e29ac60e5666c6713d82232df04887a60f33d142e9229ca",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/teaser_ch04_preclimax.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/teaser_ch04_preclimax.webp",
+      "bytes": 137990,
+      "sha256": "738a6f2153af2f2cda598676a04b77045f07fd646c61a961b6d2963dac8564c2",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/teaser_ch05_entry.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/teaser_ch05_entry.webp",
+      "bytes": 155378,
+      "sha256": "a617d69f3eef8e330e483e571c1d663cea66d70493f514628f2bc9ecdadef3aa",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/teaser_ch05_preclimax.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/teaser_ch05_preclimax.webp",
+      "bytes": 122424,
+      "sha256": "b8fd42da7bb7fca7778ee62dd0b48c045126965c81358002278f3af71347eb91",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/threat_mirror_core_lines_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/threat_mirror_core_lines_v01.webp",
+      "bytes": 179962,
+      "sha256": "ff000ddd716429f935028c3c9e07680cf4ea8a6e34e85d94a5437133dcf74c77",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/threat_mirror_core_lines_v02.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/threat_mirror_core_lines_v02.webp",
+      "bytes": 165410,
+      "sha256": "e17294294197ed9d4d63af08a9ab06526ca8e7f7da411d1d4c75d82383741f83",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/threat_p1_ch01_broadcast_hall_infected.png",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/threat_p1_ch01_broadcast_hall_infected.png",
+      "bytes": 1560825,
+      "sha256": "6a2f784014136f49f7543533006b375d4d39d68cc3bc4969e02197304d240ddf",
+      "mime": "image/png"
+    },
+    {
+      "runtime_path": "/generated/images/threat_picker_prime.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/threat_picker_prime.webp",
+      "bytes": 165222,
+      "sha256": "825c8f78b43d7bb2ad0039d10328e8b7815287084f9ae63c71fceab20ea6fafc",
+      "mime": "image/webp"
+    },
+    {
+      "runtime_path": "/generated/images/threat_picker_prime_v01.webp",
+      "object_key": "p1/9d6aba1ec148a654/generated/images/threat_picker_prime_v01.webp",
+      "bytes": 145330,
+      "sha256": "13c004470aa2b9d34bf790264841b46df2cba9ae11185a78d5a9cd6be9a84080",
+      "mime": "image/webp"
+    }
+  ]
+}

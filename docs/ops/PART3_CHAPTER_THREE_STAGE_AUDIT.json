@@ -1,0 +1,417 @@
+{
+  "schema": "donggrol.part3.chapter_three_stage_audit.v1",
+  "generated_at": "2026-09-04T08:07:58.547Z",
+  "approval_ref": "APR-026",
+  "task_id": "T-114-preflight-review",
+  "pass": false,
+  "status": "part3_three_stage_preflight_failed",
+  "t114_complete": false,
+  "content_mutation_performed": false,
+  "package_mutation_performed": false,
+  "chapter_order": [
+    "CH11",
+    "CH12",
+    "CH13",
+    "CH14",
+    "CH15"
+  ],
+  "stage_contract": [
+    "Hook",
+    "Decision",
+    "Payoff"
+  ],
+  "stages": [
+    {
+      "chapter_id": "CH11",
+      "stage": "Hook",
+      "event_ids": [
+        "EV_CH11_ENTRY"
+      ],
+      "pass": false,
+      "detail": "The overwrite deadline, three-cell power budget, and inherited/standalone entry frame the investigation."
+    },
+    {
+      "chapter_id": "CH11",
+      "stage": "Decision",
+      "event_ids": [
+        "EV_CH11_ROUTE",
+        "EV_CH11_APPROACH",
+        "EV_CH11_ANCHOR"
+      ],
+      "pass": false,
+      "detail": "Three routes preserve cross-check, publish-deleted, and protect-witness investigation grammar with distinct callbacks."
+    },
+    {
+      "chapter_id": "CH11",
+      "stage": "Payoff",
+      "event_ids": [
+        "EV_CH11_RESULT_AUDIT",
+        "EV_CH11_RESULT_EVIDENCE",
+        "EV_CH11_RESULT_RESERVE",
+        "EV_CH15_ENTRY"
+      ],
+      "pass": true,
+      "detail": "Each investigation route closes distinctly and its accumulated state is recalled by CH15."
+    },
+    {
+      "chapter_id": "CH12",
+      "stage": "Hook",
+      "event_ids": [
+        "EV_CH12_ENTRY",
+        "EV_CH12_APPROACH"
+      ],
+      "pass": true,
+      "detail": "Queue pressure starts at three and exposes the gap between weighted scores and raw scores."
+    },
+    {
+      "chapter_id": "CH12",
+      "stage": "Decision",
+      "event_ids": [
+        "EV_CH12_APPROACH",
+        "EV_CH12_ACTION_A"
+      ],
+      "pass": true,
+      "detail": "Fast weighted processing and raw-score disclosure create opposite queue, power, evidence, and sacrifice costs."
+    },
+    {
+      "chapter_id": "CH12",
+      "stage": "Payoff",
+      "event_ids": [
+        "EV_CH12_BOSS",
+        "EV_CH13_ENTRY"
+      ],
+      "pass": true,
+      "detail": "Bias is exposed or carried, and the remaining queue directly limits CH13 evidence preservation."
+    },
+    {
+      "chapter_id": "CH13",
+      "stage": "Hook",
+      "event_ids": [
+        "EV_CH13_ENTRY"
+      ],
+      "pass": true,
+      "detail": "CH12 queue pressure enters a two-action thaw clock with visible contamination."
+    },
+    {
+      "chapter_id": "CH13",
+      "stage": "Decision",
+      "event_ids": [
+        "EV_CH13_APPROACH",
+        "EV_CH13_ACTION_A",
+        "EV_CH13_ACTION_B"
+      ],
+      "pass": true,
+      "detail": "Evidence lock and survivor rescue are mutually exclusive commitments with temperature limits and fallback costs."
+    },
+    {
+      "chapter_id": "CH13",
+      "stage": "Payoff",
+      "event_ids": [
+        "EV_CH13_BOSS",
+        "EV_CH15_ENTRY",
+        "P3_END_COLD_MERCY"
+      ],
+      "pass": true,
+      "detail": "Archive preservation or abandonment is recorded and medical rescue state reaches the cumulative ending matrix."
+    },
+    {
+      "chapter_id": "CH14",
+      "stage": "Hook",
+      "event_ids": [
+        "EV_CH14_ENTRY",
+        "EV_CH14_APPROACH"
+      ],
+      "pass": true,
+      "detail": "The chained grid names clinic, archive, and relay circuits while only two can remain powered."
+    },
+    {
+      "chapter_id": "CH14",
+      "stage": "Decision",
+      "event_ids": [
+        "EV_CH14_APPROACH",
+        "EV_CH14_ACTION_A",
+        "EV_CH14_ACTION_B"
+      ],
+      "pass": true,
+      "detail": "Powered and manual paths trade power margin against visible, named sacrifice."
+    },
+    {
+      "chapter_id": "CH14",
+      "stage": "Payoff",
+      "event_ids": [
+        "EV_CH14_BOSS",
+        "EV_CH14_RESULT_AUDIT",
+        "EV_CH14_RESULT_EVIDENCE",
+        "EV_CH14_RESULT_RESERVE",
+        "EV_CH15_ENTRY"
+      ],
+      "pass": false,
+      "detail": "Empty chairs, dark rooms, and named residual people are carried into CH15 rather than reduced to a number."
+    },
+    {
+      "chapter_id": "CH15",
+      "stage": "Hook",
+      "event_ids": [
+        "EV_CH15_ENTRY"
+      ],
+      "pass": true,
+      "detail": "CH11 investigation, CH12 queue, CH13 thaw, and CH14 blackout state are presented on one sealed handoff."
+    },
+    {
+      "chapter_id": "CH15",
+      "stage": "Decision",
+      "event_ids": [
+        "EV_CH15_APPROACH",
+        "EV_CH15_ANCHOR",
+        "EV_CH15_BOSS"
+      ],
+      "pass": true,
+      "detail": "Evidence, power, medical reserve, route access, and sacrifice gate three cumulative verdict paths."
+    },
+    {
+      "chapter_id": "CH15",
+      "stage": "Payoff",
+      "event_ids": [
+        "EV_CH15_RESULT_AUDIT",
+        "EV_CH15_RESULT_EVIDENCE",
+        "EV_CH15_RESULT_RESERVE",
+        "ending_matrix",
+        "P3 media contract"
+      ],
+      "pass": false,
+      "detail": "Five preserved endings close the chapter while 11 unique Voice and five unique BGM contracts remain technical-only."
+    }
+  ],
+  "checks": [
+    {
+      "id": "P3-3STAGE-001",
+      "pass": false,
+      "detail": "chapter stage rows 11/15"
+    },
+    {
+      "id": "P3-3STAGE-002",
+      "pass": false,
+      "detail": "CH11 byte-frozen investigation grammar preserves hook, three investigation callbacks, anchor commitment, and route payoff"
+    },
+    {
+      "id": "P3-3STAGE-003",
+      "pass": true,
+      "detail": "CH12 queue pressure and weighted/raw score manipulation are stateful and carry into CH13"
+    },
+    {
+      "id": "P3-3STAGE-004",
+      "pass": true,
+      "detail": "CH13 thaw/temperature limits enforce irreversible evidence-versus-rescue outcomes"
+    },
+    {
+      "id": "P3-3STAGE-005",
+      "pass": false,
+      "detail": "CH14 chained power routing exposes visible sacrifice costs and carries them into CH15"
+    },
+    {
+      "id": "P3-3STAGE-006",
+      "pass": false,
+      "detail": "CH15 consumes CH11-CH14 state across five preserved endings: P3_END_CERTIFIED_PASSAGE, P3_END_PUBLIC_BREACH, P3_END_COLD_MERCY, P3_END_SEALED_RELAY, P3_END_SACRIFICE_CORRIDOR"
+    },
+    {
+      "id": "P3-3STAGE-007",
+      "pass": false,
+      "detail": "P3 media contract has Voice 11/11, BGM 5/5, SFX 4/4 with unique paths and all human/release states pending"
+    },
+    {
+      "id": "P3-3STAGE-008",
+      "pass": false,
+      "detail": "source bytes, ID/order hashes, gameplay hashes, runtime export parity, and runtime gameplay hashes remain frozen"
+    },
+    {
+      "id": "P3-3STAGE-009",
+      "pass": true,
+      "detail": "P3 Wave12, investigation, identity, and audio-production inputs pass; runtime-audio structural checks pass while missing generated files remain an explicit pending gate"
+    },
+    {
+      "id": "P3-3STAGE-010",
+      "pass": true,
+      "detail": "human/listening/device/950/release remain false/pending; release score=0; seal=draft"
+    },
+    {
+      "id": "P3-3STAGE-011",
+      "pass": true,
+      "detail": "audit is read-only against content/package inputs and does not claim T-114 completion"
+    }
+  ],
+  "metrics": {
+    "ending_ids": [
+      "P3_END_CERTIFIED_PASSAGE",
+      "P3_END_PUBLIC_BREACH",
+      "P3_END_COLD_MERCY",
+      "P3_END_SEALED_RELAY",
+      "P3_END_SACRIFICE_CORRIDOR"
+    ],
+    "ending_priorities": [
+      90,
+      88,
+      86,
+      92,
+      89
+    ],
+    "media": {
+      "pass": false,
+      "voice_count": 11,
+      "voice_chapter_counts": {
+        "CH11": 3,
+        "CH12": 2,
+        "CH13": 1,
+        "CH14": 2,
+        "CH15": 3
+      },
+      "bgm_count": 5,
+      "sfx_count": 4,
+      "ch15_voice_events": [
+        "EV_CH15_ENTRY",
+        "EV_CH15_BOSS",
+        "EV_CH15_RESULT"
+      ],
+      "ch15_bgm_asset": "bgm_p3_sealed_relay_climax",
+      "unique_voice_paths": 11,
+      "unique_bgm_paths": 5,
+      "runtime_alignment": true,
+      "pending_boundary": true,
+      "manifest_counts": true
+    },
+    "invariants": {
+      "pass": false,
+      "source_file_sha256": {
+        "CH11": "fa4ce02350a0ac4b589c4f405be02013c9dbd613213e66dd7943b48385b0a0df",
+        "CH12": "0698f1dfc9866ea6bb19fc94d02f64a56df959bf08a4e2e95fce4fbab76776f6",
+        "CH13": "67d63cbf773253a73026aa48fed778ba0798c3b7a77ad047ea37b1f415cc9952",
+        "CH14": "c15821aa843efeaf25359df0ffb0b62c514b51d84be0509b51feef5dfa600168",
+        "CH15": "fbb3ae50ae9b70eb9cb5056bcdf11767c6a510be8a1b4eb9fc29e9624ae21b52"
+      },
+      "canonical_source_sha256": {
+        "CH11": "b339781ebe42ce35d28b0700fa48bf0ebbf38fef88b568b80d75cae3e7cc6266",
+        "CH12": "ad34259a882ff5b2288a6f8ddf8a4fcf938d7f6541b696e1e9526a3521d4188f",
+        "CH13": "6881c1dde0d10e8f63857d8ee69603245ba10149af53c895b0307e1b20e79024",
+        "CH14": "e8a38917c449fc5ab74967aca025bfa336d0cdfca638ce3c78df749b88a48877",
+        "CH15": "0b4a959566928b0c160b204c7a9fd85a1db6de26fca5c578b2a1a6d9eec7d6aa"
+      },
+      "identity_sha256": {
+        "CH11": "97fc64d8291879ae6b1f2458fad8421092326e93e98bd5ad31a434fd5b6065eb",
+        "CH12": "3cfeaa89b00ee71d63e7f8049b5bd2bf7b2a9baa619b58e72d343f1bc1d89568",
+        "CH13": "c4caf05f941f7cc0424afe09f247bb51c87fc81b6f72d1706c70b559e0dfc4a9",
+        "CH14": "45c19fad3c411c9c83de94649027d04cbb9f25847a3cfd867e0b69bc8332bcd3",
+        "CH15": "29c2ddf6ff66d74dd6feffc212dba69c025d9a457b2b127b199650ef7421e52f"
+      },
+      "gameplay_sha256": {
+        "CH11": "c37f7d280f6d3d7a93508102ec8411707010dda063167e38c5214efeffc80ff7",
+        "CH12": "75c5dca86a6e7f12b273573b247cbe7f78430fbf225046b13dced0567b8dc20b",
+        "CH13": "f13f3cf2b7cb24e87ce27a0c6e3593e0637def0bdc6ce67d4665f10647b13588",
+        "CH14": "22914ad4f428c7455ecf978feb05e37266c17abfe9a8d55e4a216f47fe9dd128",
+        "CH15": "3dbf37c05d2f02221de0b19604ebe4d67a6a43887933b88129cc0e535cc57e8f"
+      },
+      "runtime_gameplay_sha256": {
+        "CH11": "c37f7d280f6d3d7a93508102ec8411707010dda063167e38c5214efeffc80ff7",
+        "CH12": "75c5dca86a6e7f12b273573b247cbe7f78430fbf225046b13dced0567b8dc20b",
+        "CH13": "f13f3cf2b7cb24e87ce27a0c6e3593e0637def0bdc6ce67d4665f10647b13588",
+        "CH14": "22914ad4f428c7455ecf978feb05e37266c17abfe9a8d55e4a216f47fe9dd128",
+        "CH15": "3dbf37c05d2f02221de0b19604ebe4d67a6a43887933b88129cc0e535cc57e8f"
+      },
+      "frozen_closeout_hashes_match": true,
+      "source_file_hashes_match": false,
+      "canonical_source_hashes_match": false,
+      "identity_hashes_match": false,
+      "gameplay_hashes_match": false,
+      "runtime_parity": true,
+      "runtime_gameplay_hashes_match": false
+    },
+    "release_evidence_score": 0,
+    "items_48_plus": 0,
+    "seal_state": "draft"
+  },
+  "evidence_boundary": {
+    "human_immersion_proven": false,
+    "human_listening_proven": false,
+    "voice_casting_proven": false,
+    "physical_device_proven": false,
+    "score_950_proven": false,
+    "release_go_allowed": false,
+    "reason": "automatic preflight cannot create human, listening, casting, device, 950, or release proof"
+  },
+  "negative_mutations": [
+    {
+      "id": "ch11_investigation_grammar",
+      "expected_check": "P3-3STAGE-002",
+      "caught": true
+    },
+    {
+      "id": "ch12_queue_score_manipulation",
+      "expected_check": "P3-3STAGE-003",
+      "caught": true
+    },
+    {
+      "id": "ch13_irreversible_choice",
+      "expected_check": "P3-3STAGE-004",
+      "caught": true
+    },
+    {
+      "id": "ch14_visible_sacrifice",
+      "expected_check": "P3-3STAGE-005",
+      "caught": true
+    },
+    {
+      "id": "ch15_cumulative_payoff",
+      "expected_check": "P3-3STAGE-006",
+      "caught": true
+    },
+    {
+      "id": "ch15_ending_order",
+      "expected_check": "P3-3STAGE-006",
+      "caught": true
+    },
+    {
+      "id": "p3_media_uniqueness",
+      "expected_check": "P3-3STAGE-007",
+      "caught": true
+    },
+    {
+      "id": "gameplay_hash_drift",
+      "expected_check": "P3-3STAGE-008",
+      "caught": true
+    },
+    {
+      "id": "runtime_export_drift",
+      "expected_check": "P3-3STAGE-008",
+      "caught": true
+    },
+    {
+      "id": "dependency_audit_drift",
+      "expected_check": "P3-3STAGE-009",
+      "caught": true
+    },
+    {
+      "id": "audio_pending_false_pass",
+      "expected_check": "P3-3STAGE-009",
+      "caught": true
+    },
+    {
+      "id": "false_release_proof",
+      "expected_check": "P3-3STAGE-010",
+      "caught": true
+    }
+  ],
+  "source_hashes": {
+    "private/content/data/chapters/ch11.json": "fa4ce02350a0ac4b589c4f405be02013c9dbd613213e66dd7943b48385b0a0df",
+    "private/content/data/chapters/ch12.json": "0698f1dfc9866ea6bb19fc94d02f64a56df959bf08a4e2e95fce4fbab76776f6",
+    "private/content/data/chapters/ch13.json": "67d63cbf773253a73026aa48fed778ba0798c3b7a77ad047ea37b1f415cc9952",
+    "private/content/data/chapters/ch14.json": "c15821aa843efeaf25359df0ffb0b62c514b51d84be0509b51feef5dfa600168",
+    "private/content/data/chapters/ch15.json": "fbb3ae50ae9b70eb9cb5056bcdf11767c6a510be8a1b4eb9fc29e9624ae21b52",
+    "docs/ops/PART3_WAVE12_CLOSEOUT_AUDIT.json": "0dc668d77561918cdbcda01560f6c85b7e653d84ab7800d9af8555d58b5ac753",
+    "docs/ops/PART3_FIRST_TEN_MINUTE_INVESTIGATION_AUDIT.json": "dfdf9a7ba2732eb1e45751124adfb855502d5a48149bb0300d524c852a99de16",
+    "docs/ops/PART3_GAME_IDENTITY_AUDIT.json": "cd4d33cd4c767821b22715523155e28e7651a56f67ae91a452a76b25565b2633",
+    "docs/ops/PART2_4_AUDIO_PRODUCTION_PACK_AUDIT.json": "28fe54b013294750385a9c8269e2d3ff51580b3237935611fac3ddc603b8354e",
+    "docs/ops/PART2_4_AUDIO_RUNTIME_AUDIT.json": "8c1c16c6cd890bc512fb6f1074ffe65a6d252d9d20971f246967babe65f14e6d",
+    "public/runtime-content/voice-profiles.json": "8a5572e3b151ec16eb6817623c0ea2171044b13e8f3ca2649ea6548b8304e094",
+    "public/runtime-content/music-making.json": "22e430c416d2940ac548d29183b71364a4c234b62c121839ca484fe87c4d1efa",
+    "public/runtime-content/part2-4-audio-manifest.json": "c7d15a22edb4d071176a2715f7ee450be65134a36b9bc75bc10e1fafb3b775c2",
+    "public/runtime-content/game-content-pack.json": "f6147dff365898f5c5094296947f7d2ff07aadb7cecad6a82f3a6d1c3829f757"
+  }
+}

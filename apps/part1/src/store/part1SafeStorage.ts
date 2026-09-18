@@ -1,0 +1,114 @@
+import type { StateStorage } from "zustand/middleware";
+
+export type Part1SaveStateDetail = {
+  status: "ready" | "degraded" | "restored";
+  code: "saved" | "quota" | "access-denied" | "malformed" | "unsupported-schema" | "readback" | "removed" | "other-tab";
+  message: string;
+};
+
+const CURRENT_VERSION = 8;
+let currentState: Part1SaveStateDetail = { status: "ready", code: "saved", message: "진행 기록이 기기에 저장되었습니다." };
+
+function emit(detail: Part1SaveStateDetail): void {
+  currentState = detail;
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent<Part1SaveStateDetail>("part1-save-state", { detail }));
+}
+
+export function getPart1SaveState(): Part1SaveStateDetail {
+  return currentState;
+}
+
+// Two tabs on one record used to overwrite each other: the older tab's next click wrote its whole stale state back.
+// Once another tab has saved, this tab stops writing until it reloads the newer record.
+let staleBecauseOfOtherTab = false;
+export function markPart1SaveOwnedByOtherTab(): void {
+  staleBecauseOfOtherTab = true;
+  emit({ status: "degraded", code: "other-tab", message: "다른 창에서 이 기록이 더 진행됐습니다. 이 창은 덮어쓰지 않도록 저장을 멈췄습니다." });
+}
+
+export function removePart1PersistedState(storage: Storage, name: string): boolean {
+  const backupKey = `${name}:last-valid`;
+  try {
+    // Delete the recovery copy first. If that fails, the active save remains the
+    // truthful authority and a deliberate reset must not continue.
+    storage.removeItem(backupKey);
+    if (storage.getItem(backupKey) !== null) throw Object.assign(new Error("part1_backup_remove_readback_mismatch"), { name: "ReadbackError" });
+    storage.removeItem(name);
+    if (storage.getItem(name) !== null || storage.getItem(backupKey) !== null) {
+      throw Object.assign(new Error("part1_save_remove_readback_mismatch"), { name: "ReadbackError" });
+    }
+    emit({ status: "ready", code: "removed", message: "기기 진행 기록과 복구 기록을 초기화했습니다." });
+    return true;
+  } catch (error) {
+    emit(failure(error, "readback"));
+    return false;
+  }
+}
+
+function envelope(raw: string | null): { valid: boolean; unsupported: boolean } {
+  if (raw === null) return { valid: false, unsupported: false };
+  try {
+    const value = JSON.parse(raw) as { state?: unknown; version?: unknown };
+    const version = Number(value?.version);
+    const objectState = Boolean(value?.state) && typeof value.state === "object" && !Array.isArray(value.state);
+    return { valid: objectState && Number.isSafeInteger(version) && version >= 0 && version <= CURRENT_VERSION, unsupported: Number.isSafeInteger(version) && version > CURRENT_VERSION };
+  } catch {
+    return { valid: false, unsupported: false };
+  }
+}
+
+function failure(error: unknown, fallback: Part1SaveStateDetail["code"]): Part1SaveStateDetail {
+  const name = error instanceof Error ? error.name : "";
+  const code = name === "QuotaExceededError" ? "quota" : name === "SecurityError" || name === "NotAllowedError" ? "access-denied" : fallback;
+  return {
+    status: "degraded",
+    code,
+    message: code === "quota"
+      ? "기기 저장 공간이 부족해 현재 진행을 저장하지 못했습니다."
+      : code === "access-denied"
+        ? "기기 저장 권한이 없어 현재 진행을 저장하지 못했습니다."
+        : "진행 기록 저장을 확인하지 못했습니다. 앱을 닫기 전에 다시 시도해 주세요.",
+  };
+}
+
+export function createPart1SafeStateStorage(storage: Storage): StateStorage {
+  return {
+    getItem(name) {
+      const backupKey = `${name}:last-valid`;
+      try {
+        const active = storage.getItem(name);
+        const activeEnvelope = envelope(active);
+        if (active === null || activeEnvelope.valid) return active;
+        const backup = storage.getItem(backupKey);
+        if (envelope(backup).valid) {
+          emit({ status: "restored", code: activeEnvelope.unsupported ? "unsupported-schema" : "malformed", message: "손상되거나 지원하지 않는 기록 대신 마지막 정상 기록을 복구했습니다." });
+          return backup;
+        }
+        // Keep the unreadable record before the new run's first write replaces it (the message used to promise this).
+        try { if (active !== null && storage.getItem(`${name}:quarantine`) === null) storage.setItem(`${name}:quarantine`, active); } catch { /* storage full: nothing more we can keep */ }
+        emit({ status: "degraded", code: activeEnvelope.unsupported ? "unsupported-schema" : "malformed", message: "저장 기록을 읽지 못해 새 진행으로 열었습니다. 기존 기록은 따로 보관했습니다." });
+        return null;
+      } catch (error) {
+        emit(failure(error, "malformed"));
+        return null;
+      }
+    },
+    setItem(name, value) {
+      const backupKey = `${name}:last-valid`;
+      if (staleBecauseOfOtherTab) return;
+      try {
+        const previous = storage.getItem(name);
+        if (envelope(previous).valid) storage.setItem(backupKey, previous!);
+        else if (previous !== null && storage.getItem(`${name}:quarantine`) === null) storage.setItem(`${name}:quarantine`, previous);
+        storage.setItem(name, value);
+        if (storage.getItem(name) !== value) throw Object.assign(new Error("part1_save_readback_mismatch"), { name: "ReadbackError" });
+        emit({ status: "ready", code: "saved", message: "진행 기록이 기기에 저장되었습니다." });
+      } catch (error) {
+        emit(failure(error, "readback"));
+      }
+    },
+    removeItem(name) {
+      removePart1PersistedState(storage, name);
+    },
+  };
+}

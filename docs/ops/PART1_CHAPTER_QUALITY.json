@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.part1_chapter_quality.v1",
-  "generated_at": "2026-08-09T22:28:33.427Z",
+  "generated_at": "2026-09-18T13:23:59.713Z",
   "method": "agent playthrough on 2026-08-08 plus static measurement; each lens is 10 points, 50 per chapter",
   "lenses": {
     "prose": "제목 메아리와 3회를 넘는 문장 반복",
@@ -13,18 +13,45 @@
     {
       "chapter": "CH01",
       "title": "잿빛 개장",
-      "events": 99,
-      "outcomes": 61,
-      "choices": 138,
+      "events": 109,
+      "outcomes": 63,
+      "choices": 150,
       "art_keys": 14,
+      "speakers": 4,
+      "defects": {
+        "title_echo": 2,
+        "third_person_in_dialogue": 0,
+        "foreign_speaker": 0,
+        "outcome_repeats_action": 4,
+        "duplicate_line_types": 16,
+        "worst_line_repeat": 2,
+        "excess_repeats_over_3": 0,
+        "choiceless_events": 0
+      },
+      "score": {
+        "prose": 9.3,
+        "voice": 10,
+        "agency": 9.2,
+        "art": 10,
+        "density": 7.8,
+        "total": 46.3
+      }
+    },
+    {
+      "chapter": "CH02",
+      "title": "검은 수로",
+      "events": 94,
+      "outcomes": 48,
+      "choices": 127,
+      "art_keys": 12,
       "speakers": 4,
       "defects": {
         "title_echo": 0,
         "third_person_in_dialogue": 0,
         "foreign_speaker": 0,
         "outcome_repeats_action": 0,
-        "duplicate_line_types": 21,
-        "worst_line_repeat": 3,
+        "duplicate_line_types": 26,
+        "worst_line_repeat": 2,
         "excess_repeats_over_3": 0,
         "choiceless_events": 0
       },
@@ -33,70 +60,43 @@
         "voice": 10,
         "agency": 10,
         "art": 10,
-        "density": 8.1,
-        "total": 48.1
-      }
-    },
-    {
-      "chapter": "CH02",
-      "title": "검은 수로",
-      "events": 81,
-      "outcomes": 48,
-      "choices": 112,
-      "art_keys": 12,
-      "speakers": 3,
-      "defects": {
-        "title_echo": 0,
-        "third_person_in_dialogue": 0,
-        "foreign_speaker": 0,
-        "outcome_repeats_action": 0,
-        "duplicate_line_types": 16,
-        "worst_line_repeat": 4,
-        "excess_repeats_over_3": 1,
-        "choiceless_events": 0
-      },
-      "score": {
-        "prose": 9.8,
-        "voice": 10,
-        "agency": 10,
-        "art": 10,
-        "density": 8.8,
-        "total": 48.6
+        "density": 8.3,
+        "total": 48.3
       }
     },
     {
       "chapter": "CH03",
       "title": "유리정원",
-      "events": 71,
+      "events": 85,
       "outcomes": 41,
-      "choices": 107,
+      "choices": 125,
       "art_keys": 12,
-      "speakers": 3,
+      "speakers": 4,
       "defects": {
-        "title_echo": 0,
+        "title_echo": 1,
         "third_person_in_dialogue": 0,
-        "foreign_speaker": 0,
-        "outcome_repeats_action": 0,
-        "duplicate_line_types": 14,
+        "foreign_speaker": 2,
+        "outcome_repeats_action": 1,
+        "duplicate_line_types": 28,
         "worst_line_repeat": 2,
         "excess_repeats_over_3": 0,
         "choiceless_events": 0
       },
       "score": {
-        "prose": 10,
-        "voice": 10,
-        "agency": 10,
+        "prose": 9.5,
+        "voice": 4,
+        "agency": 9.7,
         "art": 10,
-        "density": 10,
-        "total": 50
+        "density": 7.9,
+        "total": 41.1
       }
     },
     {
       "chapter": "CH04",
       "title": "상자들의 도시",
-      "events": 55,
+      "events": 84,
       "outcomes": 27,
-      "choices": 84,
+      "choices": 115,
       "art_keys": 12,
       "speakers": 2,
       "defects": {
@@ -104,7 +104,7 @@
         "third_person_in_dialogue": 0,
         "foreign_speaker": 0,
         "outcome_repeats_action": 0,
-        "duplicate_line_types": 2,
+        "duplicate_line_types": 58,
         "worst_line_repeat": 2,
         "excess_repeats_over_3": 0,
         "choiceless_events": 0
@@ -114,37 +114,37 @@
         "voice": 10,
         "agency": 10,
         "art": 10,
-        "density": 9.3,
-        "total": 49.3
+        "density": 9.2,
+        "total": 49.2
       }
     },
     {
       "chapter": "CH05",
       "title": "미러센터",
-      "events": 64,
+      "events": 91,
       "outcomes": 34,
-      "choices": 97,
+      "choices": 126,
       "art_keys": 12,
-      "speakers": 2,
+      "speakers": 4,
       "defects": {
-        "title_echo": 0,
+        "title_echo": 1,
         "third_person_in_dialogue": 0,
-        "foreign_speaker": 0,
-        "outcome_repeats_action": 0,
-        "duplicate_line_types": 6,
+        "foreign_speaker": 6,
+        "outcome_repeats_action": 2,
+        "duplicate_line_types": 54,
         "worst_line_repeat": 2,
         "excess_repeats_over_3": 0,
         "choiceless_events": 0
       },
       "score": {
-        "prose": 10,
-        "voice": 10,
-        "agency": 10,
+        "prose": 9.6,
+        "voice": 0,
+        "agency": 9.3,
         "art": 10,
-        "density": 9.5,
-        "total": 49.5
+        "density": 9.8,
+        "total": 38.7
       }
     }
   ],
-  "part_average": 49.1
+  "part_average": 44.7
 }

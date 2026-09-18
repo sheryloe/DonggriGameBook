@@ -1,0 +1,389 @@
+{
+  "schema": "donggrol.part1_4.korean_context_audit.v1",
+  "generated_at": "2026-07-27T22:16:27.347Z",
+  "pass": true,
+  "files_checked": 41,
+  "strings": 37416,
+  "player_facing_strings": 13744,
+  "runtime": {
+    "exists": true,
+    "file": "public/runtime-content/game-content-pack.json",
+    "strings": 72383,
+    "suspicious": 0,
+    "issues": []
+  },
+  "issue_counts": {
+    "critical": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "parts": {
+    "P1": {
+      "files": 10,
+      "strings": 15091,
+      "playerFacing": 7034,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "issues": 0
+    },
+    "P2": {
+      "files": 10,
+      "strings": 7498,
+      "playerFacing": 2252,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "issues": 0
+    },
+    "P3": {
+      "files": 10,
+      "strings": 7231,
+      "playerFacing": 2094,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "issues": 0
+    },
+    "P4": {
+      "files": 10,
+      "strings": 7414,
+      "playerFacing": 2284,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "issues": 0
+    }
+  },
+  "top_issues": [],
+  "results": [
+    {
+      "chapterId": null,
+      "part": null,
+      "file": "private/content/data/chapters.index.json",
+      "strings": 182,
+      "playerFacing": 80,
+      "issues": []
+    },
+    {
+      "chapterId": "CH01",
+      "part": "P1",
+      "file": "private/content/data/chapters/ch01.json",
+      "strings": 3739,
+      "playerFacing": 1836,
+      "issues": []
+    },
+    {
+      "chapterId": "CH01",
+      "part": "P1",
+      "file": "private/content/ui/ch01.ui_flow.json",
+      "strings": 134,
+      "playerFacing": 24,
+      "issues": []
+    },
+    {
+      "chapterId": "CH02",
+      "part": "P1",
+      "file": "private/content/data/chapters/ch02.json",
+      "strings": 3220,
+      "playerFacing": 1570,
+      "issues": []
+    },
+    {
+      "chapterId": "CH02",
+      "part": "P1",
+      "file": "private/content/ui/ch02.ui_flow.json",
+      "strings": 139,
+      "playerFacing": 19,
+      "issues": []
+    },
+    {
+      "chapterId": "CH03",
+      "part": "P1",
+      "file": "private/content/data/chapters/ch03.json",
+      "strings": 2927,
+      "playerFacing": 1429,
+      "issues": []
+    },
+    {
+      "chapterId": "CH03",
+      "part": "P1",
+      "file": "private/content/ui/ch03.ui_flow.json",
+      "strings": 136,
+      "playerFacing": 19,
+      "issues": []
+    },
+    {
+      "chapterId": "CH04",
+      "part": "P1",
+      "file": "private/content/data/chapters/ch04.json",
+      "strings": 2033,
+      "playerFacing": 935,
+      "issues": []
+    },
+    {
+      "chapterId": "CH04",
+      "part": "P1",
+      "file": "private/content/ui/ch04.ui_flow.json",
+      "strings": 137,
+      "playerFacing": 19,
+      "issues": []
+    },
+    {
+      "chapterId": "CH05",
+      "part": "P1",
+      "file": "private/content/data/chapters/ch05.json",
+      "strings": 2454,
+      "playerFacing": 1160,
+      "issues": []
+    },
+    {
+      "chapterId": "CH05",
+      "part": "P1",
+      "file": "private/content/ui/ch05.ui_flow.json",
+      "strings": 172,
+      "playerFacing": 23,
+      "issues": []
+    },
+    {
+      "chapterId": "CH06",
+      "part": "P2",
+      "file": "private/content/data/chapters/ch06.json",
+      "strings": 1520,
+      "playerFacing": 493,
+      "issues": []
+    },
+    {
+      "chapterId": "CH06",
+      "part": "P2",
+      "file": "private/content/ui/ch06.ui_flow.json",
+      "strings": 162,
+      "playerFacing": 19,
+      "issues": []
+    },
+    {
+      "chapterId": "CH07",
+      "part": "P2",
+      "file": "private/content/data/chapters/ch07.json",
+      "strings": 1217,
+      "playerFacing": 397,
+      "issues": []
+    },
+    {
+      "chapterId": "CH07",
+      "part": "P2",
+      "file": "private/content/ui/ch07.ui_flow.json",
+      "strings": 162,
+      "playerFacing": 19,
+      "issues": []
+    },
+    {
+      "chapterId": "CH08",
+      "part": "P2",
+      "file": "private/content/data/chapters/ch08.json",
+      "strings": 1250,
+      "playerFacing": 400,
+      "issues": []
+    },
+    {
+      "chapterId": "CH08",
+      "part": "P2",
+      "file": "private/content/ui/ch08.ui_flow.json",
+      "strings": 162,
+      "playerFacing": 19,
+      "issues": []
+    },
+    {
+      "chapterId": "CH09",
+      "part": "P2",
+      "file": "private/content/data/chapters/ch09.json",
+      "strings": 1236,
+      "playerFacing": 397,
+      "issues": []
+    },
+    {
+      "chapterId": "CH09",
+      "part": "P2",
+      "file": "private/content/ui/ch09.ui_flow.json",
+      "strings": 165,
+      "playerFacing": 19,
+      "issues": []
+    },
+    {
+      "chapterId": "CH10",
+      "part": "P2",
+      "file": "private/content/data/chapters/ch10.json",
+      "strings": 1448,
+      "playerFacing": 468,
+      "issues": []
+    },
+    {
+      "chapterId": "CH10",
+      "part": "P2",
+      "file": "private/content/ui/ch10.ui_flow.json",
+      "strings": 176,
+      "playerFacing": 21,
+      "issues": []
+    },
+    {
+      "chapterId": "CH11",
+      "part": "P3",
+      "file": "private/content/data/chapters/ch11.json",
+      "strings": 1449,
+      "playerFacing": 458,
+      "issues": []
+    },
+    {
+      "chapterId": "CH11",
+      "part": "P3",
+      "file": "private/content/ui/ch11.ui_flow.json",
+      "strings": 164,
+      "playerFacing": 19,
+      "issues": []
+    },
+    {
+      "chapterId": "CH12",
+      "part": "P3",
+      "file": "private/content/data/chapters/ch12.json",
+      "strings": 1208,
+      "playerFacing": 374,
+      "issues": []
+    },
+    {
+      "chapterId": "CH12",
+      "part": "P3",
+      "file": "private/content/ui/ch12.ui_flow.json",
+      "strings": 164,
+      "playerFacing": 19,
+      "issues": []
+    },
+    {
+      "chapterId": "CH13",
+      "part": "P3",
+      "file": "private/content/data/chapters/ch13.json",
+      "strings": 1223,
+      "playerFacing": 377,
+      "issues": []
+    },
+    {
+      "chapterId": "CH13",
+      "part": "P3",
+      "file": "private/content/ui/ch13.ui_flow.json",
+      "strings": 164,
+      "playerFacing": 19,
+      "issues": []
+    },
+    {
+      "chapterId": "CH14",
+      "part": "P3",
+      "file": "private/content/data/chapters/ch14.json",
+      "strings": 1189,
+      "playerFacing": 376,
+      "issues": []
+    },
+    {
+      "chapterId": "CH14",
+      "part": "P3",
+      "file": "private/content/ui/ch14.ui_flow.json",
+      "strings": 164,
+      "playerFacing": 19,
+      "issues": []
+    },
+    {
+      "chapterId": "CH15",
+      "part": "P3",
+      "file": "private/content/data/chapters/ch15.json",
+      "strings": 1340,
+      "playerFacing": 413,
+      "issues": []
+    },
+    {
+      "chapterId": "CH15",
+      "part": "P3",
+      "file": "private/content/ui/ch15.ui_flow.json",
+      "strings": 166,
+      "playerFacing": 20,
+      "issues": []
+    },
+    {
+      "chapterId": "CH16",
+      "part": "P4",
+      "file": "private/content/data/chapters/ch16.json",
+      "strings": 1188,
+      "playerFacing": 395,
+      "issues": []
+    },
+    {
+      "chapterId": "CH16",
+      "part": "P4",
+      "file": "private/content/ui/ch16.ui_flow.json",
+      "strings": 160,
+      "playerFacing": 19,
+      "issues": []
+    },
+    {
+      "chapterId": "CH17",
+      "part": "P4",
+      "file": "private/content/data/chapters/ch17.json",
+      "strings": 1124,
+      "playerFacing": 371,
+      "issues": []
+    },
+    {
+      "chapterId": "CH17",
+      "part": "P4",
+      "file": "private/content/ui/ch17.ui_flow.json",
+      "strings": 159,
+      "playerFacing": 19,
+      "issues": []
+    },
+    {
+      "chapterId": "CH18",
+      "part": "P4",
+      "file": "private/content/data/chapters/ch18.json",
+      "strings": 1333,
+      "playerFacing": 430,
+      "issues": []
+    },
+    {
+      "chapterId": "CH18",
+      "part": "P4",
+      "file": "private/content/ui/ch18.ui_flow.json",
+      "strings": 160,
+      "playerFacing": 19,
+      "issues": []
+    },
+    {
+      "chapterId": "CH19",
+      "part": "P4",
+      "file": "private/content/data/chapters/ch19.json",
+      "strings": 1251,
+      "playerFacing": 401,
+      "issues": []
+    },
+    {
+      "chapterId": "CH19",
+      "part": "P4",
+      "file": "private/content/ui/ch19.ui_flow.json",
+      "strings": 160,
+      "playerFacing": 19,
+      "issues": []
+    },
+    {
+      "chapterId": "CH20",
+      "part": "P4",
+      "file": "private/content/data/chapters/ch20.json",
+      "strings": 1716,
+      "playerFacing": 592,
+      "issues": []
+    },
+    {
+      "chapterId": "CH20",
+      "part": "P4",
+      "file": "private/content/ui/ch20.ui_flow.json",
+      "strings": 163,
+      "playerFacing": 19,
+      "issues": []
+    }
+  ]
+}

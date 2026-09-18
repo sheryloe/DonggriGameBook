@@ -1,0 +1,45 @@
+{
+  "schema": "donggrol.p3.game_identity_audit.v1",
+  "generated_at": "2026-07-15T22:03:34.066Z",
+  "pass": true,
+  "status": "automatic_identity_gate_ready_manual_pending",
+  "checks": [
+    {
+      "id": "P3-ID-001",
+      "pass": true,
+      "detail": "events=20,17,17,17,17"
+    },
+    {
+      "id": "P3-ID-002",
+      "pass": true,
+      "detail": "five bosses"
+    },
+    {
+      "id": "P3-ID-003",
+      "pass": true,
+      "detail": "{\"p3.public_evidence\":16,\"p3.power_margin\":33,\"p3.sacrifice_load\":36}"
+    },
+    {
+      "id": "P3-ID-004",
+      "pass": true,
+      "detail": "ending/choice conditions consume all three P3 states"
+    },
+    {
+      "id": "P3-ID-005",
+      "pass": true,
+      "detail": "P3 widgets resolve namespaced state in live and result UI"
+    },
+    {
+      "id": "P3-ID-006",
+      "pass": true,
+      "detail": "copy repeated across 4+ chapters=0"
+    }
+  ],
+  "repeated_copy": [],
+  "release_go_allowed": false,
+  "mechanic_effects": {
+    "p3.public_evidence": 16,
+    "p3.power_margin": 33,
+    "p3.sacrifice_load": 36
+  }
+}

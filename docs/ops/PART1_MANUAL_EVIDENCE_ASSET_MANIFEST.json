@@ -1,0 +1,21 @@
+{
+  "schema": "donggrol.part1.manual_evidence_asset_manifest.v1",
+  "generated_at": "2026-09-02T04:26:00.235Z",
+  "source": {
+    "default_input_dir": "docs/ops/manual-evidence-assets",
+    "input_dir": "docs/ops/manual-evidence-assets",
+    "explicit_files": []
+  },
+  "public_go_allowed": false,
+  "ready_for_manual_003_hash_entry": false,
+  "screenshot_count": 0,
+  "video_count": 0,
+  "files": [],
+  "usage": {
+    "copy_to_manual_evidence": "Use one screenshot or video sha256 value in docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json mobile.screenshot_sha256 or mobile.video_sha256.",
+    "challenge_sidecar": "For Public GO evidence, add <asset>.proof.json with challenge_phrase_visible=true, operator_visual_ack=true, and visible_text_transcript containing the current challenge phrase.",
+    "proof_template_helper": "Run npm run ops:part1:evidence-asset-proof-templates after this manifest to generate blank non-proof templates for each screenshot/video sidecar.",
+    "proof_binder_helper": "After real visual inspection, run npm run ops:part1:evidence-asset-proof-bind -- --asset <asset> --visible-text <transcript> --operator <name> --note <note> --confirm-visual to write the sidecar without guessing JSON fields.",
+    "safety": "This manifest only hashes local evidence files. It does not prove the files are real, recent, reviewed, or sufficient for Public GO by itself."
+  }
+}

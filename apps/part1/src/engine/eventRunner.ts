@@ -1,17 +1,45 @@
 import { useGameStore } from "../store/gameStore";
-import { Choice, Effect, GameEvent, LootTable } from "../types/game";
+import { BattleState, Chapter, Choice, CriticalFailureSource, Effect, EvidenceArchiveSource, GameEvent, LastChoiceMutationSource, LastChoiceReceipt, LootTable, MapNode } from "../types/game";
 import { contentLoader } from "../loaders/contentLoader";
 import { isRestEligibleNode } from "../utils/survival";
+import { expiredDeadlineEventRoute } from "../utils/deadlineEventPolicy";
+import { isRelationshipEffectOp } from "../utils/relationshipLedger";
+import { checkConditions as conditionsMet, describeConditions, stripConditionPrefix } from "./conditions";
+import { shouldApplyEffect } from "./effectConditions";
+import { canAffordChoiceItemCosts, isItemEligibleForChapter, requiredItemIdsForChapter, resolveWeightedLoot } from "../utils/itemSemantics";
+import { resolveChoiceTimeCost } from "../utils/choiceEconomy";
+import { withObjectParticle, withTopicParticle } from "../utils/koreanLabels";
+import { appendAxisMutation, appendItemMutation, axisKind, beginLastChoiceTransaction, mutationSource, type LastChoiceTransaction } from "../utils/lastChoiceReceipt";
+import { appendCombatRewardEffect, beginCombatRewardTransaction, combatRewardStateHash, type CombatRewardTransaction } from "../utils/combatRewardReceipt";
+
+/** Boss/extraction events gate the chapter regardless of their authored priority. */
+function isKeyEvent(event: GameEvent): boolean {
+  const type = String(event.event_type ?? "").toLowerCase();
+  return type === "boss" || type === "extraction" || Number(event.priority ?? 0) >= 70;
+}
+
+/** "앞선 단서: A 또는 앞선 단서: B" reads once as "앞선 단서: A 또는 B". */
+function compactLockReason(reason: string): string {
+  const prefix = "앞선 단서: ";
+  const parts = reason.split(" 또는 ");
+  if (parts.length > 1 && parts.every((part) => part.startsWith(prefix))) return `${prefix}${parts.map((part) => part.slice(prefix.length)).join(" 또는 ")}`;
+  return reason;
+}
 
 class EventRunner {
+  private pendingEvidenceSource?: EvidenceArchiveSource;
+  private lastChoiceTransaction: LastChoiceTransaction | null = null;
+  private combatRewardTransaction: CombatRewardTransaction | null = null;
+
   async enterChapter(chapterId: string) {
-    const chapter = contentLoader.getChapter(chapterId);
-    if (!chapter) throw new Error(`Chapter ${chapterId} not found`);
+    const chapter = await contentLoader.ensureChapter(chapterId);
     const store = useGameStore.getState();
-    store.resetChapterState();
+    store.resetChapterState(chapter.field_action_budget);
     store.setChapter(chapterId);
     store.setScreen("BRIEFING");
-    void contentLoader.preloadChapterAssets(chapterId);
+    // Gamer review J1: death can resume from here instead of wiping the run.
+    useGameStore.getState().saveChapterCheckpoint();
+    void contentLoader.preloadChapterEntryMedia(chapterId);
   }
 
   enterNode(nodeId: string) {
@@ -22,7 +50,34 @@ class EventRunner {
     if (!node) return;
     const isFirstVisit = !store.visitedNodes.includes(nodeId);
     const previousNode = chapter.nodes.find((entry) => entry.node_id === store.currentNodeId);
-    const travelCost = previousNode?.connections.find((connection) => connection.to === nodeId)?.cost;
+    const connection = previousNode?.connections.find((entry) => entry.to === nodeId);
+    if (!previousNode && nodeId !== chapter.entry_node_id) {
+      store.appendSurvivalLog(`잠긴 경로: ${withTopicParticle(node.name)} 출격 시작 지점에서 바로 진입할 수 없습니다.`);
+      store.setScreen("CHAPTER_MAP");
+      return;
+    }
+    if (previousNode && previousNode.node_id !== nodeId && !connection) {
+      store.appendSurvivalLog(`잠긴 경로: ${withTopicParticle(node.name)} 현재 위치에서 바로 진입할 수 없습니다.`);
+      store.setScreen("CHAPTER_MAP");
+      return;
+    }
+    if (connection?.requires?.length && !this.checkConditions(connection.requires)) {
+      const reason = describeConditions(connection.requires, (itemId) => contentLoader.getItem(itemId)?.name_ko ?? itemId);
+      store.appendSurvivalLog(`잠긴 경로: ${node.name} 진입 조건 필요 - ${reason}`);
+      store.setScreen("CHAPTER_MAP");
+      return;
+    }
+    const travelCost = connection?.cost;
+    let stabilized = false;
+    const stabilizeOnFirstArrival = () => {
+      if (stabilized || !previousNode || previousNode.node_id === nodeId || !isFirstVisit || !isRestEligibleNode(chapter.chapter_id, node)) return;
+      stabilized = true;
+      store.updateStat("injury", -8);
+      store.updateStat("infection", -15);
+      store.updateStat("contamination", -15);
+      store.updateStat("noise", -15);
+      store.appendSurvivalLog(`거점 안정화: ${node.name}에서 숨을 고르고 상처를 정리했다.`);
+    };
 
     store.setNode(nodeId);
     store.markNodeVisited(nodeId);
@@ -32,33 +87,120 @@ class EventRunner {
       if (Number(travelCost.noise ?? 0) !== 0) store.updateStat("noise", Number(travelCost.noise));
       if (Number(travelCost.contamination ?? 0) !== 0) {
         store.updateStat("contamination", Number(travelCost.contamination));
-        store.updateStat("infection", Math.ceil(Number(travelCost.contamination) * 0.25));
+        store.updateStat("infection", Math.ceil(Number(travelCost.contamination) * 0.25), {
+          sourceType: "travel_contamination", riskSignal: `이동 오염 ${Number(travelCost.contamination)}`,
+          chapterId: chapter.chapter_id, nodeId: previousNode?.node_id ?? null, eventId: null, choiceId: null, connectionTo: nodeId,
+        });
+      }
+      if (useGameStore.getState().currentScreenId === "FAILURE") return;
+      stabilizeOnFirstArrival();
+      const arrival = useGameStore.getState().pendingTravel;
+      if (useGameStore.getState().pendingDeadlineEvent && arrival?.chapterId === chapter.chapter_id && arrival.targetNodeId === nodeId) {
+        store.setPendingTravel(null);
+        store.appendSurvivalLog(`이동 목표 도착: ${node.name}`);
+        this.presentDeadlineConsequence("EVENT", arrival.eventId);
+        return;
       }
       if (this.presentDeadlineConsequence("CHAPTER_MAP")) return;
     }
+    stabilizeOnFirstArrival();
+
+    const pendingTravel = useGameStore.getState().pendingTravel;
+    // Rest at the current safe node without discarding an onward travel target.
+    // A pending arrival at this very node still resumes its authored event below.
+    if (previousNode?.node_id === nodeId && isRestEligibleNode(chapter.chapter_id, node)
+      && pendingTravel?.chapterId === chapter.chapter_id && pendingTravel.targetNodeId !== nodeId) {
+      store.setScreen("SAFEHOUSE");
+      return;
+    }
+    if (pendingTravel?.chapterId === chapter.chapter_id) {
+      if (pendingTravel.targetNodeId === nodeId) {
+        // Arriving at a safe node from elsewhere shows the rest screen first: the travel target stays
+        // pending and the safehouse offers it as the next action, so a rest is never silently skipped.
+        // Re-entering the same node from the map (or the safehouse button) proceeds to the event.
+        const arrivedFromElsewhere = Boolean(previousNode && previousNode.node_id !== nodeId);
+        if (arrivedFromElsewhere && isRestEligibleNode(chapter.chapter_id, node)) {
+          store.appendSurvivalLog(`이동 목표 도착: ${node.name} — 휴식 후 이어갈 수 있다.`);
+          store.setScreen("SAFEHOUSE");
+          return;
+        }
+        store.setPendingTravel(null);
+        store.appendSurvivalLog(`이동 목표 도착: ${node.name}`);
+        if (!this.guardKeyEvent(pendingTravel.eventId)) return;
+        this.triggerEvent(pendingTravel.eventId);
+        return;
+      }
+      // WI-157: a detour node no longer swallows its events silently. The first entry keeps the rail
+      // (move cost only, with a log that says why); an explicit second click on the same node opens
+      // the node's own events while the travel target stays pending — this is how the CH02 battery
+      // becomes reachable on the black-market rail.
+      const target = chapter.nodes.find((entry) => entry.node_id === pendingTravel.targetNodeId);
+      const explicitReclick = previousNode?.node_id === nodeId;
+      if (!explicitReclick) {
+        store.appendSurvivalLog(`이동 목표(${target?.name ?? pendingTravel.targetNodeId})가 남아 있어 ${node.name}의 사건은 열지 않았다. 현재 위치를 다시 누르면 이곳을 먼저 살핀다.`);
+        store.setScreen("CHAPTER_MAP");
+        return;
+      }
+      store.appendSurvivalLog(`이동 목표(${target?.name ?? pendingTravel.targetNodeId})는 남겨 둔 채 ${withObjectParticle(node.name)} 먼저 살핀다.`);
+    }
 
     if (previousNode && isRestEligibleNode(chapter.chapter_id, node)) {
-      if (isFirstVisit) {
-        store.updateStat("injury", -8);
-        store.updateStat("infection", -15);
-        store.updateStat("contamination", -15);
-        store.updateStat("noise", -15);
-        store.appendSurvivalLog(`거점 안정화: ${node.name}에서 숨을 고르고 상처를 정리했다.`);
-      }
       store.setScreen("SAFEHOUSE");
       return;
     }
 
-    const availableEvents = chapter.events.filter((event) => event.node_id === nodeId).filter((event) => this.canTriggerEvent(event)).sort((left, right) => right.priority - left.priority);
+    const availableEvents = (node.event_ids ?? []).map((eventId) => chapter.events.find((event) => event.event_id === eventId)).filter((event): event is GameEvent => Boolean(event && this.canTriggerEvent(event))).sort((left, right) => right.priority - left.priority);
     if (availableEvents.length > 0) {
       this.triggerEvent(availableEvents[0].event_id);
       return;
     }
+    // Nothing openable here: say why a gated key event stays shut instead of returning silently.
+    const lockedHere = this.lockedKeyEvents(chapter, node);
+    for (const locked of lockedHere) {
+      store.appendSurvivalLog(`잠긴 사건: ${locked.title} — ${locked.reason}`);
+    }
     if (chapter.exit_node_ids?.includes(nodeId)) {
+      // WI-156: arriving at the exit with the boss/extraction still gated defers once; only the
+      // explicit second click on the same node settles the chapter with the loss.
+      const explicitReclick = previousNode?.node_id === nodeId;
+      if (lockedHere.length > 0 && !explicitReclick) {
+        store.appendSurvivalLog(`탈출 보류: ${node.name}에서 핵심 사건이 아직 닫혀 있다. 지도에서 현재 위치를 다시 누르면 손실을 안고 탈출한다.`);
+        store.setScreen("CHAPTER_MAP");
+        return;
+      }
       this.completeChapter();
       return;
     }
     store.setScreen("CHAPTER_MAP");
+  }
+
+  /** Key events (boss/extraction priority ≥ 70) at a node that exist but currently fail their conditions. */
+  lockedKeyEvents(chapter: Chapter, node: MapNode | undefined): Array<{ eventId: string; title: string; reason: string }> {
+    const store = useGameStore.getState();
+    return (node?.event_ids ?? [])
+      .map((eventId) => chapter.events.find((event) => event.event_id === eventId))
+      .filter((event): event is GameEvent => Boolean(event && isKeyEvent(event) && !store.completedEvents.includes(event.event_id) && !this.canTriggerEvent(event) && (event.conditions?.length ?? 0) > 0))
+      .map((event) => ({ eventId: event.event_id, title: event.title, reason: compactLockReason(describeConditions(event.conditions ?? [], (itemId) => contentLoader.getItem(itemId)?.name_ko ?? itemId)) }));
+  }
+
+  /** WI-156: chains (next_event_id) and travel arrivals used to open boss/extraction events past their conditions. */
+  private guardKeyEvent(eventId: string): boolean {
+    const store = useGameStore.getState();
+    const chapter = contentLoader.getChapter(store.currentChapterId ?? "");
+    const event = chapter?.events.find((entry) => entry.event_id === eventId);
+    if (!event || !isKeyEvent(event) || store.completedEvents.includes(event.event_id) || (event.conditions?.length ?? 0) === 0) return true;
+    if (this.checkConditions(event.conditions ?? [])) return true;
+    store.appendSurvivalLog(`잠긴 사건: ${event.title} — ${compactLockReason(describeConditions(event.conditions ?? [], (itemId) => contentLoader.getItem(itemId)?.name_ko ?? itemId))}`);
+    store.setEvent(null);
+    store.setScreen("CHAPTER_MAP");
+    return false;
+  }
+
+  canOpenEvent(eventId: string): boolean {
+    const store = useGameStore.getState();
+    const chapter = contentLoader.getChapter(store.currentChapterId ?? "");
+    const event = chapter?.events.find((entry) => entry.event_id === eventId);
+    return Boolean(event && this.canTriggerEvent(event));
   }
 
   triggerEvent(eventId: string) {
@@ -67,10 +209,7 @@ class EventRunner {
     if (!chapter) return;
     const event = chapter.events.find((entry) => entry.event_id === eventId);
     if (!event) return;
-    if (event.node_id && event.node_id !== store.currentNodeId) {
-      store.setNode(event.node_id);
-      store.markNodeVisited(event.node_id);
-    }
+    if (this.redirectExpiredDeadlineEvent(event.event_id)) return;
     if (this.isCompletedLockedEvent(event)) {
       const nextEventId = this.resolveNextUncompletedEventId(eventId);
       if (nextEventId && nextEventId !== eventId) {
@@ -81,55 +220,115 @@ class EventRunner {
       store.setScreen("CHAPTER_MAP");
       return;
     }
+    if (event.node_id && event.node_id !== store.currentNodeId) {
+      store.setPendingTravel({ chapterId: chapter.chapter_id, eventId: event.event_id, targetNodeId: event.node_id, sourceEventId: store.currentEventId });
+      store.setEvent(null);
+      store.appendSurvivalLog(`이동 목표 등록: ${chapter.nodes.find((node) => node.node_id === event.node_id)?.name ?? event.node_id}`);
+      store.setScreen("CHAPTER_MAP");
+      return;
+    }
     if (!this.hasSelectableSurface(event)) {
+      const wasRepeatAttempt = event.repeatable && store.completedEvents.includes(event.event_id);
       store.completeEvent(event.event_id);
+      this.settleRepeatAction(event, wasRepeatAttempt);
       store.setEvent(null);
       store.setScreen("CHAPTER_MAP");
       return;
     }
     store.setEvent(eventId);
-    for (const effect of event.on_enter_effects ?? []) this.applyEffect(effect);
+    void contentLoader.preloadEventMedia(chapter.chapter_id, eventId);
+    const wasRepeatAttempt = event.repeatable && store.completedEvents.includes(event.event_id);
+    if (!this.applyEffectsUntilFailure(event.on_enter_effects ?? [], wasRepeatAttempt)) return;
     if (this.isCombatEvent(event)) {
-      this.startBattle(event.combat?.encounter_table_id ?? "default_enemy");
+      if ((event.choices?.length ?? 0) > 0) {
+        store.setScreen("EVENT");
+        return;
+      }
+      this.startBattle(event.combat?.encounter_table_id ?? "default_enemy", { sourceEventId: event.event_id });
       return;
     }
     store.setScreen("EVENT");
   }
 
-  startBattle(enemyGroupId: string) {
+  startBattle(
+    enemyGroupId: string,
+    context: Partial<Pick<BattleState, "sourceEventId" | "pendingChoiceId" | "pendingChoiceEffects" | "pendingNextEventId">> = {},
+  ) {
     const store = useGameStore.getState();
-    store.startBattle(enemyGroupId);
+    store.startBattle(enemyGroupId, context);
     store.setScreen("BATTLE");
   }
 
   finishBattle(victory: boolean) {
     const store = useGameStore.getState();
-    const event = this.getCurrentEvent();
+    const battle = store.battleState;
+    if (!battle?.active) return;
+    const event = this.getCurrentEvent(battle.sourceEventId);
     if (!event) {
       store.endBattle();
       store.setScreen("CHAPTER_MAP");
       return;
     }
+    const wasRepeatAttempt = event.repeatable && store.completedEvents.includes(event.event_id);
+    const pendingChoice = battle.pendingChoiceId
+      ? event.choices?.find((choice) => choice.choice_id === battle.pendingChoiceId)
+      : null;
+    this.combatRewardTransaction = null;
     store.advanceTime(1, victory ? "조우 생존" : "조우 실패");
+    if (useGameStore.getState().currentScreenId === "FAILURE") return;
     if (victory) {
-      for (const effect of event.combat?.victory_effects ?? []) this.applyEffect(effect);
+      this.lastChoiceTransaction = pendingChoice && store.currentChapterId
+        ? beginLastChoiceTransaction(store.currentChapterId, event, pendingChoice)
+        : null;
+      this.pendingEvidenceSource = { chapterId: store.currentChapterId, eventId: event.event_id, choiceId: battle.pendingChoiceId ?? null, effectPath: "choice.effects" };
+      const pendingChoiceEffectsApplied = this.applyEffectsUntilFailure(battle.pendingChoiceEffects ?? [], wasRepeatAttempt, "choice.effects");
+      this.pendingEvidenceSource = undefined;
+      if (!pendingChoiceEffectsApplied) { this.commitLastChoice("interrupted_failure"); return; }
+      this.combatRewardTransaction = store.currentChapterId
+        ? beginCombatRewardTransaction(store.currentChapterId, event, battle)
+        : null;
+      this.pendingEvidenceSource = { chapterId: store.currentChapterId, eventId: event.event_id, choiceId: null, effectPath: "combat.victory_effects" };
+      const victoryEffectsApplied = this.applyEffectsUntilFailure(event.combat?.victory_effects ?? [], wasRepeatAttempt, "combat.victory_effects");
+      this.pendingEvidenceSource = undefined;
+      if (!victoryEffectsApplied) { this.combatRewardTransaction = null; this.commitLastChoice("interrupted_failure"); return; }
+      if (!this.applyEffectsUntilFailure(event.on_complete_effects ?? [], wasRepeatAttempt, "event.on_complete_effects")) { this.combatRewardTransaction = null; this.commitLastChoice("interrupted_failure"); return; }
+      this.grantEnemyDrops(battle.primaryEnemyId);
+      if (pendingChoice) useGameStore.getState().recordQuestReceipts(event, pendingChoice);
+      if (pendingChoice) store.appendSurvivalLog(this.choiceConsequenceLine(pendingChoice));
       store.completeEvent(event.event_id);
+      this.settleRepeatAction(event, wasRepeatAttempt);
       store.endBattle();
-      const nextEventId = event.next_event_id ?? event.choices?.[0]?.next_event_id;
+      const nextEventId = battle.pendingChoiceId
+        ? battle.pendingNextEventId ?? pendingChoice?.next_event_id ?? event.next_event_id ?? null
+        : event.next_event_id ?? event.choices?.[0]?.next_event_id ?? null;
+      this.commitLastChoice("combat_victory");
+      this.commitCombatReward();
       if (this.presentDeadlineConsequence(nextEventId ? "EVENT" : "CHAPTER_MAP", nextEventId)) return;
-      if (nextEventId) this.routeToNext(nextEventId); else store.setScreen("CHAPTER_MAP");
+      if (nextEventId) this.routeToNext(nextEventId); else this.routeToPacingEventOrMap();
       return;
     }
-    for (const effect of event.combat?.defeat_effects ?? []) this.applyEffect(effect);
-    store.completeEvent(event.event_id);
+    if (!this.applyEffectsUntilFailure(event.combat?.defeat_effects ?? [], wasRepeatAttempt, undefined, "combat.defeat_effects")) return;
+    // WI-175: losing a boss/extraction fight no longer completes the event — the gate stays shut and the
+    // encounter can be retried after resting; the defeat cost above still lands.
+    const keyDefeat = isKeyEvent(event);
+    if (!keyDefeat) {
+      store.completeEvent(event.event_id);
+      this.settleRepeatAction(event, wasRepeatAttempt);
+    }
     store.endBattle();
     const latestStore = useGameStore.getState();
     if (Number(latestStore.stats.infection ?? latestStore.stats.contamination ?? 0) >= 100) {
-      latestStore.failRun({ kind: "turned", title: "감염 전환", body: "상처 안쪽으로 오염이 닫혔다. 무전은 아직 켜져 있지만, 대답하는 목소리는 더 이상 사람의 것이 아니다." });
+      latestStore.failRun({ kind: "turned", title: "오염 전환", body: "상처 안쪽의 열이 이름을 밀어냈다. 기록은 남았지만, 그 기록을 읽을 사람이 더는 같은 박자로 숨 쉬지 않는다." });
       return;
     }
     if (Number(latestStore.stats.injury ?? 0) >= 100) {
-      latestStore.failRun({ kind: "killed", title: "사망 기록", body: "몸이 먼저 멈췄다. 기록 장치에는 마지막 발소리만 같은 구간을 반복 재생한다." });
+      latestStore.failRun({ kind: "killed", title: "움직임이 끊긴 기록", body: "몸이 먼저 멈췄다. 마지막 신호는 벽과 물소리 사이에 걸려, 누군가의 회수만을 기다린다." });
+      return;
+    }
+    if (keyDefeat) {
+      latestStore.appendSurvivalLog(`조우 패배: ${event.title} — 상처를 안고 물러났다. 숨을 고른 뒤 다시 도전할 수 있다.`);
+      if (this.presentDeadlineConsequence("CHAPTER_MAP")) return;
+      store.setScreen("CHAPTER_MAP");
       return;
     }
     const failEventId = event.combat?.fail_event_id ?? event.combat?.setback_event_id ?? event.fail_event_id;
@@ -139,44 +338,95 @@ class EventRunner {
 
   completeChapter() {
     const store = useGameStore.getState();
+    const chapter = contentLoader.getChapter(store.currentChapterId ?? "");
     const event = this.getCurrentEvent();
     if (event) store.completeEvent(event.event_id);
+    if (chapter) useGameStore.getState().closeChapterQuests(chapter);
     store.advanceTime(1, "챕터 정산");
     if (this.presentDeadlineConsequence("RESULT")) return;
     store.setScreen("RESULT");
+    const nextId = this.getNextChapterId(store.currentChapterId ?? "");
+    if (nextId) void contentLoader.ensureChapter(nextId).catch(() => undefined);
   }
 
-  nextChapter() {
+  async nextChapter() {
     const store = useGameStore.getState();
     const nextId = this.getNextChapterId(store.currentChapterId ?? "");
     if (nextId) {
-      void this.enterChapter(nextId);
+      try { await this.enterChapter(nextId); } catch { /* recovery UI owns the retry */ }
       return;
     }
     store.setScreen("RESULT");
   }
 
   selectChoice(choice: Choice) {
-    if (!this.checkConditions(choice.conditions ?? [])) return;
+    if (this.resumeExpiredDeadlineEvent()) return;
     const event = this.getCurrentEvent();
+    const authoredChoice = event?.choices?.find((entry) => entry.choice_id === choice.choice_id);
+    if (!authoredChoice) return;
+    choice = authoredChoice;
+    if (!this.canSelectChoice(choice)) return;
     const store = useGameStore.getState();
-    for (const effect of choice.effects ?? []) this.applyEffect(effect);
-    if (event) {
-      for (const effect of event.on_complete_effects ?? []) this.applyEffect(effect);
-      store.completeEvent(event.event_id);
-      store.advanceTime(this.choiceTimeCost(event, choice), `선택: ${choice.label}`);
-    }
-    if (this.presentDeadlineConsequence(choice.next_event_id ? "EVENT" : "CHAPTER_MAP", choice.next_event_id)) return;
-    if (choice.next_event_id) {
-      this.routeToNext(choice.next_event_id);
+    const wasRepeatAttempt = Boolean(event?.repeatable && store.completedEvents.includes(event.event_id));
+    if (event && this.isCombatEvent(event) && choice.resolution_mode !== "bypass") {
+      this.startBattle(event.combat?.encounter_table_id ?? "default_enemy", {
+        sourceEventId: event.event_id,
+        pendingChoiceId: choice.choice_id,
+        pendingChoiceEffects: choice.effects ?? [],
+        pendingNextEventId: choice.next_event_id ?? event.next_event_id ?? null,
+      });
       return;
     }
-    store.setEvent(null);
-    store.setScreen("CHAPTER_MAP");
+    const recordsActionableChoice = event?.event_type !== "outcome";
+    this.lastChoiceTransaction = recordsActionableChoice && event && store.currentChapterId
+      ? beginLastChoiceTransaction(store.currentChapterId, event, choice)
+      : null;
+    this.pendingEvidenceSource = event ? { chapterId: store.currentChapterId, eventId: event.event_id, choiceId: choice.choice_id, effectPath: "choice.effects" } : undefined;
+    const choiceEffectsApplied = this.applyEffectsUntilFailure(choice.effects ?? [], wasRepeatAttempt, "choice.effects");
+    this.pendingEvidenceSource = undefined;
+    if (!choiceEffectsApplied) { this.commitLastChoice("interrupted_failure"); return; }
+    if (event) {
+      if (!this.applyEffectsUntilFailure(event.on_complete_effects ?? [], wasRepeatAttempt, "event.on_complete_effects")) { this.commitLastChoice("interrupted_failure"); return; }
+      useGameStore.getState().recordQuestReceipts(event, choice);
+      store.completeEvent(event.event_id);
+      this.settleRepeatAction(event, wasRepeatAttempt);
+      store.appendSurvivalLog(this.choiceConsequenceLine(choice));
+      store.advanceTime(this.choiceTimeCost(event, choice), `선택: ${choice.label}`);
+      if (useGameStore.getState().currentScreenId === "FAILURE") { this.commitLastChoice("interrupted_failure"); return; }
+    }
+    const nextEventId = choice.next_event_id ?? event?.next_event_id ?? null;
+    this.commitLastChoice("immediate");
+    if (this.presentDeadlineConsequence(nextEventId ? "EVENT" : "CHAPTER_MAP", nextEventId)) return;
+    if (nextEventId) {
+      this.routeToNext(nextEventId);
+      return;
+    }
+    this.routeToPacingEventOrMap();
   }
 
   canSelectChoice(choice: Choice): boolean {
-    return this.checkConditions(choice.conditions ?? []);
+    const store = useGameStore.getState();
+    if (store.currentEventId && expiredDeadlineEventRoute(store.currentEventId, store)) return false;
+    return this.checkConditions(choice.conditions ?? []) && canAffordChoiceItemCosts(choice, store.inventory);
+  }
+
+  /** Also called on EVENT save restoration, before its unavailable choices can be used. */
+  resumeExpiredDeadlineEvent(): boolean {
+    const store = useGameStore.getState();
+    return store.currentScreenId === "EVENT" && Boolean(store.currentEventId) && this.redirectExpiredDeadlineEvent(store.currentEventId!);
+  }
+
+  private redirectExpiredDeadlineEvent(eventId: string): boolean {
+    const store = useGameStore.getState();
+    const route = expiredDeadlineEventRoute(eventId, store);
+    if (!route) return false;
+    store.setPendingTravel(null);
+    store.setEvent(null);
+    store.appendSurvivalLog("기한 종료: " + route.failText);
+    // routeToNext schedules real travel when the existing merge is on another node.
+    if (route.nextEventId) this.routeToNext(route.nextEventId);
+    else store.setScreen("CHAPTER_MAP");
+    return true;
   }
 
   private presentDeadlineConsequence(returnScreen: string, returnEventId?: string | null): boolean {
@@ -203,14 +453,55 @@ class EventRunner {
       this.completeChapter();
       return;
     }
+    const sourceEventId = store.currentEventId;
     store.setEvent(null);
+    const nextEvent = contentLoader.getChapter(store.currentChapterId ?? "")?.events.find((event) => event.event_id === resolvedEventId);
+    if (nextEvent?.node_id && nextEvent.node_id !== store.currentNodeId) {
+      store.setPendingTravel({ chapterId: store.currentChapterId ?? "", eventId: resolvedEventId, targetNodeId: nextEvent.node_id, sourceEventId });
+      store.appendSurvivalLog(`이동 목표 등록: ${contentLoader.getChapter(store.currentChapterId ?? "")?.nodes.find((node) => node.node_id === nextEvent.node_id)?.name ?? nextEvent.node_id}`);
+      store.setScreen("CHAPTER_MAP");
+      return;
+    }
+    if (!this.guardKeyEvent(resolvedEventId)) return;
     this.triggerEvent(resolvedEventId);
+  }
+
+  private routeToPacingEventOrMap(): void {
+    const store = useGameStore.getState();
+    const chapter = contentLoader.getChapter(store.currentChapterId ?? "");
+    const node = chapter?.nodes.find((entry) => entry.node_id === store.currentNodeId);
+    const nextMandatory = (node?.event_ids ?? [])
+      .map((eventId) => chapter?.events.find((event) => event.event_id === eventId))
+      .filter((event): event is GameEvent => Boolean(event && Number(event.priority ?? 0) >= 70 && this.canTriggerEvent(event)))
+      .sort((left, right) => right.priority - left.priority)[0];
+    store.setEvent(null);
+    if (nextMandatory) {
+      this.triggerEvent(nextMandatory.event_id);
+      return;
+    }
+    if (chapter?.exit_node_ids?.includes(store.currentNodeId ?? "")) {
+      // A low-priority event ending at the exit must not settle the chapter while the exit's own
+      // key events (boss/extraction) are still gated: return to the map and say what is missing.
+      // Re-entering the exit node remains the player's explicit fallback exit.
+      const locked = this.lockedKeyEvents(chapter, node);
+      if (locked.length > 0) {
+        for (const entry of locked) store.appendSurvivalLog(`잠긴 사건: ${entry.title} — ${entry.reason}`);
+        store.appendSurvivalLog(`탈출 보류: ${node?.name ?? "출구"}에서 핵심 사건이 아직 닫혀 있다. 지도에서 현재 위치를 다시 누르면 손실을 안고 탈출한다.`);
+        store.setScreen("CHAPTER_MAP");
+        return;
+      }
+      this.completeChapter();
+      return;
+    }
+    store.setScreen("CHAPTER_MAP");
   }
 
   private canTriggerEvent(event: GameEvent): boolean {
     const store = useGameStore.getState();
+    if (expiredDeadlineEventRoute(event.event_id, store)) return false;
     if (event.once_per_run && store.completedEvents.includes(event.event_id)) return false;
     if (!event.repeatable && store.completedEvents.includes(event.event_id)) return false;
+    if (event.repeatable && store.completedEvents.includes(event.event_id) && this.getRepeatActionsRemaining() <= 0) return false;
     return this.checkConditions(event.conditions ?? []) && this.hasSelectableSurface(event);
   }
 
@@ -221,7 +512,23 @@ class EventRunner {
   }
 
   private isCompletedLockedEvent(event: GameEvent): boolean {
-    return useGameStore.getState().completedEvents.includes(event.event_id) && !event.repeatable;
+    const completed = useGameStore.getState().completedEvents.includes(event.event_id);
+    if (!completed) return false;
+    if (!event.repeatable) return true;
+    return this.getRepeatActionsRemaining() <= 0;
+  }
+
+  private getRepeatActionsRemaining(): number {
+    const store = useGameStore.getState();
+    const chapter = contentLoader.getChapter(store.currentChapterId ?? "");
+    const authoredMax = Math.max(0, Math.floor(Number(chapter?.field_action_budget) || 0));
+    return Math.min(authoredMax, Math.max(0, Math.floor(Number(store.fieldActionBudget) || 0)));
+  }
+
+  private settleRepeatAction(event: GameEvent, wasRepeatAttempt: boolean): void {
+    if (!event.repeatable || !wasRepeatAttempt) return;
+    const chapter = contentLoader.getChapter(useGameStore.getState().currentChapterId ?? "");
+    useGameStore.getState().consumeFieldAction(chapter?.field_action_budget ?? 0, event.event_id);
   }
 
   private resolveNextUncompletedEventId(eventId: string, seen = new Set<string>()): string | null {
@@ -232,13 +539,20 @@ class EventRunner {
     const chapter = contentLoader.getChapter(store.currentChapterId ?? "");
     const event = chapter?.events.find((entry) => entry.event_id === eventId);
     if (!event) return eventId;
+    const expiredRoute = expiredDeadlineEventRoute(event.event_id, store);
+    if (expiredRoute) return expiredRoute.nextEventId ? this.resolveNextUncompletedEventId(expiredRoute.nextEventId, seen) : null;
     if (!this.isCompletedLockedEvent(event)) return event.event_id;
-    const candidates = [event.next_event_id, ...(event.choices ?? []).filter((choice) => this.checkConditions(choice.conditions ?? [])).map((choice) => choice.next_event_id)].filter(Boolean) as string[];
-    for (const candidate of candidates) {
-      const resolved = this.resolveNextUncompletedEventId(candidate, seen);
-      if (resolved) return resolved;
-    }
-    return null;
+    const receipt = store.lastChoiceReceipt;
+    const selectedChoiceId = receipt?.chapterId === store.currentChapterId && receipt.sourceEventId === event.event_id
+      && receipt.resolution !== "interrupted_failure" && receipt.committedAtElapsedHours <= store.elapsedHours ? receipt.choiceId : null;
+    // Never infer an unchosen branch from its array order or current conditions.
+    const selectedTarget = (event.choices ?? []).find((choice) => choice.choice_id === selectedChoiceId)?.next_event_id;
+    const completedTargets = [...new Set((event.choices ?? []).map((choice) => choice.next_event_id)
+      .filter((target): target is string => Boolean(target && store.completedEvents.includes(target))))];
+    const candidates = event.next_event_id ? [event.next_event_id] : selectedTarget ? [selectedTarget] : completedTargets;
+    const resolved = candidates.map((candidate) => this.resolveNextUncompletedEventId(candidate, new Set(seen)));
+    // Corrupted/legacy saves with multiple completed siblings may continue only at a proven common merge.
+    return resolved.length > 0 && resolved.every((target) => target === resolved[0]) ? resolved[0] : null;
   }
 
   private getNextChapterId(currentId: string): string | null {
@@ -247,10 +561,10 @@ class EventRunner {
     return index >= 0 && index < ids.length - 1 ? ids[index + 1] : null;
   }
 
-  private getCurrentEvent(): GameEvent | null {
+  private getCurrentEvent(eventId?: string): GameEvent | null {
     const store = useGameStore.getState();
     const chapter = contentLoader.getChapter(store.currentChapterId ?? "");
-    return chapter?.events.find((event) => event.event_id === store.currentEventId) ?? null;
+    return chapter?.events.find((event) => event.event_id === (eventId ?? store.currentEventId)) ?? null;
   }
 
   private isCombatEvent(event: GameEvent): boolean {
@@ -258,88 +572,172 @@ class EventRunner {
   }
 
   private choiceTimeCost(event: GameEvent, choice: Choice): number {
-    const label = `${choice.label} ${choice.preview ?? ""}`.toLowerCase();
-    const eventType = String(event.event_type ?? "").toLowerCase();
-    const grantsLoot = [...(choice.effects ?? []), ...(event.on_complete_effects ?? [])].some((effect) => effect.op === "grant_loot_table");
-    if (grantsLoot || eventType.includes("loot") || eventType.includes("search") || eventType.includes("scavenge")) return 2;
-    if (eventType.includes("boss") || eventType.includes("battle") || event.combat) return 1;
-    if (/철수|빠져|후퇴|그만/u.test(label)) return 1;
-    return 1;
+    return resolveChoiceTimeCost(event, choice);
+  }
+
+  private choiceConsequenceLine(choice: Choice): string {
+    const details = [
+      choice.gain_label ? `얻은 것: ${choice.gain_label}` : null,
+      choice.cost_label ? `대가: ${choice.cost_label}` : null,
+      choice.risk_label ? `위험: ${choice.risk_label}` : null,
+    ].filter(Boolean);
+    const consequence = choice.consequence_text?.trim();
+    if (consequence) details.unshift(consequence);
+    return details.length > 0 ? `선택 결과 - ${choice.label} / ${details.join(" / ")}` : `선택 결과 - ${choice.label}`;
   }
 
   private checkConditions(conditions: string[]): boolean {
-    return conditions.every((condition) => {
-      const orParts = String(condition).split("|").map((part) => part.trim()).filter(Boolean);
-      return orParts.length === 0 || orParts.some((part) => this.checkCondition(part));
-    });
+    return conditionsMet(conditions, useGameStore.getState());
   }
 
-  private checkCondition(condition: string): boolean {
-    const store = useGameStore.getState();
-    const normalized = condition.trim();
-    if (!normalized) return true;
-    const comparison = normalized.match(/^([A-Za-z0-9_.:-]+)\s*(<=|>=|==|=|<|>)\s*(-?\d+(?:\.\d+)?)$/u);
-    if (comparison) {
-      const [, rawKey, op, rawValue] = comparison;
-      const key = this.stripPrefix(rawKey);
-      const target = Number(rawValue);
-      const current = rawKey.startsWith("item:") ? this.inventoryQuantity(key) : Number(store.stats[key] ?? 0);
-      if (op === "<=") return current <= target;
-      if (op === ">=") return current >= target;
-      if (op === "<") return current < target;
-      if (op === ">") return current > target;
-      return current === target;
+  private applyEffectsUntilFailure(effects: Effect[], suppressRelationship = false, sourcePath?: LastChoiceMutationSource["path"], failurePath?: string): boolean {
+    for (let index = 0; index < effects.length; index += 1) {
+      const effect = effects[index];
+      const beforeRewardHash = sourcePath === "combat.victory_effects" && this.combatRewardTransaction
+        ? combatRewardStateHash(useGameStore.getState())
+        : null;
+      const state = useGameStore.getState();
+      const path = failurePath ?? sourcePath ?? "event.on_enter_effects";
+      const sourceType: CriticalFailureSource["sourceType"] = path === "choice.effects" ? "choice_effect" : path === "combat.defeat_effects" ? "combat_defeat_effect" : path === "combat.victory_effects" ? "combat_victory_effect" : path === "event.on_complete_effects" ? "event_on_complete" : "event_on_enter";
+      const failureSource: CriticalFailureSource = { sourceType, riskSignal: `${effect.target} ${Number(effect.value ?? 1) >= 0 ? "+" : ""}${Number(effect.value ?? 1)}`, chapterId: state.currentChapterId, nodeId: state.currentNodeId, eventId: state.currentEventId, choiceId: this.lastChoiceTransaction?.choiceId ?? state.battleState?.pendingChoiceId ?? null, effectPath: path, effectIndex: index };
+      this.applyEffect(effect, suppressRelationship, sourcePath ? mutationSource(sourcePath, index, effect) : undefined, failureSource);
+      if (beforeRewardHash) {
+        appendCombatRewardEffect(
+          this.combatRewardTransaction,
+          index,
+          effect,
+          beforeRewardHash,
+          combatRewardStateHash(useGameStore.getState()),
+        );
+      }
+      if (useGameStore.getState().currentScreenId === "FAILURE") return false;
     }
-    if (normalized.startsWith("item:")) return this.inventoryQuantity(this.stripPrefix(normalized)) > 0;
-    if (normalized.startsWith("flag:")) return Boolean(store.flags[this.stripPrefix(normalized)]);
-    return Boolean(store.flags[this.stripPrefix(normalized)] ?? store.stats[this.stripPrefix(normalized)] ?? true);
+    return true;
   }
 
-  private inventoryQuantity(itemId: string): number {
-    return useGameStore.getState().inventory.find((item) => item.item_id === itemId)?.quantity ?? 0;
-  }
-
-  private stripPrefix(value: string): string {
-    return value.replace(/^(flag|item|loot|stat):/u, "");
-  }
-
-  private applyEffect(effect: Effect) {
+  private applyEffect(effect: Effect, suppressRelationship = false, source?: LastChoiceMutationSource, failureSource?: CriticalFailureSource) {
+    if (suppressRelationship && isRelationshipEffectOp(effect.op)) return;
     const store = useGameStore.getState();
-    const target = this.stripPrefix(effect.target);
+    if (!shouldApplyEffect(effect, store)) return;
+    const target = stripConditionPrefix(effect.target);
     const amount = Number(effect.value ?? 1);
+    const beforeStat = (key: string) => useGameStore.getState().stats[key] ?? null;
+    const beforeItem = (itemId: string) => useGameStore.getState().inventory.find((entry) => entry.item_id === itemId)?.quantity ?? 0;
+    const recordAxis = (key: string, before: unknown) => {
+      if (!source) return;
+      const after = useGameStore.getState().stats[key] ?? null;
+      const numericBefore = typeof before === "number" ? before : Number(before);
+      const numericAfter = typeof after === "number" ? after : Number(after);
+      appendAxisMutation(this.lastChoiceTransaction, {
+        key,
+        kind: axisKind(key),
+        before: before === undefined ? null : before as number | string | boolean | null,
+        after: after === undefined ? null : after as number | string | boolean | null,
+        ...(Number.isFinite(numericBefore) && Number.isFinite(numericAfter) ? { delta: numericAfter - numericBefore } : {}),
+        source,
+      });
+    };
+    const recordItem = (itemId: string, beforeQty: number, itemSource = source) => {
+      if (!itemSource) return;
+      const afterQty = beforeItem(itemId);
+      appendItemMutation(this.lastChoiceTransaction, { itemId, beforeQty, afterQty, delta: afterQty - beforeQty, source: itemSource });
+    };
     switch (effect.op) {
       case "set_flag": store.setFlag(target, effect.value === undefined ? true : Boolean(effect.value)); break;
       case "clear_flag": store.setFlag(target, false); break;
       case "add_stat":
       case "add_trust":
       case "add_reputation":
-        if (target === "hp") { store.updateStat("injury", -amount); break; }
-        if (target === "contamination") { store.updateStat("contamination", amount); store.updateStat("infection", Math.ceil(amount * 0.25)); break; }
-        store.updateStat(target, amount); break;
+        if (target === "hp") { const before = beforeStat("injury"); store.updateStat("injury", -amount, failureSource); recordAxis("injury", before); break; }
+        if (target === "contamination") { const beforeContamination = beforeStat("contamination"); const beforeInfection = beforeStat("infection"); store.updateStat("contamination", amount, failureSource); store.updateStat("infection", Math.ceil(amount * 0.25), failureSource); recordAxis("contamination", beforeContamination); recordAxis("infection", beforeInfection); break; }
+        { const before = beforeStat(target); store.updateStat(target, amount, failureSource); recordAxis(target, before); break; }
       case "sub_stat":
-        if (target === "hp") { store.updateStat("injury", Math.ceil(amount * 0.65)); break; }
-        if (target === "contamination") { store.updateStat("contamination", -amount); store.updateStat("infection", -Math.ceil(amount * 0.25)); break; }
-        store.updateStat(target, -amount); break;
-      case "grant_item": store.addInventoryItem(target, amount); break;
-      case "remove_item": store.removeInventoryItem(target, amount); break;
-      case "grant_loot_table": this.grantLoot(target); break;
+        if (target === "hp") { const before = beforeStat("injury"); store.updateStat("injury", Math.ceil(amount * 0.65), failureSource); recordAxis("injury", before); break; }
+        if (target === "contamination") { const beforeContamination = beforeStat("contamination"); const beforeInfection = beforeStat("infection"); store.updateStat("contamination", -amount); store.updateStat("infection", -Math.ceil(amount * 0.25)); recordAxis("contamination", beforeContamination); recordAxis("infection", beforeInfection); break; }
+        { const before = beforeStat(target); store.updateStat(target, -amount); recordAxis(target, before); break; }
+      case "grant_item":
+        { const beforeQty = beforeItem(target);
+        store.addInventoryItem(target, amount);
+        if (this.pendingEvidenceSource) store.recordEvidenceAcquisition(target, amount, this.pendingEvidenceSource);
+        recordItem(target, beforeQty); break; }
+      case "remove_item": { const beforeQty = beforeItem(target); store.removeInventoryItem(target, amount); recordItem(target, beforeQty); break; }
+      case "grant_loot_table": {
+        const rolls = Math.max(1, Math.min(3, Math.floor(Number(effect.value ?? 1)) || 1));
+        for (let roll = 0; roll < rolls; roll += 1) this.grantLoot(target, source, roll);
+        break;
+      }
       case "set_value":
-      case "set_route": store.setValue(target, effect.value); break;
+      case "set_route": { const before = beforeStat(target); store.setValue(target, effect.value); recordAxis(target, before); break; }
       case "unlock_node":
       case "unlock_route": store.setFlag(target, true); break;
     }
   }
 
-  private grantLoot(lootTableId: string) {
+  private grantLoot(lootTableId: string, source?: LastChoiceMutationSource, roll = 0) {
     const table = contentLoader.getLootTable(lootTableId);
     if (!table) return;
-    const selected = this.pickLoot(table);
+    const selected = this.pickLoot(table, roll);
     const store = useGameStore.getState();
-    for (const entry of selected) store.addInventoryItem(entry.item_id, entry.qty);
+    for (const entry of selected) {
+      const beforeQty = store.inventory.find((item) => item.item_id === entry.item_id)?.quantity ?? 0;
+      store.addInventoryItem(entry.item_id, entry.qty);
+      const afterQty = useGameStore.getState().inventory.find((item) => item.item_id === entry.item_id)?.quantity ?? 0;
+      if (source && afterQty !== beforeQty) appendItemMutation(this.lastChoiceTransaction, { itemId: entry.item_id, beforeQty, afterQty, delta: afterQty - beforeQty, source: { ...source, path: source.path === "enemy_drop" ? "enemy_drop" : "loot_table", target: source.path === "enemy_drop" ? entry.item_id : lootTableId } });
+    }
   }
 
-  private pickLoot(table: LootTable): Array<{ item_id: string; qty: number }> {
-    return [...table.entries].sort((left, right) => right.weight - left.weight).slice(0, Math.max(1, table.rolls)).map((entry) => ({ item_id: entry.item_id, qty: entry.qty_min ?? 1 }));
+  private pickLoot(table: LootTable, roll = 0): Array<{ item_id: string; qty: number }> {
+    const store = useGameStore.getState();
+    const chapter = contentLoader.getChapter(store.currentChapterId ?? "");
+    const seed = [
+      store.currentChapterId ?? "NO_CHAPTER",
+      store.currentEventId ?? "NO_EVENT",
+      table.loot_table_id,
+      store.completedEvents.length,
+      store.elapsedHours,
+      ...(roll > 0 ? [`roll${roll}`] : []),
+    ].join(":");
+    return resolveWeightedLoot(table, {
+      seed,
+      chapterId: store.currentChapterId,
+      requiredItemIds: requiredItemIdsForChapter(chapter),
+      inventory: store.inventory,
+      itemLookup: (itemId) => contentLoader.getItem(itemId),
+    });
+  }
+
+  private grantEnemyDrops(enemyId: string | undefined) {
+    if (!enemyId) return;
+    const store = useGameStore.getState();
+    const enemy = contentLoader.getEnemy(enemyId);
+    const drops = (enemy?.drops ?? []).filter((itemId) => isItemEligibleForChapter(contentLoader.getItem(itemId), store.currentChapterId));
+    const granted: string[] = [];
+    for (let index = 0; index < drops.length; index += 1) {
+      const itemId = drops[index];
+      const beforeQty = useGameStore.getState().inventory.find((entry) => entry.item_id === itemId)?.quantity ?? 0;
+      const dropItem = contentLoader.getItem(itemId);
+      if (dropItem?.stackable === false && beforeQty >= Math.max(1, Number(dropItem.max_stack ?? 1))) continue;
+      granted.push(itemId);
+      store.addInventoryItem(itemId, 1);
+      const afterQty = useGameStore.getState().inventory.find((entry) => entry.item_id === itemId)?.quantity ?? 0;
+      if (afterQty !== beforeQty) appendItemMutation(this.lastChoiceTransaction, { itemId, beforeQty, afterQty, delta: afterQty - beforeQty, source: { path: "enemy_drop", index, op: "grant_item", target: itemId } });
+    }
+    if (enemy?.loot_table_id) this.grantLoot(enemy.loot_table_id, { path: "enemy_drop", index: drops.length, op: "grant_loot_table", target: enemy.loot_table_id });
+    if (granted.length > 0) store.appendSurvivalLog(`전투 회수: ${granted.map((itemId) => contentLoader.getItem(itemId)?.name_ko ?? itemId).join(", ")}`);
+  }
+
+  private commitLastChoice(resolution: LastChoiceReceipt["resolution"]): void {
+    const transaction = this.lastChoiceTransaction;
+    this.lastChoiceTransaction = null;
+    if (!transaction) return;
+    useGameStore.getState().commitLastChoiceReceipt(transaction, resolution);
+  }
+
+  private commitCombatReward(): void {
+    const transaction = this.combatRewardTransaction;
+    this.combatRewardTransaction = null;
+    if (!transaction || transaction.effects.length === 0) return;
+    useGameStore.getState().commitCombatRewardReceipt(transaction);
   }
 }
 

@@ -1,0 +1,2066 @@
+[
+  {
+    "event_id": "EV_CH19_ENTRY",
+    "event_type": "dialogue",
+    "node_id": "CH19_N01",
+    "title": "외해 전초 진입",
+    "repeatable": false,
+    "once_per_run": true,
+    "priority": 99,
+    "conditions": [],
+    "presentation": {
+      "layout": "choice",
+      "art_key": "ch19_entry",
+      "music_key": "ch19_entry",
+      "widget_overrides": [
+        "order_score",
+        "witness_score",
+        "solidarity_score",
+        "public_support",
+        "capacity_pressure",
+        "broadcast_ready",
+        "field_actions_remaining"
+      ]
+    },
+    "text": {
+      "summary": "외해 전초 끝자락에서 검역 밴드와 방송 릴, 잔존 선실 목록이 한 테이블에 모인다. 닫힌 문을 지킬수록 바깥의 목소리는 더 커진다.",
+      "body": [
+        "외해 전초의 창문은 소금기와 먼지로 흐렸고, 방송 릴은 끊어진 부분마다 짧은 숨을 냈다.",
+        "차문식: 검역을 닫으면 안전해 보이겠지. 기록을 공개하면 안전하다는 말이 깨질 거야. 선실을 나눠 열면 남은 사람들의 순서가 다시 흔들린다.",
+        "차문식은 검역 밴드를 손가락으로 튕겼다. 얇은 고무 소리가 전초 안을 지나 바다 쪽으로 사라졌다."
+      ],
+      "scene_blocks": [
+        {
+          "block_id": "b_orxc7e",
+          "kind": "narration",
+          "lines": [
+            "외해 전초의 창문은 소금기와 먼지로 흐렸고, 방송 릴은 끊어진 부분마다 짧은 숨을 냈다."
+          ]
+        },
+        {
+          "block_id": "b_0p1uud",
+          "kind": "dialogue",
+          "speaker_id": "",
+          "speaker_label": "차문식",
+          "lines": [
+            "검역을 닫으면 안전해 보이겠지. 기록을 공개하면 안전하다는 말이 깨질 거야. 선실을 나눠 열면 남은 사람들의 순서가 다시 흔들린다."
+          ],
+          "emphasis": "외해 전초 진입: 대가가 드러나는 순간"
+        },
+        {
+          "block_id": "b_4x12ab",
+          "kind": "narration",
+          "lines": [
+            "차문식은 검역 밴드를 손가락으로 튕겼다. 얇은 고무 소리가 전초 안을 지나 바다 쪽으로 사라졌다."
+          ]
+        }
+      ],
+      "carry_line": "외해 전초의 검역 밴드와 방송 릴이 마지막 선택을 기다린다."
+    },
+    "npc_ids": [
+      "npc_cha_munsik",
+      "npc_yoon_haein",
+      "npc_kim_ara",
+      "npc_nam_suryeon"
+    ],
+    "loot_table_ids": [
+      "lt_global_basic_office"
+    ],
+    "choices": [
+      {
+        "choice_id": "ch19_entry_go",
+        "label": "검역 밴드와 방송 릴을 대조한다",
+        "conditions": [],
+        "preview": "검역 질서, 외해 기록, 잔존 선실 중 마지막 공개 전 기준을 정한다.",
+        "effects": [],
+        "next_event_id": "EV_CH19_ROUTE",
+        "intent_tags": [
+          "검역",
+          "방송",
+          "선실",
+          "외해"
+        ],
+        "gain_label": "최종 공개 기준 확보",
+        "cost_label": "안전 서사 균열",
+        "risk_label": "검역 불신과 선실 혼란"
+      }
+    ],
+    "on_enter_effects": [
+      {
+        "op": "set_flag",
+        "target": "flag:ch19_entry",
+        "value": true
+      },
+      {
+        "op": "set_value",
+        "target": "field_actions_remaining",
+        "value": 2
+      }
+    ],
+    "on_complete_effects": []
+  },
+  {
+    "event_id": "EV_CH19_ROUTE",
+    "event_type": "choice",
+    "node_id": "CH19_N02",
+    "title": "외해 공개 기준 선택",
+    "repeatable": false,
+    "once_per_run": true,
+    "priority": 98,
+    "conditions": [
+      "flag:ch19_entry"
+    ],
+    "presentation": {
+      "layout": "choice",
+      "art_key": "ch19_route",
+      "music_key": "ch19_route",
+      "widget_overrides": [
+        "order_score",
+        "witness_score",
+        "solidarity_score",
+        "public_support",
+        "capacity_pressure",
+        "broadcast_ready",
+        "field_actions_remaining"
+      ]
+    },
+    "text": {
+      "summary": "검역 질서를 닫을지, 외해 기록을 공개할지, 잔존 선실을 나눠 열지 중 하나를 고정해야 한다.",
+      "body": [
+        "검역 방송 교차점 앞에서 검역 밴드와 방송 릴, 잔존 선실 목록이 같은 테이블을 차지했다.",
+        "차문식: 이제 기준을 피할 수는 없어. 어느 문장을 고르든 다른 둘의 비용도 같이 떠안게 된다.",
+        "외해 전초의 뒤쪽 얼굴이 여기서부터 바뀐다."
+      ],
+      "scene_blocks": [
+        {
+          "block_id": "b_9gp1vt",
+          "kind": "narration",
+          "lines": [
+            "검역 방송 교차점 앞에서 검역 밴드와 방송 릴, 잔존 선실 목록이 같은 테이블을 차지했다."
+          ]
+        },
+        {
+          "block_id": "b_j95fdp",
+          "kind": "dialogue",
+          "speaker_id": "",
+          "speaker_label": "차문식",
+          "lines": [
+            "이제 기준을 피할 수는 없어.",
+            "어느 문장을 고르든 다른 둘의 비용도 같이 떠안게 된다."
+          ],
+          "emphasis": "외해 공개 기준 선택: 대가가 드러나는 순간"
+        },
+        {
+          "block_id": "b_9wziq7",
+          "kind": "narration",
+          "lines": [
+            "외해 전초의 뒤쪽 얼굴이 여기서부터 바뀐다."
+          ]
+        }
+      ],
+      "carry_line": "외해 전초의 핵심 노선을 하나로 고정해야 한다."
+    },
+    "npc_ids": [
+      "npc_cha_munsik",
+      "npc_yoon_haein",
+      "npc_kim_ara",
+      "npc_nam_suryeon"
+    ],
+    "loot_table_ids": [
+      "lt_global_basic_office"
+    ],
+    "choices": [
+      {
+        "choice_id": "ch19_route_order",
+        "label": "검역 질서를 닫는다",
+        "conditions": [],
+        "preview": "최종 게이트를 닫아 처리량과 검역 순서를 유지한다.",
+        "effects": [
+          {
+            "op": "set_route",
+            "target": "route.current",
+            "value": "order_score"
+          },
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_route_locked",
+            "value": true
+          },
+          {
+            "op": "add_stat",
+            "target": "order_score",
+            "value": 2
+          },
+          {
+            "op": "add_stat",
+            "target": "capacity_pressure",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_ROUTE_ORDER"
+      },
+      {
+        "choice_id": "ch19_route_witness",
+        "label": "외해 기록을 공개한다",
+        "conditions": [],
+        "preview": "어떻게 선별이 굴러가는지 외해 바람 속에 그대로 남긴다.",
+        "effects": [
+          {
+            "op": "set_route",
+            "target": "route.current",
+            "value": "witness_score"
+          },
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_route_locked",
+            "value": true
+          },
+          {
+            "op": "add_stat",
+            "target": "witness_score",
+            "value": 2
+          },
+          {
+            "op": "add_stat",
+            "target": "broadcast_ready",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_ROUTE_WITNESS"
+      },
+      {
+        "choice_id": "ch19_route_solidarity",
+        "label": "잔존 선실을 나눠 연다",
+        "conditions": [],
+        "preview": "남은 선실을 억지로 나눠 더 많은 사람을 게이트 안으로 들인다.",
+        "effects": [
+          {
+            "op": "set_route",
+            "target": "route.current",
+            "value": "solidarity_score"
+          },
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_route_locked",
+            "value": true
+          },
+          {
+            "op": "add_stat",
+            "target": "solidarity_score",
+            "value": 2
+          },
+          {
+            "op": "add_stat",
+            "target": "capacity_pressure",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_ROUTE_SOLIDARITY"
+      }
+    ],
+    "on_enter_effects": [],
+    "on_complete_effects": []
+  },
+  {
+    "event_id": "EV_CH19_ROUTE_ORDER",
+    "event_type": "dialogue",
+    "node_id": "CH19_N02",
+    "title": "검역 질서 유지",
+    "repeatable": false,
+    "once_per_run": true,
+    "priority": 97,
+    "conditions": [
+      "route.current=order_score",
+      "flag:ch19_route_locked"
+    ],
+    "presentation": {
+      "layout": "choice",
+      "art_key": "ch19_route",
+      "music_key": "ch19_route",
+      "widget_overrides": [
+        "order_score",
+        "witness_score",
+        "solidarity_score",
+        "public_support",
+        "capacity_pressure",
+        "broadcast_ready",
+        "field_actions_remaining"
+      ]
+    },
+    "text": {
+      "summary": "가족 사진과 손목 밴드 묶음을 증거로 삼아 검역 질서 문장을 잠글 쪽으로 움직인다.",
+      "body": [
+        "가족 사진과 밴드 묶음이 같은 탁자 위에 놓이자, 차문식은 처리량 문장이 얼마나 많은 얼굴을 바깥에 남길지 더 분명히 읽었다.",
+        "차문식: 질서를 잠그면 문장은 깔끔해져. 대신 바깥에 남을 사람의 이름도 그만큼 차갑게 굳어.",
+        "외해 전초의 바람은 논리보다 먼저 가족 사진의 표정을 판결 초안에 눌러 담았다."
+      ],
+      "scene_blocks": [
+        {
+          "block_id": "ev_ch19_route_order_n1",
+          "kind": "narration",
+          "lines": [
+            "가족 사진과 밴드 묶음이 같은 탁자 위에 놓이자, 차문식은 처리량 문장이 얼마나 많은 얼굴을 바깥에 남길지 더 분명히 읽었다."
+          ]
+        },
+        {
+          "block_id": "ev_ch19_route_order_d1",
+          "kind": "dialogue",
+          "speaker_id": "npc_cha_munsik",
+          "speaker_label": "차문식",
+          "lines": [
+            "질서를 잠그면 문장은 깔끔해져.",
+            "대신 바깥에 남을 사람의 이름도 그만큼 차갑게 굳어."
+          ],
+          "emphasis": "검역 질서 유지: 물건보다 먼저 비친 얼굴"
+        },
+        {
+          "block_id": "ev_ch19_route_order_n2",
+          "kind": "narration",
+          "lines": [
+            "외해 전초의 바람은 논리보다 먼저 가족 사진의 표정을 판결 초안에 눌러 담았다."
+          ]
+        }
+      ],
+      "carry_line": "질서 판결문 초안을 향해 움직인다. 처리량은 살지만 바깥에 남길 이름도 더 분명해진다."
+    },
+    "npc_ids": [
+      "npc_cha_munsik",
+      "npc_yoon_haein",
+      "npc_kim_ara",
+      "npc_nam_suryeon"
+    ],
+    "loot_table_ids": [
+      "lt_global_basic_office"
+    ],
+    "choices": [
+      {
+        "choice_id": "ch19_order_advance",
+        "label": "검역 질서 유지를 확정한다",
+        "conditions": [],
+        "preview": "질서 판결문 초안을 향해 움직인다. 처리량은 살지만 바깥에 남길 이름도 더 분명해진다.",
+        "effects": [
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_route_order",
+            "value": true
+          },
+          {
+            "op": "add_stat",
+            "target": "order_score",
+            "value": 1
+          },
+          {
+            "op": "add_stat",
+            "target": "order_score",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_APPROACH"
+      }
+    ],
+    "on_enter_effects": [],
+    "on_complete_effects": []
+  },
+  {
+    "event_id": "EV_CH19_ROUTE_WITNESS",
+    "event_type": "dialogue",
+    "node_id": "CH19_N02",
+    "title": "외해 기록 공개",
+    "repeatable": false,
+    "once_per_run": true,
+    "priority": 96,
+    "conditions": [
+      "route.current=witness_score",
+      "flag:ch19_route_locked"
+    ],
+    "presentation": {
+      "layout": "choice",
+      "art_key": "ch19_route",
+      "music_key": "ch19_route",
+      "widget_overrides": [
+        "order_score",
+        "witness_score",
+        "solidarity_score",
+        "public_support",
+        "capacity_pressure",
+        "broadcast_ready",
+        "field_actions_remaining"
+      ]
+    },
+    "text": {
+      "summary": "떨리는 번호표와 화면 기록을 끝까지 남겨 배제 자체가 초안에 찍히게 만든다.",
+      "body": [
+        "차문식은 카메라 프레임 안쪽 번호표 떨림을 지우지 않은 채 초안 종이 위에 옮겨 적었다.",
+        "차문식: 기록을 잠그면 거짓말은 줄어. 대신 우리가 끝내 못 태운 얼굴도 모두 같이 남아 버리지.",
+        "외해 전초 초안은 설명문이 아니라 카메라가 놓치지 못한 떨림의 목록이 됐다."
+      ],
+      "scene_blocks": [
+        {
+          "block_id": "ev_ch19_route_witness_n1",
+          "kind": "narration",
+          "lines": [
+            "차문식은 카메라 프레임 안쪽 번호표 떨림을 지우지 않은 채 초안 종이 위에 옮겨 적었다."
+          ]
+        },
+        {
+          "block_id": "ev_ch19_route_witness_d1",
+          "kind": "dialogue",
+          "speaker_id": "npc_cha_munsik",
+          "speaker_label": "차문식",
+          "lines": [
+            "기록을 잠그면 거짓말은 줄어.",
+            "대신 우리가 끝내 못 태운 얼굴도 모두 같이 남아 버리지."
+          ],
+          "emphasis": "외해 기록 공개: 물건보다 먼저 비친 얼굴"
+        },
+        {
+          "block_id": "ev_ch19_route_witness_n2",
+          "kind": "narration",
+          "lines": [
+            "외해 전초 초안은 설명문이 아니라 카메라가 놓치지 못한 떨림의 목록이 됐다."
+          ]
+        }
+      ],
+      "carry_line": "증언 판결문 초안을 향해 움직인다. 숨길 수는 없지만 그만큼 더 많은 상처를 공개한다."
+    },
+    "npc_ids": [
+      "npc_cha_munsik",
+      "npc_yoon_haein",
+      "npc_kim_ara",
+      "npc_nam_suryeon"
+    ],
+    "loot_table_ids": [
+      "lt_global_basic_office"
+    ],
+    "choices": [
+      {
+        "choice_id": "ch19_witness_advance",
+        "label": "외해 기록 공개를 확정한다",
+        "conditions": [],
+        "preview": "증언 판결문 초안을 향해 움직인다. 숨길 수는 없지만 그만큼 더 많은 상처를 공개한다.",
+        "effects": [
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_route_witness",
+            "value": true
+          },
+          {
+            "op": "add_stat",
+            "target": "witness_score",
+            "value": 1
+          },
+          {
+            "op": "add_stat",
+            "target": "public_support",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_APPROACH"
+      }
+    ],
+    "on_enter_effects": [],
+    "on_complete_effects": []
+  },
+  {
+    "event_id": "EV_CH19_ROUTE_SOLIDARITY",
+    "event_type": "dialogue",
+    "node_id": "CH19_N02",
+    "title": "잔존 선실 개방",
+    "repeatable": false,
+    "once_per_run": true,
+    "priority": 95,
+    "conditions": [
+      "route.current=solidarity_score",
+      "flag:ch19_route_locked"
+    ],
+    "presentation": {
+      "layout": "choice",
+      "art_key": "ch19_route",
+      "music_key": "ch19_route",
+      "widget_overrides": [
+        "order_score",
+        "witness_score",
+        "solidarity_score",
+        "public_support",
+        "capacity_pressure",
+        "broadcast_ready",
+        "field_actions_remaining"
+      ]
+    },
+    "text": {
+      "summary": "찢긴 손목밴드 묶음을 든 채 남은 선실을 나눠 더 많은 사람을 안쪽으로 넣는 문장을 고른다.",
+      "body": [
+        "서로 다른 색의 손목밴드가 한 줌으로 묶인 채 탁자에 올라오자, 연대 문장은 처음부터 게이트 붕괴의 대가를 품고 있었다.",
+        "차문식: 더 많은 사람을 안으로 밀어 넣을 수는 있어. 하지만 그 문장을 잠그는 순간 게이트 전체의 상처도 같이 결말이 돼.",
+        "연대 초안은 더 많은 생존을 약속하는 동시에 구조물 전체의 균열을 함께 서명하게 만들었다."
+      ],
+      "scene_blocks": [
+        {
+          "block_id": "ev_ch19_route_solidarity_n1",
+          "kind": "narration",
+          "lines": [
+            "서로 다른 색의 손목밴드가 한 줌으로 묶인 채 탁자에 올라오자, 연대 문장은 처음부터 게이트 붕괴의 대가를 품고 있었다."
+          ]
+        },
+        {
+          "block_id": "ev_ch19_route_solidarity_d1",
+          "kind": "dialogue",
+          "speaker_id": "npc_cha_munsik",
+          "speaker_label": "차문식",
+          "lines": [
+            "더 많은 사람을 안으로 밀어 넣을 수는 있어.",
+            "하지만 그 문장을 잠그는 순간 게이트 전체의 상처도 같이 결말이 돼."
+          ],
+          "emphasis": "잔존 선실 개방: 물건보다 먼저 비친 얼굴"
+        },
+        {
+          "block_id": "ev_ch19_route_solidarity_n2",
+          "kind": "narration",
+          "lines": [
+            "연대 초안은 더 많은 생존을 약속하는 동시에 구조물 전체의 균열을 함께 서명하게 만들었다."
+          ]
+        }
+      ],
+      "carry_line": "연대 판결문 초안을 향해 움직인다. 더 많은 사람을 살리지만 게이트 상처도 결말이 된다."
+    },
+    "npc_ids": [
+      "npc_cha_munsik",
+      "npc_yoon_haein",
+      "npc_kim_ara",
+      "npc_nam_suryeon"
+    ],
+    "loot_table_ids": [
+      "lt_global_basic_office"
+    ],
+    "choices": [
+      {
+        "choice_id": "ch19_solidarity_advance",
+        "label": "잔존 선실 개방을 확정한다",
+        "conditions": [],
+        "preview": "연대 판결문 초안을 향해 움직인다. 더 많은 사람을 살리지만 게이트 상처도 결말이 된다.",
+        "effects": [
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_route_solidarity",
+            "value": true
+          },
+          {
+            "op": "add_stat",
+            "target": "solidarity_score",
+            "value": 1
+          },
+          {
+            "op": "add_stat",
+            "target": "solidarity_score",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_APPROACH"
+      }
+    ],
+    "on_enter_effects": [],
+    "on_complete_effects": []
+  },
+  {
+    "event_id": "EV_CH19_APPROACH",
+    "event_type": "choice",
+    "node_id": "CH19_N02",
+    "title": "전초 압박선 정리",
+    "repeatable": false,
+    "once_per_run": true,
+    "priority": 94,
+    "conditions": [
+      "flag:ch19_route_locked"
+    ],
+    "presentation": {
+      "layout": "choice",
+      "art_key": "ch19_approach",
+      "music_key": "ch19_approach",
+      "widget_overrides": [
+        "order_score",
+        "witness_score",
+        "solidarity_score",
+        "capacity_pressure",
+        "field_actions_remaining"
+      ]
+    },
+    "text": {
+      "summary": "정한 노선을 실제 접근 방식으로 바꾸는 구간이다.",
+      "body": [
+        "교차점을 지나자 선택은 보고서가 아니라 문틈 너머에서 기다리는 선실의 숨소리로 다가왔다.",
+        "차문식: 이제는 말이 아니라 접근 방식이 사람을 갈라. 어느 줄을 먼저 손대느냐가 다음 장면의 죄값이 돼.",
+        "외해 전초의 병목은 정면에서 몸으로 풀어야 했다."
+      ],
+      "scene_blocks": [
+        {
+          "block_id": "b_1lachk",
+          "kind": "narration",
+          "lines": [
+            "교차점을 지나자 선택은 보고서가 아니라 문틈 너머에서 기다리는 선실의 숨소리로 다가왔다."
+          ]
+        },
+        {
+          "block_id": "b_nakfh8",
+          "kind": "dialogue",
+          "speaker_id": "",
+          "speaker_label": "차문식",
+          "lines": [
+            "이제는 말이 아니라 접근 방식이 사람을 갈라.",
+            "어느 줄을 먼저 손대느냐가 다음 장면의 죄값이 돼."
+          ],
+          "emphasis": "전초 압박선 정리: 대가가 드러나는 순간"
+        },
+        {
+          "block_id": "b_klxud1",
+          "kind": "narration",
+          "lines": [
+            "외해 전초의 병목은 정면에서 몸으로 풀어야 했다."
+          ]
+        }
+      ],
+      "carry_line": "앵커 지점으로 밀고 들어가야 한다."
+    },
+    "npc_ids": [
+      "npc_cha_munsik",
+      "npc_yoon_haein",
+      "npc_kim_ara",
+      "npc_nam_suryeon"
+    ],
+    "loot_table_ids": [
+      "lt_global_basic_office"
+    ],
+    "choices": [
+      {
+        "choice_id": "ch19_approach_a",
+        "label": "앞줄부터 밀어 정리한다",
+        "conditions": [],
+        "preview": "당장 눈앞의 병목을 먼저 푼다.",
+        "effects": [
+          {
+            "op": "add_stat",
+            "target": "capacity_pressure",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_ANCHOR"
+      },
+      {
+        "choice_id": "ch19_approach_b",
+        "label": "약한 줄부터 붙든다",
+        "conditions": [],
+        "preview": "속도는 줄어도 낙오를 덜 남긴다.",
+        "effects": [
+          {
+            "op": "add_stat",
+            "target": "public_support",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_ANCHOR"
+      }
+    ],
+    "on_enter_effects": [],
+    "on_complete_effects": []
+  },
+  {
+    "event_id": "EV_CH19_ANCHOR",
+    "event_type": "choice",
+    "node_id": "CH19_N03",
+    "title": "검역 앵커",
+    "repeatable": false,
+    "once_per_run": true,
+    "priority": 93,
+    "conditions": [
+      "flag:ch19_route_locked"
+    ],
+    "presentation": {
+      "layout": "choice",
+      "art_key": "ch19_anchor",
+      "music_key": "ch19_anchor",
+      "widget_overrides": [
+        "order_score",
+        "witness_score",
+        "solidarity_score",
+        "field_actions_remaining"
+      ]
+    },
+    "text": {
+      "summary": "검역 앵커를 붙드는 순간 이후 분기 전체가 실제로 움직이기 시작한다.",
+      "body": [
+        "검역 앵커에서는 사람보다 규칙이 먼저 움직이는지, 규칙보다 사람이 먼저 움직이는지가 바로 드러났다.",
+        "차문식: 앵커를 놓치면 다음 선택은 전부 떠다닌다. 한 번 고정하면 남겨질 사람도 같이 고정돼.",
+        "차문식은 손잡이보다 사람 얼굴을 먼저 확인했다."
+      ],
+      "scene_blocks": [
+        {
+          "block_id": "b_btaq5b",
+          "kind": "narration",
+          "lines": [
+            "검역 앵커에서는 사람보다 규칙이 먼저 움직이는지, 규칙보다 사람이 먼저 움직이는지가 바로 드러났다."
+          ]
+        },
+        {
+          "block_id": "b_vpit0y",
+          "kind": "dialogue",
+          "speaker_id": "",
+          "speaker_label": "차문식",
+          "lines": [
+            "앵커를 놓치면 다음 선택은 전부 떠다닌다.",
+            "한 번 고정하면 남겨질 사람도 같이 고정돼."
+          ],
+          "emphasis": "검역 앵커: 대가가 드러나는 순간"
+        },
+        {
+          "block_id": "b_w0n84e",
+          "kind": "narration",
+          "lines": [
+            "차문식은 손잡이보다 사람 얼굴을 먼저 확인했다."
+          ]
+        }
+      ],
+      "carry_line": "검역 앵커를 확보하고 현장 갈림길로 넘어간다."
+    },
+    "npc_ids": [
+      "npc_cha_munsik",
+      "npc_yoon_haein",
+      "npc_kim_ara",
+      "npc_nam_suryeon"
+    ],
+    "loot_table_ids": [
+      "lt_global_basic_office"
+    ],
+    "choices": [
+      {
+        "choice_id": "ch19_anchor_hold",
+        "label": "기준선을 먼저 고정한다",
+        "conditions": [],
+        "preview": "기준을 선명하게 만들어 이후 흐름을 잡는다.",
+        "effects": [
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_anchor_secured",
+            "value": true
+          },
+          {
+            "op": "add_stat",
+            "target": "order_score",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_FIELD_HUB"
+      },
+      {
+        "choice_id": "ch19_anchor_people",
+        "label": "사람 흐름부터 붙든다",
+        "conditions": [],
+        "preview": "기준보다 현장 움직임을 우선해 앵커를 세운다.",
+        "effects": [
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_anchor_secured",
+            "value": true
+          },
+          {
+            "op": "add_stat",
+            "target": "solidarity_score",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_FIELD_HUB"
+      }
+    ],
+    "on_enter_effects": [],
+    "on_complete_effects": []
+  },
+  {
+    "event_id": "EV_CH19_FIELD_HUB",
+    "event_type": "choice",
+    "node_id": "CH19_N04",
+    "title": "현장 갈림길",
+    "repeatable": true,
+    "once_per_run": false,
+    "priority": 92,
+    "conditions": [
+      "flag:ch19_anchor_secured"
+    ],
+    "presentation": {
+      "layout": "choice",
+      "art_key": "ch19_field",
+      "music_key": "ch19_field",
+      "widget_overrides": [
+        "order_score",
+        "witness_score",
+        "solidarity_score",
+        "capacity_pressure",
+        "field_actions_remaining"
+      ]
+    },
+    "text": {
+      "summary": "두 개의 현장 작업과 수색, 최종 준비 중 무엇을 먼저 할지 정하는 구간이다.",
+      "body": [
+        "선실 갈림길에서는 손 하나를 어디에 쓰느냐가 곧 다음 장면의 얼굴을 바꿨다.",
+        "차문식: 한 번에 다 할 수는 없어. 남길 흔적을 고르고 나머지는 대가로 받아들여야 해.",
+        "차문식은 물건보다 우선순위를 고르는 표정으로 갈림길을 봤다."
+      ],
+      "scene_blocks": [
+        {
+          "block_id": "b_oqshfh",
+          "kind": "narration",
+          "lines": [
+            "선실 갈림길에서는 손 하나를 어디에 쓰느냐가 곧 다음 장면의 얼굴을 바꿨다."
+          ]
+        },
+        {
+          "block_id": "b_quwrck",
+          "kind": "dialogue",
+          "speaker_id": "",
+          "speaker_label": "차문식",
+          "lines": [
+            "한 번에 다 할 수는 없어.",
+            "남길 흔적을 고르고 나머지는 대가로 받아들여야 해."
+          ],
+          "emphasis": "현장 갈림길: 대가가 드러나는 순간"
+        },
+        {
+          "block_id": "b_g1ct7q",
+          "kind": "narration",
+          "lines": [
+            "차문식은 물건보다 우선순위를 고르는 표정으로 갈림길을 봤다."
+          ]
+        }
+      ],
+      "carry_line": "남은 행동 횟수 안에서 무엇을 챙길지 정해야 한다."
+    },
+    "npc_ids": [
+      "npc_cha_munsik",
+      "npc_yoon_haein",
+      "npc_kim_ara",
+      "npc_nam_suryeon"
+    ],
+    "loot_table_ids": [
+      "lt_global_basic_office"
+    ],
+    "choices": [
+      {
+        "choice_id": "ch19_field_a",
+        "label": "검역 밴드 정렬",
+        "conditions": [
+          "field_actions_remaining>=1",
+          "!flag:ch19_queue_done"
+        ],
+        "preview": "현장 갈림길: 최종 검역 밴드를 다시 묶어 누가 문 앞에 설지 확정한다.",
+        "effects": [
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_queue_pending",
+            "value": true
+          }
+        ],
+        "next_event_id": "EV_CH19_ACTION_A"
+      },
+      {
+        "choice_id": "ch19_field_b",
+        "label": "방송 릴 정비",
+        "conditions": [
+          "field_actions_remaining>=1",
+          "!flag:ch19_broadcast_done"
+        ],
+        "preview": "현장 갈림길: 외해 기록과 방송 릴을 묶어 최종 선별의 증거를 살린다.",
+        "effects": [
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_broadcast_pending",
+            "value": true
+          }
+        ],
+        "next_event_id": "EV_CH19_ACTION_B"
+      },
+      {
+        "choice_id": "ch19_scavenge",
+        "label": "현장 수색",
+        "conditions": [],
+        "preview": "외해 전초 주변에서 생존 장비와 기록물을 훑는다.",
+        "effects": [],
+        "next_event_id": "EV_CH19_SCAVENGE"
+      },
+      {
+        "choice_id": "ch19_prep",
+        "label": "최종 준비",
+        "conditions": [
+          "flag:ch19_queue_done|flag:ch19_broadcast_done|field_actions_remaining<=0"
+        ],
+        "preview": "이제 남은 선택을 묶고 마지막 구간으로 들어간다.",
+        "effects": [
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_prep_ready",
+            "value": true
+          }
+        ],
+        "next_event_id": "EV_CH19_PREP"
+      }
+    ],
+    "on_enter_effects": [],
+    "on_complete_effects": []
+  },
+  {
+    "event_id": "EV_CH19_ACTION_A",
+    "event_type": "choice",
+    "node_id": "CH19_N04",
+    "title": "검역 밴드 정렬",
+    "repeatable": false,
+    "once_per_run": true,
+    "priority": 91,
+    "conditions": [
+      "flag:ch19_queue_pending"
+    ],
+    "presentation": {
+      "layout": "choice",
+      "art_key": "ch19_queue",
+      "music_key": "ch19_queue",
+      "widget_overrides": [
+        "order_score",
+        "witness_score",
+        "solidarity_score",
+        "field_actions_remaining"
+      ]
+    },
+    "text": {
+      "summary": "검역 밴드 정렬: 최종 검역 밴드를 다시 묶어 누가 문 앞에 설지 확정한다.",
+      "body": [
+        "최종 검역 밴드를 다시 묶어 누가 문 앞에 설지 확정한다. 작은 손동작 하나가 다음 장면의 선별 표정까지 같이 바꾼다.",
+        "차문식: 여기서 챙기는 건 물건이 아니라 우선순위야. 무엇을 손에 쥐느냐에 따라 누가 뒤로 밀릴지 결정돼.",
+        "차문식은 손에 들어온 물건보다 그 물건이 비출 얼굴을 먼저 계산했다."
+      ],
+      "scene_blocks": [
+        {
+          "block_id": "b_ffxmy8",
+          "kind": "narration",
+          "lines": [
+            "최종 검역 밴드를 다시 묶어 누가 문 앞에 설지 확정한다. 작은 손동작 하나가 다음 장면의 선별 표정까지 같이 바꾼다."
+          ]
+        },
+        {
+          "block_id": "b_w0wjfg",
+          "kind": "dialogue",
+          "speaker_id": "",
+          "speaker_label": "차문식",
+          "lines": [
+            "여기서 챙기는 건 물건이 아니라 우선순위야.",
+            "무엇을 손에 쥐느냐에 따라 누가 뒤로 밀릴지 결정돼."
+          ],
+          "emphasis": "검역 밴드 정렬: 대가가 드러나는 순간"
+        },
+        {
+          "block_id": "b_qi8qa6",
+          "kind": "narration",
+          "lines": [
+            "차문식은 손에 들어온 물건보다 그 물건이 비출 얼굴을 먼저 계산했다."
+          ]
+        }
+      ],
+      "carry_line": "검역 밴드 정렬의 흔적이 남았다."
+    },
+    "npc_ids": [
+      "npc_cha_munsik",
+      "npc_yoon_haein",
+      "npc_kim_ara",
+      "npc_nam_suryeon"
+    ],
+    "loot_table_ids": [
+      "lt_global_basic_office"
+    ],
+    "choices": [
+      {
+        "choice_id": "ch19_queue_1",
+        "label": "검역 우선 기준을 유지한다",
+        "conditions": [],
+        "preview": "게이트는 안정되지만 배제의 흔적도 노골적이 된다.",
+        "effects": [
+          {
+            "op": "sub_stat",
+            "target": "field_actions_remaining",
+            "value": 1
+          },
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_queue_done",
+            "value": true
+          },
+          {
+            "op": "clear_flag",
+            "target": "flag:ch19_queue_pending",
+            "value": true
+          },
+          {
+            "op": "grant_loot_table",
+            "target": "loot:lt_global_basic_office",
+            "value": 1
+          },
+          {
+            "op": "add_stat",
+            "target": "order_score",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_FIELD_HUB"
+      },
+      {
+        "choice_id": "ch19_queue_2",
+        "label": "현장 교정선을 섞는다",
+        "conditions": [],
+        "preview": "얼굴은 살지만 기준은 더 흔들린다.",
+        "effects": [
+          {
+            "op": "sub_stat",
+            "target": "field_actions_remaining",
+            "value": 1
+          },
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_queue_done",
+            "value": true
+          },
+          {
+            "op": "clear_flag",
+            "target": "flag:ch19_queue_pending",
+            "value": true
+          },
+          {
+            "op": "grant_loot_table",
+            "target": "loot:lt_global_basic_office",
+            "value": 1
+          },
+          {
+            "op": "add_stat",
+            "target": "capacity_pressure",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_FIELD_HUB"
+      }
+    ],
+    "on_enter_effects": [],
+    "on_complete_effects": []
+  },
+  {
+    "event_id": "EV_CH19_ACTION_B",
+    "event_type": "choice",
+    "node_id": "CH19_N04",
+    "title": "방송 릴 정비",
+    "repeatable": false,
+    "once_per_run": true,
+    "priority": 90,
+    "conditions": [
+      "flag:ch19_broadcast_pending"
+    ],
+    "presentation": {
+      "layout": "choice",
+      "art_key": "ch19_broadcast",
+      "music_key": "ch19_broadcast",
+      "widget_overrides": [
+        "order_score",
+        "witness_score",
+        "solidarity_score",
+        "field_actions_remaining"
+      ]
+    },
+    "text": {
+      "summary": "방송 릴 정비: 외해 기록과 방송 릴을 묶어 최종 선별의 증거를 살린다.",
+      "body": [
+        "외해 기록과 방송 릴을 묶어 최종 선별의 증거를 살린다. 작은 손동작 하나가 다음 장면의 선별 표정까지 같이 바꾼다.",
+        "차문식: 여기서 챙기는 건 물건이 아니라 우선순위야. 무엇을 손에 쥐느냐에 따라 누가 뒤로 밀릴지 결정돼.",
+        "차문식은 손에 들어온 물건보다 그 물건이 비출 얼굴을 먼저 계산했다."
+      ],
+      "scene_blocks": [
+        {
+          "block_id": "b_vh9su3",
+          "kind": "narration",
+          "lines": [
+            "외해 기록과 방송 릴을 묶어 최종 선별의 증거를 살린다. 작은 손동작 하나가 다음 장면의 선별 표정까지 같이 바꾼다."
+          ]
+        },
+        {
+          "block_id": "b_htu1lz",
+          "kind": "dialogue",
+          "speaker_id": "",
+          "speaker_label": "차문식",
+          "lines": [
+            "여기서 챙기는 건 물건이 아니라 우선순위야.",
+            "무엇을 손에 쥐느냐에 따라 누가 뒤로 밀릴지 결정돼."
+          ],
+          "emphasis": "방송 릴 정비: 대가가 드러나는 순간"
+        },
+        {
+          "block_id": "b_qt3cq8",
+          "kind": "narration",
+          "lines": [
+            "차문식은 손에 들어온 물건보다 그 물건이 비출 얼굴을 먼저 계산했다."
+          ]
+        }
+      ],
+      "carry_line": "방송 릴 정비의 흔적이 남았다."
+    },
+    "npc_ids": [
+      "npc_cha_munsik",
+      "npc_yoon_haein",
+      "npc_kim_ara",
+      "npc_nam_suryeon"
+    ],
+    "loot_table_ids": [
+      "lt_global_basic_office"
+    ],
+    "choices": [
+      {
+        "choice_id": "ch19_broadcast_1",
+        "label": "실시간 공개를 택한다",
+        "conditions": [],
+        "preview": "숨김은 줄지만 즉시 반발이 커진다.",
+        "effects": [
+          {
+            "op": "sub_stat",
+            "target": "field_actions_remaining",
+            "value": 1
+          },
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_broadcast_done",
+            "value": true
+          },
+          {
+            "op": "clear_flag",
+            "target": "flag:ch19_broadcast_pending",
+            "value": true
+          },
+          {
+            "op": "grant_loot_table",
+            "target": "loot:lt_global_basic_office",
+            "value": 1
+          },
+          {
+            "op": "add_stat",
+            "target": "witness_score",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_FIELD_HUB"
+      },
+      {
+        "choice_id": "ch19_broadcast_2",
+        "label": "기록 저장을 우선한다",
+        "conditions": [],
+        "preview": "증거는 남지만 현장 전환력은 약해진다.",
+        "effects": [
+          {
+            "op": "sub_stat",
+            "target": "field_actions_remaining",
+            "value": 1
+          },
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_broadcast_done",
+            "value": true
+          },
+          {
+            "op": "clear_flag",
+            "target": "flag:ch19_broadcast_pending",
+            "value": true
+          },
+          {
+            "op": "grant_loot_table",
+            "target": "loot:lt_global_basic_office",
+            "value": 1
+          },
+          {
+            "op": "add_stat",
+            "target": "public_support",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_FIELD_HUB"
+      }
+    ],
+    "on_enter_effects": [],
+    "on_complete_effects": []
+  },
+  {
+    "event_id": "EV_CH19_SCAVENGE",
+    "event_type": "choice",
+    "node_id": "CH19_N04",
+    "title": "현장 수색",
+    "repeatable": true,
+    "once_per_run": false,
+    "priority": 89,
+    "conditions": [
+      "flag:ch19_anchor_secured"
+    ],
+    "presentation": {
+      "layout": "choice",
+      "art_key": "ch19_scavenge",
+      "music_key": "ch19_scavenge",
+      "widget_overrides": [
+        "order_score",
+        "witness_score",
+        "solidarity_score",
+        "field_actions_remaining"
+      ]
+    },
+    "text": {
+      "summary": "외해 전초 주변에서 실제 생존용 장비와 기록 파편을 훑는다.",
+      "body": [
+        "수색은 영웅적 선택이 아니라 다음 장면에서 버틸 장비를 주워 담는 일에 가까웠다.",
+        "차문식: 이럴 땐 무기보다 보호 장비가 더 오래 가. 남길 수 있는 회복물과 표식부터 챙겨.",
+        "차문식은 칼보다 밴드와 포장 시트를 먼저 챙겼다."
+      ],
+      "scene_blocks": [
+        {
+          "block_id": "b_gdqsl4",
+          "kind": "narration",
+          "lines": [
+            "수색은 영웅적 선택이 아니라 다음 장면에서 버틸 장비를 주워 담는 일에 가까웠다."
+          ]
+        },
+        {
+          "block_id": "b_812nc5",
+          "kind": "dialogue",
+          "speaker_id": "",
+          "speaker_label": "차문식",
+          "lines": [
+            "이럴 땐 무기보다 보호 장비가 더 오래 가.",
+            "남길 수 있는 회복물과 표식부터 챙겨."
+          ],
+          "emphasis": "현장 수색: 대가가 드러나는 순간"
+        },
+        {
+          "block_id": "b_70dhlm",
+          "kind": "narration",
+          "lines": [
+            "차문식은 칼보다 밴드와 포장 시트를 먼저 챙겼다."
+          ]
+        }
+      ],
+      "carry_line": "수색을 마치고 다시 갈림길로 돌아간다."
+    },
+    "npc_ids": [
+      "npc_cha_munsik",
+      "npc_yoon_haein",
+      "npc_kim_ara",
+      "npc_nam_suryeon"
+    ],
+    "loot_table_ids": [
+      "lt_global_basic_office"
+    ],
+    "choices": [
+      {
+        "choice_id": "ch19_scavenge_take",
+        "label": "쓸 수 있는 것만 챙긴다",
+        "conditions": [],
+        "preview": "보호 장비와 회복 물자, 기록 파편 위주로 챙긴다.",
+        "effects": [
+          {
+            "op": "grant_loot_table",
+            "target": "loot:lt_global_basic_office",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_FIELD_HUB"
+      }
+    ],
+    "on_enter_effects": [],
+    "on_complete_effects": []
+  },
+  {
+    "event_id": "EV_CH19_PREP",
+    "event_type": "choice",
+    "node_id": "CH19_N05",
+    "title": "집행 초안 준비",
+    "repeatable": false,
+    "once_per_run": true,
+    "priority": 88,
+    "conditions": [
+      "flag:ch19_prep_ready"
+    ],
+    "presentation": {
+      "layout": "choice",
+      "art_key": "ch19_prep",
+      "music_key": "ch19_prep",
+      "widget_overrides": [
+        "order_score",
+        "witness_score",
+        "solidarity_score",
+        "capacity_pressure",
+        "broadcast_ready"
+      ]
+    },
+    "text": {
+      "summary": "준비 단계에서 묶은 검역선과 방송선이 최종 판결문 초안의 문장이 된다.",
+      "body": [
+        "외해 전초에서 손댈 수 있는 건 장비보다 배치 순서였다. 무엇을 먼저 묶느냐가 마지막 집행 문장을 바꿨다.",
+        "차문식: 끝은 갑자기 오지 않아. 지금 묶는 밴드와 릴이 독도의 문에서 사람을 가른다.",
+        "차문식은 장비보다 표식과 기록이 더 무겁다는 걸 알고 있었다."
+      ],
+      "scene_blocks": [
+        {
+          "block_id": "b_qhbvgz",
+          "kind": "narration",
+          "lines": [
+            "외해 전초에서 손댈 수 있는 건 장비보다 배치 순서였다. 무엇을 먼저 묶느냐가 마지막 집행 문장을 바꿨다."
+          ]
+        },
+        {
+          "block_id": "b_49monq",
+          "kind": "dialogue",
+          "speaker_id": "npc_cha_munsik",
+          "speaker_label": "차문식",
+          "lines": [
+            "끝은 갑자기 오지 않아.",
+            "지금 묶는 밴드와 릴이 독도의 문에서 사람을 가른다."
+          ],
+          "emphasis": "집행 초안 준비: 대가가 드러나는 순간"
+        },
+        {
+          "block_id": "b_m0ve0f",
+          "kind": "narration",
+          "lines": [
+            "차문식은 장비보다 표식과 기록이 더 무겁다는 걸 알고 있었다."
+          ]
+        }
+      ],
+      "carry_line": "준비 단계에서 묶인 기준이 최종 판결문 초안으로 이어진다."
+    },
+    "npc_ids": [
+      "npc_cha_munsik",
+      "npc_yoon_haein",
+      "npc_kim_ara",
+      "npc_nam_suryeon"
+    ],
+    "loot_table_ids": [
+      "lt_global_basic_office"
+    ],
+    "choices": [
+      {
+        "choice_id": "ch19_prep_1",
+        "label": "검역 밴드를 봉인한다",
+        "conditions": [],
+        "preview": "검역 밴드를 봉인한다 방향으로 마지막 기준을 묶는다.",
+        "effects": [
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_prep_1",
+            "value": true
+          },
+          {
+            "op": "add_stat",
+            "target": "capacity_pressure",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_VERDICT_DRAFT"
+      },
+      {
+        "choice_id": "ch19_prep_2",
+        "label": "방송 릴을 마지막까지 남긴다",
+        "conditions": [],
+        "preview": "방송 릴을 마지막까지 남긴다 방향으로 마지막 기준을 묶는다.",
+        "effects": [
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_prep_2",
+            "value": true
+          },
+          {
+            "op": "add_stat",
+            "target": "broadcast_ready",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_VERDICT_DRAFT"
+      }
+    ],
+    "on_enter_effects": [],
+    "on_complete_effects": []
+  },
+  {
+    "event_id": "EV_CH19_VERDICT_DRAFT",
+    "event_type": "choice",
+    "node_id": "CH19_N05",
+    "title": "최종 판결문 초안",
+    "repeatable": false,
+    "once_per_run": true,
+    "priority": 86,
+    "conditions": [
+      "flag:ch19_prep_ready"
+    ],
+    "presentation": {
+      "layout": "choice",
+      "art_key": "ch19_verdict_draft",
+      "music_key": "ch19_prep",
+      "widget_overrides": [
+        "order_score",
+        "witness_score",
+        "solidarity_score",
+        "public_support",
+        "broadcast_ready",
+        "capacity_pressure"
+      ]
+    },
+    "text": {
+      "summary": "외해 전초에서는 가족 사진, 떨리는 번호표, 찢긴 손목밴드 묶음 중 어떤 상처를 최종 판결문에 잠글지 정한다.",
+      "body": [
+        "바람은 이미 결론을 미리 써 두고 있었고, 이제 남은 일은 어떤 인간 비용 아티팩트를 최종 판결문 상단에 박아 둘지 고르는 것뿐이었다.",
+        "김아라: 여기서 잠근 문장은 마지막 게이트에서 다시 협상되지 않아. 누구를 남기고 무엇을 지우고 어떤 장면을 기록할지, 그 상처까지 포함해서 지금 한 줄로 잠가.",
+        "김아라는 탁자 위 가족 사진, 번호표, 손목밴드 묶음을 번갈아 내려다봤다."
+      ],
+      "scene_blocks": [
+        {
+          "block_id": "ev_ch19_verdict_draft_n1",
+          "kind": "narration",
+          "lines": [
+            "바람은 이미 결론을 미리 써 두고 있었고, 이제 남은 일은 어떤 인간 비용 아티팩트를 최종 판결문 상단에 박아 둘지 고르는 것뿐이었다."
+          ]
+        },
+        {
+          "block_id": "ev_ch19_verdict_draft_d1",
+          "kind": "dialogue",
+          "speaker_id": "npc_kim_ara",
+          "speaker_label": "김아라",
+          "lines": [
+            "여기서 잠근 문장은 마지막 게이트에서 다시 협상되지 않아.",
+            "누구를 남기고 무엇을 지우고 어떤 장면을 기록할지, 그 상처까지 포함해서 지금 한 줄로 잠가."
+          ],
+          "emphasis": "잠금이 곧 결말의 인간 비용을 확정하는 순간"
+        },
+        {
+          "block_id": "ev_ch19_verdict_draft_n2",
+          "kind": "narration",
+          "lines": [
+            "김아라는 탁자 위 가족 사진, 번호표, 손목밴드 묶음을 번갈아 내려다봤다."
+          ]
+        }
+      ],
+      "carry_line": "외해 전초에서 잠근 판결문 초안은 독도의 문에서 더 이상 협상되지 않고 그대로 집행된다."
+    },
+    "npc_ids": [
+      "npc_cha_munsik",
+      "npc_yoon_haein",
+      "npc_kim_ara",
+      "npc_nam_suryeon"
+    ],
+    "loot_table_ids": [
+      "lt_global_basic_office"
+    ],
+    "choices": [
+      {
+        "choice_id": "ch19_draft_order",
+        "label": "질서 판결문을 잠근다",
+        "conditions": [
+          "flag:p4.verdict_seed_order",
+          "route.current=order_score"
+        ],
+        "preview": "가족 사진까지 판결문에 눌러 넣은 채 질서의 선별을 최종 초안으로 잠근다.",
+        "effects": [
+          {
+            "op": "set_flag",
+            "target": "flag:p4.execution_lock_order",
+            "value": true
+          },
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_verdict_draft_done",
+            "value": true
+          },
+          {
+            "op": "add_stat",
+            "target": "capacity_pressure",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_BOSS"
+      },
+      {
+        "choice_id": "ch19_draft_witness",
+        "label": "증언 판결문을 잠근다",
+        "conditions": [
+          "flag:p4.verdict_seed_witness",
+          "route.current=witness_score"
+        ],
+        "preview": "떨리는 번호표를 지우지 않은 채 증언 판결문을 최종 초안으로 잠근다.",
+        "effects": [
+          {
+            "op": "set_flag",
+            "target": "flag:p4.execution_lock_witness",
+            "value": true
+          },
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_verdict_draft_done",
+            "value": true
+          },
+          {
+            "op": "add_stat",
+            "target": "broadcast_ready",
+            "value": 1
+          },
+          {
+            "op": "add_stat",
+            "target": "public_support",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_BOSS"
+      },
+      {
+        "choice_id": "ch19_draft_solidarity",
+        "label": "연대 판결문을 잠근다",
+        "conditions": [
+          "flag:p4.verdict_seed_solidarity",
+          "route.current=solidarity_score"
+        ],
+        "preview": "찢긴 손목밴드 묶음까지 안고 연대 판결문을 최종 초안으로 잠근다.",
+        "effects": [
+          {
+            "op": "set_flag",
+            "target": "flag:p4.execution_lock_solidarity",
+            "value": true
+          },
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_verdict_draft_done",
+            "value": true
+          },
+          {
+            "op": "add_stat",
+            "target": "capacity_pressure",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_BOSS"
+      }
+    ],
+    "on_enter_effects": [],
+    "on_complete_effects": []
+  },
+  {
+    "event_id": "EV_CH19_BOSS",
+    "event_type": "combat",
+    "node_id": "CH19_N05",
+    "title": "외해 전초 집행 충돌",
+    "repeatable": false,
+    "once_per_run": true,
+    "priority": 85,
+    "conditions": [
+      "flag:ch19_verdict_draft_done"
+    ],
+    "presentation": {
+      "layout": "boss",
+      "art_key": "ch19_boss",
+      "music_key": "ch19_boss",
+      "widget_overrides": [
+        "order_score",
+        "witness_score",
+        "solidarity_score",
+        "capacity_pressure",
+        "broadcast_ready"
+      ]
+    },
+    "text": {
+      "summary": "잠긴 판결문 초안을 지키기 위해 전초의 검역선과 방송선이 동시에 흔들린다.",
+      "body": [
+        "외해 전초의 충돌은 힘겨루기가 아니라 마지막 문장을 누가 붙들고 끝낼지의 문제였다.",
+        "차문식: 여기서 무너지면 마지막 게이트는 그냥 폭주야. 버틴다는 건 곧 누가 문턱 밖에 남는지를 끝까지 보고 가겠다는 뜻이다.",
+        "차문식은 승리보다 집행 문장이 더 오래 남는다는 걸 알고 있었다."
+      ],
+      "scene_blocks": [
+        {
+          "block_id": "b_dzfw57",
+          "kind": "narration",
+          "lines": [
+            "외해 전초의 충돌은 힘겨루기가 아니라 마지막 문장을 누가 붙들고 끝낼지의 문제였다."
+          ]
+        },
+        {
+          "block_id": "b_z165ep",
+          "kind": "dialogue",
+          "speaker_id": "npc_cha_munsik",
+          "speaker_label": "차문식",
+          "lines": [
+            "여기서 무너지면 마지막 게이트는 그냥 폭주야.",
+            "버틴다는 건 곧 누가 문턱 밖에 남는지를 끝까지 보고 가겠다는 뜻이다."
+          ],
+          "emphasis": "외해 전초 집행 충돌: 대가가 드러나는 순간"
+        },
+        {
+          "block_id": "b_dwrcro",
+          "kind": "narration",
+          "lines": [
+            "차문식은 승리보다 집행 문장이 더 오래 남는다는 걸 알고 있었다."
+          ]
+        }
+      ],
+      "carry_line": "이 충돌을 넘긴 뒤에는 집행 문장 하나만 살아남는다."
+    },
+    "npc_ids": [
+      "npc_cha_munsik",
+      "npc_yoon_haein",
+      "npc_kim_ara",
+      "npc_nam_suryeon"
+    ],
+    "loot_table_ids": [
+      "lt_global_basic_office"
+    ],
+    "choices": [
+      {
+        "choice_id": "ch19_boss_forward",
+        "label": "검역선을 붙든다",
+        "conditions": [],
+        "preview": "무너지는 검역 순서를 붙잡아 판결문 초안을 끝까지 보존한다.",
+        "effects": [
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_boss_clear",
+            "value": true
+          },
+          {
+            "op": "add_stat",
+            "target": "order_score",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_RESULT"
+      },
+      {
+        "choice_id": "ch19_boss_record",
+        "label": "방송 릴을 붙든다",
+        "conditions": [],
+        "preview": "기록이 끊기지 않도록 방송선과 집행 책임을 함께 붙든다.",
+        "effects": [
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_boss_clear",
+            "value": true
+          },
+          {
+            "op": "add_stat",
+            "target": "witness_score",
+            "value": 1
+          }
+        ],
+        "next_event_id": "EV_CH19_RESULT"
+      }
+    ],
+    "on_enter_effects": [],
+    "on_complete_effects": [],
+    "combat": {
+      "encounter_table_id": "enc_ch19_outer_boss",
+      "boss_id": "ch19_boss",
+      "arena_tags": [
+        "ch19",
+        "boss",
+        "p4"
+      ],
+      "fail_event_id": "EV_CH19_RESULT",
+      "setback_event_id": "EV_CH19_RESULT",
+      "victory_effects": [
+        {
+          "op": "set_flag",
+          "target": "flag:ch19_boss_clear",
+          "value": true
+        }
+      ],
+      "defeat_effects": [
+        {
+          "op": "sub_stat",
+          "target": "hp",
+          "value": 10
+        },
+        {
+          "op": "add_stat",
+          "target": "contamination",
+          "value": 2
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "EV_CH19_RESULT",
+    "event_type": "result",
+    "node_id": "CH19_N05",
+    "title": "외해 전초 결과",
+    "repeatable": false,
+    "once_per_run": true,
+    "priority": 84,
+    "conditions": [
+      "flag:ch19_boss_clear"
+    ],
+    "presentation": {
+      "layout": "choice",
+      "art_key": "ch19_result",
+      "music_key": "ch19_result",
+      "widget_overrides": [
+        "order_score",
+        "witness_score",
+        "solidarity_score",
+        "capacity_pressure",
+        "broadcast_ready"
+      ]
+    },
+    "text": {
+      "summary": "외해 전초에서는 누가 버텼는지보다 누가 마지막 줄로 밀렸는지가 먼저 보였다.",
+      "body": [
+        "전초를 지나고 나자 사람들은 누가 통과했는지보다 누가 끝내 마지막 줄에 남았는지를 먼저 세었다.",
+        "차문식: 이제 독도의 문으로 가져갈 건 승리감이 아니라 남겨진 얼굴과 지워진 흔적이야. 기록된 장면 하나가 마지막 집행을 못 박는다.",
+        "외해 바람은 판결문 초안을 이미 사람들 표정 위에 붙여 놓고 있었다."
+      ],
+      "scene_blocks": [
+        {
+          "block_id": "b_i168xq",
+          "kind": "narration",
+          "lines": [
+            "전초를 지나고 나자 사람들은 누가 통과했는지보다 누가 끝내 마지막 줄에 남았는지를 먼저 세었다."
+          ]
+        },
+        {
+          "block_id": "b_ssj8d8",
+          "kind": "dialogue",
+          "speaker_id": "npc_cha_munsik",
+          "speaker_label": "차문식",
+          "lines": [
+            "이제 독도의 문으로 가져갈 건 승리감이 아니라 남겨진 얼굴과 지워진 흔적이야.",
+            "기록된 장면 하나가 마지막 집행을 못 박는다."
+          ],
+          "emphasis": "외해 전초 결과: 대가가 드러나는 순간"
+        },
+        {
+          "block_id": "b_5qluhb",
+          "kind": "narration",
+          "lines": [
+            "외해 바람은 판결문 초안을 이미 사람들 표정 위에 붙여 놓고 있었다."
+          ]
+        }
+      ],
+      "carry_line": "외해 전초에서 잠긴 판결문이 독도의 문 집행선으로 이어진다."
+    },
+    "npc_ids": [
+      "npc_cha_munsik",
+      "npc_yoon_haein",
+      "npc_kim_ara",
+      "npc_nam_suryeon"
+    ],
+    "loot_table_ids": [
+      "lt_global_basic_office"
+    ],
+    "choices": [
+      {
+        "choice_id": "ch19_result_order",
+        "label": "검역 질서 유지",
+        "conditions": [
+          "route.current=order_score"
+        ],
+        "preview": "정해진 순서는 살아남았지만 순서 밖 이름이 더 오래 따라붙었다.",
+        "effects": [],
+        "next_event_id": "EV_CH19_RESULT_ORDER"
+      },
+      {
+        "choice_id": "ch19_result_witness",
+        "label": "외해 기록 공개",
+        "conditions": [
+          "route.current=witness_score"
+        ],
+        "preview": "기록이 열리자 마지막까지 믿고 있던 사람들 표정이 먼저 무너졌다.",
+        "effects": [],
+        "next_event_id": "EV_CH19_RESULT_WITNESS"
+      },
+      {
+        "choice_id": "ch19_result_solidarity",
+        "label": "잔존 선실 개방",
+        "conditions": [
+          "route.current=solidarity_score"
+        ],
+        "preview": "더 많은 사람을 받았지만 그만큼 검역선 전체가 한계에 가까워졌다.",
+        "effects": [],
+        "next_event_id": "EV_CH19_RESULT_SOLIDARITY"
+      }
+    ],
+    "on_enter_effects": [],
+    "on_complete_effects": []
+  },
+  {
+    "event_id": "EV_CH19_RESULT_ORDER",
+    "event_type": "result",
+    "node_id": "CH19_N05",
+    "title": "검역 질서 유지",
+    "repeatable": false,
+    "once_per_run": true,
+    "priority": 83,
+    "conditions": [
+      "route.current=order_score",
+      "flag:ch19_boss_clear"
+    ],
+    "presentation": {
+      "layout": "choice",
+      "art_key": "ch19_result",
+      "music_key": "ch19_result",
+      "widget_overrides": [
+        "order_score",
+        "witness_score",
+        "solidarity_score",
+        "capacity_pressure",
+        "broadcast_ready"
+      ]
+    },
+    "text": {
+      "summary": "검역선은 버텼지만 끝내 번호를 받지 못한 줄이 바람 속에 더 오래 남았다.",
+      "body": [
+        "검역 질서는 살아남았지만 바람 속에 선 마지막 줄은 자신이 끝내 문턱 밖 사람이라는 걸 먼저 알아버렸다.",
+        "차문식: 남겨진 사람은 검역 밴드가 닿지 못한 뒤줄이었다. 지워진 흔적은 찢겨 바닥에 붙은 잔존 선실 명단이었다.",
+        "기록된 장면은 마지막까지 돌아가던 방송 릴이었다."
+      ],
+      "scene_blocks": [
+        {
+          "block_id": "b_qjv8os",
+          "kind": "narration",
+          "lines": [
+            "검역 질서는 살아남았지만 바람 속에 선 마지막 줄은 자신이 끝내 문턱 밖 사람이라는 걸 먼저 알아버렸다."
+          ]
+        },
+        {
+          "block_id": "b_bd23vw",
+          "kind": "dialogue",
+          "speaker_id": "npc_cha_munsik",
+          "speaker_label": "차문식",
+          "lines": [
+            "남겨진 사람은 검역 밴드가 닿지 못한 뒤줄이었다.",
+            "지워진 흔적은 찢겨 바닥에 붙은 잔존 선실 명단이었다."
+          ],
+          "emphasis": "검역 질서 유지: 대가가 드러나는 순간"
+        },
+        {
+          "block_id": "b_f5wrh7",
+          "kind": "narration",
+          "lines": [
+            "기록된 장면은 마지막까지 돌아가던 방송 릴이었다."
+          ]
+        }
+      ],
+      "carry_line": "질서 판결문이 독도의 문 집행선으로 굳어진다."
+    },
+    "npc_ids": [
+      "npc_cha_munsik",
+      "npc_yoon_haein",
+      "npc_kim_ara",
+      "npc_nam_suryeon"
+    ],
+    "loot_table_ids": [
+      "lt_global_basic_office"
+    ],
+    "choices": [
+      {
+        "choice_id": "ch19_close_order",
+        "label": "검역 질서 유지의 기록을 넘긴다",
+        "conditions": [],
+        "preview": "정해진 순서는 살아남았지만 순서 밖 이름이 더 오래 따라붙었다.",
+        "effects": [
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_chapter_closed",
+            "value": true
+          },
+          {
+            "op": "add_stat",
+            "target": "order_score",
+            "value": 1
+          }
+        ],
+        "next_event_id": "END_CH19_RESOLVED"
+      }
+    ],
+    "on_enter_effects": [],
+    "on_complete_effects": []
+  },
+  {
+    "event_id": "EV_CH19_RESULT_WITNESS",
+    "event_type": "result",
+    "node_id": "CH19_N05",
+    "title": "외해 기록 공개",
+    "repeatable": false,
+    "once_per_run": true,
+    "priority": 82,
+    "conditions": [
+      "route.current=witness_score",
+      "flag:ch19_boss_clear"
+    ],
+    "presentation": {
+      "layout": "choice",
+      "art_key": "ch19_result",
+      "music_key": "ch19_result",
+      "widget_overrides": [
+        "order_score",
+        "witness_score",
+        "solidarity_score",
+        "capacity_pressure",
+        "broadcast_ready"
+      ]
+    },
+    "text": {
+      "summary": "외해 기록이 열리자 믿고 서 있던 얼굴들부터 먼저 무너졌다.",
+      "body": [
+        "카메라가 마지막까지 켜져 있자 사람들은 살아남았다는 안도보다 자신이 어떤 장면으로 남을지를 먼저 깨달았다.",
+        "차문식: 남겨진 사람은 카메라 밖으로 밀린 보호자와 아이들이었다. 지워진 흔적은 급히 떼어낸 검역 밴드였다.",
+        "기록된 장면은 바람 속에서도 멈추지 않은 방송 릴이었다."
+      ],
+      "scene_blocks": [
+        {
+          "block_id": "b_6n444w",
+          "kind": "narration",
+          "lines": [
+            "카메라가 마지막까지 켜져 있자 사람들은 살아남았다는 안도보다 자신이 어떤 장면으로 남을지를 먼저 깨달았다."
+          ]
+        },
+        {
+          "block_id": "b_4irztc",
+          "kind": "dialogue",
+          "speaker_id": "npc_cha_munsik",
+          "speaker_label": "차문식",
+          "lines": [
+            "남겨진 사람은 카메라 밖으로 밀린 보호자와 아이들이었다.",
+            "지워진 흔적은 급히 떼어낸 검역 밴드였다."
+          ],
+          "emphasis": "외해 기록 공개: 대가가 드러나는 순간"
+        },
+        {
+          "block_id": "b_79csoe",
+          "kind": "narration",
+          "lines": [
+            "기록된 장면은 바람 속에서도 멈추지 않은 방송 릴이었다."
+          ]
+        }
+      ],
+      "carry_line": "증언 판결문이 독도의 문 집행선으로 굳어진다."
+    },
+    "npc_ids": [
+      "npc_cha_munsik",
+      "npc_yoon_haein",
+      "npc_kim_ara",
+      "npc_nam_suryeon"
+    ],
+    "loot_table_ids": [
+      "lt_global_basic_office"
+    ],
+    "choices": [
+      {
+        "choice_id": "ch19_close_witness",
+        "label": "외해 기록 공개의 기록을 넘긴다",
+        "conditions": [],
+        "preview": "기록이 열리자 마지막까지 믿고 있던 사람들 표정이 먼저 무너졌다.",
+        "effects": [
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_chapter_closed",
+            "value": true
+          },
+          {
+            "op": "add_stat",
+            "target": "witness_score",
+            "value": 1
+          }
+        ],
+        "next_event_id": "END_CH19_RESOLVED"
+      }
+    ],
+    "on_enter_effects": [],
+    "on_complete_effects": []
+  },
+  {
+    "event_id": "EV_CH19_RESULT_SOLIDARITY",
+    "event_type": "result",
+    "node_id": "CH19_N05",
+    "title": "잔존 선실 개방",
+    "repeatable": false,
+    "once_per_run": true,
+    "priority": 81,
+    "conditions": [
+      "route.current=solidarity_score",
+      "flag:ch19_boss_clear"
+    ],
+    "presentation": {
+      "layout": "choice",
+      "art_key": "ch19_result",
+      "music_key": "ch19_result",
+      "widget_overrides": [
+        "order_score",
+        "witness_score",
+        "solidarity_score",
+        "capacity_pressure",
+        "broadcast_ready"
+      ]
+    },
+    "text": {
+      "summary": "잔존 선실을 열어 더 받았지만 그만큼 전초 전체가 비명을 삼켰다.",
+      "body": [
+        "사람을 더 안쪽으로 들였지만 선실 문턱과 검역선, 남은 산소가 동시에 버티는 소리를 냈다.",
+        "차문식: 남겨진 사람은 끝내 선실 문턱을 넘지 못한 마지막 줄이었다. 지워진 흔적은 찢겨 나간 우선 탑승 표식이었다.",
+        "기록된 장면은 서로를 밀어 올리던 젖은 손들이었다."
+      ],
+      "scene_blocks": [
+        {
+          "block_id": "b_8b26rz",
+          "kind": "narration",
+          "lines": [
+            "사람을 더 안쪽으로 들였지만 선실 문턱과 검역선, 남은 산소가 동시에 버티는 소리를 냈다."
+          ]
+        },
+        {
+          "block_id": "b_u2okcz",
+          "kind": "dialogue",
+          "speaker_id": "npc_cha_munsik",
+          "speaker_label": "차문식",
+          "lines": [
+            "남겨진 사람은 끝내 선실 문턱을 넘지 못한 마지막 줄이었다.",
+            "지워진 흔적은 찢겨 나간 우선 탑승 표식이었다."
+          ],
+          "emphasis": "잔존 선실 개방: 대가가 드러나는 순간"
+        },
+        {
+          "block_id": "b_ez7x3h",
+          "kind": "narration",
+          "lines": [
+            "기록된 장면은 서로를 밀어 올리던 젖은 손들이었다."
+          ]
+        }
+      ],
+      "carry_line": "연대 판결문이 독도의 문 집행선으로 굳어진다."
+    },
+    "npc_ids": [
+      "npc_cha_munsik",
+      "npc_yoon_haein",
+      "npc_kim_ara",
+      "npc_nam_suryeon"
+    ],
+    "loot_table_ids": [
+      "lt_global_basic_office"
+    ],
+    "choices": [
+      {
+        "choice_id": "ch19_close_solidarity",
+        "label": "잔존 선실 개방의 기록을 넘긴다",
+        "conditions": [],
+        "preview": "더 많은 사람을 받았지만 그만큼 검역선 전체가 한계에 가까워졌다.",
+        "effects": [
+          {
+            "op": "set_flag",
+            "target": "flag:ch19_chapter_closed",
+            "value": true
+          },
+          {
+            "op": "add_stat",
+            "target": "solidarity_score",
+            "value": 1
+          }
+        ],
+        "next_event_id": "END_CH19_RESOLVED"
+      }
+    ],
+    "on_enter_effects": [],
+    "on_complete_effects": []
+  }
+]

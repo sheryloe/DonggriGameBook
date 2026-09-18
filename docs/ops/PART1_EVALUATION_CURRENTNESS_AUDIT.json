@@ -1,0 +1,57 @@
+{
+  "schema": "donggrol.part1.evaluation_currentness_audit.v1",
+  "generated_at": "2026-09-02T04:31:31.172Z",
+  "self_test_stale_current_council": false,
+  "pass": false,
+  "current_authority": {
+    "director_status": "docs/ops/PART1_DIRECTOR_98_POST_POLISH_STATUS.json",
+    "current_20year_council": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.json",
+    "gemini_director_audit": "docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.json",
+    "gemini_usage_audit": "docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.json",
+    "goal_scope_audit": "docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.json"
+  },
+  "historical_reference": {
+    "council_review": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_COUNCIL_REVIEW.json",
+    "gemini_synthesis": "docs/ops/PART1_GEMINI_FULL_EVALUATION_SYNTHESIS.md",
+    "note_ko": "초기 council/synthesis는 pre-polish 판단을 보존하는 참고 자료이며, 현재 98+ 내부 판정은 current_authority 산출물을 기준으로 본다."
+  },
+  "public_go_allowed": false,
+  "manual_evidence_required": true,
+  "checks": [
+    {
+      "id": "EVAL-CURRENT-001",
+      "requirement": "현재 권위 있는 감독단 상태는 내부 자동 렌즈가 모두 98+이고 공개 테스트 GO는 닫혀 있다.",
+      "status": "pass",
+      "evidence": "internalAllLenses=true, lenses=6, minFlash=98, minPro=98, publicGoProven=false",
+      "artifact": "docs/ops/PART1_DIRECTOR_98_POST_POLISH_STATUS.json"
+    },
+    {
+      "id": "EVAL-CURRENT-002",
+      "requirement": "Gemini/director와 Gemini usage audit은 현재 감독단 상태 이후에 생성된 98+ 증거다.",
+      "status": "pass",
+      "evidence": "directorAt=2026-06-06T08:20:03.206Z, geminiDirectorAt=2026-08-12T22:15:05.557Z, geminiUsageAt=2026-08-12T22:15:05.825Z, proRuns=6/9, flashRuns=6/9",
+      "artifact": "docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.json; docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.json"
+    },
+    {
+      "id": "EVAL-CURRENT-003",
+      "requirement": "목표 범위 감사는 Gemini/20년차 감독단 98+ 내부 증거와 공개 테스트 GO 차단 경계를 현재 상태로 유지한다.",
+      "status": "fail",
+      "evidence": "goalScopeAt=2026-08-12T22:15:50.444Z, goalScope=false, publicGoAllowed=false, manualEvidenceRequired=true, scope006=pass",
+      "artifact": "docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.json"
+    },
+    {
+      "id": "EVAL-CURRENT-004",
+      "requirement": "초기 20년차 council/synthesis 문서는 역사적 pre-polish 참고이며 현재 98+ 판정의 권위 산출물이 아니다.",
+      "status": "pass",
+      "evidence": "councilAt=2026-05-29T07:55:00Z, councilAverage=92.8, decision=conditional_no_go, historicalStatus=historical_pre_polish_reference, currentDirectorAt=2026-06-06T08:20:03.206Z",
+      "artifact": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_COUNCIL_REVIEW.json; docs/ops/PART1_20YEAR_GAME_DIRECTOR_COUNCIL_REVIEW.md; docs/ops/PART1_GEMINI_FULL_EVALUATION_SYNTHESIS.md"
+    },
+    {
+      "id": "EVAL-CURRENT-005",
+      "requirement": "현재 20년차 게임 감독단 리뷰는 모든 렌즈 98+를 현재 권위 산출물로 제시하고, 공개 테스트 GO는 수동 증거 전까지 닫아 둔다.",
+      "status": "pass",
+      "evidence": "currentCouncilAt=2026-06-06T08:20:03.206Z, average=98.5, min=98, directors=6, publicGoProven=false",
+      "artifact": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.json; docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.md"
+    }
+  ]
+}

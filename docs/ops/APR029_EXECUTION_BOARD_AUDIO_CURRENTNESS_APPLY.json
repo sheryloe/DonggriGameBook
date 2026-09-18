@@ -1,0 +1,16 @@
+{
+  "schema": "donggrol.apr029.execution_board_audio_currentness_apply.v1",
+  "mode": "apply",
+  "pass": true,
+  "before_sha256": "222d31fc4ebc0fa175d670bd9d83b52e5264137aa7f5ae83cb12b0d9a02fdf9a",
+  "after_sha256": "9b08059efa80ad10f946ead013d126c3025669a56f2d4399ba7f64763a9e5c24",
+  "checks": {
+    "part_bgm_7_5_12": true,
+    "part_voice_24_11_17": true,
+    "four_channel_completion": true,
+    "stage_evidence_dynamic": true,
+    "old_18_bgm_removed": true
+  },
+  "human_evidence_created": false,
+  "release_go_allowed": false
+}

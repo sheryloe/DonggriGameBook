@@ -29,12 +29,12 @@ function normalizeBaseUrl(value?: string | null): string | null {
 }
 
 function resolveAssetBaseUrl(): string | null {
-  const explicitBaseUrl = normalizeBaseUrl(import.meta.env.VITE_PUBLIC_ASSET_BASE_URL);
+  const explicitBaseUrl = normalizeBaseUrl(import.meta.env?.VITE_PUBLIC_ASSET_BASE_URL);
   if (explicitBaseUrl) {
     return explicitBaseUrl;
   }
 
-  const publicDomainRoot = normalizeHost(import.meta.env.VITE_PUBLIC_DOMAIN_ROOT);
+  const publicDomainRoot = normalizeHost(import.meta.env?.VITE_PUBLIC_DOMAIN_ROOT);
   return publicDomainRoot ? `https://assets.${publicDomainRoot}` : null;
 }
 

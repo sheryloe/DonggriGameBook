@@ -1,0 +1,11 @@
+import { createHash, randomUUID } from "node:crypto";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
+const BACKUP=String.raw`E:\DonggriPlatform_Asset\backups\DonggrolGameBook\2026-08-17\p1-toss-approved-voice-test-path-correction`;
+const APPLY=process.argv.includes("--apply");if(APPLY&&!process.argv.includes("--confirm-part1-toss-approved-voice-test-path-correction"))throw new Error("missing_confirmation");
+const sha=v=>createHash("sha256").update(v).digest("hex"),relative="scripts/test-part1-toss-approved-voice-closure.mjs",absolute=path.join(ROOT,relative),before=readFileSync(absolute),expected="12fa09a0bbba5579477cf6be460c8c89c3e222f6d1acd98ae0c654682c5b5c97";
+if(sha(before)!==expected)throw new Error(`preimage:${sha(before)}`);let body=before.toString("utf8");const needle='from "../../apps/toss/toss-build-contract.mjs";';if(body.split(needle).length-1!==1)throw new Error("cardinality");body=body.replace(needle,'from "../apps/toss/toss-build-contract.mjs";');
+const report={schema:"donggrol.p1_toss_approved_voice_test_path_correction.v1",mode:APPLY?"apply":"plan",status:APPLY?"committed-preverification":"planned",output:{relative,before_sha256:expected,after_sha256:sha(Buffer.from(body))},backup_dir:null,writes_performed:false,pass:true};
+if(APPLY){mkdirSync(BACKUP,{recursive:true});const id=`${new Date().toISOString().replace(/[-:.]/gu,"")}-${randomUUID().slice(0,8)}`,dir=path.join(BACKUP,id);if(existsSync(dir))throw new Error("backup_exists");const backup=path.join(dir,"files",relative);mkdirSync(path.dirname(backup),{recursive:true});copyFileSync(absolute,backup);const manifest=`${JSON.stringify({schema:"donggrol.p1_toss_approved_voice_test_path_correction_backup.v1",attempt_id:id,files:[{relative,backup,bytes:before.length,sha256:expected}]},null,2)}\n`;writeFileSync(path.join(dir,"prechange-manifest.json"),manifest);writeFileSync(absolute,body);report.backup_dir=dir;report.prechange_manifest_sha256=sha(Buffer.from(manifest));report.writes_performed=true;writeFileSync(path.join(dir,"result.json"),`${JSON.stringify(report,null,2)}\n`);}console.log(JSON.stringify(report,null,2));

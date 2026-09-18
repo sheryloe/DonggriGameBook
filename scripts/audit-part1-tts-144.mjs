@@ -212,7 +212,7 @@ function markdownReport(report) {
     "## 다음 실행",
     "",
     "```powershell",
-    "Set-Location D:\\Donggri_Platform\\DonggrolGameBook",
+    "Set-Location G:\\Donggri_DevDrive\\repos\\DonggrolGameBook",
     "npm run tts:part1:audit",
     "npm run build:part1",
     "```",

@@ -1,0 +1,168 @@
+{
+  "generated_by": "scripts/story/dead-reference-manifest.mjs",
+  "note": "참조가 없는 후보 목록이다. 삭제 제안이 아니다 - 삭제는 CLAUDE.md 4항 증거 묶음과 사용자의 정확한 범위 승인이 있어야 하고 이 세션도 동료 세션도 그것을 스스로 줄 수 없다.",
+  "searched_surfaces": [
+    "private/content/data/chapters/*.json",
+    "private/content/data/*.json",
+    "apps/**/src/*.ts(x)",
+    "packages/**/src/*.ts(x)",
+    "private/prompts/**"
+  ],
+  "search_method": "부분 문자열. 단어 경계 정규식은 쓰지 않는다 - 템플릿 리터럴 안의 참조를 놓치고(WI-33 의 part1_evidence_ch01..04), 한 번은 이스케이프가 깨져 아무것도 못 찾고 전부 죽었다고 보고한 적이 있다.",
+  "summary": {
+    "items": "15/128",
+    "enemies": "0/27",
+    "npcs": "0/25",
+    "loot_tables": "0/18",
+    "unreachable_events": "0/1063"
+  },
+  "analysis": {
+    "disproved": "S2 감사문이 든 dangling boss 와 유령 NPC 는 없다 - 적 27종 NPC 25종 전리품표 18종 참조 없음 0, 도달 불가 이벤트도 1063개 중 0. 남은 것은 아이템 15종뿐이다.",
+    "items_15": "전부 평범한 생존 장비와 의약품이고 quest 등급은 0. 카테고리로 지급하는 경로가 없어(전리품표도 효과도 아이템 id 를 직접 적는다) 실제로 획득 불가능하다.",
+    "recommendation": "삭제보다 배선을 권한다. 15종은 gear 7 · consumable 6 · crafting 2 이고 기존 전리품표의 같은 분류 옆에 넣으면 그대로 성립한다. 삭제는 내용을 줄이고 배선은 늘린다. ★다만 전리품 변경은 WI-45 에서 13개 아이템을 고립시킨 전례가 있으므로 배선한다면 변경 전후 획득 가능 집합을 대조하는 것이 한 단위다.",
+    "not_a_deletion_proposal": "이 파일은 승인 요청서가 아니다. 삭제하려면 CLAUDE.md 4항 - 정확한 절대 경로 · 파일 수 · 바이트 · E: 독립 사본과 SHA-256 · reparse point 여부 · 구조적 참조와 DB 불변식 - 을 갖춘 별도 문서와 사용자의 정확한 범위 승인이 필요하다."
+  },
+  "sections": {
+    "items": {
+      "total": 128,
+      "unreferenced": [
+        {
+          "id": "itm_antifungal_wipe",
+          "name": "항진균 티슈",
+          "category": "consumable",
+          "subcategory": "medical",
+          "description": "습기 많은 쉼터에서 피부 감염을 막기 위해 쓰는 소독 티슈다.",
+          "quest_critical": false
+        },
+        {
+          "id": "itm_cable_splice_kit",
+          "name": "케이블 스플라이스 키트",
+          "category": "crafting",
+          "subcategory": "electronics",
+          "description": "끊어진 통신선과 전력선을 현장에서 임시 복구하는 연결 키트다.",
+          "quest_critical": false
+        },
+        {
+          "id": "itm_child_size_respirator",
+          "name": "아동용 호흡기",
+          "category": "gear",
+          "subcategory": "mask",
+          "description": "어린 생존자를 급히 이동시킬 때 쓰는 소형 호흡 보호구다.",
+          "quest_critical": false
+        },
+        {
+          "id": "itm_contamination_neutral_gel",
+          "name": "오염 중화 젤",
+          "category": "consumable",
+          "subcategory": "medical",
+          "description": "표면 오염과 자극성 분말을 빠르게 닦아내는 중화용 젤이다.",
+          "quest_critical": false
+        },
+        {
+          "id": "itm_disinfectant_ampoule",
+          "name": "소독 앰플",
+          "category": "consumable",
+          "subcategory": "medical",
+          "description": "작은 상처와 도구를 즉시 소독하기 위한 1회용 앰플이다.",
+          "quest_critical": false
+        },
+        {
+          "id": "itm_emergency_blanket_poncho",
+          "name": "비상 담요 판초",
+          "category": "gear",
+          "subcategory": "outer",
+          "description": "보온과 간이 방수막 역할을 동시에 하는 생존용 판초다.",
+          "quest_critical": false
+        },
+        {
+          "id": "itm_fever_cool_patch",
+          "name": "해열 냉각 패치",
+          "category": "consumable",
+          "subcategory": "medical",
+          "description": "고열과 탈진 징후를 잠시 눌러 이동 시간을 벌어주는 냉각 패치다.",
+          "quest_critical": false
+        },
+        {
+          "id": "itm_focus_breath_ampoule",
+          "name": "호흡 집중 앰플",
+          "category": "consumable",
+          "subcategory": "medical",
+          "description": "과호흡 직전 상태를 가라앉히고 호흡 리듬을 되찾게 하는 앰플이다.",
+          "quest_critical": false
+        },
+        {
+          "id": "itm_gas_mask_halfseal",
+          "name": "반면형 방독 마스크",
+          "category": "gear",
+          "subcategory": "mask",
+          "description": "오염 구간에서 호흡기 손상을 줄이는 반면형 방독 마스크다.",
+          "quest_critical": false
+        },
+        {
+          "id": "itm_impact_vest_light",
+          "name": "경량 충격 조끼",
+          "category": "gear",
+          "subcategory": "body",
+          "description": "군중 압박과 낙하 충격을 버티게 해 주는 얇은 보호 조끼다.",
+          "quest_critical": false
+        },
+        {
+          "id": "itm_knee_pads_scaffold",
+          "name": "비계 작업용 무릎보호대",
+          "category": "gear",
+          "subcategory": "legs",
+          "description": "비계와 철판 위를 기어 다닐 때 관절 부담을 줄이는 장비다.",
+          "quest_critical": false
+        },
+        {
+          "id": "itm_pain_patch_roll",
+          "name": "진통 패치 롤",
+          "category": "consumable",
+          "subcategory": "medical",
+          "description": "장시간 이동 전 통증 부위를 감아 움직임을 유지하게 하는 패치다.",
+          "quest_critical": false
+        },
+        {
+          "id": "itm_rubberized_sleeves",
+          "name": "고무 방수 슬리브",
+          "category": "gear",
+          "subcategory": "arms",
+          "description": "오염수와 체액이 튀는 작업선에서 팔 전체를 감싸는 방수 슬리브다.",
+          "quest_critical": false
+        },
+        {
+          "id": "itm_saline_powder_mix",
+          "name": "생리식염 분말 믹스",
+          "category": "crafting",
+          "subcategory": "medical",
+          "description": "정수된 물에 섞어 응급 세척과 수액 준비에 쓰는 분말이다.",
+          "quest_critical": false
+        },
+        {
+          "id": "itm_saltproof_outer_shell",
+          "name": "염분 차단 외피",
+          "category": "gear",
+          "subcategory": "outer",
+          "description": "해풍과 소금기에서 장비를 보호하도록 코팅된 바깥 겉옷이다.",
+          "quest_critical": false
+        }
+      ]
+    },
+    "enemies": {
+      "total": 27,
+      "unreferenced": []
+    },
+    "npcs": {
+      "total": 25,
+      "unreferenced": []
+    },
+    "loot_tables": {
+      "total": 18,
+      "unreferenced": []
+    },
+    "unreachable_events": {
+      "total": 1063,
+      "unreferenced": []
+    }
+  }
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Part 1 970 Manual Evidence Kickoff</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; color: #17202a; background: #f7f8fb; }
+    main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 48px; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    h2 { font-size: 18px; margin: 28px 0 10px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #d8dee9; }
+    th, td { border-bottom: 1px solid #e6eaf0; padding: 10px; text-align: left; vertical-align: top; font-size: 14px; }
+    th { background: #edf2f7; }
+    code { background: #eef1f5; padding: 2px 5px; border-radius: 4px; }
+    .status { display: inline-block; padding: 4px 8px; border: 1px solid #b8c2d1; background: #fff; }
+    .warn { color: #8a4b00; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Part 1 970 Manual Evidence Kickoff</h1>
+    <p><span class="status">kickoff_ready_real_evidence_pending</span> generated 2026-07-13T19:07:03.702Z</p>
+    <p class="warn">No score, Public GO, app GO, or completion proof is created by this pack.</p>
+    <h2>Score Target</h2>
+    <p>Current 954/1000, projected 979/1000 if all four manual lanes reach 48/50.</p>
+    <h2>Remaining Manual Lanes</h2>
+    <table><thead><tr><th>ID</th><th>Title</th><th>Current</th><th>Target</th><th>Primary Artifact</th></tr></thead><tbody><tr><td>950-14</td><td>TTS human listening readiness</td><td>40</td><td>48</td><td>docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT.json</td></tr>
+<tr><td>950-17</td><td>Toss/WebView back behavior</td><td>47</td><td>48</td><td>docs/ops/PART1_MOBILE_TOSS_CAPTURE_EXPORT.json</td></tr>
+<tr><td>950-05</td><td>Fairness and trust parity</td><td>40</td><td>48</td><td>docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.json</td></tr>
+<tr><td>950-20</td><td>Release evidence and no-false-GO boundary</td><td>40</td><td>48</td><td>docs/ops/PART1_COMPLETION_PATH_AUDIT.json</td></tr></tbody></table>
+    <h2>Open And Export</h2>
+    <table><thead><tr><th>Lane</th><th>Open HTML</th><th>Target Export</th><th>Validate</th><th>Status</th></tr></thead><tbody><tr><td>BGM</td><td><a href="PART1_BGM_CHRONO_LISTENING_CONSOLE.html">docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.html</a></td><td>docs/ops/PART1_BGM_CHRONO_LISTENING_EXPORT.json</td><td>npm run qa:part1:bgm-listening-console</td><td>console_ready_waiting_for_operator_bgm_export</td></tr>
+<tr><td>TTS</td><td><a href="PART1_TTS_20LINE_LISTENING_CONSOLE.html">docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.html</a></td><td>docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT.json</td><td>npm run qa:part1:tts-human-listening-export</td><td>waiting_for_operator_export</td></tr>
+<tr><td>MOBILE_TOSS</td><td><a href="PART1_MOBILE_TOSS_CAPTURE_CONSOLE.html">docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.html</a></td><td>docs/ops/PART1_MOBILE_TOSS_CAPTURE_EXPORT.json</td><td>npm run qa:part1:mobile-toss-capture-export</td><td>waiting_for_operator_export</td></tr></tbody></table>
+    <h2>Commands After Real Exports Exist</h2>
+    <ol><li><strong>validate BGM context export:</strong> <code>npm run qa:part1:bgm-listening-console</code></li>
+<li><strong>validate TTS human export:</strong> <code>npm run qa:part1:tts-human-listening-export</code></li>
+<li><strong>apply validated TTS:</strong> <code>npm run ops:part1:apply-tts-comparison</code></li>
+<li><strong>validate Mobile/Toss export:</strong> <code>npm run qa:part1:mobile-toss-capture-export</code></li>
+<li><strong>hash captured assets:</strong> <code>npm run ops:part1:evidence-assets</code></li>
+<li><strong>bind captured asset proof:</strong> <code>npm run ops:part1:evidence-asset-proof-bind</code></li>
+<li><strong>apply Mobile/Toss export:</strong> <code>npm run ops:part1:apply-mobile-toss-capture</code></li>
+<li><strong>import filled evidence:</strong> <code>npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json</code></li>
+<li><strong>post-manual review:</strong> <code>npm run qa:part1:post-manual-98 -- --require-ready</code></li>
+<li><strong>prove all scorecard items:</strong> <code>npm run qa:part1:950-scorecard</code></li>
+<li><strong>close release candidate:</strong> <code>npm run qa:part1:release-candidate</code></li>
+<li><strong>verify completion path:</strong> <code>npm run qa:part1:completion-path</code></li></ol>
+  </main>
+</body>
+</html>

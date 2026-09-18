@@ -1,0 +1,18 @@
+{
+  "schema": "donggrol.local_tts_speaker_profiles.v1",
+  "provisional": true,
+  "human_approved": false,
+  "reference_root": "private/reference/audio/voices",
+  "speakers": [
+    {"id":"npc_yoon_haein","label":"윤해인","reference":"yoon_haein.wav","primary":"qwen3-tts-0.6b-base","long_line":"cosyvoice3-0.5b","emotional_climax":"gpt-sovits-v2","fallback":["cosyvoice3-0.5b","gpt-sovits-v2"]},
+    {"id":"npc_oh_taesik","label":"오태식","reference":"oh_taesik.wav","primary":"gpt-sovits-v2","long_line":"cosyvoice3-0.5b","emotional_climax":"gpt-sovits-v2","fallback":["qwen3-tts-0.6b-base","cosyvoice3-0.5b"]},
+    {"id":"npc_han_yeji","label":"한예지","reference":"han_yeji.wav","primary":"gpt-sovits-v2","long_line":"cosyvoice3-0.5b","emotional_climax":"gpt-sovits-v2","fallback":["qwen3-tts-0.6b-base","cosyvoice3-0.5b"]},
+    {"id":"npc_jung_noah","label":"정노아","reference":"jung_noah.wav","primary":"qwen3-tts-0.6b-base","long_line":"cosyvoice3-0.5b","emotional_climax":"gpt-sovits-v2","fallback":["cosyvoice3-0.5b","gpt-sovits-v2"]},
+    {"id":"npc_baek_dohyeong","label":"백도형","reference":"baek_dohyeong.wav","primary":"gpt-sovits-v2","long_line":"cosyvoice3-0.5b","emotional_climax":"gpt-sovits-v2","fallback":["qwen3-tts-0.6b-base","cosyvoice3-0.5b"]},
+    {"id":"npc_seo_jinseo","label":"서진서","reference":"seo_jinseo.wav","primary":"qwen3-tts-0.6b-base","long_line":"cosyvoice3-0.5b","emotional_climax":"gpt-sovits-v2","fallback":["cosyvoice3-0.5b","gpt-sovits-v2"]},
+    {"id":"npc_ryu_seon","label":"류세온","reference":"ryu_seon.wav","primary":"cosyvoice3-0.5b","long_line":"cosyvoice3-0.5b","emotional_climax":"qwen3-tts-0.6b-base","fallback":["qwen3-tts-0.6b-base","gpt-sovits-v2"]},
+    {"id":"npc_ahn_bogyeong","label":"안보경","reference":"ahn_bogyeong.wav","primary":"cosyvoice3-0.5b","long_line":"cosyvoice3-0.5b","emotional_climax":"qwen3-tts-0.6b-base","fallback":["qwen3-tts-0.6b-base","gpt-sovits-v2"]},
+    {"id":"npc_han_somyeong","label":"한소명","reference":"han_somyeong.wav","primary":"cosyvoice3-0.5b","long_line":"cosyvoice3-0.5b","emotional_climax":"gpt-sovits-v2","fallback":["qwen3-tts-0.6b-base","gpt-sovits-v2"]},
+    {"id":"npc_kim_ara","label":"김아라","reference":"kim_ara.wav","primary":"qwen3-tts-0.6b-base","long_line":"cosyvoice3-0.5b","emotional_climax":"gpt-sovits-v2","fallback":["cosyvoice3-0.5b","gpt-sovits-v2"]}
+  ]
+}

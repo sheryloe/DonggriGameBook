@@ -1,0 +1,174 @@
+{
+  "schema": "donggrol.part4.wave12_closeout_audit.v2",
+  "task_id": "T-091",
+  "approval_ref": "APR-022",
+  "pass": true,
+  "status": "automatic_part4_closeout_contract_passed_human_play_pending",
+  "priority_order": [
+    "CH17",
+    "CH20",
+    "CH16",
+    "CH18",
+    "CH19"
+  ],
+  "chapter_contracts": {
+    "CH16": {
+      "succession_mandates": 3,
+      "successor_payoff_callbacks": 3,
+      "registered_payoff_speaker": "npc_shin_dogyeom"
+    },
+    "CH17": {
+      "capacity_limit": 120,
+      "manifest_headcount": 120,
+      "actual_headcount": 152,
+      "over_capacity": 32,
+      "closure_responsibility_paths": 3
+    },
+    "CH18": {
+      "hearing_procedure_choices": 2,
+      "verdict_seed_keys": 3
+    },
+    "CH19": {
+      "hearing_callback_guards_per_branch": 2,
+      "irreversible_lock_previews": 3,
+      "ch20_confirmation_paths": 3
+    },
+    "CH20": {
+      "ending_count": 5,
+      "unique_epilogue_keys": 5,
+      "unique_audio_keys": 5,
+      "unique_voice_anchors": 5
+    }
+  },
+  "event_counts": {
+    "CH16": 17,
+    "CH17": 17,
+    "CH18": 19,
+    "CH19": 18,
+    "CH20": 21
+  },
+  "ending_ids": [
+    "P4_END_ORDERED_SELECTION",
+    "P4_END_GATE_BROKEN",
+    "P4_END_WITNESSED_REDESIGN",
+    "P4_END_ARCHIVE_OF_ABSENCE",
+    "P4_END_LAST_RECEIVER"
+  ],
+  "ending_keys": [
+    {
+      "choice_id": "ch20_verdict_order",
+      "epilogue": "epilogue_p4_ordered_selection",
+      "audio": "p4_end_ordered_selection",
+      "voice": "voice_p4_end_ordered_selection"
+    },
+    {
+      "choice_id": "ch20_verdict_gate",
+      "epilogue": "epilogue_p4_gate_broken",
+      "audio": "p4_end_gate_broken",
+      "voice": "voice_p4_end_gate_broken"
+    },
+    {
+      "choice_id": "ch20_verdict_witness",
+      "epilogue": "epilogue_p4_witnessed_redesign",
+      "audio": "p4_end_witnessed_redesign",
+      "voice": "voice_p4_end_witnessed_redesign"
+    },
+    {
+      "choice_id": "ch20_verdict_archive",
+      "epilogue": "epilogue_p4_archive_of_absence",
+      "audio": "p4_end_archive_of_absence",
+      "voice": "voice_p4_end_archive_of_absence"
+    },
+    {
+      "choice_id": "ch20_verdict_receiver",
+      "epilogue": "epilogue_p4_last_receiver",
+      "audio": "p4_end_last_receiver",
+      "voice": "voice_p4_end_last_receiver"
+    }
+  ],
+  "verification": {
+    "hardener_check_changed_fields": 0,
+    "positive_checks": "12/12",
+    "negative_mutations_detected": "9/9",
+    "wave11_regression_checks": "8/8",
+    "graph_reference_errors": 0
+  },
+  "human_immersion_proven": false,
+  "human_audio_listening_proven": false,
+  "physical_device_proven": false,
+  "release_go_allowed": false,
+  "generated_at": "2026-08-01T11:25:44.710Z",
+  "checks": [
+    {
+      "id": "P4-W12-001",
+      "pass": true,
+      "detail": "CH16-CH20 event order and five canonical ending IDs/order are preserved"
+    },
+    {
+      "id": "P4-W12-002",
+      "pass": true,
+      "detail": "event/node graph reference errors=0"
+    },
+    {
+      "id": "P4-W12-003",
+      "pass": true,
+      "detail": "CH17 capacity/manifest/actual/overflow=120/120/152/32 with three closure responsibilities"
+    },
+    {
+      "id": "P4-W12-004",
+      "pass": true,
+      "detail": "CH20 unique epilogue/audio/voice keys=5/5/5"
+    },
+    {
+      "id": "P4-W12-005",
+      "pass": true,
+      "detail": "CH16 three succession mandates resolve through registered Shin Dogyeom payoff callbacks"
+    },
+    {
+      "id": "P4-W12-006",
+      "pass": true,
+      "detail": "CH18 preserves procedure/floor decisions and records three verdict seed keys"
+    },
+    {
+      "id": "P4-W12-007",
+      "pass": true,
+      "detail": "every CH19 draft branch conditionally carries both CH18 hearing decisions"
+    },
+    {
+      "id": "P4-W12-008",
+      "pass": true,
+      "detail": "three CH19 lock previews bind CH18 seed, irreversible execution lock, and CH20 confirmation"
+    },
+    {
+      "id": "P4-W12-009",
+      "pass": true,
+      "detail": "Wave 11 succession, gate manifest, hearing, execution locks, and Last Receiver flags remain intact"
+    },
+    {
+      "id": "P4-W12-010",
+      "pass": true,
+      "detail": "automatic content audit keeps human immersion proof and release GO false"
+    },
+    {
+      "id": "P4-W12-011",
+      "pass": true,
+      "detail": "CH16 successor mandate is consumed by three guarded CH17 entry readbacks without score or route coercion"
+    },
+    {
+      "id": "P4-W12-012",
+      "pass": true,
+      "detail": "CH17 policy, responsibility, and paid cost flow through CH18 testimony and ordered-question readback without forced route or score uplift"
+    }
+  ],
+  "followup_contract": {
+    "task_id": "T-101",
+    "approval_ref": "APR-025",
+    "successor_mandate_readbacks": 3,
+    "gate_hearing_testimony_readbacks": 3,
+    "ordered_question_readbacks": 3,
+    "score_uplift_added": false,
+    "route_forcing_added": false,
+    "positive_checks": "12/12",
+    "registered_negative_mutations": 9
+  }
+}

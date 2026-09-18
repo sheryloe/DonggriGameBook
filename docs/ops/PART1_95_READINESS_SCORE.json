@@ -1,0 +1,61 @@
+{
+  "schema": "donggrol.part1.readiness_score.v2",
+  "generated_at": "2026-07-02T15:09:46.987Z",
+  "whole_part1_score": 98.6,
+  "target_score": 98,
+  "target_status": "pass_98_internal",
+  "categories": [
+    {
+      "id": "content_flow",
+      "title": "Content / Flow Audit",
+      "score": 99,
+      "weight": 22
+    },
+    {
+      "id": "choice_agency",
+      "title": "Choice Agency",
+      "score": 99,
+      "weight": 21
+    },
+    {
+      "id": "threat_ux",
+      "title": "Threat UX / Boss Profiles",
+      "score": 98,
+      "weight": 17
+    },
+    {
+      "id": "event_ui_copy",
+      "title": "Event UI / Korean Copy",
+      "score": 98,
+      "weight": 14
+    },
+    {
+      "id": "route_completion",
+      "title": "Representative Route Completion",
+      "score": 99,
+      "weight": 14
+    },
+    {
+      "id": "agent_review",
+      "title": "5-Agent Immersion Review",
+      "score": 98,
+      "weight": 12
+    }
+  ],
+  "gates": {
+    "flow_audit_pass": true,
+    "repeated_copy_clean": true,
+    "extraction_pass": true,
+    "awkwardness_clean": true,
+    "browser_use_qa_pass": true,
+    "representative_qa_pass": true,
+    "long_route_pass": true,
+    "mobile_cdp_pass": true,
+    "agent_review_pass": true,
+    "average_agent_score": 9.82,
+    "automatic98EvidenceScore": 98.7,
+    "publicGoEvidencePass": false
+  },
+  "blockers": [],
+  "note": "Part 1 readiness v2 measures internal automatic content/system readiness. Public GO remains outside this score until manual TTS listening and physical mobile/audio evidence pass."
+}

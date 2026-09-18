@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Part 1 950 Manual Session Packet</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#f7f8fb;color:#172033;line-height:1.55}
+main{max-width:1080px;margin:0 auto;padding:24px}
+header,section{background:#fff;border:1px solid #d7deea;border-radius:8px;padding:16px;margin:12px 0}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.metric{background:#f7f8fb;border:1px solid #d7deea;border-radius:6px;padding:10px}
+.open-grid,.url-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.open-link,.url-card{display:block;border:1px solid #b8c4d6;border-radius:6px;background:#fff;padding:10px;overflow-wrap:anywhere}
+.url-card{display:grid;gap:8px}
+button{width:max-content;border:1px solid #8ea0b8;border-radius:6px;background:#fff;padding:6px 10px;cursor:pointer}
+code{background:#eef2f7;border-radius:4px;padding:2px 5px}
+.warn{border-left:4px solid #b42318}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Part 1 950 Manual Session Packet</h1>
+<p>Generated at <code>2026-07-13T22:34:07.456Z</code>. RELEASE BLOCKED: 4 manual evidence lanes pending (950-05, 950-14, 950-17, 950-20). This packet prepares the real manual evidence session and keeps Public GO closed.</p>
+<div class="status">
+<div class="metric"><strong>Release Evidence</strong><br>787/1000</div>
+<div class="metric"><strong>Tracking Total</strong><br>954/1000</div>
+<div class="metric"><strong>Floor Proven</strong><br>16/20</div>
+<div class="metric"><strong>Manual Ready</strong><br>true</div>
+<div class="metric"><strong>Public GO</strong><br>false</div>
+</div>
+</header>
+<section class="warn"><h2>Do Not Skip These Boundaries</h2><ul>
+<li>Do not auto-fill human TTS listening scores or firstThreeScore.</li>
+<li>Do not replace the physical mobile/Toss-like WebView session with desktop Chrome or CDP evidence.</li>
+<li>Do not run or accept post-manual review before MANUAL-001, MANUAL-002, and MANUAL-003 are imported as real evidence.</li>
+<li>Do not set Public GO true until 20/20 scorecard items are floor-proven and final closure plus completion path agree.</li>
+<li>Do not mark the active goal complete from conservative total alone.</li>
+</ul></section>
+<section><h2>Open First</h2><div class="open-grid">
+<a class="open-link" href="PART1_950_MANUAL_SESSION_PACKET.html">Manual session packet</a>
+<a class="open-link" href="PART1_MANUAL_GO_KIT.html">Manual GO Kit</a>
+<a class="open-link" href="PART1_MANUAL_SESSION_CHALLENGE.md">Manual session challenge</a>
+<a class="open-link" href="PART1_MANUAL_CAPTURE_OVERLAY_DATA.md">Manual capture overlay data</a>
+<a class="open-link" href="PART1_MOBILE_TOSS_CAPTURE_CONSOLE.html">Mobile/Toss capture console</a>
+<a class="open-link" href="PART1_MOBILE_TOSS_CAPTURE_EXPORT_AUDIT.md">Mobile/Toss capture export audit</a>
+<a class="open-link" href="PART1_MOBILE_TOSS_CAPTURE_APPLY_AUDIT.md">Mobile/Toss capture apply audit</a>
+<a class="open-link" href="PART1_MANUAL_EVIDENCE_WORKBENCH.html">Manual evidence workbench</a>
+<a class="open-link" href="PART1_TTS_20LINE_COMPARISON_PACKET.html">TTS comparison packet</a>
+<a class="open-link" href="PART1_TTS_20LINE_LISTENING_CONSOLE.html">TTS listening console</a>
+<a class="open-link" href="PART1_MANUAL_PUBLIC_TEST_CHECKLIST.md">Manual public test checklist</a>
+</div></section>
+<section><h2>Mobile URLs</h2><p>Start <code>npm run dev:part1 -- --host 0.0.0.0</code>, then open one of these on the physical phone.</p><div class="url-grid">
+<div class="url-card"><a href="http://localhost:5173/">http://localhost:5173/</a><button type="button" data-copy="http://localhost:5173/">Copy</button></div>
+<div class="url-card"><a href="http://192.168.219.108:5173/">http://192.168.219.108:5173/</a><button type="button" data-copy="http://192.168.219.108:5173/">Copy</button></div>
+<div class="url-card"><a href="http://172.26.64.1:5173/">http://172.26.64.1:5173/</a><button type="button" data-copy="http://172.26.64.1:5173/">Copy</button></div>
+</div></section>
+<section><h2>Exact Run Order</h2><ol>
+<li><strong>refresh TTS comparison packet</strong><br><code>npm run ops:part1:tts-comparison</code></li>
+<li><strong>audit TTS comparison packet</strong><br><code>npm run qa:part1:tts-comparison</code></li>
+<li><strong>refresh manual evidence packet</strong><br><code>npm run ops:part1:evidence-packet</code></li>
+<li><strong>audit manual evidence packet</strong><br><code>npm run qa:part1:evidence-packet</code></li>
+<li><strong>refresh manual session challenge</strong><br><code>npm run ops:part1:manual-session-challenge</code></li>
+<li><strong>audit manual session challenge</strong><br><code>npm run qa:part1:manual-session-challenge</code></li>
+<li><strong>refresh in-game manual capture overlay</strong><br><code>npm run ops:part1:manual-capture-overlay</code></li>
+<li><strong>audit in-game manual capture overlay</strong><br><code>npm run qa:part1:manual-capture-overlay</code></li>
+<li><strong>refresh Mobile/Toss capture console</strong><br><code>npm run ops:part1:mobile-toss-capture-console</code></li>
+<li><strong>audit Mobile/Toss capture console</strong><br><code>npm run qa:part1:mobile-toss-capture-console</code></li>
+<li><strong>reject unsafe Mobile/Toss capture console states</strong><br><code>npm run qa:part1:mobile-toss-capture-console-negative</code></li>
+<li><strong>audit Mobile/Toss capture export handoff</strong><br><code>npm run qa:part1:mobile-toss-capture-export</code></li>
+<li><strong>reject unsafe Mobile/Toss capture exports</strong><br><code>npm run qa:part1:mobile-toss-capture-export-negative</code></li>
+<li><strong>refresh filled manual evidence template</strong><br><code>npm run ops:part1:manual-filled-template</code></li>
+<li><strong>audit filled manual evidence template</strong><br><code>npm run qa:part1:manual-filled-template</code></li>
+<li><strong>refresh TTS comparison export template</strong><br><code>npm run ops:part1:tts-export-template</code></li>
+<li><strong>audit TTS comparison export template</strong><br><code>npm run qa:part1:tts-export-template</code></li>
+<li><strong>refresh TTS listening console</strong><br><code>npm run ops:part1:tts-listening-console</code></li>
+<li><strong>audit TTS listening console</strong><br><code>npm run qa:part1:tts-listening-console</code></li>
+<li><strong>reject unsafe TTS listening console states</strong><br><code>npm run qa:part1:tts-listening-console-negative</code></li>
+<li><strong>audit TTS human listening export without score substitution</strong><br><code>npm run qa:part1:tts-human-listening-export</code></li>
+<li><strong>apply Mobile/Toss capture export after TTS filled evidence is ready</strong><br><code>npm run ops:part1:apply-mobile-toss-capture</code></li>
+<li><strong>audit guarded Mobile/Toss capture apply handoff</strong><br><code>npm run qa:part1:mobile-toss-capture-apply</code></li>
+<li><strong>reject unsafe Mobile/Toss capture apply states</strong><br><code>npm run qa:part1:mobile-toss-capture-apply-negative</code></li>
+<li><strong>refresh manual kit</strong><br><code>npm run ops:part1:manual-go-kit</code></li>
+<li><strong>audit manual kit</strong><br><code>npm run qa:part1:manual-go-kit</code></li>
+<li><strong>fill human TTS evidence</strong><br><code>docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.html</code></li>
+<li><strong>run physical mobile session</strong><br><code>npm run dev:part1 -- --host 0.0.0.0</code></li>
+<li><strong>hash evidence assets</strong><br><code>npm run ops:part1:evidence-assets</code></li>
+<li><strong>run manual evidence doctor before import</strong><br><code>npm run ops:part1:manual-evidence-doctor</code></li>
+<li><strong>audit manual evidence doctor before import</strong><br><code>npm run qa:part1:manual-evidence-doctor</code></li>
+<li><strong>import real manual evidence</strong><br><code>npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json</code></li>
+<li><strong>verify public gates remain honest</strong><br><code>npm run qa:part1:gates</code></li>
+<li><strong>post-manual review</strong><br><code>npm run ops:part1:post-manual-gemini-review -- --execute</code></li>
+<li><strong>verify post-manual 98+</strong><br><code>npm run qa:part1:post-manual-98 -- --require-ready</code></li>
+<li><strong>verify all 20 scorecard items</strong><br><code>npm run qa:part1:950-scorecard</code></li>
+<li><strong>final evidence closure</strong><br><code>npm run qa:part1:final-evidence-closure</code></li>
+<li><strong>completion path</strong><br><code>npm run qa:part1:completion-path</code></li>
+</ol></section>
+<section class="phase">
+  <h2>SESSION-01-TTS Human TTS listening and decision closure</h2>
+  <p><strong>Items:</strong> 950-14 / <strong>Gates:</strong> MANUAL-001, MANUAL-002</p>
+  <p><strong>Status:</strong> pending_manual / <strong>Target:</strong> 48/50</p>
+  <h3>Checklist</h3>
+  <ol><li>Open the manual evidence workbench and the TTS comparison packet side by side.</li><li>Open the TTS listening console and play runtime and Chatterbox audio controls for all 20 rows.</li><li>Listen to all 20 locked lines by ear; do not use script-generated scores.</li><li>Enter 20/20 human listening scores with average &gt;= 90 and critical defects = 0.</li><li>Choose keep_runtime, promote_chatterbox, regen_needed, or waive for every line.</li><li>Add owner notes for every regen_needed or waive decision before import.</li></ol>
+  <h3>Fail Stop</h3>
+  <ul><li>Stop if any line is not scored by a real listener.</li><li>Stop if the average is below 90 or a critical defect exists.</li><li>Stop if a regen_needed or waive row has no accountable owner note.</li></ul>
+  <h3>Commands</h3>
+  <ul><li><code>npm run ops:part1:manual-workbench</code></li><li><code>npm run qa:part1:manual-workbench</code></li><li><code>npm run qa:part1:manual-workbench-session</code></li><li><code>npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json</code></li><li><code>npm run qa:part1:gates</code></li><li><code>npm run ops:part1:tts-listening-console</code></li><li><code>npm run qa:part1:tts-listening-console</code></li><li><code>npm run qa:part1:tts-listening-console-negative</code></li><li><code>npm run qa:part1:tts-human-listening-export</code></li></ul>
+</section>
+<section class="phase">
+  <h2>SESSION-02-MOBILE Physical mobile or Toss-like WebView proof</h2>
+  <p><strong>Items:</strong> 950-17 / <strong>Gates:</strong> MANUAL-003</p>
+  <p><strong>Status:</strong> pending_manual / <strong>Target:</strong> 48/50</p>
+  <h3>Checklist</h3>
+  <ol><li>Start the dev server and open http://192.168.219.108:5173/ on a physical phone.</li><li>Confirm the viewport is between 360 and 430px.</li><li>Play the first 3 minutes by hand and record firstThreeScore &gt;= 90.</li><li>Confirm scroll, back gesture, and audio unlock after a real device tap.</li><li>Record timestamp and screenshot/video SHA-256 through the asset manifest.</li><li>Apply the Mobile/Toss capture export only through the guarded apply command after TTS filled evidence is ready.</li></ol>
+  <h3>Fail Stop</h3>
+  <ul><li>Stop if the proof comes only from desktop Chrome or CDP.</li><li>Stop if the viewport is outside 360-430px.</li><li>Stop if audio unlock, scroll, or back behavior cannot be observed on the physical device.</li></ul>
+  <h3>Commands</h3>
+  <ul><li><code>npm run dev:part1 -- --host 0.0.0.0</code></li><li><code>npm run ops:part1:evidence-assets</code></li><li><code>npm run qa:part1:evidence-assets</code></li><li><code>npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json</code></li><li><code>npm run qa:part1:gates</code></li><li><code>npm run ops:part1:apply-mobile-toss-capture</code></li><li><code>npm run qa:part1:mobile-toss-capture-apply</code></li><li><code>npm run qa:part1:mobile-toss-capture-apply-negative</code></li></ul>
+</section>
+<section class="phase">
+  <h2>SESSION-03-REVIEW Post-manual fairness and trust review</h2>
+  <p><strong>Items:</strong> 950-05 / <strong>Gates:</strong> RELEASE-001</p>
+  <p><strong>Status:</strong> pending_manual_review / <strong>Target:</strong> 48/50</p>
+  <h3>Checklist</h3>
+  <ol><li>Run this only after MANUAL-001, MANUAL-002, and MANUAL-003 are imported.</li><li>Generate the post-manual review packet from current manual evidence.</li><li>Run the post-manual Gemini/Director review with the current fingerprint.</li><li>Require all post-manual lenses to be 98+ with no P1 or required follow-up.</li></ol>
+  <h3>Fail Stop</h3>
+  <ul><li>Stop if manual evidence is still pending.</li><li>Stop if the review fingerprint does not match the current manual evidence.</li><li>Stop if any P1 finding or required follow-up remains.</li></ul>
+  <h3>Commands</h3>
+  <ul><li><code>npm run ops:part1:post-manual-review-packet</code></li><li><code>npm run qa:part1:post-manual-review-packet</code></li><li><code>npm run ops:part1:post-manual-gemini-prompt</code></li><li><code>npm run ops:part1:post-manual-gemini-review -- --execute</code></li><li><code>npm run qa:part1:post-manual-98 -- --require-ready</code></li></ul>
+</section>
+<section class="phase">
+  <h2>SESSION-04-FINAL Final 20-item and goal chain closure</h2>
+  <p><strong>Items:</strong> 950-20 / <strong>Gates:</strong> GOAL-001</p>
+  <p><strong>Status:</strong> pending_final_chain / <strong>Target:</strong> 48/50</p>
+  <h3>Checklist</h3>
+  <ol><li>Rerun the 950 scorecard after manual and post-manual review evidence pass.</li><li>Require 20/20 scorecard items to be floor-proven at 48/50 or higher.</li><li>Rerun final evidence closure and completion path after the scorecard is current.</li><li>Declare completion only when scorecard, final closure, and completion path all agree.</li></ol>
+  <h3>Fail Stop</h3>
+  <ul><li>Stop if scorecard floor-proven count is below 20/20.</li><li>Stop if final evidence closure still says completion_proven=false or goal_achieved=false.</li><li>Stop if release freshness or evidence order is stale.</li></ul>
+  <h3>Commands</h3>
+  <ul><li><code>npm run qa:part1:950-scorecard</code></li><li><code>npm run qa:part1:final-evidence-closure</code></li><li><code>npm run qa:part1:completion-path</code></li></ul>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-copy]').forEach((button)=>button.addEventListener('click',async()=>{const value=button.getAttribute('data-copy');try{await navigator.clipboard.writeText(value);button.textContent='Copied';setTimeout(()=>button.textContent='Copy',1200);}catch{button.textContent=value;}}));
+</script>
+</body>
+</html>

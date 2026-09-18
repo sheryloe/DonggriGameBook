@@ -59,34 +59,36 @@ function collectConditionRefs(conditions) {
       continue;
     }
 
-    const matches = condition.match(/(?:flag|item|route):[a-z0-9_.:-]+/giu) ?? [];
-    for (const token of matches) {
-      if (token.startsWith("flag:")) {
-        refs.flags.push(token);
-      } else if (token.startsWith("item:")) {
-        refs.items.push(token.slice("item:".length));
-      } else if (token.startsWith("route:")) {
-        refs.routes.push(token);
+    for (const clause of condition.split("|").map((entry) => entry.trim()).filter(Boolean)) {
+      const matches = clause.match(/(?:flag|item|route):[a-z0-9_.:-]+/giu) ?? [];
+      for (const token of matches) {
+        if (token.startsWith("flag:")) {
+          refs.flags.push(token);
+        } else if (token.startsWith("item:")) {
+          refs.items.push(token.slice("item:".length));
+        } else if (token.startsWith("route:")) {
+          refs.routes.push(token);
+        }
       }
-    }
 
-    const comparisonMatch = /^!?([a-zA-Z0-9_.:-]+)\s*(>=|<=|=|>|<)\s*([a-zA-Z0-9_.:-]+)$/u.exec(condition.trim());
-    if (comparisonMatch) {
-      const [, left] = comparisonMatch;
-      const normalizedLeft = left?.startsWith("npc_") ? `trust.${left}` : left;
-      if (
-        normalizedLeft &&
-        !normalizedLeft.startsWith("flag:") &&
-        !normalizedLeft.startsWith("item:") &&
-        !normalizedLeft.startsWith("route:") &&
-        !normalizedLeft.startsWith("widget.") &&
-        !normalizedLeft.startsWith("auth.") &&
-        normalizedLeft !== "field_actions_remaining" &&
-        normalizedLeft !== "field_actions.remaining" &&
-        normalizedLeft !== "route.current" &&
-        normalizedLeft !== "fail_state.active"
-      ) {
-        refs.stats.push(normalizedLeft);
+      const comparisonMatch = /^!?([a-zA-Z0-9_.:-]+)\s*(>=|<=|=|>|<)\s*([a-zA-Z0-9_.:-]+)$/u.exec(clause);
+      if (comparisonMatch) {
+        const [, left] = comparisonMatch;
+        const normalizedLeft = left?.startsWith("npc_") ? `trust.${left}` : left;
+        if (
+          normalizedLeft &&
+          !normalizedLeft.startsWith("flag:") &&
+          !normalizedLeft.startsWith("item:") &&
+          !normalizedLeft.startsWith("route:") &&
+          !normalizedLeft.startsWith("widget.") &&
+          !normalizedLeft.startsWith("auth.") &&
+          normalizedLeft !== "field_actions_remaining" &&
+          normalizedLeft !== "field_actions.remaining" &&
+          normalizedLeft !== "route.current" &&
+          normalizedLeft !== "fail_state.active"
+        ) {
+          refs.stats.push(normalizedLeft);
+        }
       }
     }
   }

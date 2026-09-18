@@ -1,0 +1,42 @@
+{
+  "schema": "donggrol.part1.release_review_surface_audit.v1",
+  "generated_at": "2026-08-12T22:15:07.024Z",
+  "pass": true,
+  "checks": [
+    {
+      "id": "RELEASE-REVIEW-SURFACE-001",
+      "requirement": "Generated release review HTML uses Korean-first visible labels.",
+      "status": "pass",
+      "evidence": "missing=none",
+      "artifact": "apps/part1/part1-release-review.html"
+    },
+    {
+      "id": "RELEASE-REVIEW-SURFACE-002",
+      "requirement": "Generator source uses the same Korean-first visible labels.",
+      "status": "pass",
+      "evidence": "missing=none",
+      "artifact": "scripts/generate-part1-release-review.mjs"
+    },
+    {
+      "id": "RELEASE-REVIEW-SURFACE-003",
+      "requirement": "Release review export schema is v2 and includes mobile timestamp/hash evidence fields.",
+      "status": "pass",
+      "evidence": "schema=donggrol.part1.release_review_results.v2, missing=none",
+      "artifact": "docs/ops/PART1_RELEASE_REVIEW_RESULTS.example.json"
+    },
+    {
+      "id": "RELEASE-REVIEW-SURFACE-004",
+      "requirement": "Release review artifacts do not contain known mojibake markers.",
+      "status": "pass",
+      "evidence": "generator=false, html=false",
+      "artifact": "scripts/generate-part1-release-review.mjs; apps/part1/part1-release-review.html"
+    },
+    {
+      "id": "RELEASE-REVIEW-SURFACE-005",
+      "requirement": "The browser-side export uses the v2 local storage key and schema.",
+      "status": "pass",
+      "evidence": "schemaInHtml=true, storageKey=true",
+      "artifact": "apps/part1/part1-release-review.html"
+    }
+  ]
+}

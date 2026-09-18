@@ -1,0 +1,72 @@
+{
+  "schema": "donggrol.part1.ch01_first10_audit.v1",
+  "generated_at": "2026-09-18T13:25:01.963Z",
+  "scope": "CH01 first 10 minute runtime choice quality",
+  "pass": true,
+  "public_go_allowed": false,
+  "focused_event_ids": [
+    "EV_CH01_BRIEFING",
+    "EV_CH01_APPROACH",
+    "EV_CH01_LOBBY_SEARCH",
+    "EV_CH01_ARCHIVE_DECISION",
+    "EV_CH01_WRITER_RESCUE",
+    "EV_CH01_ROOFTOP_SIGNAL",
+    "EV_CH01_BOSS_BROADCAST",
+    "EV_CH01_EXTRACTION",
+    "EV_CH01_SECURITY_OFFICE",
+    "EV_CH01_SIGNAL_CALIBRATION"
+  ],
+  "focused_events_found": 10,
+  "choice_count": 19,
+  "duplicate_labels": [],
+  "duplicate_previews": [],
+  "low_signal_choices": [],
+  "truncated_labels": [],
+  "broken_text_choices": [],
+  "same_next_within_event": [],
+  "distinct_signal_groups": [
+    "reward",
+    "risk",
+    "intel",
+    "cost",
+    "extraction"
+  ],
+  "checks": [
+    {
+      "id": "CH01-FIRST10-001",
+      "requirement": "CH01 첫 10분 핵심 이벤트 10개가 runtime pack에 존재해야 한다.",
+      "status": "pass",
+      "evidence": "focusedEvents=10/10, missing=none"
+    },
+    {
+      "id": "CH01-FIRST10-002",
+      "requirement": "초반 선택지 라벨과 preview가 서로 복붙처럼 반복되지 않아야 한다.",
+      "status": "pass",
+      "evidence": "choices=19, duplicateLabels=0, duplicatePreviews=0"
+    },
+    {
+      "id": "CH01-FIRST10-003",
+      "requirement": "각 선택지는 실제 effects/next/readback에서 보상·비용·위험·정보·결과 신호 중 최소 2개를 보여야 한다.",
+      "status": "pass",
+      "evidence": "lowSignalChoices=0, distinctSignalGroups=reward,risk,intel,cost,extraction"
+    },
+    {
+      "id": "CH01-FIRST10-004",
+      "requirement": "초반 같은-next 합류 선택지는 서로 다른 consequence_text를 가져야 한다.",
+      "status": "pass",
+      "evidence": "sameNextWithinEvent=0"
+    },
+    {
+      "id": "CH01-FIRST10-005",
+      "requirement": "선택지 라벨은 조각난 조사/미완성 어절로 끝나지 않아야 한다.",
+      "status": "pass",
+      "evidence": "truncatedLabels=0"
+    },
+    {
+      "id": "CH01-FIRST10-006",
+      "requirement": "초반 선택지에는 replacement 문자, placeholder, undefined/null 같은 깨진 문구가 없어야 한다.",
+      "status": "pass",
+      "evidence": "brokenTextChoices=0"
+    }
+  ]
+}

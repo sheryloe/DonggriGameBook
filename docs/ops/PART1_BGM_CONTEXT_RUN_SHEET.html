@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 1 BGM Context Run Sheet</title>
+<style>
+:root{color-scheme:dark;--bg:#101216;--panel:#181c22;--line:#303743;--text:#f3f5f7;--muted:#a8b0bd;--accent:#7cc7ff;--warn:#f1c86b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.45}
+header{padding:18px 22px;border-bottom:1px solid var(--line);background:#11161c}main{padding:18px 22px 32px}
+h1{margin:0 0 8px;font-size:23px;letter-spacing:0}h2{font-size:16px;margin:24px 0 10px}.warn{color:var(--warn)}p{margin:0;color:var(--muted)}
+.meta,.commands{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.pill{border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--panel);color:var(--muted)}
+a{color:var(--accent)}code{font-family:Consolas,monospace;color:#d8ecff}small,td span{display:block;color:var(--muted);margin-top:4px}
+ol{display:grid;gap:8px;padding-left:22px}li span,li small{display:block;margin-top:3px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;background:var(--panel);border:1px solid var(--line)}th,td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}th{text-align:left;color:var(--muted);font-size:12px}.index{width:44px;color:var(--muted)}
+@media(max-width:860px){table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{border-bottom:2px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+<h1>Part 1 BGM Context Run Sheet</h1>
+<p class="warn">Context only. This page is not listening proof, does not write files, and cannot open Public GO/app GO/release GO.</p>
+<div class="meta">
+<span class="pill">status ready_for_operator_bgm_context_export</span>
+<span class="pill">score 954/1000</span>
+<span class="pill">tracks 8</span>
+<span class="pill">technical technical_preflight_pass</span>
+<span class="pill">target docs/ops/PART1_BGM_CHRONO_LISTENING_EXPORT.json</span>
+</div>
+</header>
+<main>
+<h2>Run Order</h2>
+<ol><li><strong>1. Open the BGM run sheet</strong><span><a href="PART1_BGM_CONTEXT_RUN_SHEET.html">docs/ops/PART1_BGM_CONTEXT_RUN_SHEET.html</a></span><small>Operator understands the 8-track chronological checklist.</small></li>
+<li><strong>2. Run the BGM technical preflight</strong><span><code>npm run qa:part1:bgm-technical-preflight</code></span><small>All 8 MP3 files pass sha256, frame, duration, sample-rate, bitrate, and sync-coverage checks.</small></li>
+<li><strong>3. Open the BGM listening console</strong><span><a href="PART1_BGM_CHRONO_LISTENING_CONSOLE.html">docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.html</a></span><small>All 8 tracks are played in slot order.</small></li>
+<li><strong>4. Export BGM context JSON</strong><span><a href="PART1_BGM_CHRONO_LISTENING_EXPORT.json">docs/ops/PART1_BGM_CHRONO_LISTENING_EXPORT.json</a></span><small>Reviewer/exported_at, 8 rows, scores, enums, decisions, and notes are filled from real listening and downloaded from the browser.</small></li>
+<li><strong>5. Close out downloaded BGM context</strong><span><code>npm run ops:part1:bgm-evidence-closeout -- --confirm-real-listening</code></span><small>Closeout runner validates the operator-created JSON, checks default download candidates, imports it, audits it, and reruns the doctor.</small></li>
+<li><strong>6. Audit BGM closeout runner</strong><span><code>npm run qa:part1:bgm-evidence-closeout</code></span><small>BGM closeout contract proves this is context-only and cannot open Public/App/Release GO.</small></li>
+<li><strong>7. Validate BGM context</strong><span><code>npm run qa:part1:bgm-listening-console</code></span><small>Audit reports export_ready_context_only=true.</small></li>
+<li><strong>8. Rerun the evidence doctor</strong><span><code>npm run ops:part1:970-real-evidence-doctor</code></span><small>Next action advances to create_tts_human_export.</small></li></ol>
+<h2>Track Checklist</h2>
+<table>
+<thead><tr><th>#</th><th>Track</th><th>Asset</th><th>Required fields</th></tr></thead>
+<tbody><tr><td class="index">1</td><td><strong>Beneath The Concrete</strong><span>Beneath_The_Concrete.mp3</span></td><td><code>public/generated/audio/bgm/P1/system/P1_BGM_01_BENEATH_THE_CONCRETE.mp3</code><small>afd77a463ea7adc2 / 2148326 bytes</small><small>89.26s / 192kbps / sync 1</small></td><td><span><code>mood_fit_score</code> 0-100 number after listening in slot context</span><span><code>loop_tolerance_score</code> 0-100 number after replay/loop check</span><span><code>tts_masking_risk</code> low, medium, or high</span><span><code>mobile_start_check</code> pass, review, or fail</span><span><code>decision</code> keep, adjust_mix, replace, or defer_to_mobile</span><span><code>notes</code> concrete note, at least 8 trimmed characters</span></td></tr>
+<tr><td class="index">2</td><td><strong>Terminal Room</strong><span>Terminal_Room_.mp3</span></td><td><code>public/generated/audio/bgm/P1/system/P1_BGM_02_TERMINAL_ROOM.mp3</code><small>191048a4ecec35e8 / 1785329 bytes</small><small>74.14s / 192kbps / sync 1</small></td><td><span><code>mood_fit_score</code> 0-100 number after listening in slot context</span><span><code>loop_tolerance_score</code> 0-100 number after replay/loop check</span><span><code>tts_masking_risk</code> low, medium, or high</span><span><code>mobile_start_check</code> pass, review, or fail</span><span><code>decision</code> keep, adjust_mix, replace, or defer_to_mobile</span><span><code>notes</code> concrete note, at least 8 trimmed characters</span></td></tr>
+<tr><td class="index">3</td><td><strong>Under Observation</strong><span>Under_Observation.mp3</span></td><td><code>public/generated/audio/bgm/P1/system/P1_BGM_03_UNDER_OBSERVATION.mp3</code><small>2bf2d81b91b148ea / 2847990 bytes</small><small>118.41s / 192kbps / sync 1</small></td><td><span><code>mood_fit_score</code> 0-100 number after listening in slot context</span><span><code>loop_tolerance_score</code> 0-100 number after replay/loop check</span><span><code>tts_masking_risk</code> low, medium, or high</span><span><code>mobile_start_check</code> pass, review, or fail</span><span><code>decision</code> keep, adjust_mix, replace, or defer_to_mobile</span><span><code>notes</code> concrete note, at least 8 trimmed characters</span></td></tr>
+<tr><td class="index">4</td><td><strong>Hydraulic Stalking</strong><span>Hydraulic_Stalking.mp3</span></td><td><code>public/generated/audio/bgm/P1/system/P1_BGM_04_HYDRAULIC_STALKING.mp3</code><small>cff13cfd5bb0238a / 2151461 bytes</small><small>89.39s / 192kbps / sync 1</small></td><td><span><code>mood_fit_score</code> 0-100 number after listening in slot context</span><span><code>loop_tolerance_score</code> 0-100 number after replay/loop check</span><span><code>tts_masking_risk</code> low, medium, or high</span><span><code>mobile_start_check</code> pass, review, or fail</span><span><code>decision</code> keep, adjust_mix, replace, or defer_to_mobile</span><span><code>notes</code> concrete note, at least 8 trimmed characters</span></td></tr>
+<tr><td class="index">5</td><td><strong>Quiet at Thirty Stories</strong><span>Quiet_at_Thirty_Stories.mp3</span></td><td><code>public/generated/audio/bgm/P1/system/P1_BGM_05_QUIET_AT_THIRTY_STORIES.mp3</code><small>92a6e70664a00410 / 2381548 bytes</small><small>98.98s / 192kbps / sync 1</small></td><td><span><code>mood_fit_score</code> 0-100 number after listening in slot context</span><span><code>loop_tolerance_score</code> 0-100 number after replay/loop check</span><span><code>tts_masking_risk</code> low, medium, or high</span><span><code>mobile_start_check</code> pass, review, or fail</span><span><code>decision</code> keep, adjust_mix, replace, or defer_to_mobile</span><span><code>notes</code> concrete note, at least 8 trimmed characters</span></td></tr>
+<tr><td class="index">6</td><td><strong>Beneath the Surface</strong><span>Beneath_the_Surface.mp3</span></td><td><code>public/generated/audio/bgm/P1/system/P1_BGM_06_BENEATH_THE_SURFACE.mp3</code><small>e7a5117c27b067a4 / 2114472 bytes</small><small>87.85s / 192kbps / sync 1</small></td><td><span><code>mood_fit_score</code> 0-100 number after listening in slot context</span><span><code>loop_tolerance_score</code> 0-100 number after replay/loop check</span><span><code>tts_masking_risk</code> low, medium, or high</span><span><code>mobile_start_check</code> pass, review, or fail</span><span><code>decision</code> keep, adjust_mix, replace, or defer_to_mobile</span><span><code>notes</code> concrete note, at least 8 trimmed characters</span></td></tr>
+<tr><td class="index">7</td><td><strong>One Quiet Room</strong><span>One_Quiet_Room.mp3</span></td><td><code>public/generated/audio/bgm/P1/system/P1_BGM_07_ONE_QUIET_ROOM.mp3</code><small>444c6a8db81b564e / 2787804 bytes</small><small>115.91s / 192kbps / sync 1</small></td><td><span><code>mood_fit_score</code> 0-100 number after listening in slot context</span><span><code>loop_tolerance_score</code> 0-100 number after replay/loop check</span><span><code>tts_masking_risk</code> low, medium, or high</span><span><code>mobile_start_check</code> pass, review, or fail</span><span><code>decision</code> keep, adjust_mix, replace, or defer_to_mobile</span><span><code>notes</code> concrete note, at least 8 trimmed characters</span></td></tr>
+<tr><td class="index">8</td><td><strong>The Midnight Broadcast</strong><span>The_Midnight_Broadcast.mp3</span></td><td><code>public/generated/audio/bgm/P1/system/P1_BGM_08_THE_MIDNIGHT_BROADCAST.mp3</code><small>082bbb89dd2902fd / 2123876 bytes</small><small>88.24s / 192kbps / sync 1</small></td><td><span><code>mood_fit_score</code> 0-100 number after listening in slot context</span><span><code>loop_tolerance_score</code> 0-100 number after replay/loop check</span><span><code>tts_masking_risk</code> low, medium, or high</span><span><code>mobile_start_check</code> pass, review, or fail</span><span><code>decision</code> keep, adjust_mix, replace, or defer_to_mobile</span><span><code>notes</code> concrete note, at least 8 trimmed characters</span></td></tr></tbody>
+</table>
+<h2>Validation Commands</h2>
+<div class="commands">
+<span class="pill"><code>npm run ops:part1:bgm-evidence-closeout -- --confirm-real-listening</code></span>
+<span class="pill"><code>npm run qa:part1:bgm-evidence-closeout</code></span>
+<span class="pill"><code>npm run qa:part1:bgm-listening-console</code></span>
+<span class="pill"><code>npm run ops:part1:970-real-evidence-doctor</code></span>
+</div>
+</main>
+</body>
+</html>

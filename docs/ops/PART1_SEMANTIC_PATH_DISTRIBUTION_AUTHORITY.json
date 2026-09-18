@@ -1,0 +1,307 @@
+{
+  "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
+  "frozen_at_utc": "2026-09-18T11:50:13.090Z",
+  "approval": "APR-DGB-REM-002",
+  "status": "decision-h6-frozen",
+  "source_files": [
+    {
+      "relative": "private/content/data/chapters/ch01.json",
+      "bytes": 299210,
+      "sha256": "47b62162bf907a9fe85319d7378fb9ea7e76c4a92f5fcf55aedbf308b0c4de56"
+    },
+    {
+      "relative": "private/content/data/chapters/ch02.json",
+      "bytes": 271285,
+      "sha256": "f08f57ad5f72f17f0767cbc909c561f044a42850015098d556f4e7cf682c400d"
+    },
+    {
+      "relative": "private/content/data/chapters/ch03.json",
+      "bytes": 256027,
+      "sha256": "dfde128cdf3d991776eddd267625cf3e38d70970705f13bda2f4724b8a889a8c"
+    },
+    {
+      "relative": "private/content/data/chapters/ch04.json",
+      "bytes": 247461,
+      "sha256": "f5ae03b227679da9bc7298fc6af0f43dfc503d26a6c093cb2ce6db39cf251c17"
+    },
+    {
+      "relative": "private/content/data/chapters/ch05.json",
+      "bytes": 282404,
+      "sha256": "3dc66c28cffa78c8043b02d546cae7c396829f28e07722da42d8d5068ba1bd71"
+    },
+    {
+      "relative": "apps/part1/src/engine/eventRunner.ts",
+      "bytes": 41963,
+      "sha256": "20ac1014c8450f59b89352b3fd58c5c1a7777d76a0fcf3178f7e9dfb1a838b07"
+    },
+    {
+      "relative": "apps/part1/src/engine/conditions.ts",
+      "bytes": 7226,
+      "sha256": "234c522c4553bf4b09e67412b1b1ade41a8da9a0c4c18f2bddc059e08c065e57"
+    },
+    {
+      "relative": "packages/app-runtime/src/content/part1EndingResolver.ts",
+      "bytes": 1210,
+      "sha256": "233fc9b4c5a6b089cca854b5afce9223dc76a86282a10d0817ee925fa420698c"
+    },
+    {
+      "relative": "apps/part1/src/utils/questState.ts",
+      "bytes": 4516,
+      "sha256": "3af304f0379e3bc7c81b0c1691fa6f5395fa98fb4611aa6b9753baf0f02042ea"
+    },
+    {
+      "relative": "apps/part1/src/utils/itemSemantics.ts",
+      "bytes": 8689,
+      "sha256": "1461705c0cdb455178d945e7c4b4c1558932f94b53c8187dfc3f7a64eb1f618c"
+    },
+    {
+      "relative": "apps/part1/src/utils/survival.ts",
+      "bytes": 16157,
+      "sha256": "149593e07031d6e323eef428a3b3bbd15f799559d82e66e9c74bdd98ace30df3"
+    },
+    {
+      "relative": "apps/part1/src/store/gameStore.ts",
+      "bytes": 39487,
+      "sha256": "fd23779e55f90d9ec0a3469c809abb1bb72cc956cee1a7336ae7ff1cdb8b6ed8"
+    }
+  ],
+  "source_fingerprint_sha256": "199fc3a889f6d6d77b4a253083042170c76b9d10d0b86da60ba82ccd99dc477f",
+  "selector_projection": [
+    {
+      "ending_id": "P1_END_MIRROR_WITNESS",
+      "priority": 100,
+      "conditions": [
+        "route.truth=truth",
+        "route.compassion=rescue",
+        "route.control=bypass",
+        "flag:part1_evidence_bundle_complete|flag:part1_hidden_evidence_ch05|campaign.P1.axis.record>=3",
+        "flag:ch05_kim_ara_alive"
+      ]
+    },
+    {
+      "ending_id": "P1_END_SIGNAL_KEEPERS",
+      "priority": 80,
+      "conditions": [
+        "route.truth=truth",
+        "route.control=lock",
+        "flag:ch05_kim_ara_alive"
+      ]
+    },
+    {
+      "ending_id": "P1_END_SMUGGLER_TIDE",
+      "priority": 70,
+      "conditions": [
+        "route.underworld=forge",
+        "route.control=bypass",
+        "route.truth=silence"
+      ]
+    },
+    {
+      "ending_id": "P1_END_CONTROLLED_PASSAGE",
+      "priority": 60,
+      "conditions": [
+        "route.control=lock",
+        "route.truth=silence"
+      ]
+    },
+    {
+      "ending_id": "P1_END_ASHEN_ESCAPE",
+      "priority": 110,
+      "conditions": [
+        "route.strain>=7",
+        "!flag:ch05_kim_ara_alive"
+      ]
+    }
+  ],
+  "selector_projection_sha256": "5051e67b1c53722258e45a98942d7a523b9521e7757c498644642b791f69fb9c",
+  "canonicalization": {
+    "rules": [
+      "A semantic path is one unique terminal determinant signature over the nine declared axes after progress normalization.",
+      "Outcome continue buttons, screen transitions, hydrate, no-op choices, optional-event visit order, repeated identical effects, and stat values inside the same ending threshold bucket are removed.",
+      "Terminal failure, death, and deadline-loss signatures are excluded from the ending denominator and belong to D-17.",
+      "Each binary or categorical domain value is counted exactly once; no post-result weighting or threshold edit is allowed.",
+      "campaign.P1.axis.* alternatives inside an OR condition are outside the nine axes and evaluate false in calibration (record 0, order 0).",
+      "AND is expressed as separate array entries; the engine evaluates '|' as OR inside one entry and does not parse '&'.",
+      "campaign.P1.axis.* alternatives inside an OR condition are outside the nine axes and evaluate false in calibration (record 0, order 0).",
+      "AND is expressed as separate array entries; the engine evaluates '|' as OR inside one entry and does not parse '&'.",
+      "campaign.P1.axis.* alternatives inside an OR condition are outside the nine axes and evaluate false in calibration (record 0, order 0).",
+      "AND is expressed as separate array entries; the engine evaluates '|' as OR inside one entry and does not parse '&'.",
+      "campaign.P1.axis.* alternatives inside an OR condition are outside the nine axes and evaluate false in calibration (record 0, order 0).",
+      "AND is expressed as separate array entries; the engine evaluates '|' as OR inside one entry and does not parse '&'.",
+      "campaign.P1.axis.* alternatives inside an OR condition are outside the nine axes and evaluate false in calibration (record 0, order 0).",
+      "AND is expressed as separate array entries; the engine evaluates '|' as OR inside one entry and does not parse '&'.",
+      "campaign.P1.axis.* alternatives inside an OR condition are outside the nine axes and evaluate false in calibration (record 0, order 0).",
+      "AND is expressed as separate array entries; the engine evaluates '|' as OR inside one entry and does not parse '&'.",
+      "campaign.P1.axis.* alternatives inside an OR condition are outside the nine axes and evaluate false in calibration (record 0, order 0).",
+      "AND is expressed as separate array entries; the engine evaluates '|' as OR inside one entry and does not parse '&'.",
+      "campaign.P1.axis.* alternatives inside an OR condition are outside the nine axes and evaluate false in calibration (record 0, order 0).",
+      "AND is expressed as separate array entries; the engine evaluates '|' as OR inside one entry and does not parse '&'.",
+      "campaign.P1.axis.* alternatives inside an OR condition are outside the nine axes and evaluate false in calibration (record 0, order 0).",
+      "AND is expressed as separate array entries; the engine evaluates '|' as OR inside one entry and does not parse '&'.",
+      "campaign.P1.axis.* alternatives inside an OR condition are outside the nine axes and evaluate false in calibration (record 0, order 0).",
+      "AND is expressed as separate array entries; the engine evaluates '|' as OR inside one entry and does not parse '&'.",
+      "campaign.P1.axis.* alternatives inside an OR condition are outside the nine axes and evaluate false in calibration (record 0, order 0).",
+      "AND is expressed as separate array entries; the engine evaluates '|' as OR inside one entry and does not parse '&'.",
+      "campaign.P1.axis.* alternatives inside an OR condition are outside the nine axes and evaluate false in calibration (record 0, order 0).",
+      "AND is expressed as separate array entries; the engine evaluates '|' as OR inside one entry and does not parse '&'."
+    ],
+    "rules_sha256": "b886a67c8987a31df9107cdc069466b19ce7addf3f660737d9eef247a6b5697a",
+    "axes": [
+      {
+        "key": "route.truth",
+        "domain": [
+          "truth",
+          "silence"
+        ]
+      },
+      {
+        "key": "route.compassion",
+        "domain": [
+          "rescue",
+          "pragmatic"
+        ]
+      },
+      {
+        "key": "route.control",
+        "domain": [
+          "lock",
+          "bypass"
+        ]
+      },
+      {
+        "key": "route.underworld",
+        "domain": [
+          "clean",
+          "forge"
+        ]
+      },
+      {
+        "key": "part1_evidence_bundle_complete",
+        "domain": [
+          false,
+          true
+        ]
+      },
+      {
+        "key": "part1_hidden_evidence_ch05",
+        "domain": [
+          false,
+          true
+        ]
+      },
+      {
+        "key": "ch05_kim_ara_alive",
+        "domain": [
+          false,
+          true
+        ]
+      },
+      {
+        "key": "ch05_data_first",
+        "domain": [
+          false,
+          true
+        ]
+      },
+      {
+        "key": "route.strain_bucket",
+        "domain": [
+          "lt7",
+          "gte7"
+        ]
+      }
+    ]
+  },
+  "eligible_terminal_definition": "CH05 RESULT determinant signatures only; terminal failures/deaths/deadline-loss excluded to D-17",
+  "collapse_priority": [
+    {
+      "ending_id": "P1_END_ASHEN_ESCAPE",
+      "priority": 110
+    },
+    {
+      "ending_id": "P1_END_MIRROR_WITNESS",
+      "priority": 100
+    },
+    {
+      "ending_id": "P1_END_SIGNAL_KEEPERS",
+      "priority": 80
+    },
+    {
+      "ending_id": "P1_END_SMUGGLER_TIDE",
+      "priority": 70
+    },
+    {
+      "ending_id": "P1_END_CONTROLLED_PASSAGE",
+      "priority": 60
+    },
+    {
+      "ending_id": "P1_END_ASHEN_ESCAPE",
+      "priority": "fallback"
+    }
+  ],
+  "overlap_resolution": [
+    {
+      "left": "P1_END_MIRROR_WITNESS",
+      "right": "P1_END_SMUGGLER_TIDE",
+      "winner": "P1_END_MIRROR_WITNESS",
+      "reason": "priority 100 > 70 when truth·rescue·bypass overlap forge (mirror needs truth, smuggler needs silence, so the overlap is empty after G)"
+    },
+    {
+      "left": "P1_END_ASHEN_ESCAPE",
+      "right": "all",
+      "winner": "P1_END_ASHEN_ESCAPE",
+      "reason": "priority 110 collapse only when route.strain>=7 AND ch05_kim_ara_alive is false; otherwise ashen is reached solely as the no-match fallback"
+    }
+  ],
+  "calibration": {
+    "implementation": "engine evaluator (checkConditions) + resolvePart1EndingRule over the nine-axis population",
+    "population": 512,
+    "counts": {
+      "P1_END_MIRROR_WITNESS": 24,
+      "P1_END_SIGNAL_KEEPERS": 64,
+      "P1_END_SMUGGLER_TIDE": 48,
+      "P1_END_CONTROLLED_PASSAGE": 96,
+      "P1_END_ASHEN_ESCAPE": 280
+    },
+    "fallback_count": 152,
+    "shares_basis_points": {
+      "P1_END_MIRROR_WITNESS": 469,
+      "P1_END_SIGNAL_KEEPERS": 1250,
+      "P1_END_SMUGGLER_TIDE": 938,
+      "P1_END_CONTROLLED_PASSAGE": 1875,
+      "P1_END_ASHEN_ESCAPE": 5469
+    }
+  },
+  "intended_distribution_ranges_basis_points": {
+    "P1_END_MIRROR_WITNESS": {
+      "min_basis_points": 400,
+      "max_basis_points": 560
+    },
+    "P1_END_SIGNAL_KEEPERS": {
+      "min_basis_points": 1100,
+      "max_basis_points": 1400
+    },
+    "P1_END_SMUGGLER_TIDE": {
+      "min_basis_points": 800,
+      "max_basis_points": 1100
+    },
+    "P1_END_CONTROLLED_PASSAGE": {
+      "min_basis_points": 1700,
+      "max_basis_points": 2100
+    },
+    "P1_END_ASHEN_ESCAPE": {
+      "min_basis_points": 5200,
+      "max_basis_points": 5800
+    }
+  },
+  "range_checks": {
+    "all_five_nonzero_in_calibration": true,
+    "minimum_sum": 9200,
+    "maximum_sum": 10960,
+    "covers_10000": true
+  },
+  "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
+  "refresh_reason": "P1 v30 source refresh after lane 111 (chapter text only: 47 outcome summary, body and carry lines that contradicted their own choice effects on noise, items, injury and trust, plus one gain label on a two-roll search, matched to the effects; two approved movement lines re-approved). No id, condition, effect, route or ending change.",
+  "supersedes_authority_sha256": "0c651c642dedbe781e1c94130baab75312eb853d4508f35361a58c11c82c9c6a",
+  "authority_sha256": "144df21d48d27ee76bdc2c77e7f0862a13f325d9128edf1b40c352efba3ff072"
+}

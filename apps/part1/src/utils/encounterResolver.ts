@@ -1,13 +1,92 @@
-import { ENCOUNTER_PATTERNS, EncounterPattern, LoadoutBonus } from "./encounterPatterns";
+import { ENCOUNTER_PATTERNS, type BossProfile, type EncounterPattern, type LoadoutBonus } from "./encounterPatterns";
+import type { Item } from "../types/game";
+import { exactSacrificeCandidate, resolveRuntimeLoadout } from "./inventoryResourceSafety";
+
+export const BASE_OBSERVATION_PATTERN_IDS = ["watch_cycle", "listen_direction"] as const;
+const BASE_OBSERVATION_PATTERN_SET = new Set<string>(BASE_OBSERVATION_PATTERN_IDS);
+
+type InventoryEntry = { item_id: string; quantity: number };
+export type PatternOutcome = "success" | "partial" | "failure";
+export const BOUNDED_RECOVERY_STAMINA = 15;
+
+type ExposureStat = "injury" | "infection" | "contamination" | "noise" | "mental" | "stamina";
+
+export interface EncounterResolutionContext {
+  chapterId: string | null;
+  enemyGroupId: string;
+  isBoss: boolean;
+  isHumanThreat: boolean;
+  observedBonus: number;
+  noise: number;
+  pressurePercent: number;
+  injury: number;
+  infection: number;
+  loadout: LoadoutBonus;
+  /** WI-187: current stamina; when it is 0 the exhaustion rule applies. Optional so contract fixtures stay valid. */
+  stamina?: number;
+}
+
+/** WI-187 (C-20): stamina 0 is a real cost — worse odds and heavier exposure — while listen_direction stays the zero-cost fallback. */
+export const EXHAUSTION_CHANCE_PENALTY = 0.1;
+export const EXHAUSTION_EXPOSURE_MULTIPLIER = 1.5;
+export const EXHAUSTION_NOTE = "[탈진] 기력이 바닥나 몸이 반 박자 늦게 반응했다.";
+export function isExhausted(stamina: number | undefined): boolean {
+  return stamina !== undefined && Math.max(0, Number(stamina) || 0) <= 0;
+}
+
+export interface EncounterResolution {
+  patternId: string;
+  outcome: PatternOutcome;
+  chance: number;
+  pressureRelief: number;
+  baseStaminaCost: number;
+  exposure: EncounterPattern["failExposure"] | null;
+  exposureStatDeltas: Partial<Record<ExposureStat, number>>;
+  stateOutcome: EncounterPatternStateOutcome;
+  statDeltas: Partial<Record<ExposureStat, number>>;
+  consumeSacrifice: boolean;
+  consumeAmmo: boolean;
+  consumeMedical: boolean;
+  bossProfile: BossProfile | null;
+  bossNote: string | null;
+  exhausted: boolean;
+  fatalChance: number;
+  fatal: boolean;
+}
+
+export interface EncounterOutcomePreview {
+  outcome: PatternOutcome;
+  pressureRelief: [number, number];
+  exposureStatDeltas: Partial<Record<ExposureStat, number>>;
+  stateOutcome: EncounterPatternStateOutcome;
+  statDeltas: Partial<Record<ExposureStat, number>>;
+  bossProfile: BossProfile | null;
+  bossNote: string | null;
+  fatalChance: number;
+}
+
+export interface EncounterPatternPreview {
+  patternId: string;
+  chance: number;
+  baseStaminaCost: number;
+  success: EncounterOutcomePreview;
+  partial: EncounterOutcomePreview;
+  failure: EncounterOutcomePreview;
+}
+
+export interface EncounterPatternStateOutcome {
+  statDeltas: Partial<Record<"injury" | "infection" | "contamination", number>>;
+  consumeSacrifice: boolean;
+}
 
 export function chapterEncounterHint(chapterId: string | null): string {
   switch (chapterId) {
-    case "CH01": return "젖은 방송 장비가 콘솔 뒤로 늘어지고, 낡은 스피커가 짧게 기침한다.";
-    case "CH02": return "발목까지 찬 물이 통로를 바꾸고 있다. 멀리서 철문이 한 번, 천천히 흔들린다.";
-    case "CH03": return "깨진 유리 사이로 바람이 들어온다. 반사된 그림자가 먼저 움직인다.";
-    case "CH04": return "멈춘 컨베이어가 짧게 울린다. 묶인 상자들이 사람처럼 줄을 선다.";
-    case "CH05": return "서버 랙 사이가 짧게 열린다. 끊긴 신호가 바닥을 타고 다시 사라진다.";
-    default: return "소리가 먼저 오고, 정체는 그 뒤에 따라온다.";
+    case "CH01": return "폐방송동의 스피커가 낮게 끓는다. 잡음이 커질수록 침식자의 고개도 같은 방향으로 기운다.";
+    case "CH02": return "발목 아래 검은 물이 길을 바꾼다. 멀리서 천막 끈과 쇠사슬이 같은 박자로 흔들린다.";
+    case "CH03": return "깨진 유리 사이로 바람이 들어온다. 반사된 그림자가 실제 몸보다 먼저 움직인다.";
+    case "CH04": return "멈춘 컨베이어가 낮게 운다. 묶인 상자와 열린 레일 사이에서 길이 갈라진다.";
+    case "CH05": return "서버 랙의 냉각음이 바닥을 타고 오른다. 감시선은 불빛보다 늦게, 그러나 끝까지 따라온다.";
+    default: return "소리가 먼저 닿고, 몸은 그 다음에 따라온다.";
   }
 }
 
@@ -23,45 +102,52 @@ export function randomInt([min, max]: [number, number]): number {
   return min + Math.floor(Math.random() * (max - min + 1));
 }
 
-export function survivalLoadoutBonus(inventory: Array<{ item_id: string; quantity: number }>): LoadoutBonus {
-  let weapon = 0;
-  let armor = 0;
-  let utility = 0;
-  let medical = 0;
-  const labels = new Set<string>();
-
-  for (const item of inventory) {
-    const key = item.item_id.toLowerCase();
-    const qty = Math.max(1, Number(item.quantity ?? 1));
-    if (/weapon|knife|pistol|baton|crowbar|pipe|spear|flare|stun|blade|machete/u.test(key)) {
-      weapon += 0.035 * qty;
-      labels.add("제압 도구");
-    }
-    if (/mask|vest|glove|boot|shield|pad|apron|respirator|wader|outer_shell|face_shield|armor/u.test(key)) {
-      armor += 4 * qty;
-      labels.add("보호 장비");
-    }
-    if (/smoke|lure|chalk|lamp|line|reel|purifier|clicker|blanket|marker|flare/u.test(key)) {
-      utility += 0.035 * qty;
-      labels.add("보조 도구");
-    }
-    if (/bandage|disinfectant|saline|medical|patch|ampoule|gel|wipe|tabs/u.test(key)) {
-      medical += 0.04 * qty;
-      labels.add("응급 처치");
-    }
-  }
-
+export function survivalLoadoutBonus(inventory: InventoryEntry[], itemLookup: (itemId: string) => Item | undefined = () => undefined, equippedItems?: Record<string, string>): LoadoutBonus {
+  const exact = resolveRuntimeLoadout(inventory, itemLookup, equippedItems);
+  const sacrifice = exactSacrificeCandidate(inventory, itemLookup);
   return {
-    weaponChance: Math.min(0.22, weapon),
-    armorReduction: Math.min(22, armor),
-    utilityChance: Math.min(0.2, utility),
-    medicalChance: Math.min(0.22, medical),
-    labels: [...labels],
+    weaponChance: exact.mainHand?.chanceBonus ?? 0,
+    armorReduction: exact.armorReduction,
+    utilityChance: exact.utilityChance,
+    medicalChance: exact.medicalChance,
+    medicalItemId: exact.medicalItemId ?? undefined,
+    medicalItemLabel: exact.medicalItemLabel ?? undefined,
+    sacrificeItemId: sacrifice?.itemId,
+    sacrificeItemLabel: sacrifice?.label,
+    mainHandItemId: exact.mainHand?.itemId,
+    mainHandAmmoItemId: exact.mainHand?.ammoItemId,
+    labels: exact.labels,
   };
 }
 
-function patternChapterWeight(pattern: EncounterPattern, chapterId: string | null, frameTone: string): number {
+export function bossProfileForContext(chapterId: string | null, contextKey: string): BossProfile | null {
+  if (chapterId === "CH01" && /boss|editing|broadcast/u.test(contextKey)) return "editing";
+  if (chapterId === "CH02" && /boss|sluice|cheongeum/u.test(contextKey)) return "listening";
+  if (chapterId === "CH03" && /boss|garden|vista/u.test(contextKey)) return "glass";
+  if (chapterId === "CH04" && /boss|picker/u.test(contextKey)) return "picker";
+  if (chapterId === "CH05" && /boss|mirror|lines/u.test(contextKey)) return "mirror";
+  return null;
+}
+
+export function bossRuleLabel(chapterId: string | null, enemyGroupId: string): string | null {
+  const profile = bossProfileForContext(chapterId, `${chapterId ?? ""} ${enemyGroupId}`.toLowerCase());
+  if (profile === "editing") return "편집괴: 관찰로 끊긴 장면을 먼저 맞춰야 한다";
+  if (profile === "listening") return "청음낭: 소리가 커질수록 실패 노출이 깊어진다";
+  if (profile === "glass") return "유리정원: 빛을 접어야 반사체가 늦게 따라온다";
+  if (profile === "picker") return "피커: 레일과 문을 막아 집게선을 늦춘다";
+  if (profile === "mirror") return "미러 회선: 감시선의 사각으로만 빠져나갈 수 있다";
+  return null;
+}
+
+function contextMatches(pattern: EncounterPattern, contextKey: string): boolean {
+  return !pattern.contextIncludes?.length || pattern.contextIncludes.some((token) => contextKey.includes(token));
+}
+
+function patternChapterWeight(pattern: EncounterPattern, chapterId: string | null, frameTone: string, contextKey: string): number {
   let weight = pattern.weight;
+  const profile = bossProfileForContext(chapterId, contextKey);
+  if (pattern.bossProfile && pattern.bossProfile === profile && contextMatches(pattern, contextKey)) weight += 18;
+  if (pattern.contextIncludes?.some((token) => contextKey.includes(token))) weight += 6;
   if (chapterId === "CH01" && (pattern.id === "freeze_under_static" || pattern.id === "drip_timing")) weight += 6;
   if (chapterId === "CH02" && pattern.tags.includes("water")) weight += 8;
   if (chapterId === "CH03" && (pattern.tags.includes("light") || pattern.id === "service_duct")) weight += 5;
@@ -86,7 +172,11 @@ function isIndoorContext(contextKey: string, chapterId: string | null): boolean 
 }
 
 function isPatternEligible(pattern: EncounterPattern, input: { chapterId: string | null; contextKey: string; injury: number; infection: number; loadout: LoadoutBonus }): boolean {
-  if (pattern.id === "wrap_wound" && input.injury < 8 && input.infection < 8 && input.loadout.medicalChance <= 0) return false;
+  const profile = bossProfileForContext(input.chapterId, input.contextKey);
+  if (pattern.bossProfile && pattern.bossProfile !== profile) return false;
+  if (pattern.contextIncludes?.length && !contextMatches(pattern, input.contextKey)) return false;
+  if (pattern.id === "wrap_wound" && (input.loadout.medicalChance <= 0 || (input.injury < 8 && input.infection < 8))) return false;
+  if (pattern.id === "sacrifice_pack" && !input.loadout.sacrificeItemId) return false;
   if ((pattern.id === "quiet_door" || pattern.id === "service_duct" || pattern.id === "shelf_block" || pattern.id === "call_and_lock") && !isIndoorContext(input.contextKey, input.chapterId)) return false;
   if (pattern.id === "water_cover_noise" && input.chapterId !== "CH02" && !/water|flood|drain|sluice|canal|river|market|wet/u.test(input.contextKey)) return false;
   if (pattern.id === "drip_timing" && input.chapterId !== "CH01" && input.chapterId !== "CH02" && !/water|flood|wet|basement/u.test(input.contextKey)) return false;
@@ -94,19 +184,56 @@ function isPatternEligible(pattern: EncounterPattern, input: { chapterId: string
   return true;
 }
 
+export function eligibleEncounterPatterns(chapterId: string | null, isObserved: boolean, loadout: LoadoutBonus, contextKey: string, injury: number, infection: number): EncounterPattern[] {
+  return ENCOUNTER_PATTERNS
+    .filter((pattern) => BASE_OBSERVATION_PATTERN_SET.has(pattern.id) || isObserved || !pattern.observedAfterUse)
+    .filter((pattern) => isPatternEligible(pattern, { chapterId, contextKey, injury, infection, loadout }));
+}
+
+export function encounterPatternStateOutcome(patternId: string, outcome: PatternOutcome): EncounterPatternStateOutcome {
+  if (patternId === "wrap_wound" && outcome === "success") {
+    return { statDeltas: { injury: -8, infection: -3, contamination: -3 }, consumeSacrifice: false };
+  }
+  if (patternId === "wrap_wound" && outcome === "partial") {
+    return { statDeltas: { injury: -3, infection: -1, contamination: -1 }, consumeSacrifice: false };
+  }
+  return { statDeltas: {}, consumeSacrifice: patternId === "sacrifice_pack" && outcome !== "failure" };
+}
+
 export function pickEncounterPatterns(chapterId: string | null, frameTone: string, isObserved: boolean, loadout: LoadoutBonus, contextKey: string, injury: number, infection: number): EncounterPattern[] {
   const selected: EncounterPattern[] = [];
-  let pool = ENCOUNTER_PATTERNS
-    .filter((pattern) => isObserved || !pattern.observedAfterUse)
-    .filter((pattern) => isPatternEligible(pattern, { chapterId, contextKey, injury, infection, loadout }));
+  const profile = bossProfileForContext(chapterId, contextKey);
+  const baseVisible = (pattern: EncounterPattern) => BASE_OBSERVATION_PATTERN_SET.has(pattern.id) || isObserved || !pattern.observedAfterUse;
+  let pool = eligibleEncounterPatterns(chapterId, isObserved, loadout, contextKey, injury, infection);
+
+  if (!isObserved) {
+    const observationSeed = [...`${chapterId ?? ""}:${contextKey}`].reduce((sum, character) => sum + (character.codePointAt(0) ?? 0), 0);
+    const observationId = BASE_OBSERVATION_PATTERN_IDS[observationSeed % BASE_OBSERVATION_PATTERN_IDS.length] ?? "watch_cycle";
+    const observation = pool.find((pattern) => pattern.id === observationId);
+    if (observation) selected.push(observation);
+    pool = pool.filter((pattern) => !BASE_OBSERVATION_PATTERN_SET.has(pattern.id));
+  }
 
   if (pool.length < 4) {
-    pool = ENCOUNTER_PATTERNS.filter((pattern) => isObserved || !pattern.observedAfterUse);
+    const fallbackPool = ENCOUNTER_PATTERNS
+      .filter(baseVisible)
+      .filter((pattern) => !pattern.bossProfile)
+      .filter((pattern) => isPatternEligible(pattern, { chapterId, contextKey, injury, infection, loadout }));
+    pool = [...new Map([...pool, ...fallbackPool].map((pattern) => [pattern.id, pattern])).values()];
+  }
+
+  if (profile && isObserved) {
+    const bossPool = pool.filter((pattern) => pattern.bossProfile === profile && contextMatches(pattern, contextKey));
+    if (bossPool.length > 0) {
+      const bossPick = weightedPick(bossPool, (pattern) => patternChapterWeight(pattern, chapterId, frameTone, contextKey) + 20);
+      selected.push(bossPick);
+      pool = pool.filter((pattern) => pattern.id !== bossPick.id);
+    }
   }
 
   while (selected.length < 4 && pool.length > 0) {
     const picked = weightedPick(pool, (pattern) => {
-      let weight = patternChapterWeight(pattern, chapterId, frameTone);
+      let weight = patternChapterWeight(pattern, chapterId, frameTone, contextKey);
       if (pattern.tags.includes("weapon")) weight += loadout.weaponChance > 0 ? 8 : -2;
       if (pattern.tags.includes("armor")) weight += loadout.armorReduction > 0 ? 8 : -2;
       if (pattern.tags.includes("utility")) weight += loadout.utilityChance > 0 ? 8 : 0;
@@ -120,8 +247,28 @@ export function pickEncounterPatterns(chapterId: string | null, frameTone: strin
   return selected;
 }
 
-export function resolvePatternChance(pattern: EncounterPattern, input: { observedBonus: number; noise: number; pressurePercent: number; loadout: LoadoutBonus; chapterId: string | null }): number {
+export function canAffordEncounterPattern(pattern: EncounterPattern, stamina: number): boolean {
+  return Math.max(0, Number(stamina) || 0) >= Math.max(0, pattern.staminaCost);
+}
+
+export function ensureAffordableEncounterPatterns(patterns: EncounterPattern[], stamina: number): EncounterPattern[] {
+  if (patterns.some((pattern) => canAffordEncounterPattern(pattern, stamina))) return patterns;
+  const fallback = ENCOUNTER_PATTERNS.find((pattern) => pattern.id === "listen_direction");
+  if (!fallback) return patterns;
+  const withoutFallback = patterns.filter((pattern) => pattern.id !== fallback.id);
+  return [...withoutFallback.slice(0, 3), fallback];
+}
+
+export function boundedRecoveryGain(stamina: number, maxStamina: number, alreadyUsed: boolean): number {
+  if (alreadyUsed) return 0;
+  const current = Math.max(0, Number(stamina) || 0);
+  const maximum = Math.max(current, Number(maxStamina) || 0);
+  return Math.max(0, Math.min(BOUNDED_RECOVERY_STAMINA, maximum - current));
+}
+
+export function resolvePatternChance(pattern: EncounterPattern, input: { observedBonus: number; noise: number; pressurePercent: number; loadout: LoadoutBonus; chapterId: string | null; stamina?: number }): number {
   let chance = pattern.baseChance + input.observedBonus - Math.min(0.16, input.noise / 600) - input.pressurePercent / 650;
+  if (isExhausted(input.stamina)) chance -= EXHAUSTION_CHANCE_PENALTY;
   if (pattern.tags.includes("stealth")) chance += input.loadout.utilityChance * 0.6;
   if (pattern.tags.includes("utility")) chance += input.loadout.utilityChance;
   if (pattern.tags.includes("weapon")) chance += input.loadout.weaponChance;
@@ -130,13 +277,200 @@ export function resolvePatternChance(pattern: EncounterPattern, input: { observe
   if (pattern.tags.includes("water") && input.chapterId === "CH02") chance += 0.08;
   if (pattern.tags.includes("light") && (input.chapterId === "CH03" || input.chapterId === "CH05")) chance += 0.06;
   if (pattern.tags.includes("barrier") && input.chapterId === "CH04") chance += 0.06;
+  if (pattern.bossProfile) {
+    chance += 0.05;
+    if (pattern.bossProfile === "editing" && pattern.tags.includes("observe")) chance += 0.07;
+    if (pattern.bossProfile === "listening") chance += pattern.tags.includes("water") ? 0.1 : -Math.min(0.1, input.noise / 500);
+    if (pattern.bossProfile === "glass") chance += pattern.tags.includes("light") ? 0.1 : -0.03;
+    if (pattern.bossProfile === "picker") chance += pattern.tags.includes("barrier") ? 0.11 : -0.02;
+    if (pattern.bossProfile === "mirror") chance += pattern.tags.includes("light") || pattern.tags.includes("stealth") ? 0.09 : -Math.min(0.08, input.pressurePercent / 900);
+  }
   return clampChance(chance);
+}
+
+function normalizedRoll(value: number): number {
+  if (!Number.isFinite(value)) return 0;
+  return Math.max(0, Math.min(0.999999999, value));
+}
+
+function rangedValue([min, max]: [number, number], roll: number): number {
+  return min + Math.floor(normalizedRoll(roll) * (max - min + 1));
+}
+
+function outcomeForRoll(chance: number, roll: number): PatternOutcome {
+  const value = normalizedRoll(roll);
+  if (value < chance) return "success";
+  if (value < Math.min(1, chance + 0.18)) return "partial";
+  return "failure";
+}
+
+function pressureReliefForOutcome(pattern: EncounterPattern, outcome: PatternOutcome, reliefRoll: number): number {
+  if (outcome === "success") return rangedValue(pattern.relief, reliefRoll);
+  if (outcome === "partial") return Math.max(6, Math.floor(rangedValue(pattern.relief, reliefRoll) * 0.48));
+  return Math.max(3, Math.floor(pattern.relief[0] * 0.14));
+}
+
+function scaledExposure(pattern: EncounterPattern, outcome: PatternOutcome): EncounterPattern["failExposure"] | null {
+  if (outcome === "success") return null;
+  if (outcome === "failure") return { ...pattern.failExposure };
+  return {
+    ...pattern.failExposure,
+    injury: Math.ceil(pattern.failExposure.injury * 0.45),
+    infection: Math.ceil(pattern.failExposure.infection * 0.45),
+    noise: Math.ceil(pattern.failExposure.noise * 0.55),
+    fatalSeverity: Math.ceil(pattern.failExposure.fatalSeverity * 0.5),
+  };
+}
+
+function bossAdjustedExposure(
+  pattern: EncounterPattern,
+  context: EncounterResolutionContext,
+  exposureInput: EncounterPattern["failExposure"] | null,
+): { exposure: EncounterPattern["failExposure"] | null; profile: BossProfile | null; note: string | null } {
+  if (!exposureInput || !context.isBoss) return { exposure: exposureInput, profile: null, note: null };
+  const profile = pattern.bossProfile ?? bossProfileForContext(context.chapterId, `${context.chapterId ?? ""} ${context.enemyGroupId}`.toLowerCase());
+  const exposure = { ...exposureInput };
+  if (!profile) return { exposure, profile: null, note: null };
+
+  if (profile === "editing" && !pattern.tags.includes("observe")) {
+    exposure.noise += 2;
+    exposure.mental = (exposure.mental ?? 0) - 4;
+    exposure.fatalSeverity += 1;
+    return { exposure, profile, note: "[편집괴 후유증] 틀린 박자가 머릿속에서 한 번 더 재생됐다." };
+  }
+  if (profile === "listening") {
+    exposure.noise += context.noise > 120 ? 4 : context.noise > 70 ? 2 : 1;
+    if (!pattern.tags.includes("water")) exposure.infection += 1;
+    return { exposure, profile, note: "[청음낭 후유증] 물소리가 발목 아래에서 위치를 다시 불렀다." };
+  }
+  if (profile === "glass" && !pattern.tags.includes("light")) {
+    exposure.injury += 3;
+    exposure.mental = (exposure.mental ?? 0) - 2;
+    return { exposure, profile, note: "[유리정원 후유증] 반사광이 늦게 꺾이며 어깨를 긁고 지나갔다." };
+  }
+  if (profile === "picker" && !pattern.tags.includes("barrier")) {
+    exposure.injury += 4;
+    exposure.stamina = (exposure.stamina ?? 0) - 4;
+    exposure.fatalSeverity += 1;
+    return { exposure, profile, note: "[피커 후유증] 막지 못한 집게선이 몸의 균형을 빼앗았다." };
+  }
+  if (profile === "mirror" && !(pattern.tags.includes("stealth") || pattern.tags.includes("signal"))) {
+    exposure.infection += context.pressurePercent > 75 ? 5 : 3;
+    exposure.noise += 3;
+    exposure.mental = (exposure.mental ?? 0) - 4;
+    return { exposure, profile, note: "[미러 회선 후유증] 네 그림자가 다음 화면에 한 박자 늦게 남았다." };
+  }
+  return { exposure, profile, note: null };
+}
+
+function exhaustionAdjustedExposure(exposure: EncounterPattern["failExposure"] | null, context: EncounterResolutionContext): EncounterPattern["failExposure"] | null {
+  if (!exposure || !isExhausted(context.stamina)) return exposure;
+  return {
+    ...exposure,
+    injury: Math.ceil(exposure.injury * EXHAUSTION_EXPOSURE_MULTIPLIER),
+    infection: Math.ceil(exposure.infection * EXHAUSTION_EXPOSURE_MULTIPLIER),
+    noise: exposure.noise + 2,
+    fatalSeverity: exposure.fatalSeverity + 2,
+  };
+}
+
+function exposureDeltas(exposure: EncounterPattern["failExposure"] | null, context: EncounterResolutionContext): Partial<Record<ExposureStat, number>> {
+  if (!exposure) return {};
+  const injury = Math.max(0, Math.round(exposure.injury * 0.55 - context.loadout.armorReduction));
+  const infection = context.isHumanThreat ? 0 : Math.max(0, Math.round(exposure.infection * 0.32));
+  return {
+    ...(injury ? { injury } : {}),
+    ...(infection ? { infection, contamination: infection } : {}),
+    ...(exposure.noise ? { noise: exposure.noise } : {}),
+    ...(exposure.mental ? { mental: exposure.mental } : {}),
+    ...(exposure.stamina ? { stamina: exposure.stamina } : {}),
+  };
+}
+
+function mergeDeltas(...sources: Array<Partial<Record<ExposureStat, number>>>): Partial<Record<ExposureStat, number>> {
+  const result: Partial<Record<ExposureStat, number>> = {};
+  for (const source of sources) {
+    for (const [key, value] of Object.entries(source) as Array<[ExposureStat, number]>) {
+      if (!value) continue;
+      result[key] = (result[key] ?? 0) + value;
+    }
+  }
+  return result;
+}
+
+export function resolveEncounterPattern(
+  pattern: EncounterPattern,
+  context: EncounterResolutionContext,
+  rolls: { outcome: number; relief: number; fatal: number },
+  forcedOutcome?: PatternOutcome,
+): EncounterResolution {
+  const chance = resolvePatternChance(pattern, context);
+  const outcome = forcedOutcome ?? outcomeForRoll(chance, rolls.outcome);
+  const adjusted = bossAdjustedExposure(pattern, context, scaledExposure(pattern, outcome));
+  adjusted.exposure = exhaustionAdjustedExposure(adjusted.exposure, context);
+  const exposureStatDeltas = exposureDeltas(adjusted.exposure, context);
+  const stateOutcome = encounterPatternStateOutcome(pattern.id, outcome);
+  const statDeltas = mergeDeltas(
+    { stamina: -pattern.staminaCost },
+    exposureStatDeltas,
+    stateOutcome.statDeltas,
+  );
+  const nextInjury = context.injury + (statDeltas.injury ?? 0);
+  const nextInfection = context.infection + (statDeltas.infection ?? 0);
+  const fatalChance = adjusted.exposure
+    ? fatalOutcomeChance({ nextInjury, nextInfection, severity: adjusted.exposure.fatalSeverity, isHumanThreat: context.isHumanThreat })
+    : 0;
+  return {
+    patternId: pattern.id,
+    outcome,
+    chance,
+    pressureRelief: pressureReliefForOutcome(pattern, outcome, rolls.relief),
+    baseStaminaCost: pattern.staminaCost,
+    exposure: adjusted.exposure,
+    exposureStatDeltas,
+    stateOutcome,
+    statDeltas,
+    consumeSacrifice: stateOutcome.consumeSacrifice,
+    consumeAmmo: outcome !== "failure" && pattern.tags.includes("weapon") && Boolean(context.loadout.mainHandAmmoItemId),
+    consumeMedical: outcome !== "failure" && pattern.id === "wrap_wound" && Boolean(context.loadout.medicalItemId),
+    bossProfile: adjusted.profile,
+    bossNote: adjusted.note,
+    exhausted: outcome !== "success" && isExhausted(context.stamina),
+    fatalChance,
+    fatal: fatalChance > 0 && normalizedRoll(rolls.fatal) < fatalChance,
+  };
+}
+
+function outcomePreview(pattern: EncounterPattern, context: EncounterResolutionContext, outcome: PatternOutcome): EncounterOutcomePreview {
+  const low = resolveEncounterPattern(pattern, context, { outcome: 0, relief: 0, fatal: 1 }, outcome);
+  const high = resolveEncounterPattern(pattern, context, { outcome: 0, relief: 0.999999, fatal: 1 }, outcome);
+  return {
+    outcome,
+    pressureRelief: [low.pressureRelief, high.pressureRelief],
+    exposureStatDeltas: low.exposureStatDeltas,
+    stateOutcome: low.stateOutcome,
+    statDeltas: low.statDeltas,
+    bossProfile: low.bossProfile,
+    bossNote: low.bossNote,
+    fatalChance: low.fatalChance,
+  };
+}
+
+export function previewEncounterPattern(pattern: EncounterPattern, context: EncounterResolutionContext): EncounterPatternPreview {
+  return {
+    patternId: pattern.id,
+    chance: resolvePatternChance(pattern, context),
+    baseStaminaCost: pattern.staminaCost,
+    success: outcomePreview(pattern, context, "success"),
+    partial: outcomePreview(pattern, context, "partial"),
+    failure: outcomePreview(pattern, context, "failure"),
+  };
 }
 
 export function fatalOutcomeChance(input: { nextInjury: number; nextInfection: number; severity: number; isHumanThreat: boolean }): number {
   if (input.nextInjury >= 100 || input.nextInfection >= 100) return 1;
   const base = input.isHumanThreat
-    ? Math.max(0, (input.nextInjury - 68) / 95) + input.severity / 140
-    : Math.max(0, (input.nextInfection - 54) / 90) + Math.max(0, (input.nextInjury - 86) / 130) + input.severity / 160;
-  return Math.max(0, Math.min(0.88, base));
+    ? Math.max(0, (input.nextInjury - 74) / 120) + input.severity / 190
+    : Math.max(0, (input.nextInfection - 72) / 130) + Math.max(0, (input.nextInjury - 90) / 160) + input.severity / 220;
+  return Math.max(0, Math.min(0.52, base));
 }

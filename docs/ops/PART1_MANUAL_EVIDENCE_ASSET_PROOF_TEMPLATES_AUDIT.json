@@ -1,0 +1,53 @@
+{
+  "schema": "donggrol.part1.manual_evidence_asset_proof_templates_audit.v1",
+  "generated_at": "2026-08-12T22:15:47.635Z",
+  "pass": true,
+  "public_go_allowed": false,
+  "self_test_autofilled_proof": false,
+  "self_test_false_go": false,
+  "expected_self_test_rejected": null,
+  "status": "waiting_for_assets",
+  "asset_count": 0,
+  "template_count": 0,
+  "failed": [],
+  "checks": [
+    {
+      "id": "PROOF-TEMPLATE-001",
+      "requirement": "Proof-template pack must use the fixed schema.",
+      "status": "pass",
+      "evidence": "schema=donggrol.part1.manual_evidence_asset_proof_templates.v1"
+    },
+    {
+      "id": "PROOF-TEMPLATE-002",
+      "requirement": "Proof-template pack must never open Public GO or autofill manual scores/proofs.",
+      "status": "pass",
+      "evidence": "public_go_allowed=false, manual_score_autofill_allowed=false, writes_completed_proof_sidecars=false"
+    },
+    {
+      "id": "PROOF-TEMPLATE-003",
+      "requirement": "Waiting/templates status must match current asset count.",
+      "status": "pass",
+      "evidence": "status=waiting_for_assets, asset_count=0, template_count=0, targets=0, templates=0"
+    },
+    {
+      "id": "PROOF-TEMPLATE-004",
+      "requirement": "Each proof template must remain template_only and must keep visual acknowledgement fields false/blank.",
+      "status": "pass",
+      "evidence": "badSchemas=0, autofilledTemplates=0"
+    },
+    {
+      "id": "PROOF-TEMPLATE-005",
+      "requirement": "Each proof template must point to a target .proof.json sidecar and valid asset SHA-256.",
+      "status": "pass",
+      "evidence": "badTargets=0, badHashes=0"
+    },
+    {
+      "id": "PROOF-TEMPLATE-006",
+      "requirement": "Each proof template must carry the current challenge phrase/hash for comparison without placing it in transcript fields.",
+      "status": "pass",
+      "evidence": "challenge=DGB-P1-31983E35192E8AF8, challengeDrift=0, autofilledTemplates=0"
+    }
+  ],
+  "json": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_TEMPLATES_AUDIT.json",
+  "markdown": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_TEMPLATES_AUDIT.md"
+}

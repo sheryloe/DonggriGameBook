@@ -1,5 +1,6 @@
 import { getChapterRuntimeConfig, type LegacyFallbackSlot } from "@donggrol/world-registry";
 import { resolveRuntimeAssetUrl } from "./runtimeAssetUrls";
+import runtimeArtOverrides from "./runtimeArtOverrides.json";
 import type {
   AssetGenerationJob,
   AssetModelRoute,
@@ -13,6 +14,11 @@ import type {
 const GENERATED_EXTENSIONS = ["png", "webp", "jpg", "jpeg", "svg"] as const;
 const GENERATED_IMAGE_ROOT = "/generated/images";
 const GENERATED_ITEM_ICON_ROOT = "/generated/icons/items";
+const RUNTIME_ART_OVERRIDES = new Map(
+  runtimeArtOverrides.mappings.flatMap((mapping) =>
+    mapping.runtime_art_keys.map((runtimeKey) => [`${mapping.chapter_id}:${runtimeKey}`, mapping.src] as const)
+  )
+);
 
 const STRICT_DROP_KEYS = new Set([
   "briefing_p1_ch01",
@@ -239,11 +245,15 @@ export function isKnownArtKey(key: string): boolean {
 export function resolveAssetKey(key?: string | null, chapterId?: ChapterId): AssetResolution {
   const defaultArtKey = chapterId ? getChapterRuntimeConfig(chapterId)?.default_art_key : null;
   const safeKey = key?.trim() || defaultArtKey || `chapter_${chapterId ?? "unknown"}_placeholder`;
-  const stitchRequirement = getStitchBackgroundRequirement(safeKey);
+  const runtimeOverride = chapterId ? RUNTIME_ART_OVERRIDES.get(`${chapterId}:${safeKey}`) : undefined;
+  const overrideSrc = runtimeOverride ? resolveRuntimeAssetUrl(runtimeOverride) : undefined;
+  const stitchRequirement = overrideSrc ? null : getStitchBackgroundRequirement(safeKey);
   const strictDrop = STRICT_DROP_KEYS.has(safeKey);
   const alias = aliasCandidates(safeKey);
 
-  const generatedCandidates = stitchRequirement
+  const generatedCandidates = overrideSrc
+    ? [overrideSrc]
+    : stitchRequirement
     ? [stitchRequirement.targetPath]
     : dedupe([
         ...publicGeneratedCandidates(safeKey),
@@ -251,7 +261,7 @@ export function resolveAssetKey(key?: string | null, chapterId?: ChapterId): Ass
       ]);
 
   const chapterRuntime = chapterId ? getChapterRuntimeConfig(chapterId) : null;
-  const fallbackCandidates = stitchRequirement
+  const fallbackCandidates = overrideSrc || stitchRequirement
     ? []
     : dedupe([
         ...(strictDrop ? [] : chapterFallbackCandidates(chapterId)),
@@ -262,9 +272,9 @@ export function resolveAssetKey(key?: string | null, chapterId?: ChapterId): Ass
       ]);
 
   const candidates = dedupe([...alias.direct, ...generatedCandidates, ...fallbackCandidates]);
-  const primarySrc = stitchRequirement?.targetPath ?? generatedCandidates[0] ?? fallbackCandidates[0];
-  const expectedSrc = stitchRequirement?.targetPath ?? generatedCandidates[0];
-  const matchedFrom = stitchRequirement
+  const primarySrc = overrideSrc ?? stitchRequirement?.targetPath ?? generatedCandidates[0] ?? fallbackCandidates[0];
+  const expectedSrc = overrideSrc ?? stitchRequirement?.targetPath ?? generatedCandidates[0];
+  const matchedFrom = overrideSrc || stitchRequirement
     ? "generated"
     : alias.direct.length
       ? "direct"
@@ -281,7 +291,7 @@ export function resolveAssetKey(key?: string | null, chapterId?: ChapterId): Ass
     matched_from: matchedFrom,
     status: primarySrc ? "resolved" : "missing_x",
     expected_src: expectedSrc,
-    strict_drop: strictDrop || Boolean(stitchRequirement),
+    strict_drop: strictDrop || Boolean(overrideSrc) || Boolean(stitchRequirement),
     stitch_required: Boolean(stitchRequirement),
     stitch_target_key: stitchRequirement?.targetKey,
     stitch_target_path: stitchRequirement?.targetPath,

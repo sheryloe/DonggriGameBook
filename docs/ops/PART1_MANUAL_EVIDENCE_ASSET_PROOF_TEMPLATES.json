@@ -1,0 +1,20 @@
+{
+  "schema": "donggrol.part1.manual_evidence_asset_proof_templates.v1",
+  "generated_at": "2026-08-12T22:15:47.491Z",
+  "status": "waiting_for_assets",
+  "public_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "writes_completed_proof_sidecars": false,
+  "manifest": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json",
+  "challenge": {
+    "artifact": "docs/ops/PART1_MANUAL_SESSION_CHALLENGE.json",
+    "challenge_nonce": "31983E35192E8AF8",
+    "challenge_phrase": "DGB-P1-31983E35192E8AF8",
+    "challenge_source_hash": "31983e35192e8af88c6cb1aecec8a809aaa60c0ce9dfeb142c94157135bf65a8"
+  },
+  "asset_count": 0,
+  "template_count": 0,
+  "proof_sidecar_targets": [],
+  "templates": [],
+  "next_step": "Add real screenshot/video assets, run npm run ops:part1:evidence-assets, then rerun this template assistant."
+}

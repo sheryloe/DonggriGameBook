@@ -1,4 +1,4 @@
-﻿# DonggrolGameBook
+# DonggrolGameBook
 
 ## 목적
 - 이 저장소는 소스 전용 레포입니다.
@@ -7,7 +7,7 @@
 
 ## 최종 구조
 ```text
-D:\Donggri_Platform\DonggrolGameBook
+G:\Donggri_DevDrive\repos\DonggrolGameBook
 ├─ apps/                     # part1~part4 엔트리
 ├─ packages/                 # 실제 런타임 코드
 │  ├─ app-runtime/           # 기존 root src 이동 대상
@@ -53,45 +53,45 @@ D:\Donggri_Platform\DonggrolGameBook
 ## 필수 명령
 ### 설치
 ```powershell
-Set-Location D:\Donggri_Platform\DonggrolGameBook
+Set-Location G:\Donggri_DevDrive\repos\DonggrolGameBook
 npm install
 ```
 
 ### private 콘텐츠 점검
 ```powershell
-Set-Location D:\Donggri_Platform\DonggrolGameBook
+Set-Location G:\Donggri_DevDrive\repos\DonggrolGameBook
 npm run private:check
 ```
 
 ### 런타임 export
 ```powershell
-Set-Location D:\Donggri_Platform\DonggrolGameBook
+Set-Location G:\Donggri_DevDrive\repos\DonggrolGameBook
 npm run private:export
 ```
 
 ### 앱 빌드
 ```powershell
-Set-Location D:\Donggri_Platform\DonggrolGameBook
+Set-Location G:\Donggri_DevDrive\repos\DonggrolGameBook
 npm run build:apps
 ```
 
 ### 미디어 동기화 상태 대시보드
 ```powershell
-Set-Location D:\Donggri_Platform\DonggrolGameBook
+Set-Location G:\Donggri_DevDrive\repos\DonggrolGameBook
 npm run dashboard:media-sync
 ii .\media-sync-dashboard.html
 ```
 
 ### 이미지 동기화(dry-run/apply)
 ```powershell
-Set-Location D:\Donggri_Platform\DonggrolGameBook
+Set-Location G:\Donggri_DevDrive\repos\DonggrolGameBook
 npm run assets:sync -- --part P1 --dry-run
 npm run assets:sync -- --part P1
 ```
 
 ### 파트별 프롬프트 생성
 ```powershell
-Set-Location D:\Donggri_Platform\DonggrolGameBook
+Set-Location G:\Donggri_DevDrive\repos\DonggrolGameBook
 npm run asset-prompts:generate:part1
 npm run asset-prompts:generate:part2
 npm run asset-prompts:generate:part3
@@ -100,7 +100,7 @@ npm run asset-prompts:generate:part4
 
 ### 아이콘/보스음악 프롬프트
 ```powershell
-Set-Location D:\Donggri_Platform\DonggrolGameBook
+Set-Location G:\Donggri_DevDrive\repos\DonggrolGameBook
 npm run asset-prompts:item-icons
 npm run assets:item-icons:crop
 npm run audio-prompts:boss
@@ -108,7 +108,7 @@ npm run audio-prompts:boss
 
 ### Antigravity 작업 가이드
 ```powershell
-ii D:\Donggri_Platform\DonggrolGameBook\docs\Antigravity.md
+ii G:\Donggri_DevDrive\repos\DonggrolGameBook\docs\Antigravity.md
 ```
 
 ## 주요 문서

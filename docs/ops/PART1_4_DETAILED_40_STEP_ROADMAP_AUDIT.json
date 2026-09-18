@@ -1,0 +1,61 @@
+{
+  "schema": "donggrol.part1_4.detailed_40_step_roadmap_audit.v2",
+  "generated_at": "2026-08-02T07:03:00.370Z",
+  "roadmap_sha256": "7319602980628f78e9975404aeeee5ced6d6e986afc6856e32bfb502c7e3cb8f",
+  "pass": true,
+  "status": "roadmap_ready_goal_active_release_blocked",
+  "checks": [
+    {
+      "id": "ROADMAP-001",
+      "pass": true,
+      "detail": "four Part plans expose exactly ten ordered stages each"
+    },
+    {
+      "id": "ROADMAP-002",
+      "pass": true,
+      "detail": "roadmap exposes exactly forty stages"
+    },
+    {
+      "id": "ROADMAP-003",
+      "pass": true,
+      "detail": "all required repo and AGY review source hashes are current"
+    },
+    {
+      "id": "ROADMAP-004",
+      "pass": true,
+      "detail": "four advisory Part directors are registered with read-only review boundaries"
+    },
+    {
+      "id": "ROADMAP-005",
+      "pass": true,
+      "detail": "resolved visuals are preserved until a current-fingerprint human reject creates a bounded replacement task"
+    },
+    {
+      "id": "ROADMAP-006",
+      "pass": true,
+      "detail": "twenty-four missing BGM inputs remain explicit and unscored"
+    },
+    {
+      "id": "ROADMAP-007",
+      "pass": true,
+      "detail": "18/18 technical SFX and 6/40 generated Voice anchors remain separate from human listening"
+    },
+    {
+      "id": "ROADMAP-008",
+      "pass": true,
+      "detail": "candidate and release scores remain separate"
+    },
+    {
+      "id": "ROADMAP-009",
+      "pass": true,
+      "detail": "all final distribution gates remain false"
+    },
+    {
+      "id": "ROADMAP-010",
+      "pass": true,
+      "detail": "all schema, dependency, asset-binding, proof, source, and GO guards pass"
+    }
+  ],
+  "validation_errors": [],
+  "release_go_allowed": false
+}

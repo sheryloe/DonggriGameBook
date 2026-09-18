@@ -1,0 +1,160 @@
+{
+  "schema": "donggrol.part1.boss_lock_teaching_audit.v1",
+  "generated_at": "2026-09-18T13:25:04.193Z",
+  "pass": true,
+  "public_go_allowed": false,
+  "totals": {
+    "chapters": 5,
+    "mainBossEvents": 5,
+    "bossChoices": 10,
+    "aftermathTargets": 10,
+    "conditionalChoices": 100,
+    "requiredConnections": 11,
+    "lockedHintCount": 4,
+    "brokenTexts": 0
+  },
+  "checks": [
+    {
+      "id": "BOSS-LOCK-001",
+      "requirement": "CH01~CH05 각 챕터는 최소 1개 이상의 주요 boss/combat resolution 이벤트를 가져야 한다.",
+      "status": "pass",
+      "evidence": "missing=none, counts=CH01:1,CH02:1,CH03:1,CH04:1,CH05:1",
+      "artifact": "public/runtime-content/game-content-pack.json"
+    },
+    {
+      "id": "BOSS-LOCK-002",
+      "requirement": "주요 boss 선택지는 부상/감염/소음/route/flag/item/loot 중 하나 이상의 실제 결과를 남겨야 한다.",
+      "status": "pass",
+      "evidence": "weak=none, withConsequences=CH01:2/2,CH02:2/2,CH03:2/2,CH04:2/2,CH05:2/2",
+      "artifact": "public/runtime-content/game-content-pack.json"
+    },
+    {
+      "id": "BOSS-LOCK-003",
+      "requirement": "주요 boss 선택지는 즉시 끝나지 않고 읽을 수 있는 aftermath/result/pressure 이벤트로 이어져야 한다.",
+      "status": "pass",
+      "evidence": "weak=none, aftermath=CH01:2/2,CH02:2/2,CH03:2/2,CH04:2/2,CH05:2/2",
+      "artifact": "public/runtime-content/game-content-pack.json"
+    },
+    {
+      "id": "BOSS-LOCK-004",
+      "requirement": "Boss aftermath carry/summary는 챕터별로 반복 문장을 재사용하지 않아야 한다.",
+      "status": "pass",
+      "evidence": "repeatedGroups=0, lines=10",
+      "artifact": "public/runtime-content/game-content-pack.json"
+    },
+    {
+      "id": "BOSS-LOCK-005",
+      "requirement": "Boss/lock 관련 런타임 텍스트에 알려진 P0 템플릿 오류가 남아 있지 않아야 한다.",
+      "status": "pass",
+      "evidence": "brokenTexts=0",
+      "artifact": "public/runtime-content/game-content-pack.json"
+    },
+    {
+      "id": "BOSS-LOCK-006",
+      "requirement": "조건부 선택지는 모두 condition_label과 condition_hint를 제공해야 한다.",
+      "status": "pass",
+      "evidence": "conditionalChoices=100, missingHints=0",
+      "artifact": "public/runtime-content/game-content-pack.json"
+    },
+    {
+      "id": "BOSS-LOCK-007",
+      "requirement": "조건부 선택지는 현재 상태 확인 문구와 다양한 조건 유형(item/flag/state)을 함께 가르쳐야 한다.",
+      "status": "pass",
+      "evidence": "missingCurrentLabels=0, conditionTypes=flag,item,other,state",
+      "artifact": "public/runtime-content/game-content-pack.json"
+    },
+    {
+      "id": "BOSS-LOCK-008",
+      "requirement": "Connection.requires는 런타임 안전 감사, map UI, eventRunner, 모바일 locked hint에서 동시에 검증되어야 한다.",
+      "status": "pass",
+      "evidence": "requiresConnections=11, conditionSafety=true, unknownConditions=0, eventRunnerRequires=true, mapRequires=true, lockedHintCount=4",
+      "artifact": "docs/ops/PART1_CONDITION_SAFETY_AUDIT.json; apps/part1/src/engine/eventRunner.ts; apps/part1/src/screens/ChapterMapScreen.tsx; output/part1-mobile-cdp/summary.json"
+    }
+  ],
+  "chapters": [
+    {
+      "chapterId": "CH01",
+      "title": "잿빛 개장",
+      "mainBossEvents": [
+        "EV_CH01_BOSS_BROADCAST"
+      ],
+      "bossChoices": 2,
+      "bossChoicesWithConsequences": 2,
+      "aftermathTargets": [
+        "EV_CH01_BOSS_BROADCAST_OUTCOME_FIGHT",
+        "EV_CH01_BOSS_BROADCAST_OUTCOME_LIVE"
+      ],
+      "aftermathTargetsWithText": 2,
+      "conditionalChoices": 31,
+      "requiredConnections": 2
+    },
+    {
+      "chapterId": "CH02",
+      "title": "검은 수로",
+      "mainBossEvents": [
+        "EV_CH02_SLUICE_BOSS"
+      ],
+      "bossChoices": 2,
+      "bossChoicesWithConsequences": 2,
+      "aftermathTargets": [
+        "EV_CH02_AGENCY_OUTCOME_CH02_SLUICE_OPEN",
+        "EV_CH02_AGENCY_OUTCOME_CH02_SLUICE_CLOSE"
+      ],
+      "aftermathTargetsWithText": 2,
+      "conditionalChoices": 20,
+      "requiredConnections": 2
+    },
+    {
+      "chapterId": "CH03",
+      "title": "유리정원",
+      "mainBossEvents": [
+        "EV_CH03_BOSS_GARDEN"
+      ],
+      "bossChoices": 2,
+      "bossChoicesWithConsequences": 2,
+      "aftermathTargets": [
+        "EV_CH03_BOSS_GARDEN_OUTCOME_LENS",
+        "EV_CH03_BOSS_GARDEN_OUTCOME_PEOPLE"
+      ],
+      "aftermathTargetsWithText": 2,
+      "conditionalChoices": 19,
+      "requiredConnections": 3
+    },
+    {
+      "chapterId": "CH04",
+      "title": "상자들의 도시",
+      "mainBossEvents": [
+        "EV_CH04_BOSS_PICKER"
+      ],
+      "bossChoices": 2,
+      "bossChoicesWithConsequences": 2,
+      "aftermathTargets": [
+        "EV_CH04_BOSS_PICKER_OUTCOME_CUT",
+        "EV_CH04_BOSS_PICKER_OUTCOME_KEEP"
+      ],
+      "aftermathTargetsWithText": 2,
+      "conditionalChoices": 15,
+      "requiredConnections": 3
+    },
+    {
+      "chapterId": "CH05",
+      "title": "미러센터",
+      "mainBossEvents": [
+        "EV_CH05_BOSS_LINES"
+      ],
+      "bossChoices": 2,
+      "bossChoicesWithConsequences": 2,
+      "aftermathTargets": [
+        "EV_CH05_BOSS_LINES_OUTCOME_CH05_CORE_PRESERVE",
+        "EV_CH05_BOSS_LINES_OUTCOME_CH05_CORE_BREAK"
+      ],
+      "aftermathTargetsWithText": 2,
+      "conditionalChoices": 15,
+      "requiredConnections": 1
+    }
+  ],
+  "repeatedCarryGroups": [],
+  "conditionalMissingHints": [],
+  "conditionalMissingCurrentLabels": [],
+  "brokenTexts": []
+}

@@ -1,23 +1,55 @@
 import React, { useEffect } from "react";
-import { useGameStore } from "../store/gameStore";
+import { medicalStrength, useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
-import { describeDeadline, getDeadlineUrgency, getItemUseEffect } from "../utils/survival";
+import { describeDeadline, getActiveDeadlines, getItemUseEffect } from "../utils/survival";
 import { chapterLabel } from "../utils/koreanLabels";
 import { playChoiceSelect } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
+import { isMedicalSupply } from "../utils/itemSemantics";
+import { getSafehouseRestAvailability, SAFEHOUSE_REST_BUDGET_MAX } from "../utils/safehouseRest";
+
+// Gamer review 46/37: each rest says what it returns. These mirror restSpec in gameStore.restAtSafehouse — keep them in step.
+const REST_PREVIEW = {
+  short: "부상 -12 · 기력 +24 · 판단력 +8 · 소음 -4",
+  // gamer review 46: rest lowers infection and contamination together (gameStore restSpec), and the night also clears
+  // 15 noise — the previews named only 「오염」 and dropped the noise the two longer rests remove.
+  medical: "부상 -25 · 감염·오염 -10 · 기력 +12 · 판단력 +6 · 소음 -2",
+  overnight: "부상 -35 · 감염·오염 -8 · 기력 +48 · 판단력 +28 · 소음 -15",
+} as const;
+
+// Gamer review 37/46: with no medical supply the card only said "의료 물자 1개가 필요하다" — not what counts, where it
+// comes from, or what it would cost in time, while the other two cards state their hours.
+const MEDICAL_MISSING_NOTE = "3시간 소모 · 지금 의료 물자 0개 — 붕대·구급 키트·소독제 같은 의료 물자는 수색과 조우 보상에서 얻는다.";
 
 export const SafehouseScreen: React.FC = () => {
-  const { currentChapterId, currentNodeId, stats, inventory, day, timeBlock, elapsedHours, chapterEnteredAt, survivalLog, restAtSafehouse, setScreen } = useGameStore();
+  const { currentChapterId, currentNodeId, stats, inventory, day, timeBlock, elapsedHours, chapterEnteredAt, survivalLog, safehouseRestBudgets, pendingDeadlineEvent, restAtSafehouse, setScreen } = useGameStore();
   const chapter = contentLoader.getChapter(currentChapterId ?? "");
   const node = chapter?.nodes.find((entry) => entry.node_id === currentNodeId);
-  const nodeEvents = (node?.event_ids ?? []).map((eventId) => chapter?.events.find((event) => event.event_id === eventId)).filter(Boolean);
-  const deadline = getDeadlineUrgency(useGameStore.getState());
-  const hasMedical = inventory.some((entry) => Boolean(getItemUseEffect(contentLoader.getItem(entry.item_id))));
+  const pendingTravel = useGameStore((state) => state.pendingTravel);
+  // The pending travel target belongs on this screen even when the node's event_ids omit it (WI-150).
+  const pendingHereId = pendingTravel?.chapterId === currentChapterId && pendingTravel.targetNodeId === currentNodeId ? pendingTravel.eventId : null;
+  const nodeEventIds = [...new Set([...(pendingHereId ? [pendingHereId] : []), ...(node?.event_ids ?? [])])];
+  const nodeEvents = nodeEventIds.map((eventId) => chapter?.events.find((event) => event.event_id === eventId)).filter((event) => Boolean(event && eventRunner.canOpenEvent(event.event_id)));
+  const deadline = getActiveDeadlines(useGameStore.getState(), currentChapterId).find((row) => row.hoursLeft <= 6)?.deadline ?? null;
+  const hasMedical = inventory.some((entry) => entry.quantity > 0 && isMedicalSupply(contentLoader.getItem(entry.item_id)));
+  // The first-aid rest spends the weakest medical supply first (gameStore); say which one before it is spent.
+  const medicalToUse = inventory
+    .filter((entry) => entry.quantity > 0 && isMedicalSupply(contentLoader.getItem(entry.item_id)))
+    .sort((left, right) => medicalStrength(getItemUseEffect(contentLoader.getItem(left.item_id))) - medicalStrength(getItemUseEffect(contentLoader.getItem(right.item_id))) || left.item_id.localeCompare(right.item_id))[0];
+  const medicalToUseName = medicalToUse ? contentLoader.getItem(medicalToUse.item_id)?.name_ko ?? "의료 물자" : "의료 물자";
   const injury = Number(stats.injury ?? 0);
   const infection = Number(stats.infection ?? stats.contamination ?? 0);
   const stamina = Number(stats.stamina ?? 0);
   const mental = Number(stats.mental ?? 0);
+  const availability = {
+    short: getSafehouseRestAvailability("short", useGameStore.getState(), (itemId) => contentLoader.getItem(itemId)),
+    medical: getSafehouseRestAvailability("medical", useGameStore.getState(), (itemId) => contentLoader.getItem(itemId)),
+    overnight: getSafehouseRestAvailability("overnight", useGameStore.getState(), (itemId) => contentLoader.getItem(itemId)),
+  };
+  // Only when the missing supply is the blocker; a spent rest budget keeps its own reason.
+  const medicalMissing = !hasMedical && (availability.medical.allowed || /의료/u.test(availability.medical.reason ?? ""));
+  const restRemaining = currentChapterId ? Number(safehouseRestBudgets[currentChapterId] ?? SAFEHOUSE_REST_BUDGET_MAX) : 0;
 
   useEffect(() => {
     void startPart1Bgm({ chapterId: currentChapterId, screen: "safehouse" });
@@ -31,55 +63,75 @@ export const SafehouseScreen: React.FC = () => {
     return true;
   };
 
+  // A double click on a rest card used to spend two rest charges (and 20 hours for the night) before the screen changed.
+  const restInFlightRef = React.useRef(false);
   const runRest = (kind: "short" | "medical" | "overnight") => {
+    if (restInFlightRef.current) return;
+    restInFlightRef.current = true;
+    window.setTimeout(() => { restInFlightRef.current = false; }, 600);
     playChoiceSelect();
-    restAtSafehouse(kind);
+    if (!restAtSafehouse(kind)) return;
     showPendingDeadlineIfNeeded();
   };
 
-  const enterFirstEvent = () => {
-    const eventId = nodeEvents[0]?.event_id;
-    if (!eventId) return;
+  const enterEvent = (eventId: string) => {
     playChoiceSelect();
+    if (!eventRunner.canOpenEvent(eventId)) return;
+    const latest = useGameStore.getState();
+    // Leaving the rest screen for the pending travel target consumes that target.
+    if (latest.pendingTravel?.chapterId === currentChapterId && latest.pendingTravel.eventId === eventId) {
+      latest.setPendingTravel(null);
+      latest.appendSurvivalLog(`이동 목표 진행: ${node?.name ?? currentNodeId}`);
+    }
     eventRunner.triggerEvent(eventId);
   };
+  const pendingTargetEventId = pendingHereId;
+  // E2: the rest cards are a time decision; say what each one does to the nearest clock.
+  const nearestDeadline = getActiveDeadlines(useGameStore.getState(), currentChapterId)[0] ?? null;
+  const restLeft = (hours: number) => { const left = (nearestDeadline?.hoursLeft ?? 0) - hours; return left > 0 ? `${left}시간` : "기한 초과"; };
 
   return (
     <main className="screen-container safehouse-screen">
       <div className="scanline-overlay" />
-      <section className="safehouse-layout glass-panel tactical-frame" style={{ border: "none", background: "rgba(5, 7, 8, 0.86)", padding: "40px", maxWidth: "1120px", margin: "0 auto" }}>
+      <section className="safehouse-layout glass-panel tactical-frame" style={{ border: "none", background: "rgba(5, 7, 8, 0.86)", padding: "40px", maxWidth: "1120px", margin: "0 auto" }} role="region" aria-label="은신처 휴식">
         <header style={{ display: "flex", justifyContent: "space-between", gap: "20px", alignItems: "start", flexWrap: "wrap" }}>
           <div>
-            <p className="eyebrow" data-text="거점">거점 / {chapterLabel(currentChapterId)}</p>
+            <p className="eyebrow" data-text="은신처">은신처 / {chapterLabel(currentChapterId)}</p>
             <h1 style={{ fontFamily: "var(--heading-font)", textTransform: "none", margin: "8px 0" }}>{node?.name ?? "임시 거점"}</h1>
             <p style={{ maxWidth: "720px", color: "var(--text-muted)", lineHeight: 1.7 }}>{node?.description ?? "문을 잠그고 숨을 고를 수 있는 곳입니다. 쉬는 동안에도 바깥의 시간은 계속 흐릅니다."}</p>
           </div>
           <div className="status-chip tactical-frame" style={{ background: "rgba(156, 207, 214, 0.12)", border: "none" }}>Day {day} · {timeBlock} · 누적 {elapsedHours}시간</div>
         </header>
+        {nearestDeadline ? (
+          <p className="safehouse-deadline-hint" data-safehouse-deadline-hint="true" style={{ margin: "12px 0 0", color: "var(--gold-color)", fontSize: "0.9rem", lineHeight: 1.6 }}>
+            가장 급한 기한 · {nearestDeadline.deadline.label} {nearestDeadline.hoursLeft}시간 남음 — 짧은 휴식 뒤 {restLeft(2)} · 응급 처치 뒤 {restLeft(3)} · 하룻밤 뒤 {restLeft(10)}
+          </p>
+        ) : null}
 
         <div className="result-stats" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "12px", marginTop: "28px" }}>
           <div className="tactical-frame" style={{ border: "none", background: "rgba(255,255,255,0.03)" }}><span className="eyebrow">부상 누적</span><strong>{injury}%</strong></div>
           <div className="tactical-frame" style={{ border: "none", background: "rgba(255,255,255,0.03)" }}><span className="eyebrow">감염 위험</span><strong>{infection}%</strong></div>
           <div className="tactical-frame" style={{ border: "none", background: "rgba(255,255,255,0.03)" }}><span className="eyebrow">기력 여분</span><strong>{stamina}%</strong></div>
-          <div className="tactical-frame" style={{ border: "none", background: "rgba(255,255,255,0.03)" }}><span className="eyebrow">정신 안정도</span><strong>{mental}%</strong></div>
+          <div className="tactical-frame" style={{ border: "none", background: "rgba(255,255,255,0.03)" }}><span className="eyebrow">판단력</span><strong>{mental}%</strong></div>
         </div>
 
         {deadline ? <div className="tactical-frame flicker-anim" style={{ marginTop: "20px", border: "none", background: "rgba(227, 75, 75, 0.13)", padding: "14px 16px", color: "#ffb0a8" }}>기한 임박: {describeDeadline(deadline, elapsedHours, chapterEnteredAt)}</div> : null}
+        <div className="status-chip tactical-frame" style={{ marginTop: "16px", background: restRemaining > 0 && !pendingDeadlineEvent ? "rgba(156, 207, 214, 0.12)" : "rgba(227,75,75,0.10)" }}>이 장의 휴식: {restRemaining}/{SAFEHOUSE_REST_BUDGET_MAX}</div>
 
         <div className="choice-list" style={{ marginTop: "28px", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
-          <button className="choice-card tactical-frame is-available" type="button" onClick={() => runRest("short")}><span>짧은 휴식</span><small>2시간 소모. 부상과 피로를 조금 낮춘다.</small></button>
-          <button className="choice-card tactical-frame is-available" type="button" onClick={() => runRest("medical")}><span>응급 처치</span><small>{hasMedical ? "3시간 소모. 의료 물자로 부상과 오염을 낮춘다." : "의료 물자가 부족해 회복량이 줄어든다."}</small></button>
-          <button className="choice-card tactical-frame is-available" type="button" onClick={() => runRest("overnight")}><span>하룻밤 쉼</span><small>10시간 소모. 크게 회복하지만 일부 기한은 실패할 수 있다.</small></button>
+          <button className={`choice-card tactical-frame ${availability.short.allowed ? "is-available" : "is-unavailable"}`} type="button" onClick={() => runRest("short")} disabled={!availability.short.allowed} aria-label={`짧은 휴식. ${availability.short.allowed ? "2시간 소모, 부상을 조금 낮추고 기력을 채운다." : availability.short.reason} 효과: ${REST_PREVIEW.short}`}><span>짧은 휴식</span><small className="rest-effect-line" data-rest-effect="short">{REST_PREVIEW.short}</small><small>{availability.short.allowed ? "2시간 소모. 부상을 조금 낮추고 기력을 채운다." : availability.short.reason}</small></button>
+          <button className={`choice-card tactical-frame ${availability.medical.allowed ? "is-available" : "is-unavailable"}`} type="button" onClick={() => runRest("medical")} disabled={!availability.medical.allowed} aria-label={`응급 처치. ${availability.medical.allowed && hasMedical ? `3시간 소모, ${medicalToUseName} 1개로 부상과 감염을 낮춘다.` : medicalMissing ? MEDICAL_MISSING_NOTE : availability.medical.reason} 효과: ${REST_PREVIEW.medical}`}><span>응급 처치</span><small className="rest-effect-line" data-rest-effect="medical">{REST_PREVIEW.medical}</small><small>{availability.medical.allowed && hasMedical ? `3시간 소모. ${medicalToUseName} 1개로 부상과 감염을 낮춘다.` : medicalMissing ? MEDICAL_MISSING_NOTE : availability.medical.reason}</small></button>
+          <button className={`choice-card tactical-frame ${availability.overnight.allowed ? "is-available" : "is-unavailable"}`} type="button" onClick={() => runRest("overnight")} disabled={!availability.overnight.allowed} aria-label={`하룻밤 쉼. ${availability.overnight.allowed ? "10시간 소모, 크게 회복하지만 일부 기한은 실패할 수 있다." : availability.overnight.reason} 효과: ${REST_PREVIEW.overnight}`}><span>하룻밤 쉼</span><small className="rest-effect-line" data-rest-effect="overnight">{REST_PREVIEW.overnight}</small><small>{availability.overnight.allowed ? "10시간 소모. 크게 회복하지만 일부 기한은 실패할 수 있다." : availability.overnight.reason}</small></button>
         </div>
 
         <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "24px" }}>
-          <button className="secondary-action tactical-frame" type="button" onClick={() => setScreen("CHAPTER_MAP")}>주변 확인</button>
-          {nodeEvents.length > 0 ? <button className="primary-action tactical-frame" type="button" onClick={enterFirstEvent}>거점 사건 확인</button> : null}
+          <button className="secondary-action tactical-frame" type="button" onClick={() => setScreen("CHAPTER_MAP")}>지도로 나가기</button>
+          {nodeEvents.map((event) => <button key={event!.event_id} className="primary-action tactical-frame" type="button" data-pending-travel-target={event!.event_id === pendingTargetEventId ? "true" : undefined} onClick={() => enterEvent(event!.event_id)}>{event!.event_id === pendingTargetEventId ? `이동 목표 진행: ${event!.title}` : event!.title}</button>)}
         </div>
 
         <section className="objective-panel tactical-frame" style={{ marginTop: "24px", border: "none", background: "rgba(0,0,0,0.28)" }}>
           <p className="panel-label">최근 생존 기록</p>
-          <ul style={{ margin: "10px 0 0", paddingLeft: "18px", color: "var(--text-muted)", lineHeight: 1.7 }}>{survivalLog.slice(-5).map((entry, index) => <li key={`${entry}-${index}`}>{entry}</li>)}</ul>
+          <ul style={{ margin: "10px 0 0", paddingLeft: "18px", color: "var(--text-muted)", lineHeight: 1.7 }}>{survivalLog.filter((entry) => !/\(\+0시간\)$/u.test(entry)).slice(-5).map((entry, index) => <li key={`${entry}-${index}`}>{entry}</li>)}</ul>
         </section>
       </section>
     </main>

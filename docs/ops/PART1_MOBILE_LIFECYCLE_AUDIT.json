@@ -1,0 +1,111 @@
+{
+  "schema": "donggrol.part1.mobile_lifecycle_audit.v1",
+  "generated_at": "2026-09-18T08:54:52.074Z",
+  "pass": true,
+  "checks": 14,
+  "failed": 0,
+  "by_area": {
+    "back": {
+      "pass": 3,
+      "fail": 0
+    },
+    "audio": {
+      "pass": 8,
+      "fail": 0
+    },
+    "resume": {
+      "pass": 2,
+      "fail": 0
+    },
+    "ui": {
+      "pass": 1,
+      "fail": 0
+    }
+  },
+  "results": [
+    {
+      "id": "back_guard_popstate",
+      "area": "back",
+      "pass": true,
+      "detail": "App installs a popstate guard for active gameplay screens."
+    },
+    {
+      "id": "back_guard_confirmation",
+      "area": "back",
+      "pass": true,
+      "detail": "Back navigation opens an explicit run-abandon confirmation instead of silently leaving."
+    },
+    {
+      "id": "modal_back_closes_panels",
+      "area": "back",
+      "pass": true,
+      "detail": "Back input closes inventory/stats panels before showing abandon confirmation."
+    },
+    {
+      "id": "audio_lifecycle_handlers",
+      "area": "audio",
+      "pass": true,
+      "detail": "Audio layer installs visibility/pagehide/pageshow lifecycle handlers."
+    },
+    {
+      "id": "audio_lifecycle_suspend",
+      "area": "audio",
+      "pass": true,
+      "detail": "Hidden/pagehide state pauses active audio and requires an intentional resume."
+    },
+    {
+      "id": "audio_user_resume",
+      "area": "audio",
+      "pass": true,
+      "detail": "Audio resume is tied to a user gesture in the app shell."
+    },
+    {
+      "id": "initial_audio_gesture_contract",
+      "area": "audio",
+      "pass": true,
+      "detail": "Initial entry exposes a debug/event contract for WebView audio gesture acceptance."
+    },
+    {
+      "id": "prologue_tap_to_start_audio_gate",
+      "area": "audio",
+      "pass": true,
+      "detail": "The Prologue start control is the explicit tap-to-start audio gate."
+    },
+    {
+      "id": "prologue_audio_before_screen_transition",
+      "area": "audio",
+      "pass": true,
+      "detail": "The Prologue click primes audio before BGM and before leaving the Prologue screen."
+    },
+    {
+      "id": "hidden_autoplay_block",
+      "area": "audio",
+      "pass": true,
+      "detail": "BGM/hum start calls are blocked while the page is hidden."
+    },
+    {
+      "id": "hidden_track_switch_replayed_after_gesture",
+      "area": "audio",
+      "pass": true,
+      "detail": "A track switch requested while hidden is retained and applied by the next user resume gesture."
+    },
+    {
+      "id": "saved_session_resume_gate",
+      "area": "resume",
+      "pass": true,
+      "detail": "Hydrated gameplay sessions require a tap-to-resume gate before gameplay screens mount."
+    },
+    {
+      "id": "resume_gate_prevents_screen_mount",
+      "area": "resume",
+      "pass": true,
+      "detail": "The resume gate blocks HUD/screen mounting until the player resumes."
+    },
+    {
+      "id": "mobile_overlay_css",
+      "area": "ui",
+      "pass": true,
+      "detail": "Resume/back overlays have responsive mobile styling."
+    }
+  ]
+}

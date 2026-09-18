@@ -1,0 +1,255 @@
+{
+  "schema": "donggrol.apr031.p1_chapter_payoff_audit.v1",
+  "generated_at": "2026-09-18T03:54:14.413Z",
+  "pass": false,
+  "chapter_count": 5,
+  "designated_stage_events": 15,
+  "receipt_rows": 15,
+  "chapter_json_changed": false,
+  "save_contract_changed": false,
+  "release_go_allowed": false,
+  "checks_passed": 43,
+  "checks_total": 48,
+  "checks": [
+    {
+      "id": "CH01-EV_CH01_APPROACH-exists",
+      "pass": true,
+      "detail": "private/content/data/chapters/ch01.json"
+    },
+    {
+      "id": "CH01-EV_CH01_APPROACH-atmosphere-bound",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\atmosphere.ts"
+    },
+    {
+      "id": "CH01-EV_CH01_ARCHIVE_DECISION-exists",
+      "pass": true,
+      "detail": "private/content/data/chapters/ch01.json"
+    },
+    {
+      "id": "CH01-EV_CH01_ARCHIVE_DECISION-atmosphere-bound",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\atmosphere.ts"
+    },
+    {
+      "id": "CH01-EV_CH01_EXTRACTION-exists",
+      "pass": true,
+      "detail": "private/content/data/chapters/ch01.json"
+    },
+    {
+      "id": "CH01-EV_CH01_EXTRACTION-atmosphere-bound",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\atmosphere.ts"
+    },
+    {
+      "id": "CH01-gameplay-data-frozen",
+      "pass": false,
+      "detail": "2178934d3cb84f5e20840d93606de0354f780f184da3b92d7c38e2c67710c7a1 == 9d49056316b4efa5e54663279127795f8fb8e457aee4999e4144ac0516ac9930"
+    },
+    {
+      "id": "CH01-receipt-configured",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\resultReceipt.ts"
+    },
+    {
+      "id": "CH02-EV_CH02_MARKET_SWEEP-exists",
+      "pass": true,
+      "detail": "private/content/data/chapters/ch02.json"
+    },
+    {
+      "id": "CH02-EV_CH02_MARKET_SWEEP-atmosphere-bound",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\atmosphere.ts"
+    },
+    {
+      "id": "CH02-EV_CH02_BLACKMARKET-exists",
+      "pass": true,
+      "detail": "private/content/data/chapters/ch02.json"
+    },
+    {
+      "id": "CH02-EV_CH02_BLACKMARKET-atmosphere-bound",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\atmosphere.ts"
+    },
+    {
+      "id": "CH02-EV_CH02_EXTRACTION-exists",
+      "pass": true,
+      "detail": "private/content/data/chapters/ch02.json"
+    },
+    {
+      "id": "CH02-EV_CH02_EXTRACTION-atmosphere-bound",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\atmosphere.ts"
+    },
+    {
+      "id": "CH02-gameplay-data-frozen",
+      "pass": false,
+      "detail": "59378b3e831fd8b92391ab47d5ee7bfb6e3c84987dcba89472d0e36ae648f42d == 888fef9f2e07b654ca151ddb6283c9b04093507a4463a7f2226f2b6568120ce1"
+    },
+    {
+      "id": "CH02-receipt-configured",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\resultReceipt.ts"
+    },
+    {
+      "id": "CH03-EV_CH03_BASEMENT_MEET-exists",
+      "pass": true,
+      "detail": "private/content/data/chapters/ch03.json"
+    },
+    {
+      "id": "CH03-EV_CH03_BASEMENT_MEET-atmosphere-bound",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\atmosphere.ts"
+    },
+    {
+      "id": "CH03-EV_CH03_POWER_ROUTING-exists",
+      "pass": true,
+      "detail": "private/content/data/chapters/ch03.json"
+    },
+    {
+      "id": "CH03-EV_CH03_POWER_ROUTING-atmosphere-bound",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\atmosphere.ts"
+    },
+    {
+      "id": "CH03-EV_CH03_EXTRACTION-exists",
+      "pass": true,
+      "detail": "private/content/data/chapters/ch03.json"
+    },
+    {
+      "id": "CH03-EV_CH03_EXTRACTION-atmosphere-bound",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\atmosphere.ts"
+    },
+    {
+      "id": "CH03-gameplay-data-frozen",
+      "pass": false,
+      "detail": "10aeba14cd6f4aa111ba278f220d4e6c85a9604275d855202dfdf52080d65044 == 28c868aa9652f8f35baddbdb9606dbb47cf30c4b92c34aa7df163e070921fdbc"
+    },
+    {
+      "id": "CH03-receipt-configured",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\resultReceipt.ts"
+    },
+    {
+      "id": "CH04-EV_CH04_COLD_ALLOC-exists",
+      "pass": true,
+      "detail": "private/content/data/chapters/ch04.json"
+    },
+    {
+      "id": "CH04-EV_CH04_COLD_ALLOC-atmosphere-bound",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\atmosphere.ts"
+    },
+    {
+      "id": "CH04-EV_CH04_LINE_DECISION-exists",
+      "pass": true,
+      "detail": "private/content/data/chapters/ch04.json"
+    },
+    {
+      "id": "CH04-EV_CH04_LINE_DECISION-atmosphere-bound",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\atmosphere.ts"
+    },
+    {
+      "id": "CH04-EV_CH04_EXTRACTION-exists",
+      "pass": true,
+      "detail": "private/content/data/chapters/ch04.json"
+    },
+    {
+      "id": "CH04-EV_CH04_EXTRACTION-atmosphere-bound",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\atmosphere.ts"
+    },
+    {
+      "id": "CH04-gameplay-data-frozen",
+      "pass": false,
+      "detail": "49d382e09584816f935a8f9cfad270b153039f29b69d8edd7080355842529da9 == fcd6033b860c53206cc00fca2e19d5285d05398bfd13ade156eae62ff07af3ac"
+    },
+    {
+      "id": "CH04-receipt-configured",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\resultReceipt.ts"
+    },
+    {
+      "id": "CH05-EV_CH05_LOBBY_MAPPING-exists",
+      "pass": true,
+      "detail": "private/content/data/chapters/ch05.json"
+    },
+    {
+      "id": "CH05-EV_CH05_LOBBY_MAPPING-atmosphere-bound",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\atmosphere.ts"
+    },
+    {
+      "id": "CH05-EV_CH05_DATA_ACCESS-exists",
+      "pass": true,
+      "detail": "private/content/data/chapters/ch05.json"
+    },
+    {
+      "id": "CH05-EV_CH05_DATA_ACCESS-atmosphere-bound",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\atmosphere.ts"
+    },
+    {
+      "id": "CH05-EV_CH05_EXTRACTION-exists",
+      "pass": true,
+      "detail": "private/content/data/chapters/ch05.json"
+    },
+    {
+      "id": "CH05-EV_CH05_EXTRACTION-atmosphere-bound",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\atmosphere.ts"
+    },
+    {
+      "id": "CH05-gameplay-data-frozen",
+      "pass": false,
+      "detail": "94b8b817a78f73a1ce6bdb43b69dc38cca8e737678693d539c9c0e683be33fc6 == 544f2ad26951efa87e1db877e96dc047fbd56550cd3c94b1e016ac894e8be298"
+    },
+    {
+      "id": "CH05-receipt-configured",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\resultReceipt.ts"
+    },
+    {
+      "id": "ambient-consumes-current-event",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\components\\AmbientFX.tsx"
+    },
+    {
+      "id": "hook-stage-precedes-generic-pressure",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\atmosphere.ts"
+    },
+    {
+      "id": "critical-screen-precedes-event-stage",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\atmosphere.ts"
+    },
+    {
+      "id": "payoff-event-becomes-aftermath",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\atmosphere.ts"
+    },
+    {
+      "id": "result-renders-three-row-receipt",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\screens\\ResultScreen.tsx"
+    },
+    {
+      "id": "receipt-uses-saved-state-only",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\resultReceipt.ts"
+    },
+    {
+      "id": "receipt-does-not-depend-on-capped-log",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\resultReceipt.ts"
+    },
+    {
+      "id": "save-contract-not-expanded",
+      "pass": true,
+      "detail": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\apps\\part1\\src\\utils\\resultReceipt.ts"
+    }
+  ]
+}

@@ -248,10 +248,10 @@
       "part": "P1",
       "title": "상자들의 도시",
       "nodes": 7,
-      "events": 47,
-      "choices": 68,
-      "prose_lines": 390,
-      "prose_chars": 14942,
+      "events": 55,
+      "choices": 84,
+      "prose_lines": 454,
+      "prose_chars": 17276,
       "estimated_first_run_minutes": 10,
       "quest_tracks": 5,
       "quest_kinds": {
@@ -270,7 +270,7 @@
         "outcome": 27,
         "choice": 4,
         "dialogue": 4,
-        "exploration": 3,
+        "exploration": 11,
         "boss": 1,
         "extraction": 1,
         "combat": 2,
@@ -279,19 +279,19 @@
       },
       "effect_ops": {
         "set_flag": 36,
-        "set_value": 14,
-        "grant_loot_table": 8,
-        "add_reputation": 15,
-        "add_stat": 46,
+        "set_value": 25,
+        "grant_loot_table": 13,
+        "add_reputation": 29,
+        "add_stat": 68,
         "add_trust": 6,
-        "sub_stat": 2,
+        "sub_stat": 4,
         "set_route": 4,
         "grant_item": 7,
         "remove_item": 1
       },
-      "distinct_art_keys": 11,
-      "max_art_key_reuse": 9,
-      "distinct_music_keys": 10,
+      "distinct_art_keys": 12,
+      "max_art_key_reuse": 10,
+      "distinct_music_keys": 13,
       "npcs": [
         "npc_yoon_haein",
         "npc_han_somyeong"
@@ -327,10 +327,10 @@
       "part": "P1",
       "title": "미러센터",
       "nodes": 7,
-      "events": 57,
-      "choices": 83,
-      "prose_lines": 464,
-      "prose_chars": 17835,
+      "events": 64,
+      "choices": 97,
+      "prose_lines": 520,
+      "prose_chars": 19887,
       "estimated_first_run_minutes": 12,
       "quest_tracks": 5,
       "quest_kinds": {
@@ -349,7 +349,7 @@
       "event_types": {
         "briefing": 1,
         "outcome": 34,
-        "exploration": 3,
+        "exploration": 10,
         "danger": 3,
         "choice": 4,
         "dialogue": 4,
@@ -360,18 +360,18 @@
       },
       "effect_ops": {
         "set_flag": 53,
-        "set_value": 17,
-        "sub_stat": 4,
-        "grant_loot_table": 6,
-        "add_stat": 50,
+        "set_value": 29,
+        "sub_stat": 5,
+        "grant_loot_table": 9,
+        "add_stat": 72,
         "grant_item": 8,
         "add_trust": 3,
-        "add_reputation": 19,
+        "add_reputation": 31,
         "set_route": 3
       },
-      "distinct_art_keys": 11,
-      "max_art_key_reuse": 13,
-      "distinct_music_keys": 11,
+      "distinct_art_keys": 12,
+      "max_art_key_reuse": 14,
+      "distinct_music_keys": 13,
       "npcs": [
         "npc_yoon_haein",
         "npc_kim_ara"
@@ -1449,14 +1449,14 @@
   "parts": {
     "P1": {
       "chapters": 5,
-      "events": 355,
-      "choices": 508,
-      "prose_chars": 103965,
+      "events": 370,
+      "choices": 538,
+      "prose_chars": 108351,
       "nodes": 37,
       "quest_tracks": 27,
       "objectives": 55,
       "minutes": 52,
-      "distinct_art_keys": 60
+      "distinct_art_keys": 62
     },
     "P2": {
       "chapters": 5,
@@ -1839,9 +1839,9 @@
   },
   "totals": {
     "chapters": 20,
-    "events": 623,
-    "choices": 1030,
-    "prose_chars": 234259,
+    "events": 638,
+    "choices": 1060,
+    "prose_chars": 238645,
     "problems": 5
   }
 }

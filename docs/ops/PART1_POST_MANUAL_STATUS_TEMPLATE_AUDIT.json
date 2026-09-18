@@ -1,0 +1,310 @@
+{
+  "schema": "donggrol.part1.post_manual_status_template_audit.v1",
+  "generated_at": "2026-08-12T22:17:18.023Z",
+  "pass": true,
+  "template": "docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS_TEMPLATE.json",
+  "target_output_artifact": "docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json",
+  "checks": [
+    {
+      "id": "TEMPLATE-001",
+      "status": "pass",
+      "requirement": "템플릿 래퍼는 실제 post-manual status가 아니라는 표시를 갖는다.",
+      "evidence": "schema=donggrol.part1.director_98_post_manual_status_template.v1, template_only=true, must_not=true, target=docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json",
+      "artifact": "docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS_TEMPLATE.json",
+      "errors": []
+    },
+    {
+      "id": "TEMPLATE-002",
+      "status": "pass",
+      "requirement": "템플릿은 계약의 6개 렌즈를 모두 포함한다.",
+      "evidence": "contractLenses=6, templateScores=6",
+      "artifact": "scripts/verify-part1-post-manual-98-status.mjs; docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS_TEMPLATE.json",
+      "errors": []
+    },
+    {
+      "id": "TEMPLATE-003",
+      "status": "pass",
+      "requirement": "템플릿의 기본 점수는 hold/non-GO라서 그대로는 98+ 통과가 될 수 없다.",
+      "evidence": "public_go_status=hold_with_findings, all98=false, release=false, placeholdersSafe=true",
+      "artifact": "docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS_TEMPLATE.json",
+      "errors": []
+    },
+    {
+      "id": "TEMPLATE-004",
+      "status": "pass",
+      "requirement": "각 렌즈 evidence placeholder는 자동 QA, 사람 TTS/audio, 실제 모바일/audio 증거 세 축을 모두 요구한다.",
+      "evidence": "scores=6, evidenceShape=true",
+      "artifact": "docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS_TEMPLATE.json",
+      "errors": []
+    },
+    {
+      "id": "TEMPLATE-005",
+      "status": "pass",
+      "requirement": "템플릿 파일을 실제 status 입력으로 오사용하면 verifier가 비파괴 모드에서 거부한다.",
+      "evidence": "exit=1, pass=false, json=null, markdown=null",
+      "artifact": "scripts/verify-part1-post-manual-98-status.mjs",
+      "errors": []
+    },
+    {
+      "id": "TEMPLATE-006",
+      "status": "pass",
+      "requirement": "구체 산출물 없이 좋은 말만 적은 generic evidence는 post-manual verifier에서 거부한다.",
+      "evidence": "exit=0, pass=false, expectedRejected=true",
+      "artifact": "scripts/verify-part1-post-manual-98-status.mjs",
+      "errors": []
+    },
+    {
+      "id": "TEMPLATE-007",
+      "status": "pass",
+      "requirement": "템플릿은 최종 post-manual status가 현재 manual/gate/asset/release 증거 지문과 묶이도록 review_source_fingerprint를 포함한다.",
+      "evidence": "manual=sha256, gate=sha256, asset=sha256, release=sha256, council=sha256",
+      "artifact": "docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS_TEMPLATE.json",
+      "errors": []
+    },
+    {
+      "id": "TEMPLATE-008",
+      "status": "pass",
+      "requirement": "현재 증거 지문과 다른 post-manual 98+ status는 점수와 evidence가 좋아도 verifier에서 거부된다.",
+      "evidence": "exit=0, pass=false, expectedRejected=true",
+      "artifact": "scripts/verify-part1-post-manual-98-status.mjs",
+      "errors": []
+    },
+    {
+      "id": "TEMPLATE-009",
+      "status": "pass",
+      "requirement": "템플릿은 정확히 6개 필수 렌즈만 허용하고 추가 렌즈/별도 점수 섹션을 금지하는 정책을 명시한다.",
+      "evidence": "schemaRequired=6, noAdditional=true, rule=true",
+      "artifact": "docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS_TEMPLATE.json",
+      "errors": []
+    }
+  ],
+  "contract_run": {
+    "command": "C:\\Program Files\\nodejs\\node.exe scripts/verify-part1-post-manual-98-status.mjs --contract",
+    "exit_code": 0,
+    "parsed": {
+      "command": "npm run qa:part1:post-manual-98 -- --input docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json",
+      "input_schema": "donggrol.part1.director_98_post_manual_status.v1",
+      "audit_schema": "donggrol.part1.post_manual_98_status_audit.v1",
+      "output_when_not_self_test": [
+        "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.json",
+        "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.md"
+      ],
+      "required_lenses": [
+        "executive_game_director",
+        "narrative_storyline_director",
+        "systems_gameplay_director",
+        "ux_mobile_director",
+        "release_qa_director",
+        "gemini_technical_reviewer"
+      ],
+      "required_top_level_fields": {
+        "schema": "donggrol.part1.director_98_post_manual_status.v1",
+        "generated_at": "ISO-8601 timestamp, not in the future, newer than manual status and public gate audit",
+        "review_source_fingerprint": "must exactly match current manual status, public gate audit, asset manifest, release audit, and current 20-year council source hashes",
+        "public_go_status": "all_lenses_98_plus_confirmed",
+        "all_lenses_98_plus": true,
+        "release_go_allowed": true,
+        "p1_findings": [],
+        "required_follow_up": []
+      },
+      "score_contract": {
+        "one_score_per_required_lens": true,
+        "flash_score_minimum": 98,
+        "pro_score_minimum": 98,
+        "is_98_plus": true,
+        "findings": "empty or no P1/critical/blocker findings",
+        "evidence_must_include_all": [
+          "automatic QA/gate/score/audit evidence with a concrete PART1_* artifact or AUTO-001 reference",
+          "current 20-year director council 98+ evidence with PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW reference",
+          "human TTS/audio listening evidence with PART1_MANUAL_PUBLIC_TEST_STATUS, PART1_TTS_20LINE_AUDIO_READINESS, or MANUAL-001 reference",
+          "physical mobile/device/audio unlock evidence with MANUAL-003, PART1_MANUAL_EVIDENCE_ASSET_MANIFEST/AUDIT, or SHA-256 linked asset reference"
+        ]
+      },
+      "preconditions": {
+        "manual_public_test_status": "decision=go, public_test_ready=true, MANUAL-001/002/003 pass",
+        "public_gate_audit": "automatic_gates_passed=true, release_candidate_fresh=true, MANUAL-001/002/003 pass signals present"
+      },
+      "negative_self_tests": {
+        "generic_evidence": "rejects good-sounding but non-artifact evidence",
+        "stale_review_fingerprint": "rejects review output whose source fingerprint does not match current manual/gate/asset/release/current-council evidence",
+        "low_score": "rejects any lens below 98 or not marked is_98_plus",
+        "p1_finding": "rejects any P1/critical/blocker finding",
+        "required_follow_up": "rejects unresolved required follow-up items",
+        "unexpected_lens": "rejects extra lenses so P1/critical/blocker findings cannot be hidden outside the required six-lens rubric"
+      },
+      "example_status_shape": {
+        "schema": "donggrol.part1.director_98_post_manual_status.v1",
+        "generated_at": "2026-05-29T12:10:00.000Z",
+        "review_source_fingerprint": {
+          "manual_public_test_status_sha256": "efd437a4032c9d7cd83e4fd2cd07f0bc202ab3de52bbb4a0e06303fa0d2af2ab",
+          "manual_public_test_status_updated_at": "2026-05-29T12:00:00.000Z",
+          "public_gate_audit_sha256": "3f5e613406be1081c01bc77303b9b0e5b46cb160ecd338588842c667e4226240",
+          "public_gate_audit_generated_at": "2026-05-29T12:05:00.000Z",
+          "manual_asset_manifest_sha256": "14508bbe9287607846c087ea2c21d5a63fc679e18ce073947304b7b2dc7e7822",
+          "manual_asset_manifest_generated_at": "2026-05-29T12:01:00.000Z",
+          "release_candidate_audit_sha256": "9489f0f66d2c4b1fe00e3a2a21c04ba00dc240126738dbfae372ae6882b1b1d4",
+          "release_candidate_audit_generated_at": "2026-05-29T12:06:00.000Z",
+          "current_20year_council_sha256": "96dca05a51e069e8e02d729a3b6fb228cd88235b6c486a365554391b64442ccb",
+          "current_20year_council_generated_at": "2026-05-29T12:07:00.000Z"
+        },
+        "public_go_status": "all_lenses_98_plus_confirmed",
+        "all_lenses_98_plus": true,
+        "release_go_allowed": true,
+        "scores": [
+          {
+            "lens": "executive_game_director",
+            "flash_score": 98,
+            "pro_score": 98,
+            "is_98_plus": true,
+            "evidence": [
+              "self-test automatic QA artifact: docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json AUTO-001 pass",
+              "self-test current 20-year council artifact: docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.json current council 98+ pass",
+              "self-test manual TTS listening evidence: docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json MANUAL-001 pass",
+              "self-test physical mobile/audio evidence: docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json MANUAL-003 SHA-256 linked asset pass"
+            ],
+            "findings": []
+          },
+          {
+            "lens": "narrative_storyline_director",
+            "flash_score": 98,
+            "pro_score": 98,
+            "is_98_plus": true,
+            "evidence": [
+              "self-test automatic QA artifact: docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json AUTO-001 pass",
+              "self-test current 20-year council artifact: docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.json current council 98+ pass",
+              "self-test manual TTS listening evidence: docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json MANUAL-001 pass",
+              "self-test physical mobile/audio evidence: docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json MANUAL-003 SHA-256 linked asset pass"
+            ],
+            "findings": []
+          },
+          {
+            "lens": "systems_gameplay_director",
+            "flash_score": 98,
+            "pro_score": 98,
+            "is_98_plus": true,
+            "evidence": [
+              "self-test automatic QA artifact: docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json AUTO-001 pass",
+              "self-test current 20-year council artifact: docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.json current council 98+ pass",
+              "self-test manual TTS listening evidence: docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json MANUAL-001 pass",
+              "self-test physical mobile/audio evidence: docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json MANUAL-003 SHA-256 linked asset pass"
+            ],
+            "findings": []
+          },
+          {
+            "lens": "ux_mobile_director",
+            "flash_score": 98,
+            "pro_score": 98,
+            "is_98_plus": true,
+            "evidence": [
+              "self-test automatic QA artifact: docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json AUTO-001 pass",
+              "self-test current 20-year council artifact: docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.json current council 98+ pass",
+              "self-test manual TTS listening evidence: docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json MANUAL-001 pass",
+              "self-test physical mobile/audio evidence: docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json MANUAL-003 SHA-256 linked asset pass"
+            ],
+            "findings": []
+          },
+          {
+            "lens": "release_qa_director",
+            "flash_score": 98,
+            "pro_score": 98,
+            "is_98_plus": true,
+            "evidence": [
+              "self-test automatic QA artifact: docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json AUTO-001 pass",
+              "self-test current 20-year council artifact: docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.json current council 98+ pass",
+              "self-test manual TTS listening evidence: docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json MANUAL-001 pass",
+              "self-test physical mobile/audio evidence: docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json MANUAL-003 SHA-256 linked asset pass"
+            ],
+            "findings": []
+          },
+          {
+            "lens": "gemini_technical_reviewer",
+            "flash_score": 98,
+            "pro_score": 98,
+            "is_98_plus": true,
+            "evidence": [
+              "self-test automatic QA artifact: docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json AUTO-001 pass",
+              "self-test current 20-year council artifact: docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.json current council 98+ pass",
+              "self-test manual TTS listening evidence: docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json MANUAL-001 pass",
+              "self-test physical mobile/audio evidence: docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json MANUAL-003 SHA-256 linked asset pass"
+            ],
+            "findings": []
+          }
+        ],
+        "p1_findings": [],
+        "p2_findings": [],
+        "required_follow_up": []
+      },
+      "human_summary_ko": "수동 증거 후 98+ 상태 파일은 점수 주장만으로 통과할 수 없다. 모든 렌즈가 자동 QA, 사람 TTS 청취, 실제 모바일/audio 증거를 구체 산출물 또는 MANUAL 게이트와 함께 인용해야 한다."
+    },
+    "stdout_tail": "-003 SHA-256 linked asset pass\"\n        ],\n        \"findings\": []\n      },\n      {\n        \"lens\": \"gemini_technical_reviewer\",\n        \"flash_score\": 98,\n        \"pro_score\": 98,\n        \"is_98_plus\": true,\n        \"evidence\": [\n          \"self-test automatic QA artifact: docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json AUTO-001 pass\",\n          \"self-test current 20-year council artifact: docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.json current council 98+ pass\",\n          \"self-test manual TTS listening evidence: docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json MANUAL-001 pass\",\n          \"self-test physical mobile/audio evidence: docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json MANUAL-003 SHA-256 linked asset pass\"\n        ],\n        \"findings\": []\n      }\n    ],\n    \"p1_findings\": [],\n    \"p2_findings\": [],\n    \"required_follow_up\": []\n  },\n  \"human_summary_ko\": \"수동 증거 후 98+ 상태 파일은 점수 주장만으로 통과할 수 없다. 모든 렌즈가 자동 QA, 사람 TTS 청취, 실제 모바일/audio 증거를 구체 산출물 또는 MANUAL 게이트와 함께 인용해야 한다.\"\n}",
+    "stderr_tail": ""
+  },
+  "misuse_rejection_run": {
+    "command": "C:\\Program Files\\nodejs\\node.exe scripts/verify-part1-post-manual-98-status.mjs --input docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS_TEMPLATE.json --require-ready --no-write",
+    "exit_code": 1,
+    "parsed": {
+      "pass": false,
+      "errors": 14,
+      "warnings": 0,
+      "manual_pass": false,
+      "gate_ready": false,
+      "self_test_all_ready": false,
+      "self_test_generic_evidence": false,
+      "self_test_stale_review_fingerprint": false,
+      "self_test_low_score": false,
+      "self_test_p1_finding": false,
+      "self_test_required_follow_up": false,
+      "self_test_unexpected_lens": false,
+      "json": null,
+      "markdown": null
+    },
+    "stdout_tail": "{\n  \"pass\": false,\n  \"errors\": 14,\n  \"warnings\": 0,\n  \"manual_pass\": false,\n  \"gate_ready\": false,\n  \"self_test_all_ready\": false,\n  \"self_test_generic_evidence\": false,\n  \"self_test_stale_review_fingerprint\": false,\n  \"self_test_low_score\": false,\n  \"self_test_p1_finding\": false,\n  \"self_test_required_follow_up\": false,\n  \"self_test_unexpected_lens\": false,\n  \"json\": null,\n  \"markdown\": null\n}",
+    "stderr_tail": ""
+  },
+  "generic_evidence_rejection_run": {
+    "command": "C:\\Program Files\\nodejs\\node.exe scripts/verify-part1-post-manual-98-status.mjs --self-test-generic-evidence",
+    "exit_code": 0,
+    "parsed": {
+      "pass": false,
+      "errors": 24,
+      "warnings": 0,
+      "manual_pass": true,
+      "gate_ready": true,
+      "self_test_all_ready": false,
+      "self_test_generic_evidence": true,
+      "self_test_stale_review_fingerprint": false,
+      "self_test_low_score": false,
+      "self_test_p1_finding": false,
+      "self_test_required_follow_up": false,
+      "self_test_unexpected_lens": false,
+      "expected_rejected": true,
+      "json": null,
+      "markdown": null
+    },
+    "stdout_tail": "{\n  \"pass\": false,\n  \"errors\": 24,\n  \"warnings\": 0,\n  \"manual_pass\": true,\n  \"gate_ready\": true,\n  \"self_test_all_ready\": false,\n  \"self_test_generic_evidence\": true,\n  \"self_test_stale_review_fingerprint\": false,\n  \"self_test_low_score\": false,\n  \"self_test_p1_finding\": false,\n  \"self_test_required_follow_up\": false,\n  \"self_test_unexpected_lens\": false,\n  \"expected_rejected\": true,\n  \"json\": null,\n  \"markdown\": null\n}",
+    "stderr_tail": ""
+  },
+  "stale_review_fingerprint_rejection_run": {
+    "command": "C:\\Program Files\\nodejs\\node.exe scripts/verify-part1-post-manual-98-status.mjs --self-test-stale-review-fingerprint",
+    "exit_code": 0,
+    "parsed": {
+      "pass": false,
+      "errors": 1,
+      "warnings": 0,
+      "manual_pass": true,
+      "gate_ready": true,
+      "self_test_all_ready": false,
+      "self_test_generic_evidence": false,
+      "self_test_stale_review_fingerprint": true,
+      "self_test_low_score": false,
+      "self_test_p1_finding": false,
+      "self_test_required_follow_up": false,
+      "self_test_unexpected_lens": false,
+      "expected_rejected": true,
+      "json": null,
+      "markdown": null
+    },
+    "stdout_tail": "{\n  \"pass\": false,\n  \"errors\": 1,\n  \"warnings\": 0,\n  \"manual_pass\": true,\n  \"gate_ready\": true,\n  \"self_test_all_ready\": false,\n  \"self_test_generic_evidence\": false,\n  \"self_test_stale_review_fingerprint\": true,\n  \"self_test_low_score\": false,\n  \"self_test_p1_finding\": false,\n  \"self_test_required_follow_up\": false,\n  \"self_test_unexpected_lens\": false,\n  \"expected_rejected\": true,\n  \"json\": null,\n  \"markdown\": null\n}",
+    "stderr_tail": ""
+  }
+}

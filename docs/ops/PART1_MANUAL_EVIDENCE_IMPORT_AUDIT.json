@@ -1,0 +1,31 @@
+{
+  "schema": "donggrol.part1.manual_evidence_import_audit.v1",
+  "generated_at": "2026-05-30T16:00:00.000Z",
+  "input": "not-imported",
+  "dry_run": true,
+  "validation": {
+    "valid_structure": false,
+    "public_test_ready": false,
+    "metrics": {
+      "source_packet": null,
+      "packet_generated_at": null,
+      "evidence_generated_at": null,
+      "evidence_exported_at": null,
+      "source_fingerprint_match": null,
+      "tts_rows": 0,
+      "tts_scored_rows": 0,
+      "tts_average": null,
+      "tts_critical_defects": null,
+      "regeneration_decision": "pending",
+      "mobile_asset_hash_match": false
+    },
+    "errors": [
+      "실제 수동 증거가 아직 import되지 않았다."
+    ],
+    "warnings": []
+  },
+  "wrote_status": false,
+  "wrote_audit": true,
+  "public_go_allowed": false,
+  "note": "Placeholder provenance record. 공개 테스트 GO 전에는 ops:part1:import-evidence 실행 결과로 교체되어야 하며 valid_structure=true, public_test_ready=true, wrote_status=true를 기록해야 한다."
+}

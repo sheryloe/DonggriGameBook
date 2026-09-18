@@ -2,24 +2,31 @@ import React, { useEffect } from "react";
 import { useGameStore } from "../store/gameStore";
 import { eventRunner } from "../engine/eventRunner";
 import { chapterLabel } from "../utils/koreanLabels";
+import { contentLoader } from "../loaders/contentLoader";
+import { PART1_DEADLINES } from "../utils/survival";
 import { playChoiceSelect, playFrameCue } from "../utils/audio";
+import { startPart1Bgm } from "../utils/bgm";
 import { applyFrameTone, runFrameCue } from "../utils/frameFx";
+import { SAFEHOUSE_REST_BUDGET_MAX } from "../utils/safehouseRest";
 
 export const DeadlineConsequenceScreen: React.FC = () => {
-  const { pendingDeadlineEvent, currentChapterId, deadlineReturnScreen, deadlineReturnEventId, clearDeadlineEvent, setScreen } = useGameStore();
+  const { pendingDeadlineEvent, currentChapterId, deadlineReturnScreen, deadlineReturnEventId, clearDeadlineEvent, setScreen, elapsedHours, chapterEnteredAt, safehouseRestBudgets, visitedNodes } = useGameStore();
+  // The sentence is about this chapter, so count this chapter's rests (the run-wide restCount kept growing across chapters).
+  const chapterRests = currentChapterId ? Math.max(0, SAFEHOUSE_REST_BUDGET_MAX - Number(safehouseRestBudgets?.[currentChapterId] ?? SAFEHOUSE_REST_BUDGET_MAX)) : 0;
   const event = pendingDeadlineEvent ?? {
     questId: "unknown",
     chapterId: currentChapterId ?? "CH01",
     title: "기한이 지나갔다",
     body: "잃어버린 시간만큼 관계와 선택지가 사라졌다. 기록은 계속되지만 같은 길은 다시 열리지 않는다.",
     radioLine: "응답 없음. 해당 신호는 더 이상 반복되지 않습니다.",
-    lostOpportunity: "일부 루트와 보상이 약해졌다.",
+    lostOpportunity: "일부 길과 보상이 약해졌다.",
   };
 
   useEffect(() => {
     applyFrameTone(event.chapterId, "encounter");
     runFrameCue("critical-glitch", event.chapterId, "encounter");
     playFrameCue("encounter-impact");
+    void startPart1Bgm({ chapterId: event.chapterId, screen: "deadline" });
   }, [event.chapterId]);
 
   const continueAfterConsequence = () => {
@@ -32,21 +39,48 @@ export const DeadlineConsequenceScreen: React.FC = () => {
         eventRunner.completeChapter();
         return;
       }
+      const chapter = contentLoader.getChapter(useGameStore.getState().currentChapterId ?? "");
+      const nextEvent = chapter?.events.find((entry) => entry.event_id === nextEventId);
+      const nextNode = chapter?.nodes.find((entry) => entry.node_id === nextEvent?.node_id);
+      const locked = chapter && nextNode ? eventRunner.lockedKeyEvents(chapter, nextNode).find((entry) => entry.eventId === nextEventId) : undefined;
+      if (locked) {
+        useGameStore.getState().appendSurvivalLog(`잠긴 사건: ${locked.title} — ${locked.reason}`);
+        setScreen("CHAPTER_MAP");
+        return;
+      }
       eventRunner.triggerEvent(nextEventId);
       return;
     }
     setScreen(nextScreen);
   };
 
+  // Players see the quest name, never the internal quest id (WI-146).
+  const questTitle = contentLoader.getChapter(event.chapterId ?? "")?.quest_tracks?.find((quest) => quest.quest_track_id === event.questId)?.title ?? null;
+  // Gamer review O3: the failure names the clock, not just the loss.
+  const deadlineRule = PART1_DEADLINES.find((deadline) => deadline.questId === event.questId) ?? null;
+  const enteredAt = Number(chapterEnteredAt?.[event.chapterId ?? ""] ?? 0);
+  const spentHours = Math.max(0, Math.round(Number(elapsedHours ?? 0) - enteredAt));
+  const leftEarly = Boolean(deadlineRule && spentHours < deadlineRule.hoursAfterChapterEntry);
+  const lateSummary = deadlineRule && leftEarly
+    ? `기한(진입 후 ${deadlineRule.hoursAfterChapterEntry}시간)이 오기 전, ${spentHours}시간 만에 이 장을 떠나면서 이 신호를 두고 왔다. 장을 나서면 끝내지 못한 기한 의뢰는 그 자리에서 실패로 남는다. 다음 장에서는 출구로 가기 전에 브리핑의 기한 의뢰부터 확인한다.`
+    : deadlineRule
+    ? `이 장에 들어온 뒤 ${spentHours}시간이 흘렀고, 이 신호의 기한은 진입 후 ${deadlineRule.hoursAfterChapterEntry}시간이었다. 이동·선택마다 1~4시간, 휴식은 2~10시간이 흐른다(이 장에서 휴식 ${chapterRests}회, 거친 구역 ${visitedNodes.length}곳). 다음 장에서는 브리핑의 기한 예고를 보고 이동 순서를 먼저 정한다.`
+    : null;
   return (
     <main className="screen-container deadline-consequence-screen" data-frame-tone="encounter">
       <div className="scanline-overlay" />
       <section className="deadline-consequence-card tactical-frame">
-        <p className="eyebrow glitch-text" data-text="기한 실패 수신">기한 실패 수신 / {chapterLabel(event.chapterId)} / {event.questId}</p>
-        <h1 className="glitch-text" data-text={event.title}>{event.title}</h1>
+        <p className="eyebrow glitch-text" data-text="기한 실패 수신">기한 실패 수신 / {chapterLabel(event.chapterId)}{questTitle ? ` / ${questTitle}` : ""}</p>
+        <h1>{event.title}</h1>
         <p className="deadline-radio">“{event.radioLine}”</p>
         <p className="deadline-body">{event.body}</p>
         <div className="deadline-loss tactical-frame"><span>잃어버린 기회</span><strong>{event.lostOpportunity}</strong></div>
+        {lateSummary ? (
+          <div className="deadline-late tactical-frame" data-deadline-late="true" style={{ marginTop: "10px", padding: "10px 12px", fontSize: "0.86rem", lineHeight: 1.6 }}>
+            <span className="eyebrow">무엇이 늦었나</span>
+            <p style={{ margin: "4px 0 0" }}>{lateSummary}</p>
+          </div>
+        ) : null}
         <button className="primary-action tactical-frame" type="button" onClick={continueAfterConsequence}>기록을 묶고 계속 이동</button>
       </section>
     </main>

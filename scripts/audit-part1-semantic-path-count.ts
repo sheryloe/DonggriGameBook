@@ -1,0 +1,111 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { resolvePart1EndingRule, type EndingMatrixRule } from "../packages/app-runtime/src/content/part1EndingResolver";
+import { checkConditions } from "../apps/part1/src/engine/conditions";
+import type { GameState } from "../apps/part1/src/types/game";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const sha256 = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
+const authorityPath = path.join(ROOT, "docs/ops/PART1_SEMANTIC_PATH_DISTRIBUTION_AUTHORITY.json");
+const authority = JSON.parse(readFileSync(authorityPath, "utf8"));
+const { authority_sha256: declaredAuthoritySha, ...unsignedAuthority } = authority;
+const observedAuthoritySha = sha256(JSON.stringify(unsignedAuthority));
+if (observedAuthoritySha !== declaredAuthoritySha) throw new Error(`authority_hash_mismatch:${observedAuthoritySha}:${declaredAuthoritySha}`);
+
+const observedSourceFiles = authority.source_files.map((row: { relative: string; bytes: number; sha256: string }) => {
+  const bytes = readFileSync(path.join(ROOT, row.relative));
+  const observed = { relative: row.relative, bytes: bytes.length, sha256: sha256(bytes) };
+  if (JSON.stringify(observed) !== JSON.stringify(row)) throw new Error(`source_drift:${row.relative}`);
+  return observed;
+});
+const observedSourceFingerprint = sha256(JSON.stringify(observedSourceFiles));
+if (observedSourceFingerprint !== authority.source_fingerprint_sha256) throw new Error(`source_fingerprint_mismatch:${observedSourceFingerprint}`);
+
+const ch05 = JSON.parse(readFileSync(path.join(ROOT, "private/content/data/chapters/ch05.json"), "utf8")) as { ending_matrix: EndingMatrixRule[] };
+const matrixProjection = ch05.ending_matrix.map((rule) => ({ ending_id: rule.ending_id, priority: rule.priority, conditions: rule.conditions }));
+if (sha256(JSON.stringify(matrixProjection)) !== authority.selector_projection_sha256) throw new Error("selector_projection_mismatch");
+if (Date.parse(authority.frozen_at_utc) >= Date.now()) throw new Error("counter_not_after_freeze");
+
+type Axis = { key: string; domain: Array<string | boolean> };
+const axes = authority.canonicalization.axes as Axis[];
+const expectedAxisKeys = ["route.truth", "route.compassion", "route.control", "route.underworld", "part1_evidence_bundle_complete", "part1_hidden_evidence_ch05", "ch05_kim_ara_alive", "ch05_data_first", "route.strain_bucket"];
+if (JSON.stringify(axes.map((axis) => axis.key)) !== JSON.stringify(expectedAxisKeys)) throw new Error("axis_contract_mismatch");
+
+const signaturesByEnding = new Map<string, string[]>();
+for (const rule of ch05.ending_matrix) signaturesByEnding.set(rule.ending_id, []);
+const rows: Array<{ signature: string; ending_id: string; fallback: boolean }> = [];
+
+function count(index: number, values: Record<string, string | boolean>): void {
+  if (index < axes.length) {
+    const axis = axes[index];
+    for (const value of axis.domain) count(index + 1, { ...values, [axis.key]: value });
+    return;
+  }
+  const state = {
+    stats: {
+      injury: 0,
+      infection: 0,
+      contamination: 0,
+      "route.strain": values["route.strain_bucket"] === "gte7" ? 7 : 6,
+      "route.truth": values["route.truth"],
+      "route.compassion": values["route.compassion"],
+      "route.control": values["route.control"],
+      "route.underworld": values["route.underworld"],
+    },
+    flags: {
+      part1_evidence_bundle_complete: values.part1_evidence_bundle_complete,
+      part1_hidden_evidence_ch05: values.part1_hidden_evidence_ch05,
+      ch05_kim_ara_alive: values.ch05_kim_ara_alive,
+      ch05_data_first: values.ch05_data_first,
+    },
+    inventory: [], completedEvents: [], failedQuestIds: [], restCount: 0,
+  } as unknown as GameState;
+  const resolved = resolvePart1EndingRule(ch05.ending_matrix, (condition) => checkConditions([condition], state));
+  if (!resolved.rule) throw new Error("ending_rule_missing");
+  const signature = axes.map((axis) => `${axis.key}=${String(values[axis.key])}`).join("|");
+  signaturesByEnding.get(resolved.rule.ending_id)?.push(signature);
+  rows.push({ signature, ending_id: resolved.rule.ending_id, fallback: resolved.usedFallback });
+}
+count(0, {});
+
+const total = rows.length;
+const endings = Object.fromEntries([...signaturesByEnding.entries()].map(([endingId, signatures]) => {
+  signatures.sort();
+  const range = authority.intended_distribution_ranges_basis_points[endingId];
+  const inRange = signatures.length * 10000 >= range.min_basis_points * total && signatures.length * 10000 <= range.max_basis_points * total;
+  return [endingId, {
+    count: signatures.length,
+    share_numerator: signatures.length,
+    share_denominator: total,
+    share_basis_points: Number((signatures.length * 10000 / total).toFixed(6)),
+    intended_min_basis_points: range.min_basis_points,
+    intended_max_basis_points: range.max_basis_points,
+    in_predeclared_range: inRange,
+    signature_sha256: sha256(JSON.stringify(signatures)),
+  }];
+}));
+const failures = [] as string[];
+if (total !== 512) failures.push(`population:${total}`);
+for (const [endingId, row] of Object.entries(endings) as Array<[string, { count: number; in_predeclared_range: boolean }]>) {
+  if (row.count < 1) failures.push(`zero:${endingId}`);
+  if (!row.in_predeclared_range) failures.push(`range:${endingId}`);
+}
+const report = {
+  schema: "donggrol.p1_exact_semantic_path_count.v1",
+  status: failures.length ? "failed-closed" : "pass",
+  authority_sha256: declaredAuthoritySha,
+  source_fingerprint_sha256: observedSourceFingerprint,
+  selector_projection_sha256: authority.selector_projection_sha256,
+  canonicalization_rules_sha256: authority.canonicalization.rules_sha256,
+  counter_started_at_utc: new Date().toISOString(),
+  progress_normalized_semantic_paths: total,
+  excluded_terminal_failure_population: "D-17",
+  fallback_paths: rows.filter((row) => row.fallback).length,
+  endings,
+  semantic_population_sha256: sha256(JSON.stringify(rows.sort((left, right) => left.signature.localeCompare(right.signature)))),
+  failures,
+  pass: failures.length === 0,
+};
+console.log(JSON.stringify(report, null, 2));
+if (failures.length) process.exitCode = 1;

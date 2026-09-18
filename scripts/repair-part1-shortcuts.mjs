@@ -23,20 +23,37 @@
  *   node scripts/repair-part1-shortcuts.mjs --apply --confirm-part1-shortcuts
  */
 
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
+import { createHash, randomUUID } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CHAPTER_DIR = join(ROOT, "private", "content", "data", "chapters");
 const P1 = ["ch01", "ch02", "ch03", "ch04", "ch05"];
-const BACKUP_DIR = join(
-  "G:", "Donggri_DevDrive", "storage", "codex-control", "reports", "DonggrolGameBook",
-  "2026-08-09", "part1-shortcuts", "backup",
-);
+const BACKUP_ROOT = String.raw`E:\DonggriPlatform_Asset\backups\DonggrolGameBook\2026-08-12\p1-four-layer-refactor\ops-attempts\shortcuts`;
+
+function sha256(value) {
+  return createHash("sha256").update(value).digest("hex");
+}
+
+function attemptId() {
+  return `${new Date().toISOString().replace(/[-:.]/gu, "")}-${randomUUID().slice(0, 8)}`;
+}
 
 const SHORTCUTS = [
   // --- CH03: a twenty-six event corridor ------------------------------------
+  {
+    from: "EV_CH03_STAIR_AMBUSH", to: "EV_CH03_POWER_ROUTING",
+    choice_id: "ch03_skip_showroom",
+    label: "전시장 탐색을 건너뛰고 전력실로 강행한다",
+    preview: "전시장 탐색을 건너뛰는 대신 누적 부담 1과 소음 2를 치르고 전력 분배로 향한다.",
+    intent_tags: ["강행", "거리 확보", "철수"],
+    effects: [
+      { op: "add_stat", target: "route.strain", value: 1 },
+      { op: "add_stat", target: "noise", value: 2 },
+    ],
+  },
   {
     from: "EV_CH03_BASEMENT_MEET", to: "EV_CH03_SERVICE_SPIRAL",
     choice_id: "ch03_skip_basement",
@@ -123,6 +140,16 @@ const SHORTCUTS = [
 const apply = process.argv.includes("--apply");
 const confirmed = process.argv.includes("--confirm-part1-shortcuts");
 
+function renderPreview(shortcut, destinationTitle) {
+  if (shortcut.preview) return shortcut.preview;
+  const names = { "route.strain": "누적 부담", noise: "소음", injury: "부상", contamination: "오염" };
+  const costs = (shortcut.effects ?? [])
+    .filter((effect) => effect.op === "add_stat" && Number(effect.value) > 0 && names[effect.target])
+    .map((effect) => `${names[effect.target]} ${Number(effect.value)}`);
+  const cost = costs.length ? `${costs.join(", ")} 증가를 감수하고 ` : "";
+  return `${cost}${destinationTitle || shortcut.to}로 바로 이동한다.`;
+}
+
 const byFrom = new Map();
 for (const s of SHORTCUTS) {
   if (!byFrom.has(s.from)) byFrom.set(s.from, []);
@@ -132,11 +159,14 @@ for (const s of SHORTCUTS) {
 let added = 0;
 let already = 0;
 const problems = [];
+const pending = [];
 
 for (const id of P1) {
   const path = join(CHAPTER_DIR, `${id}.json`);
-  const chapter = JSON.parse(readFileSync(path, "utf8"));
+  const raw = readFileSync(path, "utf8");
+  const chapter = JSON.parse(raw);
   const ids = new Set(chapter.events.map((e) => e.event_id));
+  const eventById = new Map(chapter.events.map((event) => [event.event_id, event]));
   let touched = 0;
 
   for (const event of chapter.events) {
@@ -148,7 +178,7 @@ for (const id of P1) {
         choice_id: shortcut.choice_id,
         label: shortcut.label,
         conditions: [],
-        preview: "",
+        preview: renderPreview(shortcut, eventById.get(shortcut.to)?.title),
         effects: shortcut.effects,
         next_event_id: shortcut.to,
         intent_tags: shortcut.intent_tags,
@@ -162,17 +192,49 @@ for (const id of P1) {
     }
   }
 
-  if (apply && confirmed && touched) {
-    mkdirSync(BACKUP_DIR, { recursive: true });
-    const backup = join(BACKUP_DIR, `${id}.json`);
-    if (!existsSync(backup)) copyFileSync(path, backup);
-    writeFileSync(path, `${JSON.stringify(chapter, null, 2)}\n`, "utf8");
+  if (touched) pending.push({ id, path, raw, chapter });
+}
+
+if (problems.length > 0) throw new Error(`shortcut_preflight_failed:${problems.join("|")}`);
+if (apply && !confirmed) throw new Error("missing_confirmation:--confirm-part1-shortcuts");
+
+let backupDir = null;
+if (apply && pending.length > 0) {
+  backupDir = join(BACKUP_ROOT, attemptId());
+  mkdirSync(backupDir, { recursive: true });
+  const files = [];
+  for (const entry of pending) {
+    const backup = join(backupDir, `${entry.id}.json`);
+    copyFileSync(entry.path, backup);
+    files.push({
+      chapter: entry.id,
+      source: entry.path,
+      backup,
+      beforeSha256: sha256(entry.raw),
+      backupSha256: sha256(readFileSync(backup)),
+    });
   }
+  writeFileSync(join(backupDir, "manifest.prechange.json"), `${JSON.stringify({
+    operation: "repair-part1-shortcuts",
+    status: "backed-up-prechange",
+    added,
+    files,
+  }, null, 2)}\n`, "utf8");
+  for (const entry of pending) {
+    writeFileSync(entry.path, `${JSON.stringify(entry.chapter, null, 2)}\n`, "utf8");
+  }
+  for (const file of files) file.afterSha256 = sha256(readFileSync(file.source));
+  writeFileSync(join(backupDir, "manifest.json"), `${JSON.stringify({
+    operation: "repair-part1-shortcuts",
+    status: "applied",
+    added,
+    already,
+    files,
+  }, null, 2)}\n`, "utf8");
 }
 
 console.log(`\n지름길 ${added}개 추가, 이미 있음 ${already}개`);
 for (const p of problems) console.log(`  문제: ${p}`);
 
-if (apply && confirmed) console.log(`적용 완료. 백업: ${BACKUP_DIR}`);
-else if (apply) { console.log("--confirm-part1-shortcuts 없이는 쓰지 않는다."); process.exitCode = 1; }
+if (apply && confirmed) console.log(`적용 완료. 백업: ${backupDir ?? "변경 없음"}`);
 else console.log("계획만 출력했다. 적용하려면 --apply --confirm-part1-shortcuts");

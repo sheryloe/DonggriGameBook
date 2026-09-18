@@ -1,0 +1,43 @@
+{
+  "schema": "donggrol.p1_voice_direction.v2",
+  "source": "docs/ops/PART1_EMOTIVE_VOICE_DIRECTION_PLAN.md §3-§4, docs/ops/PART1_TTS_DIALOGUE_LINE_LOCK.json",
+  "decision": "USER-20260906-QWEN-TTS-002",
+  "engine_contract": {
+    "engine_id": "qwen3-tts-0.6b-base",
+    "model_id": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "control_surface": "reference-clone-only (Base has no instruct input); direction fields steer reference-slice choice, seed retries, post-processing and human listening — never the transcript",
+    "voice_identity": "reference-clone from private/reference/audio/voices/<speaker>.wav (rights: yoon_haein confirmed by approved cue; others pending user confirmation before promotion)"
+  },
+  "forbidden_delivery_global": ["광고 내레이션", "뉴스 앵커", "울먹임", "영웅적 고조", "밝은 상업 톤", "로봇 억양"],
+  "first_set": [
+    { "ordinal": 1, "pointer": "CH01/EV_CH01_BRIEFING/EV_CH01_BRIEFING_lit_dialogue/L1", "speaker_id": "npc_yoon_haein", "function": "chapter_anchor", "public_mask": "냉정한 교신 오퍼레이터", "private_subtext": "살아 있다는 사실에 안도했지만 오판의 책임을 숨긴다", "action_verb": "확인시키고 결정을 재촉한다", "emotion": "억눌린 안도와 경계", "intensity": 0.36, "pace": "보통-빠름", "breath": "첫 문장 전 짧은 들숨", "pauses_ms": [{ "after": "들었지?", "ms": 380 }], "scene_acoustics": "좁은 무전 대역(후처리), 원본 생성은 과장 금지" },
+    { "ordinal": 2, "pointer": "CH01/EV_CH01_BRIEFING/EV_CH01_BRIEFING_lit_dialogue/L2", "speaker_id": "npc_yoon_haein", "function": "chapter_anchor", "public_mask": "냉정한 교신 오퍼레이터", "private_subtext": "둘 다 구할 수 없다는 걸 먼저 인정한 사람", "action_verb": "분석 뒤 현장 명령으로 못 박는다", "emotion": "통제된 긴급", "intensity": 0.42, "pace": "보통", "breath": "쉼표 뒤 짧은 숨, 마지막 절은 한 호흡", "pauses_ms": [{ "after": "찾을지,", "ms": 300 }], "scene_acoustics": "좁은 무전 대역(후처리)" },
+    { "ordinal": 9, "pointer": "CH01/EV_CH01_APPROACH/EV_CH01_APPROACH_lit_dialogue/L1", "speaker_id": "npc_yoon_haein", "function": "first_pressure", "public_mask": "정찰 조언자", "private_subtext": "조용한 쪽이 더 오래 남는다는 걸 안다", "action_verb": "낮은 목소리로 권한다", "emotion": "낮은 긴장", "intensity": 0.3, "pace": "느림-보통", "breath": "문장 끝을 내리지 않고 둔다", "pauses_ms": [], "scene_acoustics": "무전" },
+    { "ordinal": 17, "pointer": "CH01/EV_CH01_BOSS_BROADCAST/EV_CH01_BOSS_BROADCAST_lit_dialogue/L1", "speaker_id": "npc_yoon_haein", "function": "core_decision", "public_mask": "전투 중 교신", "private_subtext": "목소리를 잃는 것이 사람을 잃는 것과 같다고 믿는다", "action_verb": "주의를 스피커로 돌린다", "emotion": "날카로운 집중", "intensity": 0.55, "pace": "빠름", "breath": "짧게 끊어 말한다", "pauses_ms": [{ "after": "괴물보다", "ms": 200 }], "scene_acoustics": "소음 위 교신" },
+    { "ordinal": 27, "pointer": "CH01/EV_CH01_EXTRACTION_PREP/EV_CH01_EXTRACTION_PREP_npc_jung_noah/L1", "speaker_id": "npc_jung_noah", "function": "npc_intro", "public_mask": "느긋한 중개인", "private_subtext": "상대의 값을 재는 중이다", "action_verb": "떠보며 거리를 잰다", "emotion": "여유 있는 경계", "intensity": 0.3, "pace": "느림", "breath": "문장 사이 여유", "pauses_ms": [{ "after": "회수대지?", "ms": 420 }], "scene_acoustics": "실내, 가까운 거리" },
+    { "ordinal": 34, "pointer": "CH02/EV_CH02_ENTRY/EV_CH02_ENTRY_npc_jung_noah/L1", "speaker_id": "npc_jung_noah", "function": "chapter_anchor", "public_mask": "수로 안내인", "private_subtext": "얼굴을 보는 이유는 명단 때문이 아니라 빚 때문이다", "action_verb": "규칙을 알려 준다", "emotion": "낮은 확신", "intensity": 0.32, "pace": "보통", "breath": "짧은 문장, 숨 한 번", "pauses_ms": [], "scene_acoustics": "물소리 위(후처리)" },
+    { "ordinal": 43, "pointer": "CH02/EV_CH02_PIER_BARGAIN/EV_CH02_PIER_BARGAIN_npc_seo_jinseo/L1", "speaker_id": "npc_seo_jinseo", "function": "npc_intro", "public_mask": "선착장 거래인", "private_subtext": "값을 부르는 게 미안하지 않다", "action_verb": "조건을 못 박는다", "emotion": "건조함", "intensity": 0.28, "pace": "보통", "breath": "짧게", "pauses_ms": [], "scene_acoustics": "야외 선착장" },
+    { "ordinal": 62, "pointer": "CH03/EV_CH03_ENTRY/EV_CH03_ENTRY_npc_ryu_seon/L1", "speaker_id": "npc_ryu_seon", "function": "chapter_anchor", "public_mask": "정중한 관리자", "private_subtext": "위아래 어느 쪽에도 속하지 못한다", "action_verb": "상황을 보고한다", "emotion": "억눌린 피로", "intensity": 0.3, "pace": "느림-보통", "breath": "존대 종결을 끝까지 유지", "pauses_ms": [{ "after": "한 건물인데", "ms": 260 }], "scene_acoustics": "실내 홀" },
+    { "ordinal": 64, "pointer": "CH03/EV_CH03_ENTRY/EV_CH03_ENTRY_npc_ahn_bogyeong/L1", "speaker_id": "npc_ahn_bogyeong", "function": "npc_intro", "public_mask": "아래층 대표", "private_subtext": "줄 하나로 묶인 운명을 먼저 인정한 사람", "action_verb": "선을 긋지 말라고 끊어 말한다", "emotion": "단호함", "intensity": 0.45, "pace": "보통-빠름", "breath": "마침표마다 짧게 끊음", "pauses_ms": [{ "after": "가르지 마.", "ms": 320 }], "scene_acoustics": "실내 홀" },
+    { "ordinal": 101, "pointer": "CH04/EV_CH04_LINE_DECISION/EV_CH04_LINE_DECISION_npc_han_somyeong/L1", "speaker_id": "npc_han_somyeong", "function": "dilemma", "public_mask": "물류 현장 책임자", "private_subtext": "어느 쪽이든 누군가는 밤새 소리를 듣는다", "action_verb": "대가를 하나씩 놓는다", "emotion": "지친 냉정", "intensity": 0.4, "pace": "느림", "breath": "문장 끝을 낮게 내린다", "pauses_ms": [{ "after": "약이 먼저 가.", "ms": 400 }], "scene_acoustics": "창고, 기계음(후처리)" },
+    { "ordinal": 103, "pointer": "CH04/EV_CH04_BOSS_PICKER/EV_CH04_BOSS_PICKER_npc_han_somyeong/L1", "speaker_id": "npc_han_somyeong", "function": "climax", "public_mask": "물류 현장 책임자", "private_subtext": "부수는 것보다 기록이 무섭다", "action_verb": "경고한다", "emotion": "긴장한 경고", "intensity": 0.5, "pace": "보통", "breath": "그런데 앞에서 숨 한 번", "pauses_ms": [{ "after": "길은 열려.", "ms": 350 }], "scene_acoustics": "기계 소음 위" },
+    { "ordinal": 111, "pointer": "CH05/EV_CH05_ENTRY/EV_CH05_ENTRY_npc_kim_ara/L1", "speaker_id": "npc_kim_ara", "function": "chapter_anchor", "public_mask": "센터 내부 연구원", "private_subtext": "규칙을 만든 쪽에 서 있었다는 죄책감", "action_verb": "절차를 설명하며 뒷길을 흘린다", "emotion": "차분한 죄책감", "intensity": 0.35, "pace": "보통", "breath": "긴 문장, 쉼표에서 숨", "pauses_ms": [{ "after": "채워야 해.", "ms": 380 }], "scene_acoustics": "서버실 냉각음(후처리)" },
+    { "ordinal": 119, "pointer": "CH05/EV_CH05_KIM_ARA/EV_CH05_KIM_ARA_npc_kim_ara/L1", "speaker_id": "npc_kim_ara", "function": "contact", "public_mask": "거래 제안자", "private_subtext": "구조를 조건으로 거는 자신이 싫다", "action_verb": "조건을 낮게 제안한다", "emotion": "낮은 떨림", "intensity": 0.38, "pace": "느림", "breath": "존대 종결을 조용히", "pauses_ms": [], "scene_acoustics": "격리실, 가까운 거리" },
+    { "ordinal": 126, "pointer": "CH05/EV_CH05_BOSS_LINES/EV_CH05_BOSS_LINES_lit_dialogue/L1", "speaker_id": "npc_yoon_haein", "function": "climax", "public_mask": "교신 오퍼레이터", "private_subtext": "다음 문을 읽는 것이 자기 몫이라고 믿는다", "action_verb": "선택의 결과를 미리 읽어 준다", "emotion": "억제된 절박", "intensity": 0.5, "pace": "보통-빠름", "breath": "두 문장을 한 호흡으로 잇지 않는다", "pauses_ms": [{ "after": "살아 있으면", "ms": 220 }], "scene_acoustics": "무전, 코어 진동(후처리)" }
+  ],
+  "speaker_defaults": {
+    "npc_yoon_haein": { "register": "반말/하다체", "voice": "낮고 절제된 근접 마이크, 짧은 숨", "never": ["밝음", "상업", "영웅"] },
+    "npc_jung_noah": { "register": "반말, 느긋", "voice": "낮은 여유, 웃음기 없이", "never": ["악당 과장"] },
+    "npc_seo_jinseo": { "register": "반말, 건조", "voice": "짧고 마른 톤", "never": ["친절"] },
+    "npc_ryu_seon": { "register": "존대", "voice": "정중하고 피로한 중저음", "never": ["비굴"] },
+    "npc_ahn_bogyeong": { "register": "반말, 단호", "voice": "끊어 말하는 힘", "never": ["고함"] },
+    "npc_han_somyeong": { "register": "반말, 지친 냉정", "voice": "낮게 내리는 문장 끝", "never": ["감상"] },
+    "npc_kim_ara": { "register": "존대/반말 혼용(상황별)", "voice": "차분하고 낮은 떨림", "never": ["울먹임"] },
+    "npc_oh_taesik": { "register": "반말, 명령", "voice": "짧은 문장, 무거운 저음", "never": ["훈계 과장"], "status": "reference 없음" },
+    "npc_han_yeji": { "register": "존대, 주저", "voice": "말끝을 올리는 질문, 작은 숨", "never": ["애교"], "status": "reference 없음" },
+    "npc_baek_dohyeong": { "register": "공손한 절차어", "voice": "매끈한 절차어가 무너지는 순간만 낮게", "never": ["악역 과장"], "status": "reference 없음" }
+  },
+  "listening_rubric": ["대본 일치(들리는 대로 144줄과 같은가)", "화자 정체성(reference와 같은 사람인가)", "연기 방향(public_mask/subtext가 들리는가, 금지 톤 없음)", "기술(클리핑·무음·잡음 없음)"],
+  "human_listening": "pending",
+  "runtime_approved": false
+}

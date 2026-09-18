@@ -1,4 +1,5 @@
-import { playVoiceLine } from "./audio";
+import { getAudioMix, playVoiceLine, stopActiveVoiceLine } from "./audio";
+import { getPlayerSettings } from "./playerSettings";
 import type { GameEvent, SceneBlock } from "../types/game";
 
 type NarrationMood = "dialogue" | "narration" | "system";
@@ -28,7 +29,7 @@ declare global {
 }
 
 function markDebug(source: "authored" | "browser" | "none", text = ""): void {
-  if (typeof window === "undefined") return;
+  if ((typeof import.meta.env !== "undefined" && import.meta.env.DEV === false) || typeof window === "undefined") return;
   window.__part1NarrationDebug ??= {
     authoredVoice: 0,
     browserTts: 0,
@@ -43,8 +44,22 @@ function markDebug(source: "authored" | "browser" | "none", text = ""): void {
   window.__part1NarrationDebug.lastText = text;
 }
 
+let speechLifecycleInstalled = false;
+/** Synthetic speech kept talking over another tab or app; stop it when the page is hidden. */
+function ensureSpeechStopsWhenHidden(): void {
+  if (speechLifecycleInstalled || typeof document === "undefined") return;
+  speechLifecycleInstalled = true;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && typeof speechSynthesis !== "undefined") {
+      try { speechSynthesis.cancel(); } catch { /* ignore */ }
+    }
+  });
+}
+
 export function cancelNarration(): void {
+  if (typeof speechSynthesis !== "undefined") { try { speechSynthesis.cancel(); } catch { /* ignore */ } }
   if (typeof window === "undefined") return;
+  stopActiveVoiceLine("narration-cancelled");
   if (currentTimeout !== null) {
     window.clearTimeout(currentTimeout);
     currentTimeout = null;
@@ -52,27 +67,17 @@ export function cancelNarration(): void {
   if ("speechSynthesis" in window) {
     window.speechSynthesis.cancel();
   }
-  window.__part1NarrationDebug ??= {
-    authoredVoice: 0,
-    browserTts: 0,
-    scheduled: 0,
-    cancelled: 0,
-    lastText: "",
-    lastSource: "none",
-  };
-  window.__part1NarrationDebug.cancelled += 1;
-}
-
-function pickKoreanVoice(): SpeechSynthesisVoice | null {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-    return null;
+  if (typeof import.meta.env === "undefined" || import.meta.env.DEV !== false) {
+    window.__part1NarrationDebug ??= {
+      authoredVoice: 0,
+      browserTts: 0,
+      scheduled: 0,
+      cancelled: 0,
+      lastText: "",
+      lastSource: "none",
+    };
+    window.__part1NarrationDebug.cancelled += 1;
   }
-  const voices = window.speechSynthesis.getVoices();
-  return (
-    voices.find((voice) => voice.lang.toLowerCase().startsWith("ko")) ??
-    voices.find((voice) => /korean|heami|hyemi|seoyun|sunhi/i.test(voice.name)) ??
-    null
-  );
 }
 
 function normalizeText(text: string): string {
@@ -83,48 +88,40 @@ function normalizeText(text: string): string {
     .slice(0, 260);
 }
 
-function voiceSettings(mood: NarrationMood): { rate: number; pitch: number } {
-  if (mood === "system") return { rate: 0.86, pitch: 0.82 };
-  if (mood === "dialogue") return { rate: 0.92, pitch: 0.94 };
-  return { rate: 0.88, pitch: 0.88 };
-}
-
-export function speakBrowserTts(text: string, options: NarrationOptions = {}): void {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-    markDebug("none");
-    return;
-  }
-
+export function speakBrowserTts(text: string, _options: NarrationOptions = {}): void {
   const spokenText = normalizeText(text);
   if (!spokenText) {
     markDebug("none");
     return;
   }
-
-  cancelNarration();
-  const mood = options.mood ?? "narration";
-  const delay = options.delay ?? 450;
-  const { rate, pitch } = voiceSettings(mood);
-
-  currentTimeout = window.setTimeout(() => {
+  // Gamer review V3: synthetic speech only when the player switched it on in 설정; silence otherwise.
+  if (!getPlayerSettings().browserTts || typeof speechSynthesis === "undefined") {
+    markDebug("none", spokenText);
+    return;
+  }
+  try {
+    speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(spokenText);
     utterance.lang = "ko-KR";
-    utterance.rate = rate;
-    utterance.pitch = pitch;
-    utterance.volume = options.volume ?? 0.86;
-    const voice = pickKoreanVoice();
+    const voice = speechSynthesis.getVoices().find((entry) => /^ko/iu.test(entry.lang));
     if (voice) utterance.voice = voice;
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utterance);
+    utterance.rate = 1;
+    // The synthetic voice obeys the 음성 channel like recorded lines do; muted means silent, not full volume.
+    const voiceMix = getAudioMix().voice;
+    if (voiceMix <= 0) { markDebug("none", spokenText); return; }
+    utterance.volume = voiceMix;
+    ensureSpeechStopsWhenHidden();
+    speechSynthesis.speak(utterance);
     markDebug("browser", spokenText);
-    currentTimeout = null;
-  }, delay);
+  } catch {
+    markDebug("none", spokenText);
+  }
 }
 
 export function playAuthoredOrBrowserTts(audioSrc: string | null, fallbackText: string, options: NarrationOptions = {}): void {
   cancelNarration();
   const spokenText = normalizeText(fallbackText);
-  if (typeof window !== "undefined") {
+  if ((typeof import.meta.env === "undefined" || import.meta.env.DEV !== false) && typeof window !== "undefined") {
     window.__part1NarrationDebug ??= {
       authoredVoice: 0,
       browserTts: 0,
@@ -151,16 +148,16 @@ export function playAuthoredOrBrowserTts(audioSrc: string | null, fallbackText: 
       audio?.addEventListener(
         "error",
         () => {
-          speakBrowserTts(spokenText, { ...options, delay: 0 });
+          markDebug("none", spokenText);
         },
         { once: true },
       );
-      markDebug("authored", fallbackText);
+      markDebug(audio ? "authored" : "none", fallbackText);
       currentTimeout = null;
     }, options.delay ?? 450);
     return;
   }
-  speakBrowserTts(fallbackText, options);
+  speakBrowserTts(spokenText);
 }
 
 function firstSpeakableLine(blocks: SceneBlock[], body: string[]): { text: string; mood: NarrationMood } {
@@ -168,18 +165,21 @@ function firstSpeakableLine(blocks: SceneBlock[], body: string[]): { text: strin
   if (dialogue) {
     return { text: dialogue.lines.join(" "), mood: "dialogue" };
   }
-  const system = blocks.find((block) => block.kind === "system" && block.lines.some((line) => line.trim()));
-  if (system) {
-    return { text: system.lines.join(" "), mood: "system" };
-  }
-  const firstBlock = blocks.find((block) => block.lines.some((line) => line.trim()));
-  if (firstBlock) {
-    return { text: firstBlock.lines.join(" "), mood: "narration" };
+  const narration = blocks.find((block) => block.kind === "narration" && block.lines.some((line) => line.trim()));
+  if (narration) {
+    return { text: narration.lines.join(" "), mood: "narration" };
   }
   return { text: body.join(" "), mood: "narration" };
 }
 
-export function eventNarrationText(event: GameEvent | undefined): { text: string; mood: NarrationMood } {
+export function eventNarrationText(
+  event: GameEvent | undefined,
+  visibleBlocks?: SceneBlock[],
+): { text: string; mood: NarrationMood } {
   if (!event) return { text: "", mood: "narration" };
-  return firstSpeakableLine(event.text?.scene_blocks ?? [], event.text?.body ?? []);
+  const authoredBlocks = event.text?.scene_blocks ?? [];
+  return firstSpeakableLine(
+    visibleBlocks ?? authoredBlocks,
+    authoredBlocks.length > 0 ? [] : event.text?.body ?? [],
+  );
 }

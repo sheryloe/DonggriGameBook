@@ -18,6 +18,7 @@ import {
 } from "./private-paths.mjs";
 import { validatePrivateContent } from "./private-validation.mjs";
 import { lintPart1Korean } from "./lint-part1-korean.mjs";
+import { writePart1RuntimeContentFiles } from "./lib/part1-runtime-content-split.mjs";
 
 function createWarning(message, source, severity = "warning") {
   return { message, source, severity };
@@ -311,17 +312,20 @@ async function exportRuntimeAssetManifest() {
   };
 }
 
+async function writeRuntimePackAndPart1Split(pack) {
+  const packText = `${JSON.stringify(pack, null, 2)}\n`;
+  const packBytes = Buffer.from(packText, "utf8");
+  await fs.writeFile(path.join(PUBLIC_RUNTIME_CONTENT_ROOT, "game-content-pack.json"), packBytes);
+  return writePart1RuntimeContentFiles(REPO_ROOT, pack, packBytes);
+}
+
 async function main() {
   await ensureDir(PUBLIC_RUNTIME_CONTENT_ROOT);
   const skipKoreanLint = process.argv.includes("--skip-part1-korean-lint");
 
   if (process.argv.includes("--content-pack-only")) {
     const { pack, warnings } = await exportRuntimeContent();
-    await fs.writeFile(
-      path.join(PUBLIC_RUNTIME_CONTENT_ROOT, "game-content-pack.json"),
-      `${JSON.stringify(pack, null, 2)}\n`,
-      "utf8"
-    );
+    await writeRuntimePackAndPart1Split(pack);
     const validation = await validatePrivateContent();
     console.log(JSON.stringify({
       output: {
@@ -346,11 +350,7 @@ async function main() {
   pack.content_aliases = runtimeAssetManifest.content_aliases ?? [];
   pack.warnings = [...pack.warnings, ...assetWarnings];
 
-  await fs.writeFile(
-    path.join(PUBLIC_RUNTIME_CONTENT_ROOT, "game-content-pack.json"),
-    `${JSON.stringify(pack, null, 2)}\n`,
-    "utf8"
-  );
+  await writeRuntimePackAndPart1Split(pack);
   await fs.writeFile(
     path.join(PUBLIC_RUNTIME_CONTENT_ROOT, "runtime-asset-manifest.json"),
     `${JSON.stringify(runtimeAssetManifest, null, 2)}\n`,
@@ -402,6 +402,17 @@ async function main() {
     process.exitCode = 1;
   }
   if (!validation.ok) {
+    const d = validation.diagnostics ?? {};
+    const errors = [...(d.errors ?? []), ...(d.contract_violations ?? []), ...(d.missing_references ?? [])];
+    const diagnosticsPath = relFromRoot(path.join(PUBLIC_RUNTIME_CONTENT_ROOT, "content-diagnostics.json"));
+    console.error("");
+    console.error(`Content schema validation failed in ${errors.length} file(s). The pack was written, but this copy must not ship.`);
+    console.error(`Detail: ${diagnosticsPath}`);
+    console.error("A schema that trails the data marks every file broken and then means nothing. Fix the schema or the data - do not skip.");
+    for (const error of errors.slice(0, 10)) {
+      const first = (error.schema_errors ?? [])[0];
+      console.error(`  ${error.source}${first ? ` ${first.instancePath} ${first.message}` : ""}`);
+    }
     process.exitCode = 1;
   }
 }

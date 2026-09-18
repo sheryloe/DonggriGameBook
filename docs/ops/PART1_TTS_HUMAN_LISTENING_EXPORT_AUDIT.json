@@ -1,0 +1,77 @@
+{
+  "schema": "donggrol.part1.tts_human_listening_export_audit.v1",
+  "generated_at": "2026-08-12T22:15:46.301Z",
+  "pass": true,
+  "status": "waiting_for_operator_export",
+  "export_path": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT.json",
+  "export_present": false,
+  "export_ready_for_apply": false,
+  "public_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "scorecard_950_14_status": "pending_manual",
+  "scorecard_950_14_score": 40,
+  "scorecard_950_14_floor_proven": false,
+  "metrics": {
+    "rows": 0,
+    "decided_rows": 0,
+    "unique_event_ids": 0,
+    "selected_score_rows": 0,
+    "selected_score_average": null,
+    "keep_runtime": 0,
+    "promote_chatterbox": 0,
+    "regen_needed": 0,
+    "waiver_rows": 0,
+    "risk_rows_without_notes": 0
+  },
+  "errors": [],
+  "warnings": [],
+  "checks": [
+    {
+      "id": "TTS-LISTEN-001",
+      "title": "Current TTS comparison packet has 20 runtime/Chatterbox rows and a runtime audio fingerprint.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "schema=donggrol.part1.tts_20line_comparison_packet.v1, lines=20, fingerprint=f50b39a7dbdf132df11e3c5e2ddd892a1def802d3a161c353e013ecb12c0d86a"
+    },
+    {
+      "id": "TTS-LISTEN-002",
+      "title": "Manual workbench audit is current enough to collect listening evidence.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "workbenchPass=true, lines=20"
+    },
+    {
+      "id": "TTS-LISTEN-003",
+      "title": "Scorecard keeps 950-14 pending until real listening evidence is imported.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "status=pending_manual, floor=false, score=40"
+    },
+    {
+      "id": "TTS-LISTEN-004",
+      "title": "Missing export is treated as safe waiting, not as proof.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "export_present=false, waitingSafely=true"
+    },
+    {
+      "id": "TTS-LISTEN-005",
+      "title": "Existing export validates current packet, 20 decisions, score average, owner, and notes.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "waiting_for_operator_export"
+    },
+    {
+      "id": "TTS-LISTEN-006",
+      "title": "This audit cannot open Public GO or score autofill.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "exportPublicGo=missing, exportAutofill=missing, auditPublicGo=false, auditAutofill=false"
+    }
+  ],
+  "failed": [],
+  "artifacts": {
+    "json": "docs/ops/PART1_TTS_HUMAN_LISTENING_EXPORT_AUDIT.json",
+    "markdown": "docs/ops/PART1_TTS_HUMAN_LISTENING_EXPORT_AUDIT.md"
+  }
+}

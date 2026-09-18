@@ -1,0 +1,17 @@
+﻿{
+    "run_id":  "flash-director-98-cdp-recheck-20260529-180510",
+    "model":  "gemini-3-flash-preview",
+    "prompt_scope":  "post-CDP director 98 reassessment",
+    "input_artifact":  "latest QA metrics and output/part1-mobile-cdp/summary.json",
+    "output_artifact":  "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_CDP_RECHECK.md",
+    "error_artifact":  "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_CDP_RECHECK.err.txt",
+    "meta_artifact":  "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_CDP_RECHECK.meta.json",
+    "started_at":  "2026-05-29T09:04:02.8905347Z",
+    "ended_at":  "2026-05-29T09:05:10.8870357Z",
+    "cli_version":  "0.44.1",
+    "exit_code":  0,
+    "usage":  {
+                  "status":  "usage_unavailable",
+                  "note":  "Gemini CLI text output did not include token usage."
+              }
+}

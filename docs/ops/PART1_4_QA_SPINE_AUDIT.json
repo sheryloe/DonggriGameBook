@@ -1,0 +1,108 @@
+{
+  "schema": "donggrol.part1_4.qa_spine_audit.v6",
+  "generated_at": "2026-08-02T04:35:25.093Z",
+  "pass": true,
+  "status": "qa_spine_ready_release_blocked",
+  "public_go_allowed": false,
+  "app_go_allowed": false,
+  "release_go_allowed": false,
+  "checks": [
+    {
+      "id": "SPINE-001",
+      "pass": true,
+      "detail": "parts=4, scorecardPass=true"
+    },
+    {
+      "id": "SPINE-002",
+      "pass": true,
+      "detail": "all Parts expose exactly 20 items"
+    },
+    {
+      "id": "SPINE-003",
+      "pass": true,
+      "detail": "each Part has five chapters and five bosses"
+    },
+    {
+      "id": "SPINE-004",
+      "pass": true,
+      "detail": "P1-P4 production build outputs exist"
+    },
+    {
+      "id": "SPINE-005",
+      "pass": true,
+      "detail": "P1-P4 Korean integrity audit passes"
+    },
+    {
+      "id": "SPINE-006",
+      "pass": true,
+      "detail": "audio v3 contract is intact while partial technical generation cannot contribute human-listening or release evidence"
+    },
+    {
+      "id": "SPINE-007",
+      "pass": true,
+      "detail": "all current Parts remain NO-GO"
+    },
+    {
+      "id": "SPINE-008",
+      "pass": true,
+      "detail": "P1 pending=950-05,950-14,950-17,950-20"
+    },
+    {
+      "id": "SPINE-009",
+      "pass": true,
+      "detail": "P2-P4 candidate estimates are imported from the current hashed product audit"
+    },
+    {
+      "id": "SPINE-010",
+      "pass": true,
+      "detail": "no score-only completion claim"
+    },
+    {
+      "id": "SPINE-011",
+      "pass": true,
+      "detail": "P2-P4 guarded importers are ready while human evidence and release GO remain false"
+    },
+    {
+      "id": "SPINE-012",
+      "pass": true,
+      "detail": "CH01-CH20 automatic regression passes without fabricating long-session, device, 970, or GO proof"
+    },
+    {
+      "id": "SPINE-013",
+      "pass": true,
+      "detail": "80-item gap matrix is current, read-only, and cannot assert GO"
+    },
+    {
+      "id": "SPINE-014",
+      "pass": true,
+      "detail": "choice state persists and immediate plus boss/result decision feedback is visible without claiming narrative branching, agency, or fairness"
+    },
+    {
+      "id": "SPINE-015",
+      "pass": true,
+      "detail": "24-track Gemini production kit is complete without claiming listening or release proof"
+    },
+    {
+      "id": "SPINE-016",
+      "pass": true,
+      "detail": "evidence-capped candidate scores remain separate from human proof, floor proof, release points, and GO"
+    },
+    {
+      "id": "SPINE-017",
+      "pass": true,
+      "detail": "P2 early pressure, three distinct callbacks, and three route anchors are automatic structure only; human retention, agency, fairness, and GO remain open"
+    },
+    {
+      "id": "SPINE-018",
+      "pass": true,
+      "detail": "P3 investigation, distinct callbacks, case integrity, and anchor findings are automatic structure only; human retention, agency, fairness, device proof, and GO remain open"
+    }
+  ],
+  "next_safe_actions": [
+    "Close P1 BGM human listening evidence without autofill.",
+    "After BGM closeout, close P1 TTS and physical Mobile/Toss evidence.",
+    "Produce and human-review all 24 P2-P4 BGM tracks before audio score uplift.",
+    "Run three blind playtests and Web/PWA plus Toss physical-device sessions for each P2-P4 Part.",
+    "Run one human CH01-CH20 long session after all Part evidence packets are accepted."
+  ]
+}

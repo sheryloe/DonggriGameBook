@@ -1,43 +1,253 @@
-import React, { useEffect, useState } from "react";
-import { useGameStore } from "./store/gameStore";
-import { contentLoader } from "./loaders/contentLoader";
+import React, { useEffect, useRef, useState } from "react";
+import { getPlayerSettings, subscribePlayerSettings, updatePlayerSettings, type PlayerSettings } from "./utils/playerSettings";
+import { OnboardingOverlay, hasSeenOnboarding } from "./components/OnboardingOverlay";
+import { AxisShiftToast } from "./components/AxisShiftToast";
+import { AutosaveBadge } from "./components/AutosaveBadge";
+import { SfxDirector } from "./components/SfxDirector";
+import { hardResetPart1Run, PART1_SAVE_KEY, useGameStore } from "./store/gameStore";
+import { chapterLabel } from "./utils/koreanLabels";
+import { markRunStarted, startActiveClock } from "./utils/runClock";
+import { getPart1SaveState, markPart1SaveOwnedByOtherTab, type Part1SaveStateDetail } from "./store/part1SafeStorage";
+import { contentLoader, type GameContentBundle } from "./loaders/contentLoader";
+import { part1RuntimeClosureRecoveryMessage } from "./loaders/runtimeClosure";
+import type { Part1ResourceKind, Part1ResourceStateDetail } from "./loaders/runtimeLoadPolicy";
 import { eventRunner } from "./engine/eventRunner";
 import { HUD } from "./components/HUD";
-import { BriefingScreen } from "./screens/BriefingScreen";
-import { ChapterMapScreen } from "./screens/ChapterMapScreen";
-import { EventScreen } from "./screens/EventScreen";
-import { BattleScreen } from "./screens/BattleScreen";
-import { ResultScreen } from "./screens/ResultScreen";
-import { FailureScreen } from "./screens/FailureScreen";
-import { SafehouseScreen } from "./screens/SafehouseScreen";
-import { DeadlineConsequenceScreen } from "./screens/DeadlineConsequenceScreen";
 import { InventoryModal } from "./components/InventoryModal";
 import { StatsModal } from "./components/StatsModal";
-import { AmbientFX } from "./components/AmbientFX";
+import { AmbientFX, Part1AtmosphereReadout } from "./components/AmbientFX";
 import { ErrorBoundary } from "./components/ErrorBoundary";
+import { ManualCaptureOverlay } from "./components/ManualCaptureOverlay";
+import {
+  getAudioMix,
+  installPart1AudioLifecycleHandlers,
+  isAudioResumeRequired,
+  resumeAudioAfterUserGesture,
+  clearPlayerSilence,
+  setAudioMix,
+  stopStoryBgm,
+  unlockAudio,
+  type AudioChannel,
+  type AudioMix,
+} from "./utils/audio";
+import { PrologueScreen } from "./screens/PrologueScreen";
+import { LastChoiceReceiptPanel } from "./components/LastChoiceReceiptPanel";
+import { CombatRewardReceiptPanel } from "./components/CombatRewardReceiptPanel";
 import "./index.css";
 
-const App: React.FC = () => {
-  const { currentScreenId, currentChapterId, currentEventId, currentNodeId, stats } = useGameStore();
+const BriefingScreen = React.lazy(() => import("./screens/BriefingScreen").then((module) => ({ default: module.BriefingScreen })));
+const ChapterMapScreen = React.lazy(() => import("./screens/ChapterMapScreen").then((module) => ({ default: module.ChapterMapScreen })));
+const EventScreen = React.lazy(() => import("./screens/EventScreen").then((module) => ({ default: module.EventScreen })));
+const BattleScreen = React.lazy(() => import("./screens/BattleScreen").then((module) => ({ default: module.BattleScreen })));
+const ResultScreen = React.lazy(() => import("./screens/ResultScreen").then((module) => ({ default: module.ResultScreen })));
+const FailureScreen = React.lazy(() => import("./screens/FailureScreen").then((module) => ({ default: module.FailureScreen })));
+const SafehouseScreen = React.lazy(() => import("./screens/SafehouseScreen").then((module) => ({ default: module.SafehouseScreen })));
+const DeadlineConsequenceScreen = React.lazy(() => import("./screens/DeadlineConsequenceScreen").then((module) => ({ default: module.DeadlineConsequenceScreen })));
+
+const RESUME_GATE_SCREENS = new Set([
+  "BRIEFING",
+  "CHAPTER_MAP",
+  "EVENT",
+  "BATTLE",
+  "SAFEHOUSE",
+  "DEADLINE_CONSEQUENCE",
+]);
+const ACTIVE_RUN_SCREENS = new Set([...RESUME_GATE_SCREENS]);
+
+function shouldGateHydratedSession(
+  screenId: string | null | undefined,
+  prologueSeen: boolean,
+): boolean {
+  return prologueSeen && RESUME_GATE_SCREENS.has(String(screenId ?? ""));
+}
+
+function isActiveRunScreen(screenId: string | null | undefined): boolean {
+  return ACTIVE_RUN_SCREENS.has(String(screenId ?? ""));
+}
+
+function pushPart1BackGuard(): void {
+  if (typeof window === "undefined") return;
+  window.history.pushState(
+    { ...(window.history.state ?? {}), part1BackGuard: true },
+    "",
+    window.location.href,
+  );
+}
+
+type ScreenContentProps = {
+  children: React.ReactNode;
+  focusEnabled: boolean;
+  screenId: string | null;
+  chapterId: string | null;
+  eventId: string | null;
+  nodeId: string | null;
+};
+
+// This effect commits with the screen, after a lazy module has resolved.
+const ScreenContent: React.FC<ScreenContentProps> = ({ children, focusEnabled, screenId, chapterId, eventId, nodeId }) => {
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!focusEnabled) return;
+    const timer = window.setTimeout(() => {
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+      const heading = hostRef.current?.querySelector<HTMLElement>("h1, h2, h3, h4, h5, h6");
+      if (!heading) return;
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [focusEnabled, screenId, chapterId, eventId, nodeId]);
+  return <div ref={hostRef} id="part1-main" className="screen-content-host">{children}</div>;
+};
+type AppProps = { initialContentLoad?: Promise<GameContentBundle> };
+
+// Gamer review 62: a control fixed over the prose is in the way exactly while the player is reading. Hide it on the way
+// down, bring it back the moment they scroll up or stop.
+function useScrollAwayBar(pinned: boolean): boolean {
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    if (pinned) { setAway(false); return; }
+    // The page scrolls its body element, whose scroll events never reach window by bubbling — listen in the capture phase.
+    const position = () => window.scrollY || document.body.scrollTop || document.documentElement.scrollTop || 0;
+    let last = position();
+    let idle = 0;
+    const onScroll = () => {
+      const current = position();
+      if (current > last + 12 && current > 140) setAway(true);
+      else if (current < last - 12 || current <= 140) setAway(false);
+      last = current;
+      window.clearTimeout(idle);
+      idle = window.setTimeout(() => setAway(false), 1200);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
+    return () => { window.removeEventListener("scroll", onScroll, { capture: true }); window.clearTimeout(idle); };
+  }, [pinned]);
+  return away;
+}
+const RESUME_SCREEN_LABELS: Record<string, string> = { PROLOGUE: "프롤로그", BRIEFING: "브리핑", CHAPTER_MAP: "지도", EVENT: "현장", BATTLE: "교전", SAFEHOUSE: "은신처", DEADLINE_CONSEQUENCE: "기한 결과", RESULT: "장 결과", FAILURE: "기록 중단" };
+
+const App: React.FC<AppProps> = ({ initialContentLoad }) => {
+  const {
+    currentScreenId,
+    currentChapterId,
+    currentEventId,
+    currentNodeId,
+    stats,
+    prologueSeen,
+    day: resumeDay,
+    timeBlock: resumeTimeBlock,
+  } = useGameStore();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [audioWarning, setAudioWarning] = useState<string | null>(null);
+  const [resourceNotices, setResourceNotices] = useState<Partial<Record<Part1ResourceKind, Part1ResourceStateDetail>>>({});
+  const [saveNotice, setSaveNotice] = useState<Part1SaveStateDetail>(() => getPart1SaveState());
+  const [bootRetryNonce, setBootRetryNonce] = useState(0);
+  const [audioMixerOpen, setAudioMixerOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const audioBarAway = useScrollAwayBar(settingsOpen || audioMixerOpen);
+  // Gamer review 77: muting one channel meant dragging its slider to zero and guessing the old level on the way back.
+  const lastAudioLevel = useRef<Record<AudioChannel, number>>({ bgm: 1, sfx: 1, voice: 1 });
+  const [onboardingDismissed, setOnboardingDismissed] = useState(() => hasSeenOnboarding());
+  const [playerSettings, setPlayerSettings] = useState(() => getPlayerSettings());
+  useEffect(() => subscribePlayerSettings(setPlayerSettings), []);
+  const [audioMix, setAudioMixState] = useState<AudioMix>(() => getAudioMix());
+  const [resumeGateOpen, setResumeGateOpen] = useState(false);
+  const [backConfirmOpen, setBackConfirmOpen] = useState(false);
+  // Gamer review 92: 「처음부터 다시」 sat right beside 「작전 계속」 and wiped the whole record on one tap. It now asks once.
+  const [abandonArmed, setAbandonArmed] = useState(false);
+  useEffect(() => { setAbandonArmed(false); }, [backConfirmOpen, resumeGateOpen]);
+  // Gamer review 100: accrue active play time (visible + recently touched) for the record and each chapter.
+  useEffect(() => startActiveClock(() => useGameStore.getState().currentChapterId), []);
+  const resumeGateOpenRef = useRef(false);
+  const backConfirmOpenRef = useRef(false);
+  const backDialogRef = useRef<HTMLElement | null>(null);
+  const backReturnFocusRef = useRef<HTMLElement | null>(null);
+  const resumeDialogRef = useRef<HTMLElement | null>(null);
+  const resumeReturnFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const update = (event: Event) => setSaveNotice((event as CustomEvent<Part1SaveStateDetail>).detail);
+    window.addEventListener("part1-save-state", update);
+    return () => window.removeEventListener("part1-save-state", update);
+  }, []);
+
+  // `storage` fires only in the other tabs: another tab has just saved this record, so stop writing from here.
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === PART1_SAVE_KEY && event.newValue !== event.oldValue) markPart1SaveOwnedByOtherTab();
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  useEffect(() => {
+    resumeGateOpenRef.current = resumeGateOpen;
+  }, [resumeGateOpen]);
+
+  useEffect(() => {
+    backConfirmOpenRef.current = backConfirmOpen;
+  }, [backConfirmOpen]);
 
   useEffect(() => {
     let cancelled = false;
 
     const initGame = async () => {
+      setLoading(true);
+      setError(null);
       try {
-        await contentLoader.loadAll();
+        // ?qaReset wipes the save; a shared link must not do that to a real player. Only DEV builds and automated
+        // browsers (navigator.webdriver — the deploy's vitals/audio runs) honour it.
+        const qaReset = new URLSearchParams(window.location.search).has("qaReset")
+          && (import.meta.env.DEV || (typeof navigator !== "undefined" && navigator.webdriver === true));
+        await (bootRetryNonce === 0 && initialContentLoad ? initialContentLoad : contentLoader.loadAll());
+        if (cancelled) return;
+        if (!useGameStore.persist?.hasHydrated()) {
+          await useGameStore.persist?.rehydrate();
+        }
+        if (cancelled) return;
+        if (qaReset) {
+          if (!hardResetPart1Run()) throw new Error("part1_hard_reset_failed");
+          markRunStarted(true);
+          window.history.replaceState(null, "", window.location.pathname);
+        }
+        const hydratedChapterId = useGameStore.getState().currentChapterId;
+        if (hydratedChapterId && hydratedChapterId !== "CH01") {
+          await contentLoader.ensureChapter(hydratedChapterId);
+        }
+        const loadedCurrentChapter = contentLoader.getChapter(useGameStore.getState().currentChapterId ?? "CH01");
+        useGameStore.getState().reconcileQuestReceipts(contentLoader.getQuestReconciliationChapters());
+        useGameStore.getState().reconcileLastChoiceReceipt(loadedCurrentChapter ? [loadedCurrentChapter] : []);
+        useGameStore.getState().reconcileCombatRewardReceipt(loadedCurrentChapter ? [loadedCurrentChapter] : []);
         if (!cancelled && !useGameStore.getState().currentChapterId) {
           await eventRunner.enterChapter("CH01");
         }
+        // A save made before a content update can point at an event or place that no longer exists; that used to
+        // strand the player on 「기록 조각을 찾을 수 없습니다」 or a map with every node disabled. Land on the map instead.
+        if (!cancelled && loadedCurrentChapter) {
+          const saved = useGameStore.getState();
+          const eventMissing = Boolean(saved.currentEventId) && !loadedCurrentChapter.events.some((entry) => entry.event_id === saved.currentEventId);
+          const nodeMissing = Boolean(saved.currentNodeId) && !loadedCurrentChapter.nodes.some((entry) => entry.node_id === saved.currentNodeId);
+          if (nodeMissing) useGameStore.setState({ currentNodeId: loadedCurrentChapter.entry_node_id ?? null });
+          if (eventMissing && (saved.currentScreenId === "EVENT" || saved.currentScreenId === "BATTLE")) useGameStore.setState({ currentEventId: null, currentScreenId: "CHAPTER_MAP" });
+        }
+        if (!cancelled && !useGameStore.getState().prologueSeen) {
+          useGameStore.getState().setScreen("PROLOGUE");
+        }
         if (!cancelled) {
+          const state = useGameStore.getState();
+          if (
+            !qaReset &&
+            shouldGateHydratedSession(state.currentScreenId, state.prologueSeen)
+          ) {
+            setResumeGateOpen(true);
+          }
           setLoading(false);
         }
       } catch (err) {
         console.error("Initialization error:", err);
         if (!cancelled) {
-          setError("작전 기록을 복구하지 못했습니다.");
+          setError(part1RuntimeClosureRecoveryMessage(err));
           setLoading(false);
         }
       }
@@ -47,7 +257,87 @@ const App: React.FC = () => {
     return () => {
       cancelled = true;
     };
+  }, [bootRetryNonce, initialContentLoad]);
+
+  useEffect(() => installPart1AudioLifecycleHandlers(), []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    window.history.replaceState(
+      { ...(window.history.state ?? {}), part1Root: true },
+      "",
+      window.location.href,
+    );
+    pushPart1BackGuard();
+
+    const handlePopState = () => {
+      const state = useGameStore.getState();
+      if (backConfirmOpenRef.current) {
+        setBackConfirmOpen(false);
+        pushPart1BackGuard();
+        return;
+      }
+      if (state.isInventoryOpen) {
+        state.toggleInventory();
+        pushPart1BackGuard();
+        return;
+      }
+      if (state.isStatsOpen) {
+        state.toggleStats();
+        pushPart1BackGuard();
+        return;
+      }
+      if (
+        resumeGateOpenRef.current ||
+        isActiveRunScreen(state.currentScreenId)
+      ) {
+        backReturnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        setBackConfirmOpen(true);
+        pushPart1BackGuard();
+        return;
+      }
+      // Shell review 12: on the prologue, a result or the death screen nothing is at risk, but the first Back only used up
+      // the guard entry and looked dead; the second one left. Honour the first press.
+      window.history.back();
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
   }, []);
+
+  /* ROUTE_STATE_A11Y_V1 */
+  useEffect(() => {
+    if (!resumeGateOpen || !shouldGateHydratedSession(currentScreenId, prologueSeen)) return;
+    resumeReturnFocusRef.current =
+      document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+        ? document.activeElement
+        : null;
+    const timer = window.setTimeout(
+      () => resumeDialogRef.current?.querySelector<HTMLElement>("button")?.focus(),
+      0,
+    );
+    return () => {
+      window.clearTimeout(timer);
+      if (resumeReturnFocusRef.current?.isConnected) resumeReturnFocusRef.current.focus();
+    };
+  }, [resumeGateOpen, currentScreenId, prologueSeen]);
+
+  /* MODAL_BACK_FOCUS_V1 */
+  useEffect(() => {
+    if (!backConfirmOpen) return;
+    const timer = window.setTimeout(() => backDialogRef.current?.querySelector<HTMLElement>("button")?.focus(), 0);
+    return () => { window.clearTimeout(timer); if (backReturnFocusRef.current?.isConnected) backReturnFocusRef.current.focus(); };
+  }, [backConfirmOpen]);
+
+  const handleBackDialogKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key === "Escape") { event.preventDefault(); setBackConfirmOpen(false); return; }
+    if (event.key !== "Tab") return;
+    const focusable = Array.from(backDialogRef.current?.querySelectorAll<HTMLElement>("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])") ?? []).filter((element) => !element.hasAttribute("disabled"));
+    if (!focusable.length) { event.preventDefault(); backDialogRef.current?.focus(); return; }
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  };
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -57,45 +347,514 @@ const App: React.FC = () => {
   }, [currentScreenId, currentChapterId, currentEventId, currentNodeId]);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (!import.meta.env.DEV || typeof window === "undefined") return;
     (window as any).__part1Store = useGameStore;
     (window as any).__part1EventRunner = eventRunner;
   }, []);
 
-  if (loading) {
-    return <div style={{ background: "#050708", color: "white", height: "100vh", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "monospace" }}>[시스템] 작전 기록 동기화 중...</div>;
-  }
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const handleResourceState = (event: Event) => {
+      const detail = (event as CustomEvent<Part1ResourceStateDetail>).detail;
+      if (!detail) return;
+      if (detail.status === "error" || detail.status === "offline") {
+        setResourceNotices((current) => ({ ...current, [detail.kind]: detail }));
+      } else if (detail.kind === "content" && detail.status === "ready") {
+        setResourceNotices((current) => ({ ...current, content: undefined }));
+      }
+    };
+    const cancelOnPageHide = () => contentLoader.cancelPending("pagehide");
+    window.addEventListener("part1-resource-state", handleResourceState);
+    window.addEventListener("pagehide", cancelOnPageHide);
+    return () => {
+      window.removeEventListener("part1-resource-state", handleResourceState);
+      window.removeEventListener("pagehide", cancelOnPageHide);
+    };
+  }, []);
 
-  if (error) {
-    return <div style={{ background: "#050708", color: "red", height: "100vh", display: "flex", alignItems: "center", justifyContent: "center" }}>{error}</div>;
-  }
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    // 2026-09-06 (APR-DGB-P1-DEC-005): when the browser blocks the first unlock, the very next real input
+    // anywhere on the page retries the unlock and replays the pending BGM/hum. The banner stays as a fallback;
+    // the 오디오 button remains a mixer only.
+    let gestureRetryArmed = false;
+    const retryOnNextGesture = () => {
+      if (gestureRetryArmed) return;
+      gestureRetryArmed = true;
+      const onGesture = () => {
+        gestureRetryArmed = false;
+        void resumeAudioAfterUserGesture()
+          .then(() => {
+            const debug = window.__part1AudioDebug;
+            if (!isAudioResumeRequired() && !debug?.initialGestureRequired) setAudioWarning(null);
+          })
+          .catch(() => undefined);
+      };
+      window.addEventListener("pointerdown", onGesture, { once: true, capture: true });
+      window.addEventListener("keydown", onGesture, { once: true, capture: true });
+    };
+    const handleAudioState = (event: Event) => {
+      const detail = (event as CustomEvent<{ kind?: string }>).detail;
+      if (detail?.kind === "lifecycle-resume-required") {
+        setAudioWarning(
+          "앱이 다시 열렸습니다. 소리를 복구하려면 한 번 눌러 작전을 재개하세요.",
+        );
+        retryOnNextGesture();
+        return;
+      }
+      if (detail?.kind === "lifecycle-paused") {
+        return;
+      }
+      if (detail?.kind === "lifecycle-resumed" || detail?.kind === "initial-audio-gesture-accepted") {
+        setAudioWarning(null);
+        return;
+      }
+      // Authored voice playback that actually started proves the browser is not blocking audio.
+      if (detail?.kind === "voice-playback-started") {
+        setAudioWarning(null);
+        return;
+      }
+      // Only genuine playback failures raise the warning: a kind-less error report,
+      // an initial gesture that left the context suspended, a blocked voice line, or a failed resume.
+      const blockedKinds = ["initial-audio-gesture-pending", "voice-playback-blocked", "lifecycle-resume-failed"];
+      if (detail?.kind && !blockedKinds.includes(detail.kind)) {
+        return;
+      }
+      setAudioWarning(
+        "브라우저가 오디오 재생을 막았습니다. 소리 잠금을 해제하려면 다시 시도하세요.",
+      );
+      retryOnNextGesture();
+    };
+    window.addEventListener("part1-audio-state", handleAudioState);
+    return () =>
+      window.removeEventListener("part1-audio-state", handleAudioState);
+  }, []);
 
-  const renderScreen = () => {
-    switch (currentScreenId) {
-      case "BRIEFING": return <BriefingScreen />;
-      case "CHAPTER_MAP": return <ChapterMapScreen />;
-      case "EVENT": return <EventScreen />;
-      case "BATTLE": return <BattleScreen />;
-      case "SAFEHOUSE": return <SafehouseScreen />;
-      case "DEADLINE_CONSEQUENCE": return <DeadlineConsequenceScreen />;
-      case "RESULT": return <ResultScreen />;
-      case "FAILURE": return <FailureScreen />;
-      default: return <ChapterMapScreen />;
+  const updateAudioMix = (channel: AudioChannel, value: string) => {
+    clearPlayerSilence();
+    setAudioMixState(
+      setAudioMix({ [channel]: Math.max(0, Math.min(1, Number(value) / 100)) }),
+    );
+  };
+
+  const handleResumeOperation = () => {
+    void resumeAudioAfterUserGesture().finally(() => {
+      setAudioWarning(null);
+      setResumeGateOpen(false);
+    });
+  };
+
+  const handleResumeGateKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      handleResumeOperation();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const focusable = Array.from(
+      resumeDialogRef.current?.querySelectorAll<HTMLElement>(
+        "button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])",
+      ) ?? [],
+    ).filter((element) => !element.hasAttribute("disabled"));
+    if (!focusable.length) {
+      event.preventDefault();
+      resumeDialogRef.current?.focus();
+      return;
+    }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
     }
   };
 
-  const dangerLevel = Math.max(Number(stats.injury ?? 0), Number(stats.infection ?? stats.contamination ?? 0));
-  const dangerClass = dangerLevel >= 90 ? "survival-critical" : dangerLevel >= 75 ? "survival-warning" : "";
+  const handleAbandonRun = () => {
+    contentLoader.cancelPending("reset-run");
+    stopStoryBgm();
+    if (!hardResetPart1Run()) return;
+    // A new record restarts the run clock; before r94 this path kept counting the abandoned record's time.
+    markRunStarted(true);
+    void eventRunner.enterChapter("CH01").finally(() => {
+      useGameStore.getState().setScreen("PROLOGUE");
+      setResumeGateOpen(false);
+      setBackConfirmOpen(false);
+      setAbandonArmed(false);
+      setAudioWarning(null);
+    });
+  };
+
+  if (loading && (!useGameStore.persist?.hasHydrated() || currentScreenId !== "PROLOGUE")) {
+    return (
+      <div
+        style={{
+          background: "#050708",
+          color: "white",
+          height: "100dvh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontFamily: "monospace",
+        }}
+      >
+        [시스템] 작전 기록 동기화 중...
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <main className="resource-boot-failure" data-part1-resource-kind="content" role="alert">
+        <section className="resource-recovery-card tactical-frame">
+          <p className="eyebrow">작전 기록 연결 실패</p>
+          <h1>{error}</h1>
+          <p>저장 데이터는 그대로 보존했습니다. 네트워크를 확인한 뒤 같은 기록을 다시 요청할 수 있습니다.</p>
+          <button type="button" className="primary-action tactical-frame" onClick={() => setBootRetryNonce((value) => value + 1)}>작전 기록 다시 받기</button>
+        </section>
+      </main>
+    );
+  }
+
+  const renderScreen = () => {
+    if (currentScreenId === "BRIEFING" && !prologueSeen) return <PrologueScreen />;
+    switch (currentScreenId) {
+      case "PROLOGUE":
+        return <PrologueScreen />;
+      case "BRIEFING":
+        return <BriefingScreen />;
+      case "CHAPTER_MAP":
+        return <ChapterMapScreen />;
+      case "EVENT":
+        return <EventScreen />;
+      case "BATTLE":
+        return <BattleScreen />;
+      case "SAFEHOUSE":
+        return <SafehouseScreen />;
+      case "DEADLINE_CONSEQUENCE":
+        return <DeadlineConsequenceScreen />;
+      case "RESULT":
+        return <ResultScreen />;
+      case "FAILURE":
+        return <FailureScreen />;
+      default:
+        return <ChapterMapScreen />;
+    }
+  };
+
+  const dangerLevel = Math.max(
+    Number(stats.injury ?? 0),
+    Number(stats.infection ?? stats.contamination ?? 0),
+  );
+  const dangerClass =
+    dangerLevel >= 90
+      ? "survival-critical"
+      : dangerLevel >= 75
+        ? "survival-warning"
+        : "";
+  const showResumeGate =
+    resumeGateOpen && shouldGateHydratedSession(currentScreenId, prologueSeen);
+  const isCinematicPrologue = !showResumeGate && currentScreenId === "PROLOGUE";
 
   return (
-    <div className={`part1-app ${dangerClass}`} data-danger-level={Math.round(dangerLevel)}>
+    <div
+      className={`part1-app ${dangerClass}`}
+      data-danger-level={Math.round(dangerLevel)}
+      data-screen-id={currentScreenId ?? ""}
+    >
       <AmbientFX />
-      <HUD />
+      {!showResumeGate && !isCinematicPrologue && !onboardingDismissed && currentScreenId === "BRIEFING" && currentChapterId === "CH01" ? <OnboardingOverlay onClose={() => setOnboardingDismissed(true)} /> : null}
+      {/* Gamer review 97: keyboard and screen-reader users land on the HUD first; this jumps straight to the scene. */}
+      {!showResumeGate && !isCinematicPrologue ? <a className="skip-to-content" href="#part1-main">본문으로 건너뛰기</a> : null}
+      {!showResumeGate && !isCinematicPrologue ? <HUD /> : null}
+      {!showResumeGate && !isCinematicPrologue ? <AxisShiftToast /> : null}
+      {!showResumeGate && !isCinematicPrologue ? <AutosaveBadge /> : null}
+      {!showResumeGate ? <SfxDirector /> : null}
+      {!showResumeGate && !isCinematicPrologue ? (
+        <div className="audio-mixer-shell" data-part1-audio-mixer-shell="true" data-scrolled-away={audioBarAway ? "true" : undefined}>
+          {settingsOpen ? (
+            <section id="part1-player-settings" className="audio-mixer-panel tactical-frame player-settings-panel" data-part1-player-settings="true" aria-label="설정">
+              <label className="audio-mixer-row"><span>글자 속도</span>
+                <select id="part1-setting-text-speed" value={playerSettings.textSpeed} onChange={(event) => updatePlayerSettings({ textSpeed: event.target.value as PlayerSettings["textSpeed"] })}>
+                  <option value="slow">느리게</option><option value="normal">보통</option><option value="instant">즉시 표시</option>
+                </select>
+              </label>
+              <label className="audio-mixer-row"><span>글자 크기</span>
+                <select id="part1-setting-font-scale" value={playerSettings.fontScale} onChange={(event) => updatePlayerSettings({ fontScale: event.target.value as PlayerSettings["fontScale"] })}>
+                  <option value="normal">보통</option><option value="large">크게</option>
+                </select>
+              </label>
+              <label className="audio-mixer-row"><span>합성음 대체</span>
+                <input id="part1-setting-browser-tts" type="checkbox" checked={playerSettings.browserTts} onChange={(event) => updatePlayerSettings({ browserTts: event.target.checked })} />
+                <output>{playerSettings.browserTts ? "켬 (녹음 없는 대사를 기기 합성음으로)" : "끔"}</output>
+              </label>
+              <label className="audio-mixer-row"><span>흔들림·번쩍임</span>
+                <input id="part1-setting-shake" type="checkbox" checked={playerSettings.screenShake} onChange={(event) => updatePlayerSettings({ screenShake: event.target.checked })} />
+                <output>{playerSettings.screenShake ? "켬" : "끔 (잔상·깜빡임·화면 번쩍임도 멈춤)"}</output>
+              </label>
+              <label className="audio-mixer-row"><span>자동 진행</span>
+                <input id="part1-setting-auto-advance" type="checkbox" checked={playerSettings.autoAdvance} onChange={(event) => updatePlayerSettings({ autoAdvance: event.target.checked })} />
+                <output>{playerSettings.autoAdvance ? "켬" : "끔 (직접 눌러 진행)"}</output>
+              </label>
+              <label className="audio-mixer-row"><span>고대비</span>
+                <input id="part1-setting-contrast" type="checkbox" checked={playerSettings.highContrast} onChange={(event) => updatePlayerSettings({ highContrast: event.target.checked })} />
+                <output>{playerSettings.highContrast ? "켬 (흐린 글자·테두리를 밝게)" : "끔"}</output>
+              </label>
+            </section>
+          ) : null}
+          <div className="audio-mixer-toggles" style={{ display: "flex", gap: "6px", justifyContent: "flex-end" }}>
+          <button
+            className="audio-mixer-toggle tactical-frame"
+            type="button"
+            data-part1-settings-toggle="true"
+            aria-expanded={settingsOpen}
+            aria-controls="part1-player-settings"
+            onClick={() => { setSettingsOpen((open) => !open); setAudioMixerOpen(false); }}
+          >
+            설정
+          </button>
+          <button
+            className="audio-mixer-toggle tactical-frame"
+            type="button"
+            data-part1-audio-mixer-toggle="true"
+            aria-expanded={audioMixerOpen}
+            aria-controls="part1-audio-mixer"
+            onClick={() => { setAudioMixerOpen((open) => !open); setSettingsOpen(false); }}
+          >
+            오디오
+          </button>
+          </div>
+          {audioMixerOpen ? (
+            <section
+              id="part1-audio-mixer"
+              className="audio-mixer-panel tactical-frame"
+              data-part1-audio-mixer="true"
+              aria-label="오디오 믹서"
+            >
+              {(
+                [
+                  ["bgm", "배경음"],
+                  ["sfx", "효과음"],
+                  ["voice", "음성"],
+                ] as Array<[AudioChannel, string]>
+              ).map(([channel, label]) => (
+                <label key={channel} className="audio-mixer-row">
+                  <span>{label}</span>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    step="5"
+                    aria-label={`${label} 음량`}
+                    value={Math.round(audioMix[channel] * 100)}
+                    onChange={(event) =>
+                      updateAudioMix(channel, event.target.value)
+                    }
+                  />
+                  <output aria-hidden="true">{Math.round(audioMix[channel] * 100)}</output>
+                  <button
+                    type="button"
+                    className="audio-mixer-mute"
+                    data-part1-audio-mute={channel}
+                    aria-label={`${label} 음소거`}
+                    aria-pressed={audioMix[channel] === 0}
+                    onClick={() => {
+                      const current = audioMix[channel];
+                      if (current > 0) {
+                        lastAudioLevel.current[channel] = current;
+                        updateAudioMix(channel, "0");
+                        return;
+                      }
+                      updateAudioMix(channel, String(Math.round((lastAudioLevel.current[channel] || 1) * 100)));
+                    }}
+                  >
+                    {audioMix[channel] === 0 ? "켜기" : "끄기"}
+                  </button>
+                </label>
+              ))}
+            </section>
+          ) : null}
+        </div>
+      ) : null}
+      {!showResumeGate && !isCinematicPrologue ? (
+        <div className="resource-status-stack" aria-live="polite">
+          {(Object.entries(resourceNotices) as Array<[Part1ResourceKind, Part1ResourceStateDetail | undefined]>).map(([kind, notice]) => notice ? (
+            <section key={kind} className={`resource-status-banner resource-status-${kind} tactical-frame`} data-part1-resource-kind={kind} data-part1-resource-status={notice.status} role={kind === "content" ? "alert" : "status"}>
+              <span>{notice.message}</span>
+              <div>
+                <button type="button" onClick={() => {
+                  void contentLoader.retryLastFailure(kind).then(() => {
+                    setResourceNotices((current) => ({ ...current, [kind]: undefined }));
+                    if (kind === "content") void eventRunner.nextChapter();
+                  });
+                }}>{kind === "content" ? "작전 기록 다시 받기" : kind === "image" ? "이미지 다시 받기" : "소리 다시 연결"}</button>
+                {kind === "content" ? <button type="button" onClick={() => setResourceNotices((current) => ({ ...current, content: undefined }))}>현재 화면에 머물기</button> : null}
+              </div>
+            </section>
+          ) : null)}
+        </div>
+      ) : null}
+      {saveNotice.status === "degraded" && (saveNotice.code === "other-tab" || (!showResumeGate && !isCinematicPrologue)) ? (
+        <section className="resource-status-banner resource-status-content tactical-frame" role="alert" data-part1-save-status={saveNotice.code}>
+          <span>{saveNotice.code === "other-tab" ? saveNotice.message : `${saveNotice.message} 현재 화면의 진행은 메모리에 남아 있지만 앱을 닫으면 잃을 수 있습니다.`}</span>
+          {saveNotice.code === "other-tab"
+            ? <button type="button" onClick={() => window.location.reload()}>최신 기록 불러오기</button>
+            : <button type="button" onClick={() => useGameStore.setState((state) => ({ ...state }))}>저장 다시 시도</button>}
+        </section>
+      ) : null}
+      {!showResumeGate && !isCinematicPrologue && audioWarning ? (
+        <div className="audio-status-banner tactical-frame" role="alert">
+          <span>{audioWarning}</span>
+          <button
+            type="button"
+            onClick={() => {
+              clearPlayerSilence();
+              void resumeAudioAfterUserGesture().catch(() => unlockAudio());
+              setAudioWarning(null);
+            }}
+            aria-label="오디오 다시 시도"
+          >
+            다시 시도
+          </button>
+        </div>
+      ) : null}
       <ErrorBoundary>
-        <div className="screen-wrapper">{renderScreen()}</div>
+        <div className="screen-wrapper">
+          {!showResumeGate && !isCinematicPrologue ? <Part1AtmosphereReadout /> : null}
+          {!showResumeGate && !isCinematicPrologue && currentScreenId !== "RESULT" && currentScreenId !== "FAILURE" ? (
+            <div className="part1-receipt-strip" data-part1-receipt-strip="true">
+              <LastChoiceReceiptPanel />
+              <CombatRewardReceiptPanel />
+            </div>
+          ) : null}
+          {showResumeGate ? (
+            <section
+              ref={resumeDialogRef}
+              className="resume-operation-gate"
+              data-part1-resume-gate="true"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="resume-operation-title"
+              tabIndex={-1}
+              onKeyDown={handleResumeGateKeyDown}
+            >
+              <div className="resume-operation-card tactical-frame">
+                <p className="eyebrow">저장된 기록</p>
+                <h1 id="resume-operation-title">작전 재개</h1>
+                {/* Gamer review 19/92: the returning player reads where the record stopped, not engine ids or WebView audio notes. */}
+                <p>
+                  지난번에 멈춘 자리부터 이어서 할 수 있습니다. 계속하면 소리도
+                  함께 다시 켜집니다.
+                </p>
+                <div className="resume-operation-readouts">
+                  <span>{chapterLabel(currentChapterId ?? "CH01")}</span>
+                  <span>{RESUME_SCREEN_LABELS[currentScreenId ?? ""] ?? "진행 중"}</span>
+                  <span>Day {resumeDay} · {resumeTimeBlock}</span>
+                </div>
+                <div className="resume-operation-actions">
+                  <button
+                    className="primary-action tactical-frame"
+                    type="button"
+                    onClick={handleResumeOperation}
+                  >
+                    작전 계속
+                  </button>
+                  <button
+                    className="secondary-action tactical-frame"
+                    type="button"
+                    aria-expanded={abandonArmed}
+                    aria-controls="resume-abandon-confirm"
+                    onClick={() => setAbandonArmed((armed) => !armed)}
+                  >
+                    처음부터 다시
+                  </button>
+                </div>
+                {abandonArmed ? (
+                  <div id="resume-abandon-confirm" className="resume-abandon-confirm" role="alert" data-part1-abandon-confirm="true">
+                    <p>{chapterLabel(currentChapterId ?? "CH01")}까지의 기록·물자·결정이 모두 지워지고 프롤로그부터 다시 시작합니다.</p>
+                    <div className="resume-operation-actions">
+                      <button className="secondary-action tactical-frame" type="button" data-part1-abandon-confirm-button="true" onClick={handleAbandonRun}>기록 지우고 처음부터</button>
+                      <button className="secondary-action tactical-frame" type="button" onClick={() => { setAbandonArmed(false); window.setTimeout(() => document.querySelector<HTMLElement>('[aria-controls="resume-abandon-confirm"]')?.focus(), 0); }}>취소</button>
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            </section>
+          ) : (
+            <React.Suspense fallback={<div className="screen-content-host"><p role="status" aria-live="polite">장면을 준비하고 있습니다...</p></div>}>
+              <ScreenContent
+                focusEnabled={!loading && !error && !resumeGateOpen && !backConfirmOpen && currentScreenId !== "PROLOGUE"}
+                screenId={currentScreenId}
+                chapterId={currentChapterId}
+                eventId={currentEventId}
+                nodeId={currentNodeId}
+              >
+                {renderScreen()}
+              </ScreenContent>
+            </React.Suspense>
+          )}
+        </div>
       </ErrorBoundary>
-      <InventoryModal />
-      <StatsModal />
+      {!showResumeGate ? <InventoryModal /> : null}
+      {!showResumeGate ? <StatsModal /> : null}
+      {!showResumeGate ? (
+        <ManualCaptureOverlay screenId={currentScreenId} />
+      ) : null}
+      {backConfirmOpen ? (
+        <div
+          className="part1-modal-backdrop"
+          data-part1-back-confirm="true"
+          role="presentation"
+        >
+          <section
+            ref={backDialogRef}
+            className="back-confirm-card tactical-frame"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="back-confirm-title"
+            tabIndex={-1}
+            onKeyDown={handleBackDialogKeyDown}
+          >
+            <p className="eyebrow">작전 이탈 확인</p>
+            <h2 id="back-confirm-title">지금 나가면 현장 흐름이 끊깁니다.</h2>
+            <p>
+              뒤로가기 입력을 감지했습니다. {getPart1SaveState().status === "degraded" && getPart1SaveState().code !== "saved"
+                ? "지금은 저장이 멈춰 있어 창을 닫으면 마지막 저장 이후의 진행을 잃을 수 있습니다."
+                : "창을 닫아도 진행은 자동 저장됩니다."} 기록을
+              지우고 처음부터 다시 하려면 아래에서 한 번 더 확인하세요.
+            </p>
+            <div className="back-confirm-actions">
+              <button
+                className="primary-action tactical-frame"
+                type="button"
+                onClick={() => setBackConfirmOpen(false)}
+              >
+                계속 진행
+              </button>
+              <button
+                className="secondary-action tactical-frame"
+                type="button"
+                aria-expanded={abandonArmed}
+                aria-controls="back-abandon-confirm"
+                onClick={() => setAbandonArmed((armed) => !armed)}
+              >
+                처음부터 다시
+              </button>
+            </div>
+            {abandonArmed ? (
+              <div id="back-abandon-confirm" className="resume-abandon-confirm" role="alert">
+                <p>{chapterLabel(currentChapterId ?? "CH01")}까지의 기록·물자·결정이 모두 지워지고 프롤로그부터 다시 시작합니다.</p>
+                <div className="resume-operation-actions">
+                  <button className="secondary-action tactical-frame" type="button" onClick={handleAbandonRun}>기록 지우고 처음부터</button>
+                  <button className="secondary-action tactical-frame" type="button" onClick={() => { setAbandonArmed(false); window.setTimeout(() => document.querySelector<HTMLElement>('[aria-controls="back-abandon-confirm"]')?.focus(), 0); }}>취소</button>
+                </div>
+              </div>
+            ) : null}
+          </section>
+        </div>
+      ) : null}
     </div>
   );
 };

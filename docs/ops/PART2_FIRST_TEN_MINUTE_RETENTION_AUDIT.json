@@ -1,0 +1,80 @@
+{
+  "schema": "donggrol.part2.first_ten_minute_retention_audit.v1",
+  "generated_at": "2026-07-27T22:15:43.008Z",
+  "pass": true,
+  "status": "automatic_retention_structure_proven_human_retention_pending",
+  "checks": [
+    {
+      "id": "P2-RET-001",
+      "pass": true,
+      "detail": "opening names the place, alarm deadline, and single-rule conflict"
+    },
+    {
+      "id": "P2-RET-002",
+      "pass": true,
+      "detail": "dynamic gate-stability widget has a label, resolver, and runtime binding"
+    },
+    {
+      "id": "P2-RET-003",
+      "pass": true,
+      "detail": "gateWidgetEvents=7/7"
+    },
+    {
+      "id": "P2-RET-004",
+      "pass": true,
+      "detail": "every rewarded handoff exposes pressure while standalone still enters an already flooding gate"
+    },
+    {
+      "id": "P2-RET-005",
+      "pass": true,
+      "detail": "routePressureChoices=5/5"
+    },
+    {
+      "id": "P2-RET-006",
+      "pass": true,
+      "detail": "approachChoices=3, distinctNext=3"
+    },
+    {
+      "id": "P2-RET-007",
+      "pass": true,
+      "detail": "approachCallbacks=3/3"
+    },
+    {
+      "id": "P2-RET-008",
+      "pass": true,
+      "detail": "anchorRoutes=broker_lane,official_lane,witness_chain"
+    },
+    {
+      "id": "P2-RET-009",
+      "pass": true,
+      "detail": "doJaeyoonBoundDialogue=5/5"
+    },
+    {
+      "id": "P2-RET-010",
+      "pass": true,
+      "detail": "private/runtime CH06 retention surfaces are hash-identical"
+    },
+    {
+      "id": "P2-RET-011",
+      "pass": true,
+      "detail": "weightedReliefDeltas=1,-1; component breakdown is visible"
+    },
+    {
+      "id": "P2-RET-012",
+      "pass": true,
+      "detail": "unconditional registration grants ethics, not an off-route currency"
+    },
+    {
+      "id": "P2-RET-013",
+      "pass": true,
+      "detail": "guardedPressureSubtractions=3/3"
+    }
+  ],
+  "first_30_second_structure_proven": true,
+  "first_three_minute_divergence_proven": true,
+  "blind_retention_proven": false,
+  "felt_agency_proven": false,
+  "fairness_proven": false,
+  "physical_device_proven": false,
+  "release_go_allowed": false
+}

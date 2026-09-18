@@ -1,0 +1,219 @@
+{
+  "schema": "donggrol.apr031.input_content_freeze.v1",
+  "created_at": "2026-08-05T15:38:52.507Z",
+  "repo": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook",
+  "branch": "main",
+  "head": "76e741cc4ce6eca21ee06772c90c9497c60d2121",
+  "registration_status_snapshot": {
+    "entries": 1125,
+    "tracked": 56,
+    "untracked": 1069,
+    "normalized_lf_bytes": 54779,
+    "sha256": "13810d39aa5e2a0eff2e99b64d0bd179a69edbbe0eacdb6225458779e72bb5e7",
+    "semantic_scope": "registration status-set only; not a content hash"
+  },
+  "execution_status_snapshot": {
+    "porcelain_v1_z_entries": 1129,
+    "porcelain_v1_z_bytes": 54963,
+    "porcelain_v1_z_sha256": "0111ad519d93b620140aea4094e5c52e5bee60a517dc162d6fee6019f31d11de"
+  },
+  "post_registration_delta": {
+    "classification": "preserved non-authoritative report regeneration",
+    "actor": "qa-subagent-readonly-audit-mistake",
+    "protected_state_changed": false,
+    "human_state_changed": false,
+    "release_go_changed": false,
+    "paths": [
+      {
+        "path": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE_AUDIT.json",
+        "prior_authority_bytes": 5264,
+        "prior_authority_sha256_prefix": "706da414",
+        "prior_full_hash_available": false,
+        "current_bytes": 5577,
+        "current_sha256": "b974da605ce2e5dd664e73011b1033e15d748825f50b0d291aa2494cd8189b9d"
+      },
+      {
+        "path": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE_AUDIT.md",
+        "prior_authority_bytes": 1534,
+        "prior_authority_sha256_prefix": "ec588915",
+        "prior_full_hash_available": false,
+        "current_bytes": 1674,
+        "current_sha256": "88ea33888e3cc4c66ce88863eaf51ee4a048266cd160fa992f386019110b29e4"
+      }
+    ]
+  },
+  "selected_input_count": 34,
+  "selected_input_manifest_sha256": "86cebbf4bc06bfe9cde13f6e2bbeedeb9f02fde6867733e46fe6727fa8543864",
+  "files": [
+    {
+      "path": "package.json",
+      "bytes": 107456,
+      "sha256": "0dec51d4539010e02457d6947469663da5061dddcd860dd732bc2e767eb8835c"
+    },
+    {
+      "path": "apps/part1/src/utils/audio.ts",
+      "bytes": 23364,
+      "sha256": "eaa2b18a88b8d5bb07525b40f68f096d45f86c15b9725b4f669c3bda47d49f70"
+    },
+    {
+      "path": "apps/part1/src/utils/narration.ts",
+      "bytes": 4378,
+      "sha256": "98204ca3daafcdd126ee6b2b6e0680a520e9fe3608533d54c67717c030cdb1dd"
+    },
+    {
+      "path": "apps/part1/src/utils/atmosphere.ts",
+      "bytes": 8630,
+      "sha256": "70063a4e56609945034e727f336c54ae34f78a7b7307253858a1d68afc510098"
+    },
+    {
+      "path": "apps/part1/src/utils/bgm.ts",
+      "bytes": 6520,
+      "sha256": "10407554b9e64b1d2a1c24f49fc8dd7ec816ca2d1122f22f454642f51a280fc1"
+    },
+    {
+      "path": "apps/part1/src/components/AmbientFX.tsx",
+      "bytes": 4637,
+      "sha256": "f877113b71a94bff3de9dbc406ffc13850d1f1f6fd5deb5c44667c1435996712"
+    },
+    {
+      "path": "apps/part1/src/screens/ResultScreen.tsx",
+      "bytes": 11174,
+      "sha256": "629afbd979d88d0361fefd47341ffb2e9fffe2576d80248c753dc5b0fbf6955d"
+    },
+    {
+      "path": "apps/toss/src/Part1TossSurfaceBridge.tsx",
+      "bytes": 4757,
+      "sha256": "83c276982b276293ae9e0add1d6626c8f95578a010e273103b1a370dc085f795"
+    },
+    {
+      "path": "apps/toss/src/TossPageFrame.tsx",
+      "bytes": 14498,
+      "sha256": "c878c9e384ded1d63d94b3a81bb1ca9ae01eb965579834d642b3394b9b9a0c4f"
+    },
+    {
+      "path": "apps/toss/src/styles.css",
+      "bytes": 8920,
+      "sha256": "0a5fbc849ebe7ec19d3986ab308408b9e7decf104ea187e8c704bdbbf53e9e52"
+    },
+    {
+      "path": "public/runtime-content/music-making.json",
+      "bytes": 12284,
+      "sha256": "22e430c416d2940ac548d29183b71364a4c234b62c121839ca484fe87c4d1efa"
+    },
+    {
+      "path": "public/runtime-content/voice-profiles.json",
+      "bytes": 60227,
+      "sha256": "8a5572e3b151ec16eb6817623c0ea2171044b13e8f3ca2649ea6548b8304e094"
+    },
+    {
+      "path": "private/content/data/chapters/ch01.json",
+      "bytes": 296266,
+      "sha256": "2178934d3cb84f5e20840d93606de0354f780f184da3b92d7c38e2c67710c7a1"
+    },
+    {
+      "path": "private/content/data/chapters/ch02.json",
+      "bytes": 250582,
+      "sha256": "59378b3e831fd8b92391ab47d5ee7bfb6e3c84987dcba89472d0e36ae648f42d"
+    },
+    {
+      "path": "private/content/data/chapters/ch03.json",
+      "bytes": 231758,
+      "sha256": "10aeba14cd6f4aa111ba278f220d4e6c85a9604275d855202dfdf52080d65044"
+    },
+    {
+      "path": "private/content/data/chapters/ch04.json",
+      "bytes": 157951,
+      "sha256": "49d382e09584816f935a8f9cfad270b153039f29b69d8edd7080355842529da9"
+    },
+    {
+      "path": "private/content/data/chapters/ch05.json",
+      "bytes": 190059,
+      "sha256": "94b8b817a78f73a1ce6bdb43b69dc38cca8e737678693d539c9c0e683be33fc6"
+    },
+    {
+      "path": "docs/ops/PART1_BGM_SYSTEM_AUDIT.json",
+      "bytes": 10775,
+      "sha256": "99172beecf32b6a456e0baac9d4debd4e2a6cf15f8fae5511b68eaebac4778a5"
+    },
+    {
+      "path": "docs/ops/PART1_BGM_TECHNICAL_PREFLIGHT.json",
+      "bytes": 9733,
+      "sha256": "944cd4095492042a69f0ab906be90da60b2ed849798c69f6cbdb4ebd9b7a475e"
+    },
+    {
+      "path": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.json",
+      "bytes": 13876,
+      "sha256": "40d740cf009c18f99534354e7f8e9a5b1d2f11a3fb6dd9705410aa4f58403ad0"
+    },
+    {
+      "path": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE_AUDIT.json",
+      "bytes": 5577,
+      "sha256": "b974da605ce2e5dd664e73011b1033e15d748825f50b0d291aa2494cd8189b9d"
+    },
+    {
+      "path": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE_AUDIT.md",
+      "bytes": 1674,
+      "sha256": "88ea33888e3cc4c66ce88863eaf51ee4a048266cd160fa992f386019110b29e4"
+    },
+    {
+      "path": "docs/ops/PART1_4_COMPLETION_SEALS.json",
+      "bytes": 47129,
+      "sha256": "e2bb1d77448146cfb05d9484588b7d8697db3f7c87cd1c982a9b3ca683aad260"
+    },
+    {
+      "path": "docs/ops/PART1_4_COMPLETION_SEAL_AUDIT.json",
+      "bytes": 1613,
+      "sha256": "71dcd439e39ca84dd2abce57c5a8f1a8ec875aac8ef5a01c616c1c24f29767f0"
+    },
+    {
+      "path": "docs/ops/WAVE12_P1_IMAGE_CANDIDATES.json",
+      "bytes": 38908,
+      "sha256": "ae64ed33ad170c0e798f4ce9d68de9ff844925615396680d4d3e1d1e369ad395"
+    },
+    {
+      "path": "scripts/lib/wave12-part-completion-seals.mjs",
+      "bytes": 27974,
+      "sha256": "744ed02e2ac6d506769f871a079a919eba75c2110736ed4efea44ea8eac48ee3"
+    },
+    {
+      "path": "public/generated/audio/bgm/P1/system/P1_BGM_01_BENEATH_THE_CONCRETE.mp3",
+      "bytes": 2148326,
+      "sha256": "afd77a463ea7adc28b2c80a34ff8d8efc761db4333751c929f5345fdae7dfeab"
+    },
+    {
+      "path": "public/generated/audio/bgm/P1/system/P1_BGM_02_TERMINAL_ROOM.mp3",
+      "bytes": 1785329,
+      "sha256": "191048a4ecec35e89824a208f2d7e18fae5d9c2d52bb9f9503d9e5f28ee89853"
+    },
+    {
+      "path": "public/generated/audio/bgm/P1/system/P1_BGM_03_UNDER_OBSERVATION.mp3",
+      "bytes": 2847990,
+      "sha256": "2bf2d81b91b148ea752a9656554ae697f54679036b37f7a9531f5690ca724667"
+    },
+    {
+      "path": "public/generated/audio/bgm/P1/system/P1_BGM_04_HYDRAULIC_STALKING.mp3",
+      "bytes": 2151461,
+      "sha256": "cff13cfd5bb0238ab094707e6871d3c529813c8f6b868c772585fcda12d27e52"
+    },
+    {
+      "path": "public/generated/audio/bgm/P1/system/P1_BGM_05_QUIET_AT_THIRTY_STORIES.mp3",
+      "bytes": 2381548,
+      "sha256": "92a6e70664a004102a8a4d87bb6f12ca8570ce0f2b3ef7f3ae1357f9d33235fe"
+    },
+    {
+      "path": "public/generated/audio/bgm/P1/system/P1_BGM_06_BENEATH_THE_SURFACE.mp3",
+      "bytes": 2114472,
+      "sha256": "e7a5117c27b067a4066947e7506298d5a3574bc89e786c0d3c0c98598e34263c"
+    },
+    {
+      "path": "public/generated/audio/bgm/P1/system/P1_BGM_07_ONE_QUIET_ROOM.mp3",
+      "bytes": 2787804,
+      "sha256": "444c6a8db81b564e039b8b2ed1a1e175e1263aad76f5ade27508a9ef3a17162a"
+    },
+    {
+      "path": "public/generated/audio/bgm/P1/system/P1_BGM_08_THE_MIDNIGHT_BROADCAST.mp3",
+      "bytes": 2123876,
+      "sha256": "082bbb89dd2902fd8bdb8a59ddece77a8a833be480a9a4a7dfda97975df70620"
+    }
+  ]
+}

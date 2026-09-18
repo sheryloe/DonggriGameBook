@@ -1,34 +1,43 @@
 /**
- * Part 1 ending reachability tests.
+ * CH05 authored ending authority tests.
  *
- * The previous selector read `p1.evidence`, `p1.control`, `p1.smuggle` and
- * `p1.signal`. No chapter ever writes those keys — the chapters write
- * `route.truth_score` and friends — so all four inputs were permanently zero and
- * the ending came down to how often the player had rested. That also made
- * `P1_END_CONTROLLED_PASSAGE` unreachable, because the two branches above it
- * split on `restCount <= 2` and `restCount >= 3` and between them covered
- * everyone.
- *
- * These tests run the real selector rather than reading its source, so a rename
- * that silently disconnects a lane fails here instead of shipping.
+ * The chapter `ending_matrix` is the sole selector authority. Route and
+ * reputation scores may explain an ending, but cannot replace the authored
+ * conditions or priority order.
  *
  * Run: npx tsx scripts/test-part1-endings.ts
  */
 
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { resolvePart1EndingRule, type EndingMatrixRule } from "../packages/app-runtime/src/content/part1EndingResolver";
 import { selectPart1Ending } from "../apps/part1/src/utils/survival";
+import { checkConditions } from "../apps/part1/src/engine/conditions";
 import type { GameState } from "../apps/part1/src/types/game";
 
 type Fixture = {
-  stats?: Record<string, number>;
+  stats?: Record<string, string | number>;
   flags?: Record<string, boolean>;
   failedQuestIds?: string[];
   restCount?: number;
 };
 
+const chapter = JSON.parse(
+  readFileSync(resolve("private/content/data/chapters/ch05.json"), "utf8")
+) as { ending_matrix: EndingMatrixRule[] };
+const endingMatrix = chapter.ending_matrix;
+const COMPLETE_EVIDENCE = {
+  part1_evidence_ch01: true,
+  part1_evidence_ch02: true,
+  part1_evidence_ch03: true,
+  part1_evidence_ch04: true,
+};
+
 function state(fixture: Fixture = {}): GameState {
   return {
-    stats: { injury: 10, contamination: 10, ...(fixture.stats ?? {}) },
+    stats: { injury: 10, contamination: 10, "route.strain": 0, ...(fixture.stats ?? {}) },
     flags: fixture.flags ?? {},
+    inventory: [],
     failedQuestIds: fixture.failedQuestIds ?? [],
     restCount: fixture.restCount ?? 1,
   } as unknown as GameState;
@@ -37,167 +46,171 @@ function state(fixture: Fixture = {}): GameState {
 let passed = 0;
 const failures: string[] = [];
 function check(label: string, condition: boolean, detail?: string): void {
-  if (condition) { passed += 1; return; }
+  if (condition) {
+    passed += 1;
+    return;
+  }
   failures.push(detail ? `${label} — ${detail}` : label);
 }
 
-// --- every ending must be reachable -----------------------------------------
-
 const REACH: Array<[string, Fixture]> = [
   ["P1_END_MIRROR_WITNESS", {
-    stats: { "route.truth_score": 6, "reputation.record_bureau": 4, "reputation.pangyo_survivors": 2 },
-    flags: { part1_hidden_evidence_ch05: true, ch05_kim_ara_alive: true },
+    stats: {
+      "route.truth": "truth",
+      "route.compassion": "rescue",
+      "route.control": "bypass",
+    },
+    flags: { ...COMPLETE_EVIDENCE, part1_hidden_evidence_ch05: true, ch05_kim_ara_alive: true },
   }],
   ["P1_END_SIGNAL_KEEPERS", {
-    stats: { "route.compassion_score": 5, "reputation.jamsil_lower": 8, "reputation.pangyo_survivors": 4 },
+    stats: {
+      "route.truth": "truth",
+      "route.compassion": "rescue",
+      "route.control": "lock",
+      "route.strain": 6,
+    },
+    flags: { ...COMPLETE_EVIDENCE, ch05_kim_ara_alive: true },
   }],
   ["P1_END_SMUGGLER_TIDE", {
-    stats: { "route.underworld_score": 2, "reputation.under_market": 6 },
+    stats: { "route.underworld": "forge", "route.control": "bypass", "route.truth": "silence" },
+    flags: { ...COMPLETE_EVIDENCE, ch05_kim_ara_alive: true },
   }],
   ["P1_END_CONTROLLED_PASSAGE", {
-    stats: { "route.control_score": 6, "reputation.jamsil_upper": 5, "reputation.munjeong_logistics": 5 },
+    stats: { "route.control": "lock", "route.truth": "silence" },
+    flags: { ...COMPLETE_EVIDENCE, ch05_data_first: true, ch05_kim_ara_alive: true },
   }],
-  ["P1_END_ASHEN_ESCAPE", { failedQuestIds: ["q1", "q2"] }],
+  // 2026-09-06 variant G (APR-DGB-P1-DEC-003): 잿빛 탈출 = 부담 7 이상 AND 동행 사망. 부담 7만으로는 더 이상 무너지지 않는다.
+  ["P1_END_ASHEN_ESCAPE", {
+    stats: { "route.strain": 7 },
+    flags: { ...COMPLETE_EVIDENCE, part1_hidden_evidence_ch05: true, ch05_kim_ara_alive: false },
+  }],
 ];
 
-for (const [expected, fixture] of REACH) {
-  const got = selectPart1Ending(state(fixture)).endingId;
-  check(`${expected} 도달 가능`, got === expected, `실제로는 ${got}`);
-}
-
-// --- the route axes the chapters actually write must matter -------------------
-
-const NEUTRAL: Fixture = { stats: { "reputation.record_bureau": 2, "reputation.under_market": 2 } };
-const withTruth = selectPart1Ending(state({ stats: { ...NEUTRAL.stats, "route.truth_score": 7 }, flags: { part1_hidden_evidence_ch05: true, ch05_kim_ara_alive: true } })).endingId;
-const withUnderworld = selectPart1Ending(state({ stats: { ...NEUTRAL.stats, "route.underworld_score": 2, "reputation.under_market": 6 } })).endingId;
-check("route 점수가 엔딩을 바꾼다", withTruth !== withUnderworld, `둘 다 ${withTruth}`);
-
-// --- reputation must be load-bearing, not decorative -------------------------
-
-const routeOnly = selectPart1Ending(state({ stats: { "route.control_score": 6 } })).endingId;
-const routeAndBacking = selectPart1Ending(state({
-  stats: { "route.control_score": 6, "reputation.jamsil_upper": 5, "reputation.munjeong_logistics": 5 },
-})).endingId;
+const strainAloneState = state({
+  stats: { "route.truth": "truth", "route.compassion": "rescue", "route.control": "bypass", "route.strain": 7 },
+  flags: { ...COMPLETE_EVIDENCE, part1_hidden_evidence_ch05: true, ch05_kim_ara_alive: true },
+});
 check(
-  "지지 세력이 없으면 노선만으로는 그 엔딩에 닿지 못한다",
-  routeOnly !== routeAndBacking,
-  `지지 없이도 ${routeOnly}`,
+  "G: 부담 7이라도 동행이 살아 있으면 잿빛 탈출로 무너지지 않는다(거울의 증언 유지)",
+  selectPart1Ending(strainAloneState, endingMatrix).endingId === "P1_END_MIRROR_WITNESS",
+  `실제로는 ${selectPart1Ending(strainAloneState, endingMatrix).endingId}`
 );
-check("지지가 붙으면 통제 엔딩에 닿는다", routeAndBacking === "P1_END_CONTROLLED_PASSAGE", `실제로는 ${routeAndBacking}`);
+const noMatchState = state({
+  stats: { "route.truth": "silence", "route.compassion": "pragmatic", "route.control": "bypass", "route.underworld": "clean", "route.strain": 3 },
+  flags: { ...COMPLETE_EVIDENCE, ch05_kim_ara_alive: true },
+});
+check(
+  "G: 어떤 조건도 맞지 않으면 fallback으로 잿빛 탈출",
+  selectPart1Ending(noMatchState, endingMatrix).endingId === "P1_END_ASHEN_ESCAPE",
+  `실제로는 ${selectPart1Ending(noMatchState, endingMatrix).endingId}`
+);
 
-// --- rest count must not decide the ending on its own ------------------------
-
-const rested = selectPart1Ending(state({ restCount: 9, stats: { "route.control_score": 6, "reputation.jamsil_upper": 5, "reputation.munjeong_logistics": 5 } })).endingId;
-check("휴식 횟수가 노선 판정을 뒤집지 않는다", rested === "P1_END_CONTROLLED_PASSAGE", `실제로는 ${rested}`);
-
-// --- collapse always wins ----------------------------------------------------
-
-const strong = { "route.truth_score": 7, "reputation.record_bureau": 5, "reputation.pangyo_survivors": 4 };
-for (const [label, fixture] of [
-  ["기한 2건 실패", { stats: strong, failedQuestIds: ["a", "b"] }],
-  ["부상 90", { stats: { ...strong, injury: 90 } }],
-  ["감염 90", { stats: { ...strong, contamination: 90 } }],
-  ["누적 부담 18", { stats: { ...strong, "route.strain": 18 } }],
-] as Array<[string, Fixture]>) {
-  const got = selectPart1Ending(state(fixture)).endingId;
-  check(`${label} 시 그을린 탈출로 떨어진다`, got === "P1_END_ASHEN_ESCAPE", `실제로는 ${got}`);
+for (const [expected, fixture] of REACH) {
+  const verdict = selectPart1Ending(state(fixture), endingMatrix);
+  check(`${expected} 저자 조건으로 도달`, verdict.endingId === expected, `실제로는 ${verdict.endingId}`);
+  const authored = endingMatrix.find((rule) => rule.ending_id === expected);
+  check(`${expected} 제목·요약도 matrix 권위`, verdict.title === authored?.title && verdict.summary === authored?.summary && verdict.closingScene.join("\n") === [authored?.closing_scene.human_cost, ...(authored?.closing_scene.surviving_relationship ?? []), authored?.closing_scene.carry_question].join("\n"));
 }
 
-// --- a player can still change their mind after three chapters ---------------
+const priorityState = state({
+  stats: {
+    "route.truth": "truth",
+    "route.compassion": "rescue",
+    "route.control": "bypass",
+    "route.underworld": "forge",
+  },
+  flags: { ...COMPLETE_EVIDENCE, part1_hidden_evidence_ch05: true, ch05_kim_ara_alive: true },
+});
+check(
+  "여러 조건 충족 시 priority 100 거울의 증언 우선",
+  selectPart1Ending(priorityState, [...endingMatrix].reverse()).endingId === "P1_END_MIRROR_WITNESS"
+);
 
-/**
- * The point of weighting CH04 and CH05 is that three chapters of commitment can
- * still be turned around. Before that weighting every one of these twelve
- * switches failed: three early chapters outnumber two late ones no matter how
- * the backing is spread.
- *
- * `early` is what three chapters of pursuing one lane leaves on the board, and
- * `late` what two weighted chapters of pursuing another can still put there.
- * Both are measured from the chapter data.
- */
-const LANE_KEYS = {
-  P1_END_MIRROR_WITNESS: { route: "route.truth_score", faction: "reputation.record_bureau", early: 11, late: 11 },
-  P1_END_SIGNAL_KEEPERS: { route: "route.compassion_score", faction: "reputation.jamsil_lower", early: 12, late: 10 },
-  P1_END_SMUGGLER_TIDE: { route: "route.underworld_score", faction: "reputation.under_market", early: 14, late: 5 },
-  P1_END_CONTROLLED_PASSAGE: { route: "route.control_score", faction: "reputation.jamsil_upper", early: 23, late: 11 },
-} as const;
+const controlledBase: Fixture = {
+  stats: { "route.control": "lock", "route.truth": "silence" },
+  flags: { ...COMPLETE_EVIDENCE, ch05_data_first: true, ch05_kim_ara_alive: true },
+};
+const controlledWithOpposingScores: Fixture = {
+  ...controlledBase,
+  stats: {
+    ...controlledBase.stats,
+    "route.truth_score": 999,
+    "route.compassion_score": 999,
+    "reputation.record_bureau": 999,
+  },
+  failedQuestIds: ["q1", "q2", "q3"],
+  restCount: 99,
+};
+check(
+  "점수·휴식·실패 횟수는 저자 결말 ID를 덮어쓰지 않음",
+  selectPart1Ending(state(controlledBase), endingMatrix).endingId ===
+    selectPart1Ending(state(controlledWithOpposingScores), endingMatrix).endingId
+);
 
-type LaneId = keyof typeof LANE_KEYS;
-const laneIds = Object.keys(LANE_KEYS) as LaneId[];
+const fallbackState = state({
+  stats: {
+    "route.truth": "silence",
+    "route.compassion": "leave",
+    "route.control": "bypass",
+    "route.underworld": "trade",
+  },
+  flags: { ...COMPLETE_EVIDENCE, part1_hidden_evidence_ch05: true, ch05_kim_ara_alive: true },
+});
+const fallbackVerdict = selectPart1Ending(fallbackState, endingMatrix);
+check("어떤 authored 조건도 없으면 잿빛 탈출로 fail-closed", fallbackVerdict.endingId === "P1_END_ASHEN_ESCAPE");
+check("fallback 사용 사실을 플레이어 설명에 숨기지 않음", fallbackVerdict.reasons.some((reason) => reason.includes("기본 결말")));
 
-/** Half into the route axis, half into its backing — the shape real play makes. */
-function lane(id: LaneId, points: number, into: Record<string, number>): void {
-  const spec = LANE_KEYS[id];
-  into[spec.route] = (into[spec.route] ?? 0) + Math.ceil(points / 2);
-  into[spec.faction] = (into[spec.faction] ?? 0) + Math.floor(points / 2);
-}
+const mirrorWithoutFullEvidence = state({
+  stats: { "route.truth": "truth", "route.compassion": "rescue", "route.control": "bypass" },
+  flags: { ...COMPLETE_EVIDENCE, part1_evidence_ch03: false, part1_hidden_evidence_ch05: true, ch05_kim_ara_alive: true },
+});
+// 2026-09-06 variant G: 은닉 증거가 있으면 CH01~04 묶음이 비어도 거울의 증언(증거 묶음 OR 은닉 증거).
+check("G: 거울 노선에서 CH01~04 증거 하나가 비어도 은닉 증거가 있으면 거울의 증언", selectPart1Ending(mirrorWithoutFullEvidence, endingMatrix).endingId === "P1_END_MIRROR_WITNESS");
+const mirrorWithoutAnyEvidence = state({
+  stats: { "route.truth": "truth", "route.compassion": "rescue", "route.control": "bypass" },
+  flags: { ...COMPLETE_EVIDENCE, part1_evidence_ch03: false, part1_hidden_evidence_ch05: false, ch05_kim_ara_alive: true },
+});
+check("G: 증거 묶음도 은닉 증거도 없으면 어떤 결말에도 닿지 못해 fallback 잿빛 탈출", selectPart1Ending(mirrorWithoutAnyEvidence, endingMatrix).endingId === "P1_END_ASHEN_ESCAPE");
 
-let pivots = 0;
-const pivotFailures: string[] = [];
-for (const from of laneIds) {
-  for (const to of laneIds) {
-    if (from === to) continue;
-    const stats: Record<string, number> = {};
-    lane(from, LANE_KEYS[from].early, stats);
-    lane(to, LANE_KEYS[to].late * 3, stats);
-    const got = selectPart1Ending(state({ stats, flags: { ch05_kim_ara_alive: true } })).endingId;
-    if (got === to) pivots += 1;
-    else pivotFailures.push(`${from}→${to}가 ${got}로 끝남`);
-  }
-}
-check(`CH01~03의 노선을 CH04~05에 뒤집을 수 있다 (${pivots}/12)`, pivots >= 10, pivotFailures.slice(0, 3).join(" · "));
+const mirrorWithCollapse = state({
+  stats: { "route.truth": "truth", "route.compassion": "rescue", "route.control": "bypass", "route.strain": 7 },
+  flags: { ...COMPLETE_EVIDENCE, part1_hidden_evidence_ch05: true, ch05_kim_ara_alive: false },
+});
+check("G: 거울 조건과 겹쳐도 긴장 7 AND 동행 사망이면 잿빛 탈출 우선", selectPart1Ending(mirrorWithCollapse, endingMatrix).endingId === "P1_END_ASHEN_ESCAPE");
 
-// --- the selector must be total ----------------------------------------------
+const smugglerWithoutAra = state({
+  stats: { "route.underworld": "forge", "route.control": "bypass" },
+  flags: { ...COMPLETE_EVIDENCE, ch05_kim_ara_alive: false },
+});
+check("밀수 노선과 겹쳐도 김아라 상실이면 잿빛 탈출 우선", selectPart1Ending(smugglerWithoutAra, endingMatrix).endingId === "P1_END_ASHEN_ESCAPE");
 
-const VALID = new Set(REACH.map(([id]) => id));
-check("아무 상태도 판정 없이 빠져나가지 않는다", (() => {
-  for (let i = 0; i < 400; i += 1) {
-    const verdict = selectPart1Ending(state({
-      stats: {
-        "route.truth_score": (i % 13) - 5,
-        "route.compassion_score": (i % 9) - 3,
-        "route.control_score": (i % 14) - 7,
-        "route.underworld_score": (i % 6) - 3,
-        "route.strain": i % 23,
-        "reputation.record_bureau": i % 6,
-        "reputation.under_market": (i * 3) % 7,
-        "reputation.jamsil_lower": (i * 5) % 9,
-        "reputation.jamsil_upper": (i * 7) % 6,
-        "reputation.munjeong_logistics": (i * 11) % 6,
-        "reputation.pangyo_survivors": (i * 13) % 5,
-      },
-      flags: i % 3 === 0 ? { ch05_kim_ara_alive: true } : {},
-      restCount: i % 5,
-    }));
-    if (!verdict.endingId || !VALID.has(verdict.endingId)) return false;
-    if (!verdict.title || !verdict.summary || verdict.reasons.length < 3) return false;
-  }
-  return true;
-})());
+const staleBundleTrue = state({
+  stats: { "route.truth": "truth", "route.compassion": "rescue", "route.control": "bypass" },
+  flags: { ...COMPLETE_EVIDENCE, part1_evidence_ch02: false, part1_evidence_bundle_complete: true, part1_hidden_evidence_ch05: false, ch05_kim_ara_alive: true },
+});
+check("stale bundle=true보다 CH01~04 원본 증거가 우선(은닉 증거 없음 → fallback 잿빛 탈출)", selectPart1Ending(staleBundleTrue, endingMatrix).endingId === "P1_END_ASHEN_ESCAPE");
 
-// --- and every ending must actually occur across plausible play --------------
+const staleBundleFalse = state({
+  stats: { "route.truth": "truth", "route.compassion": "rescue", "route.control": "bypass" },
+  flags: { ...COMPLETE_EVIDENCE, part1_evidence_bundle_complete: false, part1_hidden_evidence_ch05: true, ch05_kim_ara_alive: true },
+});
+check("stale bundle=false여도 CH01~04 원본 증거가 완성되면 거울의 증언", selectPart1Ending(staleBundleFalse, endingMatrix).endingId === "P1_END_MIRROR_WITNESS");
 
-/**
- * Uniform random stats are not what a run looks like: players commit to a lane
- * and push it. Sweeping lane-by-lane at every intensity, against every level of
- * survival pressure, covers the space a player can actually occupy.
- */
-const seen = new Set<string>();
-for (const id of laneIds) {
-  for (let points = 0; points <= 40; points += 2) {
-    for (const strain of [0, 6, 12, 19]) {
-      const stats: Record<string, number> = { "route.strain": strain };
-      lane(id, points, stats);
-      seen.add(selectPart1Ending(state({
-        stats,
-        flags: points > 10 ? { ch05_kim_ara_alive: true, part1_hidden_evidence_ch05: true } : {},
-        restCount: points % 5,
-      })).endingId);
-    }
-  }
-}
-check(`노선별 강도 전 구간에서 엔딩 5종이 모두 나온다 (${seen.size}종)`, seen.size === 5, [...seen].join(", "));
+const direct = resolvePart1EndingRule(
+  endingMatrix,
+  (condition) => checkConditions([condition], {
+    ...priorityState,
+    flags: { ...priorityState.flags, part1_evidence_bundle_complete: true }
+  })
+);
+check("공용 resolver도 우선 규칙을 반환", direct.rule?.ending_id === "P1_END_MIRROR_WITNESS" && !direct.usedFallback);
+
+const valid = new Set(endingMatrix.map((rule) => rule.ending_id));
+check("대표 상태 전체가 유효한 결말과 충분한 설명을 반환", REACH.every(([, fixture]) => {
+  const verdict = selectPart1Ending(state(fixture), endingMatrix);
+  return valid.has(verdict.endingId) && verdict.reasons.length >= 4;
+}));
 
 console.log(`Part 1 엔딩 테스트: ${passed}건 통과, ${failures.length}건 실패`);
-for (const f of failures) console.log(`  실패 — ${f}`);
+for (const failure of failures) console.log(`  실패 — ${failure}`);
 if (failures.length) process.exitCode = 1;

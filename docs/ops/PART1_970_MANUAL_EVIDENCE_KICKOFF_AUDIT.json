@@ -1,0 +1,77 @@
+{
+  "schema": "donggrol.part1.970_manual_evidence_kickoff_audit.v1",
+  "generated_at": "2026-07-13T19:09:48.479Z",
+  "pass": true,
+  "report_pass": true,
+  "status": "kickoff_ready_real_evidence_pending",
+  "expected_rejected": null,
+  "self_test": null,
+  "public_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "real_goal_achieved": false,
+  "failed": [],
+  "checks": [
+    {
+      "id": "KICKOFF-001",
+      "title": "Kickoff pack is a safe waiting artifact, not proof.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "schema=donggrol.part1.970_manual_evidence_kickoff.v1, proof=false, public=false, app=false, autofill=false"
+    },
+    {
+      "id": "KICKOFF-002",
+      "title": "Score math remains 954 now and projected 979 only after manual floors.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "current=954, projected=979, all=false"
+    },
+    {
+      "id": "KICKOFF-003",
+      "title": "All four remaining manual lanes are present.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "lanes=950-05,950-14,950-17,950-20"
+    },
+    {
+      "id": "KICKOFF-004",
+      "title": "BGM, TTS, and Mobile/Toss export surfaces are all present.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "exports=BGM,MOBILE_TOSS,TTS"
+    },
+    {
+      "id": "KICKOFF-005",
+      "title": "Required validation, apply, import, review, scorecard, and closure commands are listed.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "commands=12/12"
+    },
+    {
+      "id": "KICKOFF-006",
+      "title": "All staged artifacts exist and staging commands passed.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "staged=22, missing=0, stageFailed=0"
+    },
+    {
+      "id": "KICKOFF-007",
+      "title": "HTML is local operator guidance with no network/storage write surface.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "htmlNetwork=false"
+    },
+    {
+      "id": "KICKOFF-008",
+      "title": "Strategy timestamp is current and no-fabrication policy blocks substitutions.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "packStrategy=2026-07-13T19:07:03.331Z, strategy=2026-07-13T19:07:03.331Z"
+    }
+  ],
+  "artifacts": {
+    "source_json": "docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF.json",
+    "source_html": "docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF.html",
+    "json": "docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF_AUDIT.json",
+    "markdown": "docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF_AUDIT.md"
+  }
+}

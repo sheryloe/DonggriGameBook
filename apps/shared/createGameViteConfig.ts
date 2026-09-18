@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
-import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, copyFileSync } from "node:fs";
-import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
+import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, copyFileSync, writeFileSync } from "node:fs";
+import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { defineConfig, type Plugin, type UserConfigExport } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -74,7 +74,7 @@ function createManualChunks(id: string): string | undefined {
 
 function isInside(parent: string, child: string): boolean {
   const rel = relative(parent, child);
-  return Boolean(rel) && !rel.startsWith("..") && !rel.startsWith(sep);
+  return Boolean(rel) && !isAbsolute(rel) && !rel.startsWith("..") && !rel.startsWith(sep);
 }
 
 function mimeType(filePath: string): string {
@@ -200,9 +200,15 @@ function shouldCopyGeneratedImage(
   );
 }
 
-function copyPartPublicAssets(workspaceRoot: string, outDirName: string, partId: PartConfigInput["partId"]): void {
+function copyPartPublicAssets(
+  workspaceRoot: string,
+  outRoot: string,
+  partId: PartConfigInput["partId"],
+  remoteMediaOnly: boolean,
+  sameOriginPages: boolean,
+  publicAssetBaseUrl: string
+): void {
   const publicRoot = resolve(workspaceRoot, "public");
-  const outRoot = resolve(workspaceRoot, `dist/${outDirName}`);
   const partNumber = partId.slice(1);
   const partChapterIds = new Set(chapterIdsForPart(partId).map((chapterId) => chapterId.toUpperCase()));
   const runtimeManifestPath = join(publicRoot, "runtime-content", "runtime-asset-manifest.json");
@@ -230,13 +236,40 @@ function copyPartPublicAssets(workspaceRoot: string, outDirName: string, partId:
     }
   }
 
-  for (const fileName of ["manifest.json", "robots.txt", "_headers", "_redirects"]) {
+  for (const fileName of ["manifest.json", "robots.txt", "_headers", "_redirects", "service-info.html", "third-party-notices.json", "media-rights.json"]) {
     const source = join(publicRoot, fileName);
     if (existsSync(source)) {
       copyFile(source, join(outRoot, fileName));
     }
   }
 
+  if (partId === "P1" && publicAssetBaseUrl) {
+    const headersPath = join(outRoot, "_headers");
+    const origin = new URL(publicAssetBaseUrl).origin;
+    const headers = readFileSync(headersPath, "utf8")
+      .replace("img-src 'self' data:;", `img-src 'self' data: ${origin};`)
+      .replace("media-src 'self' blob:;", `media-src 'self' blob: ${origin};`);
+    writeFileSync(headersPath, headers, "utf8");
+  }
+
+  if (remoteMediaOnly) {
+    copyDir(join(publicRoot, "runtime-content", "part1"), join(outRoot, "runtime-content", "part1"));
+    if (sameOriginPages) {
+      const immutable = JSON.parse(readFileSync(resolve(workspaceRoot, "packages/app-runtime/src/assets/part1ImmutableMediaIndex.json"), "utf8")) as {
+        rows: Array<{ runtime_path: string; object_key: string }>;
+      };
+      for (const row of immutable.rows) {
+        const source = resolve(publicRoot, `.${row.runtime_path}`);
+        const target = resolve(outRoot, row.object_key);
+        if (!isInside(publicRoot, source) || !isInside(outRoot, target) || !existsSync(source)) throw new Error(`part1_immutable_package_source_invalid:${row.runtime_path}`);
+        copyFile(source, target);
+      }
+      console.log(`[part-public-assets] copied ${immutable.rows.length} immutable P1 objectKey media files`);
+    } else {
+      console.log(`[part-public-assets] copied ${partId} scoped runtime content; media remains remote`);
+    }
+    return;
+  }
   copyDir(join(publicRoot, "runtime-content"), join(outRoot, "runtime-content"));
   copyDir(join(publicRoot, "audio"), join(outRoot, "audio"));
   const ttsSource = join(publicRoot, "generated", "audio", "tts", partId);
@@ -277,7 +310,14 @@ function copyPartPublicAssets(workspaceRoot: string, outDirName: string, partId:
   console.log(`[part-public-assets] copied ${partId} assets for part${partNumber}`);
 }
 
-function createPartPublicAssetsPlugin(workspaceRoot: string, input: PartConfigInput): Plugin {
+function createPartPublicAssetsPlugin(
+  workspaceRoot: string,
+  input: PartConfigInput,
+  remoteMediaOnly: boolean,
+  outRoot: string,
+  sameOriginPages: boolean,
+  publicAssetBaseUrl: string,
+): Plugin {
   const publicRoot = resolve(workspaceRoot, "public");
 
   return {
@@ -289,7 +329,7 @@ function createPartPublicAssetsPlugin(workspaceRoot: string, input: PartConfigIn
           urlPath.startsWith("/generated/") ||
           urlPath.startsWith("/runtime-content/") ||
           urlPath.startsWith("/audio/") ||
-          ["/manifest.json", "/robots.txt", "/_headers", "/_redirects"].includes(urlPath);
+          ["/manifest.json", "/robots.txt", "/_headers", "/_redirects", "/service-info.html", "/third-party-notices.json", "/media-rights.json"].includes(urlPath);
 
         if (!shouldServe) {
           next();
@@ -307,38 +347,90 @@ function createPartPublicAssetsPlugin(workspaceRoot: string, input: PartConfigIn
       });
     },
     closeBundle() {
-      copyPartPublicAssets(workspaceRoot, input.outDirName, input.partId);
+      copyPartPublicAssets(workspaceRoot, outRoot, input.partId, remoteMediaOnly, sameOriginPages, publicAssetBaseUrl);
     }
   };
+}
+
+function resolveBuildOutDir(workspaceRoot: string, input: PartConfigInput): string {
+  const defaultOutDir = resolve(workspaceRoot, `dist/${input.outDirName}`);
+  const requested = input.partId === "P1"
+    ? process.env.VITE_PART1_STAGING_OUT_DIR?.trim() ?? ""
+    : "";
+  if (!requested) return defaultOutDir;
+
+  const stagingRoot = resolve(String.raw`F:\DonggriPlatform_Asset\staging\DonggrolGameBook\p1-production-builds`);
+  const candidate = resolve(requested);
+  if (!isInside(stagingRoot, candidate)) {
+    throw new Error("part1_staging_out_dir_outside_approved_boundary");
+  }
+  if (existsSync(candidate)) {
+    throw new Error("part1_staging_out_dir_must_be_fresh");
+  }
+  return candidate;
 }
 
 export function createGameViteConfig(input: PartConfigInput): UserConfigExport {
   const appRoot = fileURLToPath(new URL(".", input.appUrl));
   const workspaceRoot = resolve(appRoot, "../..");
 
-  return defineConfig({
-    root: appRoot,
-    publicDir: false,
-    plugins: [react(), createPartPublicAssetsPlugin(workspaceRoot, input)],
-    define: {
-      "import.meta.env.VITE_PART_ID": JSON.stringify(input.partId),
-      "import.meta.env.VITE_APP_ID": JSON.stringify(input.appId),
-      "import.meta.env.VITE_SAVE_SLOT": JSON.stringify("main")
-    },
-    server: {
-      fs: {
-        allow: [workspaceRoot]
+  return defineConfig(({ command }) => {
+    const publicAssetBaseUrl = process.env.VITE_PUBLIC_ASSET_BASE_URL?.trim() ?? "";
+    const assetDelivery = process.env.VITE_PART1_ASSET_DELIVERY?.trim() ?? "";
+    const sameOriginPages = assetDelivery === "same-origin-pages";
+    const remoteMediaOnly = command === "build" && input.partId === "P1";
+    if (remoteMediaOnly && assetDelivery && !sameOriginPages) {
+      throw new Error("part1_production_build_asset_delivery_mode_invalid");
+    }
+    if (remoteMediaOnly && Boolean(publicAssetBaseUrl) === sameOriginPages) {
+      throw new Error("part1_production_build_requires_exactly_one_asset_delivery_mode");
+    }
+    if (remoteMediaOnly && publicAssetBaseUrl) {
+      let parsedAssetBase: URL;
+      try {
+        parsedAssetBase = new URL(publicAssetBaseUrl);
+      } catch {
+        throw new Error("part1_production_build_requires_valid_asset_base_url");
       }
-    },
-    build: {
-      outDir: resolve(workspaceRoot, `dist/${input.outDirName}`),
-      emptyOutDir: true,
-      chunkSizeWarningLimit: 650,
-      rollupOptions: {
-        output: {
-          manualChunks: createManualChunks
-        }
+      if (
+        parsedAssetBase.protocol !== "https:" ||
+        parsedAssetBase.username ||
+        parsedAssetBase.password ||
+        parsedAssetBase.search ||
+        parsedAssetBase.hash ||
+        parsedAssetBase.pathname !== "/"
+      ) {
+        throw new Error("part1_production_build_requires_safe_https_asset_base_url");
       }
     }
+    const buildOutDir = resolveBuildOutDir(workspaceRoot, input);
+
+    return {
+      root: appRoot,
+      publicDir: false,
+      plugins: [react(), createPartPublicAssetsPlugin(workspaceRoot, input, remoteMediaOnly, buildOutDir, sameOriginPages, publicAssetBaseUrl)],
+      define: {
+        "import.meta.env.VITE_PART_ID": JSON.stringify(input.partId),
+        "import.meta.env.VITE_APP_ID": JSON.stringify(input.appId),
+        "import.meta.env.VITE_SAVE_SLOT": JSON.stringify("main"),
+        "import.meta.env.VITE_PUBLIC_ASSET_BASE_URL": JSON.stringify(publicAssetBaseUrl),
+        "import.meta.env.VITE_PART1_ASSET_DELIVERY": JSON.stringify(assetDelivery)
+      },
+      server: {
+        fs: {
+          allow: [workspaceRoot]
+        }
+      },
+      build: {
+        outDir: buildOutDir,
+        emptyOutDir: true,
+        chunkSizeWarningLimit: 650,
+        rollupOptions: {
+          output: {
+            manualChunks: createManualChunks
+          }
+        }
+      }
+    };
   });
 }

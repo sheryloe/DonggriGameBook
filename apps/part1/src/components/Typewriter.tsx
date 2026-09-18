@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { playTextTick } from "../utils/audio";
 import { prefersReducedMotion } from "../utils/frameFx";
+import { getPlayerSettings, textSpeedMultiplier } from "../utils/playerSettings";
 
 interface TypewriterProps {
   text: string;
@@ -8,6 +9,8 @@ interface TypewriterProps {
   delay?: number;
   onComplete?: () => void;
   className?: string;
+  /** WI-188: when true the full text is shown at once (player skipped the reveal). */
+  instant?: boolean;
 }
 
 export const Typewriter: React.FC<TypewriterProps> = ({
@@ -16,6 +19,7 @@ export const Typewriter: React.FC<TypewriterProps> = ({
   delay = 0,
   onComplete,
   className = "",
+  instant = false,
 }) => {
   const [displayedText, setDisplayedText] = useState("");
   const [isComplete, setIsComplete] = useState(false);
@@ -25,7 +29,8 @@ export const Typewriter: React.FC<TypewriterProps> = ({
     let cancelled = false;
     let completed = false;
     let displayedCount = 0;
-    const charMs = Math.max(1, speed);
+    const settings = getPlayerSettings();
+    const charMs = Math.max(1, speed * textSpeedMultiplier(settings));
     const startAt = performance.now() + Math.max(0, delay);
 
     const complete = () => {
@@ -39,7 +44,7 @@ export const Typewriter: React.FC<TypewriterProps> = ({
     setDisplayedText("");
     setIsComplete(false);
 
-    if (!text || prefersReducedMotion()) {
+    if (!text || instant || settings.textSpeed === "instant" || prefersReducedMotion()) {
       complete();
       return () => {
         cancelled = true;
@@ -62,7 +67,7 @@ export const Typewriter: React.FC<TypewriterProps> = ({
       const nextCount = Math.min(text.length, Math.floor((now - startAt) / charMs) + 1);
       if (nextCount > displayedCount) {
         const nextChar = text.charAt(nextCount - 1);
-        if (nextChar.trim() && nextCount % 3 === 0) {
+        if (nextChar.trim() && nextCount % 6 === 0) {
           playTextTick();
         }
         displayedCount = nextCount;
@@ -89,12 +94,17 @@ export const Typewriter: React.FC<TypewriterProps> = ({
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       if (frameId) window.cancelAnimationFrame(frameId);
     };
-  }, [text, speed, delay, onComplete]);
+  }, [text, speed, delay, onComplete, instant]);
 
   return (
     <span className={`typing-container ${className}`}>
-      {displayedText}
-      {!isComplete && <span className="typing-cursor" />}
+      {/* a11y: screen readers get the whole line at once; the per-frame reveal is visual only (it used to stream
+          a few characters at a time into the scene's live region). */}
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {displayedText}
+        {!isComplete && <span className="typing-cursor" />}
+      </span>
     </span>
   );
 };

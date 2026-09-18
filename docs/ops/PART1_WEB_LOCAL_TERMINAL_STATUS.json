@@ -1,0 +1,87 @@
+{
+  "schema": "donggrol.p1_web_local_terminal_status.v1",
+  "generated_at": "2026-08-14T08:13:27.949Z",
+  "state": "terminal-verified-local-web-technical-candidate",
+  "scope": "P1 Web local candidate; no public hosting or release mutation",
+  "authority": {
+    "head": "20fc51fd680a0346a6c5cc40b71bf12a83f2ce3b",
+    "branch": "main"
+  },
+  "local_web_technical_candidate": true,
+  "release_complete": false,
+  "release_go_allowed": false,
+  "gates": {
+    "content_guard": "pass",
+    "browser": "pass",
+    "typecheck": "pass",
+    "visual_payload": "pass",
+    "production": "pass",
+    "p2_p4_invariance": "pass"
+  },
+  "evidence": {
+    "t009_browser_captures": 7,
+    "browser_scenarios": [
+      "desktop-1440x900",
+      "mobile-390x844-reduced-motion",
+      "landscape-844x390"
+    ],
+    "data_fallback": false,
+    "long_routes": 3,
+    "local_url": "http://127.0.0.1:5181/",
+    "local_http_status": 200,
+    "dist": {
+      "files": 22,
+      "bytes": 6899669,
+      "media_binaries": 0,
+      "ceiling_bytes": 62914560,
+      "index_sha256": "47a7785a63a7fca7c4833c3735cc828a18ea01a64595d76a92fa813b921f3403"
+    },
+    "immutable_payload": {
+      "files": 125,
+      "bytes": 44537035,
+      "closure_sha256": "f284197203d5ebdd7578e154f36c83a2aa5ef8ebad42ec26a74ed7894efa4e01",
+      "player_visible_files": 85,
+      "portraits": 20,
+      "busts": 10
+    },
+    "p2_p4_invariance": {
+      "pass": true,
+      "files": 15,
+      "bytes": 1402915,
+      "sha256": "471f8fc2040cb14633bbab7272142c369b48cd5ec1c6cd845e9097a4e0a6b45d",
+      "mismatches": 0
+    }
+  },
+  "external_gates": [
+    {
+      "id": "TTS-EMOTIVE-ACCEPTANCE",
+      "status": "satisfied_local",
+      "owner": "20260814-donggrolgamebook-p1-emotive-local-tts-v1",
+      "condition": "medium.v003 approved, exact runtime promotion and local integrity verification complete"
+    },
+    {
+      "id": "CLOUDFLARE-PUBLIC-HOSTING",
+      "status": "pending_external",
+      "owner": "separate Cloudflare task",
+      "condition": "R2 staging, custom domain, exact origin/CORS/cache, and deploy approval"
+    },
+    {
+      "id": "WEB-DEPLOYED-REAL-DEVICE",
+      "status": "pending_external",
+      "owner": "Web release task",
+      "condition": "public URL and real desktop/mobile Web verification"
+    },
+    {
+      "id": "FLOW-VIDEO",
+      "status": "deferred",
+      "owner": "user Flow intake",
+      "condition": "optional approved exact video manifest; current null slots remain valid"
+    },
+    {
+      "id": "TOSS-INAPP",
+      "status": "deferred",
+      "owner": "later Toss task",
+      "condition": "begin after deployed Web stabilizes"
+    }
+  ]
+}

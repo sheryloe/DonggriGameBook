@@ -1,0 +1,284 @@
+{
+  "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
+  "frozen_at_utc": "2026-08-17T11:08:57.776Z",
+  "approval": "AUTH-P1-LOCAL-CONTINUE-TO-STEP-END-20260831",
+  "status": "post-step09-combat-resource-refreshed",
+  "source_files": [
+    {
+      "relative": "private/content/data/chapters/ch01.json",
+      "bytes": 276081,
+      "sha256": "22fdece5e2da50c2e92e9b94a3427f636affc30c2d0b5ec00e6ce376411c37b1"
+    },
+    {
+      "relative": "private/content/data/chapters/ch02.json",
+      "bytes": 254659,
+      "sha256": "f2221046d15cde76c3b754d33b906fd216e0cede19faeb945a0d095e76876f62"
+    },
+    {
+      "relative": "private/content/data/chapters/ch03.json",
+      "bytes": 245575,
+      "sha256": "f819e41c6674b9159f0d3b3e72b4fd09eee4ca75af40373083453e6a99496d98"
+    },
+    {
+      "relative": "private/content/data/chapters/ch04.json",
+      "bytes": 240688,
+      "sha256": "7f6acf9958c2cc3b395f91e24774e28349191ba9216d1a6d21290e199898ac73"
+    },
+    {
+      "relative": "private/content/data/chapters/ch05.json",
+      "bytes": 265397,
+      "sha256": "907d3904d6c77b77bce90335f94cb9880b1549cc22fef4c3bc022f69c5313307"
+    },
+    {
+      "relative": "apps/part1/src/engine/eventRunner.ts",
+      "bytes": 29278,
+      "sha256": "5823ab3e7a4bf93e01ac6bb34b855bd6e24ae36b7848d90c2b64bb8cd91cc7eb"
+    },
+    {
+      "relative": "apps/part1/src/engine/conditions.ts",
+      "bytes": 7024,
+      "sha256": "6c73d256ba5a91b8a1b3744193cbd61b8bd6a3f1422fbd243d1e8c606de0a48d"
+    },
+    {
+      "relative": "packages/app-runtime/src/content/part1EndingResolver.ts",
+      "bytes": 1210,
+      "sha256": "233fc9b4c5a6b089cca854b5afce9223dc76a86282a10d0817ee925fa420698c"
+    },
+    {
+      "relative": "apps/part1/src/utils/questState.ts",
+      "bytes": 4295,
+      "sha256": "3a880f36efd6550ee1a1280ede1fa11d4df183861b5b7f4dc616154b967b644a"
+    },
+    {
+      "relative": "apps/part1/src/utils/itemSemantics.ts",
+      "bytes": 8689,
+      "sha256": "1461705c0cdb455178d945e7c4b4c1558932f94b53c8187dfc3f7a64eb1f618c"
+    },
+    {
+      "relative": "apps/part1/src/utils/survival.ts",
+      "bytes": 14548,
+      "sha256": "536672b715010f25b4ea753656953a5a0a4bfceceb3c71f20f40d038739b0ded"
+    },
+    {
+      "relative": "apps/part1/src/store/gameStore.ts",
+      "bytes": 34749,
+      "sha256": "b109c661e82fbb569dc3123a850c9df8cc2529ae773a32e78d0d8c1d45c03fa5"
+    }
+  ],
+  "source_fingerprint_sha256": "240ab6c498874879835a11cc426ffa5cb86734bff86cbf5430e071e1150eee7c",
+  "selector_projection": [
+    {
+      "ending_id": "P1_END_MIRROR_WITNESS",
+      "priority": 100,
+      "conditions": [
+        "route.truth=truth",
+        "route.compassion=rescue",
+        "route.control=bypass",
+        "flag:part1_evidence_bundle_complete",
+        "flag:part1_hidden_evidence_ch05",
+        "flag:ch05_kim_ara_alive"
+      ]
+    },
+    {
+      "ending_id": "P1_END_SIGNAL_KEEPERS",
+      "priority": 80,
+      "conditions": [
+        "route.truth=truth",
+        "route.compassion=rescue",
+        "route.control=lock",
+        "flag:ch05_kim_ara_alive",
+        "route.strain<=6"
+      ]
+    },
+    {
+      "ending_id": "P1_END_SMUGGLER_TIDE",
+      "priority": 70,
+      "conditions": [
+        "route.underworld=forge",
+        "route.control=bypass"
+      ]
+    },
+    {
+      "ending_id": "P1_END_CONTROLLED_PASSAGE",
+      "priority": 60,
+      "conditions": [
+        "route.control=lock",
+        "flag:ch05_data_first",
+        "route.truth=silence"
+      ]
+    },
+    {
+      "ending_id": "P1_END_ASHEN_ESCAPE",
+      "priority": 110,
+      "conditions": [
+        "route.strain>=7|!flag:ch05_kim_ara_alive|!flag:part1_evidence_bundle_complete"
+      ]
+    }
+  ],
+  "selector_projection_sha256": "195fe5b3a8f11271a973bf261e331d8c944c5259409a7bbf0c4ef6338b045c06",
+  "canonicalization": {
+    "rules": [
+      "A semantic path is one unique terminal determinant signature over the nine declared axes after progress normalization.",
+      "Outcome continue buttons, screen transitions, hydrate, no-op choices, optional-event visit order, repeated identical effects, and stat values inside the same ending threshold bucket are removed.",
+      "Terminal failure, death, and deadline-loss signatures are excluded from the ending denominator and belong to D-17.",
+      "Each binary or categorical domain value is counted exactly once; no post-result weighting or threshold edit is allowed."
+    ],
+    "rules_sha256": "f1381c2ffdc6a5ccfe3d377bb61b81e6afa05f73283ff687d360cdbaf7f25995",
+    "axes": [
+      {
+        "key": "route.truth",
+        "domain": [
+          "truth",
+          "silence"
+        ]
+      },
+      {
+        "key": "route.compassion",
+        "domain": [
+          "rescue",
+          "pragmatic"
+        ]
+      },
+      {
+        "key": "route.control",
+        "domain": [
+          "lock",
+          "bypass"
+        ]
+      },
+      {
+        "key": "route.underworld",
+        "domain": [
+          "clean",
+          "forge"
+        ]
+      },
+      {
+        "key": "part1_evidence_bundle_complete",
+        "domain": [
+          false,
+          true
+        ]
+      },
+      {
+        "key": "part1_hidden_evidence_ch05",
+        "domain": [
+          false,
+          true
+        ]
+      },
+      {
+        "key": "ch05_kim_ara_alive",
+        "domain": [
+          false,
+          true
+        ]
+      },
+      {
+        "key": "ch05_data_first",
+        "domain": [
+          false,
+          true
+        ]
+      },
+      {
+        "key": "route.strain_bucket",
+        "domain": [
+          "lt7",
+          "gte7"
+        ]
+      }
+    ]
+  },
+  "eligible_terminal_definition": "CH05 RESULT determinant signatures only; terminal failures/deaths/deadline-loss excluded to D-17",
+  "collapse_priority": [
+    {
+      "ending_id": "P1_END_ASHEN_ESCAPE",
+      "priority": 110
+    },
+    {
+      "ending_id": "P1_END_MIRROR_WITNESS",
+      "priority": 100
+    },
+    {
+      "ending_id": "P1_END_SIGNAL_KEEPERS",
+      "priority": 80
+    },
+    {
+      "ending_id": "P1_END_SMUGGLER_TIDE",
+      "priority": 70
+    },
+    {
+      "ending_id": "P1_END_CONTROLLED_PASSAGE",
+      "priority": 60
+    },
+    {
+      "ending_id": "P1_END_ASHEN_ESCAPE",
+      "priority": "fallback"
+    }
+  ],
+  "overlap_resolution": [
+    {
+      "left": "P1_END_MIRROR_WITNESS",
+      "right": "P1_END_SMUGGLER_TIDE",
+      "winner": "P1_END_MIRROR_WITNESS",
+      "reason": "priority 100 > 70 when forge and bypass overlap"
+    },
+    {
+      "left": "P1_END_ASHEN_ESCAPE",
+      "right": "all",
+      "winner": "P1_END_ASHEN_ESCAPE",
+      "reason": "priority 110 forced collapse"
+    }
+  ],
+  "calibration": {
+    "implementation": "independent matrix-locked nine-axis enumerator",
+    "population": 512,
+    "counts": {
+      "P1_END_MIRROR_WITNESS": 4,
+      "P1_END_SIGNAL_KEEPERS": 8,
+      "P1_END_SMUGGLER_TIDE": 14,
+      "P1_END_CONTROLLED_PASSAGE": 8,
+      "P1_END_ASHEN_ESCAPE": 478
+    },
+    "shares_basis_points": {
+      "P1_END_MIRROR_WITNESS": 78,
+      "P1_END_SIGNAL_KEEPERS": 156,
+      "P1_END_SMUGGLER_TIDE": 273,
+      "P1_END_CONTROLLED_PASSAGE": 156,
+      "P1_END_ASHEN_ESCAPE": 9336
+    }
+  },
+  "intended_distribution_ranges_basis_points": {
+    "P1_END_MIRROR_WITNESS": {
+      "min_basis_points": 50,
+      "max_basis_points": 110
+    },
+    "P1_END_SIGNAL_KEEPERS": {
+      "min_basis_points": 120,
+      "max_basis_points": 200
+    },
+    "P1_END_SMUGGLER_TIDE": {
+      "min_basis_points": 220,
+      "max_basis_points": 330
+    },
+    "P1_END_CONTROLLED_PASSAGE": {
+      "min_basis_points": 120,
+      "max_basis_points": 200
+    },
+    "P1_END_ASHEN_ESCAPE": {
+      "min_basis_points": 9200,
+      "max_basis_points": 9450
+    }
+  },
+  "range_checks": {
+    "all_five_nonzero_in_calibration": true,
+    "minimum_sum": 9710,
+    "maximum_sum": 10290,
+    "covers_10000": true
+  },
+  "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
+  "refresh_reason": "Approved STEP-09 combat resource integration changed save equipment state and runtime combat wiring; determinant axes, selector, ranges, ending policy, and semantic population are unchanged.",
+  "supersedes_authority_sha256": "490ff18ccc2c2b664868114ecf87b14022404852cb0d84102493daf3e18c462f",
+  "authority_sha256": "75fdbf23a6961e5d7a04a2556e9c217b03376d6bfbb393df9a94ba448b8466c7"
+}

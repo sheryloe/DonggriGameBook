@@ -2,44 +2,76 @@ import React from "react";
 import { useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
 import { chapterLabel } from "../utils/koreanLabels";
-import { describeDeadline, getDeadlineUrgency, getItemUseEffect, isRestEligibleNode } from "../utils/survival";
+import { describeDeadline, getActiveDeadlines, getItemUseEffect, isRestEligibleNode } from "../utils/survival";
+import { itemUseHelpsNow } from "../utils/itemUseAvailability";
+import { getSafehouseRestAvailability } from "../utils/safehouseRest";
 
 function clampPercent(value: number, max: number): number {
   if (!max) return 0;
   return Math.max(0, Math.min(100, (value / max) * 100));
 }
 
+const DANGER_ACKED = new Set<string>();
+
 export const HUD: React.FC = () => {
   const store = useGameStore();
   const { stats, currentChapterId, currentNodeId, currentScreenId, day, timeBlock, elapsedHours, inventory, toggleInventory, toggleStats } = store;
 
+  const [, setDangerAck] = React.useState(0);
   if (currentScreenId === "PROLOGUE" || currentScreenId === "BATTLE" || currentScreenId === "RESULT" || currentScreenId === "BRIEFING" || currentScreenId === "FAILURE") return null;
 
   const chapter = contentLoader.getChapter(currentChapterId ?? "");
   const node = chapter?.nodes.find((entry) => entry.node_id === currentNodeId);
-  const deadline = getDeadlineUrgency(store);
+  // Only this chapter's clocks: getDeadlineUrgency has no chapter filter, the map's node warnings do.
+  const deadline = getActiveDeadlines(store, currentChapterId).find((row) => row.hoursLeft <= 6)?.deadline ?? null;
+  const nearestDeadline = deadline ? null : getActiveDeadlines(store, currentChapterId)[0] ?? null;
   const injury = Number(stats.injury ?? 0);
   const maxInjury = Number(stats.maxInjury ?? 100);
   const infection = Number(stats.infection ?? stats.contamination ?? 0);
   const maxInfection = Number(stats.maxInfection ?? 100);
   const noise = Number(stats.noise ?? 0);
+  const stamina = Number(stats.stamina ?? 0);
+  const maxStamina = Number(stats.maxStamina ?? 100);
   const isHighInjury = injury > 70;
   const isHighNoise = noise > 70;
   const isHighInfection = infection > 70;
-  const canRest = isRestEligibleNode(currentChapterId, node);
-  const canHeal = inventory.some((item) => Boolean(getItemUseEffect(contentLoader.getItem(item.item_id))));
+  // Gamer review 51: rest/heal chips only matter where the player can act on them (map, safehouse); events keep the bar to vitals + clock.
+  const showActionChips = currentScreenId === "CHAPTER_MAP" || currentScreenId === "SAFEHOUSE";
+  const canRest = showActionChips && isRestEligibleNode(currentChapterId, node)
+    && getSafehouseRestAvailability("short", useGameStore.getState(), (itemId) => contentLoader.getItem(itemId)).allowed;
+  // Gamer review 61: only offer 치료 while something in the bag can still change a number — otherwise the chip leads to a dead button.
+  const canHeal = showActionChips && inventory.some((item) => {
+    const effect = getItemUseEffect(contentLoader.getItem(item.item_id));
+    return Boolean(effect) && itemUseHelpsNow(stats, effect!, true);
+  });
   const showNoise = noise > 0 || isHighNoise;
   const showInfection = infection > 0 || isHighInfection;
+  // Gamer review 51/36: stamina is spent by encounter actions and bought back by rest, so it belongs next to the other vitals.
+  const showStamina = stamina < maxStamina;
+  const isLowStamina = stamina <= Math.max(10, maxStamina * 0.25);
+
+  // Gamer review 10: the first death came without a word about how close it was. The first time 부상 or 감염 위험 crosses
+  // 70% in this session, one plain line says what 100% means and how to bring it down; it stays until acknowledged.
+  const dangerAxis = injury >= 70 && !DANGER_ACKED.has("injury") ? "injury" : infection >= 70 && !DANGER_ACKED.has("infection") ? "infection" : null;
+  const dangerNotice = dangerAxis ? (
+    <div className="hud-danger-notice tactical-frame" role="alert" data-hud-danger={dangerAxis}>
+      <span>{dangerAxis === "injury"
+        ? `부상 ${injury}% — 100%가 되면 이 기록이 끝납니다. 은신처 휴식(응급 처치)이나 보관함의 의료품으로 낮추세요.`
+        : `감염 위험 ${infection}% — 100%가 되면 감염으로 기록이 끝납니다. 오염 구간을 피하고 소독·의료품이나 휴식으로 낮추세요.`}</span>
+      <button type="button" onClick={() => { DANGER_ACKED.add(dangerAxis); setDangerAck((value) => value + 1); }}>확인</button>
+    </div>
+  ) : null;
 
   return (
+    <>
     <header className={`hud-container ${isHighInjury || isHighInfection ? "warning-pulse" : ""}`} style={{ zIndex: 1000 }}>
       <div className="hud-status-group" style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
         <button className="hud-stat-card tactical-frame" type="button" onClick={toggleStats} style={{ border: "none", background: "rgba(255,255,255,0.02)", width: "170px", padding: "12px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "6px" }}>
-            <span className="hud-stat-label" style={{ fontSize: "0.65rem", fontFamily: "var(--mono-family)", fontWeight: "bold" }}>부상 누적</span>
-            <span style={{ fontSize: "0.7rem", fontWeight: 900, color: isHighInjury ? "var(--primary-color)" : "inherit" }}>{injury}%</span>
+            <span className="hud-stat-label" title="조우 실패와 강행으로 쌓입니다. 100%면 기록이 끝나고, 60%가 넘으면 조우가 더 위험해집니다.">부상 누적</span>
+            <span className="hud-stat-value" style={{ color: isHighInjury ? "var(--primary-color)" : "inherit" }}>{injury}%</span>
           </div>
-          <span className="stat-bar-container" style={{ height: "4px", background: "rgba(255,255,255,0.05)" }}>
+          <span className="stat-bar-container" role="progressbar" aria-label="부상 누적" aria-valuemin={0} aria-valuemax={maxInjury} aria-valuenow={injury} style={{ height: "4px", background: "rgba(255,255,255,0.05)" }}>
             <span className="stat-bar-fill" style={{ width: `${clampPercent(injury, maxInjury)}%`, background: isHighInjury ? "var(--primary-color)" : "var(--gold-color)", boxShadow: isHighInjury ? "0 0 10px var(--primary-color)" : "none" }} />
           </span>
         </button>
@@ -47,34 +79,43 @@ export const HUD: React.FC = () => {
         <div className="hud-mini-stats" style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
           {showNoise ? (
             <div className={`tactical-frame ${isHighNoise ? "flicker-anim" : ""}`} style={{ padding: "10px 14px", background: "rgba(255,255,255,0.02)", border: "none", minWidth: "76px", textAlign: "center", color: isHighNoise ? "var(--primary-color)" : "inherit" }}>
-              <div style={{ fontSize: "0.6rem", opacity: 0.6, fontFamily: "var(--mono-family)", marginBottom: "4px" }}>소음도</div>
-              <div style={{ fontSize: "0.9rem", fontWeight: 900 }}>{noise}</div>
+              <div className="hud-mini-label" title="소음이 높을수록 조우에서 안전한 행동의 성공률이 내려가고 감염체가 먼저 알아챕니다. 상한 200.">소음</div>
+              <div className="hud-mini-value">{noise}</div>
             </div>
           ) : null}
           {showInfection ? (
             <div className={`tactical-frame ${isHighInfection ? "flicker-anim" : ""}`} style={{ padding: "10px 14px", background: "rgba(255,255,255,0.02)", border: "none", minWidth: "76px", textAlign: "center", color: isHighInfection ? "var(--primary-color)" : "inherit" }}>
-              <div style={{ fontSize: "0.6rem", opacity: 0.6, fontFamily: "var(--mono-family)", marginBottom: "4px" }}>감염 위험</div>
-              <div style={{ fontSize: "0.9rem", fontWeight: 900 }}>{Math.round(clampPercent(infection, maxInfection))}</div>
+              <div className="hud-mini-label" title="이동·전투의 오염이 쌓여 오릅니다. 100%면 기록이 끝납니다. 은신처 응급 처치와 해독 물자로 내립니다.">감염 위험</div>
+              <div className="hud-mini-value">{Math.round(clampPercent(infection, maxInfection))}</div>
+            </div>
+          ) : null}
+          {showStamina ? (
+            <div className={`tactical-frame ${stamina <= 0 ? "flicker-anim" : ""}`} data-hud-stamina={stamina <= 0 ? "exhausted" : isLowStamina ? "low" : "ok"} style={{ padding: "10px 14px", background: "rgba(255,255,255,0.02)", border: "none", minWidth: "76px", textAlign: "center" }}>
+              <div className="hud-mini-label" title="교전에서 대응을 고를 때 쓰고, 은신처 휴식으로 회복합니다. 0이면 탈진 — 성공률이 내려갑니다.">기력</div>
+              <div className="hud-mini-value" style={{ color: isLowStamina ? "var(--primary-color)" : "inherit" }}>{Math.floor(stamina)}</div>
             </div>
           ) : null}
           <div className="tactical-frame" style={{ padding: "10px 14px", background: "rgba(156,207,214,0.06)", border: "none", minWidth: "112px", textAlign: "center" }}>
-            <div style={{ fontSize: "0.6rem", opacity: 0.6, fontFamily: "var(--mono-family)", marginBottom: "4px" }}>시간</div>
-            <div style={{ fontSize: "0.82rem", fontWeight: 900 }}>Day {day} · {timeBlock}</div>
+            <div className="hud-mini-label" title="이동·선택 1~4시간, 휴식 2~10시간이 흐릅니다. 기한은 이 시계로 셉니다.">시간</div>
+            <div className="hud-mini-value hud-time-value">Day {day} · {timeBlock}</div>
           </div>
         </div>
       </div>
 
       <div className="hud-actions" style={{ display: "flex", gap: "10px", marginLeft: "auto", marginRight: "16px", flexWrap: "wrap", alignItems: "center" }}>
         {deadline ? <span className="status-chip tactical-frame flicker-anim" style={{ background: "rgba(227,75,75,0.14)", color: "#ffb0a8", border: "none" }}>{describeDeadline(deadline, elapsedHours, store.chapterEnteredAt)}</span> : null}
+        {nearestDeadline ? <span className="status-chip tactical-frame" data-hud-deadline="calm" title={nearestDeadline.deadline.label} style={{ background: "rgba(219,176,92,0.12)", color: "var(--gold-color)", border: "none" }}>기한 {nearestDeadline.hoursLeft}시간 · {nearestDeadline.deadline.label}</span> : null}
         {canRest ? <span className="status-chip tactical-frame" style={{ background: "rgba(156,207,214,0.12)", border: "none" }}>휴식 가능</span> : null}
         {canHeal ? <span className="status-chip tactical-frame" style={{ background: "rgba(232,198,107,0.12)", border: "none" }}>치료 가능</span> : null}
-        <button className="hud-btn tactical-frame" type="button" onClick={toggleInventory} style={{ border: "none", background: "rgba(156, 207, 214, 0.1)", fontFamily: "var(--heading-font)", fontSize: "0.85rem", padding: "10px 18px" }}>보관함</button>
-        <button className="hud-btn tactical-frame" type="button" onClick={toggleStats} style={{ border: "none", background: "rgba(255, 255, 255, 0.05)", fontFamily: "var(--heading-font)", fontSize: "0.85rem", padding: "10px 18px" }}>내 정보</button>
+        <button className="hud-btn tactical-frame" type="button" onClick={toggleInventory} style={{ border: "none", background: "rgba(156, 207, 214, 0.1)", padding: "10px 18px" }}>보관함</button>
+        <button className="hud-btn tactical-frame" type="button" onClick={toggleStats} style={{ border: "none", background: "rgba(255, 255, 255, 0.05)", padding: "10px 18px" }}>내 정보</button>
       </div>
 
-      <div className="hud-chapter tactical-frame" data-text={chapterLabel(currentChapterId)} style={{ border: "none", background: "rgba(156, 207, 214, 0.15)", color: "var(--accent-color)", fontFamily: "var(--heading-font)", padding: "10px 18px", fontSize: "0.9rem" }}>
+      <div className="hud-chapter tactical-frame" data-text={chapterLabel(currentChapterId)} style={{ border: "none", background: "rgba(156, 207, 214, 0.15)", color: "var(--accent-color)", padding: "10px 18px" }}>
         {chapterLabel(currentChapterId)}
       </div>
     </header>
+    {dangerNotice}
+    </>
   );
 };

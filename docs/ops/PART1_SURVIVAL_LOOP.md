@@ -15,7 +15,7 @@
 
 ## Persona Reference Boundary
 - External reference root:
-  `E:\BloggerGent\datasets\hf\nvidia\Nemotron-Personas-Korea\2026-04-20-v1.0`
+  `F:\DonggriPlatform_Asset\datasets\BloggerGent\hf\nvidia\Nemotron-Personas-Korea\2026-04-20-v1.0`
 - Allowed reference:
   `packs/manifest.json` and active pack `sanitized_profiles` only
 - Not allowed:

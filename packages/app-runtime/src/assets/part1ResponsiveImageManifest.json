@@ -1,0 +1,412 @@
+{
+  "schema": "donggrol.p1_responsive_image_manifest.v1",
+  "quality": 78,
+  "resize_policy": "width-no-upscale",
+  "sources": 13,
+  "candidates": 39,
+  "rows": [
+    {
+      "source_runtime_path": "/generated/images/boss_p1_ch01_editing_room_infected.jpg",
+      "source_width": 1024,
+      "source_height": 1024,
+      "candidates": [
+        {
+          "runtime_path": "/generated/images/boss_p1_ch01_editing_room_infected-480w.webp",
+          "requested_width": 480,
+          "width": 480,
+          "height": 480,
+          "bytes": 27024,
+          "sha256": "a946b5fe511e0371be57c00187d9bb39137a9bd28b26abe4a70fefb82cb1e88f"
+        },
+        {
+          "runtime_path": "/generated/images/boss_p1_ch01_editing_room_infected-768w.webp",
+          "requested_width": 768,
+          "width": 768,
+          "height": 768,
+          "bytes": 58264,
+          "sha256": "57e65e6771a4f169873cc05d917e91f24dbdac2c917b894f607df0e877964bde"
+        },
+        {
+          "runtime_path": "/generated/images/boss_p1_ch01_editing_room_infected-1280w.webp",
+          "requested_width": 1280,
+          "width": 1024,
+          "height": 1024,
+          "bytes": 89136,
+          "sha256": "7c4e1e63cac1125333182a6862b8271cd810f0474cb3629484cb308051a2cf2f"
+        }
+      ]
+    },
+    {
+      "source_runtime_path": "/generated/images/p1_ch01_abandoned_broadcast_lobby.jpg",
+      "source_width": 1280,
+      "source_height": 720,
+      "candidates": [
+        {
+          "runtime_path": "/generated/images/p1_ch01_abandoned_broadcast_lobby-480w.webp",
+          "requested_width": 480,
+          "width": 480,
+          "height": 270,
+          "bytes": 23808,
+          "sha256": "04b6eb38b9e3b446a9e4da0d1f9fe735a58498fe7001a3298fac65bfa97d7d42"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch01_abandoned_broadcast_lobby-768w.webp",
+          "requested_width": 768,
+          "width": 768,
+          "height": 432,
+          "bytes": 54742,
+          "sha256": "4fcefc35d732198458b1ac7ec51fc5860d2722c833b20b1c05d80d632866e32e"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch01_abandoned_broadcast_lobby-1280w.webp",
+          "requested_width": 1280,
+          "width": 1280,
+          "height": 720,
+          "bytes": 111248,
+          "sha256": "1a12cd41e1386f95523c8e37594d19b122c8df76ceeb6b55cc3258a7bfd18e78"
+        }
+      ]
+    },
+    {
+      "source_runtime_path": "/generated/images/p1_ch01_archive_stacks_deep.jpg",
+      "source_width": 1280,
+      "source_height": 853,
+      "candidates": [
+        {
+          "runtime_path": "/generated/images/p1_ch01_archive_stacks_deep-480w.webp",
+          "requested_width": 480,
+          "width": 480,
+          "height": 320,
+          "bytes": 15370,
+          "sha256": "3ccf033347d9a5b09c2e3f0353aef2349e79d176c0821ca3def0bf690b8988be"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch01_archive_stacks_deep-768w.webp",
+          "requested_width": 768,
+          "width": 768,
+          "height": 512,
+          "bytes": 35852,
+          "sha256": "6e39bd6048b24146e086b9c80d999901f1ed27b417108d26de9c555dfeaaad47"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch01_archive_stacks_deep-1280w.webp",
+          "requested_width": 1280,
+          "width": 1280,
+          "height": 853,
+          "bytes": 84346,
+          "sha256": "86be3d5ed333bb0ddf98864273700aa800a6bdeb594b290258629562ac193d63"
+        }
+      ]
+    },
+    {
+      "source_runtime_path": "/generated/images/p1_ch01_flooded_archive_room.jpg",
+      "source_width": 1280,
+      "source_height": 720,
+      "candidates": [
+        {
+          "runtime_path": "/generated/images/p1_ch01_flooded_archive_room-480w.webp",
+          "requested_width": 480,
+          "width": 480,
+          "height": 270,
+          "bytes": 19208,
+          "sha256": "2858eecb02b04982db6a6bf2ae8d1161682ee4de7ad0f23e88ec7ab0e8c9f363"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch01_flooded_archive_room-768w.webp",
+          "requested_width": 768,
+          "width": 768,
+          "height": 432,
+          "bytes": 41162,
+          "sha256": "b6676939a41576a877a340e84b75d26648481d871e56d9d008fd6788464c317d"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch01_flooded_archive_room-1280w.webp",
+          "requested_width": 1280,
+          "width": 1280,
+          "height": 720,
+          "bytes": 84336,
+          "sha256": "49e3cc05935bae518dd853924a2ea7283144d54344d6d46a599832ae7bb744df"
+        }
+      ]
+    },
+    {
+      "source_runtime_path": "/generated/images/p1_ch01_rooftop_transmitter.jpg",
+      "source_width": 1280,
+      "source_height": 720,
+      "candidates": [
+        {
+          "runtime_path": "/generated/images/p1_ch01_rooftop_transmitter-480w.webp",
+          "requested_width": 480,
+          "width": 480,
+          "height": 270,
+          "bytes": 24156,
+          "sha256": "16749ce8af140d5838bd381d70376c2f9312eea31d8bf26350e87c18533aff95"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch01_rooftop_transmitter-768w.webp",
+          "requested_width": 768,
+          "width": 768,
+          "height": 432,
+          "bytes": 55944,
+          "sha256": "24ea9854123c2d1b65bc988b21d435ad0dcf30b6055ade68941775ad98c21f63"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch01_rooftop_transmitter-1280w.webp",
+          "requested_width": 1280,
+          "width": 1280,
+          "height": 720,
+          "bytes": 116470,
+          "sha256": "36ba769aca4501700f50f7bb2f5f0ed56c858ba01a2f25df320ba1124fc5a76c"
+        }
+      ]
+    },
+    {
+      "source_runtime_path": "/generated/images/p1_ch01_yellow_radio_record_warning.jpg",
+      "source_width": 1280,
+      "source_height": 720,
+      "candidates": [
+        {
+          "runtime_path": "/generated/images/p1_ch01_yellow_radio_record_warning-480w.webp",
+          "requested_width": 480,
+          "width": 480,
+          "height": 270,
+          "bytes": 21386,
+          "sha256": "39e293168b1563dee9cf56722077374e25b12a7870b90ff2f4bb58d6368230de"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch01_yellow_radio_record_warning-768w.webp",
+          "requested_width": 768,
+          "width": 768,
+          "height": 432,
+          "bytes": 49308,
+          "sha256": "7b395e256c6fa62a10e561a6c63acae17d8f7843c99d41938bd6fbe81d5d9250"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch01_yellow_radio_record_warning-1280w.webp",
+          "requested_width": 1280,
+          "width": 1280,
+          "height": 720,
+          "bytes": 109012,
+          "sha256": "2372de70f2f6734fa360e512366c8fad1217bcd1b3bf6701efad5d40fc364af1"
+        }
+      ]
+    },
+    {
+      "source_runtime_path": "/generated/images/p1_ch02_market_backlane.jpg",
+      "source_width": 1280,
+      "source_height": 853,
+      "candidates": [
+        {
+          "runtime_path": "/generated/images/p1_ch02_market_backlane-480w.webp",
+          "requested_width": 480,
+          "width": 480,
+          "height": 320,
+          "bytes": 19136,
+          "sha256": "7031ca8478ce5b88fabf820c69953785c1f90de77db77e358f3856dfa3075089"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch02_market_backlane-768w.webp",
+          "requested_width": 768,
+          "width": 768,
+          "height": 512,
+          "bytes": 42374,
+          "sha256": "84ead6e83dd403a20d69c39f71f633fcedf299abebc799dbe73800cc0490b31d"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch02_market_backlane-1280w.webp",
+          "requested_width": 1280,
+          "width": 1280,
+          "height": 853,
+          "bytes": 92036,
+          "sha256": "7fad3280b28645f1398c093001d477ac0dc8fb4e0db1865fc8b2e4be5e8b5164"
+        }
+      ]
+    },
+    {
+      "source_runtime_path": "/generated/images/p1_ch03_atrium_upper_gallery.jpg",
+      "source_width": 1280,
+      "source_height": 853,
+      "candidates": [
+        {
+          "runtime_path": "/generated/images/p1_ch03_atrium_upper_gallery-480w.webp",
+          "requested_width": 480,
+          "width": 480,
+          "height": 320,
+          "bytes": 22098,
+          "sha256": "03b80d0c288be958f37808500ce469af06c6aa7c92ea36279b89ef60999f4b3d"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch03_atrium_upper_gallery-768w.webp",
+          "requested_width": 768,
+          "width": 768,
+          "height": 512,
+          "bytes": 47246,
+          "sha256": "05dd91e23f96d0e3549af0990d61f3cac3bb9ff1e3f7596f1bec11a83856b541"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch03_atrium_upper_gallery-1280w.webp",
+          "requested_width": 1280,
+          "width": 1280,
+          "height": 853,
+          "bytes": 103106,
+          "sha256": "37d47e53cce59583952208eff752d6db6788c5a5a0850f11ab48cfa6b30cdadf"
+        }
+      ]
+    },
+    {
+      "source_runtime_path": "/generated/images/p1_ch04_sorting_junction.jpg",
+      "source_width": 1280,
+      "source_height": 853,
+      "candidates": [
+        {
+          "runtime_path": "/generated/images/p1_ch04_sorting_junction-480w.webp",
+          "requested_width": 480,
+          "width": 480,
+          "height": 320,
+          "bytes": 17894,
+          "sha256": "5b2da41233b6b51ae3bb6865bf6ed900fe9e165df81700309905585e50445a79"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch04_sorting_junction-768w.webp",
+          "requested_width": 768,
+          "width": 768,
+          "height": 512,
+          "bytes": 42522,
+          "sha256": "fde578aa644c80214d2ae33ee5a7afafe3f563e2b104bf7f2ca35d1bcd05b5bb"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch04_sorting_junction-1280w.webp",
+          "requested_width": 1280,
+          "width": 1280,
+          "height": 853,
+          "bytes": 96580,
+          "sha256": "0d58e4efd0fdc082f2f726337ce50fac2d9c4b15b628c0b5da8157fe82d60619"
+        }
+      ]
+    },
+    {
+      "source_runtime_path": "/generated/images/p1_ch05_cold_aisle.jpg",
+      "source_width": 1280,
+      "source_height": 853,
+      "candidates": [
+        {
+          "runtime_path": "/generated/images/p1_ch05_cold_aisle-480w.webp",
+          "requested_width": 480,
+          "width": 480,
+          "height": 320,
+          "bytes": 5966,
+          "sha256": "ae32d4b482afda98c3197b4939275a5f6da90682a3d7d4685d3ebdf88d99f67a"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch05_cold_aisle-768w.webp",
+          "requested_width": 768,
+          "width": 768,
+          "height": 512,
+          "bytes": 13926,
+          "sha256": "00faffca876ca0aa16db7f8189bfdecd5de020fd0f8b982dc343421a50de1f17"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch05_cold_aisle-1280w.webp",
+          "requested_width": 1280,
+          "width": 1280,
+          "height": 853,
+          "bytes": 35948,
+          "sha256": "80ad30416d3573db773cf82e02b601881bfb72b564e8c7115030b5f86f661909"
+        }
+      ]
+    },
+    {
+      "source_runtime_path": "/generated/images/p1_ch05_isolation_window.jpg",
+      "source_width": 1280,
+      "source_height": 853,
+      "candidates": [
+        {
+          "runtime_path": "/generated/images/p1_ch05_isolation_window-480w.webp",
+          "requested_width": 480,
+          "width": 480,
+          "height": 320,
+          "bytes": 6192,
+          "sha256": "fb728ce926691f2385e5ec13cb7f8eafe8b92bcc4aebd5a9126af6cc6d18d0b9"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch05_isolation_window-768w.webp",
+          "requested_width": 768,
+          "width": 768,
+          "height": 512,
+          "bytes": 13662,
+          "sha256": "96ea3ade0495bed86f21617aed5ae5cc5042fb18db6f9c265ab5a2b809968e4e"
+        },
+        {
+          "runtime_path": "/generated/images/p1_ch05_isolation_window-1280w.webp",
+          "requested_width": 1280,
+          "width": 1280,
+          "height": 853,
+          "bytes": 29942,
+          "sha256": "2c60964f5015a0913f5ee38963cf630bff5edae756d309cc51664d4f51aa2e4d"
+        }
+      ]
+    },
+    {
+      "source_runtime_path": "/generated/images/p1_survival_failure_human.jpg",
+      "source_width": 1280,
+      "source_height": 720,
+      "candidates": [
+        {
+          "runtime_path": "/generated/images/p1_survival_failure_human-480w.webp",
+          "requested_width": 480,
+          "width": 480,
+          "height": 270,
+          "bytes": 15222,
+          "sha256": "d206d66e40e4115aa34b3beb386828f49327de38e1eea8af687d745ff08217f3"
+        },
+        {
+          "runtime_path": "/generated/images/p1_survival_failure_human-768w.webp",
+          "requested_width": 768,
+          "width": 768,
+          "height": 432,
+          "bytes": 36628,
+          "sha256": "86108128825d1afd6e163010791528c5bcf182a5b43661374547b2ce26404c6b"
+        },
+        {
+          "runtime_path": "/generated/images/p1_survival_failure_human-1280w.webp",
+          "requested_width": 1280,
+          "width": 1280,
+          "height": 720,
+          "bytes": 84586,
+          "sha256": "7876aafae032b879546d25f2fb998b031f0ced7c430cc843a120de4c462ce9b7"
+        }
+      ]
+    },
+    {
+      "source_runtime_path": "/generated/images/p1_survival_failure_infected.jpg",
+      "source_width": 1280,
+      "source_height": 720,
+      "candidates": [
+        {
+          "runtime_path": "/generated/images/p1_survival_failure_infected-480w.webp",
+          "requested_width": 480,
+          "width": 480,
+          "height": 270,
+          "bytes": 9808,
+          "sha256": "0ab427674c08ac2a73a67b4aa3825df51a192a3d79837f0bf620b219b3412ba7"
+        },
+        {
+          "runtime_path": "/generated/images/p1_survival_failure_infected-768w.webp",
+          "requested_width": 768,
+          "width": 768,
+          "height": 432,
+          "bytes": 23230,
+          "sha256": "f11462e59a538838060c0c0644cd471e6940e8db3801e933d2c2e18a7cf69b29"
+        },
+        {
+          "runtime_path": "/generated/images/p1_survival_failure_infected-1280w.webp",
+          "requested_width": 1280,
+          "width": 1280,
+          "height": 720,
+          "bytes": 50162,
+          "sha256": "0d568f68e343df7e11f4580f71ec7f4710d4ed29d03b2295ad6404217a0a69ea"
+        }
+      ]
+    }
+  ]
+}

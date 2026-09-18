@@ -1,0 +1,132 @@
+{
+  "schema": "donggrol.part1.tts_20line_listening_console_audit.v1",
+  "generated_at": "2026-08-12T22:15:45.442Z",
+  "pass": true,
+  "status": "console_ready_for_operator_listening",
+  "console_path": "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.json",
+  "html_path": "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.html",
+  "target_export_path": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT.json",
+  "public_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "ready_for_manual_import": false,
+  "scorecard_950_14_status": "pending_manual",
+  "scorecard_950_14_floor_proven": false,
+  "metrics": {
+    "rows": 20,
+    "unique_event_ids": 20,
+    "pending_default_rows": 20,
+    "scored_default_rows": 0,
+    "noted_default_rows": 0,
+    "runtime_audio_rows": 20,
+    "chatterbox_audio_rows": 20,
+    "missing_runtime_hash_rows": 0,
+    "html_audio_controls": 40,
+    "html_editable_rows": 20,
+    "html_has_build": true,
+    "html_has_copy": true,
+    "html_has_download": true,
+    "html_note_quality_guard": true,
+    "html_playback_observation_guard": true,
+    "html_accountability_guard": true,
+    "playback_observation_guard_enabled": true,
+    "accountability_guard_enabled": true,
+    "min_observed_playback_seconds_per_audio": 3,
+    "total_observed_playback_seconds_required": 120,
+    "observed_audio_streams_required": 40,
+    "operator_rules_require_substantive_notes": true,
+    "operator_rules_require_playback": true,
+    "operator_rules_require_accountable_owner": true,
+    "closeout_routing": true,
+    "direct_import_routing": false,
+    "html_network_write_surface": false,
+    "html_autofill_surface": false,
+    "owner_default_present": false,
+    "exported_at_default_present": false
+  },
+  "errors": [],
+  "warnings": [],
+  "checks": [
+    {
+      "id": "TTS-CONSOLE-001",
+      "title": "Console is template-only and cannot be proof.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "schema=donggrol.part1.tts_20line_listening_console.v1, templateOnly=true, proof=false"
+    },
+    {
+      "id": "TTS-CONSOLE-002",
+      "title": "Console is current with the TTS comparison packet.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "console=2026-08-12T22:15:39.419Z, packet=2026-08-12T22:15:39.419Z, fingerprint=f50b39a7dbdf132df11e3c5e2ddd892a1def802d3a161c353e013ecb12c0d86a"
+    },
+    {
+      "id": "TTS-CONSOLE-003",
+      "title": "Console includes 20 current event rows and 40 audio controls.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "rows=20, unique=20, runtime=20, chatterbox=20, audio=40"
+    },
+    {
+      "id": "TTS-CONSOLE-004",
+      "title": "Console starts blank with pending decisions only.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "pending=20, scored=0, noted=0, owner=false, exportedAt=false, htmlAutofill=false"
+    },
+    {
+      "id": "TTS-CONSOLE-005",
+      "title": "Console cannot open Public GO, autofill, or manual import.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "publicGo=false, autofill=false, ready=false"
+    },
+    {
+      "id": "TTS-CONSOLE-006",
+      "title": "HTML only builds/copies/downloads JSON and has no network write surface.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "build=true, copy=true, download=true, network=false"
+    },
+    {
+      "id": "TTS-CONSOLE-007",
+      "title": "Scorecard keeps 950-14 pending until real listening evidence is imported.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "status=pending_manual, floor=false"
+    },
+    {
+      "id": "TTS-CONSOLE-008",
+      "title": "Operator guidance routes through the TTS evidence closeout runner, not the direct importer.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "closeout=true, directImport=false"
+    },
+    {
+      "id": "TTS-CONSOLE-009",
+      "title": "TTS export download remains locked behind substantive unique notes.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "contract=true, duplicateRequired=0, similarRequired=0, rules=true, html=true"
+    },
+    {
+      "id": "TTS-CONSOLE-010",
+      "title": "TTS export download remains locked behind observed runtime and Chatterbox playback.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "contract=true, min=3, total=120, streams=40, rules=true, html=true"
+    },
+    {
+      "id": "TTS-CONSOLE-011",
+      "title": "TTS export download remains locked behind an accountable non-placeholder decision owner.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "contract=true, guard=true, rules=true, html=true"
+    }
+  ],
+  "failed": [],
+  "artifacts": {
+    "json": "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE_AUDIT.json",
+    "markdown": "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE_AUDIT.md"
+  }
+}

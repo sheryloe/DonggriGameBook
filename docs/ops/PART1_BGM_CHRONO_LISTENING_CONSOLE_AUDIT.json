@@ -1,0 +1,155 @@
+{
+  "schema": "donggrol.part1.bgm_chrono_listening_console_audit.v1",
+  "generated_at": "2026-08-05T15:30:33.871Z",
+  "pass": false,
+  "status": "console_ready_waiting_for_operator_bgm_export",
+  "console_path": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.json",
+  "html_path": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.html",
+  "export_path": "docs/ops/PART1_BGM_CHRONO_LISTENING_EXPORT.json",
+  "export_present": false,
+  "export_ready_context_only": false,
+  "public_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "substitutes_tts_or_mobile_proof": false,
+  "console_metrics": {
+    "rows": 8,
+    "unique_slots": 8,
+    "html_audio_controls": 8,
+    "html_audio_src_bindings": 8,
+    "html_editable_rows": 8,
+    "default_scored_rows": 0,
+    "default_completed_rows": 0,
+    "invalid_file_src_rows": 0,
+    "invalid_browser_path_rows": 0,
+    "asset_mismatch_rows": 0,
+    "html_audio_src_mismatch_rows": 0,
+    "html_network_write_surface": false,
+    "html_autofill_surface": false,
+    "html_download_guard": true,
+    "html_note_similarity_guard": true,
+    "html_scene_fit_guard": true,
+    "html_playback_observation_guard": true,
+    "html_accountability_guard": true,
+    "html_completion_guidance": true,
+    "html_draft_recovery": true,
+    "download_guard_enabled": true,
+    "scene_fit_guard_enabled": true,
+    "min_scene_fit_rationale_chars": 48,
+    "min_scene_fit_rationale_words": 7,
+    "playback_observation_guard_enabled": true,
+    "accountability_guard_enabled": true,
+    "min_observed_playback_seconds_per_row": 20,
+    "total_observed_playback_seconds_required": 160,
+    "draft_recovery_enabled": true,
+    "completion_guidance_enabled": true,
+    "audio_binding_contract_enabled": true
+  },
+  "export_metrics": null,
+  "errors": [
+    "console BGM system timestamp is stale",
+    "BGM-LISTEN-002: rows=8, unique=8, consoleAt=2026-07-13T06:47:51.722Z, systemAt=2026-07-14T23:10:36.961Z"
+  ],
+  "checks": [
+    {
+      "id": "BGM-LISTEN-001",
+      "title": "Console is template-only context and cannot be proof.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "template=true, proof=false, substitute=false"
+    },
+    {
+      "id": "BGM-LISTEN-002",
+      "title": "Console is current with the BGM system audit and exposes 8 tracks in slot order.",
+      "status": "fail",
+      "pass": false,
+      "evidence": "rows=8, unique=8, consoleAt=2026-07-13T06:47:51.722Z, systemAt=2026-07-14T23:10:36.961Z"
+    },
+    {
+      "id": "BGM-LISTEN-003",
+      "title": "Console starts blank and pending.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "defaultScored=0, defaultCompleted=0, htmlAutofill=false"
+    },
+    {
+      "id": "BGM-LISTEN-004",
+      "title": "HTML only builds/copies/downloads JSON and has no network write surface.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "audio=8, network=false"
+    },
+    {
+      "id": "BGM-LISTEN-004A",
+      "title": "HTML audio sources must be bound to the current BGM audit MP3 files in slot order.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "contract=true, srcs=8, fileSrcBad=0, browserPathBad=0, assetBad=0, htmlSrcBad=0"
+    },
+    {
+      "id": "BGM-LISTEN-004B",
+      "title": "Download is blocked until all 8 rows, reviewer, timestamp, scene fit, scores, decisions, risk checks, playback, and notes are complete.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "guard=true, htmlGuard=true"
+    },
+    {
+      "id": "BGM-LISTEN-004C",
+      "title": "Console shows the first incomplete row and per-row missing-field guidance.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "guidance=true, htmlGuidance=true"
+    },
+    {
+      "id": "BGM-LISTEN-004E",
+      "title": "Console requires observed browser playback before export download can pass.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "playbackGuard=true, htmlPlayback=true"
+    },
+    {
+      "id": "BGM-LISTEN-004F",
+      "title": "Console requires scene-fit rationale anchored to each BGM track before export download can pass.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "sceneFitGuard=true, htmlSceneFit=true"
+    },
+    {
+      "id": "BGM-LISTEN-004G",
+      "title": "Console requires an accountable non-placeholder reviewer before export download can pass.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "accountability=true, htmlAccountability=true"
+    },
+    {
+      "id": "BGM-LISTEN-004D",
+      "title": "Draft recovery can save/reload operator notes but cannot become proof or an import-ready export.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "draft=true, htmlDraft=true"
+    },
+    {
+      "id": "BGM-LISTEN-005",
+      "title": "Missing export is safe waiting; present export must validate as context only.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "waiting_for_operator_bgm_export"
+    },
+    {
+      "id": "BGM-LISTEN-006",
+      "title": "Neither console nor export can open Public GO or replace TTS/mobile proof.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "consolePublic=false, exportPublic=missing, exportSubstitute=missing"
+    }
+  ],
+  "failed": [
+    {
+      "id": "BGM-LISTEN-002",
+      "evidence": "rows=8, unique=8, consoleAt=2026-07-13T06:47:51.722Z, systemAt=2026-07-14T23:10:36.961Z"
+    }
+  ],
+  "artifacts": {
+    "json": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE_AUDIT.json",
+    "markdown": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE_AUDIT.md"
+  }
+}

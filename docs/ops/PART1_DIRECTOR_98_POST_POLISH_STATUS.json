@@ -1,0 +1,157 @@
+{
+  "schema": "donggrol.part1.director_98_post_polish_status.v2",
+  "generated_at": "2026-06-06T08:20:03.206Z",
+  "scope": "DonggrolGameBook Part 1 CH01-CH05 internal automatic 98+ director status",
+  "automatic_quality_status": "internal_automatic_all_lenses_98_plus_manual_public_go_pending",
+  "public_go_status": "hold_physical_mobile_and_tts_listening_required",
+  "internal_all_lenses_98_plus": true,
+  "public_go_proven": false,
+  "scores": [
+    {
+      "lens": "executive_game_director",
+      "flash_score": 98,
+      "pro_score": 98,
+      "is_98_plus": true,
+      "public_go_proven": false,
+      "reason": "내부 자동 readiness는 98+이고 5-agent review는 9.8+지만, 최종 GO는 사람 TTS 청취와 실제 모바일/audio 증거를 기다린다."
+    },
+    {
+      "lens": "narrative_storyline_director",
+      "flash_score": 99,
+      "pro_score": 99,
+      "is_98_plus": true,
+      "public_go_proven": false,
+      "reason": "awkwardness score 100, critical/major/findings 0, repeated labels/previews/narrative over-limit 0."
+    },
+    {
+      "lens": "systems_gameplay_director",
+      "flash_score": 99,
+      "pro_score": 99,
+      "is_98_plus": true,
+      "public_go_proven": false,
+      "reason": "extraction audit P0/P1 0, sameNextMulti 0, sameNextStatOnly 0이며 CH01-CH05 route loops가 안정적이다."
+    },
+    {
+      "lens": "ux_mobile_director",
+      "flash_score": 98,
+      "pro_score": 98,
+      "is_98_plus": true,
+      "public_go_proven": false,
+      "reason": "CDP 390px/audio unlock 자동 증거는 통과하지만, 공개 테스트 GO에는 실제 모바일 첫 3분 증거가 여전히 필요하다."
+    },
+    {
+      "lens": "release_qa_director",
+      "flash_score": 98,
+      "pro_score": 98,
+      "is_98_plus": true,
+      "public_go_proven": false,
+      "reason": "자동 gates, release candidate freshness, 수동 증거 수집 경로는 안정적이지만 실제 수동 증거는 아직 대기 중이다."
+    },
+    {
+      "lens": "gemini_technical_reviewer",
+      "flash_score": 99,
+      "pro_score": 99,
+      "is_98_plus": true,
+      "public_go_proven": false,
+      "reason": "private export, TypeScript/build history, flow, extraction, awkwardness, route, CDP, TTS lock/readiness, completion path가 통과한다."
+    }
+  ],
+  "current_automatic_evidence": {
+    "readiness_score": 98.6,
+    "readiness_status": "pass_98_internal",
+    "agent_average_score": 9.82,
+    "agent_status": "pass_98_internal",
+    "conservative_score": 98.4,
+    "automatic98EvidenceScore": 98.7,
+    "publicGoEvidenceScore": 94,
+    "publicGoEvidencePass": false,
+    "public_test_ready": false,
+    "goal_achieved": false,
+    "flow": {
+      "pass": true,
+      "issue_count": 0,
+      "repeated_labels_over_limit": 0,
+      "repeated_previews_over_limit": 0,
+      "repeated_narrative_lines_over_limit": 0
+    },
+    "awkwardness": {
+      "score": 100,
+      "critical": null,
+      "major": null,
+      "findings": 0
+    },
+    "extraction": {
+      "pass": true,
+      "p0": 0,
+      "p1": 0,
+      "same_next_multi": 0,
+      "same_next_stat_only": 0
+    },
+    "mobile_cdp": {
+      "pass": true,
+      "viewport_width": 390,
+      "horizontal_overflow": false,
+      "text_overflow_count": 0,
+      "out_of_bounds_count": 0,
+      "audio_context": "running",
+      "unlock_attempts": 3,
+      "unlock_successes": 3,
+      "failures": 0
+    },
+    "tts_20line_audio_readiness": {
+      "pass": true,
+      "total": 20,
+      "ready": 20,
+      "review": 0,
+      "fail": 0,
+      "missing": 0,
+      "total_duration_minutes": 3.34,
+      "human_listening_required": 20
+    }
+  },
+  "manual_blockers": [
+    "TTS 20-line 사람 청취 평균 90+ 및 critical defect 0",
+    "청취 후 재생성 후보 결정 또는 명시적 waiver",
+    "실제 모바일 390px 첫 3분 점수 90+",
+    "실제 기기 mobile audio unlock pass",
+    "실제 수동 증거 이후 모든 렌즈 98+ 상태"
+  ],
+  "artifacts": [
+    "docs/ops/PART1_95_READINESS_SCORE.json",
+    "docs/ops/PART1_95_AGENT_REVIEW.json",
+    "docs/ops/PART1_CONSERVATIVE_90_SCORE.json",
+    "docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json",
+    "docs/ops/PART1_GOAL_COMPLETION_AUDIT.json",
+    "docs/ops/PART1_COMPLETION_PATH_AUDIT.json",
+    "docs/ops/PART1_TTS_20LINE_AUDIO_READINESS.json",
+    "output/part1-mobile-cdp/summary.json"
+  ],
+  "manual_gate_v2": {
+    "tts_listening_threshold_average": 90,
+    "automatic_gates": "13/13 pass",
+    "manual_gates": "3/3 tracked, 0/3 pass",
+    "goal_achieved": false,
+    "public_test_ready": false,
+    "gemini_flash_manual_gate_v2": {
+      "narrative": 99,
+      "systems_game_loop": 99,
+      "ux_mobile_audio": 98,
+      "release_qa": 98,
+      "technical_pipeline": 99,
+      "overall": 98,
+      "public_go_evidence": 94
+    },
+    "gemini_pro_manual_gate_v2": {
+      "narrative_proven": 99,
+      "systems_game_loop_proven": 99,
+      "ux_mobile_audio_proven": 98,
+      "ux_mobile_audio_likely": "98+",
+      "release_qa_proven": 98,
+      "release_qa_likely": "98+",
+      "technical_pipeline_proven": 99,
+      "overall_proven": 98,
+      "overall_likely": "98+",
+      "public_go_evidence_score": 94
+    }
+  }
+}
