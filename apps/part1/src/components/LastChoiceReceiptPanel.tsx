@@ -14,7 +14,7 @@ function signed(value: number | undefined): string {
 /** A stat that had no prior value reads as 0, never as the literal "null". */
 function axisValue(value: unknown, key: string): string {
   if (["route.current", "route.truth", "route.control", "route.compassion", "route.underworld"].includes(key) && (value == null || typeof value === "string")) {
-    if (value == null) return "미정";
+    if (value == null || value === "") return "미정";
     const labels: Record<string, string> = { force: "강행", careful: "신중", truth: "진실", control: "통제", compassion: "구조", rescue: "구조", underworld: "지하", silence: "침묵", pragmatic: "실리", lock: "통제 유지", bypass: "우회", clean: "정식 거래", forge: "위조", service: "대피 통로", broker: "복구 거래", dongjak_fast: "빠른 동작선", dongjak_safe: "안전 동작선", suseo_rail: "수서 철로", pangyo_delivery_tunnel: "판교 배송 터널" };
     return labels[String(value)] ?? "변경됨";
   }
@@ -42,7 +42,7 @@ export function ReceiptRow({ row, itemLabel = (itemId) => contentLoader.getItem(
     return (
     <li data-selector-row="axes">
       <b>즉시 변화</b>
-      <ul>{visible.map(({ mutation, label }, index) => <li key={`${mutation.key}:${index}`}>{label} {signed(mutation.delta)} <small>{axisValue(mutation.before, mutation.key)} → {axisValue(mutation.after, mutation.key)}</small></li>)}</ul>
+      <ul>{visible.map(({ mutation, label }, index) => <li key={`${mutation.key}:${index}`}>{label} {mutation.delta === undefined ? "" : signed(mutation.delta) + " "}<small>{axisValue(mutation.before, mutation.key)} → {axisValue(mutation.after, mutation.key)}</small></li>)}</ul>
     </li>
     );
   }
@@ -58,7 +58,7 @@ export function ReceiptRow({ row, itemLabel = (itemId) => contentLoader.getItem(
   }
   if (row.kind === "relation_gate") return (
     <li data-selector-row="relation-gate">
-      <b>{row.distance}단계 안 관계 선택</b>
+      <b>{row.distance}단계 내 인물 분기</b>
       <span>{describeConditions(row.conditions, (itemId) => contentLoader.getItem(itemId)?.name_ko ?? "필수 물자")}</span>
     </li>
   );

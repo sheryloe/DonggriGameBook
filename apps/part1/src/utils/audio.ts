@@ -903,7 +903,7 @@ type SynthPart = { type: OscillatorType; from: number; to?: number; at?: number;
 type NoisePart = { at?: number; duration: number; volume: number; filter: BiquadFilterType; frequency: number; frequencyTo?: number; q?: number };
 
 function synthContext(tag: string): { context: AudioContext; master: number } | null {
-  if (typeof window === "undefined" || document.hidden) return null;
+  if (typeof window === "undefined" || document.hidden || playerChoseSilence) return null;
   const context = getAudioContext();
   if (!context || context.state === "suspended") return null;
   const master = channelVolume("sfx", 1);

@@ -69,7 +69,7 @@ export const EndingCodaPanel: React.FC<{ coda: Part1EndingCoda }> = ({ coda }) =
           <span className="ending-coda-beat-mark" aria-hidden="true">{seen ? `${visibleBeat + 1} / ${coda.beats.length}` : ""}</span>
         </div>
       ) : null}
-      <p className="panel-label">60초 후일담 · 장면 {visibleBeat + 1}/4</p>
+      <p className="panel-label">결말 후일담</p>
       {/* Row 75: each ending has its own coda track; name the one that is playing so the music reads as this ending's. */}
       {codaTrackTitle ? <p className="ending-coda-track" data-part1-coda-track={coda.audioSlot}>♪ 결말 테마 「{codaTrackTitle}」</p> : null}
       <p data-testid="part1-ending-named-reaction" style={{ color: "#ffd29d", marginTop: "10px" }}>{coda.namedHumanReaction}</p>

@@ -5956,7 +5956,7 @@ html { scroll-padding-top: calc(var(--hud-height) + 8px); }
 .ending-compass-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 6px 10px; border-left: 2px solid transparent; }
 .ending-compass-list li[data-leading="true"] { border-left-color: var(--gold-color); background: rgba(212, 175, 55, 0.08); }
 .ending-compass-list strong { font-size: 0.92rem; overflow-wrap: anywhere; }
-.ending-compass-list small { color: var(--muted-color); font-size: 0.78rem; white-space: nowrap; }
+.ending-compass-list small { color: var(--muted-color); font-size: 0.78rem; white-space: normal; overflow-wrap: break-word; }
 .ending-compass-dots { display: inline-flex; gap: 4px; }
 .ending-compass-more { margin-top: 10px; min-height: 44px; width: 100%; background: transparent; border: 1px dashed rgba(156, 207, 214, 0.35); color: var(--accent-color); font: inherit; font-size: 0.86rem; cursor: pointer; }
 .quest-journal__progress { display: block; margin-top: 4px; color: var(--muted-color); font-size: 0.8rem; }

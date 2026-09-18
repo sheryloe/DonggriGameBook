@@ -4,7 +4,7 @@ import { routeAxisLabel, routeValueLabel } from "./koreanLabels";
 
 export type ChoiceEconomyChip = { label: string; value: string; tone: "gain" | "cost" | "time" | "axis" };
 
-const LABELS: Record<string, string> = { noise: "소음", injury: "부상", infection: "감염", contamination: "오염", stamina: "기력", mental: "판단력", battery_charge: "배터리", filter_integrity: "필터", heat: "열", carry_weight: "적재 무게", "route.strain": "누적 부담", "route.current": "현재 노선", "route.truth": "진실 경로", "route.control": "통제 경로", "route.compassion": "구조 경로", "route.underworld": "거래 경로", "route.underworld_score": "암시장 점수", "route.control_score": "통제 점수", "route.compassion_score": "연민 점수", "route.truth_score": "진실 점수", reserve_lane: "예비 통로", "trust.npc_yoon_haein": "윤해인 신뢰", "trust.npc_jung_noah": "정노아 신뢰", "trust.npc_seo_jinseo": "서진서 신뢰", "trust.npc_ahn_bogyeong": "안보경 신뢰", "trust.npc_ryu_seon": "류세온 신뢰", "trust.npc_han_somyeong": "한소명 신뢰", "trust.npc_kim_ara": "김아라 신뢰", "reputation.under_market": "지하시장 평판", "reputation.jamsil_lower": "잠실 아래층 평판", "reputation.jamsil_upper": "잠실 상층 평판", "reputation.munjeong_logistics": "문정 물류 평판", "reputation.pangyo_survivors": "판교 생존자 평판", "reputation.record_bureau": "기록국 평판" };
+const LABELS: Record<string, string> = { noise: "소음", injury: "부상", infection: "감염", contamination: "오염", stamina: "기력", mental: "판단력", battery_charge: "배터리", filter_integrity: "필터", heat: "열", carry_weight: "적재 무게", "route.strain": "누적 부담", "route.current": "현재 노선", "route.truth": "진실 경로", "route.control": "통제 경로", "route.compassion": "구조 경로", "route.underworld": "거래 경로", "route.underworld_score": "거래 성향", "route.control_score": "통제 성향", "route.compassion_score": "구조 성향", "route.truth_score": "진실 성향", reserve_lane: "예비 통로", "trust.npc_yoon_haein": "윤해인 신뢰", "trust.npc_jung_noah": "정노아 신뢰", "trust.npc_seo_jinseo": "서진서 신뢰", "trust.npc_ahn_bogyeong": "안보경 신뢰", "trust.npc_ryu_seon": "류세온 신뢰", "trust.npc_han_somyeong": "한소명 신뢰", "trust.npc_kim_ara": "김아라 신뢰", "reputation.under_market": "지하시장 평판", "reputation.jamsil_lower": "잠실 아래층 평판", "reputation.jamsil_upper": "잠실 상층 평판", "reputation.munjeong_logistics": "문정 물류 평판", "reputation.pangyo_survivors": "판교 생존자 평판", "reputation.record_bureau": "기록국 평판" };
 const BURDEN = new Set(["noise", "injury", "infection", "contamination", "heat", "route.strain", "carry_weight"]);
 
 /** Speakers whose trust the game actually tracks (a meter for anyone else can never move). */
@@ -86,7 +86,12 @@ export function resolveChoiceEconomyChips(
   // A combat choice opens an encounter: its time is the encounter's hour and its effects apply only on a win (eventRunner).
   const combat = (Boolean(event.combat) || event.event_type === "BATTLE" || event.event_type === "boss") && choice.resolution_mode !== "bypass";
   if (combat) {
-    return [{ label: "시간", value: "교전 +1시간", tone: "time" }, { label: "교전", value: "이겨야 아래 효과", tone: "axis" }, ...resolveChoiceEffectChips(choice, state, labelForTarget, repeatAttempt)];
+    const effectChips = resolveChoiceEffectChips(choice, state, labelForTarget, repeatAttempt);
+    return [
+      { label: "시간", value: "교전 +1시간", tone: "time" },
+      ...(effectChips.length > 0 ? [{ label: "교전", value: "승리 시 적용", tone: "axis" as const }] : []),
+      ...effectChips,
+    ];
   }
   const hours = resolveChoiceTimeCost(event, choice);
   return [{ label: "시간", value: hours === 0 ? "소모 없음" : `+${hours}시간`, tone: "time" }, ...resolveChoiceEffectChips(choice, state, labelForTarget, repeatAttempt)];

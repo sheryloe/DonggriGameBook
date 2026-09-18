@@ -46,6 +46,13 @@ export class ErrorBoundary extends Component<Props, State> {
             >
               다시 불러오기
             </button>
+            <button
+              className="secondary-action tactical-frame"
+              onClick={() => { localStorage.clear(); window.location.reload(); }}
+              style={{ marginTop: "12px", width: "100%" }}
+            >
+              기록 초기화 후 재시작
+            </button>
           </section>
         </main>
       );

@@ -17,7 +17,7 @@ export function SfxDirector(): null {
   const evidenceCount = useGameStore((state) => Object.keys(state.evidenceArchive ?? {}).length);
   const hoursLeft = useGameStore((state) => getActiveDeadlines(state, state.currentChapterId)[0]?.hoursLeft ?? null);
   const questsResolved = useGameStore((state) => Object.values(state.questResolutionReceipts ?? {}).filter((entry) => entry.outcome === "successful").length);
-  const questsFailed = useGameStore((state) => Object.keys(state.questTerminalStates ?? {}).length);
+  const questsFailed = useGameStore((state) => Object.values(state.questTerminalStates ?? {}).filter((entry) => entry.status === "failed").length);
   const deadlinesExpired = useGameStore((state) => Object.values(state.deadlineFlags ?? {}).filter((value) => value === "expired").length);
   const previous = useRef<{ chapterId: string | null; nodeId: string | null; screenId: string | null; injury: number; infection: number; stamina: number; noise: number; evidenceCount: number; hoursLeft: number | null; questsResolved: number; questsFailed: number; deadlinesExpired: number } | null>(null);
 
@@ -38,7 +38,7 @@ export function SfxDirector(): null {
     else if (injury < last.injury || infection < last.infection || stamina >= last.stamina + 10) playRecovery();
     if (nodeId && last.nodeId && nodeId !== last.nodeId) playFootsteps(footstepSurfaceForChapter(chapterId));
     // A loud choice (noise +3 or more, or crossing into the danger band) and a newly archived record.
-    if (noise >= last.noise + 3 || (noise >= 7 && last.noise < 7)) playNoiseSpike(noise >= 7);
+    if (noise >= last.noise + 3 || (noise >= 70 && last.noise < 70)) playNoiseSpike(noise >= 70);
     if (evidenceCount > last.evidenceCount) playEvidenceFound();
     if (hoursLeft !== null && last.hoursLeft !== null && hoursLeft < last.hoursLeft) {
       if (hoursLeft <= 2 && last.hoursLeft > 2) playDeadlineAlarm(true);

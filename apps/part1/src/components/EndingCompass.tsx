@@ -99,10 +99,16 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string }> = ({ re
         {rows.map((row) => (
           <li key={row.id} data-leading={row.id === best.id ? "true" : "false"}>
             <strong>{row.title}</strong>
-            <span className="ending-compass-dots" aria-label={`조건 ${row.met}/${row.total}`}>
+            <span className="ending-compass-dots" aria-label={row.total > 0 ? `조건 ${row.met}/${row.total}` : `마지막 장에서 ${row.pending}개 결정`}>
               {Array.from({ length: row.total }, (_, index) => <i key={index} data-met={index < row.met ? "true" : "false"} />)}
             </span>
-            <small>{row.reached ? "이번 결말" : row.total > 0 ? `${row.met}/${row.total}` : "마지막 장에서 결정"}{row.pending ? ` · 마지막 장에서 ${row.pending}개 결정` : ""}</small>
+            <small>
+              {row.reached
+                ? "이번 결말"
+                : row.total > 0
+                  ? `${row.met}/${row.total}${row.pending ? ` · 마지막 장에서 ${row.pending}개 결정` : ""}`
+                  : `마지막 장에서 ${row.pending}개 결정`}
+            </small>
             {row.needs.length && (retrospectiveEndingId || showAllNeeds || row.id === best.id) ? <small className="ending-compass-need" data-need-count={row.needs.length}>필요 · {row.needs.join(" · ")}</small> : null}
             {retrospectiveEndingId && !row.reached && row.needs.length === 0 && row.total > 0 ? <small className="ending-compass-need" data-need-count="0">조건은 모두 채웠지만 이번 기록의 다른 흐름이 더 강했다</small> : null}
           </li>
