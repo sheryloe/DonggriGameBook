@@ -826,7 +826,7 @@ const EventScreenBody: React.FC = () => {
       <section key={block.block_id} className={`scene-block fx-scene-block ${block.kind}`} data-speaker-id={block.speaker_id ?? undefined} data-speaker-visual={visual.kind}>
         {speakerLabel ? (
           <header className="scene-speaker-row">
-            {visual.src ? <img className="scene-speaker-bust" src={visual.src} alt={`${speakerLabel} 초상`} /> : null}
+            {visual.src ? <span className="scene-speaker-avatar"><img className="scene-speaker-bust" src={visual.src} alt={`${speakerLabel} 초상`} /></span> : null}
             {visual.kind === "neutral-silhouette" ? <span className="scene-speaker-silhouette" role="img" aria-label={visual.label ?? undefined} /> : null}
             <p className="scene-speaker">[{speakerLabel}]</p>
             {speakerId && hasTrackedTrust(speakerId) ? (
@@ -978,7 +978,7 @@ const EventScreenBody: React.FC = () => {
                   >
                     {speakerLabel ? (
                       <header className="scene-speaker-row">
-                        {visual.src ? <img className="scene-speaker-bust" src={visual.src} alt={`${speakerLabel} 초상`} /> : null}
+                        {visual.src ? <span className="scene-speaker-avatar"><img className="scene-speaker-bust" src={visual.src} alt={`${speakerLabel} 초상`} /></span> : null}
                         {visual.kind === "neutral-silhouette" ? <span className="scene-speaker-silhouette" role="img" aria-label={visual.label ?? undefined} /> : null}
                         <p className="scene-speaker">[{speakerLabel}]</p>
                         {speakerId && hasTrackedTrust(speakerId) ? (

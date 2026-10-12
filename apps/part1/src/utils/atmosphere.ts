@@ -44,7 +44,7 @@ export const PART1_ATMOSPHERE_PROFILES: Record<
       hook: "죽은 방송 신호가 구조 요청처럼 되살아난다.",
       // r124 review 14 (2026-10-03): was 「재와 소음이 선택 지연의 흔적을 남긴다.」 — system talk in the scene-sense strip.
       pressure: "머뭇거린 만큼 재가 쌓이고, 낸 소리는 멀리 퍼진다.",
-      payoff: "건져 온 기록과 남겨 둔 사람이 다음 검문선의 첫 문장이 된다.",
+      payoff: "건져 온 기록과 두고 온 사람 이름을 수로 첫 검문에서 내밀게 된다.",
     },
   },
   CH02: {
@@ -60,8 +60,8 @@ export const PART1_ATMOSPHERE_PROFILES: Record<
     baseIntensity: 2,
     stages: {
       hook: "시장 통로가 수로가 되어 사람과 물자를 같은 줄에 세운다.",
-      pressure: "수위와 소음이 안전한 되돌림을 지운다.",
-      payoff: "먼저 건진 대상이 이후 거래의 도덕적 가격이 된다.",
+      pressure: "물이 불어나고 소리가 퍼질수록 되돌아갈 길이 줄어든다.",
+      payoff: "누구와 거래했는지는 다음 시장까지 따라온다.",
     },
   },
   CH03: {
@@ -76,9 +76,9 @@ export const PART1_ATMOSPHERE_PROFILES: Record<
     light: "glass-cold",
     baseIntensity: 2,
     stages: {
-      hook: "탁 트인 교량이 오히려 가장 긴 매복지가 된다.",
+      hook: "탁 트인 교량 위에서는 몸을 숨길 데가 없다.",
       pressure: "노출과 부상 누적이 이동 방식을 좁힌다.",
-      payoff: "건넌 방식이 뒤따르는 생존자의 신뢰와 추격 흔적을 남긴다.",
+      payoff: "어떻게 건넜는지를 뒤따르는 생존자도, 추격하는 것들도 알아본다.",
     },
   },
   CH04: {
@@ -93,8 +93,8 @@ export const PART1_ATMOSPHERE_PROFILES: Record<
     light: "sodium",
     baseIntensity: 2,
     stages: {
-      hook: "보존 시설이 가장 빠르게 썩는 장소로 뒤집힌다.",
-      pressure: "전력과 오염이 탐색 시간을 실제 비용으로 바꾼다.",
+      hook: "전기가 끊긴 냉장 창고에서 물자가 먼저 상한다.",
+      pressure: "오래 뒤질수록 전기는 줄고 오염은 번진다.",
       payoff: "살린 보급품과 포기한 구역이 안전가옥의 여유를 결정한다.",
     },
   },
@@ -110,9 +110,9 @@ export const PART1_ATMOSPHERE_PROFILES: Record<
     light: "terminal",
     baseIntensity: 2,
     stages: {
-      hook: "완벽히 정돈된 로비가 사람을 데이터 오류로 취급한다.",
+      hook: "깨끗한 로비 판독기는 칸이 하나라도 비면 사람을 들이지 않는다.",
       pressure: "인증과 추적 흔적이 정면 돌파와 우회를 갈라놓는다.",
-      payoff: "남긴 접근 기록이 다음 파트의 검문 명부로 되돌아온다.",
+      payoff: "여기서 남긴 접근 기록은 하강 관문에서 다시 읽힌다.",
     },
   },
 };

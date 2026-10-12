@@ -1287,6 +1287,35 @@ input:focus-visible {
   object-position: bottom center;
 }
 
+/* r131 review 85 (2026-10-13): the 1254×1254 half-body portrait was fitted whole into the 48px circle, so the face was
+   about 12px. The circle is now a frame that crops the portrait to the head: the image is drawn at 240% of the circle
+   and offset so the head (roughly centred horizontally, upper third) fills it. Missing art keeps the dark circle. */
+.scene-speaker-avatar {
+  position: relative;
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1px solid rgba(156, 207, 214, 0.42);
+  background: rgba(5, 7, 8, 0.62);
+}
+.scene-speaker-avatar > .scene-speaker-bust {
+  position: absolute;
+  top: -10%;
+  left: -70%;
+  width: 240%;
+  height: 240%;
+  max-width: none;
+  flex: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
 .scene-speaker-silhouette {
   background: radial-gradient(circle at 50% 34%, rgba(156, 207, 214, 0.48) 0 20%, transparent 21%), linear-gradient(145deg, rgba(156, 207, 214, 0.34), rgba(5, 7, 8, 0.8));
 }
@@ -5965,11 +5994,11 @@ html { scroll-padding-top: calc(var(--hud-height) + 8px); }
 .ending-compass-more:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 .ending-compass-dots i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(156, 207, 214, 0.5); }
 .ending-compass-dots i[data-met="true"] { background: var(--accent-color); border-color: var(--accent-color); }
-.axis-shift-toast { position: fixed; top: 96px; left: 50%; transform: translateX(-50%); z-index: 1100; display: grid; gap: 2px; padding: 8px 16px; text-align: center; background: rgba(5, 7, 8, 0.92); border: 1px solid rgba(212, 175, 55, 0.45); pointer-events: none; animation: axis-toast 2.6s ease-out forwards; }
-.axis-shift-toast strong { color: var(--gold-color); font-size: 0.95rem; }
-@keyframes axis-toast { 0% { opacity: 0; transform: translate(-50%, -6px); } 10% { opacity: 1; transform: translate(-50%, 0); } 80% { opacity: 1; } 100% { opacity: 0; } }
-@media (max-width: 720px) { .axis-shift-toast { top: 128px; width: calc(100% - 32px); } .ending-compass-list li { grid-template-columns: minmax(0, 1fr) auto; } .ending-compass-list small { grid-column: 1 / -1; } }
-@media (prefers-reduced-motion: reduce) { .axis-shift-toast { animation: none; } }
+/* Route-shift line: inline, in the flow under the HUD (r131 bug 1). Layout and timing live in styles/feedback-polish.css. */
+.axis-shift-toast strong { color: var(--gold-color); }
+.axis-shift-slot .axis-shift-toast { animation: axis-toast 4.2s ease-out forwards; }
+@keyframes axis-toast { 0% { opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
+@media (max-width: 720px) { .ending-compass-list li { grid-template-columns: minmax(0, 1fr) auto; } .ending-compass-list small { grid-column: 1 / -1; } }
 
 /* lane 19 (gamer review 30): searchable-again marker on map nodes */
 .map-node .map-node-research { color: var(--gold-color); font-weight: 700; }

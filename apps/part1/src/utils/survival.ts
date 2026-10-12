@@ -115,7 +115,7 @@ export const PART1_DEADLINES: SurvivalDeadline[] = [
       chapterId: "CH03",
       title: "빈 의자",
       body: "상층 대기실에는 체온만 흐릿하게 남았다. 안전줄에 묶여 있던 천 조각이 바람에 흔들리고, 아래층에서는 이름 없는 비명이 짧게 사라졌다.",
-      radioLine: "대기 위치가 비었어. 우리가 데려갈 게 아니라, 누군가가 데려간 거야.",
+      radioLine: "대기 위치가 비었어. 우리보다 먼저 누가 데려갔어.",
       lostOpportunity: "유리정원에서 구할 수 있던 사람과 그 증언이 멀어졌다.",
     },
   },

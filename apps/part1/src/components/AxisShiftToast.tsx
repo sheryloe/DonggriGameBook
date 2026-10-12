@@ -62,9 +62,20 @@ export function routeShiftMutations(axisMutations: ReadonlyArray<{ kind: string;
 }
 
 // Gamer review 27: a route axis change used to be visible only inside the folded receipt. Say it once, briefly, when it happens.
+// r131 review bug 1 (2026-10-13): as a fixed overlay it covered decision content wherever it was docked (battle odds at 375,
+// the event 「이 선택이 남기는 것」 box, map nodes, the 1280 map place title). It is now one inline status line in a slot under
+// the HUD (App renders it at the top of the screen column), never over anything. The live region is always mounted so the
+// line is announced when it is inserted. After 4.2 s the words go, but the line keeps its height until the player moves
+// to another scene, so nothing they are about to tap jumps up under the finger.
+type SceneKey = string;
 export const AxisShiftToast: React.FC = () => {
   const receipt = useGameStore((state) => state.lastChoiceReceipt);
+  const sceneKey = useGameStore((state): SceneKey => `${state.currentScreenId ?? ""}|${state.currentEventId ?? ""}|${state.currentNodeId ?? ""}`);
   const [message, setMessage] = useState<{ key: number; text: string; note: string } | null>(null);
+  // Scene the line expired on; the empty reserved line is kept only while the player is still there.
+  const [expiredOn, setExpiredOn] = useState<SceneKey | null>(null);
+  const sceneKeyRef = React.useRef(sceneKey);
+  sceneKeyRef.current = sceneKey;
   // The receipt restored from a save is the previous session's choice; announcing it again after 「작전 계속」 made an
   // old route shift look new. Only receipts committed after this mount are announced.
   const mountedSequenceRef = React.useRef(receipt?.sequence ?? null);
@@ -77,17 +88,22 @@ export const AxisShiftToast: React.FC = () => {
     const mutations = routeShiftMutations(receipt.axisMutations);
     if (!mutations.length) return;
     setMessage({ key: receipt.sequence, text: mutations.map((mutation) => routeShiftText(mutation.key, mutation.after)).join(" · "), note: routeShiftEndingNote(mutations) });
+    setExpiredOn(null);
     if (hideTimerRef.current !== null) window.clearTimeout(hideTimerRef.current);
-    // Two lines now: 4.2 s to read them (was 2.6 s for one).
-    hideTimerRef.current = window.setTimeout(() => { hideTimerRef.current = null; setMessage(null); }, 4200);
+    // Two parts (shift + ending note): 4.2 s to read them (was 2.6 s for one).
+    hideTimerRef.current = window.setTimeout(() => { hideTimerRef.current = null; setMessage(null); setExpiredOn(sceneKeyRef.current); }, 4200);
   }, [receipt?.sequence]);
 
-  if (!message) return null;
+  const holdSpace = !message && expiredOn !== null && expiredOn === sceneKey;
   return (
-    <div key={message.key} className="axis-shift-toast tactical-frame" role="status" aria-live="polite" data-part1-axis-shift="true" data-axis-shift-note="true">
-      <span className="eyebrow">경로가 기울었다</span>
-      <strong>{message.text}</strong>
-      <small className="axis-shift-toast__note">{message.note}</small>
+    <div className="axis-shift-slot" role="status" aria-live="polite" data-part1-axis-shift-slot="true" data-axis-shift-hold={holdSpace ? "true" : undefined}>
+      {message ? (
+        <p key={message.key} className="axis-shift-toast" data-part1-axis-shift="true" data-axis-shift-note="true" title={`경로가 기울었다 · ${message.text} — ${message.note}`}>
+          <span className="eyebrow">경로가 기울었다</span>
+          <strong>{message.text}</strong>
+          <small className="axis-shift-toast__note">{message.note}</small>
+        </p>
+      ) : null}
     </div>
   );
 };

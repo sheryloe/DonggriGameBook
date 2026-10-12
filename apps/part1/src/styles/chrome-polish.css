@@ -56,6 +56,35 @@
   }
 }
 
+/* r131 review 51 / bug 4 (2026-10-13): at 1280 the deadline chip (261px) and 「치료 가능」 together left the vitals group
+   too little room; the group (flex-wrap in HUD.tsx) wrapped to two rows, the button row to two more, and in the fixed
+   80px bar the centred block overflowed above the viewport (first row at y=-2). On desktop widths the vitals never wrap
+   and never shrink; the status chips give up width instead (one line, ellipsis, full text in title / aria-label), and
+   the bar grows downward if something still does not fit, so the sticky HUD never draws above the top edge. */
+@media (min-width: 1101px) {
+  /* Below ~1200px the whole button row may still drop under the vitals as one clean second row (growing downward). */
+  .hud-container { height: auto; min-height: var(--hud-height); flex-wrap: wrap; row-gap: 4px; }
+  .hud-container > .hud-status-group { flex: 0 0 auto; flex-wrap: nowrap !important; }
+  .hud-container .hud-mini-stats { flex-wrap: nowrap !important; }
+  .hud-container > .hud-chapter { flex: 0 0 auto; white-space: nowrap; }
+  .hud-container > .hud-actions { flex: 1 1 360px; min-width: 0; flex-wrap: nowrap !important; justify-content: flex-end; }
+  .hud-container .hud-actions > .hud-btn,
+  .hud-container .hud-actions > .hud-dock-slot { flex: 0 0 auto; white-space: nowrap; }
+  .hud-container .hud-actions > .status-chip {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 4.5em;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: left;
+    line-height: 22px;
+  }
+  /* The deadline chip gives up width first but keeps 「기한 N시간 남음」 readable. */
+  .hud-container .hud-actions > .status-chip[data-hud-deadline],
+  .hud-container .hud-actions > .status-chip.flicker-anim { flex-shrink: 4; min-width: 8.5em; }
+}
+
 /* ---- 4. failed images (r124 review defect 10) ----
    App.tsx marks an <img> whose request failed with data-part1-img-failed. The broken-image glyph and the alt text
    disappear; the box keeps its size so the layout does not jump, and the dark frame behind it shows instead. */

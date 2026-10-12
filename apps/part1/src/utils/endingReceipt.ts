@@ -308,7 +308,7 @@ function relationshipRow(input: EndingReceiptInput, mode: EndingReceiptRule["rel
   if (endingId === "P1_END_SMUGGLER_TIDE") {
     return {
       label: "살아남은 관계",
-      text: `정노아의 시장을 털고도(신뢰 ${trust.observed}) 그의 지하망이 통로를 넘겨줬습니다. 김아라는 잃었고, 정노아와는 우정이 아니라 셈이 남은 관계로 다음 파트에 이어집니다.`,
+      text: `정노아의 시장을 털고도(신뢰 ${trust.observed}) 그의 지하망이 통로를 넘겨줬습니다. 김아라는 잃었고, 정노아와는 갚을 빚이 남은 거래 관계로 다음 파트에 이어집니다.`,
       refs: [eventRef(input, market, groups.market), trust],
     };
   }

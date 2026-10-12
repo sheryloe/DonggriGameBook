@@ -158,7 +158,8 @@ assert.equal(sha(noncombatPreview), "46547ecc084540f7cf728bd7f78a6e5d38853c86f3a
 // 2026-09-15 (APR-DGB-QUEST-018 lane 5, FULL-REVIEW-260915): narration/system/outcome copy re-authored per reviewer A/B findings; digest re-pinned from the measured value.
 // 2026-10-03 (spoken-text-v1 + display-text-v1): 401 read-aloud scene-line rewrites and 711 on-screen title/summary/body/carry/ending rewrites across CH01-CH05; re-pinned from the measured value.
 // 2026-10-12 (L3, user rule: no AI-sounding text): 71 block emphasis strings rewritten as concrete observations; re-pinned from the measured value.
-assert.equal(sha(dialogue), "3e7bf1b67ca04d59bf734edfff984c683798d8f97ca60c6ce0850114bcfb03f3","approved dialogue changed outside the exact P0 text ledger");
+// 2026-10-13 r133: 3 emphasis replacements and 10 emphasis removals (lines that only repeated the dialogue above); re-pinned from the measured value.
+assert.equal(sha(dialogue), "55ac7da51c2e7ad947a571a6af257f41b561f581797c1664d9191c072f9a9647","approved dialogue changed outside the exact P0 text ledger");
 assert.equal(approvedP0TextObserved.size, APPROVED_P0_TEXT.size, "approved P0 text block count changed");
 assert.equal(approvedMovementTextObserved.size, APPROVED_MOVEMENT_TEXT.size, "approved movement text count changed");
 assert.equal(approvedQuestResolutionObserved.size, APPROVED_QUEST_RESOLUTION_EFFECTS.size, "approved quest-resolution choice count changed");

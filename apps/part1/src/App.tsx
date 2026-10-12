@@ -594,7 +594,6 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
       {/* Gamer review 97: keyboard and screen-reader users land on the HUD first; this jumps straight to the scene. */}
       {!showResumeGate && !isCinematicPrologue ? <a className="skip-to-content" href="#part1-main">본문으로 건너뛰기</a> : null}
       {!showResumeGate && !isCinematicPrologue ? <HUD /> : null}
-      {!showResumeGate && !isCinematicPrologue ? <AxisShiftToast /> : null}
       {!showResumeGate && !isCinematicPrologue ? <AutosaveBadge /> : null}
       {!showResumeGate ? <SfxDirector /> : null}
       {!showResumeGate && !isCinematicPrologue ? (
@@ -760,6 +759,8 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
               <span className="screen-dock-slot" data-part1-screen-dock-slot="true" />
             </div>
           ) : null}
+          {/* r131 review bug 1: the route-shift line is an inline slot directly under the HUD, never an overlay. */}
+          {!showResumeGate && !isCinematicPrologue ? <AxisShiftToast /> : null}
           {!showResumeGate && !isCinematicPrologue && currentScreenId !== "RESULT" && currentScreenId !== "FAILURE" ? (
             <div className="part1-receipt-strip" data-part1-receipt-strip="true">
               <LastChoiceReceiptPanel />

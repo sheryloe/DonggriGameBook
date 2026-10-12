@@ -10,7 +10,7 @@ import { applyFrameTone, frameToneLabel, part1FrameTone, runFrameCue } from "../
 import { markInteraction } from "../utils/telemetry";
 import type { EncounterPattern, PatternTag } from "../utils/encounterPatterns";
 import {
-  EXHAUSTION_NOTE, isExhausted, boundedRecoveryGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, chapterEncounterHint, ensureAffordableEncounterPatterns, pickEncounterPatterns, previewEncounterPattern, resolveEncounterPattern, survivalLoadoutBonus, type EncounterPatternPreview, type EncounterResolution } from "../utils/encounterResolver";
+  EXHAUSTION_NOTE, PRESSURE_OVERFLOW_RATIO, isExhausted, boundedRecoveryGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, chapterEncounterHint, ensureAffordableEncounterPatterns, pickEncounterPatterns, previewEncounterPattern, resolveEncounterPattern, survivalLoadoutBonus, type EncounterPatternPreview, type EncounterResolution } from "../utils/encounterResolver";
 
 import "../styles/battle-polish.css";
 
@@ -76,15 +76,33 @@ function gaugePercent(units: number, gaugeMax: number): number {
   return units < 0 ? -magnitude : magnitude;
 }
 
-function reliefRangeLabel(relief: readonly [number, number], gaugeMax: number): string {
-  const a = Math.abs(gaugePercent(relief[0], gaugeMax)), b = Math.abs(gaugePercent(relief[1], gaugeMax));
+function reliefRangeLabel(relief: readonly [number, number], gaugeMax: number, capUnits = Infinity): string {
+  const cap = Math.max(0, capUnits);
+  const a = Math.abs(gaugePercent(Math.min(Math.abs(relief[0]), cap), gaugeMax)), b = Math.abs(gaugePercent(Math.min(Math.abs(relief[1]), cap), gaugeMax));
   const low = Math.min(a, b), high = Math.max(a, b);
   return low === high ? `${low}%` : `${low}-${high}%`;
 }
 
-/** 「거리 30-45%」 when the outcome opens distance; 「압박 +15%」 when it closes it (a failure raises the pressure). */
-function reliefLabel(relief: readonly [number, number], gaugeMax: number): string {
-  return relief[1] < 0 ? `압박 +${reliefRangeLabel(relief, gaugeMax)}` : `거리 ${reliefRangeLabel(relief, gaugeMax)}`;
+/**
+ * 「거리 30-45%」 when the outcome opens distance; 「압박 최대 +15%」 when it closes it (a failure raises the pressure).
+ * r131 review 35/39 + bugs 2·3 (2026-10-13): pressure is clamped to 0..maxThreatPressure × PRESSURE_OVERFLOW_RATIO
+ * (gameStore.updateThreatPressure), so with `pressureNow` (units) the range is cut to what can actually move — a success
+ * cannot open more distance than the pressure left, a failure cannot add more than the headroom, and at the cap the
+ * failure says 「압박 이미 최대」 instead of a rise that will not happen.
+ */
+function reliefLabel(relief: readonly [number, number], gaugeMax: number, pressureNow?: number): string {
+  if (relief[1] < 0) {
+    if (pressureNow === undefined) return `압박 최대 +${reliefRangeLabel(relief, gaugeMax)}`;
+    const headroom = Math.max(0, gaugeMax * PRESSURE_OVERFLOW_RATIO - pressureNow);
+    return headroom <= 0 ? "압박 이미 최대" : `압박 최대 +${reliefRangeLabel(relief, gaugeMax, headroom)}`;
+  }
+  return `거리 ${reliefRangeLabel(relief, gaugeMax, pressureNow === undefined ? Infinity : pressureNow)}`;
+}
+
+/** Signed gauge percent of the change the store actually applied (positive = distance opened, negative = pressure rose). */
+function appliedReliefPercent(pressureBefore: number, pressureAfter: number, gaugeMax: number): number {
+  const units = pressureBefore - pressureAfter;
+  return Math.abs(units) < 1e-9 ? 0 : gaugePercent(units, gaugeMax);
 }
 
 /** A fatal roll is not a success chance: no 6–94% clamp — tiny risks read 「<1」, certain ones 「100」. */
@@ -107,6 +125,8 @@ export function battleOutcomeLogLine(input: {
   text: string;
   chancePercent: number;
   reliefPercent: number;
+  /** r131 bug 2: the failure would have raised the pressure but it was already at its cap (applied change 0). */
+  pressureAtCap?: boolean;
 }): string {
   const tagMatch = /^\s*\[([^\]]+)\]\s*/u.exec(input.text);
   const ownTag = tagMatch?.[1]?.trim() ?? null;
@@ -120,9 +140,11 @@ export function battleOutcomeLogLine(input: {
     const concessive = /(.+?)지만\s+[^.]*?(물러났|빠져나왔|벌었|피했|열렸|빠졌)[^.]*\.?$/u.exec(body);
     if (concessive) body = `${concessive[1]}다.`;
     if (!/[.!?]$/u.test(body)) body += ".";
-    body += input.reliefPercent < 0
-      ? ` 거리가 좁혀졌다 (접근 압박 +${Math.abs(input.reliefPercent)}%).`
-      : ` 접근 압박은 ${input.reliefPercent}%밖에 줄지 않았다.`;
+    body += input.pressureAtCap
+      ? " 거리를 벌리지 못했다 (접근 압박은 이미 최대)."
+      : input.reliefPercent < 0
+        ? ` 거리가 좁혀졌다 (접근 압박 +${Math.abs(input.reliefPercent)}%).`
+        : ` 접근 압박은 ${input.reliefPercent}%밖에 줄지 않았다.`;
   } else if (!/[.!?]$/u.test(body)) {
     body += ".";
   }
@@ -131,8 +153,8 @@ export function battleOutcomeLogLine(input: {
   return `[${tag}] ${body}`;
 }
 
-function outcomeCostLabel(outcome: EncounterPatternPreview["partial"], gaugeMax = 100): string {
-  const parts = [reliefLabel(outcome.pressureRelief, gaugeMax)];
+function outcomeCostLabel(outcome: EncounterPatternPreview["partial"], gaugeMax = 100, pressureNow?: number): string {
+  const parts = [reliefLabel(outcome.pressureRelief, gaugeMax, pressureNow)];
   const deltas = outcome.exposureStatDeltas;
   if ((deltas.injury ?? 0) > 0) parts.push(`부상 +${deltas.injury}`);
   // Gamer review 9/24: `infection` is the 「감염 위험」 gauge that ends a run (HUD, onboarding); the encounter screen
@@ -223,13 +245,13 @@ function bossWeaknessLabel(pattern: EncounterPattern): string | null {
   return edge && edge.tags.some((tag) => pattern.tags.includes(tag)) ? `보스 약점 · ${edge.label}` : null;
 }
 
-function patternChips(pattern: EncounterPattern, preview: EncounterPatternPreview, stamina: number, sacrificeItemLabel?: string, gaugeMax = 100, spend: { medicalLabel?: string; ammoLabel?: string; observed?: boolean } = {}): Array<{ label: string; value: string }> {
+function patternChips(pattern: EncounterPattern, preview: EncounterPatternPreview, stamina: number, sacrificeItemLabel?: string, gaugeMax = 100, spend: { medicalLabel?: string; ammoLabel?: string; observed?: boolean } = {}, pressureNow?: number): Array<{ label: string; value: string }> {
   const chips = [
-    { label: "성공", value: `${chancePercent(preview.chance)}% · ${reliefLabel(preview.success.pressureRelief, gaugeMax)}` },
+    { label: "성공", value: `${chancePercent(preview.chance)}% · ${reliefLabel(preview.success.pressureRelief, gaugeMax, pressureNow)}` },
     // The folded card already carries the two deciding costs; the unfolded one now spells out every cost of a partial
     // result and a failure (it used to end in 「외 2」, whose contents only a mouse hover could read).
-    { label: "부분", value: outcomeCostLabel(preview.partial, gaugeMax) },
-    { label: "실패 시", value: outcomeCostLabel(preview.failure, gaugeMax) },
+    { label: "부분", value: outcomeCostLabel(preview.partial, gaugeMax, pressureNow) },
+    { label: "실패 시", value: outcomeCostLabel(preview.failure, gaugeMax, pressureNow) },
     // Gamer review 36: exhaustion costs -10% success and 1.5x exposure, but the card only ever showed the price,
     // leaving the player to subtract. Show what is left after this action, and name the one that empties the bar.
     // A card the player cannot afford says what it needs instead of 「→ 남음 0 · 탈진」, which read as playable.
@@ -645,11 +667,18 @@ const BattleEncounter: React.FC = () => {
     const outcomeLog = repeatObserve
       ? `${resolution.outcome === "success" ? "[관찰]" : "[부분 성공]"} 이미 읽은 박자를 다시 확인했다 — 관찰 이점은 한 번뿐이라 더 오르지 않는다.`
       : resolution.outcome === "success" ? pattern.successLog : resolution.outcome === "partial" ? pattern.partialLog : pattern.failLog;
-    addBattleLog(battleOutcomeLogLine({ outcome: resolution.outcome, text: outcomeLog, chancePercent: chancePercent(resolution.chance), reliefPercent: gaugePercent(resolution.pressureRelief, maxThreatPressure) }));
+    // r131 review 35/39 + bugs 2·3 (2026-10-13): the stamp, popup and log said the nominal relief — 「압박 +34%」 on a bar
+    // already at its cap, 「거리 -156%」 on a bar at 40%. The store clamps the pressure (0..max × PRESSURE_OVERFLOW_RATIO),
+    // so the change is applied first and every line below says what actually moved.
+    const pressureBefore = Number(useGameStore.getState().battleState?.threatPressure ?? threatPressure);
+    updateThreatPressure(-resolution.pressureRelief);
+    const pressureAfter = Number(useGameStore.getState().battleState?.threatPressure ?? Math.max(0, pressureBefore - resolution.pressureRelief));
+    const reliefPct = appliedReliefPercent(pressureBefore, pressureAfter, maxThreatPressure);
+    const pressureAtCap = resolution.pressureRelief < 0 && reliefPct === 0;
+    addBattleLog(battleOutcomeLogLine({ outcome: resolution.outcome, text: outcomeLog, chancePercent: chancePercent(resolution.chance), reliefPercent: reliefPct, pressureAtCap }));
     // Gamer review D1: a 1.2s stamp says what just happened before the numbers move.
     const stampDeltas = Object.entries(resolution.statDeltas).filter(([key, value]) => value && key !== "stamina").map(([key, value]) => `${({ injury: "부상", infection: "감염", contamination: "오염", noise: "소음", mental: "판단력" } as Record<string, string>)[key] ?? key} ${Number(value) > 0 ? "+" : ""}${value}`).slice(0, 3).join(" · ");
-    const reliefPct = gaugePercent(resolution.pressureRelief, maxThreatPressure);
-    const reliefStamp = reliefPct < 0 ? `압박 +${-reliefPct}%` : `거리 -${reliefPct}%`;
+    const reliefStamp = pressureAtCap ? "압박 최대 유지" : reliefPct < 0 ? `압박 +${-reliefPct}%` : reliefPct > 0 ? `거리 -${reliefPct}%` : "거리 그대로";
     setStamp({ outcome: resolution.outcome, text: `${resolution.outcome === "success" ? "성공" : resolution.outcome === "partial" ? "부분 성공" : "실패"} · ${reliefStamp}${stampDeltas ? ` · ${stampDeltas}` : ""}`, key: Date.now() });
     scheduleEncounterTimer(() => setStamp(null), 1200);
     // Gamer review 76: each judgement tier has its own short cue (rising / flat / falling); a clean success also keeps
@@ -658,9 +687,9 @@ const BattleEncounter: React.FC = () => {
     if (resolution.outcome === "success") playSignalBurst();
     applyResolution(pattern, resolution);
     if (pattern.observedAfterUse && resolution.outcome !== "failure") setIsObserved(true);
-    updateThreatPressure(-resolution.pressureRelief);
-    if (reliefPct < 0) addPopup(`거리 좁혀짐 · 압박 +${-reliefPct}%`, "risk");
-    else addPopup(`${resolution.outcome === "success" ? "거리" : resolution.outcome === "partial" ? "부분 거리" : "비틀린 거리"} -${reliefPct}%`, "distance");
+    if (pressureAtCap) addPopup("압박은 이미 최대", "risk");
+    else if (reliefPct < 0) addPopup(`거리 좁혀짐 · 압박 +${-reliefPct}%`, "risk");
+    else if (reliefPct > 0) addPopup(`${resolution.outcome === "success" ? "거리" : resolution.outcome === "partial" ? "부분 거리" : "비틀린 거리"} -${reliefPct}%`, "distance");
 
     if (resolution.fatal) {
       addBattleLog(isHumanThreat ? "[중상] 상처가 깊다. 이 조우는 잃었고, 빠져나갈 시간부터 사라진다." : "[감염 위기] 상처 안쪽의 열이 번진다. 더 버티지 못하고 이 조우에서 밀려난다.");
@@ -676,7 +705,7 @@ const BattleEncounter: React.FC = () => {
       : exposureInjury && exposureInfection ? "[감염 위험] 물린 것은 아니지만 오염과 상처가 함께 번진다."
         : exposureInfection ? "[감염 위험] 물린 것은 아니지만 오염이 몸 안으로 스민다."
           : "[노출] 물리지는 않았지만 부딪히고 긁힌 자리가 남는다.");
-    if (threatPressure - resolution.pressureRelief <= 0) {
+    if (pressureAfter <= 0) {
       addBattleLog(resolution.outcome === "failure" ? "[아슬한 이탈] 실패한 움직임 끝에서도 몸 하나 빠져나갈 틈은 남았다." : "[생존] 위협의 박자에서 빠져나왔다. 지금 움직이면 된다.");
       finishEncounter(true);
       return;
@@ -753,7 +782,7 @@ const BattleEncounter: React.FC = () => {
             <div className="encounter-boss-card tactical-frame" role="button" tabIndex={0} aria-label={`중대 감염체 진입: ${enemyName}. ${bossRule ?? ""} 누르면 시작`} ref={(node) => node?.focus({ preventScroll: true })} data-part1-boss-card="true" onClick={() => setBossCardSeen(true)} onKeyDown={(keyEvent) => { if (keyEvent.key === "Enter" || keyEvent.key === " ") { keyEvent.preventDefault(); setBossCardSeen(true); } }}>
               <p className="eyebrow">중대 감염체 · {chapterLabel(currentChapterId)}</p>
               <strong>{enemyName}</strong>
-              <span>{bossRule ?? "죽이는 싸움이 아니라 빠져나오는 싸움이다."}</span>
+              <span>{bossRule ?? "다 쓰러뜨리지 않아도 된다. 길이 열리면 빠져나간다."}</span>
               <small>누르면 바로 시작</small>
             </div>
           ) : null}
@@ -799,7 +828,7 @@ const BattleEncounter: React.FC = () => {
             <span className="meter">
               <span style={{ width: `${pressurePercent}%` }} />
             </span>
-            <div className="encounter-readout" data-has-odds={lastOdds ? "true" : "false"}>{lastOdds ?? "상황마다 네 가지 대응이 다시 열린다. 죽이는 것이 아니라 빠져나오는 싸움이다."}</div>
+            <div className="encounter-readout" data-has-odds={lastOdds ? "true" : "false"}>{lastOdds ?? "상황마다 네 가지 대응이 다시 열린다. 다 쓰러뜨리지 않아도, 길이 열리면 빠져나갈 수 있다."}</div>
           </div>
         </section>
 
@@ -846,7 +875,7 @@ const BattleEncounter: React.FC = () => {
             {recoveryUrgent ? recoveryCard : null}
             {offeredPatterns.map((pattern, index) => {
               const preview = offeredPreviews.get(pattern.id) ?? previewEncounterPattern(pattern, resolutionContext);
-              const chips = patternChips(pattern, preview, stamina, loadout.sacrificeItemLabel, maxThreatPressure, spendLabels);
+              const chips = patternChips(pattern, preview, stamina, loadout.sacrificeItemLabel, maxThreatPressure, spendLabels, threatPressure);
               const affordable = canAffordEncounterPattern(pattern, stamina);
               // Gamer review 31: this is a game about getting out, and the slip-past options are measurably the safer
               // ones (0.62 success / 8 injury against 0.54 / 12). Name them so that reading is available at the decision.
@@ -860,7 +889,7 @@ const BattleEncounter: React.FC = () => {
               const chancePct = chancePercent(preview.chance);
               const recoveryAfter = affordable ? recoveryAfterLine(preview.success, injuryPercent, infectionPercent) : null;
               return (
-                <button key={`${pattern.id}-${patternRoll}-${index}`} type="button" className="tactical-frame encounter-action-card bp-card" data-affordable={affordable} data-encounter-slip={isSlipPast ? "true" : undefined} data-bp-chance={chancePct >= 55 ? "high" : chancePct >= 40 ? "mid" : "low"} onClick={() => handlePattern(pattern)} disabled={isProcessing || !affordable} title={`실패 시 전체: ${outcomeCostLabel(preview.failure, maxThreatPressure)}\n부분 성공: ${outcomeCostLabel(preview.partial, maxThreatPressure)}`}>
+                <button key={`${pattern.id}-${patternRoll}-${index}`} type="button" className="tactical-frame encounter-action-card bp-card" data-affordable={affordable} data-encounter-slip={isSlipPast ? "true" : undefined} data-bp-chance={chancePct >= 55 ? "high" : chancePct >= 40 ? "mid" : "low"} onClick={() => handlePattern(pattern)} disabled={isProcessing || !affordable} title={`실패 시 전체: ${outcomeCostLabel(preview.failure, maxThreatPressure, threatPressure)}\n부분 성공: ${outcomeCostLabel(preview.partial, maxThreatPressure, threatPressure)}`}>
                   <span className="bp-card-title"><em className="encounter-action-icon" aria-hidden="true">{patternGlyph(pattern.label, pattern.tags)}</em>{pattern.label}<small className="bp-card-num" aria-hidden="true">[{index + 1}]</small></span>
                   {isSlipPast || bossWeakness || opensWeakness || escapeReach ? (
                     <span className="bp-card-tags">
@@ -884,7 +913,7 @@ const BattleEncounter: React.FC = () => {
                   <small className="encounter-preview-full bp-card-flavor">{pattern.preview}</small>
                   {/* r70 folded the card to its two run-ending costs; the full failure and partial costs stayed only in the
                       hover title, which touch and screen-reader players never get. They are read out here instead. */}
-                  <span className="sr-only">{`실패 시 전체: ${outcomeCostLabel(preview.failure, maxThreatPressure)}. 부분 성공: ${outcomeCostLabel(preview.partial, maxThreatPressure)}.`}</span>
+                  <span className="sr-only">{`실패 시 전체: ${outcomeCostLabel(preview.failure, maxThreatPressure, threatPressure)}. 부분 성공: ${outcomeCostLabel(preview.partial, maxThreatPressure, threatPressure)}.`}</span>
                   <span className="encounter-action-chip-row">
                     {chips.map((chip) => (
                       <span key={`${pattern.id}-${chip.label}`} className="encounter-action-chip">

@@ -50,11 +50,11 @@ export const OnboardingOverlay: React.FC<{ onClose: () => void }> = ({ onClose }
     <div ref={dialogRef} className="onboarding-overlay" role="dialog" aria-modal="true" aria-labelledby="part1-onboarding-title" data-part1-onboarding="true" onKeyDown={handleKeyDown}>
       <section className="onboarding-card tactical-frame">
         <p className="eyebrow">처음 5분에 알아둘 것</p>
-        <h2 id="part1-onboarding-title">숫자 넷이 이 기록을 끝내거나 이어 준다</h2>
+        <h2 id="part1-onboarding-title">아래 네 가지 수치가 차거나 바닥나면 기록이 끊긴다</h2>
         {/* Gamer review 31: the game is built around getting out, not clearing a room — measured in the encounter table,
             where slipping past averages 0.62 success / 8 injury against 0.54 / 12 for everything else. Say it once. */}
         <p className="onboarding-premise" data-part1-onboarding-premise="true">
-          이건 감염체를 없애는 이야기가 아니라 <strong>기록을 안고 빠져나오는</strong> 이야기다. 조우에서도 몰래 지나가거나 우회하는 쪽이 대체로 성공률이 높고 부상이 적다.
+          감염체를 다 쓰러뜨릴 필요는 없다. 목표는 <strong>기록을 안고 빠져나오는</strong> 것이다. 조우에서도 몰래 지나가거나 우회하는 쪽이 대체로 성공률이 높고 부상이 적다.
         </p>
         <ul className="onboarding-rows">
           {ROWS.map((row) => (
