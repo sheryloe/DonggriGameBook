@@ -21,11 +21,14 @@ assert.equal(index.status, "provisional-local-not-uploaded");
 assert.equal(index.files, index.rows.length);
 assert.equal(videos.length, 0);
 // 2026-09-17 USER-20260917-P1-APPROVE-ALL-001 lane 11: 2 event cues + 166 per-line mp3s (167 line cues; 69-B line cue aliases its event mp3).
-assert.equal(tts.length, 169);
+// 2026-10-03 voice v2: the count follows the approved manifest (every distinct cue file is deployed, nothing else under tts/),
+// so promoting narration/system cues does not need a new literal here; the per-cue byte/sha checks below still pin each file.
+assert.equal(tts.length, new Set(voice.cues.map((cue) => cue.runtimePath)).size);
+assert.ok(tts.every((row) => voice.cues.some((cue) => cue.runtimePath === row.runtime_path)), "unapproved_tts_in_index");
 assert.equal(bgm.length, 13);
 assert.equal(sfx.length, 6);
 assert.equal(art.length, index.files - tts.length - bgm.length - sfx.length - 1);
-assert.equal(voice.cues.length, 169);
+assert.ok(voice.cues.length >= 169, `approved_voice_cues_shrank:${voice.cues.length}`);
 for (const cue of voice.cues) {
   assert.equal(cue.runtimeApproved, true);
   assert.equal(cue.approval.referenceCommercialRuntimeRightsConfirmed, true);

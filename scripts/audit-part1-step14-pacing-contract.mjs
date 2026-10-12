@@ -19,11 +19,19 @@ if (fixture === "exit-complete") sources.runner = sources.runner.replace(
 );
 
 const checks = {
-  routine_outcome_auto: /setTimeout\(\(\) => selectChoice\(outcomeChoice\), ROUTINE_OUTCOME_ADVANCE_MS\)/u.test(sources.event)
+  // 2026-10-03 re-pin (owner-approved, gamer review 7/25): the flat 1.8 s routine-result wait became a reading-time wait
+  // (1 s + 55 ms a letter, 1.8-9 s, ×1.6 on 「느리게」); the floor stays 1800.
+  routine_outcome_auto: /setTimeout\(\(\) => selectChoice\(outcomeChoice\), routineOutcomeAdvanceMs\)/u.test(sources.event)
+    && /const routineOutcomeAdvanceMs = outcomeReadingDelayMs\(/u.test(sources.event)
+    && /ROUTINE_OUTCOME_MIN_ADVANCE_MS = 1800;/u.test(sources.event)
     && /data-auto-advance=\{autoAdvance \? "routine" : "manual"\}/u.test(sources.outcome),
-  unique_outcome_manual: /autoAdvance=\{isCompactOutcome\}/u.test(sources.event),
+  // 2026-10-03 re-pin: the prop also honours the player's auto-advance setting and the per-result 「멈춤」; unique beats
+  // still never auto-advance (isCompactOutcome is false for them).
+  unique_outcome_manual: /autoAdvance=\{isCompactOutcome && autoAdvance && !outcomeHeld\}/u.test(sources.event),
   single_path_auto: /data-single-path-auto/u.test(sources.event)
-    && /setTimeout\(\(\) => selectChoice\(singlePathChoice\), ROUTINE_OUTCOME_ADVANCE_MS\)/u.test(sources.event),
+    // 2026-10-03 re-pin: this pin was already stale — single-path scenes have used their own reading/voice delay
+    // (singlePathAdvanceDelay, 4.2-7 s) since gamer review 73/80, not the routine-result constant.
+    && /setTimeout\(\(\) => selectChoice\(singlePathChoice\), singlePathAdvanceDelay\)/u.test(sources.event),
   optional_travel_explicit_defer: /data-testid="defer-optional-travel"/u.test(sources.map)
     && /if \(canDeferTravel && !isTravelTarget\)/u.test(sources.map),
   stranded_travel_deferrable: /travelTarget\.node_id !== currentNodeId\s+&& reachableIds\.size === 0/u.test(sources.map)

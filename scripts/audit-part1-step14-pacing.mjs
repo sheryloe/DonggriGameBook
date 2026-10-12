@@ -39,12 +39,14 @@ if (negative === "routine-auto") eventSource.replace('autoSelectChoice(event.cho
 
 const directChoiceContract = /useState\(true\)/u.test(eventSource)
   && /setChoicesRevealed\(true\)/u.test(eventSource)
-  && /ROUTINE_OUTCOME_ADVANCE_MS\s*=\s*1800/u.test(eventSource);
-const routineAutoContract = /window\.setTimeout\(\(\) => selectChoice\(outcomeChoice\), ROUTINE_OUTCOME_ADVANCE_MS\)/u.test(eventSource)
-  && /autoAdvance=\{isCompactOutcome\}/u.test(eventSource)
+  // 2026-10-03 re-pin (owner-approved, gamer review 7/25): routine results wait by reading time; 1800 ms is the floor.
+  && /ROUTINE_OUTCOME_MIN_ADVANCE_MS\s*=\s*1800/u.test(eventSource);
+// 2026-10-03 re-pin: reading-time delay variable, and the prop honours the auto-advance setting and 「멈춤」.
+const routineAutoContract = /window\.setTimeout\(\(\) => selectChoice\(outcomeChoice\), routineOutcomeAdvanceMs\)/u.test(eventSource)
+  && /autoAdvance=\{isCompactOutcome && autoAdvance && !outcomeHeld\}/u.test(eventSource)
   && /data-auto-advance=\{autoAdvance \? "routine" : "manual"\}/u.test(outcomeControlsSource);
 const uniqueManualContract = /outcomeKind !== "unique-emotional-beat"/u.test(eventSource)
-  && /autoAdvance=\{isCompactOutcome\}/u.test(eventSource);
+  && /autoAdvance=\{isCompactOutcome && autoAdvance && !outcomeHeld\}/u.test(eventSource);
 const mapInputContract = /markInteraction\("map_node_select"/u.test(chapterMapSource);
 const battleInputContract = /markInteraction\("battle_pattern_select"/u.test(battleSource);
 

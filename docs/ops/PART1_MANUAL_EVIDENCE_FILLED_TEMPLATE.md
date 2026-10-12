@@ -1,9 +1,9 @@
 # Part 1 수동 증거 입력 템플릿
 
-- generated_at: 2026-08-12T22:15:44.021Z
+- generated_at: 2026-09-18T15:28:54.002Z
 - source_packet_generated_at: 2026-08-12T22:15:39.709Z
 - tts_comparison_packet_generated_at: 2026-08-12T22:15:39.419Z
-- manual_session_challenge_phrase: DGB-P1-31983E35192E8AF8
+- manual_session_challenge_phrase: DGB-P1-B984E97145B90D1B
 - template_json: `docs/ops/PART1_MANUAL_EVIDENCE_FILLED.template.json`
 - target_json: `docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json`
 
@@ -24,7 +24,7 @@
 ## Session Challenge
 
 - challenge_packet: `docs/ops/PART1_MANUAL_SESSION_CHALLENGE.json`
-- current_phrase: `DGB-P1-31983E35192E8AF8`
+- current_phrase: `DGB-P1-B984E97145B90D1B`
 - `manual_session_challenge.operator_ack=true` after the operator starts the real physical session.
 - `manual_session_challenge.visible_in_screenshot_or_video=true` only when the phrase is visible in a screenshot or video asset.
 - `manual_session_challenge.mobile_capture_note` must include the exact phrase above.

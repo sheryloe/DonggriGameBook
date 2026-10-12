@@ -23,30 +23,31 @@ const EXPECTED_VOICE_BYTES = 100652;
 const EXPECTED_VOICE_SHA256 = "40a747ba4c3dd7d57e0f6d62b63258c1344bcf12cd2b114e33dc16cfba0ece81";
 const EXPECTED_VOICE_DURATION_MS = 6264;
 const EXPECTED_MOBILE_TIMELINE_MS = 21600;
+// 2026-10-03 art batch2: the four prologue stills were repainted in the cold oil set (same paths and sizes); re-pinned.
 const EXPECTED_STILLS = Object.freeze([
   {
     id: "city",
     path: "/generated/images/teaser_ch01_entry.webp",
-    bytes: 72708,
-    sha256: "bbe12bc8ce7c4b4ed40ede9b9d7c593f0a853cc0d8d808e90b420cdcbc23a6de",
+    bytes: 122178,
+    sha256: "9067b84de3ebbb701f6e5cf8b0b9255689533f3fd9d8a2d28f5229a04b4da411",
   },
   {
     id: "call",
     path: "/generated/images/teaser_ch01_pressure.webp",
-    bytes: 92588,
-    sha256: "8df4073e00d6fdd8f98faf63cb4abe70282bfa07f8d05bd529f75ab16e0048e8",
+    bytes: 130450,
+    sha256: "81adff25b41e5f85f3165bc209f24c263881606eb385ac25e3b406c4f3c63145",
   },
   {
     id: "line",
     path: "/generated/images/bg_ch01_yeouido_ash_primary.webp",
-    bytes: 97070,
-    sha256: "b472ae68ef7140366e9a48fdc91bfee811952b3335dc46d9791b2fb91a1f2906",
+    bytes: 137434,
+    sha256: "2b44f3fc81378acc8ebc675a2b031c68425670c8a2cff134a78b4ed4dd6b5a20",
   },
   {
     id: "cost",
     path: "/generated/images/teaser_ch01_preclimax.webp",
-    bytes: 75282,
-    sha256: "3f50d401a5ea022735b04bc653dbf5736372d728585fc524d4a66546b7a95d73",
+    bytes: 158086,
+    sha256: "3175b0f49059341f31aba29c284bc48014e205431cfe8b8400d69b5a8310e6c3",
   },
 ]);
 const FORBIDDEN_REVEALS = [

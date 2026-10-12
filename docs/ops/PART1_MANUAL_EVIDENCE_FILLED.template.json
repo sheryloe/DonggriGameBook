@@ -336,9 +336,9 @@
   },
   "manual_session_challenge": {
     "challenge_packet": "docs/ops/PART1_MANUAL_SESSION_CHALLENGE.json",
-    "challenge_nonce": "31983E35192E8AF8",
-    "challenge_phrase": "DGB-P1-31983E35192E8AF8",
-    "challenge_source_hash": "31983e35192e8af88c6cb1aecec8a809aaa60c0ce9dfeb142c94157135bf65a8",
+    "challenge_nonce": "B984E97145B90D1B",
+    "challenge_phrase": "DGB-P1-B984E97145B90D1B",
+    "challenge_source_hash": "b984e97145b90d1b0673d7f8f03551813791a12d1c7e0d9e8a8158b04b1adb0d",
     "operator_ack": false,
     "visible_in_screenshot_or_video": false,
     "mobile_capture_note": "",

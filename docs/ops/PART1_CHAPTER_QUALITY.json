@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.part1_chapter_quality.v1",
-  "generated_at": "2026-09-18T14:52:35.512Z",
+  "generated_at": "2026-10-11T19:41:48.829Z",
   "method": "agent playthrough on 2026-08-08 plus static measurement; each lens is 10 points, 50 per chapter",
   "lenses": {
     "prose": "제목 메아리와 3회를 넘는 문장 반복",
@@ -19,22 +19,22 @@
       "art_keys": 14,
       "speakers": 4,
       "defects": {
-        "title_echo": 2,
+        "title_echo": 1,
         "third_person_in_dialogue": 0,
         "foreign_speaker": 0,
-        "outcome_repeats_action": 4,
-        "duplicate_line_types": 16,
+        "outcome_repeats_action": 15,
+        "duplicate_line_types": 4,
         "worst_line_repeat": 2,
         "excess_repeats_over_3": 0,
         "choiceless_events": 0
       },
       "score": {
-        "prose": 9.3,
+        "prose": 9.6,
         "voice": 10,
-        "agency": 9.2,
+        "agency": 7.1,
         "art": 10,
-        "density": 7.8,
-        "total": 46.3
+        "density": 7.9,
+        "total": 44.6
       }
     },
     {
@@ -49,8 +49,8 @@
         "title_echo": 0,
         "third_person_in_dialogue": 0,
         "foreign_speaker": 0,
-        "outcome_repeats_action": 0,
-        "duplicate_line_types": 26,
+        "outcome_repeats_action": 9,
+        "duplicate_line_types": 13,
         "worst_line_repeat": 2,
         "excess_repeats_over_3": 0,
         "choiceless_events": 0
@@ -58,10 +58,10 @@
       "score": {
         "prose": 10,
         "voice": 10,
-        "agency": 10,
+        "agency": 7.8,
         "art": 10,
-        "density": 8.3,
-        "total": 48.3
+        "density": 8.4,
+        "total": 46.2
       }
     },
     {
@@ -76,8 +76,8 @@
         "title_echo": 1,
         "third_person_in_dialogue": 0,
         "foreign_speaker": 2,
-        "outcome_repeats_action": 1,
-        "duplicate_line_types": 28,
+        "outcome_repeats_action": 8,
+        "duplicate_line_types": 13,
         "worst_line_repeat": 2,
         "excess_repeats_over_3": 0,
         "choiceless_events": 0
@@ -85,10 +85,10 @@
       "score": {
         "prose": 9.5,
         "voice": 4,
-        "agency": 9.7,
+        "agency": 7.7,
         "art": 10,
-        "density": 7.9,
-        "total": 41.1
+        "density": 8.2,
+        "total": 39.4
       }
     },
     {
@@ -103,8 +103,8 @@
         "title_echo": 0,
         "third_person_in_dialogue": 0,
         "foreign_speaker": 0,
-        "outcome_repeats_action": 0,
-        "duplicate_line_types": 58,
+        "outcome_repeats_action": 6,
+        "duplicate_line_types": 40,
         "worst_line_repeat": 2,
         "excess_repeats_over_3": 0,
         "choiceless_events": 0
@@ -112,10 +112,10 @@
       "score": {
         "prose": 10,
         "voice": 10,
-        "agency": 10,
+        "agency": 7.3,
         "art": 10,
-        "density": 9.2,
-        "total": 49.2
+        "density": 9.4,
+        "total": 46.7
       }
     },
     {
@@ -130,8 +130,8 @@
         "title_echo": 1,
         "third_person_in_dialogue": 0,
         "foreign_speaker": 6,
-        "outcome_repeats_action": 2,
-        "duplicate_line_types": 54,
+        "outcome_repeats_action": 6,
+        "duplicate_line_types": 37,
         "worst_line_repeat": 2,
         "excess_repeats_over_3": 0,
         "choiceless_events": 0
@@ -139,12 +139,12 @@
       "score": {
         "prose": 9.6,
         "voice": 0,
-        "agency": 9.3,
+        "agency": 7.9,
         "art": 10,
-        "density": 9.8,
-        "total": 38.7
+        "density": 10,
+        "total": 37.5
       }
     }
   ],
-  "part_average": 44.7
+  "part_average": 42.9
 }

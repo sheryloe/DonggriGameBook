@@ -1088,14 +1088,14 @@
     },
     "p2_p4": {
       "files": 171,
-      "bytes": 14461136,
-      "projection_sha256": "82fa5009bcb3a7d09188580e3261bd5890eb9e20b0f011c5697675feefccef25",
+      "bytes": 14461242,
+      "projection_sha256": "8b04078c7248e9f6d2cc7db288c889f27dab806e1b3c30d6897680a200d564a9",
       "step00_projection_sha256": "3e98d013e2723349e4c8bc4baed281e1f11ec34b292ba77e9b6e863a615aabae",
       "runtime_fingerprint_sha256": "0a92f6c6572f5c7cda9f306a514ea105bb911708fc215ff7efe1fc201e293061"
     },
     "tts": {
       "files": 7,
-      "projection_sha256": "6ce948b53c129e23d623243e47db804cb466f63bd78b238758cd9d42df87aa41",
+      "projection_sha256": "8c315d3fbfbe9014b707dcbaa66588380e310a6f94939362a10e8dcaa54319a0",
       "approved_voice_projection_sha256": "af143aab84dd54535e93b161c2cc12a5d6ce164589777b4b55b37354ac0212dc",
       "text_lock_content_sha256": "8eee3517f0d3bb2a60c4c95226daadfc99899bdc4b9652ebd6d037f15d03f9d6",
       "audio_set_fingerprint": "f50b39a7dbdf132df11e3c5e2ddd892a1def802d3a161c353e013ecb12c0d86a",
@@ -1103,13 +1103,13 @@
       "rows": [
         {
           "path": "apps/part1/src/content/approvedVoiceManifest.json",
-          "bytes": 192366,
-          "sha256": "0f44433fda80a1ea3d29f844c6f26fe7b5165fcf9915a14134e11a3aa15518d7"
+          "bytes": 840825,
+          "sha256": "f15eeb2211075961ce1135b65cfaab21879e7b1d592fee0afcf41885426f0214"
         },
         {
           "path": "apps/part1/src/content/approvedVoiceManifest.ts",
-          "bytes": 3484,
-          "sha256": "b9bf6288cb81a46479bab16b2017e7c45c1962632ee3c3624a828128e942c2a6"
+          "bytes": 4814,
+          "sha256": "2ed2a1d18afab50f3f0e7e6d766ed8c68d8d6950f92b224da745bdc8e67191a3"
         },
         {
           "path": "apps/part1/src/content/prologueSequence.ts",
@@ -1118,8 +1118,8 @@
         },
         {
           "path": "apps/part1/src/screens/PrologueScreen.tsx",
-          "bytes": 22170,
-          "sha256": "38e2df6bc3705485b350578782d70e8dfa288edb5afbff33597298c1865b22fb"
+          "bytes": 22211,
+          "sha256": "6cfe1ab7c4c5b29389032334c0aaf87f2d9c3b67ce0040c6c4ded9be8ad946a1"
         },
         {
           "path": "apps/part1/src/utils/prologueVoice.ts",
@@ -11122,6 +11122,6 @@
   "integrity": {
     "canonicalization": "recursive-key-sorted compact JSON UTF-8",
     "auditor_source_sha256": "bc273a42d2ed2edd2074fe2d4914a446ef2e6c4c96b46084b689fcd7cfda5ead",
-    "contract_payload_sha256": "72b6b1270e1ab3cd7ff4c6d95bfc8966dc9207af374c1e0a399b3377a0013900"
+    "contract_payload_sha256": "05f3503f6aaf0a33da7f0262b72854fcc861fea3fc6620c5c2c4fa81b235b46b"
   }
 }

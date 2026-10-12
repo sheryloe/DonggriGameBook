@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { buildPart1ResultReceipt } from "../apps/part1/src/utils/resultReceipt";
+import { buildPart1ResultReceipt, part1ReceiptDecisionReached } from "../apps/part1/src/utils/resultReceipt";
 
 const branches = [
   ["CH01", "EV_CH01_AGENCY_OUTCOME_CH01_APPROACH_CAREFUL", "EV_CH01_AGENCY_OUTCOME_CH01_ARCHIVE_OPEN"],
@@ -44,10 +44,14 @@ for (const [chapterId, hookOutcome, decisionOutcome] of branches) {
   assert.doesNotMatch(rows[1].text, /확인할 수 없습니다/u);
 }
 
+// 2026-10-03 (gamer review 13/19): the bypass lines were rewritten from system-speak (「…지점을 거치지 않았습니다. 우회로의
+// 비용은 아래 이월 결과에 반영됩니다」) into spoken Korean; the pins follow the new wording, the branch logic is unchanged.
 const missing = buildPart1ResultReceipt({ chapterId: "CH01", flags: {}, stats: {}, completedEvents: [], survivalLog: noisyTail });
-assert.match(missing[0].text, /거치지 않았습니다/u);
-assert.match(missing[1].text, /거치지 않았습니다/u);
-assert.doesNotMatch(missing[1].text, /저장본|확인할 수 없습니다/u);
+assert.match(missing[0].text, /갈림길을 만나지 않았습니다/u);
+assert.match(missing[1].text, /큰 갈림길까지 가지 않고 다른 길로 빠져나왔습니다/u);
+assert.doesNotMatch(missing[1].text, /저장|확인할 수 없습니다|이월|반영됩니다/u);
+assert.equal(part1ReceiptDecisionReached("CH01", []), false);
+assert.equal(part1ReceiptDecisionReached("CH01", ["EV_CH01_AGENCY_OUTCOME_CH01_ARCHIVE_OPEN"]), true);
 
 const legalArchiveBypass = buildPart1ResultReceipt({
   chapterId: "CH01",
@@ -56,8 +60,10 @@ const legalArchiveBypass = buildPart1ResultReceipt({
   completedEvents: ["EV_CH01_AGENCY_OUTCOME_CH01_APPROACH_CAREFUL"],
   survivalLog: noisyTail,
 });
-assert.match(legalArchiveBypass[1].text, /거치지 않았습니다/u);
-assert.match(legalArchiveBypass[2].text, /CH02/u);
+assert.match(legalArchiveBypass[1].text, /다른 길로 빠져나왔습니다/u);
+// 2026-10-03: the Korean-label pass dropped chapter codes from player text; the carry line names the next place instead of 「CH02」.
+assert.match(legalArchiveBypass[2].text, /수몰시장/u);
+assert.doesNotMatch(legalArchiveBypass[2].text, /CH0\d/u);
 
 const contradictory = buildPart1ResultReceipt({
   chapterId: "CH01",
@@ -69,8 +75,9 @@ const contradictory = buildPart1ResultReceipt({
     "EV_CH01_AGENCY_OUTCOME_CH01_ARCHIVE_SKIP",
   ],
 });
-assert.match(contradictory[1].text, /서로 배타적인/u);
-assert.match(contradictory[1].text, /정합성 검사가 필요/u);
+// 2026-10-03: 「서로 배타적인 … 저장본 정합성 검사가 필요합니다」 → spoken wording; still never silently picks one branch.
+assert.match(contradictory[1].text, /함께 일어날 수 없는 두 선택/u);
+assert.match(contradictory[1].text, /기록이 꼬였을 수 있습니다/u);
 
 console.log(JSON.stringify({
   schema: "donggrol.apr031.p1_result_receipt_test.v2",

@@ -1,33 +1,33 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-09-18T11:50:13.090Z",
+  "frozen_at_utc": "2026-10-11T08:22:44.484Z",
   "approval": "APR-DGB-REM-002",
   "status": "decision-h6-frozen",
   "source_files": [
     {
       "relative": "private/content/data/chapters/ch01.json",
-      "bytes": 299210,
-      "sha256": "47b62162bf907a9fe85319d7378fb9ea7e76c4a92f5fcf55aedbf308b0c4de56"
+      "bytes": 299087,
+      "sha256": "e64392ea53c251e80a57aa1110bb500bed750a2e9f38f476777a1014b4272458"
     },
     {
       "relative": "private/content/data/chapters/ch02.json",
-      "bytes": 271285,
-      "sha256": "f08f57ad5f72f17f0767cbc909c561f044a42850015098d556f4e7cf682c400d"
+      "bytes": 271593,
+      "sha256": "b85f8c93fbaab99080ea6b825b61ce9885cfc07d3e926cbe098a2c1e46c6c4c4"
     },
     {
       "relative": "private/content/data/chapters/ch03.json",
-      "bytes": 256027,
-      "sha256": "dfde128cdf3d991776eddd267625cf3e38d70970705f13bda2f4724b8a889a8c"
+      "bytes": 257395,
+      "sha256": "c3aa05c88234397f7ca610502bab961ccbceb74ee3189453a4c561297cb6a35a"
     },
     {
       "relative": "private/content/data/chapters/ch04.json",
-      "bytes": 247461,
-      "sha256": "f5ae03b227679da9bc7298fc6af0f43dfc503d26a6c093cb2ce6db39cf251c17"
+      "bytes": 248693,
+      "sha256": "27611ee5f75066b8cf79517d8e33c87d32d6a4aaa395cf389233bed1f71998dd"
     },
     {
       "relative": "private/content/data/chapters/ch05.json",
-      "bytes": 282404,
-      "sha256": "3dc66c28cffa78c8043b02d546cae7c396829f28e07722da42d8d5068ba1bd71"
+      "bytes": 283918,
+      "sha256": "4c475097eb4cd197f8b8992f2e0629c154c54a470efdbe12db29a6361020be96"
     },
     {
       "relative": "apps/part1/src/engine/eventRunner.ts",
@@ -61,11 +61,11 @@
     },
     {
       "relative": "apps/part1/src/store/gameStore.ts",
-      "bytes": 39487,
-      "sha256": "fd23779e55f90d9ec0a3469c809abb1bb72cc956cee1a7336ae7ff1cdb8b6ed8"
+      "bytes": 42007,
+      "sha256": "4ab7f85ae0f5dbbef4c781fc9cf5265595eb95d45579da571d6208fccf539c0f"
     }
   ],
-  "source_fingerprint_sha256": "199fc3a889f6d6d77b4a253083042170c76b9d10d0b86da60ba82ccd99dc477f",
+  "source_fingerprint_sha256": "fc343a314edae6646290b1ddbc2a395051b5c07ba47110deebf944cef1d23c46",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -301,7 +301,7 @@
     "covers_10000": true
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v30 source refresh after lane 111 (chapter text only: 47 outcome summary, body and carry lines that contradicted their own choice effects on noise, items, injury and trust, plus one gain label on a two-roll search, matched to the effects; two approved movement lines re-approved). No id, condition, effect, route or ending change.",
-  "supersedes_authority_sha256": "0c651c642dedbe781e1c94130baab75312eb853d4508f35361a58c11c82c9c6a",
-  "authority_sha256": "144df21d48d27ee76bdc2c77e7f0862a13f325d9128edf1b40c352efba3ff072"
+  "refresh_reason": "P1 v33 source refresh after the 2026-10-11 voice-B lane: apps/part1/src/store/gameStore.ts gained chapterPeakStats (per-chapter injury/infection peak shown on the chapter result tiles, reviewer item 66) and a checkpoint-restore normalization. No chapter JSON, ending matrix, condition, effect, route, resolver or ending change. Endings stay [24,64,48,96,280].",
+  "supersedes_authority_sha256": "b9fef1a6a3e0a7d2916022234e2d5f71e2def6eb4ec4693a77e4ffc6c7ae32ae",
+  "authority_sha256": "1cfc9f36902c47c99705cb642f2e9ca0c3fb8c714926917bfb026370ecdb7c03"
 }

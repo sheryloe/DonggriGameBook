@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.apr031.p1_chapter_payoff_audit.v1",
-  "generated_at": "2026-09-18T03:54:14.413Z",
+  "generated_at": "2026-10-02T22:00:00.633Z",
   "pass": false,
   "chapter_count": 5,
   "designated_stage_events": 15,
@@ -44,7 +44,7 @@
     {
       "id": "CH01-gameplay-data-frozen",
       "pass": false,
-      "detail": "2178934d3cb84f5e20840d93606de0354f780f184da3b92d7c38e2c67710c7a1 == 9d49056316b4efa5e54663279127795f8fb8e457aee4999e4144ac0516ac9930"
+      "detail": "2178934d3cb84f5e20840d93606de0354f780f184da3b92d7c38e2c67710c7a1 == e64392ea53c251e80a57aa1110bb500bed750a2e9f38f476777a1014b4272458"
     },
     {
       "id": "CH01-receipt-configured",
@@ -84,7 +84,7 @@
     {
       "id": "CH02-gameplay-data-frozen",
       "pass": false,
-      "detail": "59378b3e831fd8b92391ab47d5ee7bfb6e3c84987dcba89472d0e36ae648f42d == 888fef9f2e07b654ca151ddb6283c9b04093507a4463a7f2226f2b6568120ce1"
+      "detail": "59378b3e831fd8b92391ab47d5ee7bfb6e3c84987dcba89472d0e36ae648f42d == b85f8c93fbaab99080ea6b825b61ce9885cfc07d3e926cbe098a2c1e46c6c4c4"
     },
     {
       "id": "CH02-receipt-configured",
@@ -124,7 +124,7 @@
     {
       "id": "CH03-gameplay-data-frozen",
       "pass": false,
-      "detail": "10aeba14cd6f4aa111ba278f220d4e6c85a9604275d855202dfdf52080d65044 == 28c868aa9652f8f35baddbdb9606dbb47cf30c4b92c34aa7df163e070921fdbc"
+      "detail": "10aeba14cd6f4aa111ba278f220d4e6c85a9604275d855202dfdf52080d65044 == c3aa05c88234397f7ca610502bab961ccbceb74ee3189453a4c561297cb6a35a"
     },
     {
       "id": "CH03-receipt-configured",
@@ -164,7 +164,7 @@
     {
       "id": "CH04-gameplay-data-frozen",
       "pass": false,
-      "detail": "49d382e09584816f935a8f9cfad270b153039f29b69d8edd7080355842529da9 == fcd6033b860c53206cc00fca2e19d5285d05398bfd13ade156eae62ff07af3ac"
+      "detail": "49d382e09584816f935a8f9cfad270b153039f29b69d8edd7080355842529da9 == 27611ee5f75066b8cf79517d8e33c87d32d6a4aaa395cf389233bed1f71998dd"
     },
     {
       "id": "CH04-receipt-configured",
@@ -204,7 +204,7 @@
     {
       "id": "CH05-gameplay-data-frozen",
       "pass": false,
-      "detail": "94b8b817a78f73a1ce6bdb43b69dc38cca8e737678693d539c9c0e683be33fc6 == 544f2ad26951efa87e1db877e96dc047fbd56550cd3c94b1e016ac894e8be298"
+      "detail": "94b8b817a78f73a1ce6bdb43b69dc38cca8e737678693d539c9c0e683be33fc6 == 4c475097eb4cd197f8b8992f2e0629c154c54a470efdbe12db29a6361020be96"
     },
     {
       "id": "CH05-receipt-configured",

@@ -12,7 +12,8 @@ const expectedReviewSha = "f91b615f583ab3df75eb5f3cc63bca0ad782f0849cb322e3509b2
 const historicalSourceFingerprint = "74c218f7d2131e50347946fabea6e5497399e8ae3c29a41fac75c8f71e6d598e";
 // 2026-09-15 (APR-DGB-QUEST-018 lane 5): outcome bodies re-authored per reviewer A/B (WI-152~154/162/172/173); decisions unchanged, projection re-pinned.
 // 2026-09-16 (lane 6, USER-20260915-P1-GOAL-9800 / WI-167·170·177): incoming choice labels re-authored to match effects; outcome bodies and decisions unchanged, projection re-pinned from the measured value.
-const expectedSemanticProjectionSha256 = "5721896675394b66cc09b92010dbfcfa623061216143efd44d3853af354a2991"; // r117 measured re-pin: 47 outcome lines matched to their own effects (noise, items, injury), one gain label
+// 2026-10-03 display-text-v1 (711 on-screen rewrites, outcome titles name what happened): measured re-pin.
+const expectedSemanticProjectionSha256 = "54c2a5c9cb83a335b692783ceb222c3af0be214de5fcfe5565452cdd96774e5a"; // r117 measured re-pin: 47 outcome lines matched to their own effects (noise, items, injury), one gain label
 const allowed = new Set(["unique-emotional-beat", "numeric-only-receipt", "merge-safe"]);
 const auditRuntime = process.argv.includes("--audit-runtime");
 const printProjection = process.argv.includes("--print-projection");

@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.part1.goal_scope_coverage_audit.v1",
-  "generated_at": "2026-09-02T04:32:40.791Z",
+  "generated_at": "2026-10-02T22:00:00.729Z",
   "objective": "DonggrolGameBook Part 1 CH01~CH05의 Gemini/20년차 감독단 평가 98+ 목표와 CH01 반복, same-next, 보스 aftermath, 잠금 조건 안내, release/mobile/audio 증거 경계 고도화 범위를 감사한다.",
   "pass": false,
   "public_go_allowed": false,
@@ -10,14 +10,14 @@
       "id": "SCOPE-001",
       "requirement": "CH01 첫 10분 반복 피로를 자동 반복 감사 기준으로 막는다.",
       "status": "pass",
-      "evidence": "flowPass=true, ch01First10=true, focused=10/10, choices=18, lowSignal=0, truncatedLabels=0, repeatedLabels=0, repeatedPreviews=0, repeatedNarrative=0",
+      "evidence": "flowPass=true, ch01First10=true, focused=10/10, choices=19, lowSignal=0, truncatedLabels=0, repeatedLabels=0, repeatedPreviews=0, repeatedNarrative=0",
       "artifact": "output/part1-flow-audit/result.json; docs/ops/PART1_CH01_FIRST10_AUDIT.json"
     },
     {
       "id": "SCOPE-002",
       "requirement": "same-next 체감 분기 문제를 stat-only 합류와 미해결 합류 0으로 추적한다.",
       "status": "pass",
-      "evidence": "pass=true, agencyOutcomes=true, p0=0, p1=0, sameNextMulti=2, sameNextResolved=2, sameNextUnresolved=0, sameNextStatOnly=0, splitChoices=211, splitSourceEvents=96, sameNextGroups=2, resolvedSameNextGroups=2, unresolvedSameNextGroups=0",
+      "evidence": "pass=true, agencyOutcomes=true, p0=0, p1=0, sameNextMulti=2, sameNextResolved=2, sameNextUnresolved=0, sameNextStatOnly=0, splitChoices=213, splitSourceEvents=96, sameNextGroups=2, resolvedSameNextGroups=2, unresolvedSameNextGroups=0",
       "artifact": "docs/ops/PART1_EXTRACTION_QUALITY_AUDIT.json; docs/ops/PART1_AGENCY_OUTCOME_AUDIT.json"
     },
     {

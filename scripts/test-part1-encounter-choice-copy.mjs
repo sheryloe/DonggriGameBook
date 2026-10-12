@@ -23,10 +23,12 @@ const APPROVED_P0_TEXT = new Map([
   ["EV_CH05_ARC_RELAY_lit_dialogue", ["릴레이는 한 번뿐이야. 잠글 걸 골라. 나머진 흘러가."]],
   ["EV_CH05_CORE_PREP_lit_dialogue", ["코어가 열리면 못 돌려. 누굴 지킬 건지부터."]],
   ["EV_CH05_DATA_ACCESS_selection_schema", [
-    "인증 열이 네 칸으로 펼쳐진다. 신원, 검역, 경로, 수용량. 네 항목 중 하나라도 비면 이름은 명단 밖으로 밀려난다.",
-    "결재자 이름은 지워져 있다. 직책 코드 뒤에는 같은 승인 해시만 세 번 반복된다.",
+    "인증 항목이 네 칸 뜬다. 신원, 검역, 경로, 수용량. 하나라도 비면 그 사람은 명단에서 빠진다.",
+    "결재자 이름은 지워져 있다. 직책 코드 뒤로 똑같은 승인 해시만 세 번 되풀이된다.",
   ]],
 ]);
+// 2026-10-03 (spoken-text-v1, user approval "순서대로 진행하자"): the two selection-schema lines were re-written for
+// read-aloud delivery (#621/#622); meaning, block and order unchanged.
 // r117 (2026-09-18, blanket approval USER-20260917-P1-APPROVE-ALL-001): two approved lines said the noise dropped on
 // noise +2 / +4 choices (「낮아진 소음 속」「냉각로 소음이 잦아든」); re-approved with the sound the choice actually made.
 const APPROVED_MOVEMENT_TEXT = new Map([
@@ -154,7 +156,8 @@ if (process.argv.includes("--self-test-noncombat-preview-drift")) {
 }
 assert.equal(sha(noncombatPreview), "46547ecc084540f7cf728bd7f78a6e5d38853c86f3add88fc096ccb4ae1be8a6", "non-combat previews changed");
 // 2026-09-15 (APR-DGB-QUEST-018 lane 5, FULL-REVIEW-260915): narration/system/outcome copy re-authored per reviewer A/B findings; digest re-pinned from the measured value.
-assert.equal(sha(dialogue), "39be455fa8e607c37333e5b63676f614d7cb40599bc1029d31c8a374e3824211", "approved dialogue changed outside the exact P0 text ledger");
+// 2026-10-03 (spoken-text-v1 + display-text-v1): 401 read-aloud scene-line rewrites and 711 on-screen title/summary/body/carry/ending rewrites across CH01-CH05; re-pinned from the measured value.
+assert.equal(sha(dialogue), "289c3fe13a1bda686d8c11650b4fe13924923d092915cffc934f44e008f7ab0a","approved dialogue changed outside the exact P0 text ledger");
 assert.equal(approvedP0TextObserved.size, APPROVED_P0_TEXT.size, "approved P0 text block count changed");
 assert.equal(approvedMovementTextObserved.size, APPROVED_MOVEMENT_TEXT.size, "approved movement text count changed");
 assert.equal(approvedQuestResolutionObserved.size, APPROVED_QUEST_RESOLUTION_EFFECTS.size, "approved quest-resolution choice count changed");

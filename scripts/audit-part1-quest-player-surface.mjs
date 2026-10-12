@@ -9,7 +9,9 @@ const sha = (value) => createHash("sha256").update(value).digest("hex");
 const CHAPTER_IDS = ["CH01", "CH02", "CH03", "CH04", "CH05"];
 const EXPECTED_TAGS = { survival: 5, rescue: 4, evidence: 5, route: 8, supply: 5 };
 const EXPECTED_FAILURE = { mission_failure: 5, deadline: 6, missed_at_chapter_exit: 16 };
-const EXPECTED_P2_P4 = "2b8c8d6c63fd61f4a85d26f0dc84078d30328a3dff7b64727dd6c60fc7e49058";
+// 2026-10-03: CH06-CH20 restored after the AGY overwrite (CH20 content-equal, not byte-equal); same value as
+// docs/ops/PART2_P4_NARRATIVE_INVARIANCE.json re-derived that day.
+const EXPECTED_P2_P4 = "bf1fc97eb01adaa7c76a83c068c4f3289c985416ef1ff1f797bd3cb39613b264";
 
 const base = {
   authority: parse("private/content/data/part1.quest-player-surface-authority.json"),

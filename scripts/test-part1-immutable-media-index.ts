@@ -55,7 +55,8 @@ assert.equal(totalBytes, source.bytes);
 
 const runtimeOverrides = JSON.parse(readFileSync(path.join(ROOT, "packages", "app-runtime", "src", "assets", "runtimeArtOverrides.json"), "utf8"));
 const p1Overrides = runtimeOverrides.mappings.filter((row: { chapter_id?: string }) => /^CH0[1-5]$/u.test(row.chapter_id ?? ""));
-assert.equal(p1Overrides.length, 102);
+// 2026-10-03 art batch2: the CH01 writer key split from the Jung Noah portrait mapping into its own scene (102 -> 103).
+assert.equal(p1Overrides.length, 103);
 for (const row of p1Overrides) assertPart1ImmutableMediaPath(row.src);
 
 const aliasManifest = JSON.parse(readFileSync(path.join(ROOT, "public", "runtime-content", "runtime-asset-manifest.json"), "utf8"));

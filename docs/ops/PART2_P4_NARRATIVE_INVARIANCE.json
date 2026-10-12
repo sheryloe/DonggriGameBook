@@ -1,10 +1,10 @@
 {
   "schema": "donggrol.p2_p4_narrative_invariance.v1",
-  "captured_at": "2026-09-06T06:56:47.000Z",
+  "captured_at": "2026-10-02T15:36:57.060Z",
   "scope": "private/content/data/chapters/ch06.json..ch20.json",
   "files": 15,
-  "bytes": 2231649,
-  "projection_sha256": "961434a00847836d94c9e0e89b81802ab81671b0d77e481ba0d0c96b1d8027b9",
+  "bytes": 2231755,
+  "projection_sha256": "829b1c6ee3fb0dab686c4a054eed88076da62d862b13fd176f7d233811d249fe",
   "file_sha256": {
     "CH06": "29166a1e35d3d8ef027166d4b5b8b3ec982ca9e3e97ea976f52649cd940e9c82",
     "CH07": "17bb80718e629265ac4bd9eafa5e544af237ab8d9227737fc75609739327a127",
@@ -20,7 +20,7 @@
     "CH17": "4b31f52b2232a278b8fa7903fdeb86ffea00dfe44127981ee92f0a87aa9c8c9a",
     "CH18": "3b4c4dbfd8f68353b0e52cf8b529c0e27946cd8c9078c9b5c8828f0af020b6f7",
     "CH19": "b1daa71e01c177427ab88ff2b53a6015fc5c91d75fa9de65d0a0f34a7b29f5e2",
-    "CH20": "144a43cc93179136a421bb2a00912b6380ceb8f76fb0ea98ccd82d06d853a68a"
+    "CH20": "0e294f293b97526d85f6bc3764e3b6bb1cc4923c372fe0425f48d9987b4251a1"
   },
   "authority": "protected current dirty baseline; snapshot only; no P2-P4 semantic approval"
 }

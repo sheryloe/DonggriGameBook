@@ -7,10 +7,15 @@ import Ajv2020 from "ajv/dist/2020.js";
 
 const childFlag = "--tsx-child";
 
+// 2026-10-03: EventScreen now imports its own stylesheet (styles/event-polish.css, gamer review 53/65). Node cannot load
+// .css, so the child gets a loader hook that turns any .css import into an empty module; nothing else changes.
+const cssStubLoader = `data:text/javascript,${encodeURIComponent("export async function load(url, context, next) { return url.endsWith('.css') ? { format: 'module', source: '', shortCircuit: true } : next(url, context); }")}`;
+const cssStubRegister = `data:text/javascript,${encodeURIComponent(`import { register } from "node:module"; register(${JSON.stringify(cssStubLoader)});`)}`;
+
 if (!process.argv.includes(childFlag)) {
   const result = spawnSync(
     process.execPath,
-    ["--import", "tsx", fileURLToPath(import.meta.url), childFlag],
+    ["--import", "tsx", "--import", cssStubRegister, fileURLToPath(import.meta.url), childFlag],
     { cwd: process.cwd(), encoding: "utf8" },
   );
   process.stdout.write(result.stdout ?? "");
