@@ -352,6 +352,132 @@ function createPartPublicAssetsPlugin(
   };
 }
 
+/**
+ * P1 production builds inline two pinned JSON authorities into the entry chunk. In build mode the imports of
+ * those two files are redirected to compact generated modules that rebuild, at module evaluation, objects with
+ * exactly the same values for every field the browser reads. The source JSON files are untouched; the dev server
+ * and tests still import them in full. Every generated module is decoded once at build time and compared with
+ * the expected objects; any difference fails the build.
+ *
+ * approvedVoiceManifest.json — read by apps/part1/src/content/approvedVoiceManifest.ts and its callers
+ * (contentLoader preload, EventScreen, PrologueScreen, utils/prologueVoice). Kept per cue: voiceId, eventId,
+ * prologueBeatId, blockId, lineIndex, speakerId, function, runtimePath, durationSeconds; transcript only on cues
+ * without blockId (event-level and prologue cues: EventScreen narration text, PrologueScreen caption; line cues are
+ * never displayed from the manifest). Dropped (never read in the browser): sourceTextSha256, sha256, bytes,
+ * runtimeApproved, approval (the module still spreads `approval`, which becomes an empty frozen object).
+ *
+ * part1ImmutableMediaIndex.json — every field is kept. Rows are packed as tuples; object_key is rebuilt as
+ * object_prefix + runtime_path when that equals the stored key (otherwise the stored key is emitted).
+ */
+const PART1_VOICE_CUE_RUNTIME_FIELDS = ["voiceId", "eventId", "prologueBeatId", "blockId", "lineIndex", "speakerId", "function", "runtimePath", "durationSeconds"] as const;
+const PART1_SLIM_JSON_SOURCES = {
+  voice: "/apps/part1/src/content/approvedVoiceManifest.json",
+  media: "/packages/app-runtime/src/assets/part1ImmutableMediaIndex.json",
+} as const;
+
+const PART1_VOICE_DECODER = `(head, keys, rows) => ({ ...head, cues: rows.map((row) => {
+  const cue = {};
+  for (let i = 0; i < keys.length; i += 1) if (row[i] !== null) cue[keys[i]] = row[i];
+  if (row.length > keys.length) cue.transcript = row[keys.length];
+  return cue;
+}) })`;
+
+const PART1_MEDIA_DECODER = `(head, mimes, rows) => ({ ...head, rows: rows.map((row) => ({
+  runtime_path: row[0],
+  object_key: row.length > 4 ? row[4] : head.object_prefix + row[0],
+  bytes: row[1],
+  sha256: row[2],
+  mime: mimes[row[3]],
+})) })`;
+
+type JsonRecord = Record<string, unknown>;
+
+function encodePart1VoiceManifest(raw: JsonRecord): { args: unknown[]; expected: unknown } {
+  if (!Array.isArray(raw.cues)) throw new Error("part1_runtime_json_slim_voice_manifest_shape");
+  const { cues, ...head } = raw as JsonRecord & { cues: JsonRecord[] };
+  const keys = [...PART1_VOICE_CUE_RUNTIME_FIELDS];
+  const expectedCues: JsonRecord[] = [];
+  const rows = cues.map((cue) => {
+    const expectedCue: JsonRecord = {};
+    const row: unknown[] = keys.map((key) => {
+      if (!Object.prototype.hasOwnProperty.call(cue, key)) return null;
+      if (cue[key] === null) throw new Error(`part1_runtime_json_slim_voice_null_field:${key}`);
+      expectedCue[key] = cue[key];
+      return cue[key];
+    });
+    if (!cue.blockId && Object.prototype.hasOwnProperty.call(cue, "transcript")) {
+      expectedCue.transcript = cue.transcript;
+      row.push(cue.transcript);
+    }
+    expectedCues.push(expectedCue);
+    return row;
+  });
+  return { args: [head, keys, rows], expected: { ...head, cues: expectedCues } };
+}
+
+function encodePart1MediaIndex(raw: JsonRecord): { args: unknown[]; expected: unknown } {
+  if (!Array.isArray(raw.rows) || typeof raw.object_prefix !== "string") throw new Error("part1_runtime_json_slim_media_index_shape");
+  const { rows, ...head } = raw as JsonRecord & { rows: JsonRecord[]; object_prefix: string };
+  const mimes = [...new Set(rows.map((row) => row.mime))];
+  const fields = ["runtime_path", "object_key", "bytes", "sha256", "mime"];
+  const packed = rows.map((row) => {
+    if (Object.keys(row).some((key) => !fields.includes(key))) throw new Error("part1_runtime_json_slim_media_row_unknown_field");
+    const tuple: unknown[] = [row.runtime_path, row.bytes, row.sha256, mimes.indexOf(row.mime)];
+    if (row.object_key !== head.object_prefix + String(row.runtime_path)) tuple.push(row.object_key);
+    return tuple;
+  });
+  return { args: [head, mimes, packed], expected: raw };
+}
+
+function canonicalJson(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
+  if (value && typeof value === "object") {
+    return `{${Object.keys(value as JsonRecord).sort().map((key) => `${JSON.stringify(key)}:${canonicalJson((value as JsonRecord)[key])}`).join(",")}}`;
+  }
+  return JSON.stringify(value);
+}
+
+function emitPart1SlimModule(decoder: string, encoded: { args: unknown[]; expected: unknown }, label: string): string {
+  const decoded = (new Function(`return (${decoder});`)() as (...args: unknown[]) => unknown)(...encoded.args);
+  if (canonicalJson(decoded) !== canonicalJson(encoded.expected)) {
+    throw new Error(`part1_runtime_json_slim_roundtrip_mismatch:${label}`);
+  }
+  return `export default (${decoder})(${encoded.args.map((arg) => JSON.stringify(arg)).join(",")});\n`;
+}
+
+function createPart1RuntimeJsonSlimPlugin(): Plugin {
+  const virtualPrefix = "\0part1-runtime-json-slim:";
+  const sourcePaths = new Map<string, string>();
+  return {
+    name: "part1-runtime-json-slim",
+    enforce: "pre",
+    apply: "build",
+    async resolveId(source, importer, options) {
+      if (!source.endsWith(".json") || !importer) return null;
+      const resolved = await this.resolve(source, importer, { ...options, skipSelf: true });
+      if (!resolved) return null;
+      const path = normalizeModuleId(resolved.id).split("?")[0] ?? "";
+      for (const [label, suffix] of Object.entries(PART1_SLIM_JSON_SOURCES)) {
+        if (path.endsWith(suffix)) {
+          sourcePaths.set(label, path);
+          return `${virtualPrefix}${label}.js`;
+        }
+      }
+      return null;
+    },
+    load(id) {
+      if (!id.startsWith(virtualPrefix)) return null;
+      const label = id.slice(virtualPrefix.length).replace(/\.js$/u, "");
+      const path = sourcePaths.get(label);
+      if (!path) throw new Error(`part1_runtime_json_slim_unresolved:${label}`);
+      const raw = JSON.parse(readFileSync(path, "utf8")) as JsonRecord;
+      if (label === "voice") return emitPart1SlimModule(PART1_VOICE_DECODER, encodePart1VoiceManifest(raw), label);
+      if (label === "media") return emitPart1SlimModule(PART1_MEDIA_DECODER, encodePart1MediaIndex(raw), label);
+      throw new Error(`part1_runtime_json_slim_unknown_label:${label}`);
+    },
+  };
+}
+
 function resolveBuildOutDir(workspaceRoot: string, input: PartConfigInput): string {
   const defaultOutDir = resolve(workspaceRoot, `dist/${input.outDirName}`);
   const requested = input.partId === "P1"
@@ -408,7 +534,7 @@ export function createGameViteConfig(input: PartConfigInput): UserConfigExport {
     return {
       root: appRoot,
       publicDir: false,
-      plugins: [react(), createPartPublicAssetsPlugin(workspaceRoot, input, remoteMediaOnly, buildOutDir, sameOriginPages, publicAssetBaseUrl)],
+      plugins: [react(), ...(input.partId === "P1" ? [createPart1RuntimeJsonSlimPlugin()] : []), createPartPublicAssetsPlugin(workspaceRoot, input, remoteMediaOnly, buildOutDir, sameOriginPages, publicAssetBaseUrl)],
       define: {
         "import.meta.env.VITE_PART_ID": JSON.stringify(input.partId),
         "import.meta.env.VITE_APP_ID": JSON.stringify(input.appId),
