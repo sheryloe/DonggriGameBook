@@ -10,7 +10,7 @@
   "source_full_pack_sha256": "91f2a694e4696868583446ea7eb50bf984888c283fb389980e2f5c7127b70ebc",
   "media": {
     "schema": "donggrol.p1_immutable_media_index.v1",
-    "source_manifest_sha256": "fde39e3a562f6d46c5504ce1f2998f6548ee711862c4f8fd266bd0eab649c0a7",
+    "source_manifest_sha256": "63beccb7595e55d5ad3db094613e8a2d76ac5a7478bdd9ee18dec215f9a00dea",
     "object_prefix": "p1/dc6f7b5c77bc97e9",
     "closure_sha256": "dc6f7b5c77bc97e9fbe003697ba47897d0e8b093e9bf1338a08b3977c1abaad5",
     "files": 960,
