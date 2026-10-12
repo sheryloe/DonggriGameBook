@@ -12,7 +12,11 @@ const R = "F:/DonggriPlatform_Asset/runtime/DonggrolGameBook/tts-orchestrator", 
 const CP = "F:/DonggriPlatform_Asset/tools/voice/CosyVoice3-P1-v1/venv/Scripts/python.exe", SP = "F:/DonggriPlatform_Asset/tools/voice/Supertonic3-Audition-v1/.venv/Scripts/python.exe";
 fs.mkdirSync(T, { recursive: true });
 const metrics = JSON.parse(fs.readFileSync(`${S}/metrics.json`, "utf8"));
-const weak = metrics.filter((m) => m.spcer > THR);
+// P1_TAKE_IDS=<json {"ids":[...]}>: regenerate exactly these lines (e.g. a voice change); with P1_FORCE_REPLACE=1 the best
+// take replaces the current file whenever its phonetic CER is within max(current, THR) (the voice itself is meant to change).
+const forcedIds = process.env.P1_TAKE_IDS ? new Set(JSON.parse(fs.readFileSync(process.env.P1_TAKE_IDS, "utf8")).ids) : null;
+const FORCE = process.env.P1_FORCE_REPLACE === "1";
+const weak = metrics.filter((m) => (forcedIds ? forcedIds.has(m.id) : m.spcer > THR));
 fs.writeFileSync(`${T}/ids.json`, JSON.stringify({ ids: weak.map((m) => m.id) }));
 console.log(`[ROUND ${ROUND}] ${weak.length} lines with spcer > ${THR}`);
 const STALL_MS = 6 * 60 * 1000;
@@ -39,7 +43,7 @@ const decisions = [];
 for (const m of weak) {
   const cands = tm.filter((x) => x.id.startsWith(`${m.id}.t`)).sort((a, b) => a.spcer - b.spcer || a.cer - b.cer);
   const best = cands[0];
-  const better = best && (best.spcer < m.spcer || (best.spcer === m.spcer && best.cer < m.cer));
+  const better = best && (FORCE ? best.spcer <= Math.max(m.spcer, THR) : (best.spcer < m.spcer || (best.spcer === m.spcer && best.cer < m.cer)));
   decisions.push({ id: m.id, before: { spcer: m.spcer, cer: m.cer }, best: best ? { take: best.id.split(".t").pop(), spcer: best.spcer, cer: best.cer } : null, replaced: Boolean(better) });
   if (!better) continue;
   const dest = text[m.id].file, dir = path.dirname(dest);
@@ -49,7 +53,7 @@ for (const m of weak) {
   const ledger = text[m.id].kind === "dialogue" ? "dialogue-results.jsonl" : "narration-cosyclone.jsonl";
   const lp = path.join(path.dirname(dir), ledger);
   const lines = fs.readFileSync(lp, "utf8").trim().split("\n").map((l) => JSON.parse(l)).filter((r) => r.id === m.id);
-  if (lines.length) fs.appendFileSync(lp, JSON.stringify({ ...lines[lines.length - 1], cer: best.cer, asr: best.asr, take: `p${best.id.split(".t").pop()}`, round: ROUND, phonetic_cer: best.spcer }) + "\n");
+  if (lines.length) fs.appendFileSync(lp, JSON.stringify({ ...lines[lines.length - 1], cer: best.cer, asr: best.asr, take: `p${best.id.split(".t").pop()}`, round: ROUND, phonetic_cer: best.spcer, ...(text[m.id].kind === "dialogue" && process.env.P1_NPC_REFS ? { engine: `cosyvoice3-zeroshot-${path.basename(process.env.P1_NPC_REFS, ".json")}` } : {}) }) + "\n");
   const i = metrics.findIndex((x) => x.id === m.id);
   metrics[i] = { ...best, id: m.id, file: dest };
   replaced += 1;

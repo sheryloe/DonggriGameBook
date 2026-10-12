@@ -201,3 +201,13 @@
 }
 @media (prefers-reduced-motion: reduce) { .map-mobile-next { transition: none; } }
 .map-canvas .map-node .map-node-deadline-place strong { display: block; font-weight: 900; }
+/* r129 review 52 (2026-10-12): at 375 a node scrolled or focused into view ended under the two-row sticky HUD (0–106px).
+   Every scroll into a node (keyboard focus, 「위치 찾기」, scrollIntoView) now stops below the HUD and above the phone's
+   「다음 행동」 bar. */
+.map-canvas [data-map-node-id] {
+  scroll-margin-top: calc(var(--hud-height, 80px) + 12px);
+  scroll-margin-bottom: 12px;
+}
+@media (max-width: 720px) {
+  .map-canvas [data-map-node-id] { scroll-margin-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}

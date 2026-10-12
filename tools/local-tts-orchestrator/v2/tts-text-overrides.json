@@ -33,6 +33,14 @@
     "CH04.ev_ch04_embankment_watch_outcome_count_n1.L0": {
       "display": "환기구가 몇 개나 도는지 끝까지 셌다. 14개 중 9개만 돌고 있었다.",
       "tts": "환기구가 몇 개나 도는지 끝까지 셌다. 열네 개 중 아홉 개만 돌고 있었다."
+    },
+    "CH02.EV_CH02_EXTRACTION_lit_dialogue.L1": {
+      "tts": "어느 문을 닫았는지는, 그 뒤에 남은 사람들이 안 니저.",
+      "reason": "2026-10-12 persistent misreading across 10 takes (round 19); spoken spelling only, screen text unchanged"
+    },
+    "CH05.ev_ch05_cooling_breach_outcome_topple_n1.L0": {
+      "tts": "렉을 넘어뜨려 길을 만들었다. 쓰러진 렉이 통로 절반을 채웠다.",
+      "reason": "2026-10-12 persistent misreading across 10 takes (round 19); spoken spelling only, screen text unchanged"
     }
   }
 }

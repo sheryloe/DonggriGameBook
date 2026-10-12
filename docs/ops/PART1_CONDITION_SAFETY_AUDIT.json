@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.part1.condition_safety_audit.v1",
-  "generated_at": "2026-10-11T19:43:00.088Z",
+  "generated_at": "2026-10-12T06:48:22.080Z",
   "pass": true,
   "condition_entry_count": 675,
   "condition_token_count": 724,

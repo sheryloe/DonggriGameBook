@@ -83,10 +83,62 @@
 /* ---- 44: a missed deadline stays named on the map ---- */
 .map-screen .map-meta .map-deadline-row.map-deadline-row--missed { background: rgba(255, 255, 255, 0.05); color: var(--text-muted); }
 /* r128 review bug 4 (2026-10-11): on the failure screen the toast covered the glitch title at 375px; it drops to the bottom there. */
-.part1-app[data-screen-id="FAILURE"] .axis-shift-toast { top: auto; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+/* r129 review 40/53/58 + bugs 1·3 (2026-10-12): the toast still covered the encounter's enemy name and event titles at
+   375 (top 128px), the 「다음엔」 advice on the failure screen (bottom), and the map legend row at 1280 (top centre).
+   - phones (≤720): docked at the bottom above the safe area on every screen, never over a heading; on the map it sits
+     above the 「다음 행동」 bar.
+   - map on desktop (≥1200): top-right, over the sticky place panel instead of the legend row; narrower map layouts dock
+     it at the bottom like phones.
+   - failure screen: the failure card is read top to bottom and every block can be under a fixed toast, so the toast is
+     not drawn there; it stays in the accessibility tree as role=status / aria-live and is still announced. */
+@keyframes axis-toast-docked { 0% { opacity: 0; transform: translateY(6px); } 10% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
+@media (max-width: 720px) {
+  .part1-app .axis-shift-toast {
+    top: auto;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    max-width: none;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    transform: none;
+    animation-name: axis-toast-docked;
+  }
+  .part1-app[data-screen-id="CHAPTER_MAP"] .axis-shift-toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (min-width: 721px) and (max-width: 1199px) {
+  .part1-app[data-screen-id="CHAPTER_MAP"] .axis-shift-toast { top: auto; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (min-width: 1200px) {
+  .part1-app[data-screen-id="CHAPTER_MAP"] .axis-shift-toast {
+    top: calc(var(--hud-height) + 12px);
+    left: auto;
+    right: max(16px, env(safe-area-inset-right, 0px));
+    max-width: min(420px, 34vw);
+    transform: none;
+    text-align: left;
+    animation-name: axis-toast-docked;
+  }
+}
+.part1-app[data-screen-id="FAILURE"] .axis-shift-toast {
+  position: fixed;
+  top: auto;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  max-width: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  animation: none;
+}
 /* r128 review bug 3: HUD deadline chips show the short form on phones (full sentence stays in title/aria-label). */
 .hud-deadline-short { display: none; }
 @media (max-width: 720px) {
   .hud-deadline-full { display: none; }
   .hud-deadline-short { display: inline; }
 }
+/* codex review 2026-10-12: the docked animation-name above outranks the global reduced-motion rule; restore it. */
+@media (prefers-reduced-motion: reduce) { .part1-app .axis-shift-toast, .part1-app[data-screen-id] .axis-shift-toast { animation: none !important; } }

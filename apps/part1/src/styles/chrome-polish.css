@@ -29,6 +29,31 @@
     padding-block: 4px;
     min-height: 30px;
   }
+  /* r129 review 62 / bug 2 (2026-10-12): while the 「저장됨」 chip showed (1.4 s) the short form was squeezed from 79px to
+     65–68px and read 「기한 18…」. The short form is a few characters and never shrinks; the other chips give up width. */
+  .hud-container .hud-actions .status-chip[data-hud-deadline]:has(.hud-deadline-short),
+  .hud-container .hud-actions .status-chip.flicker-anim:has(.hud-deadline-short) {
+    flex: 0 0 auto;
+    min-width: max-content;
+    max-width: none;
+    text-overflow: clip;
+  }
+}
+/* On the narrowest phones the row cannot hold the deadline chip, 보관함·내 정보, 설정·오디오 and the save chip at once:
+   with a deadline chip present the save chip leaves the row visually and stays a polite live region (still announced). */
+@media (max-width: 400px) {
+  .hud-container .hud-actions:has(> .status-chip .hud-deadline-short) .hud-dock-slot .autosave-badge[data-docked="hud"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 /* ---- 4. failed images (r124 review defect 10) ----

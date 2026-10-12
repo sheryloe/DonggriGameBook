@@ -115,7 +115,9 @@ export function battleOutcomeLogLine(input: {
   } else if (!/[.!?]$/u.test(body)) {
     body += ".";
   }
-  return `[${tag}] ${body} 성공률 ${input.chancePercent}%.`;
+  // r129 review 39 (2026-10-12): the 「성공률 N%.」 tail repeated on every log line (≈517 per run) what the card and the
+  // readout above already show; the log keeps the outcome only. `chancePercent` stays in the input for callers.
+  return `[${tag}] ${body}`;
 }
 
 function outcomeCostLabel(outcome: EncounterPatternPreview["partial"], gaugeMax = 100): string {

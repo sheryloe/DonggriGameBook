@@ -15,3 +15,18 @@
     text-overflow: ellipsis;
   }
 }
+/* r129 review 28 (2026-10-12): at 375 the collapsed summary 「소음 +1 · 붕대 +2 · 생수 팩 +2 · 예…」 was cut to one line
+   (scrollWidth 308 / 229px). Phones give it two lines before the ellipsis; the full list stays one tap away (자세히). */
+@media (max-width: 720px) {
+  .receipt-panel.last-choice-receipt .receipt-axis-summary {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+}

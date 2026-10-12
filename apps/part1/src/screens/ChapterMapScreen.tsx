@@ -289,7 +289,12 @@ export const ChapterMapScreen: React.FC = () => {
       // view together when they fit: a view that already shows them is left alone, otherwise the board is shown from
       // its heading or scrolled just far enough; only when they cannot fit together is the next stop centred. The
       // panels above the map can still grow for a moment after mount, so a settled view is checked once more.
-      const hudHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hud-height")) || 80;
+      // r129 review 52 (2026-10-12): at 375 the sticky HUD wraps to two rows and can end lower than --hud-height says;
+      // the measured bottom of a sticky HUD wins so a node is never scrolled under it.
+      const hudVar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hud-height")) || 80;
+      const hudElement = document.querySelector<HTMLElement>(".hud-container");
+      const hudBottom = hudElement && getComputedStyle(hudElement).position !== "static" ? Math.max(0, hudElement.getBoundingClientRect().bottom) : 0;
+      const hudHeight = Math.max(hudVar, hudBottom);
       const visibleTop = hudHeight + 8;
       // The phone's 「다음 행동」 bar covers the bottom of the screen once the page scrolls; keep places above it.
       const nextBar = document.querySelector<HTMLElement>(".map-screen-mobile-next");
@@ -313,7 +318,7 @@ export const ChapterMapScreen: React.FC = () => {
         ? Math.max(0, window.scrollY + boardTop - visibleTop)
         : unionFits
           ? Math.max(0, window.scrollY + (spanBottom > visibleBottom ? spanBottom - visibleBottom : spanTop - visibleTop))
-          : Math.max(0, window.scrollY + rect.top - Math.max(96, (window.innerHeight - rect.height) / 2));
+          : Math.max(0, window.scrollY + rect.top - Math.max(visibleTop, (window.innerHeight - rect.height) / 2));
       window.scrollTo({ top, behavior: reduceMotion || compactLandscape ? "auto" : "smooth" });
     };
     settleTimer = window.setTimeout(() => settle(0), compactLandscape ? 0 : 180);

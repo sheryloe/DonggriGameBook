@@ -12,7 +12,7 @@ ids = json.loads(Path(ARGS[0]).read_text(encoding="utf-8"))["ids"]; out = Path(A
 TAKES = int(ARGS[2]) if len(ARGS) > 2 else 6; BASE = int(ARGS[3]) if len(ARGS) > 3 else 990000
 rows = {r["id"]: r for r in json.loads((R / "directions-v2/directions-p1-754.json").read_text(encoding="utf-8"))}
 ov = json.loads((Path(__file__).parent / "tts-text-overrides.json").read_text(encoding="utf-8"))["overrides"]
-npc = json.loads((R / "refs-v5/reference-manifest-v5.json").read_text(encoding="utf-8"))["references"]
+npc = json.loads(Path(os.environ.get("P1_NPC_REFS", str(R / "refs-v5/reference-manifest-v5.json"))).read_text(encoding="utf-8"))["references"]
 EXP = R / "ceiling-exp-v1"
 NARR_TEXT = "비가 그친 뒤에도 도시는 조용해지지 않았다. 멀리서 무너진 간판이 바람에 흔들렸고, 우리는 남은 기록을 가방 깊숙이 넣은 채 다음 골목으로 걸어 들어갔다."
 TONE_REF = {"calm": "calm", "tense": "tense", "grave": "grave", "hushed": "hushed", "dry": "dry", "weary": "weary", "sorrow": "sorrow",

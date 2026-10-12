@@ -4,8 +4,8 @@
 set -u
 cd "G:/Donggri_DevDrive/repos/DonggrolGameBook"
 R=F:/DonggriPlatform_Asset/runtime/DonggrolGameBook/tts-orchestrator
-L="G:/Donggri_DevDrive/storage/codex-control/specs/20260907-donggrolgamebook-p1-quest-redesign-v1/evidence/DonggrolGameBook/2026-10-12/lane-voice-b-r129"; mkdir -p "$L"
-REF=USER-20261010-P1-VOICE-B-GO; VB="--verified-by=user-batch-approval+machine-asr"
+L="G:/Donggri_DevDrive/storage/codex-control/specs/20260907-donggrolgamebook-p1-quest-redesign-v1/evidence/DonggrolGameBook/2026-10-12/lane-l1l2-r130"; mkdir -p "$L"
+REF=USER-20261012-P1-PLAN-GO-L1L2; VB="--verified-by=user-batch-approval+machine-asr"
 fail(){ echo "[FAIL] $1" | tee -a "$L/chain.log"; exit 1; }
 step(){ echo "[$(date +%H:%M:%S)] $1" | tee -a "$L/chain.log"; }
 attempt(){ node -e 'console.log(new Date().toISOString().replace(/[-:.]/g,"").replace("Z","Z")+"-"+require("crypto").randomBytes(4).toString("hex"))'; }
