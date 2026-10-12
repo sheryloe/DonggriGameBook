@@ -346,6 +346,64 @@ export function outcomeCopyFromVisibleSceneBlocks(
   };
 }
 
+/**
+ * Scorecard 8 (2026-10-12): CH01's briefing auto-played ~67 s of clips before its choice. Hub chatter (a block id with
+ * `_hub_`) and the dialogue that runs on from it (윤해인's answer to it) fold under 「더 듣기」: they stay out of the
+ * automatic voice sequence and the auto-advance wait, and play in scene order only when the player opens the fold.
+ */
+export function foldedSceneBlockIds(blocks: readonly SceneBlock[]): Set<string> {
+  const folded = new Set<string>();
+  for (let start = 0; start < blocks.length; start += 1) {
+    if (!blocks[start].block_id.includes("_hub_")) continue;
+    for (let index = start; index < blocks.length && (blocks[index].kind === "dialogue" || blocks[index].block_id.includes("_hub_")); index += 1) {
+      folded.add(blocks[index].block_id);
+    }
+  }
+  return folded;
+}
+
+type LineVoiceCue = ReturnType<typeof approvedVoiceCuesForEventLines>[number];
+
+/**
+ * Plays line cues one after another and returns the sequence's stop. Gamer review 73/80: a muted voice channel or a
+ * blocked play() releases at once, and a per-line watchdog releases if a line runs 2.5 s past its real length (read
+ * from the file once loaded) without the browser reporting "ended". r81 measured why it is per line: the manifest
+ * lengths ran 6.5% short of the files, so one scene-wide cap built from them fired ~1 s before CH01's last line ended.
+ */
+function runLineVoiceSequence(
+  cues: readonly LineVoiceCue[],
+  hooks: { startDelayMs: number; onLine: (cue: LineVoiceCue) => void; onRelease: (outcome: "played" | "skipped") => void },
+): (reason: string) => void {
+  let index = 0;
+  let cancelled = false;
+  let playedAny = false;
+  let watchdog = 0;
+  const release = (outcome: "played" | "skipped") => { if (!cancelled) hooks.onRelease(outcome); };
+  const armWatchdog = (seconds: number) => {
+    window.clearTimeout(watchdog);
+    watchdog = window.setTimeout(() => release("played"), seconds * 1000 + 2500);
+  };
+  const playNext = () => {
+    if (cancelled) return;
+    if (index >= cues.length) { window.clearTimeout(watchdog); release(playedAny ? "played" : "skipped"); return; }
+    const cue = cues[index];
+    const audio = playVoiceLine(cue.runtimePath, 0.86);
+    index += 1;
+    if (!audio) { playNext(); return; }
+    if (audio.volume === 0) { release("skipped"); return; }
+    playedAny = true;
+    hooks.onLine(cue);
+    armWatchdog(Number(cue.durationSeconds ?? 0) * 1.25 + 1);
+    const armFromFile = () => { if (Number.isFinite(audio.duration)) armWatchdog(audio.duration); };
+    if (audio.readyState >= 1) armFromFile(); else audio.addEventListener("loadedmetadata", armFromFile, { once: true });
+    audio.addEventListener("ended", () => window.setTimeout(playNext, 260), { once: true });
+    audio.addEventListener("error", playNext, { once: true });
+    void audio.play().catch(() => release("skipped"));
+  };
+  const timer = window.setTimeout(playNext, hooks.startDelayMs);
+  return (reason: string) => { cancelled = true; window.clearTimeout(timer); window.clearTimeout(watchdog); stopActiveVoiceLine(reason); };
+}
+
 function speakerTrustPresentation(speakerId: string, stats: Record<string, unknown>) {
   const trustDelta = Math.max(-3, Math.min(3, Number(stats[`trust.${speakerId}`] ?? stats[`trust_${speakerId}`] ?? 0)));
   return {
@@ -469,6 +527,15 @@ const EventScreenBody: React.FC = () => {
   const sceneBlockKey = visibleSceneBlocks.map((block) => block.block_id).join("|");
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const sceneBlocks = React.useMemo(() => visibleSceneBlocks, [authoredSceneBlocks, sceneBlockKey]);
+  // Scorecard 8: optional hub chatter sits in a 「더 듣기」 fold before the choices; the rest is the scene's core.
+  const foldedBlockIds = React.useMemo(() => foldedSceneBlockIds(sceneBlocks), [sceneBlocks]);
+  const coreSceneBlocks = React.useMemo(() => sceneBlocks.filter((block) => !foldedBlockIds.has(block.block_id)), [foldedBlockIds, sceneBlocks]);
+  const foldBlocks = React.useMemo(() => sceneBlocks.filter((block) => foldedBlockIds.has(block.block_id)), [foldedBlockIds, sceneBlocks]);
+  const [foldOpenFor, setFoldOpenFor] = React.useState<string | null>(null);
+  const [coreVoiceSettledFor, setCoreVoiceSettledFor] = React.useState<string | null>(null);
+  const foldOpen = foldBlocks.length > 0 && Boolean(event?.event_id) && foldOpenFor === event?.event_id;
+  const coreVoiceSettled = Boolean(event?.event_id) && coreVoiceSettledFor === event?.event_id;
+  const foldVoiceStopRef = React.useRef<((reason: string) => void) | null>(null);
   const sceneLineOrder = React.useMemo(() => {
     const order = new Map<string, number>();
     let lineNumber = 0;
@@ -479,7 +546,7 @@ const EventScreenBody: React.FC = () => {
     }
     return order;
   }, [sceneBlocks]);
-  const narration = React.useMemo(() => eventNarrationText(event, sceneBlocks), [event, sceneBlocks]);
+  const narration = React.useMemo(() => eventNarrationText(event, coreSceneBlocks), [event, coreSceneBlocks]);
   const voiceLine = hasConditionalSceneBlocks ? null : voiceCue?.runtimePath ?? null;
   const narrationText = hasConditionalSceneBlocks ? narration.text : voiceCue?.transcript ?? narration.text;
   const frameTone = part1FrameTone(currentChapterId);
@@ -504,10 +571,10 @@ const EventScreenBody: React.FC = () => {
     if (isCh01VerticalSlice) return 1;
     if (isCompactOutcome) return 1;
     const textLineCount = hasAuthoredSceneBlocks
-      ? sceneBlocks.reduce((count, block) => count + block.lines.length, 0)
+      ? coreSceneBlocks.reduce((count, block) => count + block.lines.length, 0)
       : bodyLines.length + (outcomeSceneLead ? 1 : 0);
     return Math.max(1, 1 + textLineCount);
-  }, [bodyLines.length, hasAuthoredSceneBlocks, isCh01VerticalSlice, isCompactOutcome, sceneBlocks, outcomeSceneLead]);
+  }, [bodyLines.length, hasAuthoredSceneBlocks, isCh01VerticalSlice, isCompactOutcome, coreSceneBlocks, outcomeSceneLead]);
   // Gamer review 25: routine outcomes have nothing to type out beyond the title, so they are readable (and auto-advance) at once.
   const revealDone = isCompactOutcome || revealCompleted >= revealUnitCount;
 
@@ -539,6 +606,7 @@ const EventScreenBody: React.FC = () => {
     setOutcomeHeld(false);
     setSpeaking(null);
     setVoiceRevealThrough(0);
+    setFoldOpenFor(null);
   }, [event?.event_id]);
 
   // WI-188: a click or Enter/Space on the copy skips the typewriter instead of waiting up to 4.2s for the fallback.
@@ -577,55 +645,33 @@ const EventScreenBody: React.FC = () => {
     }
     // Gamer review V3: per-line dialogue cues play in scene order, each after the previous ends; the event-level
     // cue/narration path stays for events without line recordings.
+    // Scorecard 8: only the core blocks play here; the 「더 듣기」 fold plays its own lines when opened.
+    const eventId = event?.event_id ?? null;
+    setCoreVoiceSettledFor(null);
     const lineCues = orderLineCuesByScene(
-      approvedVoiceCuesForEventLines(event?.event_id),
-      sceneBlocks.map((block) => block.block_id),
+      approvedVoiceCuesForEventLines(eventId),
+      coreSceneBlocks.map((block) => block.block_id),
       { narrationVoice },
     );
     if (lineCues.length > 0) {
       cancelNarration();
-      let index = 0;
-      let cancelled = false;
       setVoiceHold("pending");
-      // Gamer review 73/80: CH01's briefing (10 lines, 41 s) and every chapter's extraction scene (31-48 s) used to
-      // auto-advance after ~9-10 s and cut the recording. The single-path timer now waits for the lines, but never
-      // forever: a muted voice channel or a blocked play() releases at once, and a per-line watchdog releases if a
-      // line runs 2.5 s past its real length (read from the file once loaded) without the browser reporting "ended".
-      // r81 measured why it is per line: the manifest lengths ran 6.5% short of the files, so one scene-wide cap
-      // built from them fired ~1 s before CH01's last briefing line finished.
-      let playedAny = false;
-      let watchdog = 0;
-      const release = (outcome: "played" | "skipped") => { if (!cancelled) setVoiceHold(outcome); };
-      const armWatchdog = (seconds: number) => {
-        window.clearTimeout(watchdog);
-        watchdog = window.setTimeout(() => release("played"), seconds * 1000 + 2500);
-      };
-      const playNext = () => {
-        if (cancelled) return;
-        if (index >= lineCues.length) { window.clearTimeout(watchdog); release(playedAny ? "played" : "skipped"); return; }
-        const cue = lineCues[index];
-        const audio = playVoiceLine(cue.runtimePath, 0.86);
-        index += 1;
-        if (!audio) { playNext(); return; }
-        if (audio.volume === 0) { release("skipped"); return; }
-        playedAny = true;
-        if (cue.blockId && event?.event_id) {
-          setSpeaking({ eventId: event.event_id, blockId: isNarrationVoiceCue(cue) ? null : cue.blockId });
+      // Gamer review 73/80: CH01's briefing and every chapter's extraction scene (31-48 s) used to auto-advance after
+      // ~9-10 s and cut the recording. The single-path timer now waits for the lines (see runLineVoiceSequence).
+      const stopSequence = runLineVoiceSequence(lineCues, {
+        startDelayMs: 700,
+        onLine: (cue) => {
+          if (!cue.blockId || !eventId) return;
+          setSpeaking({ eventId, blockId: isNarrationVoiceCue(cue) ? null : cue.blockId });
           setVoiceRevealThrough(sceneLineOrder.get(`${cue.blockId}::${cue.lineIndex ?? 0}`) ?? 0);
-        }
-        armWatchdog(Number(cue.durationSeconds ?? 0) * 1.25 + 1);
-        const armFromFile = () => { if (Number.isFinite(audio.duration)) armWatchdog(audio.duration); };
-        if (audio.readyState >= 1) armFromFile(); else audio.addEventListener("loadedmetadata", armFromFile, { once: true });
-        audio.addEventListener("ended", () => window.setTimeout(playNext, 260), { once: true });
-        audio.addEventListener("error", playNext, { once: true });
-        void audio.play().catch(() => release("skipped"));
-      };
-      const timer = window.setTimeout(playNext, 700);
-      const stopSequence = (reason: string) => { cancelled = true; window.clearTimeout(timer); window.clearTimeout(watchdog); stopActiveVoiceLine(reason); };
+        },
+        onRelease: (outcome) => { setVoiceHold(outcome); setCoreVoiceSettledFor(eventId); },
+      });
       stopVoiceSequenceRef.current = stopSequence;
       return () => { stopSequence("event-left"); if (stopVoiceSequenceRef.current === stopSequence) stopVoiceSequenceRef.current = null; };
     }
     stopVoiceSequenceRef.current = null;
+    setCoreVoiceSettledFor(eventId);
     setVoiceHold("none");
     playAuthoredOrBrowserTts(voiceLine, narrationText, {
       mood: narration.mood,
@@ -633,7 +679,37 @@ const EventScreenBody: React.FC = () => {
       volume: voiceLine ? 0.86 : 0.58,
     });
     return () => cancelNarration();
-  }, [currentChapterId, event?.event_id, event?.event_type, event?.presentation?.music_key, voiceCue?.voiceId, voiceLine, narrationText, narration.mood, narrationVoice, sceneBlocks, sceneLineOrder]);
+  }, [currentChapterId, event?.event_id, event?.event_type, event?.presentation?.music_key, voiceCue?.voiceId, voiceLine, narrationText, narration.mood, narrationVoice, coreSceneBlocks, sceneLineOrder]);
+
+  // Scorecard 8: opening the fold plays its lines in scene order once the core lines are done (or stops a stuck one);
+  // closing it, choosing, or leaving the scene stops them. While they play the single-path timer waits as for the core.
+  React.useEffect(() => {
+    const eventId = event?.event_id;
+    if (!foldOpen || !coreVoiceSettled || !eventId) return;
+    const foldCues = orderLineCuesByScene(
+      approvedVoiceCuesForEventLines(eventId),
+      foldBlocks.map((block) => block.block_id),
+      { narrationVoice },
+    );
+    if (foldCues.length === 0) return;
+    stopVoiceSequenceRef.current?.("fold-opened");
+    setVoiceHold("pending");
+    const stopFold = runLineVoiceSequence(foldCues, {
+      startDelayMs: 200,
+      onLine: (cue) => {
+        if (!cue.blockId) return;
+        setSpeaking({ eventId, blockId: isNarrationVoiceCue(cue) ? null : cue.blockId });
+        setVoiceRevealThrough(sceneLineOrder.get(`${cue.blockId}::${cue.lineIndex ?? 0}`) ?? 0);
+      },
+      onRelease: (outcome) => setVoiceHold(outcome),
+    });
+    foldVoiceStopRef.current = stopFold;
+    return () => {
+      stopFold("fold-closed");
+      if (foldVoiceStopRef.current === stopFold) foldVoiceStopRef.current = null;
+      setVoiceHold((hold) => (hold === "pending" ? "played" : hold));
+    };
+  }, [coreVoiceSettled, event?.event_id, foldBlocks, foldOpen, narrationVoice, sceneLineOrder]);
 
   const [choiceCoachSeen, setChoiceCoachSeen] = React.useState(hasSeenChoiceCoach);
   const outcomeChoice = isOutcome ? event?.choices?.[0] ?? null : null;
@@ -651,6 +727,7 @@ const EventScreenBody: React.FC = () => {
     setPendingChoiceId(choice.choice_id);
     cancelNarration();
     stopVoiceSequenceRef.current?.("choice-selected");
+    foldVoiceStopRef.current?.("choice-selected");
     playFrameCue("choice");
     runFrameCue("choice", currentChapterId);
     document.body.classList.add("signal-transition");
@@ -690,7 +767,8 @@ const EventScreenBody: React.FC = () => {
   const outcomeRouteShiftNote = outcomeRouteShiftMutations.length ? routeShiftEndingNote(outcomeRouteShiftMutations) : "";
 
   const singlePathHasVoice = React.useMemo(() => approvedVoiceCuesForEventLines(event?.event_id).length > 0, [event?.event_id]);
-  const singlePathAdvanceDelay = singlePathHasVoice && voiceHold === "played" ? VOICE_TAIL_ADVANCE_MS : singlePathFallbackDelay;
+  // Scorecard 8: with an unopened 「더 듣기」 fold the short voice tail would leave no time to open it.
+  const singlePathAdvanceDelay = singlePathHasVoice && voiceHold === "played" && (foldBlocks.length === 0 || foldOpen) ? VOICE_TAIL_ADVANCE_MS : singlePathFallbackDelay;
   React.useEffect(() => {
     if (!singlePathChoice || !revealDone || pendingChoiceId || singlePathFocused || voiceLinesPending || !autoAdvance || !pageVisible || modalOpen) return;
     const timer = window.setTimeout(() => selectChoice(singlePathChoice), singlePathAdvanceDelay);
@@ -733,10 +811,59 @@ const EventScreenBody: React.FC = () => {
   const fallbackBg = currentChapterId ? CH_BG[currentChapterId] : null;
   const bgImage = contentLoader.resolveImageUrl(currentChapterId, event.presentation?.art_key, fallbackBg);
   const ch01Cue = firstThreeCue(currentChapterId, event.event_id);
-  const keySceneLines = (hasAuthoredSceneBlocks ? sceneBlocks.flatMap((block) => block.lines) : bodyLines)
+  const keySceneLines = (hasAuthoredSceneBlocks ? coreSceneBlocks.flatMap((block) => block.lines) : bodyLines)
     .map((line) => String(line).trim())
     .filter(Boolean)
     .slice(0, 3);
+  const renderRecordBlock = (block: SceneBlock) => {
+    const speakerId = block.kind === "dialogue" ? block.speaker_id : undefined;
+    const visual = speakerVisual(speakerId);
+    const speakerLabel = block.speaker_label ?? visual.label;
+    const trust = speakerId ? speakerTrustPresentation(speakerId, stats) : null;
+    const trustValue = trust?.value ?? 50;
+    const trustBand = trust?.band ?? "중립";
+    return (
+      <section key={block.block_id} className={`scene-block fx-scene-block ${block.kind}`} data-speaker-id={block.speaker_id ?? undefined} data-speaker-visual={visual.kind}>
+        {speakerLabel ? (
+          <header className="scene-speaker-row">
+            {visual.src ? <img className="scene-speaker-bust" src={visual.src} alt={`${speakerLabel} 초상`} /> : null}
+            {visual.kind === "neutral-silhouette" ? <span className="scene-speaker-silhouette" role="img" aria-label={visual.label ?? undefined} /> : null}
+            <p className="scene-speaker">[{speakerLabel}]</p>
+            {speakerId && hasTrackedTrust(speakerId) ? (
+              <div className="trust-indicator" title={`${speakerLabel} 상호 신뢰: ${trustBand}`}>
+                <span className="eyebrow">상호 신뢰 · {trustBand}</span>
+                <div className="trust-meter" aria-label={`${speakerLabel} 신뢰도 ${trustValue}%`}><div style={{ width: `${trustValue}%` }} /></div>
+              </div>
+            ) : null}
+          </header>
+        ) : null}
+        {block.lines.map((line, lIdx) => <p key={`${block.block_id}-${lIdx}`}>{line}</p>)}
+        {block.emphasis ? <strong>{block.emphasis}</strong> : null}
+      </section>
+    );
+  };
+  // Scorecard 8: the fold button is always laid out before the choices, so opening it is the only thing that moves them.
+  const foldSpeakers = Array.from(new Set(foldBlocks
+    .map((block) => block.speaker_label ?? speakerVisual(block.kind === "dialogue" ? block.speaker_id : undefined).label)
+    .filter((label): label is string => Boolean(label))));
+  const foldLineCount = foldBlocks.reduce((count, block) => count + block.lines.length, 0);
+  const foldPanelId = `scene-fold-${event.event_id}`;
+  const sceneFold = foldBlocks.length > 0 && !isOutcome ? (
+    <section className="scene-fold tactical-frame" data-scene-fold={foldOpen ? "open" : "closed"}>
+      <button
+        type="button"
+        className="scene-fold-toggle"
+        aria-expanded={foldOpen}
+        aria-controls={foldPanelId}
+        onClick={() => setFoldOpenFor(foldOpen ? null : event.event_id)}
+      >
+        {foldOpen ? "접기" : "더 듣기"} · {foldSpeakers.join("·")} {foldLineCount}줄
+      </button>
+      <div id={foldPanelId} className="scene-fold-panel scene-stack novel-scene-stack" hidden={!foldOpen}>
+        {foldBlocks.map(renderRecordBlock)}
+      </div>
+    </section>
+  ) : null;
   const activeDialogue = speaking?.eventId === event.event_id
     ? (speaking.blockId ? sceneBlocks.find((block) => block.kind === "dialogue" && block.block_id === speaking.blockId) : undefined)
     : sceneBlocks.find((block) => block.kind === "dialogue");
@@ -834,7 +961,7 @@ const EventScreenBody: React.FC = () => {
             {isCompactOutcome ? (
               <OutcomeCopyReceipt summary={outcomeCopy.summary} bodyLines={outcomeCopy.bodyLines} />
             ) : hasAuthoredSceneBlocks
-              ? sceneBlocks.map((block, bIdx) => {
+              ? coreSceneBlocks.map((block, bIdx) => {
                   const speakerId = block.kind === "dialogue" ? block.speaker_id : undefined;
                   const visual = speakerVisual(speakerId);
                   const speakerLabel = block.speaker_label ?? visual.label;
@@ -914,33 +1041,7 @@ const EventScreenBody: React.FC = () => {
               <summary>현장 기록 전체 보기</summary>
               <div className="scene-stack scrollbar-hide novel-scene-stack">
                 {hasAuthoredSceneBlocks
-                  ? sceneBlocks.map((block) => {
-                    const speakerId = block.kind === "dialogue" ? block.speaker_id : undefined;
-                    const visual = speakerVisual(speakerId);
-                    const speakerLabel = block.speaker_label ?? visual.label;
-                    const trust = speakerId ? speakerTrustPresentation(speakerId, stats) : null;
-                    const trustValue = trust?.value ?? 50;
-                    const trustBand = trust?.band ?? "중립";
-                    return (
-                      <section key={block.block_id} className={`scene-block fx-scene-block ${block.kind}`} data-speaker-id={block.speaker_id ?? undefined} data-speaker-visual={visual.kind}>
-                        {speakerLabel ? (
-                          <header className="scene-speaker-row">
-                            {visual.src ? <img className="scene-speaker-bust" src={visual.src} alt={`${speakerLabel} 초상`} /> : null}
-                            {visual.kind === "neutral-silhouette" ? <span className="scene-speaker-silhouette" role="img" aria-label={visual.label ?? undefined} /> : null}
-                            <p className="scene-speaker">[{speakerLabel}]</p>
-                            {speakerId && hasTrackedTrust(speakerId) ? (
-                              <div className="trust-indicator" title={`${speakerLabel} 상호 신뢰: ${trustBand}`}>
-                                <span className="eyebrow">상호 신뢰 · {trustBand}</span>
-                                <div className="trust-meter" aria-label={`${speakerLabel} 신뢰도 ${trustValue}%`}><div style={{ width: `${trustValue}%` }} /></div>
-                              </div>
-                            ) : null}
-                          </header>
-                        ) : null}
-                        {block.lines.map((line, lIdx) => <p key={`${block.block_id}-${lIdx}`}>{line}</p>)}
-                        {block.emphasis ? <strong>{block.emphasis}</strong> : null}
-                      </section>
-                    );
-                  })
+                  ? coreSceneBlocks.map(renderRecordBlock)
                   : bodyLines.map((line, index) => <section key={`${event.event_id}-body-${index}`} className="scene-block narration"><p>{line}</p></section>)}
               </div>
             </details>
@@ -990,6 +1091,7 @@ const EventScreenBody: React.FC = () => {
                   {revealDone ? "선택지 열기" : "현장 기록 확인 중"}
                 </button>
               ) : null}
+            {sceneFold}
             {!choiceCoachSeen && !isOutcome && (event.choices?.length ?? 0) > 1 ? (
               <p className="choice-coach tactical-frame" data-part1-choice-coach="true" role="note">
                 고르면 되돌릴 수 없다. 카드의 칩이 이 선택으로 치를 시간·소음·물자다.

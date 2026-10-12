@@ -68,15 +68,23 @@ function safeEnemyName(name: string | undefined, enemyGroupId: string): string {
   return "침식자 접근";
 }
 
-// Gamer review 34/39: the pressure gauge is a percentage of the encounter's own maximum (70-120 units), but cards,
-// stamps and popups printed raw units — 「거리 -28」 moved the bar by 23%. Every distance figure is now gauge percent.
+// Gamer review 34/39: the pressure gauge is a percentage of the encounter's own maximum (36-48 units for ordinary
+// threats, 85-95 for bosses), but cards, stamps and popups printed raw units — 「거리 -28」 moved the bar by 23%. Every
+// distance figure is now gauge percent. Signed: a failure's relief is negative (pressure rises) and stays negative here.
 function gaugePercent(units: number, gaugeMax: number): number {
-  return Math.max(1, Math.round((units / Math.max(1, gaugeMax)) * 100));
+  const magnitude = Math.max(1, Math.round((Math.abs(units) / Math.max(1, gaugeMax)) * 100));
+  return units < 0 ? -magnitude : magnitude;
 }
 
 function reliefRangeLabel(relief: readonly [number, number], gaugeMax: number): string {
-  const low = gaugePercent(relief[0], gaugeMax), high = gaugePercent(relief[1], gaugeMax);
+  const a = Math.abs(gaugePercent(relief[0], gaugeMax)), b = Math.abs(gaugePercent(relief[1], gaugeMax));
+  const low = Math.min(a, b), high = Math.max(a, b);
   return low === high ? `${low}%` : `${low}-${high}%`;
+}
+
+/** 「거리 30-45%」 when the outcome opens distance; 「압박 +15%」 when it closes it (a failure raises the pressure). */
+function reliefLabel(relief: readonly [number, number], gaugeMax: number): string {
+  return relief[1] < 0 ? `압박 +${reliefRangeLabel(relief, gaugeMax)}` : `거리 ${reliefRangeLabel(relief, gaugeMax)}`;
 }
 
 /** A fatal roll is not a success chance: no 6–94% clamp — tiny risks read 「<1」, certain ones 「100」. */
@@ -90,8 +98,9 @@ function fatalPercent(chance: number): string {
 /**
  * r126 review (2026-10-03): the log printed the pattern's own line as written, so a failure could read
  * 「[실패] 스피커 잡음이 모든 방향을 흔들었지만 한 걸음은 물러났다.」 — a fail tag on a retreat. The tag now always names the
- * real outcome, a failure line never keeps a "…지만 (got away)" clause, and the small relief a failure still buys is said
- * in failure terms (「접근 압박은 3%밖에 줄지 않았다」). The resolver and the pattern text are untouched; presentation only.
+ * real outcome, a failure line never keeps a "…지만 (got away)" clause, and the pressure a failure adds is said in
+ * failure terms (「거리가 좁혀졌다 (접근 압박 +15%)」; gamer review 34/38: a failure now raises the pressure). A
+ * non-negative `reliefPercent` on a failure (legacy callers) keeps the old 「…밖에 줄지 않았다」 wording.
  */
 export function battleOutcomeLogLine(input: {
   outcome: "success" | "partial" | "failure";
@@ -111,7 +120,9 @@ export function battleOutcomeLogLine(input: {
     const concessive = /(.+?)지만\s+[^.]*?(물러났|빠져나왔|벌었|피했|열렸|빠졌)[^.]*\.?$/u.exec(body);
     if (concessive) body = `${concessive[1]}다.`;
     if (!/[.!?]$/u.test(body)) body += ".";
-    body += ` 접근 압박은 ${input.reliefPercent}%밖에 줄지 않았다.`;
+    body += input.reliefPercent < 0
+      ? ` 거리가 좁혀졌다 (접근 압박 +${Math.abs(input.reliefPercent)}%).`
+      : ` 접근 압박은 ${input.reliefPercent}%밖에 줄지 않았다.`;
   } else if (!/[.!?]$/u.test(body)) {
     body += ".";
   }
@@ -121,7 +132,7 @@ export function battleOutcomeLogLine(input: {
 }
 
 function outcomeCostLabel(outcome: EncounterPatternPreview["partial"], gaugeMax = 100): string {
-  const parts = [`거리 ${reliefRangeLabel(outcome.pressureRelief, gaugeMax)}`];
+  const parts = [reliefLabel(outcome.pressureRelief, gaugeMax)];
   const deltas = outcome.exposureStatDeltas;
   if ((deltas.injury ?? 0) > 0) parts.push(`부상 +${deltas.injury}`);
   // Gamer review 9/24: `infection` is the 「감염 위험」 gauge that ends a run (HUD, onboarding); the encounter screen
@@ -214,7 +225,7 @@ function bossWeaknessLabel(pattern: EncounterPattern): string | null {
 
 function patternChips(pattern: EncounterPattern, preview: EncounterPatternPreview, stamina: number, sacrificeItemLabel?: string, gaugeMax = 100, spend: { medicalLabel?: string; ammoLabel?: string; observed?: boolean } = {}): Array<{ label: string; value: string }> {
   const chips = [
-    { label: "성공", value: `${chancePercent(preview.chance)}% · 거리 ${reliefRangeLabel(preview.success.pressureRelief, gaugeMax)}` },
+    { label: "성공", value: `${chancePercent(preview.chance)}% · ${reliefLabel(preview.success.pressureRelief, gaugeMax)}` },
     // The folded card already carries the two deciding costs; the unfolded one now spells out every cost of a partial
     // result and a failure (it used to end in 「외 2」, whose contents only a mouse hover could read).
     { label: "부분", value: outcomeCostLabel(preview.partial, gaugeMax) },
@@ -637,7 +648,9 @@ const BattleEncounter: React.FC = () => {
     addBattleLog(battleOutcomeLogLine({ outcome: resolution.outcome, text: outcomeLog, chancePercent: chancePercent(resolution.chance), reliefPercent: gaugePercent(resolution.pressureRelief, maxThreatPressure) }));
     // Gamer review D1: a 1.2s stamp says what just happened before the numbers move.
     const stampDeltas = Object.entries(resolution.statDeltas).filter(([key, value]) => value && key !== "stamina").map(([key, value]) => `${({ injury: "부상", infection: "감염", contamination: "오염", noise: "소음", mental: "판단력" } as Record<string, string>)[key] ?? key} ${Number(value) > 0 ? "+" : ""}${value}`).slice(0, 3).join(" · ");
-    setStamp({ outcome: resolution.outcome, text: `${resolution.outcome === "success" ? "성공" : resolution.outcome === "partial" ? "부분 성공" : "실패"} · 거리 -${gaugePercent(resolution.pressureRelief, maxThreatPressure)}%${stampDeltas ? ` · ${stampDeltas}` : ""}`, key: Date.now() });
+    const reliefPct = gaugePercent(resolution.pressureRelief, maxThreatPressure);
+    const reliefStamp = reliefPct < 0 ? `압박 +${-reliefPct}%` : `거리 -${reliefPct}%`;
+    setStamp({ outcome: resolution.outcome, text: `${resolution.outcome === "success" ? "성공" : resolution.outcome === "partial" ? "부분 성공" : "실패"} · ${reliefStamp}${stampDeltas ? ` · ${stampDeltas}` : ""}`, key: Date.now() });
     scheduleEncounterTimer(() => setStamp(null), 1200);
     // Gamer review 76: each judgement tier has its own short cue (rising / flat / falling); a clean success also keeps
     // the signal burst, and partial/failure add the impact cue when the encounter goes on.
@@ -646,7 +659,8 @@ const BattleEncounter: React.FC = () => {
     applyResolution(pattern, resolution);
     if (pattern.observedAfterUse && resolution.outcome !== "failure") setIsObserved(true);
     updateThreatPressure(-resolution.pressureRelief);
-    addPopup(`${resolution.outcome === "success" ? "거리" : resolution.outcome === "partial" ? "부분 거리" : "비틀린 거리"} -${gaugePercent(resolution.pressureRelief, maxThreatPressure)}%`, "distance");
+    if (reliefPct < 0) addPopup(`거리 좁혀짐 · 압박 +${-reliefPct}%`, "risk");
+    else addPopup(`${resolution.outcome === "success" ? "거리" : resolution.outcome === "partial" ? "부분 거리" : "비틀린 거리"} -${reliefPct}%`, "distance");
 
     if (resolution.fatal) {
       addBattleLog(isHumanThreat ? "[중상] 상처가 깊다. 이 조우는 잃었고, 빠져나갈 시간부터 사라진다." : "[감염 위기] 상처 안쪽의 열이 번진다. 더 버티지 못하고 이 조우에서 밀려난다.");

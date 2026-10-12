@@ -1,33 +1,33 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-10-11T08:22:44.484Z",
+  "frozen_at_utc": "2026-10-12T11:58:56.489Z",
   "approval": "APR-DGB-REM-002",
   "status": "decision-h6-frozen",
   "source_files": [
     {
       "relative": "private/content/data/chapters/ch01.json",
-      "bytes": 299087,
-      "sha256": "e64392ea53c251e80a57aa1110bb500bed750a2e9f38f476777a1014b4272458"
+      "bytes": 299120,
+      "sha256": "1b812e36beea709e41ee77db713f7a186e2ac1fa1724e0c771a7548350eef220"
     },
     {
       "relative": "private/content/data/chapters/ch02.json",
-      "bytes": 271593,
-      "sha256": "b85f8c93fbaab99080ea6b825b61ce9885cfc07d3e926cbe098a2c1e46c6c4c4"
+      "bytes": 271580,
+      "sha256": "45935ce8a812c0ce5dda18f93a8380a15d944927a84cf57c844a8284ead4de85"
     },
     {
       "relative": "private/content/data/chapters/ch03.json",
-      "bytes": 257395,
-      "sha256": "c3aa05c88234397f7ca610502bab961ccbceb74ee3189453a4c561297cb6a35a"
+      "bytes": 257222,
+      "sha256": "bbdaab86bc246790a65d27283bf1b32f6bda924f640e12d1502fc9b19643bfe1"
     },
     {
       "relative": "private/content/data/chapters/ch04.json",
-      "bytes": 248693,
-      "sha256": "27611ee5f75066b8cf79517d8e33c87d32d6a4aaa395cf389233bed1f71998dd"
+      "bytes": 248613,
+      "sha256": "1c194e3da4687361273c88ef11ffd5896d256dab0f03d773406240a1b56ca5a5"
     },
     {
       "relative": "private/content/data/chapters/ch05.json",
-      "bytes": 283918,
-      "sha256": "4c475097eb4cd197f8b8992f2e0629c154c54a470efdbe12db29a6361020be96"
+      "bytes": 283745,
+      "sha256": "205fd37665a7a966337173a9aa76d69d75076d859123a20a11e980bfa6213b09"
     },
     {
       "relative": "apps/part1/src/engine/eventRunner.ts",
@@ -61,11 +61,11 @@
     },
     {
       "relative": "apps/part1/src/store/gameStore.ts",
-      "bytes": 42007,
-      "sha256": "4ab7f85ae0f5dbbef4c781fc9cf5265595eb95d45579da571d6208fccf539c0f"
+      "bytes": 42814,
+      "sha256": "39138897e6ff1b3aa5937ea10111d2c89b9157c7159c0325cd9a487ffddee568"
     }
   ],
-  "source_fingerprint_sha256": "fc343a314edae6646290b1ddbc2a395051b5c07ba47110deebf944cef1d23c46",
+  "source_fingerprint_sha256": "05b644d9219d06cc85649c7bd62e05b5c89eb674ab879181e1aeca39c258e44f",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -301,7 +301,7 @@
     "covers_10000": true
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v33 source refresh after the 2026-10-11 voice-B lane: apps/part1/src/store/gameStore.ts gained chapterPeakStats (per-chapter injury/infection peak shown on the chapter result tiles, reviewer item 66) and a checkpoint-restore normalization. No chapter JSON, ending matrix, condition, effect, route, resolver or ending change. Endings stay [24,64,48,96,280].",
-  "supersedes_authority_sha256": "b9fef1a6a3e0a7d2916022234e2d5f71e2def6eb4ec4693a77e4ffc6c7ae32ae",
-  "authority_sha256": "1cfc9f36902c47c99705cb642f2e9ca0c3fb8c714926917bfb026370ecdb7c03"
+  "refresh_reason": "P1 v34 source refresh after the 2026-10-12 L3/L5/L6 lane: 71 block emphasis strings in ch01-ch05 rewritten as concrete observations (display text only, no condition/effect/route change) and gameStore.ts startBattle uses tiered starting pressure with a pressure cap (combat pacing only). Ending matrix, conditions and resolver unchanged. Endings stay [24,64,48,96,280].",
+  "supersedes_authority_sha256": "1cfc9f36902c47c99705cb642f2e9ca0c3fb8c714926917bfb026370ecdb7c03",
+  "authority_sha256": "2a335d1344d7b27b7e259f3485ebf06669ecd6cd8ca077e290be8f6708367ccb"
 }

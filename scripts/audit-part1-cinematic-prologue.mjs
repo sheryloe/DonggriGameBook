@@ -17,7 +17,8 @@ const paths = {
 };
 
 // 2026-09-15 (APR-DGB-QUEST-018 lane 5, A-08): beat 'line' title keeps 윤해인 in the field; re-pinned from the measured projection.
-const EXPECTED_COPY_SHA256 = "18d41c472bba33e03772b4166b34bc370be68f83a08735601ca1c94f43834d6d";
+// 2026-10-12 L3 (user choice 「모순을 드러내기」): beat "call" body gained the day-214 hook line.
+const EXPECTED_COPY_SHA256 = "092594126a47d8af8de3d9356ca1fdd6523948b3b64cb72de27c0418bd1479f8";
 const EXPECTED_VOICE_ID = "p1_ch01_prologue_yoon_haein_cosyvoice3_medium_v003";
 const EXPECTED_VOICE_BYTES = 100652;
 const EXPECTED_VOICE_SHA256 = "40a747ba4c3dd7d57e0f6d62b63258c1344bcf12cd2b114e33dc16cfba0ece81";

@@ -16,6 +16,7 @@ import { commitCombatRewardTransaction, normalizeCombatRewardReceipt, validateCo
 import { createPart1SafeStateStorage, removePart1PersistedState } from "./part1SafeStorage";
 import { buildTerminalFailureReceipt } from "../utils/terminalFailure";
 import { withDirectionParticle } from "../utils/koreanLabels";
+import { initialEncounterPressure, PRESSURE_OVERFLOW_RATIO } from "../utils/encounterResolver";
 
 interface GameStore extends GameState {
   setChapter: (chapterId: string) => void;
@@ -37,7 +38,7 @@ interface GameStore extends GameState {
   completeEvent: (eventId: string) => void;
   resetChapterState: (fieldActionBudget: number) => void;
   consumeFieldAction: (authoredMax: number, eventId: string) => void;
-  startBattle: (enemyGroupId: string, context?: Partial<Pick<BattleState, "sourceEventId" | "pendingChoiceId" | "pendingChoiceEffects" | "pendingNextEventId">>) => void;
+  startBattle: (enemyGroupId: string, context?: Partial<Pick<BattleState, "sourceEventId" | "pendingChoiceId" | "pendingChoiceEffects" | "pendingNextEventId">> & { isBoss?: boolean }) => void;
   endBattle: () => void;
   failRun: (failure: { kind: "turned" | "killed" | "collapsed"; title: string; body: string }) => void;
   addBattleLog: (message: string) => void;
@@ -361,11 +362,13 @@ export const useGameStore = create<GameStore>()(
         };
       }),
       startBattle: (enemyGroupId, context = {}) => {
-        const { enemyId, enemy } = contentLoader.getPrimaryEnemy(enemyGroupId);
+        const { enemyId, enemy, encounter } = contentLoader.getPrimaryEnemy(enemyGroupId);
         const basePressure = Number(enemy?.base_stats?.noise_response ?? enemy?.speed ?? enemy?.level ?? 12);
-        const initialPressure = Math.max(70, Math.min(120, 74 + basePressure));
         const archetype = String(enemy?.archetype ?? enemyId).toLowerCase();
         const encounterKind = archetype.includes("human") || archetype.includes("raider") || archetype.includes("survivor") ? "human" : "infected";
+        // Gamer review 34/38 (2026-10-12): ordinary fights start low, bosses high; human threats stay on the ordinary tier.
+        const isBoss = encounterKind !== "human" && (context.isBoss === true || archetype === "boss" || encounter?.threat_level === "boss");
+        const initialPressure = initialEncounterPressure(basePressure, isBoss);
         set({ battleState: {
           instanceId: ++battleInstanceSequence,
           active: true,
@@ -387,7 +390,11 @@ export const useGameStore = create<GameStore>()(
       addBattleLog: (message) => set((state) => ({ battleState: state.battleState ? { ...state.battleState, log: [...state.battleState.log, message] } : null })),
       updateThreatPressure: (delta) => set((state) => {
         if (!state.battleState) return { battleState: null };
-        return { battleState: { ...state.battleState, threatPressure: Math.max(0, Number(state.battleState.threatPressure ?? 0) + delta) } };
+        // A failure raises the pressure (negative relief); it may climb past the start up to PRESSURE_OVERFLOW_RATIO × start
+        // so recovering from a bad pick takes longer, while the meter itself still reads at most 100%.
+        const ceiling = Math.max(0, Number(state.battleState.maxThreatPressure ?? 0)) * PRESSURE_OVERFLOW_RATIO;
+        const next = Number(state.battleState.threatPressure ?? 0) + delta;
+        return { battleState: { ...state.battleState, threatPressure: Math.max(0, ceiling > 0 ? Math.min(ceiling, next) : next) } };
       }),
       advanceTime: (hours, reason) => set((state) => {
         const elapsedHours = Math.max(0, Number(state.elapsedHours ?? 0) + Math.max(0, hours));

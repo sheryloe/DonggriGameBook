@@ -186,3 +186,38 @@
   color: #ffb0a8;
   opacity: 1;
 }
+
+/* Scorecard 8 (2026-10-12) — hub chatter folds under 「더 듣기」 before the choices. The button is always laid out, so
+   the choices only move when the player opens it. */
+.event-screen .scene-fold {
+  background: rgba(5, 7, 8, 0.62);
+  border: 1px solid rgba(156, 207, 214, 0.28);
+}
+.event-screen .scene-fold-toggle {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--accent-color);
+  font: inherit;
+  font-weight: 900;
+  text-align: left;
+  cursor: pointer;
+}
+.event-screen .scene-fold-toggle:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: -3px;
+}
+.event-screen .scene-fold[data-scene-fold="open"] .scene-fold-toggle {
+  border-bottom: 1px solid rgba(156, 207, 214, 0.2);
+}
+.event-screen .scene-fold-panel {
+  max-height: min(42dvh, 520px);
+  padding: 14px;
+  overflow: auto;
+}
+.event-screen .scene-fold-panel[hidden] {
+  display: none;
+}

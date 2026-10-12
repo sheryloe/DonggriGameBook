@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { ENCOUNTER_PATTERNS, type LoadoutBonus } from "../apps/part1/src/utils/encounterPatterns";
-import { canAffordEncounterPattern, eligibleEncounterPatterns, previewEncounterPattern, resolveEncounterPattern } from "../apps/part1/src/utils/encounterResolver";
+import { initialEncounterPressure, PRESSURE_OVERFLOW_RATIO, canAffordEncounterPattern, eligibleEncounterPatterns, previewEncounterPattern, resolveEncounterPattern } from "../apps/part1/src/utils/encounterResolver";
 
 const fixture = process.argv.find((arg) => arg.startsWith("--self-test="))?.split("=")[1] ?? null;
 const writeReceipt = process.argv.includes("--write");
@@ -37,8 +37,9 @@ const rows: Array<{ table: string; kind: "normal" | "boss"; actions: number }> =
 for (const encounter of encounters) {
   const enemy = enemies.get(encounter.units[0].enemy_id) as { base_stats?: { noise_response?: number }; archetype?: string };
   const basePressure = Number(enemy?.base_stats?.noise_response ?? 12);
-  const initialPressure = Math.max(70, Math.min(120, 74 + basePressure));
+  // 2026-10-12 L5 (user: ordinary fights end fast, wrong choices make them longer): tiered start + failure raises pressure.
   const isBoss = encounter.threat_level === "boss";
+  const initialPressure = initialEncounterPressure(basePressure, isBoss);
   const chapterId = encounter.encounter_table_id.slice(4, 8).toUpperCase();
   for (let run = 0; run < 1000; run += 1) {
     let seed = next(0x5eedc0de ^ run ^ encounter.encounter_table_id.length * 65537);
@@ -46,7 +47,7 @@ for (const encounter of encounters) {
     let stamina = 100;
     let observed = false;
     let actions = 0;
-    while (pressure > 0 && actions < 12) {
+    while (pressure > 0 && actions < 20) {
       const context = { chapterId, enemyGroupId: encounter.encounter_table_id, isBoss, isHumanThreat: false, observedBonus: observed ? 0.12 : 0, noise: 30, pressurePercent: pressure / initialPressure * 100, injury: 20, infection: 15, loadout };
       const eligible = eligibleEncounterPatterns(chapterId, observed, loadout, encounter.encounter_table_id.toLowerCase(), 20, 15)
         .filter((pattern) => canAffordEncounterPattern(pattern, stamina));
@@ -63,12 +64,13 @@ for (const encounter of encounters) {
       seed = next(seed); const fatal = 0.999999;
       const resolution = resolveEncounterPattern(selected, context, { outcome, relief, fatal });
       pressure -= fixture === "slow-relief" ? Math.min(12, resolution.pressureRelief) : resolution.pressureRelief;
+      pressure = Math.min(pressure, initialPressure * PRESSURE_OVERFLOW_RATIO);
       stamina = Math.max(0, stamina + Number(resolution.statDeltas.stamina ?? 0));
       if (selected.observedAfterUse && resolution.outcome !== "failure") observed = true;
       actions += 1;
     }
     if (!fixture) assert.ok(pressure <= 0, `combat_budget_unresolved:${encounter.encounter_table_id}:${run}:${actions}`);
-    if (pressure > 0) actions = 13;
+    if (pressure > 0) actions = 21;
     rows.push({ table: encounter.encounter_table_id, kind: isBoss ? "boss" : "normal", actions });
   }
 }

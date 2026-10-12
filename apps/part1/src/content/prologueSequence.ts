@@ -44,7 +44,7 @@ export const PROLOGUE_BEATS: readonly PrologueBeat[] = [
     indexLabel: "기록 02",
     signalLabel: "여의도 폐방송동 // 미확인 호출 반복",
     title: "끊긴 구조 요청 아래에서, 같은 호출이 되돌아왔다.",
-    body: "잡음 속 문장은 짧았다. ‘독도 관문 정상.’ 발신자는 없고, 회선만 살아 있었다.",
+    body: "잡음 속 문장은 짧았다. ‘독도 관문 정상.’ 사태 214일째까지 어느 회선도 ‘정상’을 보고한 적이 없었다.",
     artKey: "/generated/images/teaser_ch01_pressure.webp",
     fallback: "/generated/images/teaser_ch01_pressure.webp",
     durationMs: 5000,

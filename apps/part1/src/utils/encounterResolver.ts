@@ -304,10 +304,18 @@ function outcomeForRoll(chance: number, roll: number): PatternOutcome {
   return "failure";
 }
 
+/**
+ * Gamer review 34/38 (2026-10-12): a failure used to lower the pressure a little too, so a bad pick still walked the
+ * player out. A failure now closes the distance — a negative relief (pressure rises) — so bad picks make the encounter
+ * longer while good ones end an ordinary fight in one or two moves.
+ */
+export const FAILURE_PRESSURE_RISE_BASE = 10;
+export const FAILURE_PRESSURE_RISE_SCALE = 0.12;
+
 function pressureReliefForOutcome(pattern: EncounterPattern, outcome: PatternOutcome, reliefRoll: number): number {
   if (outcome === "success") return rangedValue(pattern.relief, reliefRoll);
   if (outcome === "partial") return Math.max(6, Math.floor(rangedValue(pattern.relief, reliefRoll) * 0.48));
-  return Math.max(3, Math.floor(pattern.relief[0] * 0.14));
+  return -(FAILURE_PRESSURE_RISE_BASE + Math.floor(pattern.relief[0] * FAILURE_PRESSURE_RISE_SCALE));
 }
 
 function scaledExposure(pattern: EncounterPattern, outcome: PatternOutcome): EncounterPattern["failExposure"] | null {
@@ -465,6 +473,21 @@ export function previewEncounterPattern(pattern: EncounterPattern, context: Enco
     partial: outcomePreview(pattern, context, "partial"),
     failure: outcomePreview(pattern, context, "failure"),
   };
+}
+
+/**
+ * Gamer review 34/38 (2026-10-12): ordinary fights start low so a good pick ends them fast; bosses start high so they
+ * stay long. Human threats use the ordinary formula. The internal value may rise above the start (failure) up to
+ * PRESSURE_OVERFLOW_RATIO × start; the meter shows at most 100%.
+ */
+export const ORDINARY_PRESSURE = { base: 34, min: 36, max: 48 } as const;
+export const BOSS_PRESSURE = { base: 80, min: 85, max: 95 } as const;
+export const PRESSURE_OVERFLOW_RATIO = 1.0; // 2026-10-12: 1.25 let unlucky boss fights run past 20 turns; failures may undo progress but not exceed the start.
+
+export function initialEncounterPressure(noiseResponse: number, isBoss: boolean): number {
+  const tier = isBoss ? BOSS_PRESSURE : ORDINARY_PRESSURE;
+  const noise = Number.isFinite(noiseResponse) ? noiseResponse : 12;
+  return Math.max(tier.min, Math.min(tier.max, tier.base + noise));
 }
 
 export function fatalOutcomeChance(input: { nextInjury: number; nextInfection: number; severity: number; isHumanThreat: boolean }): number {
