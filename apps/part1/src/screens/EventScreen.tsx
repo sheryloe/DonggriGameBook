@@ -13,7 +13,7 @@ import { markInteraction } from "../utils/telemetry";
 import { describeCondition, evaluateCondition, stripConditionPrefix } from "../engine/conditions";
 import type { Choice, GameState, SceneBlock } from "../types/game";
 import { resolvePart1RuntimeAssetUrl } from "@donggrol/app-runtime/part1-assets";
-import { approvedVoiceCueForEvent, approvedVoiceCuesForEventLines } from "../content/approvedVoiceManifest";
+import { approvedVoiceCueForEvent, approvedVoiceCuesForEventLines, isNarrationVoiceCue, orderLineCuesByScene } from "../content/approvedVoiceManifest";
 import { getActiveDeadlines } from "../utils/survival";
 import { playVoiceLine, stopActiveVoiceLine } from "../utils/audio";
 import speakerVisualAuthority from "../content/speakerVisualAuthority.json";
@@ -23,6 +23,9 @@ import { requiredChoiceItemCosts } from "../utils/itemSemantics";
 import { hasTrackedTrust, resolveChoiceEconomyChips } from "../utils/choiceEconomy";
 import { relationshipTier } from "../utils/relationshipLedger";
 import { getPlayerSettings, textSpeedMultiplier } from "../utils/playerSettings";
+import { routeShiftText } from "../utils/koreanLabels";
+import { routeShiftEndingNote, routeShiftMutations } from "../components/AxisShiftToast";
+import "../styles/event-polish.css";
 
 declare global {
   interface Window {
@@ -46,7 +49,18 @@ const CH_BG: Record<string, string> = {
 
 const PLAYER_ROLE_LABEL = "기록국 회수대원";
 const PLAYER_CALLSIGN = "서지훈";
-const ROUTINE_OUTCOME_ADVANCE_MS = 1800;
+// 2026-10-03 (gamer review 7/25): a routine result is 88–154 letters (median 108) and moved on after a flat 1.8 s —
+// nobody reads that. It now waits by what is on screen: 1 s plus 55 ms a letter (about 18 letters a second, a quick
+// skim of a recap the player just chose), never under the old 1.8 s and never over 9 s; 「느리게」 stretches it 1.6×.
+const ROUTINE_OUTCOME_MIN_ADVANCE_MS = 1800;
+const ROUTINE_OUTCOME_MAX_ADVANCE_MS = 9000;
+const OUTCOME_READ_BASE_MS = 1000;
+const OUTCOME_READ_MS_PER_LETTER = 55;
+export function outcomeReadingDelayMs(visibleText: string, multiplier = 1): number {
+  const letters = visibleText.replace(/\s+/gu, "").length;
+  const base = Math.min(ROUTINE_OUTCOME_MAX_ADVANCE_MS, Math.max(ROUTINE_OUTCOME_MIN_ADVANCE_MS, OUTCOME_READ_BASE_MS + letters * OUTCOME_READ_MS_PER_LETTER));
+  return Math.round(base * multiplier);
+}
 const SINGLE_PATH_FALLBACK_MIN_MS = 4200;
 const SINGLE_PATH_FALLBACK_MAX_MS = 7000;
 // Gamer review 73/80: a voiced single-path scene waits for its dialogue, then gives this short beat before moving on.
@@ -111,11 +125,22 @@ function chipList(
   // past it), the time chip says so before the choice, as the map's travel warnings do.
   const store = useGameStore.getState();
   const nearest = getActiveDeadlines(store, store.currentChapterId)[0] ?? null;
+  // r125 review 44 (2026-10-03): the warning starts at eight hours left (was six), as on the map and HUD.
+  // r125 review 29: a 부상·감염 cost that lands the gauge at 60% or more says where it lands — the failure screen's
+  // 「다음엔」 advice, shown before the choice instead of after the run ends.
+  const gaugeNow: Record<string, number> = { 부상: Number(state.stats?.injury ?? 0), 감염: Number(state.stats?.infection ?? state.stats?.contamination ?? 0) };
   const timed = computed.map((chip) => {
+    if (chip.tone === "cost" && chip.label in gaugeNow) {
+      const delta = Number(/^\+(\d+)$/u.exec(chip.value)?.[1] ?? 0);
+      const now = Math.ceil(gaugeNow[chip.label]);
+      const after = Math.min(100, now + delta);
+      if (delta > 0 && after >= 60) return { ...chip, value: after >= 100 ? `${chip.value} · ${now}%→100% 기록 끝` : `${chip.value} · ${now}%→${after}%`, tone: "risk" };
+      return chip;
+    }
     const hours = chip.tone === "time" ? Number(/\+(\d+)시간/u.exec(chip.value)?.[1] ?? 0) : 0;
     if (!nearest || hours <= 0) return chip;
     const left = Number((nearest.hoursLeft - hours).toFixed(1));
-    if (left > 6) return chip;
+    if (left > 8) return chip;
     return { ...chip, value: `${chip.value} · ${left <= 0 ? `${nearest.deadline.label} 기한 초과` : `기한까지 ${left}시간`}` };
   });
   // An authored 「9mm 탄 -4」 or 「소음 3」 repeats a computed chip when every numbered part names a computed chip (same
@@ -146,11 +171,26 @@ function chipList(
     });
     return kept.length === parts.length ? chip : kept.length ? { ...chip, value: kept.join("·") } : null;
   };
+  // Gamer review 24: 「대가 · 진입 시간 증가」 next to 「시간 +2시간」 says the same cost twice, once without the number.
+  // A numberless part that only says a computed chip's measure goes up is dropped; the numbered chip stays.
+  const withoutVagueRepeat = (chip: { label: string; value: string; tone: string }) => {
+    if (chip.tone === "gain") return chip;
+    const parts = chip.value.split("·").map((part) => part.trim());
+    const kept = parts.filter((part) => {
+      const match = /(시간|소음|오염|부상|감염)\s*(?:증가|상승|늘어남)$/u.exec(part);
+      return !match || /\d/u.test(part) || !computed.some((entry) => flat(entry.label) === match[1]);
+    });
+    return kept.length === parts.length ? chip : kept.length ? { ...chip, value: kept.join("·") } : null;
+  };
   const authoredShown = authored
     .map(withoutEmptyRelief)
     .filter((chip): chip is { label: string; value: string; tone: string } => chip !== null)
+    .map(withoutVagueRepeat)
+    .filter((chip): chip is { label: string; value: string; tone: string } => chip !== null)
     .filter((chip) => !computedTexts.has(flat(chip.value)) && !repeatsComputed(chip.value));
-  return [...timed, ...forced, ...authoredShown];
+  // A gauge warning is never tucked behind 「+N 상세」: it follows the time chip.
+  const ordered = [...timed.filter((chip) => chip.tone === "time"), ...timed.filter((chip) => chip.tone === "risk"), ...timed.filter((chip) => chip.tone !== "time" && chip.tone !== "risk")];
+  return [...ordered, ...forced, ...authoredShown];
 }
 
 function compactText(value: string | null | undefined, maxLength: number): string {
@@ -207,6 +247,13 @@ function choiceLockReason(choice: Choice, stats: Record<string, unknown>, flags:
     if (current < cost) return `${contentLoader.getItem(itemId)?.name_ko ?? itemId} ${cost}개 필요 (현재 ${current}개)`;
   }
   return null;
+}
+
+function failsChoiceConditions(choice: Choice, state: Pick<GameState, "stats" | "flags" | "inventory">): boolean {
+  return (choice.conditions ?? []).some((rawCondition) => {
+    const alternatives = String(rawCondition).split("|").map((part) => part.trim()).filter(Boolean);
+    return alternatives.length > 0 && !alternatives.some((condition) => evaluateCondition(condition, state));
+  });
 }
 
 const STAT_TEMPLATE_HINTS = new Set([
@@ -373,14 +420,22 @@ const EventScreenBody: React.FC = () => {
   const [chipsExpanded, setChipsExpanded] = React.useState<Record<string, boolean>>({});
   const [choicesRevealed, setChoicesRevealed] = React.useState(true);
   const [singlePathFocused, setSinglePathFocused] = React.useState(false);
+  // Gamer review 7: a routine result can be held on screen (「멈춤」) without turning auto-advance off for the whole run.
+  const [outcomeHeld, setOutcomeHeld] = React.useState(false);
   // Recorded dialogue for this scene: "pending" while it plays (the single-path auto-advance waits), "played" once it ran
   // to the end (then only a short beat before moving on), "skipped" when muted/blocked (the normal reading delay applies).
   const [voiceHold, setVoiceHold] = React.useState<"none" | "pending" | "played" | "skipped">("none");
   const pageVisible = usePageVisible();
   // Walkthrough 8: the briefing's ten voice lines come from three people, but 「현재 발화자」 stayed on the first block.
-  const [speaking, setSpeaking] = React.useState<{ eventId: string; blockId: string } | null>(null);
+  const [speaking, setSpeaking] = React.useState<{ eventId: string; blockId: string | null } | null>(null);
+  const [voiceRevealThrough, setVoiceRevealThrough] = React.useState(0);
+  // Voice v2 (2026-10-03): the line sequence's own stop. cancelNarration() only pauses the clip that is playing; the
+  // 700 ms start timer and the per-line watchdog live in the effect below, so a choice made during a long sequence
+  // reaches them through this ref and no later line starts after the player has moved on.
+  const stopVoiceSequenceRef = React.useRef<((reason: string) => void) | null>(null);
   const modalOpen = useGameStore((state) => state.isInventoryOpen || state.isStatsOpen);
   const autoAdvance = getPlayerSettings().autoAdvance;
+  const narrationVoice = getPlayerSettings().narrationVoice;
   const voiceLinesPending = voiceHold === "pending";
   const choiceListRef = React.useRef<HTMLElement | null>(null);
   const chapter = contentLoader.getChapter(currentChapterId ?? "");
@@ -414,6 +469,16 @@ const EventScreenBody: React.FC = () => {
   const sceneBlockKey = visibleSceneBlocks.map((block) => block.block_id).join("|");
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const sceneBlocks = React.useMemo(() => visibleSceneBlocks, [authoredSceneBlocks, sceneBlockKey]);
+  const sceneLineOrder = React.useMemo(() => {
+    const order = new Map<string, number>();
+    let lineNumber = 0;
+    for (const block of sceneBlocks) {
+      for (let lineIndex = 0; lineIndex < block.lines.length; lineIndex += 1) {
+        order.set(`${block.block_id}::${lineIndex}`, ++lineNumber);
+      }
+    }
+    return order;
+  }, [sceneBlocks]);
   const narration = React.useMemo(() => eventNarrationText(event, sceneBlocks), [event, sceneBlocks]);
   const voiceLine = hasConditionalSceneBlocks ? null : voiceCue?.runtimePath ?? null;
   const narrationText = hasConditionalSceneBlocks ? narration.text : voiceCue?.transcript ?? narration.text;
@@ -471,6 +536,9 @@ const EventScreenBody: React.FC = () => {
     setChipsExpanded({});
     setChoicesRevealed(true);
     setSinglePathFocused(false);
+    setOutcomeHeld(false);
+    setSpeaking(null);
+    setVoiceRevealThrough(0);
   }, [event?.event_id]);
 
   // WI-188: a click or Enter/Space on the copy skips the typewriter instead of waiting up to 4.2s for the fallback.
@@ -509,7 +577,11 @@ const EventScreenBody: React.FC = () => {
     }
     // Gamer review V3: per-line dialogue cues play in scene order, each after the previous ends; the event-level
     // cue/narration path stays for events without line recordings.
-    const lineCues = approvedVoiceCuesForEventLines(event?.event_id).filter((cue) => sceneBlocks.some((block) => block.block_id === cue.blockId));
+    const lineCues = orderLineCuesByScene(
+      approvedVoiceCuesForEventLines(event?.event_id),
+      sceneBlocks.map((block) => block.block_id),
+      { narrationVoice },
+    );
     if (lineCues.length > 0) {
       cancelNarration();
       let index = 0;
@@ -537,7 +609,10 @@ const EventScreenBody: React.FC = () => {
         if (!audio) { playNext(); return; }
         if (audio.volume === 0) { release("skipped"); return; }
         playedAny = true;
-        if (cue.blockId && event?.event_id) setSpeaking({ eventId: event.event_id, blockId: cue.blockId });
+        if (cue.blockId && event?.event_id) {
+          setSpeaking({ eventId: event.event_id, blockId: isNarrationVoiceCue(cue) ? null : cue.blockId });
+          setVoiceRevealThrough(sceneLineOrder.get(`${cue.blockId}::${cue.lineIndex ?? 0}`) ?? 0);
+        }
         armWatchdog(Number(cue.durationSeconds ?? 0) * 1.25 + 1);
         const armFromFile = () => { if (Number.isFinite(audio.duration)) armWatchdog(audio.duration); };
         if (audio.readyState >= 1) armFromFile(); else audio.addEventListener("loadedmetadata", armFromFile, { once: true });
@@ -546,8 +621,11 @@ const EventScreenBody: React.FC = () => {
         void audio.play().catch(() => release("skipped"));
       };
       const timer = window.setTimeout(playNext, 700);
-      return () => { cancelled = true; window.clearTimeout(timer); window.clearTimeout(watchdog); stopActiveVoiceLine("event-left"); };
+      const stopSequence = (reason: string) => { cancelled = true; window.clearTimeout(timer); window.clearTimeout(watchdog); stopActiveVoiceLine(reason); };
+      stopVoiceSequenceRef.current = stopSequence;
+      return () => { stopSequence("event-left"); if (stopVoiceSequenceRef.current === stopSequence) stopVoiceSequenceRef.current = null; };
     }
+    stopVoiceSequenceRef.current = null;
     setVoiceHold("none");
     playAuthoredOrBrowserTts(voiceLine, narrationText, {
       mood: narration.mood,
@@ -555,7 +633,7 @@ const EventScreenBody: React.FC = () => {
       volume: voiceLine ? 0.86 : 0.58,
     });
     return () => cancelNarration();
-  }, [currentChapterId, event?.event_id, event?.event_type, event?.presentation?.music_key, voiceCue?.voiceId, voiceLine, narrationText, narration.mood, sceneBlocks]);
+  }, [currentChapterId, event?.event_id, event?.event_type, event?.presentation?.music_key, voiceCue?.voiceId, voiceLine, narrationText, narration.mood, narrationVoice, sceneBlocks, sceneLineOrder]);
 
   const [choiceCoachSeen, setChoiceCoachSeen] = React.useState(hasSeenChoiceCoach);
   const outcomeChoice = isOutcome ? event?.choices?.[0] ?? null : null;
@@ -566,10 +644,13 @@ const EventScreenBody: React.FC = () => {
   );
   const selectChoice = (choice: Choice) => {
     if (!event || pendingChoiceId || !revealDone) return;
-    if (!choiceCoachSeen) { markChoiceCoachSeen(); setChoiceCoachSeen(true); }
+    // The note is shown only at a real fork; the briefing's single path (clicked or auto-advanced) used to mark it seen,
+    // so no new player ever saw it at the first fork.
+    if (!choiceCoachSeen && !isOutcome && (event.choices?.length ?? 0) > 1) { markChoiceCoachSeen(); setChoiceCoachSeen(true); }
     const startedAt = performance.now();
     setPendingChoiceId(choice.choice_id);
     cancelNarration();
+    stopVoiceSequenceRef.current?.("choice-selected");
     playFrameCue("choice");
     runFrameCue("choice", currentChapterId);
     document.body.classList.add("signal-transition");
@@ -586,11 +667,27 @@ const EventScreenBody: React.FC = () => {
     }, SIGNAL_CUT_MS);
   };
 
+  // What the player has to read before the scene moves on: the heading and the result lines.
+  const outcomeVisibleText = isCompactOutcome && event
+    ? [outcomeSceneTitle ?? event.title, outcomeCopy.summary, ...outcomeCopy.bodyLines].join(" ")
+    : "";
+  const routineOutcomeAdvanceMs = outcomeReadingDelayMs(outcomeVisibleText, textSpeedMultiplier());
+  const outcomeAutoArmed = isCompactOutcome && Boolean(outcomeChoice) && revealDone && !pendingChoiceId && autoAdvance && pageVisible && !modalOpen && !outcomeHeld;
   React.useEffect(() => {
-    if (!isCompactOutcome || !outcomeChoice || !revealDone || pendingChoiceId || !autoAdvance || !pageVisible || modalOpen) return;
-    const timer = window.setTimeout(() => selectChoice(outcomeChoice), ROUTINE_OUTCOME_ADVANCE_MS);
+    if (!isCompactOutcome || !outcomeChoice || !revealDone || pendingChoiceId || !autoAdvance || !pageVisible || modalOpen || outcomeHeld) return;
+    const timer = window.setTimeout(() => selectChoice(outcomeChoice), routineOutcomeAdvanceMs);
     return () => window.clearTimeout(timer);
-  }, [event?.event_id, isCompactOutcome, outcomeChoice, pendingChoiceId, revealDone, pageVisible, autoAdvance, modalOpen]);
+  }, [event?.event_id, isCompactOutcome, outcomeChoice, pendingChoiceId, revealDone, pageVisible, autoAdvance, modalOpen, outcomeHeld, routineOutcomeAdvanceMs]);
+
+  // Gamer review 27: the 「경로가 기울었다」 toast leaves after 2.6 s while the result stays on screen; the result that
+  // the shifting choice led to keeps the shift in its own copy.
+  // r125 review 27 (2026-10-03): the result also says what the shift moves — the endings it leans toward or away from.
+  const outcomeRouteShiftMutations = React.useMemo(() => {
+    if (!isOutcome || !event || !lastChoiceReceipt || lastChoiceReceipt.nextEventId !== event.event_id) return [];
+    return routeShiftMutations(lastChoiceReceipt.axisMutations);
+  }, [isOutcome, event, lastChoiceReceipt]);
+  const outcomeRouteShift = outcomeRouteShiftMutations.map((mutation) => routeShiftText(mutation.key, mutation.after)).join(" · ");
+  const outcomeRouteShiftNote = outcomeRouteShiftMutations.length ? routeShiftEndingNote(outcomeRouteShiftMutations) : "";
 
   const singlePathHasVoice = React.useMemo(() => approvedVoiceCuesForEventLines(event?.event_id).length > 0, [event?.event_id]);
   const singlePathAdvanceDelay = singlePathHasVoice && voiceHold === "played" ? VOICE_TAIL_ADVANCE_MS : singlePathFallbackDelay;
@@ -640,13 +737,20 @@ const EventScreenBody: React.FC = () => {
     .map((line) => String(line).trim())
     .filter(Boolean)
     .slice(0, 3);
-  const activeDialogue = (speaking?.eventId === event.event_id ? sceneBlocks.find((block) => block.kind === "dialogue" && block.block_id === speaking.blockId) : undefined)
-    ?? sceneBlocks.find((block) => block.kind === "dialogue");
+  const activeDialogue = speaking?.eventId === event.event_id
+    ? (speaking.blockId ? sceneBlocks.find((block) => block.kind === "dialogue" && block.block_id === speaking.blockId) : undefined)
+    : sceneBlocks.find((block) => block.kind === "dialogue");
   const activeSpeakerId = activeDialogue?.speaker_id;
   const activeSpeakerVisual = speakerVisual(activeSpeakerId);
   const activeSpeakerLabel = activeDialogue?.speaker_label ?? activeSpeakerVisual.label;
   const activeTrustBand = activeSpeakerId ? speakerTrustPresentation(activeSpeakerId, stats).band : null;
   const nextEventId = outcomeChoice?.next_event_id ?? event.next_event_id ?? null;
+  const singlePathFork = (() => {
+    const next = singlePathChoice?.next_event_id ? chapter?.events.find((entry) => entry.event_id === singlePathChoice.next_event_id) : null;
+    if (!next || next.event_type === "outcome" || next.combat || (next.choices?.length ?? 0) < 2) return null;
+    const labels = next.choices.map((choice) => choice.label).filter(Boolean);
+    return labels.length >= 2 ? { labels: labels.slice(0, 2), more: labels.length - 2 } : null;
+  })();
   const nextEventTitle = nextEventId ? chapter?.events.find((entry) => entry.event_id === nextEventId)?.title ?? null : null;
 
   // Gamer review S4: the header names the thing that ends this scene badly — the nearest clock, or a vital near 100.
@@ -678,15 +782,37 @@ const EventScreenBody: React.FC = () => {
           {!revealDone ? <button type="button" className="event-reveal-skip" data-reveal-skip="true" aria-label="본문 표시를 건너뛰고 선택지를 바로 연다" onClick={(clickEvent) => { clickEvent.stopPropagation(); skipReveal(); }}>건너뛰기</button> : null}
           <header className="novel-event-header">
             <div className="novel-event-meta">
-              <div className="status-tag tactical-frame">현장 기록 // {chapterLabel(currentChapterId)}</div>
-              <div className="status-tag tactical-frame">시점 // {PLAYER_ROLE_LABEL} {PLAYER_CALLSIGN}</div>
-              {outcomeSceneTitle ? <div className="status-tag tactical-frame event-outcome-tag" data-outcome-scene-title="true">결과</div> : null}
+              {/* Gamer review 22: two framed tags 「현장 기록 // 제1장」「시점 // 기록국 회수대원 서지훈」 on every scene read as
+                  system chrome; one plain line says the same. */}
+              <div className="status-tag tactical-frame event-record-tag">{chapterLabel(currentChapterId)} · {PLAYER_ROLE_LABEL} {PLAYER_CALLSIGN}</div>
+              {/* Outcomes re-titled with what happened (2026-10-03) keep their own title; they still read as a result. */}
+              {outcomeSceneTitle || (isOutcome && event && !/결과$/u.test(event.title)) ? <div className="status-tag tactical-frame event-outcome-tag" data-outcome-scene-title={outcomeSceneTitle ? "true" : "authored"}>결과</div> : null}
               {failChip ? <div className="status-tag tactical-frame event-fail-chip" data-event-fail-chip={failChip.kind} title={failChip.title}>{failChip.text}</div> : null}
             </div>
             <h1 className={`event-title${outcomeSceneTitle ? " is-scene-result" : ""}`}>
               <Typewriter key={`${event.event_id}-title`} text={outcomeSceneTitle ?? event.title} speed={50} onComplete={markRevealComplete} instant={revealSkipped || isCompactOutcome} />
             </h1>
+            {/* r125 review 8 (2026-10-03): the first scene is a single path and the first real fork waited a screen later.
+                A single-path scene now names the fork it leads into, under its title — on the first screen at every width. */}
+            {singlePathFork ? (
+              <p className="event-next-fork" data-single-path-fork="true">
+                <span className="eyebrow">다음 장면에서 고른다</span>
+                {singlePathFork.labels.map((label, index) => <React.Fragment key={label}>{index > 0 ? <i> 또는 </i> : null}<b>「{label}」</b></React.Fragment>)}
+                {singlePathFork.more > 0 ? <i> 외 {singlePathFork.more}가지</i> : null}
+              </p>
+            ) : null}
           </header>
+          {/* Gamer review 7/25: on a phone the 「지금 이동」 control sits below the fold, so the result used to vanish with no
+              warning. The countdown sits right under the heading, on screen at every width, and 「멈춤」 holds this one result. */}
+          {isCompactOutcome && outcomeChoice && autoAdvance ? (
+            <div className="outcome-auto-meter" data-outcome-auto-meter={outcomeAutoArmed ? "armed" : outcomeHeld ? "held" : "paused"} onClick={(clickEvent) => clickEvent.stopPropagation()}>
+              {outcomeAutoArmed ? <span key={`armed-${event.event_id}-${routineOutcomeAdvanceMs}`} className="outcome-auto-bar" aria-hidden="true" style={{ animationDuration: `${routineOutcomeAdvanceMs}ms` }} /> : <span className="outcome-auto-bar is-idle" aria-hidden="true" />}
+              <small>{outcomeHeld ? "멈춤 · 「이어서」를 누르면 다시 넘어갑니다" : !outcomeAutoArmed ? "잠시 멈춤" : `${Math.ceil(routineOutcomeAdvanceMs / 1000)}초 뒤 다음 장면으로`}</small>
+              <button type="button" className="outcome-hold-toggle" aria-pressed={outcomeHeld} data-outcome-hold="true" onClick={() => setOutcomeHeld((value) => !value)}>
+                {outcomeHeld ? "이어서" : "멈춤"}
+              </button>
+            </div>
+          ) : null}
 
           {isCh01VerticalSlice ? (
             <section className="ch01-scene-focus" aria-labelledby="ch01-scene-focus-title">
@@ -740,7 +866,7 @@ const EventScreenBody: React.FC = () => {
                     ) : null}
                     {block.lines.map((line, lIdx) => (
                       <p key={`${block.block_id}-${lIdx}`}>
-                        <Typewriter text={line} speed={25} delay={bIdx * 420 + lIdx * 160} onComplete={markRevealComplete} instant={revealSkipped} />
+                        <Typewriter text={line} speed={25} delay={bIdx * 420 + lIdx * 160} onComplete={markRevealComplete} instant={revealSkipped || voiceRevealThrough >= (sceneLineOrder.get(`${block.block_id}::${lIdx}`) ?? Number.POSITIVE_INFINITY)} />
                       </p>
                     ))}
                     {block.emphasis ? <strong>{block.emphasis}</strong> : null}
@@ -766,6 +892,13 @@ const EventScreenBody: React.FC = () => {
                 </>
               )}
           </div> : null}
+          {outcomeRouteShift ? (
+            <p className="outcome-route-shift" data-outcome-route-shift="true">
+              <span className="eyebrow">경로가 기울었다</span>
+              {outcomeRouteShift}
+              {outcomeRouteShiftNote ? <small className="outcome-route-shift__note" data-outcome-route-shift-note="true">{outcomeRouteShiftNote} 장이 끝나면 정산의 「기록이 기울어 가는 쪽」에서 확인한다.</small> : null}
+            </p>
+          ) : null}
           {isOutcome && !isCompactOutcome ? <OutcomeAccessibilityStatus summary={outcomeCopy.summary} bodyLines={outcomeCopy.bodyLines} /> : null}
           {carryLine && !isCompactOutcome ? (
             <p className="event-carry-line" data-event-carry-line="true">
@@ -840,7 +973,7 @@ const EventScreenBody: React.FC = () => {
               kind={outcomeKind ?? "merge-safe"}
               nextEventTitle={nextEventTitle}
               disabled={!revealDone || pendingChoiceId !== null}
-              autoAdvance={isCompactOutcome && autoAdvance}
+              autoAdvance={isCompactOutcome && autoAdvance && !outcomeHeld}
               onContinue={() => selectChoice(outcomeChoice)}
             />
           ) : (
@@ -914,8 +1047,19 @@ const EventScreenBody: React.FC = () => {
                       <small className="choice-preview-compact">{compactChoicePreview(choice)}</small>
                     </>
                   ) : null}
-                  {lockReason ? <span className="choice-lock-note">잠김: {lockReason}</span> : null}
-                  {conditionNote ? <span className="choice-condition-note">{conditionNote}</span> : null}
+                  {/* Gamer review 22: a card locked by its own conditions printed the lock twice — 「잠김: 앞선 단서: 강민재 동반
+                      탈출」 and 「잠김 · 여의도에서 강민재를 데려왔을 때만 열린다.」. When the condition line carries a reason, it is
+                      the one lock line; a missing-item lock (conditions met) keeps the exact count line. */}
+                  {(() => {
+                    const conditionCarriesReason = Boolean(lockReason && conditionNote && conditionNote !== "잠김"
+                      && conditionNote !== `잠김 · ${choice.current_label ?? ""}` && failsChoiceConditions(choice, { stats, flags, inventory }));
+                    return (
+                      <>
+                        {lockReason && !conditionCarriesReason ? <span className="choice-lock-note">잠김: {lockReason}</span> : null}
+                        {conditionNote ? <span className={`choice-condition-note${conditionCarriesReason ? " is-lock-reason" : ""}`}>{conditionNote}</span> : null}
+                      </>
+                    );
+                  })()}
                   <span className="choice-chip-row">
                     {(() => {
                       const chips = chipList(choice, event, { stats, flags, inventory }, repeatVisit);

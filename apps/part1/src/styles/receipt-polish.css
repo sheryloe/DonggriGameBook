@@ -1,0 +1,17 @@
+/* UI polish 2026-10-03 — receipt strip (r124 review 28/39). Owned by the screens-fix lane; imported from
+   LastChoiceReceiptPanel.tsx. Overrides index.css with more specific selectors. */
+
+/* 28: on desktop the collapsed receipt is one flex row; with a long choice label and a long summary every item shrank
+   together and 「방금 선택」 folded to 「방금/선택」 (34px wide, two lines at 1280). The label never shrinks; the choice and
+   the summary give way and end in an ellipsis. Phones keep their own two-line layout (index.css, ≤720px). */
+.receipt-panel[data-collapsed="true"] > header > div > .eyebrow { flex: 0 0 auto; white-space: nowrap; }
+@media (min-width: 721px) {
+  .receipt-panel.last-choice-receipt[data-collapsed="true"] > header > div > strong { flex: 0 1 auto; min-width: 0; }
+  .receipt-panel.last-choice-receipt[data-collapsed="true"] > header > div > small {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

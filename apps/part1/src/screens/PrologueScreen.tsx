@@ -412,7 +412,7 @@ export const PrologueScreen: React.FC = () => {
             기록 재생
           </button>
           <a className="prologue-sequence__service-info" href="/service-info.html">서비스 정보 · 콘텐츠 경고 · 라이선스</a>
-          <p className="prologue-sequence__ai-media-notice" data-ai-media-notice="bgm">배경음악과 결말 음원은 AI로 생성한 음원입니다.</p>
+          <p className="prologue-sequence__ai-media-notice" data-ai-media-notice="bgm+voice">배경음악·결말 음원과 등장인물·내레이션 음성은 AI로 생성한 음원입니다.</p>
         </section>
       ) : null}
 

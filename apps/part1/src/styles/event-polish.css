@@ -1,0 +1,188 @@
+/* Event (사건) screen polish — 2026-10-03, gamer review 7/22/24/25/27/28/53/57/65.
+   Loaded from EventScreen.tsx only. Overrides index.css with more specific selectors; index.css is not edited. */
+
+/* Backdrop: the scene art was set inline with no size/position, so it drew at its native 1536×864 from the top-left
+   corner and tiled down any page taller than 864px (every phone scene). Cover the panel, centred, once. */
+.screen-container.event-screen {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Gamer review 53/65 — desktop split. 44:56 (story:choices) gave the story column 463px: 25–28 Korean letters a line
+   at 1280/1440 while the choice rail stood two-thirds empty. 56:44 gives 601px for prose (32–36 letters a line at
+   1280/1440) and keeps choice cards at their old height (509px rail; card 133px either way).
+   Pinned by scripts/audit-part1-step06-vertical-slice.mjs (desktop_ratio). */
+@media (min-width: 901px) {
+  .event-screen .novel-event-layout,
+  .event-screen .novel-event-layout[data-vertical-slice="ch01"] {
+    grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+  }
+}
+
+/* Gamer review 65 — phones: the layout margin (14px), layout padding (22px) and card padding (18px) left the prose
+   265px of a 375px screen (17 letters a line). Align the card with the receipt strip and give the text the width. */
+@media (max-width: 560px) {
+  .event-screen .event-layout.novel-event-layout {
+    width: auto;
+    margin-inline: 12px;
+    padding-inline: 0 !important;
+  }
+  .event-screen .novel-event-layout .event-copy.event-copy {
+    padding-inline: 16px !important;
+  }
+}
+
+/* Gamer review 22 — the single record tag is quiet context, not a framed control. */
+.event-screen .novel-event-meta .event-record-tag {
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Gamer review 65 — the typewriter keeps the untyped rest of a line in place, invisible, and its cursor takes no
+   width, so wrapping never shifts while a sentence types out. */
+.event-screen .typing-rest {
+  visibility: hidden;
+}
+.event-screen .typing-container .typing-cursor {
+  margin-right: -12px;
+}
+
+/* Gamer review 65/57 — result lines are story text, not footnotes: body size, brighter, roomier. */
+.event-screen .outcome-copy-receipt > strong {
+  font-size: 1.04rem;
+  line-height: 1.62;
+}
+.event-screen .outcome-copy-receipt li {
+  color: rgba(232, 240, 235, 0.88);
+  font-size: 1rem;
+  line-height: 1.62;
+}
+
+/* Gamer review 27 — a route shift stays written in the result it produced. */
+.event-screen .outcome-route-shift {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid rgba(219, 176, 92, 0.42);
+  background: rgba(219, 176, 92, 0.08);
+  color: #f6d99a;
+  font-weight: 800;
+  line-height: 1.45;
+}
+.event-screen .outcome-route-shift .eyebrow {
+  color: rgba(246, 217, 154, 0.82);
+  font-size: 0.74rem;
+}
+
+/* Gamer review 7/25 — countdown under the result text, with a hold toggle. */
+.event-screen .outcome-auto-meter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+}
+.event-screen .outcome-auto-bar {
+  grid-column: 1 / -1;
+  display: block;
+  height: 3px;
+  background: rgba(132, 194, 163, 0.85);
+  transform-origin: left center;
+  animation: outcome-auto-bar linear forwards;
+}
+.event-screen .outcome-auto-bar.is-idle {
+  animation: none;
+  background: rgba(132, 194, 163, 0.3);
+}
+@keyframes outcome-auto-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .event-screen .outcome-auto-bar { animation: none; opacity: 0.5; }
+}
+.event-screen .outcome-auto-meter small {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+.event-screen .outcome-hold-toggle {
+  min-width: 72px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid rgba(132, 194, 163, 0.5);
+  background: rgba(7, 13, 12, 0.7);
+  color: #e3f1ea;
+  font-weight: 800;
+  cursor: pointer;
+}
+.event-screen .outcome-hold-toggle[aria-pressed="true"] {
+  border-color: rgba(232, 198, 107, 0.7);
+  color: var(--gold-color);
+}
+.event-screen .outcome-hold-toggle:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* Gamer review 7 — the one-time 「고르면 되돌릴 수 없다」 note sat after the choice list (the list is moved first with
+   order: -10), so it was read after choosing. It goes above the cards. */
+.event-screen .novel-choice-rail > .choice-coach {
+  order: -11;
+}
+
+/* Gamer review 57 — chip and card-head text was 10.6–10.9px on desktop with 9.3–9.9px labels. Floors: 12px values,
+   11px labels, 12px card heads. */
+.event-screen .novel-choice-card .choice-intent {
+  font-size: max(0.75rem, 12px);
+  opacity: 1;
+}
+.event-screen .novel-choice-card .choice-chip {
+  font-size: max(0.75rem, 12px);
+}
+.event-screen .novel-choice-card .choice-chip em {
+  font-size: max(0.69rem, 11px);
+}
+@media (max-width: 720px) {
+  .event-screen .novel-choice-card:not(.is-single-path) .choice-chip {
+    font-size: max(0.75rem, 12px);
+  }
+  .event-screen .ch01-choice-list.is-revealed .choice-chip em,
+  .event-screen .novel-choice-card .choice-chip em {
+    font-size: max(0.69rem, 11px);
+  }
+}
+.event-screen .first-run-cue .panel-label,
+.event-screen .trust-indicator .eyebrow,
+.event-screen .ch01-active-speaker strong {
+  font-size: max(0.75rem, 12px);
+}
+.event-screen .first-run-cue li > span {
+  color: rgba(169, 176, 173, 0.95);
+}
+
+/* Gamer review 28/57 — on the event screen the 「방금 선택」 one-line summary (what the choice cost and gave) was 11.5px;
+   it is the number a player checks right after choosing. Scoped to the event screen; the panel itself is shared. */
+.part1-app:has(.event-screen) .last-choice-receipt .receipt-axis-summary {
+  font-size: max(0.8rem, 12.5px);
+  line-height: 1.45;
+}
+
+/* Gamer review 57 — why a card is locked (「잠김: 9mm 탄약 4개 필요 (현재 0개)」) was 11.5px; the record tag and the
+   first-goal step numbers sat at 10.9–11.8px. */
+.event-screen .choice-card .choice-lock-note,
+.event-screen .choice-card .choice-condition-note {
+  font-size: max(0.8rem, 12.5px);
+  line-height: 1.45;
+}
+.event-screen .novel-event-meta .status-tag,
+.event-screen .first-run-cue li > span {
+  font-size: max(0.75rem, 12px);
+}
+
+/* Gamer review 22 — when the condition line is the only lock line, it reads as the lock. */
+.event-screen .choice-card .choice-condition-note.is-lock-reason {
+  border-color: rgba(227, 75, 75, 0.28);
+  background: rgba(227, 75, 75, 0.08);
+  color: #ffb0a8;
+  opacity: 1;
+}

@@ -1,0 +1,80 @@
+/* Shared chrome polish (HUD deadline chip, scene-sense strip, image fallbacks, resource banner, Korean line breaking).
+   Owned by the chrome lane (r124 review, 2026-10-03); imported from components/AutosaveBadge.tsx, which is mounted on
+   every screen. Overrides index.css with more specific selectors; index.css itself is not edited. */
+
+/* ---- 1. HUD deadline chip (r124 item 61/45) ----
+   The chip was an inline-flex box with justify-content:center and overflow:hidden. When its text (174px) was wider
+   than the room left in the phone button row (129px), the text overflowed on both sides and was clipped at both ends
+   (「기한 24시간 · 편집실…」 read as 「4시간 · 편집실 잔류자 구」), and text-overflow never applied because the text
+   sat in an anonymous flex item. As a block box the text starts at the left edge and ends with a real ellipsis;
+   the full text stays in the chip's title and aria-label (HUD.tsx). At 1101px and up the row has room for the whole
+   label and keeps its centred chip. */
+@media (max-width: 1100px) {
+  .hud-container .hud-actions .status-chip[data-hud-deadline],
+  .hud-container .hud-actions .status-chip.flicker-anim {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: left;
+    line-height: 22px;
+  }
+}
+@media (max-width: 720px) {
+  .hud-container .hud-actions .status-chip[data-hud-deadline],
+  .hud-container .hud-actions .status-chip.flicker-anim {
+    padding-block: 4px;
+    min-height: 30px;
+  }
+}
+
+/* ---- 4. failed images (r124 review defect 10) ----
+   App.tsx marks an <img> whose request failed with data-part1-img-failed. The broken-image glyph and the alt text
+   disappear; the box keeps its size so the layout does not jump, and the dark frame behind it shows instead. */
+.part1-app img[data-part1-img-failed="true"] {
+  visibility: hidden;
+}
+
+/* The image/sound status no longer floats over the bottom of the screen (it covered the 1280 briefing tiles and
+   the 375 objectives); without a blocking content error it sits in the page flow above the screen. */
+.resource-status-stack:empty {
+  display: none;
+}
+.resource-status-stack:not(:has(.resource-status-content)) {
+  position: relative;
+  inset: auto;
+  z-index: 31;
+  width: min(920px, calc(100vw - 20px));
+  margin: 8px auto 0;
+}
+.resource-status-stack:not(:has(.resource-status-content)) .resource-status-banner {
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.resource-status-stack:not(:has(.resource-status-content)) .resource-status-banner > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .resource-status-stack:not(:has(.resource-status-content)) .resource-status-banner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .resource-status-stack:not(:has(.resource-status-content)) .resource-status-banner > div {
+    margin-left: auto;
+  }
+}
+
+/* ---- 5. Korean line breaking (r124 items 5/55) ----
+   Body text broke inside words at 375px (「확보한/다.」「아니/라」). Lines now break between words; a word that is
+   wider than its box can still break anywhere, so nothing overflows sideways. Both properties inherit, so this
+   reaches every screen, the overlays and the modals. Code and number readouts keep their own rules. */
+.part1-app {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}

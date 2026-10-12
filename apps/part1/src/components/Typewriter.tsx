@@ -103,7 +103,11 @@ export const Typewriter: React.FC<TypewriterProps> = ({
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {displayedText}
-        {!isComplete && <span className="typing-cursor" />}
+        {/* One cursor where the text is being typed — lines still waiting their turn no longer each blink one. */}
+        {!isComplete && displayedText.length > 0 && <span className="typing-cursor" />}
+        {/* Gamer review 65: the untyped rest holds its place (invisible), so lines no longer re-wrap and the panel no
+            longer grows under the reader's eye while a sentence types out. */}
+        {!isComplete && displayedText.length < text.length ? <span className="typing-rest">{text.slice(displayedText.length)}</span> : null}
       </span>
     </span>
   );

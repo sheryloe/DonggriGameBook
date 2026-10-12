@@ -66,6 +66,11 @@ export const DeadlineConsequenceScreen: React.FC = () => {
     : deadlineRule
     ? `이 장에 들어온 뒤 ${spentHours}시간이 흘렀고, 이 신호의 기한은 진입 후 ${deadlineRule.hoursAfterChapterEntry}시간이었다. 이동·선택마다 1~4시간, 휴식은 2~10시간이 흐른다(이 장에서 휴식 ${chapterRests}회, 거친 구역 ${visitedNodes.length}곳). 다음 장에서는 브리핑의 기한 예고를 보고 이동 순서를 먼저 정한다.`
     : null;
+  const lateLine = deadlineRule
+    ? leftEarly
+      ? `「${deadlineRule.label}」 — 기한 ${deadlineRule.hoursAfterChapterEntry}시간이 오기 전에 이 장을 떠났다.`
+      : `「${deadlineRule.label}」 — 기한 ${deadlineRule.hoursAfterChapterEntry}시간, 이 장에서 ${spentHours}시간을 썼다.`
+    : null;
   return (
     <main className="screen-container deadline-consequence-screen" data-frame-tone="encounter">
       <div className="scanline-overlay" />
@@ -78,6 +83,8 @@ export const DeadlineConsequenceScreen: React.FC = () => {
         {lateSummary ? (
           <div className="deadline-late tactical-frame" data-deadline-late="true" style={{ marginTop: "10px", padding: "10px 12px", fontSize: "0.86rem", lineHeight: 1.6 }}>
             <span className="eyebrow">무엇이 늦었나</span>
+            {/* r125 review 44 (2026-10-03): one line first — which clock, how long it was, how long this chapter took. */}
+            {lateLine ? <strong className="deadline-late__line" data-deadline-late-line="true" style={{ display: "block", margin: "4px 0 0", fontSize: "0.95rem", lineHeight: 1.5 }}>{lateLine}</strong> : null}
             <p style={{ margin: "4px 0 0" }}>{lateSummary}</p>
           </div>
         ) : null}

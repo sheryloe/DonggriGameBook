@@ -5,6 +5,7 @@ import { describeConditions } from "../engine/conditions";
 import { buildLastChoiceSelectorModel, type LastChoiceSelectorRow } from "../utils/lastChoiceSelector";
 import { resolveChoiceTargetLabel } from "../utils/choiceEconomy";
 import { routeAxisLabel, routeValueLabel } from "../utils/koreanLabels";
+import "../styles/receipt-polish.css";
 
 function signed(value: number | undefined): string {
   if (value === undefined) return "변경";

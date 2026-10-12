@@ -1,0 +1,92 @@
+/* r126 feedback polish (2026-10-03) — r125 gamer review 8/27/29/35/44/58 and the three r125 bugs.
+   Imported from components/AmbientFX.tsx (mounted on every screen). Presentation only. */
+
+/* ---- 58: information never carries an afterimage ----
+   The status chips (deadline, travel target, exit ready, exhaustion) and the HUD gauges flickered their own text, and
+   the loading / missing-art / error notices drew the magenta-cyan ghost copy over words the player has to read. They now
+   hold still; an urgent chip is marked with a steady bar instead. The failure headline keeps its one-off cue. */
+.status-chip.flicker-anim,
+.hud-container .flicker-anim,
+.safehouse-screen .flicker-anim,
+.map-screen .flicker-anim,
+.battle-screen .status-chip.flicker-anim {
+  animation: none !important;
+  opacity: 1 !important;
+}
+.status-chip.flicker-anim { box-shadow: inset 3px 0 0 currentColor; }
+.hud-container .tactical-frame.flicker-anim:not(.status-chip) { box-shadow: inset 0 -2px 0 currentColor; }
+.muted-copy.glitch-text::before,
+.muted-copy.glitch-text::after,
+.battle-placeholder.glitch-text::before,
+.battle-placeholder.glitch-text::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* ---- 27: the route-shift toast and result carry what the shift moves ---- */
+.axis-shift-toast[data-axis-shift-note] { animation-duration: 4.2s; max-width: min(92vw, 520px); }
+.axis-shift-toast .axis-shift-toast__note {
+  color: rgba(245, 240, 229, 0.86);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.event-screen .outcome-route-shift .outcome-route-shift__note {
+  display: block;
+  margin-top: 2px;
+  color: rgba(245, 240, 229, 0.82);
+  font-size: 0.82rem;
+  font-weight: 600;
+  word-break: keep-all;
+}
+
+/* ---- 8: a single-path scene names the fork it leads into, under the title ---- */
+.event-screen .event-next-fork {
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-left: 3px solid rgba(219, 176, 92, 0.7);
+  background: rgba(219, 176, 92, 0.08);
+  color: var(--text-main);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.event-screen .event-next-fork .eyebrow { display: block; margin-bottom: 1px; color: var(--gold-color); }
+.event-screen .event-next-fork b { color: #f5f0e5; font-weight: 700; }
+.event-screen .event-next-fork i { font-style: normal; color: var(--text-muted); }
+
+/* ---- bug 3: a key place the player cannot step to yet says so ---- */
+.map-canvas .map-node .map-node-reach {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.map-canvas .map-node:disabled .map-node-key[data-map-node-key="partial"] { color: var(--text-muted); }
+
+/* ---- 29: a contaminating move that lands 감염 위험 at 60% or more ---- */
+.map-cost-chip.map-cost-chip--infection.is-danger { background: rgba(227, 75, 75, 0.24); color: #ffd4cf; }
+.map-canvas .map-node .map-node-risk-warning {
+  display: block;
+  margin-top: 3px;
+  color: #ffb0a8;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.map-canvas .map-node .map-node-risk-warning[data-map-node-risk-warning="fatal"] { color: #ff8a7e; }
+.map-canvas .map-node.current .map-node-risk-warning { color: #6b1410; }
+
+/* ---- 44: a missed deadline stays named on the map ---- */
+.map-screen .map-meta .map-deadline-row.map-deadline-row--missed { background: rgba(255, 255, 255, 0.05); color: var(--text-muted); }
+/* r128 review bug 4 (2026-10-11): on the failure screen the toast covered the glitch title at 375px; it drops to the bottom there. */
+.part1-app[data-screen-id="FAILURE"] .axis-shift-toast { top: auto; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+/* r128 review bug 3: HUD deadline chips show the short form on phones (full sentence stays in title/aria-label). */
+.hud-deadline-short { display: none; }
+@media (max-width: 720px) {
+  .hud-deadline-full { display: none; }
+  .hud-deadline-short { display: inline; }
+}

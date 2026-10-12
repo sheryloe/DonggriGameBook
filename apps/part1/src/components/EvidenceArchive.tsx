@@ -18,7 +18,7 @@ export const EvidenceArchive: React.FC<EvidenceArchiveProps> = ({ variant = "mod
     .sort((left, right) => left.firstDiscoveredAt - right.firstDiscoveredAt || left.itemId.localeCompare(right.itemId));
 
   if (entries.length === 0) {
-    return variant === "modal" ? <div className="empty-msg" data-testid="part1-evidence-archive-empty" style={{ textAlign: "center", padding: "40px", opacity: 0.6 }}>아직 회수한 기록이 없다. 현장에서 물자나 증거를 집으면 무엇을 어디서 얻었는지 여기에 남는다.</div> : null;
+    return variant === "modal" ? <div className="empty-msg" data-testid="part1-evidence-archive-empty" style={{ textAlign: "center", padding: "40px", opacity: 0.6 }}>아직 회수한 기록이 없다. 현장에서 물자나 증거를 확보하면 무엇을 어디서 얻었는지 여기에 남는다.</div> : null;
   }
 
   return (

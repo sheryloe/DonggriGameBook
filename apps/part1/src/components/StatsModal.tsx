@@ -85,9 +85,9 @@ export const StatsModal: React.FC = () => {
         </div>
 
         <div style={{ marginTop: "20px", padding: "12px", border: "1px dashed rgba(156,207,214,0.2)", fontSize: "0.78rem", fontFamily: "var(--mono-family)", opacity: 0.72, lineHeight: "1.5" }}>
-          [주의] 부상 또는 감염 위험이 100에 도달하면 기록이 실패 처리됩니다.
+          [주의] 부상 또는 감염 위험이 100%에 도달하면 기록이 실패 처리됩니다.
           <br />
-          휴식은 회복을 주지만 기한을 놓치거나 사람들이 먼저 떠나게 할 수 있습니다.
+          휴식으로 수치를 회복할 수 있지만 기한을 놓치거나 사람들이 먼저 떠나게 할 수 있습니다.
         </div>
 
         <QuestJournal />

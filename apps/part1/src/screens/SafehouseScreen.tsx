@@ -4,10 +4,11 @@ import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
 import { describeDeadline, getActiveDeadlines, getItemUseEffect } from "../utils/survival";
 import { chapterLabel } from "../utils/koreanLabels";
-import { playChoiceSelect } from "../utils/audio";
+import { playChoiceSelect, stopEmergencyHum } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
 import { isMedicalSupply } from "../utils/itemSemantics";
 import { getSafehouseRestAvailability, SAFEHOUSE_REST_BUDGET_MAX } from "../utils/safehouseRest";
+import "../styles/ending-safehouse-polish.css";
 
 // Gamer review 46/37: each rest says what it returns. These mirror restSpec in gameStore.restAtSafehouse — keep them in step.
 const REST_PREVIEW = {
@@ -22,6 +23,33 @@ const REST_PREVIEW = {
 // comes from, or what it would cost in time, while the other two cards state their hours.
 const MEDICAL_MISSING_NOTE = "3시간 소모 · 지금 의료 물자 0개 — 붕대·구급 키트·소독제 같은 의료 물자는 수색과 조우 보상에서 얻는다.";
 
+// 2026-10-03 (gamer review 46/82): the safehouse was the only screen with no place art — a flat black box. Each hub node
+// now shows its own room behind the same dark scrim as the other screens. Literal paths so the media closure collects them.
+const SAFEHOUSE_BACKDROPS: Record<string, string> = {
+  "YD-01": "/generated/images/bg_ch01_hub_scheduling_room_v01.webp",
+  "NR-05": "/generated/images/bg_ch02_pier_boathouse_v01.webp",
+  "JS-02": "/generated/images/bg_ch03_b2_refugee_zone_v01.webp",
+  "MJ-03": "/generated/images/bg_ch04_sorting_lobby_post_v01.webp",
+  "PG-06": "/generated/images/bg_ch05_isolation_lab_v01.webp",
+};
+
+// Gamer review 51 (2026-10-03): the log is the engine's record; on this screen its log-style prefixes read as system output
+// (「선택 결과 - …」, 「챕터 정산」). Display only — the stored lines are unchanged.
+function safehouseLogLine(entry: string): string {
+  return entry.replace(/^선택 결과 - /u, "결과 · ").replace(/챕터 정산/gu, "장 정산").replace(/ \/ 얻은 것: /gu, " · 얻은 것 ").replace(/ \/ 위험: /gu, " · 위험 ");
+}
+
+/** A path the media index does not know yet throws in the resolver; the room then simply has no picture. */
+function safehouseBackdrop(chapterId: string | null, nodeId: string | null): string | null {
+  const path = nodeId ? SAFEHOUSE_BACKDROPS[nodeId] : undefined;
+  if (!path) return null;
+  try {
+    return contentLoader.resolveImageUrl(chapterId, path);
+  } catch {
+    return null;
+  }
+}
+
 export const SafehouseScreen: React.FC = () => {
   const { currentChapterId, currentNodeId, stats, inventory, day, timeBlock, elapsedHours, chapterEnteredAt, survivalLog, safehouseRestBudgets, pendingDeadlineEvent, restAtSafehouse, setScreen } = useGameStore();
   const chapter = contentLoader.getChapter(currentChapterId ?? "");
@@ -31,7 +59,8 @@ export const SafehouseScreen: React.FC = () => {
   const pendingHereId = pendingTravel?.chapterId === currentChapterId && pendingTravel.targetNodeId === currentNodeId ? pendingTravel.eventId : null;
   const nodeEventIds = [...new Set([...(pendingHereId ? [pendingHereId] : []), ...(node?.event_ids ?? [])])];
   const nodeEvents = nodeEventIds.map((eventId) => chapter?.events.find((event) => event.event_id === eventId)).filter((event) => Boolean(event && eventRunner.canOpenEvent(event.event_id)));
-  const deadline = getActiveDeadlines(useGameStore.getState(), currentChapterId).find((row) => row.hoursLeft <= 6)?.deadline ?? null;
+  // r125 review 44 (2026-10-03): 「기한 임박」 from eight hours left (was six), as on the map, HUD and choice cards.
+  const deadline = getActiveDeadlines(useGameStore.getState(), currentChapterId).find((row) => row.hoursLeft <= 8)?.deadline ?? null;
   const hasMedical = inventory.some((entry) => entry.quantity > 0 && isMedicalSupply(contentLoader.getItem(entry.item_id)));
   // The first-aid rest spends the weakest medical supply first (gameStore); say which one before it is spent.
   const medicalToUse = inventory
@@ -52,6 +81,7 @@ export const SafehouseScreen: React.FC = () => {
   const restRemaining = currentChapterId ? Number(safehouseRestBudgets[currentChapterId] ?? SAFEHOUSE_REST_BUDGET_MAX) : 0;
 
   useEffect(() => {
+    stopEmergencyHum();
     void startPart1Bgm({ chapterId: currentChapterId, screen: "safehouse" });
   }, [currentChapterId]);
 
@@ -90,8 +120,14 @@ export const SafehouseScreen: React.FC = () => {
   const nearestDeadline = getActiveDeadlines(useGameStore.getState(), currentChapterId)[0] ?? null;
   const restLeft = (hours: number) => { const left = (nearestDeadline?.hoursLeft ?? 0) - hours; return left > 0 ? `${left}시간` : "기한 초과"; };
 
+  const backdrop = safehouseBackdrop(currentChapterId, currentNodeId);
+
   return (
-    <main className="screen-container safehouse-screen">
+    <main
+      className={`screen-container safehouse-screen${backdrop ? " has-backdrop" : ""}`}
+      data-safehouse-node={currentNodeId ?? undefined}
+      style={{ backgroundImage: backdrop ? `linear-gradient(rgba(5,7,8,0.55), rgba(5,7,8,0.94)), url('${backdrop}')` : undefined }}
+    >
       <div className="scanline-overlay" />
       <section className="safehouse-layout glass-panel tactical-frame" style={{ border: "none", background: "rgba(5, 7, 8, 0.86)", padding: "40px", maxWidth: "1120px", margin: "0 auto" }} role="region" aria-label="은신처 휴식">
         <header style={{ display: "flex", justifyContent: "space-between", gap: "20px", alignItems: "start", flexWrap: "wrap" }}>
@@ -131,7 +167,7 @@ export const SafehouseScreen: React.FC = () => {
 
         <section className="objective-panel tactical-frame" style={{ marginTop: "24px", border: "none", background: "rgba(0,0,0,0.28)" }}>
           <p className="panel-label">최근 생존 기록</p>
-          <ul style={{ margin: "10px 0 0", paddingLeft: "18px", color: "var(--text-muted)", lineHeight: 1.7 }}>{survivalLog.filter((entry) => !/\(\+0시간\)$/u.test(entry)).slice(-5).map((entry, index) => <li key={`${entry}-${index}`}>{entry}</li>)}</ul>
+          <ul style={{ margin: "10px 0 0", paddingLeft: "18px", color: "var(--text-muted)", lineHeight: 1.7 }}>{survivalLog.filter((entry) => !/\(\+0시간\)$/u.test(entry)).slice(-5).map((entry, index) => <li key={`${entry}-${index}`}>{safehouseLogLine(entry)}</li>)}</ul>
         </section>
       </section>
     </main>

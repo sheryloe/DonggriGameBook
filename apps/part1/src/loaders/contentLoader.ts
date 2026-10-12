@@ -1,6 +1,6 @@
 import { resolvePart1RuntimeArtUrl, resolvePart1RuntimeAssetUrl } from "@donggrol/app-runtime/part1-assets";
 import { PART1_IMMUTABLE_MEDIA_INDEX_METADATA } from "@donggrol/app-runtime/part1-media-index";
-import { approvedVoiceCueForEvent } from "../content/approvedVoiceManifest";
+import { approvedVoiceCueForEvent, approvedVoiceCuesForEventLines, orderLineCuesByScene } from "../content/approvedVoiceManifest";
 import runtimeClosure from "../content/runtimeClosure.json";
 import { resolvePart1BgmCue } from "../utils/bgm";
 import type { Chapter, Encounter, Enemy, Item, LootTable, UIFlow } from "../types/game";
@@ -263,6 +263,11 @@ class ContentLoader {
       audio.add(resolvePart1RuntimeAssetUrl(bgm.src));
       const voice = approvedVoiceCueForEvent(event.event_id);
       if (voice) audio.add(resolvePart1RuntimeAssetUrl(voice.runtimePath));
+      const lineVoices = orderLineCuesByScene(
+        approvedVoiceCuesForEventLines(event.event_id),
+        (event.text?.scene_blocks ?? []).map((block) => block.block_id),
+      ).slice(0, 2);
+      for (const lineVoice of lineVoices) audio.add(resolvePart1RuntimeAssetUrl(lineVoice.runtimePath));
     }
     this.failedMedia.image.clear();
     this.failedMedia.audio.clear();

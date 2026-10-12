@@ -2,7 +2,7 @@ import React from "react";
 import { useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
 import { chapterLabel } from "../utils/koreanLabels";
-import { describeDeadline, getActiveDeadlines, getItemUseEffect, isRestEligibleNode } from "../utils/survival";
+import { getActiveDeadlines, getItemUseEffect, isRestEligibleNode } from "../utils/survival";
 import { itemUseHelpsNow } from "../utils/itemUseAvailability";
 import { getSafehouseRestAvailability } from "../utils/safehouseRest";
 
@@ -15,7 +15,7 @@ const DANGER_ACKED = new Set<string>();
 
 export const HUD: React.FC = () => {
   const store = useGameStore();
-  const { stats, currentChapterId, currentNodeId, currentScreenId, day, timeBlock, elapsedHours, inventory, toggleInventory, toggleStats } = store;
+  const { stats, currentChapterId, currentNodeId, currentScreenId, day, timeBlock, inventory, toggleInventory, toggleStats } = store;
 
   const [, setDangerAck] = React.useState(0);
   if (currentScreenId === "PROLOGUE" || currentScreenId === "BATTLE" || currentScreenId === "RESULT" || currentScreenId === "BRIEFING" || currentScreenId === "FAILURE") return null;
@@ -23,8 +23,17 @@ export const HUD: React.FC = () => {
   const chapter = contentLoader.getChapter(currentChapterId ?? "");
   const node = chapter?.nodes.find((entry) => entry.node_id === currentNodeId);
   // Only this chapter's clocks: getDeadlineUrgency has no chapter filter, the map's node warnings do.
-  const deadline = getActiveDeadlines(store, currentChapterId).find((row) => row.hoursLeft <= 6)?.deadline ?? null;
-  const nearestDeadline = deadline ? null : getActiveDeadlines(store, currentChapterId)[0] ?? null;
+  const activeDeadlines = getActiveDeadlines(store, currentChapterId);
+  // r125 review 44 (2026-10-03): 「임박」 from eight hours left (was six), the same line the map and choice cards use.
+  const urgentDeadline = activeDeadlines.find((row) => row.hoursLeft <= 8) ?? null;
+  const nearestDeadline = urgentDeadline ? null : activeDeadlines[0] ?? null;
+  // r124 review 61/45 (2026-10-03): on a phone the chip ends in an ellipsis, so the hours lead and the quest name follows
+  // (the urgent chip used to read 「편집실 잔류자 구조 신호 · 4시간 남음」 and lost the hours first).
+  const urgentDeadlineText = urgentDeadline ? `기한 ${urgentDeadline.hoursLeft}시간 남음 · ${urgentDeadline.deadline.label}` : null;
+  const calmDeadlineText = nearestDeadline ? `기한 ${nearestDeadline.hoursLeft}시간 · ${nearestDeadline.deadline.label}` : null;
+  // r128 review bug 3 (2026-10-11): on phones the chip ended in 「기한 5…」; a short form keeps the number visible there.
+  const urgentDeadlineShort = urgentDeadline ? `기한 ${urgentDeadline.hoursLeft}시간` : null;
+  const calmDeadlineShort = nearestDeadline ? `기한 ${nearestDeadline.hoursLeft}시간` : null;
   const injury = Number(stats.injury ?? 0);
   const maxInjury = Number(stats.maxInjury ?? 100);
   const infection = Number(stats.infection ?? stats.contamination ?? 0);
@@ -103,12 +112,16 @@ export const HUD: React.FC = () => {
       </div>
 
       <div className="hud-actions" style={{ display: "flex", gap: "10px", marginLeft: "auto", marginRight: "16px", flexWrap: "wrap", alignItems: "center" }}>
-        {deadline ? <span className="status-chip tactical-frame flicker-anim" style={{ background: "rgba(227,75,75,0.14)", color: "#ffb0a8", border: "none" }}>{describeDeadline(deadline, elapsedHours, store.chapterEnteredAt)}</span> : null}
-        {nearestDeadline ? <span className="status-chip tactical-frame" data-hud-deadline="calm" title={nearestDeadline.deadline.label} style={{ background: "rgba(219,176,92,0.12)", color: "var(--gold-color)", border: "none" }}>기한 {nearestDeadline.hoursLeft}시간 · {nearestDeadline.deadline.label}</span> : null}
+        {/* r124 review 61 (2026-10-03): on phones the chip ends in an ellipsis, so the whole line is also its tooltip and accessible name. */}
+        {urgentDeadlineText ? <span className="status-chip tactical-frame flicker-anim" title={urgentDeadlineText} aria-label={urgentDeadlineText} style={{ background: "rgba(227,75,75,0.14)", color: "#ffb0a8", border: "none" }}><span className="hud-deadline-full">{urgentDeadlineText}</span><span className="hud-deadline-short" aria-hidden="true">{urgentDeadlineShort}</span></span> : null}
+        {calmDeadlineText ? <span className="status-chip tactical-frame" data-hud-deadline="calm" title={calmDeadlineText} aria-label={calmDeadlineText} style={{ background: "rgba(219,176,92,0.12)", color: "var(--gold-color)", border: "none" }}><span className="hud-deadline-full">{calmDeadlineText}</span><span className="hud-deadline-short" aria-hidden="true">{calmDeadlineShort}</span></span> : null}
         {canRest ? <span className="status-chip tactical-frame" style={{ background: "rgba(156,207,214,0.12)", border: "none" }}>휴식 가능</span> : null}
         {canHeal ? <span className="status-chip tactical-frame" style={{ background: "rgba(232,198,107,0.12)", border: "none" }}>치료 가능</span> : null}
         <button className="hud-btn tactical-frame" type="button" onClick={toggleInventory} style={{ border: "none", background: "rgba(156, 207, 214, 0.1)", padding: "10px 18px" }}>보관함</button>
         <button className="hud-btn tactical-frame" type="button" onClick={toggleStats} style={{ border: "none", background: "rgba(255, 255, 255, 0.05)", padding: "10px 18px" }}>내 정보</button>
+        {/* Gamer review 62 (2026-10-03): on phones the 설정·오디오 buttons and the autosave toast dock here (App/AutosaveBadge
+            portal into this slot) instead of floating over the text. */}
+        <span className="hud-dock-slot" data-part1-hud-dock="true" />
       </div>
 
       <div className="hud-chapter tactical-frame" data-text={chapterLabel(currentChapterId)} style={{ border: "none", background: "rgba(156, 207, 214, 0.15)", color: "var(--accent-color)", padding: "10px 18px" }}>

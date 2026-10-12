@@ -4,13 +4,13 @@ import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
 import { chapterLabel, routeAxisLabel } from "../utils/koreanLabels";
 import { stopEmergencyHum, stopStoryBgm, playChoiceSelect, playResultReveal } from "../utils/audio";
-import { startPart1Bgm } from "../utils/bgm";
+import { part1EndingCodaTrack, replayPart1EndingCoda, startPart1Bgm } from "../utils/bgm";
 import { applyFrameTone, runFrameCue } from "../utils/frameFx";
 import { selectPart1Ending } from "../utils/survival";
 import { persistPart1CampaignHandoff } from "../utils/campaignHandoff";
 import { resolvePart1CampaignHandoffAdvance } from "../utils/campaignHandoffAdvance";
 import { checkConditions } from "../engine/conditions";
-import { buildPart1ResultReceipt } from "../utils/resultReceipt";
+import { buildPart1ResultReceipt, part1ReceiptDecisionReached } from "../utils/resultReceipt";
 import { tryBuildPart1EndingReceipt } from "../utils/endingReceipt";
 import { QuestJournal } from "../components/QuestJournal";
 import { RelationshipLedger } from "../components/RelationshipLedger";
@@ -22,6 +22,10 @@ import { EndingCompass } from "../components/EndingCompass";
 import { activeMinutes, formatMinutes, markRunStarted, runMinutes } from "../utils/runClock";
 import { EndingCodaPanel } from "../components/EndingCodaPanel";
 import { findReachableMapPath } from "../utils/chapterMapLayout";
+import { getQuestStates } from "../utils/questState";
+import { getCarryLedgerEntries, getRelationshipEntries } from "../utils/relationshipLedger";
+import "../styles/result-polish.css";
+import "../styles/ending-safehouse-polish.css";
 
 const revealedResultKeys = new Set<string>();
 
@@ -56,6 +60,8 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const [phase, setPhase] = useState(0);
   const [handoffStatus, setHandoffStatus] = useState<"idle" | "failed" | "saved">("idle");
   const [warnedExitArmed, setWarnedExitArmed] = useState(false);
+  // Gamer review 20/66 (2026-10-11): on a phone the chapter result ran ~3,460px; the 회수 기록 cards fold behind a count.
+  const [evidenceOpen, setEvidenceOpen] = useState(false);
 
   useEffect(() => {
     applyFrameTone(currentChapterId);
@@ -95,6 +101,11 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const infection = Number(stats.infection ?? stats.contamination ?? 0);
   const mental = Number(stats.mental ?? 0);
   const stamina = Number(stats.stamina ?? 0);
+  // Gamer review 20/66: the tiles say where the run stands and the chapter's high-water mark (the store raises it on every write).
+  const peakInjury = Math.max(injury, Math.round(Number(store.chapterPeakStats?.injury ?? 0)));
+  const peakInfection = Math.max(infection, Math.round(Number(store.chapterPeakStats?.infection ?? 0)));
+  // 회수 기록 entries this chapter brought in — the same filter EvidenceArchive(variant="result") applies.
+  const evidenceCount = Object.values(store.evidenceArchive).filter((entry) => entry.sources.some((source) => source.effectPath !== "legacy_inventory_migration" && source.chapterId === currentChapterId)).length;
   // Row 66: the tiles showed where the run stands, not what this chapter did to it. The chapter checkpoint (taken at the
   // briefing) is the starting line; each tile says how far this chapter moved it.
   const chapterStart = store.chapterCheckpoint?.chapterId === currentChapterId ? store.chapterCheckpoint.state : null;
@@ -102,9 +113,37 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const chapterDelta = (key: string, current: number, fallbackKey?: string): string | null => {
     if (!startStats) return null;
     const delta = Math.round(current - Number(startStats[key] ?? (fallbackKey ? startStats[fallbackKey] : 0) ?? 0));
-    return delta === 0 ? "이 장 변화 없음" : `이 장 ${delta > 0 ? "+" : ""}${delta}`;
+    // 2026-10-03 (row 66): 「이 장 변화 없음」 wrapped to two lines in a 375px tile; 「이 장 그대로」 says the same in one.
+    return delta === 0 ? "이 장 그대로" : `이 장 ${delta > 0 ? "+" : ""}${delta}`;
   };
   const failedThisChapter = chapterStart ? failedQuestIds.filter((id) => !((chapterStart.failedQuestIds as string[] | undefined) ?? []).includes(id)).length : null;
+  // Rows 35/56 (2026-10-03): the 「기한 실패 1건」 tile never said which request was lost or what it cost — that sat ~1,500px
+  // lower in the request log. The verdict panel now names every request this chapter lost, with its reason.
+  const questStates = getQuestStates(chapter, store);
+  const failedQuests = questStates.filter((entry) => entry.status === "failed");
+  const missedQuests = questStates.filter((entry) => entry.status === "missed");
+  const questCount = (status: string) => questStates.filter((entry) => entry.status === status).length;
+  const relationships = getRelationshipEntries(stats, currentChapterId);
+  const carryRows = getCarryLedgerEntries(flags, currentChapterId);
+  // Row 56 (2026-10-03): 「회수 물자 기록」 listed the last five bag slots — mostly starting kit — not what this chapter brought in.
+  // Against the briefing checkpoint it now shows what was gained and what was used up.
+  const itemName = (itemId: string) => contentLoader.getItem(itemId)?.name_ko ?? null;
+  const startInventory = Array.isArray(chapterStart?.inventory) ? (chapterStart!.inventory as Array<{ item_id: string; quantity?: number }>) : null;
+  const inventoryDelta = (() => {
+    if (!startInventory || isLastChapter) return null;
+    const totals = new Map<string, number>();
+    for (const entry of startInventory) totals.set(entry.item_id, (totals.get(entry.item_id) ?? 0) - Number(entry.quantity ?? 0));
+    for (const entry of inventory) totals.set(entry.item_id, (totals.get(entry.item_id) ?? 0) + Number(entry.quantity ?? 0));
+    const rows = Array.from(totals.entries()).map(([itemId, delta]) => ({ itemId, delta, name: itemName(itemId) })).filter((row) => row.delta !== 0 && row.name);
+    return { gained: rows.filter((row) => row.delta > 0), spent: rows.filter((row) => row.delta < 0) };
+  })();
+  // Five names at most per line; the rest is a count, so the starting kit on CH01 does not fill a phone screen.
+  const listDelta = (rows: Array<{ name: string | null; delta: number }>, sign: string) => {
+    const sorted = [...rows].sort((left, right) => Math.abs(right.delta) - Math.abs(left.delta));
+    const shown = sorted.slice(0, 5).map((row) => `${row.name} ${sign}${row.delta}`).join(" · ");
+    return sorted.length > 5 ? `${shown} 외 ${sorted.length - 5}가지` : shown;
+  };
+  const vitalsPeak = Math.max(injury, infection);
   // Gamer review 56: a chapter result read 「작전 정산 / 제2장」 → 「작전 정산」 → 「검은 수로」 — the same words twice
   // and the chapter's name demoted to a subtitle. The eyebrow already says it is the settlement; the heading names the place.
   const title = ending?.title ?? chapter.title;
@@ -138,6 +177,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const playedMinutes = React.useMemo(() => activeMinutes() ?? runMinutes(), []);
   const chapterMinutes = React.useMemo(() => activeMinutes(currentChapterId), [currentChapterId]);
   const endingCoda = ending ? getPart1EndingCoda(ending.endingId) : null;
+  const endingCodaTrack = part1EndingCodaTrack(endingCoda?.audioSlot);
   // J4: reached endings persist per browser so the gallery can show what this player has and has not seen.
   const endingsSeen = React.useMemo(() => {
     try {
@@ -153,10 +193,17 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   useEffect(() => {
     void startPart1Bgm({ chapterId: currentChapterId, screen: "result", endingAudioSlot: endingCoda?.audioSlot ?? null });
   }, [currentChapterId, endingCoda?.audioSlot]);
+  // 2026-10-03 (gamer review 13/19): when this chapter's turning point was bypassed, the decision row only says so —
+  // 「사람에게 남은 결과」 then reads the carry line, which says what the bypass left behind for people.
+  const decisionReached = part1ReceiptDecisionReached(chapter.chapter_id, completedEvents);
   const humanReaction = endingCoda?.namedHumanReaction
     ?? ending?.closingScene[0]
-    ?? decisionReceipt.find((row) => row.stage === "decision")?.text
+    ?? decisionReceipt.find((row) => row.stage === (decisionReached ? "decision" : "payoff"))?.text
     ?? "이번 구역에서 내린 판단은 다음 생존자와의 관계에 남습니다.";
+  // Ending screen (gamer review 16/17/88/95/96, 2026-10-03): the payoff — title, coda art, closing scene and the next
+  // step — reads first; ledgers fold behind one line each. Summary lines for those folds:
+  const endingMatrixSize = (chapter.ending_matrix ?? []).length;
+  const finalStateLine = `부상 ${injury}% · 감염 위험 ${infection}% · 판단력 ${mental}% · 기력 ${stamina}% · 기한 실패 ${failedQuestIds.length}건 · Day ${day} ${timeBlock}`;
 
   useEffect(() => {
     if (!ending) return;
@@ -200,9 +247,162 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
     void eventRunner.nextChapter();
   };
 
+  // The closing panels are shared by both layouts: chapter results keep them at the foot of the page, the ending screen
+  // lifts them to just under the closing scene so the record-keeping and new-game steps are one short scroll away.
+  const savedPanel = phase >= 3 && handoffStatus === "saved" ? (
+    <section className="objective-panel tactical-frame" role="status" aria-live="polite" data-part1-final-record-saved="true" style={{ marginTop: "16px", background: "rgba(156, 207, 214, 0.08)" }}>
+      <p className="panel-label">최종 기록 보관 완료</p>
+      <p style={{ margin: "6px 0 0" }}>이 결말과 선택 기록이 다음 파트로 넘길 기록으로 저장됐습니다. 위의 후일담을 다시 읽거나, 아래 기록을 펼쳐 보거나, 다른 선택으로 새 게임을 시작할 수 있습니다.</p>
+      <div className="result-cta-row" style={{ marginTop: "10px" }}>
+        <button className="primary-action tactical-frame" type="button" data-part1-final-record-view="true" onClick={() => {
+          playChoiceSelect();
+          document.querySelectorAll<HTMLDetailsElement>(".result-layout details").forEach((element) => { element.open = true; });
+          const target = document.querySelector<HTMLElement>(".result-layout details, .result-layout .receipt-panel");
+          target?.scrollIntoView({ block: "start", behavior: "smooth" });
+        }}>최종 기록 전체 보기</button>
+      </div>
+    </section>
+  ) : null;
+
+  const failedPanel = phase >= 3 && handoffStatus === "failed" ? (
+    <section className="objective-panel tactical-frame" role="alert" aria-live="assertive" data-part1-handoff-recovery="true">
+      <p className="panel-label">다음 파트 기록 저장 실패</p>
+      <h2>결말은 확인했지만 다음 파트로 넘길 기록을 저장하지 못했습니다.</h2>
+      <p>이 화면의 진행 상태는 유지됩니다. 저장을 다시 시도하거나, 여기 머물거나, 경고를 확인한 뒤 게임을 종료할 수 있습니다.</p>
+      <div className="result-cta-row">
+        <button className="primary-action tactical-frame" type="button" onClick={advance}>저장 다시 시도</button>
+        {warnedExitArmed ? <button className="secondary-action tactical-frame" type="button" onClick={() => setWarnedExitArmed(false)}>현재 기록 유지</button> : null}
+        <button
+          className="secondary-action tactical-frame"
+          type="button"
+          onClick={() => {
+            if (!warnedExitArmed) {
+              setWarnedExitArmed(true);
+              return;
+            }
+            window.dispatchEvent(new CustomEvent("part1-safe-exit-request", { detail: { reason: "campaign-handoff-persist-failed" } }));
+            if (window.history.length > 1) window.history.back();
+            else window.location.assign("/");
+          }}
+        >
+          {warnedExitArmed ? "저장 없이 종료 확인" : "저장 없이 종료"}
+        </button>
+      </div>
+    </section>
+  ) : null;
+
+  const newGameConfirm = phase >= 3 && ending && newGameArmed ? (
+    <div id="result-new-game-confirm" className="resume-abandon-confirm" role="alert">
+      <p>이번 결말은 다음 파트 인계 기록으로 보관되고, 진행·물자·결정은 지워진 채 프롤로그부터 다시 시작합니다.</p>
+      <div className="resume-operation-actions">
+        <button className="secondary-action tactical-frame" type="button" data-testid="part1-new-game-confirm" onClick={startNewGame}>기록 보관하고 새 게임</button>
+        <button className="secondary-action tactical-frame" type="button" onClick={() => setNewGameArmed(false)}>취소</button>
+      </div>
+    </div>
+  ) : null;
+
+  const bottomCtaRow = phase >= 3 && handoffStatus !== "failed" ? (
+    <div className="result-cta-row fx-result-cta">
+      {hasIncompleteRequired && !isLastChapter && canComplementOnMap ? (
+        <button
+          className="secondary-action tactical-frame"
+          type="button"
+          onClick={() => {
+            playChoiceSelect();
+            store.setScreen("CHAPTER_MAP");
+          }}
+        >
+          지도에서 보완
+        </button>
+      ) : null}
+      {ending ? (
+        <button
+          className="secondary-action tactical-frame"
+          type="button"
+          data-testid="part1-new-game-from-ending"
+          aria-expanded={newGameArmed}
+          aria-controls="result-new-game-confirm"
+          onClick={() => { playChoiceSelect(); setNewGameArmed((armed) => !armed); }}
+        >
+          다른 선택으로 새 게임
+        </button>
+      ) : null}
+      {handoffStatus !== "saved" ? (
+        <button
+          className="primary-action tactical-frame"
+          type="button"
+          onClick={advance}
+        >
+          {advanceLabel}
+        </button>
+      ) : null}
+    </div>
+  ) : null;
+
+  const statTiles = (
+    <div className="result-stats fx-result-stats" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "16px" }}>
+      <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
+        <span className="eyebrow">부상 누적</span>
+        <strong style={{ fontSize: "1.8rem", color: injury > 70 ? "#e34b4b" : "inherit" }}>{injury}%</strong>
+        {chapterDelta("injury", injury) ? <small className="result-stat-delta">{chapterDelta("injury", injury)}</small> : null}
+        <small className="result-stat-peak" data-part1-chapter-peak="injury" data-peak-value={peakInjury}>이 장 최고 {peakInjury}%</small>
+      </div>
+      <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
+        <span className="eyebrow">감염 위험</span>
+        <strong style={{ fontSize: "1.8rem", color: infection > 70 ? "#e34b4b" : "inherit" }}>{infection}%</strong>
+        {chapterDelta("infection", infection, "contamination") ? <small className="result-stat-delta">{chapterDelta("infection", infection, "contamination")}</small> : null}
+        <small className="result-stat-peak" data-part1-chapter-peak="infection" data-peak-value={peakInfection}>이 장 최고 {peakInfection}%</small>
+      </div>
+      <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
+        <span className="eyebrow">판단력</span>
+        <strong style={{ fontSize: "1.8rem" }}>{mental}%</strong>
+        {chapterDelta("mental", mental) ? <small className="result-stat-delta">{chapterDelta("mental", mental)}</small> : null}
+      </div>
+      <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
+        <span className="eyebrow">기력 여분</span>
+        <strong style={{ fontSize: "1.8rem" }}>{stamina}%</strong>
+        {chapterDelta("stamina", stamina) ? <small className="result-stat-delta">{chapterDelta("stamina", stamina)}</small> : null}
+      </div>
+      <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
+        <span className="eyebrow">기한 실패</span>
+        <strong style={{ fontSize: "1.8rem", color: failedQuestIds.length ? "#e34b4b" : "inherit" }}>{failedQuestIds.length}건</strong>
+        {failedThisChapter !== null && failedQuestIds.length > 0 ? <small className="result-stat-delta">{failedThisChapter > 0 ? `이 장 ${failedThisChapter}건` : "이 장 0건"}</small> : null}
+      </div>
+      <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
+        <span className="eyebrow">최종 시간</span>
+        <strong style={{ fontSize: "1.3rem" }}>Day {day} · {timeBlock}</strong>
+      </div>
+    </div>
+  );
+
+  const lootPanel = (
+    <div className="objective-panel tactical-frame fx-result-loot" style={{ background: "rgba(0,0,0,0.4)", border: "none", marginTop: "16px" }}>
+      <p className="panel-label">{inventoryDelta ? "이 장의 물자" : "회수 물자 기록"}</p>
+      {inventoryDelta ? (
+        <div className="result-loot-delta" data-gained={inventoryDelta.gained.length} data-spent={inventoryDelta.spent.length}>
+          <p><b>얻은 것</b><span>{inventoryDelta.gained.length ? listDelta(inventoryDelta.gained, "+") : "새로 얻은 물자 없음"}</span></p>
+          {inventoryDelta.spent.length ? <p><b>쓴 것</b><span>{listDelta(inventoryDelta.spent, "")}</span></p> : null}
+        </div>
+      ) : (
+      <div className="loot-list" style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "8px" }}>
+        {inventory.slice(-5).map((item, idx) => {
+          const itemData = contentLoader.getItem(item.item_id);
+          return (
+            <div key={`${item.item_id}-${idx}`} className="status-chip tactical-frame shimmer-sweep" style={{ background: "rgba(156,207,214,0.1)", animationDelay: `${idx * 90}ms` }}>
+              {itemData?.name_ko ?? item.item_id} x{item.quantity}
+            </div>
+          );
+        })}
+        {inventory.length === 0 ? <span style={{ opacity: 0.5, fontSize: "0.8rem" }}>회수한 물자가 없습니다.</span> : null}
+      </div>
+      )}
+    </div>
+  );
+
   return (
     <main
-      className="screen-container result-screen"
+      className={`screen-container result-screen${isLastChapter ? " result-screen--ending" : ""}`}
+      data-ending-id={ending?.endingId}
       style={{
         backgroundImage: bgImage
           ? `linear-gradient(rgba(5,7,8,0.8), rgba(5,7,8,0.95)), url('${bgImage}')`
@@ -230,6 +430,13 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
             {title}
           </h1>
           {ending ? <h2 style={{ opacity: 0.8, marginTop: "8px" }}>{ending.summary}</h2> : null}
+          {/* Gamer review 75: the coda track is named under the ending title, with a way to hear it again from the top. */}
+          {ending && endingCodaTrack ? (
+            <p className="result-ending-coda-line" data-part1-ending-coda-title={endingCodaTrack.trackId}>
+              <span>♪ 결말 테마 「{endingCodaTrack.title}」</span>
+              <button type="button" className="result-ending-coda-replay tactical-frame" data-part1-ending-coda-replay="true" onClick={() => { void replayPart1EndingCoda(endingCoda?.audioSlot); }}>다시 듣기</button>
+            </p>
+          ) : null}
           {/* Gamer review 100: a finished record says how long it took and how much of the ending set it leaves open. */}
           {isLastChapter && ending && playedMinutes !== null ? (
             <p className="result-run-length" data-part1-run-minutes={playedMinutes} style={{ marginTop: "10px", color: "var(--text-muted)", fontSize: "0.9rem" }}>
@@ -243,7 +450,9 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           ) : null}
         </header>
 
-        {phase >= 1 ? (
+        {/* The ending screen drops this pair: the coda opens with the named reaction and the next step sits right under the
+            closing scene (gamer review 96). */}
+        {phase >= 1 && !isLastChapter ? (
           <section className="result-human-next tactical-frame" aria-label="사람에게 남은 결과와 다음 행동">
             {/* Result review 7: on the ending, the coda panel just below opens with the same named reaction; say it once there. */}
             {endingCoda ? null : (
@@ -258,6 +467,9 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
             </div>
           </section>
         ) : null}
+
+        {/* Gamer review 88: the ending's own cut and coda lead, straight under the title. */}
+        {endingCoda && phase >= 1 ? <EndingCodaPanel coda={endingCoda} /> : null}
 
         {ending && phase >= 1 ? (
           <section
@@ -277,143 +489,30 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           </section>
         ) : null}
 
-        {endingCoda && phase >= 1 ? <EndingCodaPanel coda={endingCoda} /> : null}
-
-        {ending && phase >= 1 ? (
-          <section className="objective-panel tactical-frame ending-gallery" data-part1-ending-gallery={endingsSeen.length} aria-label="결말 갤러리">
-            <p className="panel-label">결말 갤러리 · {endingsSeen.length}/{(chapter.ending_matrix ?? []).length}</p>
-            <ul className="ending-gallery-list">
-              {(chapter.ending_matrix ?? []).map((entry) => {
-                const seen = endingsSeen.includes(entry.ending_id);
-                const axes = Array.from(new Set((JSON.stringify((entry as { conditions?: unknown }).conditions ?? "").match(/route\.(truth|control|compassion|underworld)/gu) ?? []).map((token) => routeAxisLabel(token) ?? token)));
-                return (
-                  <li key={entry.ending_id} data-ending-seen={seen ? "true" : "false"}>
-                    <strong>{seen ? entry.title : "미발견 결말"}</strong>
-                    <span>{seen ? entry.summary : axes.length ? `${axes.join(" · ")} 조합이 달라지면 열린다` : "다른 경로 조합에서 열린다"}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ) : null}
-
-        {phase >= 1 ? (
-          <div className="result-stats fx-result-stats" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "16px" }}>
-            <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
-              <span className="eyebrow">부상 누적</span>
-              <strong style={{ fontSize: "1.8rem", color: injury > 70 ? "#e34b4b" : "inherit" }}>{injury}%</strong>
-              {chapterDelta("injury", injury) ? <small className="result-stat-delta">{chapterDelta("injury", injury)}</small> : null}
-            </div>
-            <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
-              <span className="eyebrow">감염 위험</span>
-              <strong style={{ fontSize: "1.8rem", color: infection > 70 ? "#e34b4b" : "inherit" }}>{infection}%</strong>
-              {chapterDelta("infection", infection, "contamination") ? <small className="result-stat-delta">{chapterDelta("infection", infection, "contamination")}</small> : null}
-            </div>
-            <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
-              <span className="eyebrow">판단력</span>
-              <strong style={{ fontSize: "1.8rem" }}>{mental}%</strong>
-              {chapterDelta("mental", mental) ? <small className="result-stat-delta">{chapterDelta("mental", mental)}</small> : null}
-            </div>
-            <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
-              <span className="eyebrow">기력 여분</span>
-              <strong style={{ fontSize: "1.8rem" }}>{stamina}%</strong>
-              {chapterDelta("stamina", stamina) ? <small className="result-stat-delta">{chapterDelta("stamina", stamina)}</small> : null}
-            </div>
-            <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
-              <span className="eyebrow">기한 실패</span>
-              <strong style={{ fontSize: "1.8rem", color: failedQuestIds.length ? "#e34b4b" : "inherit" }}>{failedQuestIds.length}건</strong>
-              {failedThisChapter !== null && failedQuestIds.length > 0 ? <small className="result-stat-delta">{failedThisChapter > 0 ? `이 장 ${failedThisChapter}건` : "이 장 0건"}</small> : null}
-            </div>
-            <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
-              <span className="eyebrow">최종 시간</span>
-              <strong style={{ fontSize: "1.3rem" }}>Day {day} · {timeBlock}</strong>
-            </div>
-          </div>
-        ) : null}
-
-        {phase >= 1 ? (
-          <div className={`result-readiness-panel tactical-frame ${hasIncompleteRequired ? "is-incomplete" : "is-complete"}`}>
-            <div>
-              <p className="panel-label">다음 행동 판정</p>
-              <strong>{readinessTitle}</strong>
-            </div>
-            <span className="status-chip">{completedRequiredCount}/{requiredObjectives.length || 0}</span>
-            <p>{readinessCopy}</p>
-            {/* Rows 56/68: the count said 0/3 without saying which; the missing goals are named here, where the player
-                decides between 「지도에서 보완」 and moving on — the separate 「목표 확인」 list below repeated the same three rows. */}
+        {/* Gamer review 95/96 (2026-10-03): on a phone the record-keeping and new-game buttons sat ~8,300px down, under every
+            ledger. They now follow the closing scene, with one line on the goals and one on the endings still unseen. */}
+        {ending && phase >= 3 ? (
+          <section className="ending-next tactical-frame" aria-label="결말 이후 할 일" data-part1-ending-next="true">
+            <p className="ending-next__goal" data-complete={hasIncompleteRequired ? "false" : "true"}>
+              <b>{readinessTitle}</b> · 필수 목표 {completedRequiredCount}/{requiredObjectives.length || 0}
+            </p>
             {hasIncompleteRequired ? (
-              <ul className="result-readiness-missing" aria-label="남은 필수 목표">
-                {requiredObjectiveStates.filter((entry) => !entry.completed).map(({ objective }) => <li key={objective.objective_id}>{objective.text}</li>)}
-              </ul>
+              <>
+                <ul className="result-readiness-missing" aria-label="남은 필수 목표">
+                  {requiredObjectiveStates.filter((entry) => !entry.completed).map(({ objective }) => <li key={objective.objective_id}>{objective.text}</li>)}
+                </ul>
+                <p className="ending-next__copy">{readinessCopy}</p>
+              </>
             ) : null}
-          </div>
-        ) : null}
-
-        {phase >= 3 && handoffStatus === "saved" ? (
-          <section className="objective-panel tactical-frame" role="status" aria-live="polite" data-part1-final-record-saved="true" style={{ marginTop: "16px", background: "rgba(156, 207, 214, 0.08)" }}>
-            <p className="panel-label">최종 기록 보관 완료</p>
-            <p style={{ margin: "6px 0 0" }}>이 결말과 선택 기록이 다음 파트 인계용으로 저장됐습니다. 아래 후일담을 계속 읽거나, 다른 선택으로 새 게임을 시작할 수 있습니다.</p>
-            <div className="result-cta-row" style={{ marginTop: "10px" }}>
-              <button className="primary-action tactical-frame" type="button" data-part1-final-record-view="true" onClick={() => {
-                playChoiceSelect();
-                document.querySelectorAll<HTMLDetailsElement>(".result-layout details").forEach((element) => { element.open = true; });
-                const target = document.querySelector<HTMLElement>(".result-layout details, .result-layout .receipt-panel");
-                target?.scrollIntoView({ block: "start", behavior: "smooth" });
-              }}>최종 기록 전체 보기</button>
-            </div>
-          </section>
-        ) : null}
-        {phase >= 3 && handoffStatus === "idle" ? (
-          <div className="result-cta-row fx-result-cta" data-part1-result-top-cta="true" style={{ marginTop: "16px" }}>
-            <button className="primary-action tactical-frame" type="button" onClick={advance}>{advanceLabel}</button>
-          </div>
-        ) : null}
-
-        {/* Gamer review 56/66: the compass follows the chapter numbers and the continue button, so a phone reaches both first. */}
-        {!isLastChapter && phase >= 1 ? <EndingCompass /> : null}
-
-        {phase >= 2 ? (
-          <div className="objective-panel tactical-frame fx-result-loot" style={{ background: "rgba(0,0,0,0.4)", border: "none", marginTop: "16px" }}>
-            <p className="panel-label">회수 물자 기록</p>
-            <div className="loot-list" style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "8px" }}>
-              {inventory.slice(-5).map((item, idx) => {
-                const itemData = contentLoader.getItem(item.item_id);
-                return (
-                  <div key={`${item.item_id}-${idx}`} className="status-chip tactical-frame shimmer-sweep" style={{ background: "rgba(156,207,214,0.1)", animationDelay: `${idx * 90}ms` }}>
-                    {itemData?.name_ko ?? item.item_id} x{item.quantity}
-                  </div>
-                );
-              })}
-              {inventory.length === 0 ? <span style={{ opacity: 0.5, fontSize: "0.8rem" }}>회수한 물자가 없습니다.</span> : null}
-            </div>
-          </div>
-        ) : null}
-
-        {phase >= 2 ? <EvidenceArchive variant="result" chapterId={currentChapterId} eventId={store.currentEventId} /> : null}
-
-        {phase >= 2 ? <QuestJournal variant="result" /> : null}
-        {phase >= 2 ? <RelationshipLedger variant="result" /> : null}
-
-        {phase >= 2 && decisionReceipt.length > 0 ? (
-          <section className="objective-panel tactical-frame" data-testid="part1-decision-receipt" style={{ background: "rgba(0,0,0,0.42)", border: "1px solid rgba(255,176,110,0.28)", marginTop: "16px" }}>
-            <details className="result-audit-detail">
-              <summary>선택 계보 · 비용 영수증 전체 보기</summary>
-              <ol style={{ margin: "10px 0 0", paddingLeft: "22px", display: "grid", gap: "12px" }}>
-                {decisionReceipt.map((row) => (
-                  <li key={row.stage} data-stage={row.stage} data-tone={row.tone}>
-                    <strong style={{ display: "block", color: row.stage === "decision" ? "#ffb06e" : "var(--accent-color)" }}>{row.label}</strong>
-                    <span style={{ color: "var(--text-muted)" }}>{row.text}</span>
-                  </li>
-                ))}
-              </ol>
-            </details>
-          </section>
-        ) : null}
-
-        {ending && !endingReceipt ? (
-          <section className="objective-panel tactical-frame" role="status" data-testid="part1-ending-state-receipt-unavailable" style={{ background: "rgba(0,0,0,0.44)", border: "1px solid rgba(255,176,110,0.28)", marginTop: "16px" }}>
-            <p className="panel-label">결정 요약 생략</p>
-            <p>이 결말로 오는 동안 몇몇 갈림길(예: 공개 자료 접속)을 건너뛰어, 결정 카드 세 장을 채울 기록이 없습니다. 지어낸 요약 대신 위의 후일담과 아래 선택 기록을 남깁니다.</p>
+            <p className="ending-next__replay" data-endings-seen={endingsSeen.length}>
+              {endingsSeen.length >= endingMatrixSize
+                ? `결말 ${endingMatrixSize}곳을 모두 봤습니다.`
+                : `결말 ${endingMatrixSize}곳 중 ${endingsSeen.length}곳을 봤습니다. 나머지 ${endingMatrixSize - endingsSeen.length}곳은 다른 선택에서 열립니다.`}
+            </p>
+            {savedPanel}
+            {failedPanel}
+            {newGameConfirm}
+            {bottomCtaRow}
           </section>
         ) : null}
 
@@ -432,6 +531,165 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                 </article>
               ))}
             </div>
+          </section>
+        ) : null}
+
+        {ending && !endingReceipt ? (
+          <section className="objective-panel tactical-frame" role="status" data-testid="part1-ending-state-receipt-unavailable" style={{ background: "rgba(0,0,0,0.44)", border: "1px solid rgba(255,176,110,0.28)", marginTop: "16px" }}>
+            <p className="panel-label">결정 요약 생략</p>
+            <p>이 결말로 오는 동안 몇몇 갈림길(예: 공개 자료 접속)을 건너뛰어, 결정 카드 세 장을 채울 기록이 없습니다. 지어낸 요약 대신 위의 후일담과 아래 선택 기록을 남깁니다.</p>
+          </section>
+        ) : null}
+
+        {ending && phase >= 1 ? (
+          <section className="objective-panel tactical-frame ending-gallery" data-part1-ending-gallery={endingsSeen.length} aria-label="결말 갤러리">
+            <p className="panel-label">결말 갤러리 · {endingsSeen.length}/{(chapter.ending_matrix ?? []).length}</p>
+            <ul className="ending-gallery-list">
+              {(chapter.ending_matrix ?? []).map((entry) => {
+                const seen = endingsSeen.includes(entry.ending_id);
+                const axes = Array.from(new Set((JSON.stringify((entry as { conditions?: unknown }).conditions ?? "").match(/route\.(truth|control|compassion|underworld)/gu) ?? []).map((token) => routeAxisLabel(token) ?? token)));
+                return (
+                  <li key={entry.ending_id} data-ending-seen={seen ? "true" : "false"} data-ending-current={entry.ending_id === ending.endingId ? "true" : undefined}>
+                    <strong>{seen ? entry.title : "미발견 결말"}</strong>
+                    <span>{seen ? entry.summary : axes.length ? `${axes.join(" · ")} 조합이 달라지면 열린다` : "다른 경로 조합에서 열린다"}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ) : null}
+        {ending && phase >= 1 ? <EndingCompass retrospectiveEndingId={ending.endingId} folded /> : null}
+        {ending ? <ReplayDiscoveryArchive /> : null}
+
+        {phase >= 1 && !isLastChapter ? statTiles : null}
+        {/* Row 29 (2026-10-03): the failure line was only in tooltips and the death screen; the settlement says it once, next
+            to the two numbers it is about, and louder when either is already past half. */}
+        {phase >= 1 && !isLastChapter ? (
+          <p className="result-stats-limit" data-risk={vitalsPeak >= 50 ? "high" : "low"}>
+            {vitalsPeak >= 50
+              ? `부상 ${injury}% · 감염 위험 ${infection}%로 다음 장을 시작합니다. 둘 중 하나가 100%가 되면 그 자리에서 기록이 끝납니다.`
+              : "부상과 감염 위험은 다음 장으로 그대로 이어집니다. 둘 중 하나가 100%가 되면 기록이 끝납니다."}
+          </p>
+        ) : null}
+
+        {phase >= 1 && !isLastChapter ? (
+          <div className={`result-readiness-panel tactical-frame ${hasIncompleteRequired ? "is-incomplete" : "is-complete"}`}>
+            <div>
+              <p className="panel-label">다음 행동 판정</p>
+              <strong>{readinessTitle}</strong>
+            </div>
+            <span className="status-chip">{completedRequiredCount}/{requiredObjectives.length || 0}</span>
+            <p>{readinessCopy}</p>
+            {/* Rows 56/68: the count said 0/3 without saying which; the missing goals are named here, where the player
+                decides between 「지도에서 보완」 and moving on — the separate 「목표 확인」 list below repeated the same three rows. */}
+            {hasIncompleteRequired ? (
+              <ul className="result-readiness-missing" aria-label="남은 필수 목표">
+                {requiredObjectiveStates.filter((entry) => !entry.completed).map(({ objective }) => <li key={objective.objective_id}>{objective.text}</li>)}
+              </ul>
+            ) : null}
+            {!isLastChapter && (failedQuests.length || missedQuests.length) ? (
+              <div className="result-verdict-losses" data-failed-count={failedQuests.length} data-missed-count={missedQuests.length}>
+                <p className="panel-label">이 장에서 잃은 의뢰</p>
+                <ul>
+                  {failedQuests.map(({ quest, failureText }) => (
+                    <li key={quest.quest_track_id} data-loss="failed"><b>{quest.title}</b><span>{failureText ?? "실패"}</span></li>
+                  ))}
+                  {missedQuests.length ? (
+                    <li data-loss="missed"><b>구역을 떠나며 놓침 {missedQuests.length}건</b><span>{missedQuests.map(({ quest }) => quest.title).join(" · ")}</span></li>
+                  ) : null}
+                </ul>
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+
+        {!isLastChapter ? savedPanel : null}
+        {phase >= 3 && handoffStatus === "idle" && !isLastChapter ? (
+          <div className="result-cta-row fx-result-cta" data-part1-result-top-cta="true" style={{ marginTop: "16px" }}>
+            <button className="primary-action tactical-frame" type="button" onClick={advance}>{advanceLabel}</button>
+          </div>
+        ) : null}
+
+        {/* Gamer review 56/66: the compass follows the chapter numbers and the continue button, so a phone reaches both first. */}
+        {!isLastChapter && phase >= 1 ? <EndingCompass /> : null}
+
+        {/* Ending: the final tiles, bag and evidence fold behind one line each (rows 20/68 pattern). */}
+        {phase >= 1 && isLastChapter ? (
+          <details className="result-record-fold" data-result-fold="final-state">
+            <summary>
+              <span className="result-record-fold__title">최종 상태</span>
+              <span className="result-record-fold__meta">{finalStateLine}</span>
+            </summary>
+            {statTiles}
+          </details>
+        ) : null}
+        {phase >= 2 && !isLastChapter ? lootPanel : null}
+        {phase >= 2 && isLastChapter ? (
+          <details className="result-record-fold" data-result-fold="loot">
+            <summary>
+              <span className="result-record-fold__title">가방에 남은 물자</span>
+              <span className="result-record-fold__meta">{inventory.length ? `${inventory.length}가지 · ${inventory.slice(-3).map((item) => contentLoader.getItem(item.item_id)?.name_ko).filter(Boolean).join(" · ")}` : "남은 물자 없음"}</span>
+            </summary>
+            {lootPanel}
+          </details>
+        ) : null}
+
+        {phase >= 2 && !isLastChapter && evidenceCount > 0 ? (
+          <div className="result-evidence-fold" data-result-evidence-fold={evidenceOpen ? "open" : "closed"} data-evidence-count={evidenceCount}>
+            <button type="button" className="result-evidence-fold__toggle" aria-expanded={evidenceOpen} aria-controls="part1-result-evidence-body" onClick={() => setEvidenceOpen((value) => !value)}>
+              <span className="result-record-fold__title">회수 기록</span>
+              <span className="result-record-fold__meta">{evidenceOpen ? "접기" : `회수 기록 ${evidenceCount}건 보기`}</span>
+            </button>
+            <div id="part1-result-evidence-body" hidden={!evidenceOpen}>
+              <EvidenceArchive variant="result" chapterId={currentChapterId} eventId={store.currentEventId} />
+            </div>
+          </div>
+        ) : null}
+        {phase >= 2 && isLastChapter ? (
+          <details className="result-record-fold" data-result-fold="evidence">
+            <summary>
+              <span className="result-record-fold__title">이 장에서 회수한 기록</span>
+              <span className="result-record-fold__meta">무엇을 어디서 얻었는지</span>
+            </summary>
+            <EvidenceArchive variant="result" chapterId={currentChapterId} eventId={store.currentEventId} />
+          </details>
+        ) : null}
+
+        {/* Rows 20/68 (2026-10-03): the full request log (~1,000px on a phone) and the relationship ledger (~550px) repeated
+            what the verdict panel now names. They fold behind one line each that already carries the counts and standings.
+            2026-10-03 (rows 16/96): the ending screen folds them the same way (they were ~2,250px open on a phone). */}
+        {phase >= 2 ? (
+          <details className="result-record-fold" data-result-fold="quests">
+            <summary>
+              <span className="result-record-fold__title">의뢰 기록 전체</span>
+              <span className="result-record-fold__meta">완료 {questCount("completed")} · 진행 {questCount("active")} · 놓침 {questCount("missed")} · 실패 {questCount("failed")}</span>
+            </summary>
+            <QuestJournal variant="result" />
+          </details>
+        ) : null}
+        {phase >= 2 ? (
+          <details className="result-record-fold" data-result-fold="relations">
+            <summary>
+              <span className="result-record-fold__title">관계와 인계 기록</span>
+              <span className="result-record-fold__meta">{relationships.map((entry) => `${entry.label} ${entry.status}`).join(" · ")}{carryRows.length ? ` · 인계 ${carryRows.length}건` : ""}</span>
+            </summary>
+            <RelationshipLedger variant="result" />
+          </details>
+        ) : null}
+
+        {phase >= 2 && decisionReceipt.length > 0 ? (
+          <section className="objective-panel tactical-frame" data-testid="part1-decision-receipt" style={{ background: "rgba(0,0,0,0.42)", border: "1px solid rgba(255,176,110,0.28)", marginTop: "16px" }}>
+            <details className="result-audit-detail">
+              <summary>선택 계보 · 비용 영수증 전체 보기</summary>
+              <ol style={{ margin: "10px 0 0", paddingLeft: "22px", display: "grid", gap: "12px" }}>
+                {decisionReceipt.map((row) => (
+                  <li key={row.stage} data-stage={row.stage} data-tone={row.tone}>
+                    <strong style={{ display: "block", color: row.stage === "decision" ? "#ffb06e" : "var(--accent-color)" }}>{row.label}</strong>
+                    <span style={{ color: "var(--text-muted)" }}>{row.text}</span>
+                  </li>
+                ))}
+              </ol>
+            </details>
           </section>
         ) : null}
 
@@ -469,9 +727,6 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           </section>
         ) : null}
 
-        {ending ? <ReplayDiscoveryArchive /> : null}
-        {ending && phase >= 1 ? <EndingCompass retrospectiveEndingId={ending.endingId} /> : null}
-
         {ending ? (
           <details className="objective-panel tactical-frame result-audit-detail" style={{ background: "rgba(0,0,0,0.32)", border: "none", marginTop: "16px" }}>
             <summary>결말 판정 근거 전체 보기</summary>
@@ -481,80 +736,9 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           </details>
         ) : null}
 
-
-        {phase >= 3 && handoffStatus === "failed" ? (
-          <section className="objective-panel tactical-frame" role="alert" aria-live="assertive" data-part1-handoff-recovery="true">
-            <p className="panel-label">다음 파트 기록 저장 실패</p>
-            <h2>결말은 확인했지만 다음 파트로 넘길 기록을 저장하지 못했습니다.</h2>
-            <p>이 화면의 진행 상태는 유지됩니다. 저장을 다시 시도하거나, 여기 머물거나, 경고를 확인한 뒤 게임을 종료할 수 있습니다.</p>
-            <div className="result-cta-row">
-              <button className="primary-action tactical-frame" type="button" onClick={advance}>저장 다시 시도</button>
-              {warnedExitArmed ? <button className="secondary-action tactical-frame" type="button" onClick={() => setWarnedExitArmed(false)}>현재 기록 유지</button> : null}
-              <button
-                className="secondary-action tactical-frame"
-                type="button"
-                onClick={() => {
-                  if (!warnedExitArmed) {
-                    setWarnedExitArmed(true);
-                    return;
-                  }
-                  window.dispatchEvent(new CustomEvent("part1-safe-exit-request", { detail: { reason: "campaign-handoff-persist-failed" } }));
-                  if (window.history.length > 1) window.history.back();
-                  else window.location.assign("/");
-                }}
-              >
-                {warnedExitArmed ? "저장 없이 종료 확인" : "저장 없이 종료"}
-              </button>
-            </div>
-          </section>
-        ) : null}
-
-        {phase >= 3 && ending && newGameArmed ? (
-          <div id="result-new-game-confirm" className="resume-abandon-confirm" role="alert">
-            <p>이번 결말은 다음 파트 인계 기록으로 보관되고, 진행·물자·결정은 지워진 채 프롤로그부터 다시 시작합니다.</p>
-            <div className="resume-operation-actions">
-              <button className="secondary-action tactical-frame" type="button" data-testid="part1-new-game-confirm" onClick={startNewGame}>기록 보관하고 새 게임</button>
-              <button className="secondary-action tactical-frame" type="button" onClick={() => setNewGameArmed(false)}>취소</button>
-            </div>
-          </div>
-        ) : null}
-        {phase >= 3 && handoffStatus !== "failed" ? (
-          <div className="result-cta-row fx-result-cta">
-            {hasIncompleteRequired && !isLastChapter && canComplementOnMap ? (
-              <button
-                className="secondary-action tactical-frame"
-                type="button"
-                onClick={() => {
-                  playChoiceSelect();
-                  store.setScreen("CHAPTER_MAP");
-                }}
-              >
-                지도에서 보완
-              </button>
-            ) : null}
-            {ending ? (
-              <button
-                className="secondary-action tactical-frame"
-                type="button"
-                data-testid="part1-new-game-from-ending"
-                aria-expanded={newGameArmed}
-                aria-controls="result-new-game-confirm"
-                onClick={() => { playChoiceSelect(); setNewGameArmed((armed) => !armed); }}
-              >
-                다른 선택으로 새 게임
-              </button>
-            ) : null}
-            {handoffStatus !== "saved" ? (
-              <button
-                className="primary-action tactical-frame"
-                type="button"
-                onClick={advance}
-              >
-                {advanceLabel}
-              </button>
-            ) : null}
-          </div>
-        ) : null}
+        {!isLastChapter ? failedPanel : null}
+        {!isLastChapter ? newGameConfirm : null}
+        {!isLastChapter ? bottomCtaRow : null}
       </section>
     </main>
   );

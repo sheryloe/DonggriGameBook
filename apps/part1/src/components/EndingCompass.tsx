@@ -53,7 +53,7 @@ function conditionHint(condition: string, stats: Record<string, unknown>, now = 
 
 // Gamer review 95/96: at the end of the run the compass turns round — every condition is settled, so for each ending the
 // player did not reach it lists what this record lacked. That is the concrete answer to "what would a second run change".
-export const EndingCompass: React.FC<{ retrospectiveEndingId?: string }> = ({ retrospectiveEndingId }) => {
+export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: boolean }> = ({ retrospectiveEndingId, folded = false }) => {
   const stats = useGameStore((state) => state.stats);
   const flags = useGameStore((state) => state.flags);
   const inventory = useGameStore((state) => state.inventory);
@@ -85,24 +85,52 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string }> = ({ re
   });
   const best = retrospectiveEndingId ? rows.find((row) => row.reached) ?? rows[0] : rows.reduce((top, row) => (row.total > 0 && row.met / row.total > (top.total > 0 ? top.met / top.total : -1) ? row : top), rows[0]);
   const foldableNeeds = rows.filter((row) => row.id !== best.id && row.needs.length > 0).length;
+  // Gamer review 17 (2026-10-03): between chapters five rows all read 「미발견 결말」 — nothing told them apart. Each unseen
+  // ending now carries the route words it leans on, and the closest one is listed first. The ending screen keeps its order.
+  const leanOf = (id: string): string | null => {
+    const rule = matrix.find((entry) => entry.ending_id === id);
+    const words = (rule?.conditions ?? []).flatMap((condition: unknown) => {
+      const text = String(condition);
+      const route = /^route\.([a-z_]+)=([a-z_]+)$/u.exec(text);
+      if (route) return [routeValueLabel(route[2])];
+      if (/^route\.strain>=/u.test(text)) return ["누적 부담"];
+      return [];
+    });
+    return words.length ? `${Array.from(new Set(words)).join(" · ")} 쪽` : null;
+  };
+  // Gamer review 20/66 (2026-10-11): between chapters only the leading ending is listed until 「다른 결말 N곳의 조건 보기」.
+  const forecastOrder = [best, ...rows.filter((row) => row.id !== best.id)];
+  const listed = retrospectiveEndingId ? rows : showAllNeeds ? forecastOrder : forecastOrder.slice(0, 1);
+  const hiddenForecastRows = retrospectiveEndingId ? 0 : rows.length - 1;
   const axes = AXES.map((key) => ({ key, label: routeAxisLabel(key) ?? key, value: stats[key] })).filter((axis) => axis.value != null && axis.value !== "");
 
+  // Gamer review 95 (2026-10-03): on the ending screen the full retrospective (~700px on a phone) folds behind one line
+  // that already answers "how close was the nearest other ending".
+  const others = rows.filter((row) => !row.reached && row.total > 0);
+  const nearest = others.reduce<(typeof rows)[number] | null>((top, row) => (!top || row.met / row.total > top.met / top.total ? row : top), null);
+  const foldMeta = nearest
+    ? `다른 결말 ${rows.length - 1}곳 · 가장 가까웠던 「${nearest.title}」 조건 ${nearest.met}/${nearest.total}${nearest.needs.length ? ` — ${nearest.needs[0]}` : ""}`
+    : `다른 결말 ${rows.length - 1}곳`;
+  const label = <p className="panel-label">{retrospectiveEndingId ? "다른 결말까지 이번 기록에 모자랐던 것" : "기록이 기울어 가는 쪽"}</p>;
+  const asFold = Boolean(retrospectiveEndingId && folded);
+
   return (
-    <section className="objective-panel tactical-frame ending-compass" aria-label={retrospectiveEndingId ? "다른 결말까지 모자랐던 것" : "결말 나침판"} data-part1-ending-compass={best.id} data-compass-mode={retrospectiveEndingId ? "retrospective" : "forecast"}>
-      <p className="panel-label">{retrospectiveEndingId ? "다른 결말까지 이번 기록에 모자랐던 것" : "기록이 기울어 가는 쪽"}</p>
+    <section className={`objective-panel tactical-frame ending-compass${asFold ? " ending-compass--folded" : ""}`} aria-label={retrospectiveEndingId ? "다른 결말까지 모자랐던 것" : "결말 나침반"} data-part1-ending-compass={best.id} data-compass-mode={retrospectiveEndingId ? "retrospective" : "forecast"}>
+      <CompassFold folded={asFold} label={label} meta={foldMeta}>
       {axes.length ? (
         <p className="ending-compass-axes">
           {axes.map((axis) => <span key={axis.key} className="status-chip">{axis.label} · {routeValueLabel(axis.value)}</span>)}
         </p>
       ) : <p className="ending-compass-axes"><span className="status-chip">아직 정해진 경로 없음</span></p>}
       <ul className="ending-compass-list">
-        {rows.map((row) => (
+        {listed.map((row) => (
           <li key={row.id} data-leading={row.id === best.id ? "true" : "false"}>
             <strong>{row.title}</strong>
             <span className="ending-compass-dots" aria-label={row.total > 0 ? `조건 ${row.met}/${row.total}` : `마지막 장에서 ${row.pending}개 결정`}>
               {Array.from({ length: row.total }, (_, index) => <i key={index} data-met={index < row.met ? "true" : "false"} />)}
             </span>
             <small>
+              {!retrospectiveEndingId && row.title === "미발견 결말" && leanOf(row.id) ? <span className="ending-compass-lean">{leanOf(row.id)}</span> : null}
               {row.reached
                 ? "이번 결말"
                 : row.total > 0
@@ -114,11 +142,25 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string }> = ({ re
           </li>
         ))}
       </ul>
-      {!retrospectiveEndingId && foldableNeeds > 0 ? (
-        <button type="button" className="ending-compass-more" aria-expanded={showAllNeeds} onClick={() => setShowAllNeeds((value) => !value)}>
-          {showAllNeeds ? "가장 가까운 결말만 보기" : `다른 결말 ${foldableNeeds}곳의 조건 보기`}
+      {!retrospectiveEndingId && (hiddenForecastRows > 0 || foldableNeeds > 0) ? (
+        <button type="button" className="ending-compass-more" aria-expanded={showAllNeeds} data-hidden-rows={showAllNeeds ? 0 : hiddenForecastRows} onClick={() => setShowAllNeeds((value) => !value)}>
+          {showAllNeeds ? "가장 가까운 결말만 보기" : `다른 결말 ${Math.max(hiddenForecastRows, foldableNeeds)}곳의 조건 보기`}
         </button>
       ) : null}
+      </CompassFold>
     </section>
+  );
+};
+
+const CompassFold: React.FC<{ folded: boolean; label: React.ReactNode; meta: string; children: React.ReactNode }> = ({ folded, label, meta, children }) => {
+  if (!folded) return <>{label}{children}</>;
+  return (
+    <details className="result-record-fold ending-compass-fold" data-result-fold="compass">
+      <summary>
+        <span className="result-record-fold__title">다른 결말까지 모자랐던 것</span>
+        <span className="result-record-fold__meta">{meta}</span>
+      </summary>
+      <div className="ending-compass-fold__body">{children}</div>
+    </details>
   );
 };

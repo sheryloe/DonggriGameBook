@@ -356,24 +356,24 @@
           "requested_width": 480,
           "width": 480,
           "height": 270,
-          "bytes": 15222,
-          "sha256": "d206d66e40e4115aa34b3beb386828f49327de38e1eea8af687d745ff08217f3"
+          "bytes": 30222,
+          "sha256": "9fe91e9195872e03ebfa991019c592576d0196b1f2b2fbebb4afd1a613234ba9"
         },
         {
           "runtime_path": "/generated/images/p1_survival_failure_human-768w.webp",
           "requested_width": 768,
           "width": 768,
           "height": 432,
-          "bytes": 36628,
-          "sha256": "86108128825d1afd6e163010791528c5bcf182a5b43661374547b2ce26404c6b"
+          "bytes": 70508,
+          "sha256": "f04fc83dec80641916438bc34226d92d7f525004fbec28b5c63302a0473404b4"
         },
         {
           "runtime_path": "/generated/images/p1_survival_failure_human-1280w.webp",
           "requested_width": 1280,
           "width": 1280,
           "height": 720,
-          "bytes": 84586,
-          "sha256": "7876aafae032b879546d25f2fb998b031f0ced7c430cc843a120de4c462ce9b7"
+          "bytes": 161544,
+          "sha256": "2833dcf0688bb32a16b676a27fd41ccdaae7baa291dcc4121d0b4ccb5a4507cc"
         }
       ]
     },
@@ -387,24 +387,24 @@
           "requested_width": 480,
           "width": 480,
           "height": 270,
-          "bytes": 9808,
-          "sha256": "0ab427674c08ac2a73a67b4aa3825df51a192a3d79837f0bf620b219b3412ba7"
+          "bytes": 35424,
+          "sha256": "867463dac601acd24250522fbd168bec5b01c61f61d6484e252b615d6cffa6e8"
         },
         {
           "runtime_path": "/generated/images/p1_survival_failure_infected-768w.webp",
           "requested_width": 768,
           "width": 768,
           "height": 432,
-          "bytes": 23230,
-          "sha256": "f11462e59a538838060c0c0644cd471e6940e8db3801e933d2c2e18a7cf69b29"
+          "bytes": 83866,
+          "sha256": "c88f4104484acb8fb7f9f9724d60937cfa2e74e81bcc590a26184f36fdfa8584"
         },
         {
           "runtime_path": "/generated/images/p1_survival_failure_infected-1280w.webp",
           "requested_width": 1280,
           "width": 1280,
           "height": 720,
-          "bytes": 50162,
-          "sha256": "0d568f68e343df7e11f4580f71ec7f4710d4ed29d03b2295ad6404217a0a69ea"
+          "bytes": 180274,
+          "sha256": "29bafd295fe3c829bbc24890b068f9798302f66308b2c628d4faa45a20142fb8"
         }
       ]
     }

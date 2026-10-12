@@ -42,7 +42,8 @@ export const PART1_ATMOSPHERE_PROFILES: Record<
     baseIntensity: 1,
     stages: {
       hook: "죽은 방송 신호가 구조 요청처럼 되살아난다.",
-      pressure: "재와 소음이 선택 지연의 흔적을 남긴다.",
+      // r124 review 14 (2026-10-03): was 「재와 소음이 선택 지연의 흔적을 남긴다.」 — system talk in the scene-sense strip.
+      pressure: "머뭇거린 만큼 재가 쌓이고, 낸 소리는 멀리 퍼진다.",
       payoff: "건져 온 기록과 남겨 둔 사람이 다음 검문선의 첫 문장이 된다.",
     },
   },

@@ -12,10 +12,12 @@ export interface PlayerSettings {
   /** a11y 2.2.1: when false, no screen moves on by itself — single-path scenes, short outcomes, the encounter
    * settlement and the boss card wait for the player's tap/Enter. */
   autoAdvance: boolean;
+  /** Voice v2 (2026-10-03): recorded narration/system lines play with the dialogue; off = dialogue voice only. */
+  narrationVoice: boolean;
 }
 
 const KEY = "donggri-part1-player-settings-v1";
-const DEFAULTS: PlayerSettings = { textSpeed: "normal", fontScale: "normal", browserTts: false, screenShake: true, highContrast: false, autoAdvance: true };
+const DEFAULTS: PlayerSettings = { textSpeed: "normal", fontScale: "normal", browserTts: false, screenShake: true, highContrast: false, autoAdvance: true, narrationVoice: true };
 let current: PlayerSettings = load();
 const listeners = new Set<(settings: PlayerSettings) => void>();
 
@@ -31,6 +33,7 @@ function load(): PlayerSettings {
       screenShake: parsed.screenShake !== false,
       highContrast: parsed.highContrast === true,
       autoAdvance: parsed.autoAdvance !== false,
+      narrationVoice: parsed.narrationVoice !== false,
     };
   } catch {
     return { ...DEFAULTS };

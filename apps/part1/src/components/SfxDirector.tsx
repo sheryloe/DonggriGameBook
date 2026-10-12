@@ -42,7 +42,7 @@ export function SfxDirector(): null {
     if (evidenceCount > last.evidenceCount) playEvidenceFound();
     if (hoursLeft !== null && last.hoursLeft !== null && hoursLeft < last.hoursLeft) {
       if (hoursLeft <= 2 && last.hoursLeft > 2) playDeadlineAlarm(true);
-      else if (hoursLeft <= 6 && last.hoursLeft > 6) playDeadlineAlarm(false);
+      else if (hoursLeft <= 8 && last.hoursLeft > 8) playDeadlineAlarm(false);
     }
   }, [chapterId, nodeId, screenId, injury, infection, stamina, noise, evidenceCount, hoursLeft, questsResolved, questsFailed, deadlinesExpired]);
 

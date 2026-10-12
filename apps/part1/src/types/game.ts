@@ -542,6 +542,8 @@ export interface GameState {
   chapterProgress: number;
   fieldActionBudget: number;
   safehouseRestBudgets: Record<string, number>;
+  /** Gamer review 20/66: the highest 부상/감염 this chapter reached, reset at chapter entry (result tiles show it). */
+  chapterPeakStats: { injury: number; infection: number };
 
   // Battle State
   battleState: BattleState | null;

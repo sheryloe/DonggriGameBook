@@ -5881,6 +5881,8 @@ html { scroll-padding-top: calc(var(--hud-height) + 8px); }
 /* O1 */
 .onboarding-overlay { position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: 16px; background: rgba(5, 7, 8, 0.78); }
 .onboarding-card { width: min(560px, 100%); max-height: calc(100dvh - 32px); overflow: auto; padding: 22px 24px; background: rgba(10, 14, 16, 0.98); border: 1px solid rgba(156, 207, 214, 0.35); }
+/* The frame's corner mark sits 2px outside the box; inside this scroll container that alone produced both scrollbars. */
+.onboarding-card.tactical-frame::after { bottom: 0; right: 0; }
 .onboarding-card h2 { font-family: var(--heading-font); font-size: 1.25rem; margin: 6px 0 14px; line-height: 1.35; }
 .onboarding-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .onboarding-rows li { display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: start; font-size: 0.92rem; line-height: 1.55; }
@@ -6168,7 +6170,12 @@ summary:focus-visible,
 }
 .skip-to-content {
   position: fixed;
-  top: calc(-100px + env(safe-area-inset-top, 0px));
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  /* r127 review 97 (2026-10-09): the off-screen `top` trick re-anchored under the failure screen's glitch transform and
+     showed the link mid-screen; it is now clipped until keyboard focus instead. */
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
   left: 12px;
   z-index: 1200;
   padding: 10px 16px;
@@ -6180,9 +6187,9 @@ summary:focus-visible,
   border-radius: 6px;
   font-weight: 800;
   text-decoration: none;
-  transition: top 140ms ease;
+  transition: opacity 140ms ease;
 }
-.skip-to-content:focus-visible { top: calc(12px + env(safe-area-inset-top, 0px)); }
+.skip-to-content:focus-visible { clip-path: none; opacity: 1; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { .skip-to-content { transition: none; } }
 .onboarding-actions label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .onboarding-actions input[type="checkbox"] {
@@ -6465,6 +6472,15 @@ summary:focus-visible,
 .result-stat-delta { display: block; margin-top: 2px; color: var(--text-muted); font-family: var(--mono-family); font-size: 0.74rem; letter-spacing: 0.01em; }
 
 /* Rows 67/12: the chapter's first fork, teased under the objective line. */
+/* Gamer review 67 (2026-10-11): deadline and loss-condition lines fold behind one summary on narrow screens. */
+.briefing-conditions-fold { margin-top: 12px; border-top: 1px solid rgba(156, 207, 214, 0.16); }
+.briefing-conditions-fold > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-height: 44px; padding: 10px 0 4px; cursor: pointer; list-style: none; color: var(--accent-color); font-size: 0.86rem; font-weight: 700; }
+.briefing-conditions-fold > summary::-webkit-details-marker { display: none; }
+.briefing-conditions-fold > summary::after { content: "펼치기"; margin-left: auto; font-size: 0.76rem; }
+.briefing-conditions-fold[open] > summary::after { content: "접기"; }
+.briefing-conditions-fold > summary:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.briefing-conditions-fold__meta { color: var(--text-muted); font-weight: 400; font-size: 0.8rem; word-break: keep-all; }
+.briefing-conditions-fold[open] .briefing-conditions-fold__meta { display: none; }
 .briefing-hook { word-break: keep-all; overflow-wrap: anywhere; margin: 10px 0 0; padding-left: 18px; color: var(--gold-color); font-size: 0.98rem; letter-spacing: 0.01em; }
 
 /* The 「인물 장면」 outcome's own scene sentence leads its body lines. */

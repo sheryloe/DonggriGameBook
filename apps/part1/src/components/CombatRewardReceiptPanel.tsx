@@ -32,11 +32,12 @@ export const CombatRewardReceiptView: React.FC<{ receipt: CombatRewardReceipt; c
       data-collapsed={expanded ? undefined : "true"}
       aria-label="방금 전투 보상"
     >
-      <p className="sr-only" role="status" aria-live="polite">{`전투 보상: ${event?.title ?? "조우 생존"}, 확보 ${receipt.effects.filter((row) => row.op === "grant_item" || row.op === "grant_loot_table").length}`}</p>
+      <p className="sr-only" role="status" aria-live="polite">{`전투 보상: ${event?.title ?? "조우 생존"}${receipt.effects.some((row) => row.op === "grant_item" || row.op === "grant_loot_table") ? `, 확보 ${receipt.effects.filter((row) => row.op === "grant_item" || row.op === "grant_loot_table").length}` : ""}`}</p>
       <header>
         <div><p className="eyebrow">전투 정산</p><strong>{event?.title ?? "조우 생존"}</strong></div>
         {/* 「확보」 counts what the player picked up; flags and stat rows are consequences, listed below. */}
-        <span className="status-chip">확보 {receipt.effects.filter((row) => row.op === "grant_item" || row.op === "grant_loot_table").length}</span>
+        {/* r124 review 39: 「확보 0」 read as an empty reward; the chip shows only when something was picked up. */}
+        {receipt.effects.some((row) => row.op === "grant_item" || row.op === "grant_loot_table") ? <span className="status-chip">확보 {receipt.effects.filter((row) => row.op === "grant_item" || row.op === "grant_loot_table").length}</span> : null}
         {collapsible ? <button type="button" className="receipt-toggle" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>{expanded ? "접기" : "펼치기"}</button> : null}
       </header>
       <ol hidden={!expanded}>
@@ -68,5 +69,8 @@ export const CombatRewardReceiptPanel: React.FC = () => {
   if (!receipt || receipt.chapterId !== currentChapterId) return null;
   if (["BRIEFING", "BATTLE", "FAILURE", "PROLOGUE"].includes(screen ?? "")) return null;
   if (rewardSequenceAtLastEncounterStart !== null && rewardSequence <= rewardSequenceAtLastEncounterStart) return null;
+  // r124 review 28/39: a fight that only moved story markers left a 「전투 정산 · 확보 0」 panel over the next scene.
+  // The play-screen panel now appears only when the fight gave something the player can see: an item or a stat change.
+  if (!receipt.effects.some((row) => ["grant_item", "grant_loot_table", "add_stat", "sub_stat"].includes(row.op))) return null;
   return <CombatRewardReceiptView receipt={receipt} collapsible />;
 };

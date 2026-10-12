@@ -1,0 +1,223 @@
+/* P1 UI polish — battle (교전) screen, 2026-10-03.
+   Scorecard 31·32·33·34·36·37·38·39·40·63. Overrides only; index.css is left as it was.
+   Selectors start at `.encounter-screen` so nothing here leaks into other screens. */
+
+/* ---------- header ---------- */
+/* The app focuses the screen heading for screen readers (tabindex=-1). On a fresh load that painted a cyan box round
+   the enemy name. The heading is not an interactive control, so the ring is dropped for it only. */
+.encounter-screen .encounter-header h1[tabindex="-1"]:focus { outline: none; box-shadow: none; }
+.encounter-screen .encounter-header { position: relative; }
+.encounter-screen .encounter-header p,
+.encounter-screen .encounter-boss-card span { word-break: keep-all; overflow-wrap: anywhere; }
+.encounter-screen .encounter-boss-card span { max-width: 36ch; }
+
+/* ---------- action cards ---------- */
+/* An old battle rule tinted the 2nd card cyan and the 3rd card red by position, so a safe 「숨을 멈추고 벽에 붙는다」
+   looked like the dangerous one. Every card now shares one surface; the left edge carries the success tier. */
+.encounter-screen .encounter-buttons .encounter-action-card.bp-card,
+.encounter-screen .encounter-buttons .encounter-action-card.bp-recovery-card {
+  background: rgba(156, 207, 214, 0.07);
+  color: var(--text-main);
+  border: 1px solid rgba(156, 207, 214, 0.2);
+  border-left-width: 3px;
+  min-height: 0;
+  gap: 5px;
+  padding: 11px 13px;
+  align-content: start;
+}
+.encounter-screen .encounter-buttons .bp-card[data-bp-chance="high"] { border-left-color: #7fd6b6; }
+.encounter-screen .encounter-buttons .bp-card[data-bp-chance="mid"] { border-left-color: var(--gold-color); }
+.encounter-screen .encounter-buttons .bp-card[data-bp-chance="low"] { border-left-color: #ff8f84; }
+.encounter-screen .encounter-buttons .bp-card[data-affordable="false"] { border-left-color: rgba(255, 255, 255, 0.18); }
+
+.encounter-screen .encounter-buttons .bp-card-title {
+  display: flex !important;
+  align-items: baseline;
+  gap: 2px;
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.encounter-screen .encounter-buttons .bp-card-title .encounter-action-icon { flex: 0 0 auto; }
+.encounter-screen .encounter-buttons .bp-card-num {
+  display: inline !important;
+  margin: 0 0 0 auto !important;
+  padding-left: 8px;
+  color: var(--text-muted);
+  font-family: var(--mono-family);
+  font-size: 0.7rem !important;
+  font-weight: 600;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+.encounter-screen .encounter-buttons .bp-card-tags {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.encounter-screen .encounter-buttons .bp-card-tags .encounter-slip-tag {
+  display: inline-block !important;
+  margin: 0 !important;
+  font-size: 0.68rem !important;
+  line-height: 1.5;
+}
+.encounter-screen .encounter-buttons .bp-tag-escape { border-color: rgba(127, 214, 182, 0.7) !important; color: #9ee0c8 !important; background: rgba(127, 214, 182, 0.1); }
+.encounter-screen .encounter-buttons .bp-tag-observe { border-style: dashed !important; }
+
+.encounter-screen .encounter-buttons .bp-card-key {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  font-family: var(--body-font);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.encounter-screen .encounter-buttons .bp-chance { font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.encounter-screen .encounter-buttons .bp-card[data-bp-chance="high"] .bp-chance { color: #9ee0c8; }
+.encounter-screen .encounter-buttons .bp-card[data-bp-chance="mid"] .bp-chance { color: var(--gold-color); }
+.encounter-screen .encounter-buttons .bp-card[data-bp-chance="low"] .bp-chance { color: #ff9c92; }
+.encounter-screen .encounter-buttons .bp-chance-gain { color: #9ee0c8; }
+.encounter-screen .encounter-buttons .bp-card-stamina { color: var(--gold-color); white-space: nowrap; }
+.encounter-screen .encounter-buttons .bp-card-costs { color: var(--text-muted); font-weight: 600; }
+.encounter-screen .encounter-buttons .bp-card-costs.encounter-locked-need { color: #ffb3ab; }
+.encounter-screen .encounter-buttons .bp-card-flavor { margin-top: 0 !important; font-size: 0.82rem !important; }
+.encounter-screen .encounter-buttons[data-detail="full"] .encounter-action-chip-row { margin-top: 2px; }
+
+/* The recovery card that can do nothing folds to one quiet line. */
+.encounter-screen .encounter-buttons .bp-recovery-card { border-left-color: #7fd6b6; }
+.encounter-screen .encounter-buttons .bp-recovery-card[data-bp-idle="true"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border-left-color: rgba(255, 255, 255, 0.14);
+}
+.encounter-screen .encounter-buttons .bp-recovery-card[data-bp-idle="true"] .bp-card-title { font-size: 0.9rem; }
+.encounter-screen .encounter-buttons .bp-recovery-card[data-bp-idle="true"] .bp-card-num { display: none !important; }
+
+/* The fold toggle reads as a control, not a label. */
+.encounter-screen .encounter-detail-toggle { border-radius: 4px; color: var(--accent-color); font-weight: 800; }
+.encounter-screen .encounter-detail-toggle[aria-expanded="true"] { background: rgba(156, 207, 214, 0.1); }
+
+/* ---------- stage feedback ---------- */
+.encounter-screen .bp-popup-stack {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0;
+  pointer-events: none;
+}
+.encounter-screen .bp-popup-stack .damage-number {
+  position: static;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 #000, 0 0 10px rgba(0, 0, 0, 0.9);
+}
+
+/* ---------- settlement ---------- */
+/* The panel let the pressure label and readout behind it bleed through (rgba .9 over text). */
+.encounter-screen .encounter-settlement { background: rgba(5, 7, 8, 0.97); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55); }
+.encounter-screen .bp-settlement-caption {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--mono-family);
+  font-size: 0.72rem;
+}
+.encounter-screen .encounter-settlement ul { font-weight: 800; }
+.encounter-screen .bp-settlement-timer { margin: 2px 0 0; height: 2px; animation-duration: 3.2s; opacity: 0.8; }
+:root[data-motion="reduced"] .encounter-screen .bp-settlement-timer { animation: none; opacity: 0.4; }
+
+/* ---------- desktop (≥1100px) ---------- */
+/* The near-square boss art ran 520px tall, which pushed the pressure gauge — the one number the fight is about — to
+   750–835px on a 1280×800 screen, under the fold. The art now yields to the viewport height. */
+@media (min-width: 1100px) {
+  .encounter-screen .battle-stage.encounter-stage img.encounter-threat { max-height: min(520px, 52vh); }
+}
+
+/* ---------- tablet & landscape phone (641–1099px) ---------- */
+/* The 200px stage cap only existed under 640px. From 641 to 1099px the stage grew to 491–637px and not one response
+   card was on the first screen (768×1024: first card at 979px; 844×390 landscape: 953px). Stage and responses now sit
+   side by side, and the threat art is capped to the viewport height. */
+@media (min-width: 641px) and (max-width: 1099px) {
+  .encounter-screen .encounter-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) !important; gap: 14px; align-items: start; }
+  .encounter-screen .battle-stage.encounter-stage { min-height: 0 !important; position: sticky; top: calc(var(--hud-height, 0px) + 8px); }
+  .encounter-screen .battle-stage.encounter-stage img.encounter-threat { max-height: min(46vh, 340px) !important; width: 100%; object-fit: cover; object-position: center 22%; }
+  .encounter-screen .encounter-actions { order: 0 !important; padding: 14px; }
+  .encounter-screen .encounter-header h1 { font-size: 2rem !important; }
+  .encounter-screen .survivor-panel .survivor-meter { display: none; }
+  .encounter-screen .survivor-panel { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+  .encounter-screen .survivor-vitals strong { font-size: 1.25rem; }
+}
+@media (min-width: 641px) and (max-width: 899px) {
+  .encounter-screen .encounter-buttons { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* Landscape phones: very little height, so the header gives way first. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .encounter-screen { padding-top: 8px; }
+  .encounter-screen .encounter-header h1 { font-size: 1.4rem !important; margin: 0; }
+  .encounter-screen .encounter-header .eyebrow { margin-bottom: 0; }
+  .encounter-screen .encounter-ambush-line,
+  .encounter-screen .encounter-hint,
+  .encounter-screen .encounter-boss-rule { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; }
+  .encounter-screen .battle-stage.encounter-stage img.encounter-threat { max-height: 52vh !important; }
+  .encounter-screen .encounter-readout { display: none; }
+}
+
+/* ---------- phones (≤640px) ---------- */
+@media (max-width: 640px) {
+  /* Header 184px → about 120: the alert chip joins the eyebrow row instead of taking its own 40px row. */
+  .encounter-screen .encounter-header .encounter-alert { position: absolute; top: -2px; right: 0; margin: 0; padding: 3px 8px; min-height: 0; font-size: 0.72rem; }
+  .encounter-screen .encounter-header .eyebrow { padding-right: 96px; margin-bottom: 2px; }
+  .encounter-screen .encounter-header h1 { font-size: 1.65rem !important; line-height: 1.2; margin: 0; }
+  .encounter-screen .encounter-ambush-line { margin: 4px 0 2px; font-size: 0.9rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .encounter-screen .encounter-hint { margin-top: 2px; font-size: 0.82rem; line-height: 1.5; -webkit-line-clamp: 1; }
+  .encounter-screen .encounter-boss-rule { margin-top: 4px; font-size: 0.8rem; line-height: 1.45; }
+  .encounter-screen { gap: 10px; }
+
+  /* The stage art keeps its 150px band, but frames the threat's head and shoulders instead of the middle of the image
+     (the CH01 boss showed only a torso). */
+  .encounter-screen .battle-stage.encounter-stage img.encounter-threat { object-position: center 18%; }
+  .encounter-screen[data-encounter-kind="boss"] .battle-stage.encounter-stage img.encounter-threat { object-position: center 8%; }
+  /* On a phone the stage is 171px tall and the stamp already spells out every change of the turn (「실패 · 거리 -4% ·
+     부상 +2 · 감염 +1」); the floating numbers only piled on top of it. While a stamp is up it carries the turn; the
+     column still shows on its own (숨 고르기 「기력 +15」 has no stamp). */
+  .encounter-screen .bp-popup-stack { top: 12px; right: 12px; }
+  .encounter-screen .bp-popup-stack .damage-number { font-size: 0.95rem; }
+  .encounter-screen .encounter-stamp ~ .bp-popup-stack { display: none; }
+  .encounter-screen .encounter-stamp { word-break: keep-all; overflow-wrap: anywhere; }
+
+  /* Exposure panel: one wrapped row instead of a labelled block. */
+  .encounter-screen .encounter-actions { padding: 10px 12px !important; }
+  .encounter-screen .survivor-panel { gap: 4px 10px !important; padding: 0 !important; }
+  .encounter-screen .survivor-panel > .panel-label { display: none; }
+  .encounter-screen .survivor-vitals { gap: 4px; }
+  .encounter-screen .survivor-vitals strong { font-size: 1.15rem !important; }
+  .encounter-screen .survivor-vitals span { font-size: 0.8rem; }
+  .encounter-screen .encounter-tags { gap: 4px; }
+  .encounter-screen .encounter-tags .status-chip { min-height: 24px; padding: 2px 7px; font-size: 0.74rem; }
+  .encounter-screen .encounter-buttons-head { margin-top: 2px; }
+
+  /* Folded cards: title + one key line. The number keys mean nothing on a touch screen. */
+  .encounter-screen .encounter-buttons { gap: 8px !important; }
+  .encounter-screen .encounter-buttons .encounter-action-card.bp-card,
+  .encounter-screen .encounter-buttons .encounter-action-card.bp-recovery-card { padding: 9px 12px; gap: 4px; }
+  .encounter-screen .encounter-buttons .bp-card-num { display: none !important; }
+  .encounter-screen .encounter-buttons .bp-card-key { font-size: 0.84rem; }
+  .encounter-screen .encounter-buttons .bp-card-tags .encounter-slip-tag { font-size: 0.66rem !important; }
+
+  /* The floating 설정·오디오 buttons sat on top of the last card; leave room to scroll it clear. */
+  .encounter-screen .encounter-log { padding-bottom: 56px; }
+}

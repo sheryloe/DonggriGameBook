@@ -694,6 +694,22 @@ export function stopEmergencyHum(): void {
   humPausedByLifecycle = false;
 }
 
+/** Gamer review 75: 「다시 듣기」 — restart the current (or given) looping track from the top, forgetting its resume point. */
+export async function restartStoryBgm(src: string, volume?: number): Promise<void> {
+  if (typeof window === "undefined") return;
+  const resolvedSrc = new URL(resolveLoopSrc(src), window.location.href).href;
+  bgmResumePositions.delete(resolvedSrc);
+  if (bgmElement && bgmElement.src === resolvedSrc) {
+    cancelBgmFade(bgmElement);
+    try { bgmElement.currentTime = 0; } catch { /* not seekable yet: the play() below starts from the top */ }
+    bgmElement.volume = currentBgmVolume();
+    if (bgmElement.paused || bgmElement.ended) await bgmElement.play().catch((error) => recordAudioFailure(error, src));
+    markAudioEvent("bgmStarts", resolvedSrc);
+    return;
+  }
+  await startStoryBgm(src, volume ?? bgmBaseVolume);
+}
+
 export function stopStoryBgm(): void {
   bgmStartGeneration += 1;
   humElement?.pause();
@@ -1090,6 +1106,49 @@ export function playEvidenceFound(): void {
     { at: 0, duration: 0.14, volume: 0.03, filter: "highpass", frequency: 2600, frequencyTo: 4200, q: 0.6 },
     { at: 0.06, duration: 0.1, volume: 0.02, filter: "highpass", frequency: 3000, frequencyTo: 5000, q: 0.6 },
   ]);
+}
+
+// Gamer review 76 (r128): the three combat judgements, a confirmed move on the map and a press on a locked place were
+// silent. All three are synthesised on the shared context — nothing new enters the media closure — and go through the
+// same sfx channel, so the mixer's SFX slider / mute applies.
+export function playCombatJudgement(tier: "success" | "partial" | "failure"): void {
+  if (tier === "success") {
+    // Clean hit: a rising two-note stamp with a bright click.
+    playSynthParts("judgement-success", [
+      { type: "triangle", from: 660, at: 0, duration: 0.08, volume: 0.02 },
+      { type: "triangle", from: 990, at: 0.07, duration: 0.16, volume: 0.022 },
+    ], [{ at: 0, duration: 0.05, volume: 0.02, filter: "highpass", frequency: 3200, q: 0.8 }]);
+    return;
+  }
+  if (tier === "partial") {
+    // Half-landed: one flat tone that neither rises nor falls, with a muffled thud behind it.
+    playSynthParts("judgement-partial", [
+      { type: "triangle", from: 440, to: 415, at: 0, duration: 0.14, volume: 0.018, lowpass: 1800 },
+      { type: "sine", from: 140, to: 110, at: 0.02, duration: 0.14, volume: 0.03 },
+    ], [{ at: 0.01, duration: 0.08, volume: 0.02, filter: "lowpass", frequency: 900, q: 0.8 }]);
+    return;
+  }
+  // Missed: a falling buzz and a low drop.
+  playSynthParts("judgement-failure", [
+    { type: "sawtooth", from: 330, to: 150, at: 0, duration: 0.2, volume: 0.016, lowpass: 1200 },
+    { type: "sine", from: 110, to: 55, at: 0.03, duration: 0.26, volume: 0.04 },
+  ], [{ at: 0, duration: 0.12, volume: 0.028, filter: "lowpass", frequency: 600, frequencyTo: 220, q: 0.9 }]);
+}
+
+export function playMapTravel(): void {
+  // A soft radar ping and a breath of static: the route is taken, the footsteps follow on arrival.
+  playSynthParts("map-travel", [
+    { type: "sine", from: 740, to: 700, at: 0, duration: 0.18, volume: 0.012 },
+    { type: "sine", from: 1110, at: 0.05, duration: 0.14, volume: 0.005 },
+  ], [{ at: 0.02, duration: 0.2, volume: 0.012, filter: "bandpass", frequency: 1400, frequencyTo: 700, q: 1.2 }]);
+}
+
+export function playMapLocked(): void {
+  // Dull and short: a damped low knock, no pitch movement, so it reads as "nothing here opens".
+  playSynthParts("map-locked", [
+    { type: "triangle", from: 150, at: 0, duration: 0.1, volume: 0.024, lowpass: 500 },
+    { type: "triangle", from: 150, at: 0.11, duration: 0.08, volume: 0.014, lowpass: 450 },
+  ], [{ at: 0, duration: 0.05, volume: 0.02, filter: "lowpass", frequency: 400, q: 0.7 }]);
 }
 
 export function playVoiceLine(src: string, volume = 0.86): HTMLAudioElement | null {

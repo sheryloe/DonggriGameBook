@@ -75,10 +75,16 @@
     {
       "chapter_id": "CH01",
       "runtime_art_keys": [
-        "npc_support_writer",
         "portrait_jung_noah"
       ],
       "src": "/generated/images/portrait_npc_jung_noah_ch01_support_v02.webp"
+    },
+    {
+      "chapter_id": "CH01",
+      "runtime_art_keys": [
+        "npc_support_writer"
+      ],
+      "src": "/generated/images/bg_ch01_writer_edit_bay_v01.webp"
     },
     {
       "chapter_id": "CH01",
@@ -134,14 +140,14 @@
       "runtime_art_keys": [
         "portrait_jung_noah"
       ],
-      "src": "/generated/images/portrait_npc_jung_noah_ch02_anchor_v02.webp"
+      "src": "/generated/images/bg_ch02_blackmarket_tent_v01.webp"
     },
     {
       "chapter_id": "CH02",
       "runtime_art_keys": [
         "portrait_seo_jinseo"
       ],
-      "src": "/generated/images/portrait_npc_seo_jinseo_ch02_support_v02.webp"
+      "src": "/generated/images/bg_ch02_pier_bargain_v01.webp"
     },
     {
       "chapter_id": "CH02",
@@ -197,14 +203,14 @@
       "runtime_art_keys": [
         "portrait_ahn_bogyeong"
       ],
-      "src": "/generated/images/portrait_npc_ahn_bogyeong_ch03_anchor_v02.webp"
+      "src": "/generated/images/bg_ch03_ration_landing_v01.webp"
     },
     {
       "chapter_id": "CH03",
       "runtime_art_keys": [
         "portrait_ryu_seon"
       ],
-      "src": "/generated/images/portrait_npc_ryu_seon_ch03_support_v02.webp"
+      "src": "/generated/images/bg_ch03_upper_lounge_v01.webp"
     },
     {
       "chapter_id": "CH03",
@@ -260,7 +266,7 @@
       "runtime_art_keys": [
         "portrait_han_somyeong"
       ],
-      "src": "/generated/images/portrait_npc_han_somyeong_ch04_anchor_v02.webp"
+      "src": "/generated/images/bg_ch04_lobby_sorting_desk_v01.webp"
     },
     {
       "chapter_id": "CH04",
@@ -330,7 +336,7 @@
       "runtime_art_keys": [
         "portrait_kim_ara"
       ],
-      "src": "/generated/images/portrait_npc_kim_ara_ch05_anchor_v02.webp"
+      "src": "/generated/images/bg_ch05_isolation_door_v01.webp"
     },
     {
       "chapter_id": "CH05",

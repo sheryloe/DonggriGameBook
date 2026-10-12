@@ -88,6 +88,13 @@ export function routeAxisLabel(key: string): string | null {
   return ROUTE_AXIS_LABELS[key] ?? null;
 }
 
+/** One route shift as a player reads it. 「진실 경로 → 진실」 repeated itself; when the value names the axis, say 「진실 쪽으로」. */
+export function routeShiftText(key: string, after: unknown): string {
+  const axis = routeAxisLabel(key) ?? "경로";
+  const value = routeValueLabel(after);
+  return axis.includes(value) ? `${value} 쪽으로` : `${axis} → ${value}`;
+}
+
 export function routeValueLabel(value: unknown): string {
   if (value == null || value === "") return "미정";
   return ROUTE_VALUE_LABELS[String(value)] ?? "변경됨";

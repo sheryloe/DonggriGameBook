@@ -33,9 +33,31 @@ const CH_TEASER: Record<string, string> = {
   CH05: "/generated/images/teaser_ch05_entry.webp",
 };
 
+// Gamer review 67 (2026-10-11): on a phone the briefing ran 1,650–2,023px; the deadline and loss-condition lines fold
+// behind one summary below 721px and stay open on wider screens.
+const BRIEFING_FOLD_QUERY = "(max-width: 720px)";
+
+function useBriefingConditionsFolded(): boolean {
+  const [folded, setFolded] = React.useState(() => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(BRIEFING_FOLD_QUERY).matches);
+  React.useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const media = window.matchMedia(BRIEFING_FOLD_QUERY);
+    const refresh = () => setFolded(media.matches);
+    refresh();
+    media.addEventListener?.("change", refresh);
+    return () => media.removeEventListener?.("change", refresh);
+  }, []);
+  return folded;
+}
+
 export const BriefingScreen: React.FC = () => {
   const { currentChapterId, stats } = useGameStore();
   const [isEntering, setIsEntering] = React.useState(false);
+  const foldedByWidth = useBriefingConditionsFolded();
+  // A user's own toggle overrides the width default until the width class changes again.
+  const [conditionsToggled, setConditionsToggled] = React.useState<boolean | null>(null);
+  React.useEffect(() => { setConditionsToggled(null); }, [foldedByWidth]);
+  const conditionsOpen = conditionsToggled ?? !foldedByWidth;
   const chapter = contentLoader.getChapter(currentChapterId ?? "");
   const briefingChapterId = chapter?.chapter_id ?? null;
   // The briefing has its own track; it used to start only on 「작전 지역 진입」 and was replaced 180 ms later, unheard.
@@ -116,6 +138,11 @@ export const BriefingScreen: React.FC = () => {
                 <li key={objective.objective_id}>{objective.text}</li>
               ))}
             </ul>
+            <details className="briefing-conditions-fold" data-briefing-conditions-fold={conditionsOpen ? "open" : "closed"} open={conditionsOpen}>
+              <summary aria-expanded={conditionsOpen} onClick={(event) => { event.preventDefault(); setConditionsToggled(!conditionsOpen); }}>
+                <span>{conditionsOpen ? "기한·끊김 조건 접기" : "기한·끊김 조건 보기"}</span>
+                <span className="briefing-conditions-fold__meta">{chapterDeadlines.length > 0 ? `기한 ${chapterDeadlines.length}건 · ` : ""}부상 {currentInjury}% · 감염 {currentInfection}%</span>
+              </summary>
             {chapterDeadlines.length > 0 ? (
               <p className="briefing-deadline-note" data-briefing-deadlines={chapterDeadlines.length} style={{ marginTop: "12px", color: "var(--gold-color)", fontSize: "0.9rem", lineHeight: 1.6 }}>
                 {/* Panels review 11: the deadline's own label differed from the quest title the journal and the deadline screen use
@@ -131,6 +158,7 @@ export const BriefingScreen: React.FC = () => {
               기록이 끊기는 조건: 부상 누적 {maxInjury}%(현재 {currentInjury}%) 또는 감염 위험 {maxInfection}%(현재 {currentInfection}%)
               {chapterDeadlines.length > 0 ? " · 기한을 넘기면 그 의뢰는 실패로 닫힌다" : ""}.
             </p>
+            </details>
           </div>
 
           {/* Gamer review 67: 「권장 등급」 compared against a level the game never shows, and 「행동 가능치」 was the map's
@@ -141,10 +169,10 @@ export const BriefingScreen: React.FC = () => {
               <dd style={{ fontFamily: "var(--heading-font)", fontWeight: 900 }}>{chapter.estimated_first_run_minutes}분</dd>
             </div>
             <div className="tactical-frame" style={{ border: "none", background: "rgba(255,255,255,0.03)" }}>
-              <dt className="eyebrow">지도 장소</dt>
+              <dt className="eyebrow">작전 구역</dt>
               <dd style={{ fontFamily: "var(--heading-font)", fontWeight: 900 }}>{chapter.nodes.length}곳</dd>
             </div>
-            <div className="tactical-frame" style={{ border: "none", background: "rgba(255,255,255,0.03)" }} title="이미 뒤진 수색 구역을 이 장에서 다시 뒤질 수 있는 횟수">
+            <div className="tactical-frame" style={{ border: "none", background: "rgba(255,255,255,0.03)" }} title="수색을 마친 구역을 다시 탐색할 수 있는 횟수">
               <dt className="eyebrow">추가 탐색</dt>
               <dd style={{ fontFamily: "var(--heading-font)", fontWeight: 900 }}>{chapter.field_action_budget}회</dd>
             </div>

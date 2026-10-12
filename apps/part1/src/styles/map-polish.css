@@ -1,0 +1,203 @@
+/* UI polish 2026-10-03 — chapter map (gamer review 41/42/43/44/45/47/49/50/64).
+   Owned by the map lane; imported from ChapterMapScreen.tsx. Overrides index.css with more specific selectors. */
+
+/* ---- 41: the type pill (전투/탐색/기록/은신처) sits on the thumbnail's corner instead of taking its own 26px row,
+   so every card is shorter and the map packs tighter. On a dark backing it reads on any card colour. ---- */
+.map-canvas .map-node .map-node-thumb + .map-node-icon {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  height: 18px;
+  margin: 0;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: rgba(5, 7, 8, 0.82);
+  font-size: 0.64rem;
+  line-height: 18px;
+  z-index: 1;
+}
+.map-canvas .map-node.safehouse .map-node-thumb + .map-node-icon::before { color: var(--accent-color); }
+
+/* ---- 41: the current card is teal; its red/gold notes were pink-on-teal ---- */
+.map-canvas .map-node.current small,
+.map-canvas .map-node.current .map-node-key[data-map-node-key],
+.map-canvas .map-node.current .map-node-research,
+.map-canvas .map-node.current .map-node-key-why,
+.map-canvas .map-node.current .map-node-deadline-place,
+.map-canvas .map-node.current .map-node-deadline-place.is-urgent { color: #08262a; border-top-color: rgba(8, 38, 42, 0.35); }
+.map-canvas .map-node.current .map-node-key[data-map-node-key="locked"] { color: #6b1410; }
+
+/* ---- 30 (2026-10-11): what an extra search can still turn up, under 「재수색 가능」 ---- */
+.map-canvas .map-node .map-node-research-preview { display: block; margin-top: 2px; color: var(--text-muted); font-size: 0.68rem; line-height: 1.35; word-break: keep-all; }
+.map-canvas .map-node.current .map-node-research-preview { color: rgba(8, 38, 42, 0.8); }
+
+/* ---- 43: move cost as chips, hours first ---- */
+.map-canvas .map-node .map-node-cost { margin-top: 6px; }
+.map-cost-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.map-cost-chip {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.map-cost-chip--time { background: rgba(156, 207, 214, 0.2); color: var(--text-main); font-size: 0.76rem; font-weight: 800; }
+.map-cost-chip--infection { color: #ffb0a8; }
+
+/* ---- 44/45: deadlines — on the node that settles them, per move, and as a list beside the map ---- */
+.map-canvas .map-node .map-node-deadline-place {
+  display: block;
+  margin-top: 4px;
+  padding: 2px 4px;
+  border-top: 1px dashed rgba(219, 176, 92, 0.45);
+  color: var(--gold-color);
+  font-weight: 800;
+}
+.map-canvas .map-node .map-node-deadline-place.is-urgent { color: #ffb0a8; border-top-color: rgba(227, 75, 75, 0.55); }
+.map-canvas .map-node .map-node-deadline-warning[data-map-node-deadline="soon"] { color: var(--text-muted); font-weight: 700; }
+.map-screen .map-meta .map-deadline-row {
+  display: grid;
+  gap: 2px;
+  padding: 7px 10px;
+  background: rgba(219, 176, 92, 0.1);
+  color: var(--gold-color);
+  white-space: normal;
+  line-height: 1.4;
+}
+.map-screen .map-meta .map-deadline-row.is-urgent { background: rgba(227, 75, 75, 0.14); color: #ffb0a8; }
+.map-deadline-row .map-deadline-row-meta { color: var(--text-main); font-weight: 600; font-size: 0.74rem; }
+.map-deadline-row .map-deadline-row-meta strong { font-weight: 900; }
+.map-primary-action-chips .map-primary-deadline-calm { border-color: rgba(219, 176, 92, 0.45); color: var(--gold-color); background: rgba(219, 176, 92, 0.1); }
+
+/* ---- 50: why a key event is shut, in two lines instead of one run-on ---- */
+.map-screen .map-meta .map-locked-key-row { display: grid; gap: 2px; padding: 7px 10px; line-height: 1.4; }
+.map-locked-key-row .map-locked-key-why { color: var(--text-main); font-weight: 600; font-size: 0.74rem; }
+.map-canvas .map-node .map-node-key-why {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.map-canvas .map-node:disabled .map-node-need { color: #ffcfc9; }
+/* r124 review 50: a node whose key event is shut but whose other scenes open reads as open (teal), not locked (red). */
+.map-canvas .map-node .map-node-key[data-map-node-key="partial"] { color: var(--accent-color); }
+.map-canvas .map-node.current .map-node-key[data-map-node-key="partial"] { color: #08262a; }
+/* r124 review 42: 「현재 위치 열기」 with nothing to open here is shown switched off and says so. */
+.map-screen .map-board-tools > button[data-map-open-current-state="empty"]:disabled {
+  opacity: 1;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+/* ---- 42/43/64: the next move's cost line was hidden on phones (index.css lane hides the last small ≤720px) ---- */
+@media (max-width: 720px) {
+  .map-primary-action small.map-primary-action-detail:last-of-type { display: block; }
+}
+.map-primary-action .map-primary-action-detail { color: var(--text-main); opacity: 0.86; }
+
+/* ---- 41/49: the wide (desktop) map sits on the painting's own 16:9 frame ---- */
+.map-canvas[data-map-layout="wide"] .map-canvas-raster { object-position: center top; }
+.map-canvas[data-map-layout="wide"] .map-canvas-grid {
+  background-image:
+    linear-gradient(to bottom, rgba(5, 7, 8, 0.18), transparent 16%, transparent 84%, rgba(5, 7, 8, 0.42)),
+    radial-gradient(circle at center, transparent 46%, rgba(5, 7, 8, 0.3) 100%),
+    radial-gradient(rgba(156, 207, 214, 0.05) 1px, transparent 1px);
+  background-size: auto, auto, 40px 40px;
+}
+.map-canvas .map-node { backdrop-filter: blur(2px); }
+.map-canvas .map-lines line { stroke-linecap: round; }
+
+/* Desktop: the place card stays beside the map while the page scrolls. */
+@media (min-width: 1200px) {
+  .map-screen .map-layout { align-items: start; }
+  .map-screen .map-info {
+    position: sticky;
+    top: calc(var(--hud-height) + 12px);
+    max-height: calc(100dvh - var(--hud-height) - 24px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+/* ---- 44: the next move's deadline effect on its own line ---- */
+.map-primary-action .map-primary-action-deadline-note { display: block; margin-top: 2px; color: var(--gold-color); font-weight: 700; }
+.map-primary-action .map-primary-action-deadline-note.is-tight { color: #ffb0a8; }
+
+/* ---- 41: desktop board heading — the three map buttons stand beside the summary instead of under it, so the
+   heading is ~40px shorter and more of the map fits the first screen ---- */
+@media (min-width: 1200px) {
+  .map-screen .map-board-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 188px;
+    column-gap: 10px;
+    align-items: stretch;
+  }
+  .map-screen .map-board-heading > h2,
+  .map-screen .map-board-heading > p,
+  .map-screen .map-board-heading > .map-action-notice { grid-column: 1 / -1; }
+  .map-screen .map-board-heading > .map-primary-action { grid-column: 1; margin-top: 10px; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .map-screen .map-board-heading > .map-primary-action .map-primary-action-chips { justify-content: flex-start; }
+  .map-screen .map-board-heading > .map-board-tools {
+    grid-column: 2;
+    grid-row: 3;
+    display: grid;
+    grid-auto-rows: minmax(38px, auto);
+    align-content: start;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .map-screen .map-board-heading > .map-board-tools > button { flex: none; width: 100%; min-height: 38px; padding: 6px 10px; }
+  .map-screen .map-board-heading > .map-action-notice { grid-row: 4; }
+}
+
+/* ---- 42/64: phone-only bar that carries 「다음 행동」 while the summary is scrolled away ---- */
+.map-mobile-next { display: none; }
+@media (max-width: 720px) {
+  .map-screen { padding-bottom: 84px; }
+  .map-mobile-next {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 850;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 8px 7px 12px;
+    background: rgba(5, 7, 8, 0.94);
+    border: 1px solid rgba(156, 207, 214, 0.42);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    transform: translateY(0);
+    opacity: 1;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+  .map-mobile-next[data-map-mobile-next="hidden"] { transform: translateY(130%); opacity: 0; pointer-events: none; }
+  .map-mobile-next-summary {
+    min-width: 0;
+    min-height: 44px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--text-main);
+    text-align: left;
+    cursor: pointer;
+  }
+  .map-mobile-next-summary .eyebrow { display: block; margin: 0; font-size: 0.7rem; }
+  .map-mobile-next-summary strong { display: block; font-size: 0.86rem; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .map-mobile-next-summary small { display: block; color: var(--text-muted); font-size: 0.72rem; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .map-mobile-next .map-mobile-next-locate { min-height: 44px; min-width: 0; width: auto; padding: 6px 12px; font-size: 0.76rem; white-space: nowrap; }
+  .map-canvas .map-node .map-node-key-why { -webkit-line-clamp: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .map-mobile-next { transition: none; } }
+.map-canvas .map-node .map-node-deadline-place strong { display: block; font-weight: 900; }

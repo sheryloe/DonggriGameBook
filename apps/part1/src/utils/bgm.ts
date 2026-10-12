@@ -1,4 +1,4 @@
-import { startStoryBgm } from "./audio";
+import { restartStoryBgm, startStoryBgm } from "./audio";
 
 export type Part1BgmScreen =
   | "prologue"
@@ -294,6 +294,20 @@ export async function startPart1Bgm(input: Part1BgmCueInput): Promise<void> {
     };
   }
   await startStoryBgm(resolved.src, resolved.volume);
+}
+
+/** Gamer review 75: the ending screen's 「다시 듣기」 — the coda track for this audioSlot, restarted from the top. */
+export function part1EndingCodaTrack(audioSlot: string | null | undefined): Part1BgmCue | null {
+  if (!audioSlot || !(audioSlot in PART1_ENDING_CODA_TRACKS)) return null;
+  const trackId = audioSlot as Part1EndingCodaTrackId;
+  return { trackId, reason: `ending-coda:${trackId}`, ...PART1_ENDING_CODA_TRACKS[trackId] };
+}
+
+export async function replayPart1EndingCoda(audioSlot: string | null | undefined): Promise<boolean> {
+  const track = part1EndingCodaTrack(audioSlot);
+  if (!track) return false;
+  await restartStoryBgm(track.src, track.volume);
+  return true;
 }
 
 export function part1BgmManifest(): Part1BgmCue[] {

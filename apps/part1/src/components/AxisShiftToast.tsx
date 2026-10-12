@@ -1,11 +1,70 @@
 import React, { useEffect, useState } from "react";
 import { useGameStore } from "../store/gameStore";
-import { routeAxisLabel, routeValueLabel } from "../utils/koreanLabels";
+import { contentLoader } from "../loaders/contentLoader";
+import { routeAxisLabel, routeShiftText, routeValueLabel, withSubjectParticle } from "../utils/koreanLabels";
+
+type RouteMutation = { key: string; before: unknown; after: unknown };
+
+// r125 review 27 (2026-10-03): 「경로가 기울었다 · 구조 쪽으로」 named the shift but not what it changes. The route axes are
+// read only by the five Part 1 endings (CH05 `ending_matrix`), so the second line says how many endings this shift moved
+// toward or away from. The matrix is used only once it is already loaded (it is, from the first chapter result on);
+// before that the line says where the shift goes without counting — no chapter chunk is fetched for a toast.
+// Counts as they are said: 「결말 한 곳」, not 「결말 1곳」.
+const SPOKEN_COUNT = ["", "한", "두", "세", "네", "다섯"];
+function placeCount(count: number): string {
+  return `${SPOKEN_COUNT[count] ?? String(count)} 곳`;
+}
+
+export function routeShiftEndingNote(mutations: readonly RouteMutation[]): string {
+  const matrix = contentLoader.getChapter("CH05")?.ending_matrix ?? null;
+  if (!matrix || matrix.length === 0) return "이 기울기는 장마다 쌓여, 다섯 결말 가운데 어디에 닿을지를 정한다.";
+  const closer = new Set<string>();
+  const farther = new Set<string>();
+  // r126 review (2026-10-03): CH04 「거래 경로 → 정식 거래」 said 「이 값은 결말 조건에 바로 걸리지 않는다. 다른 경로가 결말을
+  // 정한다」 while the ending screen lists 「거래 경로 → 위조」 as a condition — it read as if the whole axis did not matter.
+  // When the new value is not a condition but another value on the same axis is, the note says the choice moved the axis
+  // away from the ending that needs that value.
+  const aside: Array<{ key: string; endings: Set<string>; values: Set<string> }> = [];
+  for (const mutation of mutations) {
+    const elsewhere = { key: mutation.key, endings: new Set<string>(), values: new Set<string>() };
+    let touched = false;
+    for (const rule of matrix) {
+      for (const condition of rule.conditions ?? []) {
+        const match = /^(route\.[a-z_]+)=([a-z_]+)$/u.exec(String(condition));
+        if (!match || match[1] !== mutation.key) continue;
+        if (match[2] === mutation.after) { closer.add(rule.ending_id); touched = true; }
+        else if (mutation.before != null && match[2] === mutation.before) { farther.add(rule.ending_id); touched = true; }
+        else { elsewhere.endings.add(rule.ending_id); elsewhere.values.add(match[2]); }
+      }
+    }
+    if (!touched && elsewhere.endings.size) aside.push(elsewhere);
+  }
+  for (const id of closer) farther.delete(id);
+  const asideLines = aside.map((entry) => {
+    const labels = [...entry.values].map((value) => routeValueLabel(value));
+    const values = labels.map((label) => `「${label}」`).join(" 또는 ");
+    const lastHasBatchim = withSubjectParticle(labels[labels.length - 1] ?? "").endsWith("이");
+    return `${withSubjectParticle(routeAxisLabel(entry.key) ?? "이 경로")} ${values}${lastHasBatchim ? "이어야" : "여야"} 하는 결말 ${placeCount(entry.endings.size)}에서 이번 선택이 비켜 갔다.`;
+  });
+  const main = closer.size && farther.size ? `결말 ${placeCount(closer.size)}에 한 걸음 가까워지고, ${placeCount(farther.size)}에서 멀어졌다.`
+    : closer.size ? `결말 ${placeCount(closer.size)}에 한 걸음 가까워졌다.`
+    : farther.size ? `결말 ${placeCount(farther.size)}에서 한 걸음 멀어졌다.`
+    : null;
+  if (main || asideLines.length) return [main, ...asideLines].filter(Boolean).join(" ");
+  return "이 값은 다섯 결말의 조건에 쓰이지 않는다. 다른 경로가 결말을 정한다.";
+}
+
+export function routeShiftMutations(axisMutations: ReadonlyArray<{ kind: string; key: string; before: unknown; after: unknown }>): RouteMutation[] {
+  return axisMutations
+    .filter((mutation) => mutation.kind === "route" && routeAxisLabel(mutation.key) && mutation.before !== mutation.after && typeof mutation.after === "string")
+    .slice(0, 2)
+    .map((mutation) => ({ key: mutation.key, before: mutation.before, after: mutation.after }));
+}
 
 // Gamer review 27: a route axis change used to be visible only inside the folded receipt. Say it once, briefly, when it happens.
 export const AxisShiftToast: React.FC = () => {
   const receipt = useGameStore((state) => state.lastChoiceReceipt);
-  const [message, setMessage] = useState<{ key: number; text: string } | null>(null);
+  const [message, setMessage] = useState<{ key: number; text: string; note: string } | null>(null);
   // The receipt restored from a save is the previous session's choice; announcing it again after 「작전 계속」 made an
   // old route shift look new. Only receipts committed after this mount are announced.
   const mountedSequenceRef = React.useRef(receipt?.sequence ?? null);
@@ -15,20 +74,20 @@ export const AxisShiftToast: React.FC = () => {
 
   useEffect(() => {
     if (!receipt || receipt.sequence === mountedSequenceRef.current) return;
-    const shifts = receipt.axisMutations
-      .filter((mutation) => mutation.kind === "route" && routeAxisLabel(mutation.key) && mutation.before !== mutation.after && typeof mutation.after === "string")
-      .map((mutation) => `${routeAxisLabel(mutation.key)} → ${routeValueLabel(mutation.after)}`);
-    if (!shifts.length) return;
-    setMessage({ key: receipt.sequence, text: shifts.slice(0, 2).join(" · ") });
+    const mutations = routeShiftMutations(receipt.axisMutations);
+    if (!mutations.length) return;
+    setMessage({ key: receipt.sequence, text: mutations.map((mutation) => routeShiftText(mutation.key, mutation.after)).join(" · "), note: routeShiftEndingNote(mutations) });
     if (hideTimerRef.current !== null) window.clearTimeout(hideTimerRef.current);
-    hideTimerRef.current = window.setTimeout(() => { hideTimerRef.current = null; setMessage(null); }, 2600);
+    // Two lines now: 4.2 s to read them (was 2.6 s for one).
+    hideTimerRef.current = window.setTimeout(() => { hideTimerRef.current = null; setMessage(null); }, 4200);
   }, [receipt?.sequence]);
 
   if (!message) return null;
   return (
-    <div key={message.key} className="axis-shift-toast tactical-frame" role="status" aria-live="polite" data-part1-axis-shift="true">
+    <div key={message.key} className="axis-shift-toast tactical-frame" role="status" aria-live="polite" data-part1-axis-shift="true" data-axis-shift-note="true">
       <span className="eyebrow">경로가 기울었다</span>
       <strong>{message.text}</strong>
+      <small className="axis-shift-toast__note">{message.note}</small>
     </div>
   );
 };

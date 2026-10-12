@@ -1,0 +1,258 @@
+/* Ending screen, safehouse, floating settings/audio dock and full-bleed screen backdrops — 2026-10-03.
+   Gamer review rows 16/17/46/51/62/75/88/95/96. Owned by the ending/safehouse lane; overrides index.css with more
+   specific selectors only (index.css is not edited). */
+
+/* ---------- ending: payoff first ---------- */
+
+/* Each ending keeps its own accent so five endings do not read as one screen with a different title (row 17). */
+.result-screen--ending { --ending-accent: var(--gold-color); }
+.result-screen--ending[data-ending-id="P1_END_MIRROR_WITNESS"] { --ending-accent: #f0c46a; }
+.result-screen--ending[data-ending-id="P1_END_SIGNAL_KEEPERS"] { --ending-accent: #9cd6dc; }
+.result-screen--ending[data-ending-id="P1_END_SMUGGLER_TIDE"] { --ending-accent: #d9a46f; }
+.result-screen--ending[data-ending-id="P1_END_CONTROLLED_PASSAGE"] { --ending-accent: #c8ccd2; }
+.result-screen--ending[data-ending-id="P1_END_ASHEN_ESCAPE"] { --ending-accent: #d98a7a; }
+
+.result-screen--ending .result-intro { margin-bottom: 20px !important; }
+/* Every screen's first heading takes programmatic focus on arrival (App ScreenContent: tabindex -1, not a control) so screen
+   readers start there; its 2px focus ring boxed the title on every screen and cut through the 「작전 정산 / 제5장」 line
+   above the ending title on phones. Controls keep their focus rings. */
+.screen-content-host :is(h1, h2, h3, h4, h5, h6)[tabindex="-1"]:focus { outline: none; }
+.result-record-fold__title { word-break: keep-all; }
+.result-screen--ending .result-intro h1 { color: var(--ending-accent) !important; text-wrap: balance; }
+/* The one-line summary under the title was an unstyled h2 (≈2rem, four lines on a phone). */
+.result-screen--ending .result-intro h2 {
+  margin: 10px auto 0 !important;
+  max-width: 36em;
+  font-size: clamp(1rem, 3.6vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--text-main);
+  opacity: 0.88 !important;
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+
+/* The coda (cut + named reaction + beats) is the first panel; give the cut more of the column. */
+.result-screen--ending [data-testid="part1-ending-coda"] { border-color: color-mix(in srgb, var(--ending-accent) 40%, transparent) !important; }
+.result-screen--ending .ending-coda-frame { max-height: 520px; }
+.result-screen--ending [data-testid="part1-ending-named-reaction"] { color: var(--ending-accent) !important; font-size: 1.02rem; line-height: 1.7; word-break: keep-all; }
+.result-screen--ending [data-testid="part1-ending-closing-scene"] p { word-break: keep-all; }
+
+/* What to do next, right under the closing scene. */
+.result-screen--ending .ending-next {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  border: 1px solid color-mix(in srgb, var(--ending-accent) 45%, transparent);
+  background: rgba(0, 0, 0, 0.5);
+}
+.result-screen--ending .ending-next p { margin: 0; line-height: 1.6; word-break: keep-all; }
+.result-screen--ending .ending-next__goal { color: var(--text-main); font-size: 0.95rem; }
+.result-screen--ending .ending-next__goal b { color: var(--ending-accent); }
+.result-screen--ending .ending-next__goal[data-complete="false"] b { color: #ffb0a8; }
+.result-screen--ending .ending-next__copy,
+.result-screen--ending .ending-next__replay { color: var(--text-muted); font-size: 0.88rem; }
+.result-screen--ending .ending-next .result-readiness-missing { margin: 0; }
+.result-screen--ending .ending-next .result-cta-row { margin-top: 4px; }
+.result-screen--ending .ending-next [data-part1-final-record-saved] { margin-top: 0 !important; }
+.result-screen--ending .ending-next .resume-abandon-confirm { margin: 0; }
+
+/* Snapshots: three short cards, compact. */
+.result-screen--ending [data-testid="part1-ending-result-snapshots"] { margin-top: 0 !important; }
+.result-screen--ending [data-testid="part1-ending-result-snapshots"] article p { font-size: 0.9rem; line-height: 1.6; word-break: keep-all; }
+
+/* Gallery: the ending just reached is marked; unseen rows are one line each. */
+.result-screen--ending .ending-gallery-list li[data-ending-current="true"] { border-color: var(--ending-accent); background: color-mix(in srgb, var(--ending-accent) 10%, transparent); }
+.result-screen--ending .ending-gallery-list li[data-ending-current="true"] strong::after { content: " · 이번 결말"; color: var(--text-muted); font-weight: 400; font-size: 0.8rem; }
+@media (max-width: 720px) {
+  .result-screen--ending .ending-gallery-list { gap: 6px; }
+  .result-screen--ending .ending-gallery-list li { padding: 8px 10px; font-size: 0.82rem; gap: 2px; }
+  .result-screen--ending .ending-gallery-list li[data-ending-seen="false"] { grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
+  .result-screen--ending .ending-gallery-list li[data-ending-seen="false"] span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+/* Retrospective compass folded behind one line (row 95). */
+.result-screen--ending .ending-compass--folded { padding: 0 !important; background: none !important; border: 0 !important; margin-top: 16px; }
+.result-screen--ending .ending-compass-fold { margin: 0; }
+.result-screen--ending .ending-compass-fold__body { padding: 4px 14px 14px; border-top: 1px solid rgba(156, 207, 214, 0.14); }
+
+/* Ending folds sit in one stack with even spacing. */
+.result-screen--ending .result-layout > .result-record-fold,
+.result-screen--ending .result-layout > [data-testid="part1-replay-discovery-archive"] { margin-top: 12px !important; }
+.result-screen--ending .result-record-fold > .result-stats { margin: 0; padding: 12px 14px; }
+.result-screen--ending .result-record-fold > .objective-panel { margin: 0 !important; border: 0 !important; border-top: 1px solid rgba(156, 207, 214, 0.14) !important; }
+.result-screen--ending [data-testid="part1-decision-receipt"],
+.result-screen--ending [data-testid="part1-ending-state-receipt"],
+.result-screen--ending .result-layout > details.result-audit-detail { margin-top: 12px !important; padding: 4px 14px !important; }
+.result-screen--ending [data-testid="part1-decision-receipt"] .result-audit-detail > summary,
+.result-screen--ending [data-testid="part1-ending-state-receipt"] .result-audit-detail > summary,
+.result-screen--ending .result-layout > details.result-audit-detail > summary { min-height: 44px; display: flex; align-items: center; }
+
+/* Phones: the ending column used the full 48px inline padding of the desktop panel (a 230px text column at 375px). */
+@media (max-width: 720px) {
+  .result-screen--ending .result-layout { padding: 20px 14px 28px !important; }
+  .result-screen--ending .result-layout > .objective-panel,
+  .result-screen--ending .result-layout > section.objective-panel { padding: 14px; }
+  .result-screen--ending .ending-coda-frame { margin-bottom: 12px; }
+  .result-screen--ending .result-cta-row { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* ---------- safehouse ---------- */
+
+/* Rows 46/82: the room art behind the rest screen (inline image + dark scrim, like every other screen). */
+.safehouse-screen { background-color: var(--bg-dark, #050708); background-size: cover; background-position: center; background-repeat: no-repeat; }
+/* The art shows through the top of the panel (title, place description) and fades to the opaque card area. */
+.safehouse-screen.has-backdrop .safehouse-layout {
+  background: linear-gradient(180deg, rgba(5, 7, 8, 0.32) 0, rgba(5, 7, 8, 0.8) 240px, rgba(5, 7, 8, 0.9) 100%) !important;
+}
+.safehouse-screen .safehouse-layout > header p { word-break: keep-all; }
+
+/* Row 51: on phones the panel kept 40px inline padding inside the 20px screen gutter — a 255px column at 375px. The four
+   status tiles repeat the HUD, so they shrink to one row of four. */
+@media (max-width: 720px) {
+  .safehouse-screen { padding-left: 12px; padding-right: 12px; }
+  .safehouse-screen .safehouse-layout { padding: 20px 14px 24px !important; }
+  .safehouse-screen .safehouse-layout .result-stats { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; margin-top: 16px !important; }
+  .safehouse-screen .safehouse-layout .result-stats .tactical-frame { padding: 8px 6px !important; text-align: center; }
+  .safehouse-screen .safehouse-layout .result-stats .eyebrow { font-size: 0.66rem; letter-spacing: 0; white-space: nowrap; }
+  .safehouse-screen .safehouse-layout .result-stats strong { font-size: 1rem; }
+  .safehouse-screen .safehouse-layout .choice-list { margin-top: 16px !important; gap: 10px; }
+  .safehouse-screen .safehouse-layout .choice-list .choice-card { padding: 12px 14px; }
+  /* Exit and the node's events are one full-width column of equal buttons. */
+  .safehouse-screen .safehouse-layout > div:has(> .secondary-action) { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 10px !important; }
+  .safehouse-screen .safehouse-layout > div:has(> .secondary-action) > button { width: 100%; min-height: 48px; }
+}
+@media (min-width: 721px) {
+  .safehouse-screen .safehouse-layout .result-stats { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+
+/* ---------- floating 설정·오디오 dock and the autosave toast (rows 62/92) ---------- */
+
+/* The two buttons sit in the HUD's button row (rendered there through a portal, components/hudDock.ts), so they never
+   float over text; the open panel drops down under the HUD. The fixed bottom dock is only a fallback. */
+.hud-dock-slot { display: flex; position: relative; flex: 0 0 auto; align-items: center; }
+.hud-dock-slot:empty { display: none; }
+.hud-dock-slot .audio-mixer-toggles { display: flex; gap: 6px; }
+.hud-dock-slot .audio-mixer-toggle { min-width: 48px; min-height: 44px !important; padding: 0 8px; font-size: 0.74rem; }
+.audio-mixer-shell[data-docked] .audio-mixer-panel { max-height: calc(100dvh - 72px); overflow-y: auto; }
+.audio-mixer-shell[data-docked="hud"] {
+  top: calc(var(--hud-height, 116px) + 6px);
+  bottom: auto;
+  right: max(8px, env(safe-area-inset-right, 0px));
+  left: auto;
+  justify-items: end;
+  transform: none !important;
+  opacity: 1 !important;
+}
+.audio-mixer-shell[data-docked="hud"]:not(:has(.audio-mixer-panel)) { display: none; }
+
+/* Screens without a HUD (briefing, battle, result, failure): the scene-sense row at the top carries the two buttons. */
+.screen-dock-row { display: contents; }
+.screen-dock-slot { display: none; }
+.screen-dock-row:has(> .screen-dock-slot:not(:empty)) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(920px, calc(100vw - 20px));
+  margin: 8px auto 6px;
+}
+.screen-dock-row:has(> .screen-dock-slot:not(:empty)) > .part1-atmosphere-readout { flex: 1 1 auto; min-width: 0; width: auto; margin: 0; }
+.screen-dock-row:has(> .screen-dock-slot:not(:empty)) > .part1-atmosphere-readout strong { overflow: hidden; text-overflow: ellipsis; }
+.screen-dock-row > .screen-dock-slot:not(:empty) { display: flex; position: relative; flex: 0 0 auto; margin-left: auto; align-items: center; }
+/* The map orders its own column (map first, scene row after); a row that carries the buttons stays on top. */
+.part1-app[data-screen-id="CHAPTER_MAP"] .screen-dock-row:has(> .screen-dock-slot:not(:empty)) { order: -4; }
+.screen-dock-slot .audio-mixer-toggles { display: flex; gap: 6px; }
+.screen-dock-slot .audio-mixer-toggle { min-width: 48px; min-height: 44px !important; padding: 0 8px; font-size: 0.74rem; }
+.audio-mixer-shell[data-docked="screen"] {
+  top: 64px;
+  bottom: auto;
+  right: max(8px, env(safe-area-inset-right, 0px));
+  left: auto;
+  justify-items: end;
+  transform: none !important;
+  opacity: 1 !important;
+}
+.audio-mixer-shell[data-docked="screen"]:not(:has(.audio-mixer-panel)) { display: none; }
+/* Tablet screens with a HUD dock in the scene row; the open panel then drops below the sticky HUD, not under it. */
+.part1-app:has(.hud-container) .audio-mixer-shell[data-docked="screen"] { top: calc(var(--hud-height, 80px) + 12px); }
+.part1-app:has(.hud-container) .audio-mixer-shell[data-docked="screen"] .audio-mixer-panel { max-height: calc(100dvh - var(--hud-height, 80px) - 20px); }
+.screen-dock-slot .autosave-badge[data-docked="screen"] {
+  /* r127 review 51/62 (2026-10-09): an inline chip before the buttons, never over them. */
+  position: relative;
+  inset: auto;
+  order: -1;
+  margin-right: 6px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+  padding: 0 8px;
+  font-size: 0.72rem;
+  background: rgba(5, 7, 8, 0.96);
+}
+/* The HUD's chips give up width first so the button row stays one line (item 60/61: HUD height unchanged). */
+@media (max-width: 1100px) {
+  .hud-actions:has(.hud-dock-slot .audio-mixer-toggle) { flex-wrap: nowrap !important; min-width: 0; }
+  .hud-actions:has(.hud-dock-slot .audio-mixer-toggle) > .status-chip { min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hud-actions:has(.hud-dock-slot .audio-mixer-toggle) .hud-btn { padding: 0 10px !important; min-width: 48px; }
+}
+
+/* The toast sits inline before the docked buttons for 1.4s (chrome, never text). */
+.hud-dock-slot .autosave-badge[data-docked="hud"] {
+  /* r127 review 51/62 (2026-10-09): an inline chip before the buttons, never over them. */
+  position: relative;
+  inset: auto;
+  order: -1;
+  margin-right: 6px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+  padding: 0 8px;
+  font-size: 0.72rem;
+  background: rgba(5, 7, 8, 0.96);
+}
+/* Fallback without a dock row: stacked just above the floating buttons (it used to sit on the 설정 button at ≥901px). */
+.autosave-badge:not([data-docked]) { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 721px) and (max-width: 900px) {
+  .autosave-badge:not([data-docked]) { left: auto; right: max(12px, env(safe-area-inset-right, 0px)); }
+}
+@media (min-width: 901px) {
+  .autosave-badge:not([data-docked]) { left: max(12px, env(safe-area-inset-left, 0px)); }
+}
+
+/* ---------- full-bleed backdrops beyond the 1200px column ---------- */
+
+/* Every screen paints its place art on <main class="screen-container">, which is capped at --max-width (1200px): from
+   1440px the sides were flat black. On wide screens the art is drawn by a viewport-anchored layer behind the column; the
+   main keeps the same image, also viewport-anchored, so the two meet without a seam and the content width is unchanged. */
+@media (min-width: 1201px) {
+  .part1-app { overflow-x: clip; }
+  .part1-app .screen-container[style*="background-image"] {
+    isolation: isolate;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+  }
+  /* The failure screen clips its own overflow (index.css); let the backdrop layer through on the sides only. */
+  .part1-app .screen-container.failure-screen[style*="background-image"] { overflow: clip; overflow-clip-margin: 50vw; }
+  .part1-app .screen-container[style*="background-image"]::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 50vw);
+    right: calc(50% - 50vw);
+    z-index: -1;
+    pointer-events: none;
+    background-image: inherit;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+}

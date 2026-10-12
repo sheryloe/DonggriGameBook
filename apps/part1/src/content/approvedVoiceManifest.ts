@@ -8,7 +8,10 @@ export type ApprovedVoiceFunction =
   | "villain_resolution"
   | "ending_payoff"
   /** Per-line dialogue cue promoted in bulk (USER-20260917-P1-APPROVE-ALL-001). */
-  | "dialogue_line";
+  | "dialogue_line"
+  /** Voice v2 (2026-10-03): per-line narration (speakerId "narrator") and system (speakerId "system") cues. */
+  | "narration_line"
+  | "system_line";
 
 export interface ApprovedVoiceEvidence {
   candidateId: string;
@@ -71,10 +74,31 @@ export function approvedVoiceCueForLine(eventId: string | null | undefined, bloc
   return cueByLine.get(`${eventId}::${blockId}::${lineIndex}`) ?? null;
 }
 
-/** Every approved per-line cue of an event, in scene order. */
+/** Every approved per-line cue of an event (manifest order; use orderLineCuesByScene for playback). */
 export function approvedVoiceCuesForEventLines(eventId: string | null | undefined): ApprovedVoiceCue[] {
   if (!eventId) return [];
   return APPROVED_PART1_VOICE_CUES.filter((cue) => cue.eventId === eventId && cue.blockId);
+}
+
+/** Narration and system line cues (the 「내레이션 음성」 setting turns these off; dialogue keeps playing). */
+export function isNarrationVoiceCue(cue: Pick<ApprovedVoiceCue, "function">): boolean {
+  return cue.function === "narration_line" || cue.function === "system_line";
+}
+
+/**
+ * Voice v2: an event's line cues in the order the scene shows them (block order, then line order), limited to the
+ * blocks that are visible. Manifest order is not trusted — narration/system cues are promoted chapter by chapter.
+ */
+export function orderLineCuesByScene<T extends Pick<ApprovedVoiceCue, "blockId" | "lineIndex" | "function">>(
+  cues: readonly T[],
+  visibleBlockIds: readonly string[],
+  options: { narrationVoice?: boolean } = {},
+): T[] {
+  const blockOrder = new Map(visibleBlockIds.map((id, index) => [id, index]));
+  return cues
+    .filter((cue) => cue.blockId && blockOrder.has(cue.blockId) && (options.narrationVoice !== false || !isNarrationVoiceCue(cue)))
+    .slice()
+    .sort((a, b) => (blockOrder.get(a.blockId as string)! - blockOrder.get(b.blockId as string)!) || ((a.lineIndex ?? 0) - (b.lineIndex ?? 0)));
 }
 
 const cueByPrologueBeatId = new Map(

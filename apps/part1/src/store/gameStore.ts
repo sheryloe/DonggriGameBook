@@ -126,6 +126,7 @@ const initialState: GameState = {
   completedEvents: [],
   chapterProgress: 0,
   fieldActionBudget: 0,
+  chapterPeakStats: { injury: 0, infection: 0 },
   safehouseRestBudgets: {},
   battleState: null,
   failureState: null,
@@ -135,7 +136,7 @@ const initialState: GameState = {
   isStatsOpen: false,
 };
 
-const CHECKPOINT_KEYS = ["currentChapterId", "currentNodeId", "currentEventId", "prologueSeen", "stats", "flags", "inventory", "equippedItems", "inventoryQuarantineDiagnostics", "itemRuntimeReceipts", "evidenceArchive", "day", "timeBlock", "elapsedHours", "chapterEnteredAt", "deadlineFlags", "failedQuestIds", "missedQuestIds", "questTerminalStates", "questResolutionReceipts", "questReceiptSchemaVersion", "lastChoiceReceipt", "lastChoiceSequence", "lastCombatRewardReceipt", "combatRewardSequence", "restCount", "survivalLog", "pendingTravel", "visitedNodes", "completedEvents", "chapterProgress", "fieldActionBudget", "safehouseRestBudgets"] as const;
+const CHECKPOINT_KEYS = ["currentChapterId", "currentNodeId", "currentEventId", "prologueSeen", "stats", "flags", "inventory", "equippedItems", "inventoryQuarantineDiagnostics", "itemRuntimeReceipts", "evidenceArchive", "day", "timeBlock", "elapsedHours", "chapterEnteredAt", "deadlineFlags", "failedQuestIds", "missedQuestIds", "questTerminalStates", "questResolutionReceipts", "questReceiptSchemaVersion", "lastChoiceReceipt", "lastChoiceSequence", "lastCombatRewardReceipt", "combatRewardSequence", "restCount", "survivalLog", "pendingTravel", "visitedNodes", "completedEvents", "chapterProgress", "fieldActionBudget", "safehouseRestBudgets", "chapterPeakStats"] as const;
 
 function normalizeKey(value: string): string {
   return value.replace(/^(flag|item|loot):/u, "");
@@ -238,6 +239,17 @@ function applyDeadlineState(state: GameState): Pick<GameState, "deadlineFlags" |
   };
 }
 
+/** Old saves carry no peak record: start it at the saved stats so the result never shows a peak below the current value. */
+function normalizeChapterPeakStats(saved: unknown, stats: GameState["stats"]): GameState["chapterPeakStats"] {
+  const raw = (saved ?? {}) as Partial<GameState["chapterPeakStats"]>;
+  const injury = Number(stats.injury ?? 0);
+  const infection = Number(stats.infection ?? stats.contamination ?? 0);
+  return {
+    injury: Math.max(injury, Number.isFinite(Number(raw.injury)) ? Number(raw.injury) : 0),
+    infection: Math.max(infection, Number.isFinite(Number(raw.infection)) ? Number(raw.infection) : 0),
+  };
+}
+
 function normalizeHydratedScreen(screenId: string | null | undefined): string {
   if (!screenId || screenId === "BATTLE") return "CHAPTER_MAP";
   return screenId;
@@ -257,6 +269,10 @@ export const useGameStore = create<GameStore>()(
       // later chapter's quest can never expire before the player reaches it.
       setChapter: (chapterId) => set((state) => ({
         currentChapterId: chapterId,
+        // A new chapter starts its own peak record from where the run stands now.
+        chapterPeakStats: state.currentChapterId === chapterId
+          ? state.chapterPeakStats ?? { injury: Number(state.stats.injury ?? 0), infection: Number(state.stats.infection ?? state.stats.contamination ?? 0) }
+          : { injury: Number(state.stats.injury ?? 0), infection: Number(state.stats.infection ?? state.stats.contamination ?? 0) },
         chapterEnteredAt: state.chapterEnteredAt?.[chapterId] === undefined
           ? { ...(state.chapterEnteredAt ?? {}), [chapterId]: Number(state.elapsedHours ?? 0) }
           : state.chapterEnteredAt,
@@ -531,7 +547,11 @@ export const useGameStore = create<GameStore>()(
       restoreChapterCheckpoint: () => {
         const checkpoint = useGameStore.getState().chapterCheckpoint;
         if (!checkpoint) return false;
-        set({ ...(checkpoint.state as Partial<GameState>), battleState: null, failureState: null, pendingDeadlineEvent: null, deadlineReturnScreen: null, deadlineReturnEventId: null, currentScreenId: "BRIEFING", isInventoryOpen: false, isStatsOpen: false });
+        const snapshot = checkpoint.state as Partial<GameState>;
+        // Snapshots taken before chapterPeakStats existed carry none: the peak restarts from the snapshot's own stats, so a
+        // failed attempt's high-water mark never survives the retry (the tracker only raises, so it stays put).
+        const chapterPeakStats = normalizeChapterPeakStats(snapshot.chapterPeakStats, snapshot.stats ?? useGameStore.getState().stats);
+        set({ ...snapshot, chapterPeakStats, battleState: null, failureState: null, pendingDeadlineEvent: null, deadlineReturnScreen: null, deadlineReturnEventId: null, currentScreenId: "BRIEFING", isInventoryOpen: false, isStatsOpen: false });
         return true;
       },
     }),
@@ -542,7 +562,7 @@ export const useGameStore = create<GameStore>()(
       // Equipment validation needs the item catalog; App hydrates after content bootstrap.
       skipHydration: true,
       storage: createJSONStorage(() => createPart1SafeStateStorage(localStorage)),
-      partialize: (state) => ({ currentChapterId: state.currentChapterId, currentNodeId: state.currentNodeId, currentEventId: state.currentEventId, currentScreenId: normalizeHydratedScreen(state.currentScreenId), prologueSeen: state.prologueSeen, stats: state.stats, flags: state.flags, inventory: state.inventory, equippedItems: state.equippedItems, inventoryQuarantineDiagnostics: state.inventoryQuarantineDiagnostics, itemRuntimeReceipts: state.itemRuntimeReceipts, evidenceArchive: state.evidenceArchive, day: state.day, timeBlock: state.timeBlock, elapsedHours: state.elapsedHours, chapterEnteredAt: state.chapterEnteredAt, deadlineFlags: state.deadlineFlags, failedQuestIds: state.failedQuestIds, missedQuestIds: state.missedQuestIds, questTerminalStates: state.questTerminalStates, questResolutionReceipts: state.questResolutionReceipts, questReceiptSchemaVersion: state.questReceiptSchemaVersion, lastChoiceReceipt: state.lastChoiceReceipt, lastChoiceSequence: state.lastChoiceSequence, lastCombatRewardReceipt: state.lastCombatRewardReceipt, combatRewardSequence: state.combatRewardSequence, restCount: state.restCount, survivalLog: state.survivalLog, pendingDeadlineEvent: state.pendingDeadlineEvent, deadlineReturnScreen: state.deadlineReturnScreen, deadlineReturnEventId: state.deadlineReturnEventId, pendingTravel: state.pendingTravel, visitedNodes: state.visitedNodes, completedEvents: state.completedEvents, chapterProgress: state.chapterProgress, fieldActionBudget: state.fieldActionBudget, safehouseRestBudgets: state.safehouseRestBudgets, failureState: state.failureState, saveSlots: state.saveSlots, chapterCheckpoint: state.chapterCheckpoint, battleState: null, isInventoryOpen: false, isStatsOpen: false }),
+      partialize: (state) => ({ currentChapterId: state.currentChapterId, currentNodeId: state.currentNodeId, currentEventId: state.currentEventId, currentScreenId: normalizeHydratedScreen(state.currentScreenId), prologueSeen: state.prologueSeen, stats: state.stats, flags: state.flags, inventory: state.inventory, equippedItems: state.equippedItems, inventoryQuarantineDiagnostics: state.inventoryQuarantineDiagnostics, itemRuntimeReceipts: state.itemRuntimeReceipts, evidenceArchive: state.evidenceArchive, day: state.day, timeBlock: state.timeBlock, elapsedHours: state.elapsedHours, chapterEnteredAt: state.chapterEnteredAt, deadlineFlags: state.deadlineFlags, failedQuestIds: state.failedQuestIds, missedQuestIds: state.missedQuestIds, questTerminalStates: state.questTerminalStates, questResolutionReceipts: state.questResolutionReceipts, questReceiptSchemaVersion: state.questReceiptSchemaVersion, lastChoiceReceipt: state.lastChoiceReceipt, lastChoiceSequence: state.lastChoiceSequence, lastCombatRewardReceipt: state.lastCombatRewardReceipt, combatRewardSequence: state.combatRewardSequence, restCount: state.restCount, survivalLog: state.survivalLog, pendingDeadlineEvent: state.pendingDeadlineEvent, deadlineReturnScreen: state.deadlineReturnScreen, deadlineReturnEventId: state.deadlineReturnEventId, pendingTravel: state.pendingTravel, visitedNodes: state.visitedNodes, completedEvents: state.completedEvents, chapterProgress: state.chapterProgress, fieldActionBudget: state.fieldActionBudget, safehouseRestBudgets: state.safehouseRestBudgets, chapterPeakStats: state.chapterPeakStats, failureState: state.failureState, saveSlots: state.saveSlots, chapterCheckpoint: state.chapterCheckpoint, battleState: null, isInventoryOpen: false, isStatsOpen: false }),
       migrate: (persisted, version) => {
         const saved = persisted as Partial<GameState>;
         const currentChapterId = saved.currentChapterId ?? null;
@@ -572,11 +592,22 @@ export const useGameStore = create<GameStore>()(
         const pendingTravel = saved.pendingTravel && saved.pendingTravel.chapterId === saved.currentChapterId && typeof saved.pendingTravel.eventId === "string" && typeof saved.pendingTravel.targetNodeId === "string"
           ? { ...saved.pendingTravel, sourceEventId: typeof saved.pendingTravel.sourceEventId === "string" ? saved.pendingTravel.sourceEventId : null }
           : null;
-        return { ...current, ...saved, inventory: normalizedInventory.inventory, equippedItems: normalizeEquippedItems(saved.equippedItems, normalizedInventory.inventory, (itemId) => contentLoader.getItem(itemId)), inventoryQuarantineDiagnostics: [...(saved.inventoryQuarantineDiagnostics ?? []), ...normalizedInventory.quarantine].slice(-100), itemRuntimeReceipts: saved.itemRuntimeReceipts ?? [], evidenceArchive: normalizeEvidenceArchive(saved.evidenceArchive), chapterEnteredAt: saved.chapterEnteredAt ?? current.chapterEnteredAt, missedQuestIds: saved.missedQuestIds ?? [], questTerminalStates: saved.questTerminalStates ?? {}, questResolutionReceipts: saved.questResolutionReceipts ?? {}, questReceiptSchemaVersion: saved.questReceiptSchemaVersion ?? 0, lastChoiceReceipt: normalizeLastChoiceReceipt(saved.lastChoiceReceipt), lastChoiceSequence: Math.max(0, Math.floor(Number(saved.lastChoiceSequence) || 0)), lastCombatRewardReceipt: normalizeCombatRewardReceipt(saved.lastCombatRewardReceipt), combatRewardSequence: Math.max(0, Math.floor(Number(saved.combatRewardSequence) || 0)), safehouseRestBudgets: normalizeSafehouseRestBudgets(saved.safehouseRestBudgets), pendingTravel, stats: normalizeRelationshipStats(saved.stats ?? current.stats), prologueSeen, currentScreenId: prologueSeen ? normalizeHydratedScreen(saved.currentScreenId ?? current.currentScreenId) : "PROLOGUE", battleState: null, isInventoryOpen: false, isStatsOpen: false };
+        return { ...current, ...saved, inventory: normalizedInventory.inventory, equippedItems: normalizeEquippedItems(saved.equippedItems, normalizedInventory.inventory, (itemId) => contentLoader.getItem(itemId)), inventoryQuarantineDiagnostics: [...(saved.inventoryQuarantineDiagnostics ?? []), ...normalizedInventory.quarantine].slice(-100), itemRuntimeReceipts: saved.itemRuntimeReceipts ?? [], evidenceArchive: normalizeEvidenceArchive(saved.evidenceArchive), chapterEnteredAt: saved.chapterEnteredAt ?? current.chapterEnteredAt, missedQuestIds: saved.missedQuestIds ?? [], questTerminalStates: saved.questTerminalStates ?? {}, questResolutionReceipts: saved.questResolutionReceipts ?? {}, questReceiptSchemaVersion: saved.questReceiptSchemaVersion ?? 0, lastChoiceReceipt: normalizeLastChoiceReceipt(saved.lastChoiceReceipt), lastChoiceSequence: Math.max(0, Math.floor(Number(saved.lastChoiceSequence) || 0)), lastCombatRewardReceipt: normalizeCombatRewardReceipt(saved.lastCombatRewardReceipt), combatRewardSequence: Math.max(0, Math.floor(Number(saved.combatRewardSequence) || 0)), safehouseRestBudgets: normalizeSafehouseRestBudgets(saved.safehouseRestBudgets), chapterPeakStats: normalizeChapterPeakStats(saved.chapterPeakStats, saved.stats ?? current.stats), pendingTravel, stats: normalizeRelationshipStats(saved.stats ?? current.stats), prologueSeen, currentScreenId: prologueSeen ? normalizeHydratedScreen(saved.currentScreenId ?? current.currentScreenId) : "PROLOGUE", battleState: null, isInventoryOpen: false, isStatsOpen: false };
       },
     },
   ),
 );
+
+// Gamer review 20/66: every writer of 부상/감염 (choices, battle, rest, items, deadlines) funnels through the store, so one
+// subscription keeps the chapter peak without touching each writer. It only raises the peak; setChapter resets it.
+useGameStore.subscribe((state, previous) => {
+  if (state.stats === previous.stats && state.chapterPeakStats === previous.chapterPeakStats) return;
+  const injury = Number(state.stats.injury ?? 0);
+  const infection = Number(state.stats.infection ?? state.stats.contamination ?? 0);
+  const peak = state.chapterPeakStats ?? { injury: 0, infection: 0 };
+  if (injury <= peak.injury && infection <= peak.infection) return;
+  useGameStore.setState({ chapterPeakStats: { injury: Math.max(peak.injury, injury), infection: Math.max(peak.infection, infection) } });
+});
 
 export function hardResetPart1Run(): boolean {
   if (typeof window === "undefined") return false;

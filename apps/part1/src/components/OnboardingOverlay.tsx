@@ -61,7 +61,9 @@ export const OnboardingOverlay: React.FC<{ onClose: () => void }> = ({ onClose }
             <li key={row.label}><strong>{row.label}</strong><span>{row.body}</span></li>
           ))}
         </ul>
-        <p className="onboarding-note">상단 수치를 누르면 설명, 오른쪽 아래 「설정」에서 글자 속도·크기.</p>
+        {/* r124 review 5 (2026-10-03): 「설정」 moved from the bottom-right corner into the top row at every width — the HUD's
+            button row on the map and in scenes, the scene-sense row on screens without a HUD (this briefing included). */}
+        <p className="onboarding-note">지도와 장면 화면 위쪽의 수치를 누르면 뜻을 볼 수 있다. 글자 속도와 크기는 화면 위쪽 오른쪽 「설정」에서 바꾼다.</p>
         <div className="onboarding-actions">
           <label><input id="part1-onboarding-remember" type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} /> 다시 보지 않기</label>
           <button ref={closeRef} type="button" className="primary-action tactical-frame" data-part1-onboarding-close="true" onClick={close}>알겠어요</button>

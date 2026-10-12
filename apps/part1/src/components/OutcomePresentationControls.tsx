@@ -36,7 +36,7 @@ export const OutcomeProgressionControl: React.FC<{
   <section className={`outcome-receipt outcome-receipt-${kind}`} aria-label="결과 확인" data-outcome-affordance="progression-only" data-auto-advance={autoAdvance ? "routine" : "manual"}>
     <div className="outcome-receipt-heading">
       <span className="eyebrow">선택 결과</span>
-      <strong>{kind === "unique-emotional-beat" ? "인물 장면" : kind === "numeric-only-receipt" ? "변화 기록" : "경로 기록"}</strong>
+      <strong>{kind === "unique-emotional-beat" ? "인물 장면" : kind === "numeric-only-receipt" ? "달라진 것" : "이어지는 길"}</strong>
     </div>
     <button
       type="button"

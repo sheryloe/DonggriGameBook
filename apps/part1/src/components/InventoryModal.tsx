@@ -12,7 +12,7 @@ const CATEGORIES = ["all", "weapon", "consumable", "gear", "quest", "crafting", 
 
 const EQUIPMENT_SLOT_LABELS: Record<string, string> = {
   main_hand: "주무기",
-  off_hand: "보조 무기",
+  off_hand: "보조무기",
   tool: "도구",
   mask: "호흡 보호구",
   face: "얼굴",
@@ -170,8 +170,10 @@ export const InventoryModal: React.FC = () => {
 
         <div className="inventory-grid scrollbar-hide" style={{ maxHeight: "60vh", overflowY: "auto", padding: "10px" }}>
           {filteredItems.length === 0 ? (
-            <div className="empty-msg glitch-text" data-text="보관 중인 물자가 없다." style={{ textAlign: "center", padding: "40px", opacity: 0.6 }}>
-              보관 중인 물자가 없다. 수색과 조우 보상으로 모은다.
+            // r124 review 59: the glitch layers repeated 「보관 중인 물자가 없다.」 over the sentence, so it read twice; an
+            // information line is shown once, plainly.
+            <div className="empty-msg" data-inventory-empty="true" style={{ textAlign: "center", padding: "40px", opacity: 0.6 }}>
+              {inventory.length > 0 ? "이 분류에 든 물자가 없다." : "보관 중인 물자가 없다. 수색과 조우 보상으로 모은다."}
             </div>
           ) : (
             filteredItems.map((item) => {

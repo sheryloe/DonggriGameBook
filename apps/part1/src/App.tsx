@@ -3,6 +3,8 @@ import { getPlayerSettings, subscribePlayerSettings, updatePlayerSettings, type 
 import { OnboardingOverlay, hasSeenOnboarding } from "./components/OnboardingOverlay";
 import { AxisShiftToast } from "./components/AxisShiftToast";
 import { AutosaveBadge } from "./components/AutosaveBadge";
+import { createPortal } from "react-dom";
+import { useHudDockSlot } from "./components/AutosaveBadge";
 import { SfxDirector } from "./components/SfxDirector";
 import { hardResetPart1Run, PART1_SAVE_KEY, useGameStore } from "./store/gameStore";
 import { chapterLabel } from "./utils/koreanLabels";
@@ -146,6 +148,9 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
   const [audioMixerOpen, setAudioMixerOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const audioBarAway = useScrollAwayBar(settingsOpen || audioMixerOpen);
+  // Gamer review 62 (2026-10-03): on phones the two buttons live in the HUD row (see useHudDockSlot in components/AutosaveBadge.tsx).
+  const hudDockSlot = useHudDockSlot(currentScreenId);
+  const dockInHud = (node: React.ReactElement) => (hudDockSlot ? createPortal(node, hudDockSlot.element) : node);
   // Gamer review 77: muting one channel meant dragging its slider to zero and guessing the old level on the way back.
   const lastAudioLevel = useRef<Record<AudioChannel, number>>({ bgm: 1, sfx: 1, voice: 1 });
   const [onboardingDismissed, setOnboardingDismissed] = useState(() => hasSeenOnboarding());
@@ -350,6 +355,26 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
     if (!import.meta.env.DEV || typeof window === "undefined") return;
     (window as any).__part1Store = useGameStore;
     (window as any).__part1EventRunner = eventRunner;
+  }, []);
+
+  // r124 review defect 10 (2026-10-03): with image requests failing, every <img> showed the broken-image glyph and its
+  // alt text (「윤해인 초상」「잿빛 개장 포스터」). A failed image is marked here (error events do not bubble, so this
+  // listens in the capture phase) and styles/chrome-polish.css hides it, leaving the dark frame behind; a later
+  // successful load of the same element clears the mark.
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const onError = (event: Event) => {
+      if (event.target instanceof HTMLImageElement) event.target.dataset.part1ImgFailed = "true";
+    };
+    const onLoad = (event: Event) => {
+      if (event.target instanceof HTMLImageElement && event.target.dataset.part1ImgFailed) delete event.target.dataset.part1ImgFailed;
+    };
+    document.addEventListener("error", onError, true);
+    document.addEventListener("load", onLoad, true);
+    return () => {
+      document.removeEventListener("error", onError, true);
+      document.removeEventListener("load", onLoad, true);
+    };
   }, []);
 
   useEffect(() => {
@@ -573,7 +598,7 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
       {!showResumeGate && !isCinematicPrologue ? <AutosaveBadge /> : null}
       {!showResumeGate ? <SfxDirector /> : null}
       {!showResumeGate && !isCinematicPrologue ? (
-        <div className="audio-mixer-shell" data-part1-audio-mixer-shell="true" data-scrolled-away={audioBarAway ? "true" : undefined}>
+        <div className="audio-mixer-shell" data-part1-audio-mixer-shell="true" data-docked={hudDockSlot?.kind} data-scrolled-away={audioBarAway && !hudDockSlot ? "true" : undefined}>
           {settingsOpen ? (
             <section id="part1-player-settings" className="audio-mixer-panel tactical-frame player-settings-panel" data-part1-player-settings="true" aria-label="설정">
               <label className="audio-mixer-row"><span>글자 속도</span>
@@ -585,6 +610,10 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
                 <select id="part1-setting-font-scale" value={playerSettings.fontScale} onChange={(event) => updatePlayerSettings({ fontScale: event.target.value as PlayerSettings["fontScale"] })}>
                   <option value="normal">보통</option><option value="large">크게</option>
                 </select>
+              </label>
+              <label className="audio-mixer-row"><span>내레이션 음성</span>
+                <input id="part1-setting-narration-voice" type="checkbox" checked={playerSettings.narrationVoice} onChange={(event) => updatePlayerSettings({ narrationVoice: event.target.checked })} />
+                <output>{playerSettings.narrationVoice ? "켬" : "끔 (대사만 음성으로)"}</output>
               </label>
               <label className="audio-mixer-row"><span>합성음 대체</span>
                 <input id="part1-setting-browser-tts" type="checkbox" checked={playerSettings.browserTts} onChange={(event) => updatePlayerSettings({ browserTts: event.target.checked })} />
@@ -604,7 +633,7 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
               </label>
             </section>
           ) : null}
-          <div className="audio-mixer-toggles" style={{ display: "flex", gap: "6px", justifyContent: "flex-end" }}>
+          {dockInHud(<div className="audio-mixer-toggles" style={{ display: "flex", gap: "6px", justifyContent: "flex-end" }}>
           <button
             className="audio-mixer-toggle tactical-frame"
             type="button"
@@ -625,7 +654,7 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
           >
             오디오
           </button>
-          </div>
+          </div>)}
           {audioMixerOpen ? (
             <section
               id="part1-audio-mixer"
@@ -691,6 +720,8 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
                   });
                 }}>{kind === "content" ? "작전 기록 다시 받기" : kind === "image" ? "이미지 다시 받기" : "소리 다시 연결"}</button>
                 {kind === "content" ? <button type="button" onClick={() => setResourceNotices((current) => ({ ...current, content: undefined }))}>현재 화면에 머물기</button> : null}
+                {/* r124 review defect 10: an image or sound notice never blocks play, so the player can put it away. */}
+                {kind !== "content" ? <button type="button" onClick={() => setResourceNotices((current) => ({ ...current, [kind]: undefined }))}>닫기</button> : null}
               </div>
             </section>
           ) : null)}
@@ -722,7 +753,13 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
       ) : null}
       <ErrorBoundary>
         <div className="screen-wrapper">
-          {!showResumeGate && !isCinematicPrologue ? <Part1AtmosphereReadout /> : null}
+          {/* Gamer review 62: on phones, screens without a HUD dock 설정·오디오 at the end of this row (useHudDockSlot, components/AutosaveBadge.tsx). */}
+          {!showResumeGate && !isCinematicPrologue ? (
+            <div className="screen-dock-row" data-part1-screen-dock="true">
+              <Part1AtmosphereReadout />
+              <span className="screen-dock-slot" data-part1-screen-dock-slot="true" />
+            </div>
+          ) : null}
           {!showResumeGate && !isCinematicPrologue && currentScreenId !== "RESULT" && currentScreenId !== "FAILURE" ? (
             <div className="part1-receipt-strip" data-part1-receipt-strip="true">
               <LastChoiceReceiptPanel />
