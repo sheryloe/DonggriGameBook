@@ -1,0 +1,38 @@
+{
+  "schema": "donggrol.p1_tts_text_overrides.v1",
+  "note": "Spoken form for the engine only; cue transcript stays the display text. Supertonic read 1장/1건 as 일장/일건.",
+  "overrides": {
+    "CH01.EV_CH01_BRIEFING_lit_narration.L0": {
+      "display": "새벽 네 시, 죽어 있던 송신탑이 잠깐 깨어났다. 편성실 스피커에서 18초 동안 소리가 흘러나왔다.",
+      "tts": "새벽 네 시, 죽어 있던 송신탑이 잠깐 깨어났다. 편성실 스피커에서 십팔 초 동안 소리가 흘러나왔다."
+    },
+    "CH01.EV_CH01_EXTRACTION_lit_narration.L1": {
+      "display": "윤해인은 방송 기록 1건과 증폭기 1개를 방수포 위에 나란히 놓는다.",
+      "tts": "윤해인은 방송 기록 한 건과 증폭기 한 개를 방수포 위에 나란히 놓는다."
+    },
+    "CH01.ev_ch01_signal_relay_defense_outcome_hold_n1.L0": {
+      "display": "안테나 그늘에서 중계 주기가 세 번 도는 걸 끝까지 셌다. 간격은 18초였다.",
+      "tts": "안테나 그늘에서 중계 주기가 세 번 도는 걸 끝까지 셌다. 간격은 십팔 초였다."
+    },
+    "CH02.EV_CH02_EXTRACTION_lit_narration.L1": {
+      "display": "정노아는 중계배터리 1개를, 서진서는 수로 지도 1장을 방수포 위에 놓는다.",
+      "tts": "정노아는 중계배터리 한 개를, 서진서는 수로 지도 한 장을 방수포 위에 놓는다."
+    },
+    "CH03.EV_CH03_ENTRY_lit_narration.L1": {
+      "display": "승강기 층수 표시는 0에 멈춰 있다. 경고음만 계속 울린다.",
+      "tts": "승강기 층수 표시는 영에 멈춰 있다. 경고음만 계속 울린다."
+    },
+    "CH03.EV_CH03_SERVICE_AMBUSH_lit_consequence.L0": {
+      "display": "지하 2층 주차장 난민구역 앞에서, 데려갈 사람과 두고 갈 사람을 또 나눠야 했다. 빈 쇼룸에서 새어 나온 불빛이 다음 길을 가늘게 비췄다.",
+      "tts": "지하 이 층 주차장 난민구역 앞에서, 데려갈 사람과 두고 갈 사람을 또 나눠야 했다. 빈 쇼룸에서 새어 나온 불빛이 다음 길을 가늘게 비췄다."
+    },
+    "CH04.ev_ch04_line_prep_outcome_people_n1.L0": {
+      "display": "선로보다 사람 배치를 먼저 정했다. 12명이 어디 설지 종이에 적었다.",
+      "tts": "선로보다 사람 배치를 먼저 정했다. 열두 명이 어디 설지 종이에 적었다."
+    },
+    "CH04.ev_ch04_embankment_watch_outcome_count_n1.L0": {
+      "display": "환기구가 몇 개나 도는지 끝까지 셌다. 14개 중 9개만 돌고 있었다.",
+      "tts": "환기구가 몇 개나 도는지 끝까지 셌다. 열네 개 중 아홉 개만 돌고 있었다."
+    }
+  }
+}
