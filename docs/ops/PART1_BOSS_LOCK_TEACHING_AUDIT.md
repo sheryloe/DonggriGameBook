@@ -1,6 +1,6 @@
 # Part 1 Boss Aftermath / Locked Route Teaching Audit
 
-- 생성 시각: 2026-10-20T11:26:15.406Z
+- 생성 시각: 2026-10-20T14:42:39.067Z
 - 통과: true
 - 공개 테스트 GO 허용: false
 - 주요 보스 이벤트: 5

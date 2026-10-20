@@ -73,7 +73,8 @@
   .hud-container .hud-actions > .status-chip {
     display: block;
     flex: 0 1 auto;
-    min-width: 4.5em;
+    /* 2026-10-20 (rescore r134): 「치료 가능」 was cut from 74 to 65 px at 1280; 5.8em keeps the short chips whole. */
+    min-width: 5.8em;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;

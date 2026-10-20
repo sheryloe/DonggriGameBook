@@ -4,6 +4,7 @@ import sys, os, glob, json
 import numpy as np, soundfile as sf
 src, out = sys.argv[1], sys.argv[2]
 V4B="F:/DonggriPlatform_Asset/runtime/DonggrolGameBook/tts-orchestrator/production-v4b"  # narration+system lines only; dialogue stays untouched
+if os.environ.get("GAPFIX_SET") == "dialogue": V4B="F:/DonggriPlatform_Asset/runtime/DonggrolGameBook/tts-orchestrator/production-v4"  # dialogue lines only (GAPFIX_SET=dialogue)
 MAXP = float(sys.argv[3]) if len(sys.argv) > 3 else 0.70
 KEEP = float(sys.argv[4]) if len(sys.argv) > 4 else 0.50
 FR = 0.01
