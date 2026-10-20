@@ -73,8 +73,9 @@
   .hud-container .hud-actions > .status-chip {
     display: block;
     flex: 0 1 auto;
-    /* 2026-10-20 (rescore r134): 「치료 가능」 was cut from 74 to 65 px at 1280; 5.8em keeps the short chips whole. */
-    min-width: 5.8em;
+    /* 2026-10-20 (rescore r134): 「치료 가능」 was cut from 74 to 65 px at 1280; 5.8em keeps the short chips whole.
+       2026-10-21 (rescore r142): 5.8em is 72.4 px and the chip needs 74.3 px, so a crowded 1280 HUD still showed 「치료 …」; 6.4em is 79.9 px. */
+    min-width: 6.4em;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;

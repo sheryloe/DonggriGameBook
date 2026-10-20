@@ -232,6 +232,15 @@ function TravelCostChips({ cost, infectionNow = 0 }: { cost: { time: number; noi
  *  changed nothing. The picture is now zoomed 1.7x inside a clipping frame, around a point that is stable per node id
  *  (x 22..78%, y 30..70%), so neighbouring places show different parts of the scene. */
 function thumbFocus(nodeId: string): { x: number; y: number } {
+  // Independent rescore r142 (2026-10-21): the string hash moved x by 1 point per node and left y identical on a whole chapter, so
+  // neighbours (and nodes sharing one source picture) showed the same slice (correlation 0.72-0.80). The number at the end of the id
+  // (YD-03 → 3) walks a low-discrepancy sequence instead: consecutive nodes land far apart (closest pair on a chapter ≈ 11 points).
+  const ordinal = /(\d+)\s*$/u.exec(nodeId);
+  if (ordinal) {
+    const n = Number(ordinal[1]);
+    const frac = (value: number) => value - Math.floor(value);
+    return { x: 22 + Math.round(56 * frac(0.5 + n * 0.7548776662466927)), y: 30 + Math.round(40 * frac(0.5 + n * 0.5698402909980532)) };
+  }
   let hash = 7;
   for (let index = 0; index < nodeId.length; index += 1) hash = (hash * 31 + nodeId.charCodeAt(index)) >>> 0;
   return { x: 22 + (hash % 57), y: 30 + (Math.floor(hash / 57) % 41) };
