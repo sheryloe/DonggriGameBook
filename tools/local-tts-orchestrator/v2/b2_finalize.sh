@@ -3,6 +3,7 @@
 # Mirrors seal_r128_voice_b.sh (steps 1-6) and voice_finalize.sh (gates/build/deploy) with source = production-b2.
 #   bash tools/local-tts-orchestrator/v2/b2_finalize.sh <APPROVAL_REF> [verified-by]
 #   verified-by: user-batch-approval+machine-asr (default: approved on the scorecard) | user-human-listening (every line heard)
+#   P1_SKIP_PROMOTE=1           skip promotion + index repair (release without voice changes)
 #   P1_KINDS=narration,system   promote only these cue kinds (use with assemble_b2.sh --current-dialogue so dialogue cues stay byte-identical)
 set -u
 REF=$1; VB=${2:-user-batch-approval+machine-asr}; KINDS=${P1_KINDS:+--kinds=$P1_KINDS}
@@ -13,6 +14,7 @@ fail(){ echo "[FAIL] $1" | tee -a "$O/chain.log"; exit 1; }
 step(){ echo "[$(date +%H:%M:%S)] $1" | tee -a "$O/chain.log"; }
 aid(){ node -e 'console.log(new Date().toISOString().replace(/[-:.]/g,"")+"-"+require("crypto").randomBytes(4).toString("hex"))'; }
 digest(){ node -p 'require(process.argv[1]).plan_digest' "$1"; }
+if [ -z "${P1_SKIP_PROMOTE:-}" ]; then   # P1_SKIP_PROMOTE=1: UI/CSS-only release, voice cues stay as promoted
 for CH in CH01 CH02 CH03 CH04 CH05; do
   node scripts/promote-part1-voice-v2.mjs --chapter=$CH --source=$T/$CH $KINDS --plan > "$O/promote.$CH.plan.json" 2>&1 || fail "promote plan $CH: $(tail -c 300 "$O/promote.$CH.plan.json")"
   grep -q '"takes_missing"' "$O/promote.$CH.plan.json" && fail "promote $CH: takes missing (run assemble_b2.sh first)"
@@ -29,13 +31,14 @@ for(const [p,c] of cues){const b=fs.readFileSync("public"+p);const sha=crypto.cr
  let r=idx.rows.find(r=>r.runtime_path===p);if(!r){r={runtime_path:p,object_key:idx.object_prefix+p,bytes:b.length,sha256:sha,mime:"audio/mpeg"};idx.rows.push(r);added++}else if(r.bytes!==b.length||r.sha256!==sha){r.bytes=b.length;r.sha256=sha;fixed++}}
 idx.files=idx.rows.length;idx.bytes=idx.rows.reduce((s,r)=>s+r.bytes,0);fs.writeFileSync(ip,JSON.stringify(idx,null,2)+"\n");console.log(JSON.stringify({removed,added,fixed,rows:idx.rows.length}))' > "$O/index-repair.json" 2>&1 || fail "index repair: $(cat "$O/index-repair.json")"
 step "index repair $(cat "$O/index-repair.json")"
+fi
 node scripts/audit-part1-voice-direction.mjs > "$O/voice-direction.json" 2>&1 || fail "voice-direction audit"
 node scripts/ops-part1-cloudflare-handoff.mjs --apply --confirm-part1-cloudflare-handoff > "$O/handoff.json" 2>&1 || fail "handoff: $(tail -c 400 "$O/handoff.json")"
 step "handoff ok"
 export P1_HANDOFF_DAY=$(node -e 'console.log(new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()))')
-node scripts/refresh-part1-media-closure-v12.mjs --plan > "$O/media.plan.json" 2>&1 || fail "media plan: $(tail -c 400 "$O/media.plan.json")"
-node scripts/refresh-part1-media-closure-v12.mjs --apply --confirm-part1-media-closure-v12 --plan-digest=$(digest "$O/media.plan.json") --attempt-id=$(aid) > "$O/media.apply.json" 2>&1 || fail "media apply: $(tail -c 400 "$O/media.apply.json")"
-step "media closure v12 ok"
+node scripts/refresh-part1-media-closure-v12.mjs --plan > "$O/media.plan.json" 2>&1 || grep -q '"plan-rejected"' "$O/media.plan.json" || fail "media plan: $(tail -c 400 "$O/media.plan.json")"
+if grep -q '"plan-rejected"' "$O/media.plan.json"; then step "media closure no drift"; else
+node scripts/refresh-part1-media-closure-v12.mjs --apply --confirm-part1-media-closure-v12 --plan-digest=$(digest "$O/media.plan.json") --attempt-id=$(aid) > "$O/media.apply.json" 2>&1 || fail "media apply: $(tail -c 400 "$O/media.apply.json")"; step "media closure v12 ok"; fi
 node scripts/refresh-part1-9500-quality-contract-authority.mjs --plan > "$O/c9500.plan.json" 2>&1 || grep -q '"plan-rejected"' "$O/c9500.plan.json" || fail "9500 plan: $(tail -c 400 "$O/c9500.plan.json")"
 if grep -q '"plan-rejected"' "$O/c9500.plan.json"; then step "9500 no drift"; else
 node scripts/refresh-part1-9500-quality-contract-authority.mjs --apply --confirm-part1-9500-quality-contract-authority --plan-digest=$(digest "$O/c9500.plan.json") --attempt-id=$(aid) > "$O/c9500.apply.json" 2>&1 || fail "9500 apply: $(tail -c 400 "$O/c9500.apply.json")"; step "9500 ok"; fi
