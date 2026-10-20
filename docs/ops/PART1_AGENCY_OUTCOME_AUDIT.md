@@ -1,6 +1,6 @@
 # Part 1 Agency Outcome Audit
 
-- 생성 시각: 2026-10-20T09:04:26.546Z
+- 생성 시각: 2026-10-20T10:18:34.398Z
 - 통과: true
 - 공개 테스트 GO 허용: false
 - split choices: 213

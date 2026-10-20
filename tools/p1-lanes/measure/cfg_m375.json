@@ -1,0 +1,1 @@
+{"name": "m375", "w": 375, "h": 812, "steps": 60, "strategy": "second", "battle": "first", "url": "http://localhost:5173/", "skipPrologue": false, "outRoot": "F:/temp/p1-lane-measure", "maxMinutes": 12, "shotEvery": 20, "heal": true}
