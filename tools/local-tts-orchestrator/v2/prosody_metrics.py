@@ -11,7 +11,8 @@ if png: png.mkdir(parents=True, exist_ok=True)
 done = {r["id"]: r for r in json.loads(out.read_text(encoding="utf-8"))} if out.exists() else {}
 import torch; from transformers import pipeline
 ASR = r"E:\DonggriPlatform_Asset\models\asr\openai-whisper-small\973afd24965f72e36ca33b3055d56a652f456b4d"
-asr = pipeline("automatic-speech-recognition", model=ASR, tokenizer=ASR, feature_extractor=ASR, device=-1, torch_dtype=torch.float32)
+_gpu = os.environ.get("P1_ASR_GPU") == "1" and torch.cuda.is_available()  # sequential runner: GPU is free, keeps the CPU responsive
+asr = pipeline("automatic-speech-recognition", model=ASR, tokenizer=ASR, feature_extractor=ASR, device=0 if _gpu else -1, torch_dtype=torch.float16 if _gpu else torch.float32)
 import re
 def norm(t): return re.sub(r"[^0-9A-Za-z가-힣]", "", t)
 def cer(a, b):

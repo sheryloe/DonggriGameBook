@@ -30,14 +30,17 @@ for r in lines:
     ref_wav = NARR_WAV if sp == "narrator" else npc[sp]["slice"]
     text = ov[r["id"]]["tts"] if r["id"] in ov else r["text"]
     tone_ref = X / "ref" / f"{sp}.{r['tone']}.wav"
-    if not tone_ref.exists():
+    SKIP_A = os.environ.get("P1_SKIP_A") == "1"  # B-only production runs
+    if not SKIP_A and not tone_ref.exists():
         set_all_random_seed(98000); sf.write(str(tone_ref), cat(model.inference_instruct2(PASSAGE, f"{PREFIX} {TONES.get(r['tone'], TONES['calm'])}{END}", ref_wav, stream=False, text_frontend=False)), rate, subtype="PCM_16")
-    for t in range(2):
+    for t in range(int(os.environ.get("P1_TAKES", "2"))):  # must match the Qwen take count (3 in B2 runs)
         pa = X / "A" / f"{r['id']}.t{t+1}.wav"
-        if not pa.exists():
+        if not SKIP_A and not pa.exists():
             set_all_random_seed(99000 + t); sf.write(str(pa), cat(model.inference_zero_shot(text, f"{PREFIX}{END}{PASSAGE}", str(tone_ref), stream=False, text_frontend=False)), rate, subtype="PCM_16")
         q = X / "qwen" / f"{r['id']}.t{t+1}.wav"; pb = X / "B" / f"{r['id']}.t{t+1}.wav"
-        if q.exists() and not pb.exists():
+        if q.exists() and not pb.exists() and sf.info(str(q)).duration > 21:  # legit takes are < 19 s; a take at the 24 s frame cap is a runaway
+            print(f"[RUNAWAY] {q.name} {sf.info(str(q)).duration:.0f}s skipped", flush=True)
+        elif q.exists() and not pb.exists():
             sf.write(str(pb), cat(model.inference_vc(str(q), ref_wav, stream=False)), rate, subtype="PCM_16")
         items += [{"id": f"A|{r['id']}|t{t+1}", "file": str(pa).replace("\\", "/"), "text": text}, {"id": f"B|{r['id']}|t{t+1}", "file": str(pb).replace("\\", "/"), "text": text}, {"id": f"Q|{r['id']}|t{t+1}", "file": str(q).replace("\\", "/"), "text": text}]
     cur = R / ("production-v4" if r["kind"] == "dialogue" else "production-v4b") / r["chapter"] / "lines" / f"{r['id']}.wav"

@@ -36,6 +36,7 @@ def cer(a, b):
     return d[len(b)] / len(a)
 path = sys.argv[1]; rows = json.load(open(path, encoding="utf-8"))
 for r in rows:
+    if "spcer" in r and "pcer" in r: continue  # already scored (this runs again for every check of a folder)
     ref = jamo(g2p(r["text"])); hyp = jamo(g2p(read_digits(r["asr"])))
     r["pcer"] = round(cer(ref, hyp), 3)
     syl = lambda t: re.sub(r"[^가-힣]", "", t)

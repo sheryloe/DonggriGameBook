@@ -12,15 +12,20 @@ narr = json.loads((R / "narrator-v1/design/designs.json").read_text(encoding="ut
 npc = json.loads((R / "refs-v5/design/designs.json").read_text(encoding="utf-8"))["designs"]
 ov = json.loads((Path(__file__).parent / "tts-text-overrides.json").read_text(encoding="utf-8"))["overrides"]
 lines = json.loads((X / "lines.json").read_text(encoding="utf-8"))
+import os
+PERF = json.loads(Path(os.environ["P1_PERF_DESIGNS"]).read_text(encoding="utf-8"))["designs"] if os.environ.get("P1_PERF_DESIGNS") else None  # delivery-only designs for B runs
+TAKES = int(os.environ.get("P1_TAKES", "2")); SEED0 = int(os.environ.get("P1_SEED0", "97000"))
+MAX_FRAMES = int(os.environ.get("P1_MAX_FRAMES", "300"))  # 12.5 frames/s: 300 = 24 s. Uncapped, some takes never stop (655 s, ~90 min of GPU each)
 model = Qwen3TTSModel.from_pretrained(MODEL, device_map="cuda:0", dtype=torch.float16)
 for r in lines:
     voice = narr if r["kind"] != "dialogue" else npc[r["speaker"]]
+    if PERF: voice = PERF["narrator" if r["kind"] != "dialogue" else r["speaker"]]
     text = ov[r["id"]]["tts"] if r["id"] in ov else r["text"]
-    for t in range(2):
+    for t in range(TAKES):
         p = X / "qwen" / f"{r['id']}.t{t+1}.wav"
         if p.exists(): continue
-        torch.manual_seed(97000 + t); np.random.seed(97000 + t)
-        wavs, rate = model.generate_voice_design(text=text, instruct=voice + " " + r["direction"], language="korean", do_sample=True, temperature=0.8, top_p=0.9)
+        torch.manual_seed(SEED0 + t); np.random.seed(SEED0 + t)
+        wavs, rate = model.generate_voice_design(text=text, instruct=voice + " " + r["direction"], language="korean", do_sample=True, temperature=0.8, top_p=0.9, max_new_tokens=MAX_FRAMES)
         a = np.asarray(wavs[0], dtype=np.float32).reshape(-1); a = a * (0.891 / float(np.max(np.abs(a))))
         sf.write(str(p), a, int(rate), subtype="PCM_16"); print(f"[QWEN] {r['id']} t{t+1} {len(a)/rate:.1f}s", flush=True)
 print("[DONE]", flush=True)
