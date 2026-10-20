@@ -98,7 +98,7 @@ function lockReasonWithPlace(
   reason: string,
   events: ReadonlyArray<{ title?: string; node_id?: string }>,
   nodes: readonly MapNode[],
-  here?: { nodeId?: string | null; selfTitles?: readonly string[] },
+  here?: { nodeId?: string | null; selfTitles?: readonly string[]; maxNames?: number },
 ): string {
   return reason.replace(/(앞선 단서|지난 기회): ([^·—]+?)(?=$| · )/gu, (_whole, kind: string, names: string) => {
     const parts = names.split(" 또는 ").map((part) => part.replace(/^(앞선 단서|지난 기회): /u, "").trim());
@@ -115,7 +115,12 @@ function lockReasonWithPlace(
       if (named.length === 0) return _whole;
       return kind === "지난 기회" ? "이미 지나간 기회가 필요하다" : "이 장의 앞선 일을 먼저 마쳐야 한다";
     }
-    const list = labelled.join(" 또는 ") + (unnamed ? " 또는 다른 앞선 행동" : "");
+    // Independent rescore r142 (2026-10-21): on a node card the 「또는」 list ran to five lines and its tail was cut mid-name at 375
+    // (4 of 9 cards). A card now names at most `maxNames` and counts the rest (「… 외 3가지」), so the sentence is whole and short;
+    // the aria-label still carries every alternative.
+    const shown = labelled.slice(0, here?.maxNames ?? labelled.length);
+    const hidden = labelled.length - shown.length;
+    const list = shown.join(" 또는 ") + (hidden > 0 ? ` 외 ${hidden + unnamed}가지` : unnamed ? " 또는 다른 앞선 행동" : "");
     return kind === "지난 기회" ? `놓친 기회 ${list}` : `먼저 ${list}`;
   });
 }
@@ -751,12 +756,16 @@ export const ChapterMapScreen: React.FC = () => {
               : lockedKeyHere.length === 0 ? "open"
               : otherOpenableHere ? "partial" : "locked";
             // UI polish 2026-10-03 (gamer review 50): a locked key node also says what opens it, and where that is.
-            const keyLockWhy = lockedKeyHere.length > 0 ? lockedKeyHere.map((entry) => lockReasonWithPlace(entry.reason, chapter.events, chapter.nodes, { nodeId: node.node_id, selfTitles: lockedKeyHere.map((row) => row.title) })).join(" · ") : null;
+            const keyLockWhyFull = lockedKeyHere.length > 0 ? lockedKeyHere.map((entry) => lockReasonWithPlace(entry.reason, chapter.events, chapter.nodes, { nodeId: node.node_id, selfTitles: lockedKeyHere.map((row) => row.title) })).join(" · ") : null;
+            const keyLockWhy = lockedKeyHere.length > 0 ? lockedKeyHere.map((entry) => lockReasonWithPlace(entry.reason, chapter.events, chapter.nodes, { nodeId: node.node_id, selfTitles: lockedKeyHere.map((row) => row.title), maxNames: 2 })).join(" · ") : null;
             // r125 bug 3 (2026-10-03): on the first CH01 map 「샛강 비상계단」 read 「열 수 있는 사건 있음」 though no road led there
             // yet. The 「아직 갈 수 없음」 line (reachLine, above) now covers every place, key or not.
             const keyLockLine = !keyLockWhy ? null
               : keyEventState === "partial" ? `${lockedKeyHere.map((entry) => `「${entry.title}」`).join("·")} 잠김 · ${keyLockWhy}`
               : `열리려면 · ${keyLockWhy}`;
+            const keyLockLineFull = !keyLockWhyFull ? null
+              : keyEventState === "partial" ? `${lockedKeyHere.map((entry) => `「${entry.title}」`).join("·")} 잠김 · ${keyLockWhyFull}`
+              : `열리려면 · ${keyLockWhyFull}`;
             const deadlinesHere = activeDeadlines.filter((row) => row.placeId === node.node_id);
             // A safehouse is never "spent": resting there is its own reason to walk back.
             const nodeEvents = chapter.events.filter((event) => event.node_id === node.node_id);
@@ -776,7 +785,7 @@ export const ChapterMapScreen: React.FC = () => {
             const moveRisk = moveCost ? travelCostText(moveCost) : null;
             const moveInfectionWarning = isReachable ? travelInfectionWarning(moveCost, infectionNow) : null;
             return (
-              <button key={node.node_id} type="button" data-map-node-id={node.node_id} aria-current={isCurrent ? "location" : undefined} data-travel-target={isTravelTarget ? "true" : undefined} className={`map-node tactical-frame ${isCurrent ? "current" : ""} ${isVisited ? "visited" : ""} ${isEnabled ? "reachable" : ""} ${isTravelTarget ? "travel-target" : ""} ${nodeType}`} title={blockedReason ? `필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : node.name} aria-label={[blockedReason ? `${node.name}, 잠긴 경로, 필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : moveRisk ? `${node.name}, ${moveRisk}` : node.name, moveInfectionWarning, deadlineWarning?.text, ...deadlinesHere.map((row) => `${row.deadline.label} 기한 장소, ${hoursText(row.hoursLeft)} 남음`), keyLockWhy ? (keyEventState === "partial" ? `${reachLine ? "도착하면 열 사건 있음" : "열 수 있는 사건 있음"}, ${keyLockLine}` : `핵심 사건 잠김, 열리려면 ${keyLockWhy}`) : null, blockedReason ? reachLine : null, strandsTarget ? "이 길로 가면 이동 목표로 돌아올 수 없음" : null, isRestEligibleNode(currentChapterId, node) ? "은신처" : null, nothingLeft ? "남은 일 없음" : null].filter(Boolean).join(", ")} style={{ left: mapLayout.points[node.node_id].x, top: mapLayout.points[node.node_id].y, background: isCurrent ? "var(--accent-color)" : isTravelTarget ? "linear-gradient(rgba(219,176,92,0.24), rgba(219,176,92,0.24)), rgba(8, 10, 11, 0.86)" : isEnabled ? "linear-gradient(rgba(156, 207, 214, 0.2), rgba(156, 207, 214, 0.2)), rgba(8, 10, 11, 0.84)" : "rgba(5, 7, 8, 0.85)", borderColor: isCurrent ? "var(--accent-color)" : isTravelTarget ? "var(--gold-color)" : isEnabled ? "rgba(156, 207, 214, 0.5)" : "rgba(255, 255, 255, 0.15)", color: isCurrent ? "#08262a" : "inherit", boxShadow: isCurrent ? "0 0 20px var(--accent-glow)" : isTravelTarget ? "0 0 18px rgba(219,176,92,0.28)" : isEnabled ? "0 0 10px rgba(156, 207, 214, 0.1)" : "none", width: mapLayout.nodeWidth }} onClick={() => { if (isEnabled) selectMapNode(node); }} disabled={!isEnabled}>
+              <button key={node.node_id} type="button" data-map-node-id={node.node_id} aria-current={isCurrent ? "location" : undefined} data-travel-target={isTravelTarget ? "true" : undefined} className={`map-node tactical-frame ${isCurrent ? "current" : ""} ${isVisited ? "visited" : ""} ${isEnabled ? "reachable" : ""} ${isTravelTarget ? "travel-target" : ""} ${nodeType}`} title={blockedReason ? `필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : node.name} aria-label={[blockedReason ? `${node.name}, 잠긴 경로, 필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : moveRisk ? `${node.name}, ${moveRisk}` : node.name, moveInfectionWarning, deadlineWarning?.text, ...deadlinesHere.map((row) => `${row.deadline.label} 기한 장소, ${hoursText(row.hoursLeft)} 남음`), keyLockWhy ? (keyEventState === "partial" ? `${reachLine ? "도착하면 열 사건 있음" : "열 수 있는 사건 있음"}, ${keyLockLineFull}` : `핵심 사건 잠김, 열리려면 ${keyLockWhyFull}`) : null, blockedReason ? reachLine : null, strandsTarget ? "이 길로 가면 이동 목표로 돌아올 수 없음" : null, isRestEligibleNode(currentChapterId, node) ? "은신처" : null, nothingLeft ? "남은 일 없음" : null].filter(Boolean).join(", ")} style={{ left: mapLayout.points[node.node_id].x, top: mapLayout.points[node.node_id].y, background: isCurrent ? "var(--accent-color)" : isTravelTarget ? "linear-gradient(rgba(219,176,92,0.24), rgba(219,176,92,0.24)), rgba(8, 10, 11, 0.86)" : isEnabled ? "linear-gradient(rgba(156, 207, 214, 0.2), rgba(156, 207, 214, 0.2)), rgba(8, 10, 11, 0.84)" : "rgba(5, 7, 8, 0.85)", borderColor: isCurrent ? "var(--accent-color)" : isTravelTarget ? "var(--gold-color)" : isEnabled ? "rgba(156, 207, 214, 0.5)" : "rgba(255, 255, 255, 0.15)", color: isCurrent ? "#08262a" : "inherit", boxShadow: isCurrent ? "0 0 20px var(--accent-glow)" : isTravelTarget ? "0 0 18px rgba(219,176,92,0.28)" : isEnabled ? "0 0 10px rgba(156, 207, 214, 0.1)" : "none", width: mapLayout.nodeWidth }} onClick={() => { if (isEnabled) selectMapNode(node); }} disabled={!isEnabled}>
                 {nodeThumb ? <span className="map-node-thumb-frame" aria-hidden="true"><img className="map-node-thumb" src={nodeThumb} alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ transformOrigin: `${thumbFocus(node.node_id).x}% ${thumbFocus(node.node_id).y}%` }} /></span> : null}
                 <div className="map-node-icon" aria-hidden="true" />
                 <span className="map-node-name">{node.name}</span>
