@@ -4,7 +4,7 @@ import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
 import { chapterLabel, withObjectParticle } from "../utils/koreanLabels";
 import { getPlayerSettings } from "../utils/playerSettings";
-import { playBattleAction, playBossReveal, playCombatJudgement, playFrameCue, playSignalBurst, playResultReveal } from "../utils/audio";
+import { playBattleAction, playBossReveal, playCombatJudgement, playFrameCue, playPressureRise, playSignalBurst, playResultReveal } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
 import { applyFrameTone, frameToneLabel, part1FrameTone, runFrameCue } from "../utils/frameFx";
 import { markInteraction } from "../utils/telemetry";
@@ -490,6 +490,8 @@ const BattleEncounter: React.FC = () => {
     if (!startStatsRef.current) startStatsRef.current = { injury: injuryPercent, infection: infectionPercent, noise, stamina };
     const last = historyRef.current[historyRef.current.length - 1];
     if (last !== pressurePercent) historyRef.current = [...historyRef.current, pressurePercent].slice(-32);
+    // The approach pressure rose by 8 points or more since the last reading (a failed or partial answer): its own cue.
+    if (last !== undefined && pressurePercent >= last + 8) playPressureRise(pressurePercent >= 75);
   }, [pressurePercent, injuryPercent, infectionPercent, noise, stamina]);
   useEffect(() => {
     if (!isBoss || bossCardSeen) return;

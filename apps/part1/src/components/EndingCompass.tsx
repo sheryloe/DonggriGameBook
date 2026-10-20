@@ -53,7 +53,22 @@ function conditionHint(condition: string, stats: Record<string, unknown>, now = 
 
 // Gamer review 95/96: at the end of the run the compass turns round — every condition is settled, so for each ending the
 // player did not reach it lists what this record lacked. That is the concrete answer to "what would a second run change".
-export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: boolean }> = ({ retrospectiveEndingId, folded = false }) => {
+/** Phone width (<= 480px); the forecast compass between chapters folds there (about 280px saved). */
+function usePhoneCompass(): boolean {
+  const query = "(max-width: 480px)";
+  const [phone, setPhone] = useState(() => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(query).matches);
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return undefined;
+    const media = window.matchMedia(query);
+    const sync = () => setPhone(media.matches);
+    sync();
+    media.addEventListener?.("change", sync);
+    return () => media.removeEventListener?.("change", sync);
+  }, []);
+  return phone;
+}
+
+export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: boolean; phoneFold?: boolean }> = ({ retrospectiveEndingId, folded = false, phoneFold = false }) => {
   const stats = useGameStore((state) => state.stats);
   const flags = useGameStore((state) => state.flags);
   const inventory = useGameStore((state) => state.inventory);
@@ -68,6 +83,7 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: 
   // Gamer review 20/68: between chapters all five endings listed every missing condition — about 700px on a phone for
   // mostly 「미정」. Only the leading ending spells its conditions out; the rest open on request.
   const [showAllNeeds, setShowAllNeeds] = useState(false);
+  const isPhone = usePhoneCompass();
 
   if (!matrix || matrix.length === 0) return null;
   const seen = seenEndings();
@@ -112,11 +128,14 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: 
     ? `다른 결말 ${rows.length - 1}곳 · 가장 가까웠던 「${nearest.title}」 조건 ${nearest.met}/${nearest.total}${nearest.needs.length ? ` — ${nearest.needs[0]}` : ""}`
     : `다른 결말 ${rows.length - 1}곳`;
   const label = <p className="panel-label">{retrospectiveEndingId ? "다른 결말까지 이번 기록에 모자랐던 것" : "기록이 기울어 가는 쪽"}</p>;
-  const asFold = Boolean(retrospectiveEndingId && folded);
+  const asFold = Boolean(retrospectiveEndingId && folded) || Boolean(phoneFold && isPhone && !retrospectiveEndingId);
+  const forecastFoldMeta = best.total > 0
+    ? `지금은 ${best.title === "미발견 결말" ? (leanOf(best.id) ?? best.title) : best.title} · 조건 ${best.met}/${best.total}`
+    : `마지막 장에서 ${best.pending}개 결정`;
 
   return (
     <section className={`objective-panel tactical-frame ending-compass${asFold ? " ending-compass--folded" : ""}`} aria-label={retrospectiveEndingId ? "다른 결말까지 모자랐던 것" : "결말 나침반"} data-part1-ending-compass={best.id} data-compass-mode={retrospectiveEndingId ? "retrospective" : "forecast"}>
-      <CompassFold folded={asFold} label={label} meta={foldMeta}>
+      <CompassFold folded={asFold} label={label} meta={retrospectiveEndingId ? foldMeta : forecastFoldMeta} title={retrospectiveEndingId ? "다른 결말까지 모자랐던 것" : "기록이 기울어 가는 쪽"}>
       {axes.length ? (
         <p className="ending-compass-axes">
           {axes.map((axis) => <span key={axis.key} className="status-chip">{axis.label} · {routeValueLabel(axis.value)}</span>)}
@@ -152,12 +171,12 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: 
   );
 };
 
-const CompassFold: React.FC<{ folded: boolean; label: React.ReactNode; meta: string; children: React.ReactNode }> = ({ folded, label, meta, children }) => {
+const CompassFold: React.FC<{ folded: boolean; label: React.ReactNode; meta: string; title: string; children: React.ReactNode }> = ({ folded, label, meta, title, children }) => {
   if (!folded) return <>{label}{children}</>;
   return (
     <details className="result-record-fold ending-compass-fold" data-result-fold="compass">
       <summary>
-        <span className="result-record-fold__title">다른 결말까지 모자랐던 것</span>
+        <span className="result-record-fold__title">{title}</span>
         <span className="result-record-fold__meta">{meta}</span>
       </summary>
       <div className="ending-compass-fold__body">{children}</div>

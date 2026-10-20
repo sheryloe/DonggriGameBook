@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { hardResetPart1Run, useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
-import { chapterLabel, routeAxisLabel } from "../utils/koreanLabels";
+import { chapterLabel, routeAxisLabel, routeValueLabel } from "../utils/koreanLabels";
 import { stopEmergencyHum, stopStoryBgm, playChoiceSelect, playResultReveal } from "../utils/audio";
 import { part1EndingCodaTrack, replayPart1EndingCoda, startPart1Bgm } from "../utils/bgm";
 import { applyFrameTone, runFrameCue } from "../utils/frameFx";
@@ -53,6 +53,21 @@ export const ResultScreen: React.FC = () => {
   if (!chapter) return null;
   return <ResultScreenBody chapter={chapter} />;
 };
+
+/** True on phone widths (<= 480px). Used to fold secondary result blocks; desktop keeps them open. */
+function usePhoneWidth(): boolean {
+  const query = "(max-width: 480px)";
+  const [phone, setPhone] = useState(() => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(query).matches);
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return undefined;
+    const media = window.matchMedia(query);
+    const sync = () => setPhone(media.matches);
+    sync();
+    media.addEventListener?.("change", sync);
+    return () => media.removeEventListener?.("change", sync);
+  }, []);
+  return phone;
+}
 
 const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof contentLoader.getChapter>> }> = ({ chapter }) => {
   const store = useGameStore();
@@ -219,6 +234,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
 
   React.useEffect(() => { stopEmergencyHum(); }, []);
   const [newGameArmed, setNewGameArmed] = useState(false);
+  const isPhone = usePhoneWidth();
   const startNewGame = () => {
     playChoiceSelect();
     // The ending is kept for the next part before the run is wiped, as 「최종 기록 보기」 would have kept it.
@@ -345,13 +361,13 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         <span className="eyebrow">부상 누적</span>
         <strong style={{ fontSize: "1.8rem", color: injury > 70 ? "#e34b4b" : "inherit" }}>{injury}%</strong>
         {chapterDelta("injury", injury) ? <small className="result-stat-delta">{chapterDelta("injury", injury)}</small> : null}
-        <small className="result-stat-peak" data-part1-chapter-peak="injury" data-peak-value={peakInjury}>이 장 최고 {peakInjury}%</small>
+        <small className="result-stat-peak" data-part1-chapter-peak="injury" data-peak-value={peakInjury}>최고 {peakInjury}%</small>
       </div>
       <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
         <span className="eyebrow">감염 위험</span>
         <strong style={{ fontSize: "1.8rem", color: infection > 70 ? "#e34b4b" : "inherit" }}>{infection}%</strong>
         {chapterDelta("infection", infection, "contamination") ? <small className="result-stat-delta">{chapterDelta("infection", infection, "contamination")}</small> : null}
-        <small className="result-stat-peak" data-part1-chapter-peak="infection" data-peak-value={peakInfection}>이 장 최고 {peakInfection}%</small>
+        <small className="result-stat-peak" data-part1-chapter-peak="infection" data-peak-value={peakInfection}>최고 {peakInfection}%</small>
       </div>
       <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
         <span className="eyebrow">판단력</span>
@@ -375,9 +391,9 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
     </div>
   );
 
-  const lootPanel = (
-    <div className="objective-panel tactical-frame fx-result-loot" style={{ background: "rgba(0,0,0,0.4)", border: "none", marginTop: "16px" }}>
-      <p className="panel-label">{inventoryDelta ? "이 장의 물자" : "회수 물자 기록"}</p>
+  const lootTitle = inventoryDelta ? "이 장의 물자" : "회수 물자 기록";
+  const lootBody = (
+    <>
       {inventoryDelta ? (
         <div className="result-loot-delta" data-gained={inventoryDelta.gained.length} data-spent={inventoryDelta.spent.length}>
           <p><b>얻은 것</b><span>{inventoryDelta.gained.length ? listDelta(inventoryDelta.gained, "+") : "새로 얻은 물자 없음"}</span></p>
@@ -396,6 +412,21 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         {inventory.length === 0 ? <span style={{ opacity: 0.5, fontSize: "0.8rem" }}>회수한 물자가 없습니다.</span> : null}
       </div>
       )}
+    </>
+  );
+  // Phones: the loot list is secondary (the bag fold below keeps the full inventory), so it folds behind one line.
+  const lootPanel = isPhone ? (
+    <details className="result-record-fold fx-result-loot" data-result-fold="loot-delta">
+      <summary>
+        <span className="result-record-fold__title">{lootTitle}</span>
+        <span className="result-record-fold__meta">{inventoryDelta ? `얻은 것 ${inventoryDelta.gained.length}가지${inventoryDelta.spent.length ? ` · 쓴 것 ${inventoryDelta.spent.length}가지` : ""}` : `${inventory.length}가지`}</span>
+      </summary>
+      <div className="objective-panel tactical-frame" style={{ background: "rgba(0,0,0,0.4)", border: "none" }}>{lootBody}</div>
+    </details>
+  ) : (
+    <div className="objective-panel tactical-frame fx-result-loot" style={{ background: "rgba(0,0,0,0.4)", border: "none", marginTop: "16px" }}>
+      <p className="panel-label">{lootTitle}</p>
+      {lootBody}
     </div>
   );
 
@@ -548,10 +579,16 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
               {(chapter.ending_matrix ?? []).map((entry) => {
                 const seen = endingsSeen.includes(entry.ending_id);
                 const axes = Array.from(new Set((JSON.stringify((entry as { conditions?: unknown }).conditions ?? "").match(/route\.(truth|control|compassion|underworld)/gu) ?? []).map((token) => routeAxisLabel(token) ?? token)));
+                // Gamer review 17 (2026-10-20): the four unseen cards all read 「…조합이 달라지면 열린다」. Each now names the route
+                // values its conditions lean on (the same words the ending compass uses), without naming the ending.
+                const leanWords = Array.from(new Set(((entry as { conditions?: unknown[] }).conditions ?? []).flatMap((condition) => {
+                  const route = /^route\.([a-z_]+)=([a-z_]+)$/u.exec(String(condition));
+                  return route ? [routeValueLabel(route[2])] : [];
+                })));
                 return (
                   <li key={entry.ending_id} data-ending-seen={seen ? "true" : "false"} data-ending-current={entry.ending_id === ending.endingId ? "true" : undefined}>
                     <strong>{seen ? entry.title : "미발견 결말"}</strong>
-                    <span>{seen ? entry.summary : axes.length ? `${axes.join(" · ")} 조합이 달라지면 열린다` : "다른 경로 조합에서 열린다"}</span>
+                    <span>{seen ? entry.summary : leanWords.length ? `${leanWords.join(" · ")} 쪽으로 기울면 열린다` : axes.length ? `${axes.join(" · ")} 조합이 달라지면 열린다` : "다른 경로 조합에서 열린다"}</span>
                   </li>
                 );
               })}
@@ -611,7 +648,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         ) : null}
 
         {/* Gamer review 56/66: the compass follows the chapter numbers and the continue button, so a phone reaches both first. */}
-        {!isLastChapter && phase >= 1 ? <EndingCompass /> : null}
+        {!isLastChapter && phase >= 1 ? <EndingCompass phoneFold /> : null}
 
         {/* Ending: the final tiles, bag and evidence fold behind one line each (rows 20/68 pattern). */}
         {phase >= 1 && isLastChapter ? (

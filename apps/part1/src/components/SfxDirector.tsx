@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useGameStore } from "../store/gameStore";
 import { getActiveDeadlines } from "../utils/survival";
-import { footstepSurfaceForChapter, playChapterClear, playDeadlineAlarm, playDeadlineExpired, playEvidenceFound, playFootsteps, playInfectionCreep, playNoiseSpike, playQuestResolved, playRecovery, playRunLost, playWoundTaken } from "../utils/audio";
+import { footstepSurfaceForChapter, playChapterClear, playDeadlineAlarm, playDeadlineExpired, playEvidenceFound, playExhaustion, playFootsteps, playInfectionCreep, playNoiseSpike, playQuestResolved, playRecovery, playRunLost, playWoundTaken } from "../utils/audio";
 
 // Gamer review 76: travel, wounds, infection, recovery, the deadline and the end of a chapter or a run were silent.
 // This listens to the store and plays one short synthesised cue per change. Loading a record or entering a new
@@ -36,6 +36,8 @@ export function SfxDirector(): null {
     if (injury > last.injury) playWoundTaken(injury - last.injury);
     else if (infection > last.infection) playInfectionCreep();
     else if (injury < last.injury || infection < last.infection || stamina >= last.stamina + 10) playRecovery();
+    // Running out of breath (stamina reaches 0) has its own cue; a recovery above wins when both happen in one update.
+    if (stamina <= 0 && last.stamina > 0 && !(injury < last.injury || infection < last.infection)) playExhaustion();
     if (nodeId && last.nodeId && nodeId !== last.nodeId) playFootsteps(footstepSurfaceForChapter(chapterId));
     // A loud choice (noise +3 or more, or crossing into the danger band) and a newly archived record.
     if (noise >= last.noise + 3 || (noise >= 70 && last.noise < 70)) playNoiseSpike(noise >= 70);
