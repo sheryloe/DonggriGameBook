@@ -3,7 +3,7 @@
 
 /* ---- 41: the type pill (전투/탐색/기록/은신처) sits on the thumbnail's corner instead of taking its own 26px row,
    so every card is shorter and the map packs tighter. On a dark backing it reads on any card colour. ---- */
-.map-canvas .map-node .map-node-thumb + .map-node-icon {
+.map-canvas .map-node .map-node-thumb-frame + .map-node-icon {
   position: absolute;
   top: 13px;
   left: 13px;
@@ -16,7 +16,7 @@
   line-height: 18px;
   z-index: 1;
 }
-.map-canvas .map-node.safehouse .map-node-thumb + .map-node-icon::before { color: var(--accent-color); }
+.map-canvas .map-node.safehouse .map-node-thumb-frame + .map-node-icon::before { color: var(--accent-color); }
 
 /* ---- 41: the current card is teal; its red/gold notes were pink-on-teal ---- */
 .map-canvas .map-node.current small,

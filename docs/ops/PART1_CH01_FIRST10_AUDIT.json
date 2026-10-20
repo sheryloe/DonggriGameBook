@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.part1.ch01_first10_audit.v1",
-  "generated_at": "2026-10-20T10:18:59.151Z",
+  "generated_at": "2026-10-20T11:26:11.665Z",
   "scope": "CH01 first 10 minute runtime choice quality",
   "pass": true,
   "public_go_allowed": false,

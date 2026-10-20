@@ -1103,11 +1103,11 @@ export function playNoiseSpike(danger: boolean): void {
 /** The approach pressure just rose. `high` = the gauge is past three quarters: a longer, lower swell with a second pulse. */
 export function playPressureRise(high: boolean): void {
   playSynthParts("pressure-rise", [
-    { type: "sine", from: high ? 48 : 58, to: high ? 82 : 76, at: 0, duration: high ? 0.95 : 0.6, volume: high ? 0.05 : 0.034 },
-    { type: "triangle", from: 150, to: high ? 210 : 180, at: 0.04, duration: high ? 0.8 : 0.45, volume: high ? 0.012 : 0.008, lowpass: 900 },
-    { type: "sine", from: 66, to: 54, at: high ? 0.52 : 0.34, duration: 0.2, volume: high ? 0.038 : 0.022 },
+    { type: "sine", from: high ? 48 : 58, to: high ? 82 : 76, at: 0.26, duration: high ? 0.95 : 0.6, volume: high ? 0.05 : 0.034 },
+    { type: "triangle", from: 150, to: high ? 210 : 180, at: 0.3, duration: high ? 0.8 : 0.45, volume: high ? 0.012 : 0.008, lowpass: 900 },
+    { type: "sine", from: 66, to: 54, at: high ? 0.78 : 0.6, duration: 0.2, volume: high ? 0.038 : 0.022 },
   ], [
-    { at: 0, duration: high ? 0.9 : 0.55, volume: high ? 0.016 : 0.01, filter: "bandpass", frequency: 420, frequencyTo: high ? 900 : 650, q: 0.9 },
+    { at: 0.26, duration: high ? 0.9 : 0.55, volume: high ? 0.016 : 0.01, filter: "bandpass", frequency: 420, frequencyTo: high ? 900 : 650, q: 0.9 },
   ]);
 }
 

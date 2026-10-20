@@ -228,12 +228,13 @@ function TravelCostChips({ cost, infectionNow = 0 }: { cost: { time: number; noi
   );
 }
 
-/** Gamer review 89/49 (2026-10-20): the node thumbnails were the same wide background cut to the same centre strip. Each node now shows
- *  its own horizontal slice (stable per node id, 15..85% across the picture) so neighbouring places stop looking identical. */
-function thumbFocus(nodeId: string): number {
+/** Gamer review 89/49 (2026-10-20): the 16:9 picture filled the thumbnail box with no horizontal room, so a different object-position
+ *  changed nothing. The picture is now zoomed 1.7x inside a clipping frame, around a point that is stable per node id
+ *  (x 22..78%, y 30..70%), so neighbouring places show different parts of the scene. */
+function thumbFocus(nodeId: string): { x: number; y: number } {
   let hash = 7;
   for (let index = 0; index < nodeId.length; index += 1) hash = (hash * 31 + nodeId.charCodeAt(index)) >>> 0;
-  return 15 + (hash % 71);
+  return { x: 22 + (hash % 57), y: 30 + (Math.floor(hash / 57) % 41) };
 }
 
 export const ChapterMapScreen: React.FC = () => {
@@ -767,7 +768,7 @@ export const ChapterMapScreen: React.FC = () => {
             const moveInfectionWarning = isReachable ? travelInfectionWarning(moveCost, infectionNow) : null;
             return (
               <button key={node.node_id} type="button" data-map-node-id={node.node_id} aria-current={isCurrent ? "location" : undefined} data-travel-target={isTravelTarget ? "true" : undefined} className={`map-node tactical-frame ${isCurrent ? "current" : ""} ${isVisited ? "visited" : ""} ${isEnabled ? "reachable" : ""} ${isTravelTarget ? "travel-target" : ""} ${nodeType}`} title={blockedReason ? `필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : node.name} aria-label={[blockedReason ? `${node.name}, 잠긴 경로, 필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : moveRisk ? `${node.name}, ${moveRisk}` : node.name, moveInfectionWarning, deadlineWarning?.text, ...deadlinesHere.map((row) => `${row.deadline.label} 기한 장소, ${hoursText(row.hoursLeft)} 남음`), keyLockWhy ? (keyEventState === "partial" ? `${reachLine ? "도착하면 열 사건 있음" : "열 수 있는 사건 있음"}, ${keyLockLine}` : `핵심 사건 잠김, 열리려면 ${keyLockWhy}`) : null, blockedReason ? reachLine : null, strandsTarget ? "이 길로 가면 이동 목표로 돌아올 수 없음" : null, isRestEligibleNode(currentChapterId, node) ? "은신처" : null, nothingLeft ? "남은 일 없음" : null].filter(Boolean).join(", ")} style={{ left: mapLayout.points[node.node_id].x, top: mapLayout.points[node.node_id].y, background: isCurrent ? "var(--accent-color)" : isTravelTarget ? "linear-gradient(rgba(219,176,92,0.24), rgba(219,176,92,0.24)), rgba(8, 10, 11, 0.86)" : isEnabled ? "linear-gradient(rgba(156, 207, 214, 0.2), rgba(156, 207, 214, 0.2)), rgba(8, 10, 11, 0.84)" : "rgba(5, 7, 8, 0.85)", borderColor: isCurrent ? "var(--accent-color)" : isTravelTarget ? "var(--gold-color)" : isEnabled ? "rgba(156, 207, 214, 0.5)" : "rgba(255, 255, 255, 0.15)", color: isCurrent ? "#08262a" : "inherit", boxShadow: isCurrent ? "0 0 20px var(--accent-glow)" : isTravelTarget ? "0 0 18px rgba(219,176,92,0.28)" : isEnabled ? "0 0 10px rgba(156, 207, 214, 0.1)" : "none", width: mapLayout.nodeWidth }} onClick={() => { if (isEnabled) selectMapNode(node); }} disabled={!isEnabled}>
-                {nodeThumb ? <img className="map-node-thumb" src={nodeThumb} alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ objectPosition: `${thumbFocus(node.node_id)}% 50%` }} /> : null}
+                {nodeThumb ? <span className="map-node-thumb-frame" aria-hidden="true"><img className="map-node-thumb" src={nodeThumb} alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ transformOrigin: `${thumbFocus(node.node_id).x}% ${thumbFocus(node.node_id).y}%` }} /></span> : null}
                 <div className="map-node-icon" aria-hidden="true" />
                 <span className="map-node-name">{node.name}</span>
                 {isCurrent ? <small className="map-node-state">현재 위치</small> : isTravelTarget ? <small className="map-node-state">이동 목표</small> : null}

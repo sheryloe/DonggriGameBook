@@ -204,6 +204,13 @@ while (step < steps && (Date.now() - startT) < maxMinutes * 60000) {
   if (!shotSeen.has(screen + (chapterNow ?? ""))) { shotSeen.add(screen + (chapterNow ?? "")); await shot(`k_${String(step).padStart(4, "0")}_${screen}_${chapterNow ?? "x"}`, screen === "RESULT"); }
   else if (step % shotEvery === 0 && sameCount === 0) await shot(`s_${String(step).padStart(4, "0")}_${screen}`);
 
+  // tall event screens: dump the block heights so a density lane can see what is tall (only when the document is > 2,000px)
+  if (screen === "EVENT") {
+    try {
+      const dump = await page.evaluate(() => { const root = document.querySelector(".event-layout") ?? document.querySelector(".event-screen"); if (!root) return null; const docH = document.documentElement.scrollHeight; if (docH < 2000) return null; const rows = []; const walk = (el, d) => { for (const c of [...el.children]) { const r = c.getBoundingClientRect(); if (r.height > 60) rows.push({ d, tag: c.tagName.toLowerCase(), cls: (c.className?.toString() ?? "").slice(0, 60), h: Math.round(r.height), text: (c.innerText ?? "").replace(/\s+/g, " ").slice(0, 40) }); if (d < 2) walk(c, d + 1); } }; walk(root, 0); return { docH, title: document.querySelector(".event-copy h1, .event-copy h2")?.textContent?.trim() ?? "", rows }; });
+      if (dump && !shotSeen.has("evdump_" + dump.title + dump.docH)) { shotSeen.add("evdump_" + dump.title + dump.docH); fs.writeFileSync(path.join(out, `event_tall_${String(step).padStart(4, "0")}.json`), JSON.stringify(dump, null, 1)); }
+    } catch (e) { /* ignore */ }
+  }
   const m = await page.evaluate(METRICS); addAgg(m, step, screen);
   if (m.overflowX > 1 || m.hudTop < 0) { const key = `ov_${screen}_${step}`; if (!shotSeen.has(key) && shotSeen.size < 400) { shotSeen.add(key); await shot(`anom_${String(step).padStart(4, "0")}_${screen}`); } }
 

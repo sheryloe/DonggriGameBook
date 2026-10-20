@@ -583,7 +583,8 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                 // values its conditions lean on (the same words the ending compass uses), without naming the ending.
                 const leanWords = Array.from(new Set(((entry as { conditions?: unknown[] }).conditions ?? []).flatMap((condition) => {
                   const route = /^route\.([a-z_]+)=([a-z_]+)$/u.exec(String(condition));
-                  return route ? [routeValueLabel(route[2])] : [];
+                  if (route) return [routeValueLabel(route[2])];
+                  return /^route\.strain>=/u.test(String(condition)) ? ["누적 부담"] : [];
                 })));
                 return (
                   <li key={entry.ending_id} data-ending-seen={seen ? "true" : "false"} data-ending-current={entry.ending_id === ending.endingId ? "true" : undefined}>
