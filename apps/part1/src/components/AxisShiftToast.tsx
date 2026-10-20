@@ -101,6 +101,8 @@ export const AxisShiftToast: React.FC = () => {
         <p key={message.key} className="axis-shift-toast" data-part1-axis-shift="true" data-axis-shift-note="true" title={`경로가 기울었다 · ${message.text} — ${message.note}`}>
           <span className="eyebrow">경로가 기울었다</span>
           <strong>{message.text}</strong>
+          {/* A space between the two: on a phone they flow as one text, and the live region read 「구조 쪽으로이 기울기는…」 without it. */}
+          {" "}
           <small className="axis-shift-toast__note">{message.note}</small>
         </p>
       ) : null}

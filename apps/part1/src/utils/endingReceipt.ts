@@ -380,7 +380,7 @@ export function buildPart1EndingReceipt(input: EndingReceiptInput, endingId: str
   const strain = statRef(input, "route.strain");
   const humanCost: EndingReceiptEvidenceRow = {
     label: "남은 인적 비용",
-    text: `기한 실패 ${failedCount}건, 부상 ${injury.observed}%, 감염 ${infection.observed}%, 오염 ${Math.min(100, Number(contamination.observed))}%, 누적 부담 ${strain.observed}이 이 결말의 실제 비용으로 남았습니다.`,
+    text: `기한 실패 ${failedCount}건, 부상 ${injury.observed}%, 감염 ${infection.observed}%, 오염 ${Math.min(100, Number(contamination.observed))}%, 누적 부담 ${withSubjectParticle(String(strain.observed))} 이 결말의 실제 비용으로 남았습니다.`,
     refs: [
       { kind: "failed_quest_count", key: "failedQuestIds.length", observed: failedCount },
       injury,
