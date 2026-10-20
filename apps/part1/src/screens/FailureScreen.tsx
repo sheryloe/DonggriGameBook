@@ -107,6 +107,10 @@ export const FailureScreen: React.FC = () => {
     .map((id) => contentLoader.getChapter(id))
     .reduce((sum, chapter) => sum + completedQuestIds(chapter, useGameStore.getState()).length, 0);
   // r125 review 35: the chapter restart loses what was picked up in this chapter — name it, not just a count.
+  // 2026-10-20 (rescore r134 P2): seven deaths in a row restarted at the same 85% injury and the screen never said so.
+  const checkpointStats = (checkpoint?.state as { stats?: Record<string, number> } | undefined)?.stats ?? null;
+  const checkpointInjury = checkpointStats ? Math.ceil(Number(checkpointStats.injury ?? 0)) : null;
+  const checkpointInfection = checkpointStats ? Math.ceil(Number(checkpointStats.infection ?? checkpointStats.contamination ?? 0)) : null;
   const checkpointInventory = (checkpoint?.state as { inventory?: Array<{ item_id: string; quantity?: number }> } | undefined)?.inventory ?? null;
   const gainedThisChapter = checkpointInventory ? inventory
     .map((entry) => {
@@ -181,6 +185,7 @@ export const FailureScreen: React.FC = () => {
                   <section className="failure-block failure-block--restart" data-failure-checkpoint-loss={checkpointLoss ? "true" : undefined} aria-label="장 시작 지점에서 다시">
                     <p className="failure-block__label">{chapterLabel(checkpoint.chapterId)} 시작 지점에서 다시</p>
                     <p><b>남는 것</b><span>{chapterLabel(checkpoint.chapterId)}에 들어섰을 때의 기록·소지품·관계</span></p>
+                    {checkpointInjury !== null && checkpointInfection !== null ? <p data-failure-checkpoint-stats="true"><b>다시 시작할 때 수치</b><span>부상 {checkpointInjury}% · 감염 위험 {checkpointInfection}%{checkpointInjury >= 60 ? " — 부상이 높은 채로 시작합니다" : ""}</span></p> : null}
                     {checkpointLoss ? <p data-failure-chapter-loss="true"><b>잃는 것</b><span>이 장에서 연 장면 {checkpointLoss.events} · 완료한 의뢰 {checkpointLoss.quests}{questsCompletedBeforeChapter > 0 ? ` (들어오기 전에 끝낸 ${questsCompletedBeforeChapter}개는 남음)` : ""} · 새 증거 {checkpointLoss.evidence}</span></p> : null}
                     {checkpointLoss && gainedThisChapter ? <p data-failure-chapter-items="true"><b>얻은 물자</b><span>{gainedThisChapter}</span></p> : null}
                   </section>

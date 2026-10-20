@@ -5837,14 +5837,20 @@ body {
 /* ---- lane 7 (2026-09-17, gamer review r16) ---- */
 /* F54: skip chip pinned inside the copy article (the article is a grid → needs a positioned ancestor) */
 .event-copy { position: relative; }
+/* 2026-10-20 (rescore r134 P3): the chip measured 69x30px. The button box is now 44px high; the visible chip is drawn by ::before
+   at its old size, so the page looks the same and the touch target is 44px. */
 .event-reveal-skip {
-  position: absolute; top: 8px; right: 10px; z-index: 3;
-  width: auto; min-height: 30px; padding: 4px 10px;
-  border: 1px solid rgba(156, 207, 214, 0.35); border-radius: 6px;
-  background: rgba(5, 7, 8, 0.82); color: var(--text-main);
-  font-family: var(--body-font); font-size: 0.74rem; font-weight: 800; letter-spacing: 0; cursor: pointer;
+  position: absolute; top: 1px; right: 3px; z-index: 3;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: auto; min-width: 44px; min-height: 44px; padding: 0 17px;
+  border: 0; border-radius: 6px; background: transparent; color: var(--text-main);
+  font-family: var(--body-font); font-size: 0.8125rem; font-weight: 800; letter-spacing: 0; cursor: pointer;
 }
-.event-reveal-skip:hover { border-color: var(--accent-color); }
+.event-reveal-skip::before {
+  content: ""; position: absolute; z-index: -1; inset: 7px 7px;
+  border: 1px solid rgba(156, 207, 214, 0.35); border-radius: 6px; background: rgba(5, 7, 8, 0.82);
+}
+.event-reveal-skip:hover::before, .event-reveal-skip:focus-visible::before { border-color: var(--accent-color); }
 /* D33: the log is its own scroll box on every width */
 .encounter-screen .encounter-log .battle-log-list { max-height: 220px; overflow-y: auto; }
 /* D32: lighter action chips */

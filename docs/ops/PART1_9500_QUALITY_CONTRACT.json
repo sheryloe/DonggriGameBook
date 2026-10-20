@@ -1095,7 +1095,7 @@
     },
     "tts": {
       "files": 7,
-      "projection_sha256": "f195f246939c813a68c50655b46c342ec8012a4750bf25994afbd665af4cc834",
+      "projection_sha256": "fdfd35de5ee403ec0aeb3bad61e5c1177eb43e70bba16fc5a4b8c9737a5bba2f",
       "approved_voice_projection_sha256": "af143aab84dd54535e93b161c2cc12a5d6ce164589777b4b55b37354ac0212dc",
       "text_lock_content_sha256": "8eee3517f0d3bb2a60c4c95226daadfc99899bdc4b9652ebd6d037f15d03f9d6",
       "audio_set_fingerprint": "f50b39a7dbdf132df11e3c5e2ddd892a1def802d3a161c353e013ecb12c0d86a",
@@ -1103,8 +1103,8 @@
       "rows": [
         {
           "path": "apps/part1/src/content/approvedVoiceManifest.json",
-          "bytes": 842426,
-          "sha256": "f5d8e9d96df1b83dfb731070994544fd2ef8603edea076e8a346febdd2e73bae"
+          "bytes": 852358,
+          "sha256": "22ecd4d0274a51fcab97f8fd05f234668f503bb3e72a94fc8d0fc629597927df"
         },
         {
           "path": "apps/part1/src/content/approvedVoiceManifest.ts",
@@ -11122,6 +11122,6 @@
   "integrity": {
     "canonicalization": "recursive-key-sorted compact JSON UTF-8",
     "auditor_source_sha256": "bc273a42d2ed2edd2074fe2d4914a446ef2e6c4c96b46084b689fcd7cfda5ead",
-    "contract_payload_sha256": "0416eb91b04ec353877aaf99cf86a28b0886ba09acc1877e04504a5786de0b8f"
+    "contract_payload_sha256": "7ab348af9e56c087652d78c0bdfc5d786867e86bd23024bdbee17e8d2b74ad25"
   }
 }
