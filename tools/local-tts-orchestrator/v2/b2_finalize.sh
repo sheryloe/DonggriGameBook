@@ -5,20 +5,21 @@
 #   verified-by: user-batch-approval+machine-asr (default: approved on the scorecard) | user-human-listening (every line heard)
 #   P1_SKIP_PROMOTE=1           skip promotion + index repair (release without voice changes)
 #   P1_KINDS=narration,system   promote only these cue kinds (use with assemble_b2.sh --current-dialogue so dialogue cues stay byte-identical)
+#   P1_SOURCE=<dir> P1_CHAPTERS="CH01 CH05" P1_PARTIAL=1   partial promotion from another source tree (e.g. production-oh: six 오태식 lines, every other cue untouched)
 set -u
 REF=$1; VB=${2:-user-batch-approval+machine-asr}; KINDS=${P1_KINDS:+--kinds=$P1_KINDS}
 cd "$(dirname "$0")/../../.."
-T=F:/DonggriPlatform_Asset/runtime/DonggrolGameBook/tts-orchestrator/production-b2
+T=${P1_SOURCE:-F:/DonggriPlatform_Asset/runtime/DonggrolGameBook/tts-orchestrator/production-b2}; PART=${P1_PARTIAL:+--allow-partial}
 DAY=$(date +%Y-%m-%d); O=G:/Donggri_DevDrive/storage/codex-control/specs/20260907-donggrolgamebook-p1-quest-redesign-v1/evidence/DonggrolGameBook/$DAY/${P1_LANE:-lane-voice-b2}; mkdir -p "$O"
 fail(){ echo "[FAIL] $1" | tee -a "$O/chain.log"; exit 1; }
 step(){ echo "[$(date +%H:%M:%S)] $1" | tee -a "$O/chain.log"; }
 aid(){ node -e 'console.log(new Date().toISOString().replace(/[-:.]/g,"")+"-"+require("crypto").randomBytes(4).toString("hex"))'; }
 digest(){ node -p 'require(process.argv[1]).plan_digest' "$1"; }
 if [ -z "${P1_SKIP_PROMOTE:-}" ]; then   # P1_SKIP_PROMOTE=1: UI/CSS-only release, voice cues stay as promoted
-for CH in CH01 CH02 CH03 CH04 CH05; do
-  node scripts/promote-part1-voice-v2.mjs --chapter=$CH --source=$T/$CH $KINDS --plan > "$O/promote.$CH.plan.json" 2>&1 || fail "promote plan $CH: $(tail -c 300 "$O/promote.$CH.plan.json")"
+for CH in ${P1_CHAPTERS:-CH01 CH02 CH03 CH04 CH05}; do
+  node scripts/promote-part1-voice-v2.mjs --chapter=$CH --source=$T/$CH $KINDS $PART --plan > "$O/promote.$CH.plan.json" 2>&1 || fail "promote plan $CH: $(tail -c 300 "$O/promote.$CH.plan.json")"
   grep -q '"takes_missing"' "$O/promote.$CH.plan.json" && fail "promote $CH: takes missing (run assemble_b2.sh first)"
-  node scripts/promote-part1-voice-v2.mjs --chapter=$CH --source=$T/$CH $KINDS --apply --approval-ref="$REF" --verified-by=$VB > "$O/promote.$CH.json" 2>&1 || fail "promote $CH: $(tail -c 300 "$O/promote.$CH.json")"
+  node scripts/promote-part1-voice-v2.mjs --chapter=$CH --source=$T/$CH $KINDS $PART --apply --approval-ref="$REF" --verified-by=$VB > "$O/promote.$CH.json" 2>&1 || fail "promote $CH: $(tail -c 300 "$O/promote.$CH.json")"
   grep -q '"promoted"' "$O/promote.$CH.json" || fail "promote $CH refused: $(head -c 300 "$O/promote.$CH.json")"
   step "promoted $CH"
 done

@@ -176,7 +176,11 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
       ? canComplementOnMap
         ? "필수 목표가 남아 있습니다. 지도에서 보완하거나, 손실을 기록한 채 다음 구역으로 넘어갈 수 있습니다."
         : "필수 목표가 남아 있지만 이 구역에서 더 열 수 있는 사건은 없습니다. 손실을 기록한 채 다음 구역으로 넘어갑니다."
-      : "필수 목표가 정리됐습니다. 다음 구역으로 넘어가도 기록 손실이 없습니다.";
+      // Beta playtest (2026-10-21): 「놓침 3건」 and 「기록 손실이 없습니다」 shared a screen and read as a contradiction;
+      // the missed quests are optional work, the sentence is about the required goals. Say both.
+      : missedQuests.length > 0
+        ? `필수 목표는 정리됐습니다. 놓친 의뢰 ${missedQuests.length}건은 기록에 남고, 다음 구역으로 가는 데는 영향이 없습니다.`
+        : "필수 목표가 정리됐습니다. 다음 구역으로 넘어가도 기록 손실이 없습니다.";
   // WI-184 (C-23): the intro panel names the next action; the verdict panel below keeps the full sentence.
   const readinessSummary = isLastChapter
     ? "후일담과 최종 기록을 읽고 저장하세요."

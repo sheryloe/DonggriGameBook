@@ -313,7 +313,9 @@ function choiceConditionNote(choice: Choice, stats: Record<string, unknown>, fla
   const numericHint = statThresholdHint(choice.conditions ?? [], stats);
   const hint = numericHint && (!flavour || STAT_TEMPLATE_HINTS.has(flavour)) ? numericHint : flavour;
   const current = lockReason && choice.current_label ? ` · ${choice.current_label}` : "";
-  if (!lockReason) return hint || null;
+  // Beta playtest (2026-10-21): an enabled card that still read 「유리정원에서 고용량 축전기를 챙겨 왔어야 한다」 looked locked
+  // to a player who did carry the item. A met inventory requirement now says so; other met hints stay as authored.
+  if (!lockReason) return hint && (choice.conditions ?? []).some((condition) => condition.startsWith("item:")) ? `${state} · ${hint}` : hint || null;
   return `${state}${hint ? ` · ${hint}` : ""}${current}`;
 }
 

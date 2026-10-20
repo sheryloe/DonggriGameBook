@@ -118,16 +118,16 @@
       "transcript": "장비는 여섯 점. 수령표에 손도장부터 찍고 나가라.",
       "sourceTextSha256": "63d5e2f4844412a384a02c5ca4a5813c96538a77aab641cd7e6421fc3f4c39d0",
       "runtimePath": "/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_hub_oh_taesik_L1.mp3",
-      "bytes": 36717,
-      "sha256": "b6ec0d9fdfaffdd334d05bf978d67bf2c006be75f2e22a4548628c5658e47945",
-      "durationSeconds": 4.56,
+      "bytes": 38829,
+      "sha256": "2e1dfe0bfa2f503717a6bcd4bf2d238095d6c45ffeca8c21f9e3cb558d26b7ae",
+      "durationSeconds": 4.82,
       "runtimeApproved": true,
       "approval": {
-        "candidateId": "voice-v4 cosyvoice3-zeroshot-reference-manifest-v6 command take p2 cer 0.1 · trim + loudnorm -16 LUFS · mp3 64k",
+        "candidateId": "voice-v4 qwen3-1.7b-voicedesign-performance+cosyvoice3-vc-refs-oh-v7 command take 2 cer 0.1 · trim + loudnorm -16 LUFS · mp3 64k",
         "transcriptVerifiedBy": "user-batch-approval+machine-asr",
         "automaticAsrExact": false,
         "referenceCommercialRuntimeRightsConfirmed": true,
-        "decisionRef": "USER-20261012-P1-PLAN-GO-L1L2"
+        "decisionRef": "USER-20261021-P1-OH-C-VOICE"
       }
     },
     {
@@ -140,16 +140,16 @@
       "transcript": "가져간 건 전부 적힌다. 두고 온 것도 적힌다.",
       "sourceTextSha256": "a98cf10b3a76c587c5d089670627d3f1a71304d06d486c146dba9b9f5e4e5343",
       "runtimePath": "/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_hub_oh_taesik_L2.mp3",
-      "bytes": 37869,
-      "sha256": "cacf2cfe63949befe246497ded17d9a76c72c886f5ba210f7959a2164b4263bb",
-      "durationSeconds": 4.7,
+      "bytes": 32109,
+      "sha256": "f178e66dc01c750013097e91ad8549fd73bd04bd7b7311902e78857928d869e1",
+      "durationSeconds": 3.98,
       "runtimeApproved": true,
       "approval": {
-        "candidateId": "voice-v4 cosyvoice3-zeroshot-reference-manifest-v6 grave take p1 cer 0 · trim + loudnorm -16 LUFS · mp3 64k",
+        "candidateId": "voice-v4 qwen3-1.7b-voicedesign-performance+cosyvoice3-vc-refs-oh-v7 grave take 2 cer 0 · trim + loudnorm -16 LUFS · mp3 64k",
         "transcriptVerifiedBy": "user-batch-approval+machine-asr",
         "automaticAsrExact": true,
         "referenceCommercialRuntimeRightsConfirmed": true,
-        "decisionRef": "USER-20261012-P1-PLAN-GO-L1L2"
+        "decisionRef": "USER-20261021-P1-OH-C-VOICE"
       }
     },
     {
@@ -932,16 +932,16 @@
       "transcript": "회수 목록은 다 채웠다. 빈칸에는 누굴 두고 왔는지까지 적어라.",
       "sourceTextSha256": "579da7991a81d9c45977845de7d859327d13920abf11ff14ff30809f14849b65",
       "runtimePath": "/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_oh_taesik_receipt_L1.mp3",
-      "bytes": 38445,
-      "sha256": "a611bfe4fa3fbe75649d9ea7ebdd01fa93d9ffac6d929274b7c7b87415ad0d13",
-      "durationSeconds": 4.78,
+      "bytes": 39789,
+      "sha256": "e99eb3d81a9c495cf347c0abad0861588146b2d4c8e6e0e958440ead5f8bcc55",
+      "durationSeconds": 4.94,
       "runtimeApproved": true,
       "approval": {
-        "candidateId": "voice-v4 cosyvoice3-zeroshot-reference-manifest-v6 command take p4 cer 0.04 · trim + loudnorm -16 LUFS · mp3 64k",
+        "candidateId": "voice-v4 qwen3-1.7b-voicedesign-performance+cosyvoice3-vc-refs-oh-v7 command take 2 cer 0 · trim + loudnorm -16 LUFS · mp3 64k",
         "transcriptVerifiedBy": "user-batch-approval+machine-asr",
-        "automaticAsrExact": false,
+        "automaticAsrExact": true,
         "referenceCommercialRuntimeRightsConfirmed": true,
-        "decisionRef": "USER-20261012-P1-PLAN-GO-L1L2"
+        "decisionRef": "USER-20261021-P1-OH-C-VOICE"
       }
     },
     {
@@ -954,16 +954,16 @@
       "transcript": "목록은 자랑하려고 쓰는 게 아니다. 다음 사람이 어디서부터 찾을지 보라고 쓰는 거다.",
       "sourceTextSha256": "08f118eeff4bca489a347d32ca3207ecef320be579214c861e37a2541ea21ffa",
       "runtimePath": "/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_oh_taesik_receipt_L2.mp3",
-      "bytes": 52461,
-      "sha256": "0ab6f614c6c67167806711d717fb074d462db80f9d19d5e5f51b90f9e3653514",
-      "durationSeconds": 6.53,
+      "bytes": 51501,
+      "sha256": "2d9cd026c7f8e816b29939bf4cfb97b5a299c3dfd138a8580fea91e5ac3d93f2",
+      "durationSeconds": 6.41,
       "runtimeApproved": true,
       "approval": {
-        "candidateId": "voice-v4 cosyvoice3-zeroshot-reference-manifest-v6 grave take p1 cer 0 · trim + loudnorm -16 LUFS · mp3 64k",
+        "candidateId": "voice-v4 qwen3-1.7b-voicedesign-performance+cosyvoice3-vc-refs-oh-v7 grave take 2 cer 0 · trim + loudnorm -16 LUFS · mp3 64k",
         "transcriptVerifiedBy": "user-batch-approval+machine-asr",
         "automaticAsrExact": true,
         "referenceCommercialRuntimeRightsConfirmed": true,
-        "decisionRef": "USER-20261012-P1-PLAN-GO-L1L2"
+        "decisionRef": "USER-20261021-P1-OH-C-VOICE"
       }
     },
     {
@@ -14110,16 +14110,16 @@
       "transcript": "사람은 남하로 인계했다. 기록은 여의도에 남겼다.",
       "sourceTextSha256": "f81ad9eb1ee42a89bf6e1ea11ee4d0ded02ef87e715e3509031951f6fe8e4818",
       "runtimePath": "/generated/audio/tts/P1/CH05/EV_CH05_EXTRACTION_oh_taesik_stay_L1.mp3",
-      "bytes": 39981,
-      "sha256": "631b2f7c3beb2433ae0b03089d0ba87068ff8dfd14afabcee3eb68336a3db40c",
-      "durationSeconds": 4.97,
+      "bytes": 32301,
+      "sha256": "117042eb4bd169cd55b682bd3b7b7f4f067b8f6c2fc92f524173fcfe2fd921df",
+      "durationSeconds": 4.01,
       "runtimeApproved": true,
       "approval": {
-        "candidateId": "voice-v4 cosyvoice3-zeroshot-reference-manifest-v6 grave take p1 cer 0.05 · trim + loudnorm -16 LUFS · mp3 64k",
+        "candidateId": "voice-v4 qwen3-1.7b-voicedesign-performance+cosyvoice3-vc-refs-oh-v7 grave take 1 cer 0.1 · trim + loudnorm -16 LUFS · mp3 64k",
         "transcriptVerifiedBy": "user-batch-approval+machine-asr",
         "automaticAsrExact": false,
         "referenceCommercialRuntimeRightsConfirmed": true,
-        "decisionRef": "USER-20261012-P1-PLAN-GO-L1L2"
+        "decisionRef": "USER-20261021-P1-OH-C-VOICE"
       }
     },
     {
@@ -14132,16 +14132,16 @@
       "transcript": "가져갈 건 네 수령표다. 남을 건 내 손도장이다.",
       "sourceTextSha256": "69eea7a4a03a9a5ee5ea0d1c2bced6c4da8c2c32cb7fa24b01a942c8187a85df",
       "runtimePath": "/generated/audio/tts/P1/CH05/EV_CH05_EXTRACTION_oh_taesik_stay_L2.mp3",
-      "bytes": 36909,
-      "sha256": "4d21a031c05de13d494bac1ae5a1ce7b7288cfcb5f047b825e15b67791760827",
-      "durationSeconds": 4.58,
+      "bytes": 35181,
+      "sha256": "99cb3045d8cddd4bf8c2368f237f24c972eed990ef6f41883c29a3b885b703aa",
+      "durationSeconds": 4.37,
       "runtimeApproved": true,
       "approval": {
-        "candidateId": "voice-v4 cosyvoice3-zeroshot-reference-manifest-v6 resolved take p3 cer 0.056 · trim + loudnorm -16 LUFS · mp3 64k",
+        "candidateId": "voice-v4 qwen3-1.7b-voicedesign-performance+cosyvoice3-vc-refs-oh-v7 resolved take 1 cer 0.056 · trim + loudnorm -16 LUFS · mp3 64k",
         "transcriptVerifiedBy": "user-batch-approval+machine-asr",
         "automaticAsrExact": false,
         "referenceCommercialRuntimeRightsConfirmed": true,
-        "decisionRef": "USER-20261012-P1-PLAN-GO-L1L2"
+        "decisionRef": "USER-20261021-P1-OH-C-VOICE"
       }
     },
     {
