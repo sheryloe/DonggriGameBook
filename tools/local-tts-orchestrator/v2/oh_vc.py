@@ -1,4 +1,4 @@
-# Converts the Qwen performance takes of the six 오태식 lines onto new reference voices (CosyVoice3 voice conversion, the same call the
+# Converts the Qwen performance takes of one speaker's lines (P1_SPK, default npc_oh_taesik; 오태식 has six) onto new reference voices (CosyVoice3 voice conversion, the same call the
 # B2 runner uses in mood_exp_cosy.py) so candidates can be compared on real lines.
 #   <cosy venv python> oh_vc.py <out_dir> label=ref.wav [label=ref.wav ...]
 # Source per line: the Qwen take that B2 picked (decision.json); with --all-takes every Qwen take of the line.
@@ -16,7 +16,8 @@ import numpy as np, soundfile as sf, torch  # noqa: E402
 from cosyvoice.cli.cosyvoice import AutoModel  # noqa: E402
 from cosyvoice.utils.common import set_all_random_seed  # noqa: E402
 d = json.loads((R / "directions-v2/directions-p1-754.json").read_text(encoding="utf-8"))
-lines = [x for x in d if x["speaker"] == "npc_oh_taesik"]
+SPK = os.environ.get("P1_SPK", "npc_oh_taesik")
+lines = [x for x in d if x["speaker"] == SPK]
 dec = {}
 for dd in ["pilot-b2-ch01", "b2-CH01", "b2-CH02", "b2-CH03", "b2-CH04", "b2-CH05"]:
     f = R / dd / "decision.json"
