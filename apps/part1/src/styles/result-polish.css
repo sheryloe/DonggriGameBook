@@ -127,7 +127,7 @@
 
 /* 2026-10-11 (row 75): the coda track named under the ending title, with 「다시 듣기」. */
 .result-screen .result-ending-coda-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 12px; margin: 10px 0 0; color: rgba(255, 210, 157, 0.82); font-family: var(--mono-family); font-size: 0.82rem; letter-spacing: 0.02em; word-break: keep-all; }
-.result-screen .result-ending-coda-replay { min-height: 36px; padding: 6px 14px; background: rgba(255, 176, 110, 0.1); border: 1px solid rgba(255, 176, 110, 0.4); color: var(--gold-color); font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+.result-screen .result-ending-coda-replay { min-height: 44px; padding: 6px 14px; background: rgba(255, 176, 110, 0.1); border: 1px solid rgba(255, 176, 110, 0.4); color: var(--gold-color); font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
 .result-screen .result-ending-coda-replay:hover, .result-screen .result-ending-coda-replay:focus-visible { background: rgba(255, 176, 110, 0.2); outline: 2px solid var(--gold-color); outline-offset: 2px; }
 
 /* ---------- failure ---------- */

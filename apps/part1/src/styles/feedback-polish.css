@@ -73,6 +73,13 @@
   /* 375: the eyebrow gives its width to the shift itself; the slot sits flush with the page gutters. */
   .axis-shift-slot { width: calc(100% - 32px); }
   .axis-shift-slot .axis-shift-toast .eyebrow { display: none; }
+  /* Beta playtest (2026-10-21): the ending note after the shift (「결말 두 곳에 한 걸음 가까워지고, 두 곳에서 멀어졌다」,
+     「이 값은 다섯 결말의 조건에 쓰이지 않는다…」) ended in an ellipsis in 47 of the toasts seen at 375. On a phone the shift and its
+     note flow as one text over two lines; the slot keeps that two-line height after the words fade, so nothing moves under a finger. */
+  .axis-shift-slot .axis-shift-toast { display: block; height: 40px; white-space: normal; }
+  .axis-shift-slot .axis-shift-toast strong { display: inline; margin-right: 6px; }
+  .axis-shift-toast .axis-shift-toast__note { display: inline; overflow: visible; text-overflow: clip; white-space: normal; }
+  .axis-shift-slot[data-axis-shift-hold]:empty { height: 40px; }
 }
 .event-screen .outcome-route-shift .outcome-route-shift__note {
   display: block;
