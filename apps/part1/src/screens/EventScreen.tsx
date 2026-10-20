@@ -937,9 +937,15 @@ const EventScreenBody: React.FC = () => {
             <div className="outcome-auto-meter" data-outcome-auto-meter={outcomeAutoArmed ? "armed" : outcomeHeld ? "held" : "paused"} onClick={(clickEvent) => clickEvent.stopPropagation()}>
               {outcomeAutoArmed ? <span key={`armed-${event.event_id}-${routineOutcomeAdvanceMs}`} className="outcome-auto-bar" aria-hidden="true" style={{ animationDuration: `${routineOutcomeAdvanceMs}ms` }} /> : <span className="outcome-auto-bar is-idle" aria-hidden="true" />}
               <small>{outcomeHeld ? "멈춤 · 「이어서」를 누르면 다시 넘어갑니다" : !outcomeAutoArmed ? "잠시 멈춤" : `${Math.ceil(routineOutcomeAdvanceMs / 1000)}초 뒤 다음 장면으로`}</small>
-              <button type="button" className="outcome-hold-toggle" aria-pressed={outcomeHeld} data-outcome-hold="true" onClick={() => setOutcomeHeld((value) => !value)}>
-                {outcomeHeld ? "이어서" : "멈춤"}
-              </button>
+              {/* Beta playtest (2026-10-21): 8-9 s results with only 「멈춤」 broke the pace; the 「지금 이동」 control is below the fold on a phone. */}
+              <span className="outcome-meter-actions">
+                <button type="button" className="outcome-hold-toggle" aria-pressed={outcomeHeld} data-outcome-hold="true" onClick={() => setOutcomeHeld((value) => !value)}>
+                  {outcomeHeld ? "이어서" : "멈춤"}
+                </button>
+                <button type="button" className="outcome-hold-toggle outcome-skip-now" data-outcome-skip="true" disabled={Boolean(pendingChoiceId)} onClick={() => selectChoice(outcomeChoice)}>
+                  바로 넘김
+                </button>
+              </span>
             </div>
           ) : null}
 
@@ -1096,7 +1102,7 @@ const EventScreenBody: React.FC = () => {
             {sceneFold}
             {!choiceCoachSeen && !isOutcome && (event.choices?.length ?? 0) > 1 ? (
               <p className="choice-coach tactical-frame" data-part1-choice-coach="true" role="note">
-                고르면 되돌릴 수 없다. 카드의 칩이 이 선택으로 치를 시간·소음·물자다.
+                고르면 되돌릴 수 없다. 카드에 적힌 시간·소음·물자가 이 선택으로 치를 값이다.
               </p>
             ) : null}
             <nav

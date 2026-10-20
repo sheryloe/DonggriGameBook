@@ -105,6 +105,10 @@
   font-size: 0.86rem;
   line-height: 1.4;
 }
+.event-screen .outcome-meter-actions {
+  display: inline-flex;
+  gap: 8px;
+}
 .event-screen .outcome-hold-toggle {
   min-width: 72px;
   min-height: 44px;

@@ -15,7 +15,7 @@ const ROWS: Array<{ label: string; body: string }> = [
   { label: "소음", body: "높을수록 먼저 들킨다. 탄약·강행은 빠르지만 소음을 남긴다." },
   { label: "부상 · 감염 위험", body: "하나라도 100%면 끝. 끝나도 이 장 처음부터 다시 할 수 있다." },
   { label: "판단력 · 기력", body: "판단력이 낮으면 선택이 잠긴다. 기력은 조우 행동의 비용, 0이면 탈진." },
-  { label: "기한", body: "이동·선택 1~4시간, 휴식 2~10시간. 기한을 넘기면 그 신호는 끊긴다." },
+  { label: "기한", body: "이동·선택 1~4시간, 교전은 이기든 지든 1시간, 휴식 2~10시간. 기한을 넘기면 그 신호는 끊긴다." },
 ];
 
 export const OnboardingOverlay: React.FC<{ onClose: () => void }> = ({ onClose }) => {
