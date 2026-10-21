@@ -235,3 +235,20 @@
   .event-screen .scene-block { padding: 14px 16px; }
   .event-screen .event-copy .event-carry-line { margin-top: 4px; }
 }
+
+/* r149 (2026-10-21) — a choice that leads on to a running deadline quest says so on its card; the quest's own title in the sentence,
+   full width, never cut (the whole sentence wraps instead). */
+.event-screen .choice-card .choice-deadline-lead {
+  display: block;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid rgba(219, 176, 92, 0.42);
+  border-radius: 6px;
+  background: rgba(219, 176, 92, 0.1);
+  color: var(--gold-color, #dbb05c);
+  font-size: max(0.8rem, 12.5px);
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}

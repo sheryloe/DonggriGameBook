@@ -53,6 +53,11 @@ export const HUD: React.FC = () => {
     const effect = getItemUseEffect(contentLoader.getItem(item.item_id));
     return Boolean(effect) && itemUseHelpsNow(stats, effect!, true);
   });
+  // r149 (row 30): the chapter's repeat-search budget is always on the bar where the player can spend it (map, safehouse).
+  const fieldActionsMax = Math.max(0, Math.floor(Number(chapter?.field_action_budget) || 0));
+  const fieldActionsLeft = Math.min(fieldActionsMax, Math.max(0, Math.floor(Number(store.fieldActionBudget) || 0)));
+  const fieldActionText = showActionChips && fieldActionsMax > 0 ? `추가 탐색 ${fieldActionsLeft}/${fieldActionsMax}` : null;
+  const fieldActionTitle = `추가 탐색 ${fieldActionsLeft}회 남음 (이 장 ${fieldActionsMax}회) — 수색을 마친 구역을 다시 뒤지는 횟수`;
   const showNoise = noise > 0 || isHighNoise;
   const showInfection = infection > 0 || isHighInfection;
   // Gamer review 51/36: stamina is spent by encounter actions and bought back by rest, so it belongs next to the other vitals.
@@ -115,6 +120,7 @@ export const HUD: React.FC = () => {
         {/* r124 review 61 (2026-10-03): on phones the chip ends in an ellipsis, so the whole line is also its tooltip and accessible name. */}
         {urgentDeadlineText ? <span className="status-chip tactical-frame flicker-anim" title={urgentDeadlineText} aria-label={urgentDeadlineText} style={{ background: "rgba(227,75,75,0.14)", color: "#ffb0a8", border: "none" }}><span className="hud-deadline-full">{urgentDeadlineText}</span><span className="hud-deadline-short" aria-hidden="true">{urgentDeadlineShort}</span></span> : null}
         {calmDeadlineText ? <span className="status-chip tactical-frame" data-hud-deadline="calm" title={calmDeadlineText} aria-label={calmDeadlineText} style={{ background: "rgba(219,176,92,0.12)", color: "var(--gold-color)", border: "none" }}><span className="hud-deadline-full">{calmDeadlineText}</span><span className="hud-deadline-short" aria-hidden="true">{calmDeadlineShort}</span></span> : null}
+        {fieldActionText ? <span className="status-chip tactical-frame" data-hud-field-actions={fieldActionsLeft} title={fieldActionTitle} aria-label={fieldActionTitle} style={{ background: fieldActionsLeft > 0 ? "rgba(156,207,214,0.08)" : "rgba(227,75,75,0.10)", color: fieldActionsLeft > 0 ? "inherit" : "#ffb0a8", border: "none" }}>{fieldActionText}</span> : null}
         {canRest ? <span className="status-chip tactical-frame" title="휴식 가능" style={{ background: "rgba(156,207,214,0.12)", border: "none" }}>휴식 가능</span> : null}
         {canHeal ? <span className="status-chip tactical-frame" title="치료 가능" style={{ background: "rgba(232,198,107,0.12)", border: "none" }}>치료 가능</span> : null}
         <button className="hud-btn tactical-frame" type="button" onClick={toggleInventory} style={{ border: "none", background: "rgba(156, 207, 214, 0.1)", padding: "10px 18px" }}>보관함</button>

@@ -12,7 +12,7 @@ import { applyFrameTone, runFrameCue, SIGNAL_CUT_MS } from "../utils/frameFx";
 import { describeDeadline, getActiveDeadlines, isRestEligibleNode, PART1_DEADLINES } from "../utils/survival";
 import { markInteraction } from "../utils/telemetry";
 import { checkConditions, describeConditions } from "../engine/conditions";
-import { findReachableMapPath, layoutChapterMap } from "../utils/chapterMapLayout";
+import { fastestMapRouteHours, findReachableMapPath, layoutChapterMap } from "../utils/chapterMapLayout";
 import { isItemEligibleForChapter } from "../utils/itemSemantics";
 import "../styles/map-polish.css";
 
@@ -427,8 +427,14 @@ export const ChapterMapScreen: React.FC = () => {
   const activeDeadlines = getActiveDeadlines(store, currentChapterId).map((row) => {
     const placeId = chapter.events.find((event) => event.event_id === row.deadline.completionEventId)?.node_id ?? null;
     const placeName = placeId ? chapter.nodes.find((node) => node.node_id === placeId)?.name ?? null : null;
-    return { ...row, placeId, placeName, urgent: row.hoursLeft <= DEADLINE_URGENT_HOURS };
+    // r149: the shortest road time from where the player stands to the place that settles it (connection cost.time over the roads open now).
+    const routeHours = placeId && placeId !== currentNodeId
+      ? fastestMapRouteHours(chapter.nodes, currentNodeId ?? chapter.entry_node_id, placeId, (requires) => checkConditions(requires, store))
+      : null;
+    return { ...row, placeId, placeName, urgent: row.hoursLeft <= DEADLINE_URGENT_HOURS, routeHours };
   });
+  // r149 (row 43): 「교전은 이기든 지든 1시간」 was said only in the onboarding; the map says it while a fight is still ahead in this chapter.
+  const combatAhead = chapter.events.some((event) => (event.combat || event.event_type === "BATTLE" || event.event_type === "boss") && !store.completedEvents.includes(event.event_id));
   // r125 review 44: after a deadline is missed, the map keeps one line saying what was late (the consequence screen is
   // passed in a tap).
   const missedDeadlines = PART1_DEADLINES.filter((entry) => entry.chapterId === currentChapterId && store.deadlineFlags?.[entry.questId] === "expired");
@@ -603,6 +609,7 @@ export const ChapterMapScreen: React.FC = () => {
               <div key={row.deadline.questId} className={`status-chip tactical-frame map-deadline-row${row.urgent ? " is-urgent flicker-anim" : ""}`} data-map-deadline={row.deadline.questId} style={{ width: "100%", justifyContent: "start" }}>
                 <span className="map-deadline-row-label">{row.urgent ? "기한 임박" : "기한"} · {row.deadline.label}</span>
                 <span className="map-deadline-row-meta">{row.placeName ? `${row.placeName}에서 · ` : ""}<strong>{hoursText(row.hoursLeft)} 남음</strong></span>
+                {row.placeName && row.routeHours !== null && row.routeHours > 0 ? <span className={`map-deadline-row-route${row.routeHours >= row.hoursLeft ? " is-over" : ""}`} data-map-deadline-route={row.deadline.questId} data-map-deadline-route-hours={row.routeHours} title="지금 열린 길만 센 이동 시간. 사건에 드는 시간은 따로 더해진다.">{row.placeName}까지 최단 {row.routeHours}시간{row.routeHours >= row.hoursLeft ? " · 길만으로 기한 초과" : ""}</span> : null}
               </div>
             ))}
             {missedDeadlines.map((entry) => (
@@ -635,6 +642,7 @@ export const ChapterMapScreen: React.FC = () => {
           <header className="map-board-heading">
             <h2>{chapterLabel(chapter.chapter_id)} 지역 지도</h2>
             <p id="map-route-help">밝은 구역 = 이동 · 「현재 위치 열기」 = 이곳의 사건·휴식·추가 탐색 · 출구에서 「탈출 보류」일 때 누르면 남은 일을 버리고 탈출</p>
+            {combatAhead ? <p className="map-combat-hour-note" data-map-combat-hour="true">이동 시간은 카드마다 적혀 있다. 교전은 이기든 지든 1시간이 더 흐른다.</p> : null}
             <section ref={primaryActionRef} className="map-primary-action tactical-frame" aria-label="다음 이동 요약">
               <div>
                 <p className="eyebrow">다음 행동</p>
@@ -797,7 +805,7 @@ export const ChapterMapScreen: React.FC = () => {
                 {keyEventState ? <small className="map-node-key" data-map-node-key={keyEventState}>{keyEventState === "open" ? "핵심 사건" : keyEventState === "partial" ? (reachLine ? "도착하면 열 사건 있음" : "열 수 있는 사건 있음") : "핵심 사건 · 잠김"}</small> : null}
                 {reachLine ? <small className="map-node-reach" aria-hidden="true" data-map-node-reach={reachVia > 0 || (isTravelTarget && targetNeedsIntermediateStep) ? "via" : "none"}><span className="map-node-reach-state" style={{ display: "block" }}>{reachLabel}</span><span className="map-node-reach-way" style={{ display: "block", fontWeight: 600 }}>{reachDetail}</span></small> : null}
                 {keyLockLine ? <small className="map-node-key-why" data-map-node-key-why="true">{keyLockLine}</small> : null}
-                {deadlinesHere.map((row) => <small key={row.deadline.questId} className={`map-node-deadline-place${row.urgent ? " is-urgent" : ""}`} data-map-node-deadline-place={row.deadline.questId}><span>기한 장소</span> <strong>{hoursText(row.hoursLeft)} 남음</strong></small>)}
+                {deadlinesHere.map((row) => <small key={row.deadline.questId} className={`map-node-deadline-place${row.urgent ? " is-urgent" : ""}`} data-map-node-deadline-place={row.deadline.questId}><span>기한 장소</span> <strong>{hoursText(row.hoursLeft)} 남음</strong>{isVisited && !isCurrent && eventRunner.canOpenEvent(row.deadline.completionEventId) ? <span className="map-node-deadline-open" data-map-node-deadline-open={row.deadline.questId}>기한 의뢰 사건 남음</span> : null}</small>)}
                 {isReachable && moveCost ? <small className="map-node-cost"><TravelCostChips cost={moveCost} infectionNow={infectionNow} /></small> : null}
                 {moveInfectionWarning ? <small className="map-node-risk-warning" data-map-node-risk-warning={moveInfectionWarning.includes("기록이 끝난다") && moveInfectionWarning.includes("→ 100%") ? "fatal" : "infection"}>{moveInfectionWarning.includes("→ 100%") ? "이 이동이면 감염 100% · 기록이 끝난다" : `감염 위험 ${INFECTION_WARN_AT}% 넘음 · 100%면 끝`}</small> : null}
                 {strandsTarget ? <small className="map-node-deadline-warning" data-map-node-strands-target="true" title="이 길로 가면 이동 목표로 돌아올 수 없음">이동 목표로 돌아올 길 없음</small> : null}

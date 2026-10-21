@@ -82,6 +82,8 @@
     text-align: left;
     line-height: 22px;
   }
+  /* r149 (row 30): 「추가 탐색 2/2」 is a short chip like 「치료 가능」 and keeps its whole text; the deadline chip below gives up the width. */
+  .hud-container .hud-actions > .status-chip[data-hud-field-actions] { flex: 0 0 auto; width: max-content; min-width: 0; overflow: visible; }
   /* The deadline chip gives up width first but keeps 「기한 N시간 남음」 readable. */
   .hud-container .hud-actions > .status-chip[data-hud-deadline],
   .hud-container .hud-actions > .status-chip.flicker-anim { flex-shrink: 4; min-width: 8.5em; }

@@ -212,3 +212,9 @@
 @media (max-width: 720px) {
   .map-canvas [data-map-node-id] { scroll-margin-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* ---- r149 (2026-10-21): deadline guidance on the map ---- */
+.map-deadline-row .map-deadline-row-route { color: var(--text-main); font-weight: 700; font-size: 0.74rem; overflow-wrap: anywhere; word-break: keep-all; }
+.map-deadline-row .map-deadline-row-route.is-over { color: #ffb0a8; }
+.map-canvas .map-node .map-node-deadline-open { display: block; margin-top: 2px; font-weight: 800; overflow-wrap: anywhere; word-break: keep-all; }
+.map-board-heading .map-combat-hour-note { margin: 4px 0 0; color: var(--text-muted); font-size: max(0.78rem, 12.5px); line-height: 1.45; word-break: keep-all; }

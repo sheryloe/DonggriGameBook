@@ -10,11 +10,11 @@ import { startPart1Bgm } from "../utils/bgm";
 import { applyFrameTone, part1FrameTone, runFrameCue, SIGNAL_CUT_MS } from "../utils/frameFx";
 import { cancelNarration, eventNarrationText, playAuthoredOrBrowserTts } from "../utils/narration";
 import { markInteraction } from "../utils/telemetry";
-import { describeCondition, evaluateCondition, stripConditionPrefix } from "../engine/conditions";
+import { checkConditions, describeCondition, evaluateCondition, stripConditionPrefix } from "../engine/conditions";
 import type { Choice, GameState, SceneBlock } from "../types/game";
 import { resolvePart1RuntimeAssetUrl } from "@donggrol/app-runtime/part1-assets";
 import { approvedVoiceCueForEvent, approvedVoiceCuesForEventLines, isNarrationVoiceCue, orderLineCuesByScene } from "../content/approvedVoiceManifest";
-import { getActiveDeadlines } from "../utils/survival";
+import { getActiveDeadlines, type SurvivalDeadline } from "../utils/survival";
 import { playVoiceLine, stopActiveVoiceLine } from "../utils/audio";
 import speakerVisualAuthority from "../content/speakerVisualAuthority.json";
 import { outcomePresentationKind } from "../content/outcomePresentationManifest";
@@ -85,6 +85,73 @@ function speakerVisual(speakerId: string | undefined) {
   return { kind: row.kind, src: resolvePart1RuntimeAssetUrl(row.runtime_path), label: null };
 }
 
+
+type LeadChoice = { choice_id: string; conditions?: string[]; next_event_id?: string | null; effects?: ReadonlyArray<{ op: string; target: string; value?: unknown }> };
+type LeadEvent = { event_id: string; conditions?: string[]; next_event_id?: string | null; choices?: readonly LeadChoice[] };
+type LeadState = Pick<GameState, "stats" | "flags" | "inventory">;
+
+/** How many events a card may look ahead. Past this the sentence would promise more than the story data shows. */
+const DEADLINE_LEAD_MAX_EVENTS = 6;
+
+/**
+ * r149 (2026-10-21): the six deadline quests all succeed when chased, and every expiry in the playthroughs was a path nobody
+ * walked (CH01 rescue closed at the lobby search, CH03 skybridge skipped, CH05 relay reached the long way round). Whether a
+ * choice leads to a quest's completion event is read from the chapter data, not listed by hand: from the choice's
+ * next_event_id (or the event's own), every branch that is open under the current flags — flags the path itself sets count as
+ * set — must end at the completion event within DEADLINE_LEAD_MAX_EVENTS events. 「Might lead there」 is not enough: a card
+ * says it only when taking it is enough. Kept here (not in utils/survival.ts, whose bytes the semantic-path authority pins).
+ */
+function choiceAlwaysReaches(events: ReadonlyMap<string, LeadEvent>, event: LeadEvent, choice: LeadChoice, targetEventId: string, state: LeadState): boolean {
+  const withEffects = (from: LeadState, effects: LeadChoice["effects"]): LeadState => {
+    if (!effects?.some((effect) => effect.op === "set_flag" || effect.op === "clear_flag")) return from;
+    const flags = { ...from.flags };
+    for (const effect of effects) {
+      const key = String(effect.target).replace(/^flag:/u, "");
+      if (effect.op === "set_flag") flags[key] = effect.value !== false;
+      else if (effect.op === "clear_flag") delete flags[key];
+    }
+    return { ...from, flags };
+  };
+  const always = (eventId: string, from: LeadState, left: number, trail: ReadonlySet<string>): boolean => {
+    if (eventId === targetEventId) return true;
+    const next = events.get(eventId);
+    if (!next || left <= 0 || trail.has(eventId) || !checkConditions(next.conditions, from)) return false;
+    const trailHere = new Set(trail).add(eventId);
+    if ((next.choices?.length ?? 0) === 0) return next.next_event_id ? always(next.next_event_id, from, left - 1, trailHere) : false;
+    const open = (next.choices ?? []).filter((entry) => checkConditions(entry.conditions, from));
+    if (open.length === 0) return false;
+    return open.every((entry) => {
+      const following = entry.next_event_id ?? next.next_event_id;
+      return following ? always(following, withEffects(from, entry.effects), left - 1, trailHere) : false;
+    });
+  };
+  const first = choice.next_event_id ?? event.next_event_id;
+  return first ? always(first, withEffects(state, choice.effects), DEADLINE_LEAD_MAX_EVENTS - 1, new Set([event.event_id])) : false;
+}
+
+/**
+ * choice_id → the running deadline that choice leads to. Only a real fork is marked: at least one open choice leads there
+ * and at least one other open choice does not (when every open choice leads there the card has nothing to decide).
+ * The event that is itself a completion event is never marked.
+ */
+function deadlineLeadChoices(
+  chapterEvents: readonly LeadEvent[],
+  event: LeadEvent,
+  state: LeadState,
+  deadlines: ReadonlyArray<{ deadline: SurvivalDeadline }>,
+): Map<string, SurvivalDeadline> {
+  const leads = new Map<string, SurvivalDeadline>();
+  const open = (event.choices ?? []).filter((choice) => checkConditions(choice.conditions, state));
+  if (open.length < 2) return leads;
+  const events = new Map(chapterEvents.map((entry) => [entry.event_id, entry]));
+  for (const { deadline } of deadlines) {
+    if (event.event_id === deadline.completionEventId) continue;
+    const reaching = open.filter((choice) => choiceAlwaysReaches(events, event, choice, deadline.completionEventId, state));
+    if (reaching.length === 0 || reaching.length === open.length) continue;
+    for (const choice of reaching) if (!leads.has(choice.choice_id)) leads.set(choice.choice_id, deadline);
+  }
+  return leads;
+}
 
 /**
  * Walkthrough 1/6: a choice can start a fight directly (combat event) or lead through a single-continue outcome into an
@@ -809,6 +876,8 @@ const EventScreenBody: React.FC = () => {
     );
   }
   const repeatVisit = Boolean(event.repeatable && useGameStore.getState().completedEvents.includes(event.event_id));
+  // r149: at a fork, the open choices that lead on to a running deadline quest's completion event say so (deadlineLeadChoices above).
+  const deadlineLeads = chapter ? deadlineLeadChoices(chapter.events, event, { stats, flags, inventory }, getActiveDeadlines(useGameStore.getState(), currentChapterId)) : new Map<string, { questId: string; label: string }>();
 
   const fallbackBg = currentChapterId ? CH_BG[currentChapterId] : null;
   const bgImage = contentLoader.resolveImageUrl(currentChapterId, event.presentation?.art_key, fallbackBg);
@@ -1157,6 +1226,11 @@ const EventScreenBody: React.FC = () => {
                       <small className="choice-preview-compact">{compactChoicePreview(choice)}</small>
                     </>
                   ) : null}
+                  {enabled && deadlineLeads.has(choice.choice_id) ? (() => {
+                    const lead = deadlineLeads.get(choice.choice_id)!;
+                    const title = chapter?.quest_tracks?.find((quest) => quest.quest_track_id === lead.questId)?.title ?? lead.label;
+                    return <span className="choice-deadline-lead" data-deadline-lead={lead.questId}>기한 의뢰({title})로 이어짐</span>;
+                  })() : null}
                   {/* Gamer review 22: a card locked by its own conditions printed the lock twice — 「잠김: 앞선 단서: 강민재 동반
                       탈출」 and 「잠김 · 여의도에서 강민재를 데려왔을 때만 열린다.」. When the condition line carries a reason, it is
                       the one lock line; a missing-item lock (conditions met) keeps the exact count line. */}

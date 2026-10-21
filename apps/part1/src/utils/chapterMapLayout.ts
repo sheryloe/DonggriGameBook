@@ -73,3 +73,31 @@ export function findReachableMapPath(
   }
   return [];
 }
+
+type TimedRouteNode = { node_id: string; connections: readonly { to: string; requires?: string[]; cost?: { time?: number } }[] };
+
+/** The least travel time (hours, the connections' own cost.time) from one place to another over roads that are open now; null when none. */
+export function fastestMapRouteHours(
+  nodes: readonly TimedRouteNode[],
+  fromNodeId: string | null,
+  targetNodeId: string,
+  canPass: (requires: string[] | undefined) => boolean,
+): number | null {
+  const byId = new Map(nodes.map((node) => [node.node_id, node]));
+  if (!fromNodeId || !byId.has(fromNodeId) || !byId.has(targetNodeId)) return null;
+  const best = new Map<string, number>([[fromNodeId, 0]]);
+  const open = new Set<string>([fromNodeId]);
+  while (open.size > 0) {
+    let current: string | null = null;
+    for (const nodeId of open) if (current === null || (best.get(nodeId) ?? Infinity) < (best.get(current) ?? Infinity)) current = nodeId;
+    open.delete(current!);
+    const spent = best.get(current!) ?? 0;
+    if (current === targetNodeId) return spent;
+    for (const connection of byId.get(current!)?.connections ?? []) {
+      if (!byId.has(connection.to) || !canPass(connection.requires)) continue;
+      const total = spent + Math.max(0, Number(connection.cost?.time ?? 0));
+      if (total < (best.get(connection.to) ?? Infinity)) { best.set(connection.to, total); open.add(connection.to); }
+    }
+  }
+  return null;
+}

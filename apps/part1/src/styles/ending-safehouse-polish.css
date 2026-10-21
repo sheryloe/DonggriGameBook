@@ -262,3 +262,43 @@
     background-attachment: fixed;
   }
 }
+
+/* r150 (2026-10-21): rest cards say what they do to the running deadlines, and an event of a deadline quest sits above the rest
+   cards. Both wrap instead of cutting (375px cards are ~330px wide). */
+.safehouse-screen .choice-card .rest-deadline-line {
+  display: block;
+  margin-top: 4px;
+  padding: 5px 8px;
+  border: 1px solid rgba(219, 176, 92, 0.38);
+  border-radius: 6px;
+  background: rgba(219, 176, 92, 0.1);
+  color: var(--gold-color, #dbb05c);
+  font-size: max(0.8rem, 12.5px);
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.safehouse-screen .choice-card .rest-deadline-line.is-over {
+  border-color: rgba(227, 75, 75, 0.5);
+  background: rgba(227, 75, 75, 0.12);
+  color: #ffb0a8;
+}
+.safehouse-screen .safehouse-deadline-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 12px 14px;
+  border: none;
+  background: rgba(219, 176, 92, 0.1);
+}
+.safehouse-screen .safehouse-deadline-action { display: grid; gap: 6px; }
+.safehouse-screen .safehouse-deadline-action-note {
+  color: var(--gold-color, #dbb05c);
+  font-size: max(0.8rem, 12.5px);
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.safehouse-screen .safehouse-deadline-action > button { width: 100%; min-height: 44px; white-space: normal; }
