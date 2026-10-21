@@ -10,7 +10,9 @@ export function layoutChapterMap(
   const width = Math.max(1, Number.isFinite(measuredWidth) ? measuredWidth : 1);
   const padding = Math.min(14, width / 4);
   const gap = 18;
-  const nodeWidth = Math.min(width - padding * 2, width < 400 ? 128 : 148);
+  // r147: phones used 128px cards, which left 106px for the lock sentence (up to 8 lines). 148px, the width every wider screen already uses,
+  // takes 111/78/130/56px off the CH02-CH05 canvases at 375 and cuts fewer lock sentences.
+  const nodeWidth = Math.min(width - padding * 2, 148);
   const points: Record<string, MapPoint> = {};
   if (!nodes.length) return { width, height: 440, nodeWidth, points };
   const minX = Math.min(...nodes.map((node) => node.coordinates.x));

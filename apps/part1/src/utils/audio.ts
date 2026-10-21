@@ -313,6 +313,9 @@ function recordAudioFailure(error: unknown, src: string): void {
   const debug = ensureAudioDebug();
   if (!debug) return;
   const message = error instanceof DOMException ? error.name : error instanceof Error ? error.message : String(error);
+  // r148: AbortError means our own pause() or a new load cancelled a play() that was still waiting for its file (a scene left within a
+  // moment of its first line, a BGM swapped mid-load). Nothing is blocked, so it is not a failure and must not raise 「브라우저가 오디오 재생을 막았습니다」.
+  if (message === "AbortError") return;
   const ignored = message === "NotAllowedError" && Number(debug.unlockSuccesses ?? 0) > 0 && (audioContext?.state === "running" || debug.contextState === "running");
   debug.failures++;
   if (ignored) {

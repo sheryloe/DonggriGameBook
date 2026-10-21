@@ -225,3 +225,13 @@
 .event-screen .scene-fold-panel[hidden] {
   display: none;
 }
+
+/* r147 (rescore r142 rows 65, 68): on a phone the event column spent 18px between each of its blocks (header, scene focus, carry line;
+   record fold, first-run cue, scene fold) and 14px between scene blocks, whose own padding was 18px 20px (a carry line added 14px of margin on top of that gap). 12px, 10px, 14px 16px and 4px: every block and sentence stays. */
+@media (max-width: 560px) {
+  .event-screen .event-copy,
+  .event-screen .event-side { gap: 12px; }
+  .event-screen .scene-stack { gap: 10px; }
+  .event-screen .scene-block { padding: 14px 16px; }
+  .event-screen .event-copy .event-carry-line { margin-top: 4px; }
+}

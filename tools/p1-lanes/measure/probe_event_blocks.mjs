@@ -16,11 +16,11 @@ for (let round = 0; round < 14 && events.length < 5; round++) {
     const root = document.querySelector(".event-layout") ?? document.querySelector(".event-screen");
     if (!root || !document.querySelector(".event-copy")) return null;
     const rows = [];
-    const walk = (el, d) => { for (const c of [...el.children]) { const r = c.getBoundingClientRect(); if (r.height > 40) rows.push({ d, tag: c.tagName.toLowerCase(), cls: (c.className?.toString() ?? "").slice(0, 50), h: Math.round(r.height), text: (c.innerText ?? "").replace(/\s+/g, " ").slice(0, 36) }); if (d < 1) walk(c, d + 1); } };
+    const walk = (el, d) => { for (const c of [...el.children]) { const r = c.getBoundingClientRect(); if (r.height > 40) rows.push({ d, tag: c.tagName.toLowerCase(), cls: (c.className?.toString() ?? "").slice(0, 50), y: Math.round(r.top + scrollY), h: Math.round(r.height), text: (c.innerText ?? "").replace(/\s+/g, " ").slice(0, 36) }); if (d < 1) walk(c, d + 1); } };
     walk(root, 0);
     return { title: document.querySelector(".event-copy h1, .event-copy h2")?.textContent?.trim() ?? "", docH: document.documentElement.scrollHeight, rows };
   });
-  if (info) events.push(info);
+  if (info) { events.push(info); if (process.env.P1_SHOT) await page.screenshot({ path: `${process.env.P1_SHOT}_${events.length}.png`, fullPage: true }); }
   const cards = page.locator("[class*=choice]").locator("button:visible");
   if (await cards.count()) await cards.first().click().catch(() => {});
   await sleep(1800);

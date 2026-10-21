@@ -30,3 +30,17 @@
     word-break: keep-all;
   }
 }
+
+/* r146 (rescore r142): on desktop widths 「자세히 N줄」 82x36 and 「펼치기」 59x36 sat under the 44px touch floor. The button box is 44px
+   high with the same-sized negative margin, so the header does not grow; the visible frame stays 36px and is drawn by ::before.
+   (At 1024px and below the toggle is already a full 44px box with its own border.) */
+@media (min-width: 1025px) {
+  .part1-app .receipt-panel > header .receipt-toggle { position: relative; min-height: 44px; margin-block: -4px; border-color: transparent; }
+  .part1-app .receipt-panel > header .receipt-toggle::before {
+    content: ""; position: absolute; inset: 4px 0; pointer-events: none;
+    border: 1px solid color-mix(in srgb, var(--text-muted) 40%, transparent); border-radius: 6px;
+  }
+  .part1-app .receipt-panel > header .receipt-toggle:hover::before,
+  .part1-app .receipt-panel > header .receipt-toggle:focus-visible::before { border-color: var(--accent-color); }
+  .audio-status-banner.tactical-frame > button { min-height: 44px; }
+}

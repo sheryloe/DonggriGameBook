@@ -103,7 +103,9 @@ const METRICS = `(() => {
   for (const el of act) {
     const r = el.getBoundingClientRect();
     if (r.bottom < 0 || r.top > window.innerHeight * 3) continue;
-    if (r.width < 44 || r.height < 44) out.small.push({ k: key(el), w: Math.round(r.width), h: Math.round(r.height) });
+    // layout size (offset*), not the transformed rect: a button caught mid-entry animation (scale 0.985) measured 43.6 and counted as small
+    const ow = el.offsetWidth || r.width, oh = el.offsetHeight || r.height;
+    if (ow < 44 || oh < 44) out.small.push({ k: key(el), w: Math.round(ow), h: Math.round(oh) });
   }
   for (const el of document.querySelectorAll("*")) {
     if (!el.children.length && el.textContent && el.textContent.trim()) {
@@ -298,7 +300,7 @@ while (step < steps && (Date.now() - startT) < maxMinutes * 60000) {
     if (pr) {
       if (!shotSeen.has("result_full_" + chapterNow)) { shotSeen.add("result_full_" + chapterNow); await sleep(2500); await shot(`result_full_${chapterNow}_${step}`, true);
         // block heights of the result screen (children of the layout, then their children) so a density lane can see what is tall
-        try { fs.writeFileSync(path.join(out, `result_blocks_${chapterNow}.json`), JSON.stringify(await page.evaluate(() => { const root = document.querySelector(".result-layout") ?? document.querySelector(".result-screen"); const rows = []; const walk = (el, depth) => { for (const c of [...el.children]) { const r = c.getBoundingClientRect(); if (r.height > 30) rows.push({ d: depth, tag: c.tagName.toLowerCase(), cls: (c.className?.toString() ?? "").slice(0, 60), h: Math.round(r.height), text: (c.innerText ?? "").replace(/\s+/g, " ").slice(0, 50) }); if (depth < 1) walk(c, depth + 1); } }; if (root) walk(root, 0); return { docH: document.documentElement.scrollHeight, rows }; }), null, 1)); } catch (e) { /* ignore */ }
+        try { fs.writeFileSync(path.join(out, `result_blocks_${chapterNow}.json`), JSON.stringify(await page.evaluate(() => { const root = document.querySelector(".result-layout") ?? document.querySelector(".result-screen"); const rows = []; const walk = (el, depth) => { for (const c of [...el.children]) { const r = c.getBoundingClientRect(); if (r.height > 30) rows.push({ d: depth, tag: c.tagName.toLowerCase(), cls: (c.className?.toString() ?? "").slice(0, 60), y: Math.round(r.top + scrollY), h: Math.round(r.height), text: (c.innerText ?? "").replace(/\s+/g, " ").slice(0, 50) }); if (depth < 1) walk(c, depth + 1); } }; if (root) walk(root, 0); return { docH: document.documentElement.scrollHeight, rows }; }), null, 1)); } catch (e) { /* ignore */ }
       }
       acted = await click(page.locator("button.primary-action").nth(pr.i), "result-advance:" + pr.t); desc = "result-advance:" + pr.t;
     } else {

@@ -186,3 +186,15 @@
   .failure-screen .failure-body { font-size: 0.98rem; line-height: 1.7; }
   .failure-screen .failure-restart-grid p:not(.failure-block__label) { grid-template-columns: 5.4em minmax(0, 1fr); }
 }
+
+/* r147 (rescore r142 row 68): on a phone the result stack put 20px (layout gap) plus a 12-16px margin between its panels — 32-36px
+   in nine places on a chapter result and in a dozen on an ending. 14px gap and no extra margin: the same panels, the same text, ~100px shorter. */
+@media (max-width: 560px) {
+  .result-screen .result-layout { gap: 14px; }
+  .result-screen .result-layout > .result-cta-row,
+  .result-screen .result-layout > .result-record-fold,
+  .result-screen .result-layout > .ending-compass--folded,
+  .result-screen .result-layout > .result-evidence-fold,
+  .result-screen .result-layout > [data-testid="part1-replay-discovery-archive"],
+  .result-screen .result-layout > details.result-audit-detail { margin-top: 0 !important; }
+}
