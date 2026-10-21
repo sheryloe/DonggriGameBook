@@ -44,6 +44,22 @@ for (const c of cues) {
   rows.push({ n, id, chapter, kind, who, event: titles.get(c.eventId) ?? c.eventId, eventId: c.eventId, text: c.transcript, src: c.runtimePath, dur: c.durationSeconds, tone: d?.tone ?? "", pace: d?.pace ?? "" });
 }
 console.log(`rows ${rows.length} (missing mp3 ${missing}, sha mismatch ${shaBad})`);
+// Listening sample (2026-10-21, user choice 「비교 2페이지 + 표본 20줄」): prologue, all six 오태식 lines, 2 narration lines per chapter, one median-length line of
+// each other speaker (서진서·한예지 have their own comparison pages), 2 system lines. Deterministic, so the same lines come up on every start.
+const SAMPLE = (() => {
+  const picks = new Set([0]);
+  for (const r of rows) if (r.who === "오태식") picks.add(r.n);
+  for (const ch of ["CH01", "CH02", "CH03", "CH04", "CH05"]) {
+    const nar = rows.filter((r) => r.chapter === ch && r.kind === "narration" && r.text.length >= 25 && r.text.length <= 90);
+    for (const f of [1 / 3, 2 / 3]) if (nar.length) picks.add(nar[Math.floor(nar.length * f)].n);
+  }
+  const bySpeaker = new Map();
+  for (const r of rows) if (r.kind === "dialogue" && !["오태식", "서진서", "한예지"].includes(r.who)) (bySpeaker.get(r.who) ?? bySpeaker.set(r.who, []).get(r.who)).push(r);
+  for (const list of bySpeaker.values()) { const sorted = [...list].sort((a, b) => a.text.length - b.text.length); picks.add(sorted[Math.floor(sorted.length / 2)].n); }
+  for (const ch of ["CH01", "CH04"]) { const sys = rows.filter((r) => r.chapter === ch && r.kind === "system"); if (sys.length) picks.add(sys[Math.floor(sys.length / 2)].n); }
+  return [...picks].sort((a, b) => a - b);
+})();
+console.log(`sample ${SAMPLE.length} lines: ${SAMPLE.join(",")}`);
 
 const loadSel = () => { try { return JSON.parse(fs.readFileSync(SEL, "utf8")); } catch { return { items: [] }; } };
 const saveSel = (body) => {
@@ -99,6 +115,7 @@ kbd{background:#26323a;border:1px solid #3a4852;border-bottom-width:2px;border-r
   <select id="fCh"><option value="">전체 장</option>${["CH01", "CH02", "CH03", "CH04", "CH05"].map((c) => `<option>${c}</option>`).join("")}</select>
   <select id="fKind"><option value="">전체 종류</option><option value="narration">내레이션</option><option value="system">시스템</option><option value="dialogue">대사</option></select>
   <input id="fQ" type="search" placeholder="글자 검색" size="14">
+  <label><input id="fSample" type="checkbox" checked> 표본 ${SAMPLE.length}줄만</label>
   <label><input id="fFlag" type="checkbox"> 체크한 줄만</label>
   <select id="rate"><option>0.9</option><option selected>1</option><option>1.15</option><option>1.3</option><option>1.5</option></select>배속
   <button id="btnAll">처음부터 이어 듣기</button>
@@ -111,6 +128,7 @@ kbd{background:#26323a;border:1px solid #3a4852;border-bottom-width:2px;border-r
 <main id="main">${shaBad || missing ? `<div class="warn">주의: mp3 ${missing}개 없음, ${shaBad}개는 매니페스트 해시와 다릅니다.</div>` : ""}</main>
 <script>
 const ROWS=${JSON.stringify(rows)};
+const SAMPLE=new Set(${JSON.stringify(SAMPLE)});
 const REASONS=${JSON.stringify(REASONS)};
 const sel=new Map(); // n -> {reason, memo}
 const BYN=new Map(ROWS.map(r=>[r.n,r]));
@@ -195,15 +213,16 @@ document.addEventListener("keydown",(e)=>{
 });
 // filters
 function applyFilter(){
-  const ch=$("#fCh").value, kind=$("#fKind").value, q=$("#fQ").value.trim(), fl=$("#fFlag").checked;
+  const ch=$("#fCh").value, kind=$("#fKind").value, q=$("#fQ").value.trim(), fl=$("#fFlag").checked, sm=$("#fSample").checked;
   main.querySelectorAll(".l").forEach(el=>{
     const r=BYN.get(Number(el.dataset.n));
-    const ok=(!ch||el.dataset.ch===ch)&&(!kind||el.dataset.kind===kind)&&(!q||r.text.includes(q)||r.who.includes(q)||("#"+r.n)===q)&&(!fl||sel.has(r.n));
+    const ok=(!ch||el.dataset.ch===ch)&&(!kind||el.dataset.kind===kind)&&(!q||r.text.includes(q)||r.who.includes(q)||("#"+r.n)===q)&&(!fl||sel.has(r.n))&&(!sm||SAMPLE.has(r.n));
     el.classList.toggle("hide",!ok);
   });
   main.querySelectorAll("h2").forEach(h=>{ let n=h.nextElementSibling,any=false; while(n&&n.tagName!=="H2"){ if(!n.classList.contains("hide")) any=true; n=n.nextElementSibling; } h.classList.toggle("hide",!any); });
 }
-["#fCh","#fKind","#fQ","#fFlag"].forEach(s=>$(s).addEventListener("input",applyFilter));
+["#fCh","#fKind","#fQ","#fFlag","#fSample"].forEach(s=>$(s).addEventListener("input",applyFilter));
+applyFilter();
 // restore
 fetch("/api/state").then(r=>r.json()).then(d=>{
   for(const it of d.items||[]) setFlag(it.n,true,it.reason,it.memo);
