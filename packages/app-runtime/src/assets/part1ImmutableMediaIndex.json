@@ -1,8 +1,8 @@
 {
   "schema": "donggrol.p1_immutable_media_index.v1",
   "status": "provisional-local-not-uploaded",
-  "generated_from": "../../storage/codex-control/reports/DonggrolGameBook/2026-10-21/p1-cloudflare-staging-handoff/upload-manifest.json",
-  "source_manifest_sha256": "7eced7cecd6cf3e8ed8073b7fbebeb7cae0137517dad65a7cf1beca521e7bfb1",
+  "generated_from": "../../storage/codex-control/reports/DonggrolGameBook/2026-10-27/p1-cloudflare-staging-handoff/upload-manifest.json",
+  "source_manifest_sha256": "23aa006b7604211eff73220a392a11bab9b67ab0f7223c0d65c4b5fa56815b00",
   "source_manifest_schema": "donggrol.p1_cloudflare_upload_manifest.v1",
   "source_deploy_status": "not_uploaded",
   "object_prefix": "p1/92489ffe8639c3ec",
