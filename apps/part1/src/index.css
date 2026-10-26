@@ -4731,6 +4731,11 @@ body {
   user-select: none;
 }
 
+/* Beat 4 is the control-room monitor glow; the shared 0.74 dimming kept the screens at ~25% luminance. */
+.prologue-sequence__art.is-choice img {
+  filter: saturate(0.9) contrast(1.05) brightness(1);
+}
+
 .prologue-sequence__art.motion-search {
   --drift-start-x: 0.9%;
   --drift-start-y: 0.2%;

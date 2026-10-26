@@ -83,7 +83,7 @@ export const PROLOGUE_BEATS: readonly PrologueBeat[] = [
     revealMs: 1800,
     tone: "choice",
     desktopPosition: "54% 50%",
-    mobilePosition: "57% 50%",
+    mobilePosition: "86% 50%",
     motionPreset: "reveal",
     videoSlot: { id: "P1_CH01_PROLOGUE_COST", src: null },
   },

@@ -48,8 +48,8 @@ const EXPECTED_STILLS = Object.freeze([
   {
     id: "cost",
     path: "/generated/images/teaser_ch01_preclimax.webp",
-    bytes: 158086,
-    sha256: "3175b0f49059341f31aba29c284bc48014e205431cfe8b8400d69b5a8310e6c3",
+    bytes: 208168,
+    sha256: "2a3b3764734d89f0a99aafb1a278fc96aee7af987520f5b232845b92325e45bd",
   },
 ]);
 const FORBIDDEN_REVEALS = [
