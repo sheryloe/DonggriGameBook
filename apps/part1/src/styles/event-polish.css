@@ -236,8 +236,13 @@
   .event-screen .event-copy .event-carry-line { margin-top: 4px; }
 }
 
-/* r149 (2026-10-21) — a choice that leads on to a running deadline quest says so on its card; the quest's own title in the sentence,
-   full width, never cut (the whole sentence wraps instead). */
+/* r152 (2026-10-26, row 84): blend photo-style avatar bust with painterly scene backgrounds.
+   Subtle desaturation, contrast trim, and gentle warmth/dimming to harmonize tone without losing face identity. */
+.event-screen .scene-speaker-bust {
+  filter: brightness(0.94) contrast(1.04) saturate(0.88);
+  transition: filter 0.2s ease-out;
+}
+
 .event-screen .choice-card .choice-deadline-lead {
   display: block;
   min-width: 0;
