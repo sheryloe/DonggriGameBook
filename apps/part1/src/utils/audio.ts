@@ -5,6 +5,9 @@ let bgmElement: HTMLAudioElement | null = null;
 let humElement: HTMLAudioElement | null = null;
 let lastTickAt = 0;
 let activeVoiceLine: HTMLAudioElement | null = null;
+// r170: a voice line stopped while its play() is still pending (file not buffered yet) made play() reject with an AbortError, once per call. The element is silenced at once
+// and paused when play() settles, so nothing is audible and nothing rejects.
+const voicePlayPending = new WeakMap<HTMLAudioElement, Promise<void>>();
 const oneShotPools = new Map<string, HTMLAudioElement[]>();
 const oneShotLastPlayedAt = new Map<string, number>();
 let audioLifecycleInstalled = false;
@@ -1218,10 +1221,15 @@ export function playVoiceLine(src: string, volume = 0.86): HTMLAudioElement | nu
   audio.addEventListener("error", finish, { once: true });
   if (audio.volume > 0) {
     setBgmDuck("voice", 0.34);
-    void audio.play().catch((error) => {
-      recordAudioFailure(error, src);
-      finish();
-    });
+    const playing = audio.play();
+    if (playing && typeof playing.then === "function") {
+      voicePlayPending.set(audio, playing);
+      void playing.then(() => { voicePlayPending.delete(audio); }, (error) => {
+        voicePlayPending.delete(audio);
+        recordAudioFailure(error, src);
+        finish();
+      });
+    }
   }
   syncBgmDuckDebug();
   return activeVoiceLine;
@@ -1231,8 +1239,15 @@ export function stopActiveVoiceLine(_reason = "cancelled"): void {
   voiceDuckGeneration += 1;
   const stoppedVoice = activeVoiceLine;
   if (activeVoiceLine) {
-    activeVoiceLine.pause();
-    activeVoiceLine.currentTime = 0;
+    const element = activeVoiceLine;
+    const pending = voicePlayPending.get(element);
+    const halt = () => { element.pause(); element.currentTime = 0; };
+    if (pending) {
+      element.volume = 0;
+      void pending.then(halt, halt);
+    } else {
+      halt();
+    }
     activeVoiceLine = null;
   }
   clearBgmDuck("voice");

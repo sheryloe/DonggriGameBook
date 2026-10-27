@@ -467,7 +467,18 @@ function runLineVoiceSequence(
     if (audio.readyState >= 1) armFromFile(); else audio.addEventListener("loadedmetadata", armFromFile, { once: true });
     audio.addEventListener("ended", () => window.setTimeout(playNext, 260), { once: true });
     audio.addEventListener("error", playNext, { once: true });
-    void audio.play().catch(() => release("skipped"));
+    // r170: playVoiceLine already calls play(); a second call doubled every rejection. A refused start is read from its stopped event instead.
+    const onState = (stateEvent: Event) => {
+      const detail = (stateEvent as CustomEvent<{ kind?: string; reason?: string; src?: string }>).detail;
+      if (detail?.kind !== "voice-playback-stopped" || detail.reason !== "play-rejected" || !detail.src) return;
+      let same = false;
+      try { same = new URL(detail.src, window.location.href).href === audio.src; } catch { same = false; }
+      if (!same) return;
+      window.removeEventListener("part1-audio-state", onState);
+      release("skipped");
+    };
+    window.addEventListener("part1-audio-state", onState);
+    audio.addEventListener("ended", () => window.removeEventListener("part1-audio-state", onState), { once: true });
   };
   const timer = window.setTimeout(playNext, hooks.startDelayMs);
   return (reason: string) => { cancelled = true; window.clearTimeout(timer); window.clearTimeout(watchdog); stopActiveVoiceLine(reason); };
