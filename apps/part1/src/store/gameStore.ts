@@ -256,6 +256,31 @@ function normalizeHydratedScreen(screenId: string | null | undefined): string {
   return screenId;
 }
 
+/** r160 (2026-10-27, user-approved after the r159 rescore, rows 35/93): a restart from the chapter checkpoint used to begin with the very numbers
+ *  that ended the run (injury 99%, stamina 0, noise 200 at the start of chapter 5: six restarts, six deaths). Taking a breath before going back in
+ *  halves what is above the danger line and lifts stamina to a floor; numbers at or below the line are left alone, so a healthy restart changes nothing. */
+export const DEATH_RESTART_RECOVERY = { halveAbove: { injury: 50, infection: 50, noise: 100 }, staminaFloor: 30 } as const;
+export function deathRestartRecovery(stats: Record<string, unknown> | null | undefined): { stats: Record<string, unknown>; changes: Array<{ key: "injury" | "infection" | "noise" | "stamina"; label: string; unit: string; from: number; to: number }> } {
+  const source = { ...(stats ?? {}) } as Record<string, unknown>;
+  const changes: Array<{ key: "injury" | "infection" | "noise" | "stamina"; label: string; unit: string; from: number; to: number }> = [];
+  const labels = { injury: ["부상", "%"], infection: ["감염 위험", "%"], noise: ["소음", ""], stamina: ["기력", ""] } as const;
+  for (const key of ["injury", "infection", "noise"] as const) {
+    const from = Number(source[key] ?? 0);
+    if (from > DEATH_RESTART_RECOVERY.halveAbove[key]) {
+      const to = Math.ceil(from / 2);
+      source[key] = to;
+      changes.push({ key, label: labels[key][0], unit: labels[key][1], from, to });
+    }
+  }
+  const staminaFrom = Number(source.stamina ?? 0);
+  const staminaTo = Math.min(Number(source.maxStamina ?? 100), DEATH_RESTART_RECOVERY.staminaFloor);
+  if (staminaFrom < staminaTo) {
+    source.stamina = staminaTo;
+    changes.push({ key: "stamina", label: labels.stamina[0], unit: labels.stamina[1], from: staminaFrom, to: staminaTo });
+  }
+  return { stats: source, changes };
+}
+
 /** How much a medical supply heals (부상·감염·오염 combined): the first-aid rest spends the weakest one first. */
 export function medicalStrength(effect: ReturnType<typeof getItemUseEffect>): number {
   const deltas = effect?.statDeltas ?? {};
@@ -557,8 +582,13 @@ export const useGameStore = create<GameStore>()(
         const snapshot = checkpoint.state as Partial<GameState>;
         // Snapshots taken before chapterPeakStats existed carry none: the peak restarts from the snapshot's own stats, so a
         // failed attempt's high-water mark never survives the retry (the tracker only raises, so it stays put).
-        const chapterPeakStats = normalizeChapterPeakStats(snapshot.chapterPeakStats, snapshot.stats ?? useGameStore.getState().stats);
-        set({ ...snapshot, chapterPeakStats, battleState: null, failureState: null, pendingDeadlineEvent: null, deadlineReturnScreen: null, deadlineReturnEventId: null, currentScreenId: "BRIEFING", isInventoryOpen: false, isStatsOpen: false });
+        const recovery = deathRestartRecovery((snapshot.stats ?? useGameStore.getState().stats) as Record<string, unknown>);
+        const restartStats = recovery.stats as GameState["stats"];
+        const chapterPeakStats = normalizeChapterPeakStats(snapshot.chapterPeakStats, restartStats);
+        const recoveryLog = recovery.changes.length
+          ? [`Day ${snapshot.day ?? 1} ${snapshot.timeBlock ?? ""}: 숨을 고르고 장에 다시 들어간다. (${recovery.changes.map((row) => `${row.label} ${row.from}${row.unit}→${row.to}${row.unit}`).join(" · ")})`]
+          : [];
+        set({ ...snapshot, stats: restartStats, survivalLog: [...(snapshot.survivalLog ?? []), ...recoveryLog].slice(-30), chapterPeakStats, battleState: null, failureState: null, pendingDeadlineEvent: null, deadlineReturnScreen: null, deadlineReturnEventId: null, currentScreenId: "BRIEFING", isInventoryOpen: false, isStatsOpen: false });
         return true;
       },
     }),

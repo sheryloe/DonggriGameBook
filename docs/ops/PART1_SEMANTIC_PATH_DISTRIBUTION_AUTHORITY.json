@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-10-27T04:46:04.224Z",
+  "frozen_at_utc": "2026-10-27T10:59:49.729Z",
   "approval": "APR-DGB-REM-002",
   "status": "decision-h6-frozen",
   "source_files": [
@@ -61,11 +61,11 @@
     },
     {
       "relative": "apps/part1/src/store/gameStore.ts",
-      "bytes": 42814,
-      "sha256": "39138897e6ff1b3aa5937ea10111d2c89b9157c7159c0325cd9a487ffddee568"
+      "bytes": 45236,
+      "sha256": "930f5df03bf42093da7b6add7317d420bd5645116f0ac629d89cacffb1066326"
     }
   ],
-  "source_fingerprint_sha256": "2859d2aed259fbb24fb60bf0d8c4be264d8fc5322013a9fe154f488ede426cdd",
+  "source_fingerprint_sha256": "d553bcf3016e236879e1077b9d525a1276c3d5fc455fdf929ad09b58396e86eb",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -301,7 +301,7 @@
     "covers_10000": true
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v36 source refresh after the 2026-10-27 r156 text lane: five ending closing lines rewritten as plain sentences, two choice chips (chapter 1 lobby archive risk, chapter 2 finish gain), two outcome lead lines in ch04 and ch05 (display copy only). Ending matrix, conditions, effects and resolver unchanged. Endings stay [24,64,48,96,280].",
-  "supersedes_authority_sha256": "6808403be07a6e3434ce64261ceb0ed286d975667b9eb32e886482d952253c57",
-  "authority_sha256": "92da54707f84a4827d9964cfb5310d5d987427a81ff824b8a0012acd3e2582b9"
+  "refresh_reason": "P1 v37 source refresh after the 2026-10-27 r160 rules lane: chapter restart after a death (restoreChapterCheckpoint in gameStore.ts) halves injury / infection above 50 and noise above 100 and lifts stamina to a floor of 30, so a restart no longer begins with the numbers that ended the run (injury 99, stamina 0, noise 200). Chapter data, ending matrix, conditions, effects and the ending resolver unchanged. Endings stay [24,64,48,96,280].",
+  "supersedes_authority_sha256": "92da54707f84a4827d9964cfb5310d5d987427a81ff824b8a0012acd3e2582b9",
+  "authority_sha256": "d4888af92e4b9e61738319f9462c9f2918ced069200c0c7d7188c58834d2db45"
 }

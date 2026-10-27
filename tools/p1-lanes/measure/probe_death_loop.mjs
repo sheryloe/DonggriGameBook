@@ -21,7 +21,17 @@ for (let t = 0; t < Number(trials); t++) {
   let prev = null;
   for (let i = 0; i < Number(maxSteps); i++) {
     const s = await screenId(); res.steps = i; res.lastScreen = s;
-    if (s === "FAILURE") { res.died = true; res.diedAtStep = i; break; }
+    if (s === "FAILURE") {
+      res.died = true; res.diedAtStep = i;
+      // P1_DUMP_FAILURE=1: acknowledge the loss card and report what the restart block says (r160 rescue line), plus a screenshot.
+      if (process.env.P1_DUMP_FAILURE && t === 0) {
+        const ack = page.getByRole("button", { name: /손실 내용을 확인했습니다/ }).first();
+        if (await ack.count()) { await ack.click().catch(() => {}); await sleep(600); }
+        res.failureBlock = await page.evaluate(() => ({ stats: document.querySelector("[data-failure-checkpoint-stats]")?.textContent ?? null, recovery: document.querySelector("[data-failure-restart-recovery]")?.textContent ?? null }));
+        await page.screenshot({ path: "F:/temp/failure_restart_block.png", fullPage: true });
+      }
+      break;
+    }
     if (s === "BATTLE" && prev !== "BATTLE") res.battles += 1;
     prev = s;
     const dlg = page.locator('[role="dialog"] button').first();

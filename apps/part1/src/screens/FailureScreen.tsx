@@ -1,5 +1,5 @@
 ﻿import React, { useEffect, useState } from "react";
-import { hardResetPart1Run, useGameStore } from "../store/gameStore";
+import { deathRestartRecovery, hardResetPart1Run, useGameStore } from "../store/gameStore";
 import { eventRunner } from "../engine/eventRunner";
 import { chapterLabel } from "../utils/koreanLabels";
 import { resolveChoiceTargetLabel } from "../utils/choiceEconomy";
@@ -109,8 +109,11 @@ export const FailureScreen: React.FC = () => {
   // r125 review 35: the chapter restart loses what was picked up in this chapter — name it, not just a count.
   // 2026-10-20 (rescore r134 P2): seven deaths in a row restarted at the same 85% injury and the screen never said so.
   const checkpointStats = (checkpoint?.state as { stats?: Record<string, number> } | undefined)?.stats ?? null;
-  const checkpointInjury = checkpointStats ? Math.ceil(Number(checkpointStats.injury ?? 0)) : null;
-  const checkpointInfection = checkpointStats ? Math.ceil(Number(checkpointStats.infection ?? checkpointStats.contamination ?? 0)) : null;
+  // r160: the restart numbers are the checkpoint's after the breather (deathRestartRecovery), the same function the restart applies.
+  const restartRecovery = checkpointStats ? deathRestartRecovery(checkpointStats) : null;
+  const restartStats = restartRecovery?.stats as Record<string, number> | undefined;
+  const checkpointInjury = restartStats ? Math.ceil(Number(restartStats.injury ?? 0)) : null;
+  const checkpointInfection = restartStats ? Math.ceil(Number(restartStats.infection ?? restartStats.contamination ?? 0)) : null;
   const checkpointInventory = (checkpoint?.state as { inventory?: Array<{ item_id: string; quantity?: number }> } | undefined)?.inventory ?? null;
   const gainedThisChapter = checkpointInventory ? inventory
     .map((entry) => {
@@ -186,6 +189,7 @@ export const FailureScreen: React.FC = () => {
                     <p className="failure-block__label">{chapterLabel(checkpoint.chapterId)} 시작 지점에서 다시</p>
                     <p><b>남는 것</b><span>{chapterLabel(checkpoint.chapterId)}에 들어섰을 때의 기록·소지품·관계</span></p>
                     {checkpointInjury !== null && checkpointInfection !== null ? <p data-failure-checkpoint-stats="true"><b>다시 시작할 때 수치</b><span>부상 {checkpointInjury}% · 감염 위험 {checkpointInfection}%{checkpointInjury >= 60 ? " — 부상이 높은 채로 시작합니다" : ""}</span></p> : null}
+                    {restartRecovery && restartRecovery.changes.length ? <p data-failure-restart-recovery="true"><b>숨을 고르고 들어간다</b><span>{restartRecovery.changes.map((row) => `${row.label} ${row.from}${row.unit}→${row.to}${row.unit}`).join(" · ")}</span></p> : null}
                     {checkpointLoss ? <p data-failure-chapter-loss="true"><b>잃는 것</b><span>이 장에서 연 장면 {checkpointLoss.events} · 완료한 의뢰 {checkpointLoss.quests}{questsCompletedBeforeChapter > 0 ? ` (들어오기 전에 끝낸 ${questsCompletedBeforeChapter}개는 남음)` : ""} · 새 증거 {checkpointLoss.evidence}</span></p> : null}
                     {checkpointLoss && gainedThisChapter ? <p data-failure-chapter-items="true"><b>얻은 물자</b><span>{gainedThisChapter}</span></p> : null}
                   </section>
