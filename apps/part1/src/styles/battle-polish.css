@@ -230,3 +230,15 @@
 @media (max-width: 560px) {
   .encounter-screen .encounter-buttons .encounter-action-card.bp-recovery-card:not([data-bp-idle="true"]) { padding-block: 5px; gap: 3px; }
 }
+
+/* r168 (rescore r167 rows 32/40/63): the first-two-fights note (r165) was its own ~100px box between the 「대응」 row and the cards, so a 375x812 first fight showed 1.5 cards instead of 3.
+   It is now the second line of the 「대응」 label, in the free space left of the 수치 펼치기 button (the row height does not change). */
+.encounter-screen .encounter-buttons-head .panel-label { flex: 1 1 auto; min-width: 0; }
+.encounter-screen .encounter-head-note { display: block; margin-top: 2px; color: var(--text-muted); font-size: max(0.75rem, 12px); font-weight: 500; letter-spacing: 0; line-height: 1.3; text-transform: none; word-break: keep-all; }
+
+/* r168 (rescore r167 row 32): the card with the 「성공 시 부상 → 감염」 recovery line was still 131px at 375 (limit 130; r164 only reached the idle and recovery-card variants). Same card, less padding and line height. */
+@media (max-width: 560px) {
+  .encounter-screen .encounter-buttons .encounter-action-card.bp-card:has([data-bp-recovery-after]) { padding-block: 6px; gap: 3px; }
+  .encounter-screen .encounter-buttons .encounter-action-card.bp-card:has([data-bp-recovery-after]) .bp-card-key { line-height: 1.35; }
+}
+.encounter-screen .encounter-buttons-head .encounter-detail-toggle { flex: 0 0 auto; white-space: nowrap; }

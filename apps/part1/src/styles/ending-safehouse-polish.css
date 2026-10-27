@@ -310,3 +310,8 @@
 @media (min-width: 561px) {
   .screen-dock-row:has(> .screen-dock-slot:not(:empty)) > .part1-atmosphere-readout strong { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; word-break: keep-all; }
 }
+
+/* r168 (rescore r167 defect 4): at 360 the dock-row place pill clipped a 12-letter place name (「멎어 버린 냉장 물류창고」, 145 of 140px). One step smaller type on very narrow phones, still above the 12px floor. */
+@media (max-width: 380px) {
+  .screen-dock-row:has(> .screen-dock-slot:not(:empty)) > .part1-atmosphere-readout strong { font-size: max(0.78rem, 12px); }
+}

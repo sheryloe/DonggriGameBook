@@ -878,15 +878,11 @@ const BattleEncounter: React.FC = () => {
               so the only card on the first screen was a disabled one and the first real response began at 811px, just
               below the fold. It now leads only when the player actually needs breath; otherwise it closes the list. */}
           <div className="encounter-buttons-head">
-            <p className="panel-label">대응</p>
+            {/* r168: the first-two-fights note (r165) was a 100px box between this row and the cards and pushed the cards off a 375x812 first screen; it now sits in the free space of this row. */}
+            <p className="panel-label">대응{battleNote ? <span className="encounter-head-note" data-part1-battle-note="true" role="note">「성공하면 이탈」 카드는 한 번에 빠져나간다. 고르면 되돌릴 수 없다.</span> : null}</p>
             {/* UI polish: one toggle folds every card; the label says what it will do, aria-expanded says the state. */}
             <button type="button" className="encounter-detail-toggle" data-part1-encounter-detail={detailMode} aria-expanded={detailMode === "full"} onClick={() => setDetailMode((mode) => (mode === "full" ? "compact" : "full"))}>{detailMode === "full" ? "수치 접기" : "수치 펼치기"}</button>
           </div>
-          {battleNote ? (
-            <p className="choice-coach tactical-frame" data-part1-battle-note="true" role="note">
-              접근 압박이 0이 되면 빠져나간다. 「성공하면 이탈」이 붙은 카드는 한 번에 빠져나갈 수 있고, 실패하면 카드에 적힌 부상·소음을 잃는다. 고르면 되돌릴 수 없다.
-            </p>
-          ) : null}
           {isExhausted(stamina) || anyPatternLocked ? (
             <div className="encounter-exhaustion-banner" role="status" data-part1-exhaustion-banner={isExhausted(stamina) ? "exhausted" : "low"}>
               {isExhausted(stamina) ? "탈진 — 성공률 -10%, 실패 시 노출 1.5배. 숨을 고르거나 가장 싼 대응부터." : `기력 ${Math.floor(stamina)} — 일부 대응은 잠긴다. 회복 카드가 남아 있다면 지금이다.`}

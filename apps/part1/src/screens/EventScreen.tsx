@@ -837,7 +837,9 @@ const EventScreenBody: React.FC = () => {
 
   const singlePathHasVoice = React.useMemo(() => approvedVoiceCuesForEventLines(event?.event_id).length > 0, [event?.event_id]);
   // Scorecard 8: with an unopened 「더 듣기」 fold the short voice tail would leave no time to open it.
-  const singlePathAdvanceDelay = singlePathHasVoice && voiceHold === "played" && (foldBlocks.length === 0 || foldOpen) ? VOICE_TAIL_ADVANCE_MS : singlePathFallbackDelay;
+  const singlePathVoiceTailDelay = singlePathHasVoice && voiceHold === "played" && (foldBlocks.length === 0 || foldOpen) ? VOICE_TAIL_ADVANCE_MS : singlePathFallbackDelay;
+  // r168 (rescore r167): a tap that skipped the typing armed this timer at once and the scene moved on 0.85 s later, before the player could read what the tap revealed; a skipped scene waits the reading time.
+  const singlePathAdvanceDelay = revealSkipped ? Math.max(singlePathVoiceTailDelay, singlePathFallbackDelay) : singlePathVoiceTailDelay;
   React.useEffect(() => {
     if (!singlePathChoice || !revealDone || pendingChoiceId || singlePathFocused || voiceLinesPending || !autoAdvance || !pageVisible || modalOpen) return;
     const timer = window.setTimeout(() => selectChoice(singlePathChoice), singlePathAdvanceDelay);
