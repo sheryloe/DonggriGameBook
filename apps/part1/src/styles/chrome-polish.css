@@ -89,6 +89,32 @@
   .hud-container .hud-actions > .status-chip.flicker-anim { flex-shrink: 4; min-width: 8.5em; }
 }
 
+/* r154 (rescore r153, 2026-10-27): with the deadline chip, 「추가 탐색 N/M」 and 「치료 가능」 the button row needs 615px at 1280
+   and the bar gives it 549 (1280 minus padding, vitals 557, chapter 78, margin); the row is nowrap with min-width 0, so it ran 65px
+   left over the 「시간」 card (and over 기력·감염 위험 at 1101–1180). The row never fits by shrinking the deadline chip alone
+   (it is already at its 8.5em floor). From two chips on, the padding, gaps and minimum widths tighten (162px back on a full row;
+   text sizes, card heights and touch heights are unchanged), which holds three chips down to about 1190px and four down to about 1275px (measured, not computed).
+   Narrower than that the chips that repeat what the screen already says leave the bar before anything is drawn over a card:
+   「추가 탐색 N/M」 stays in the map's next-action panel and side panel, 「휴식 가능」 in the safehouse; the deadline chip and
+   「치료 가능」 stay. Pinned by probe_hud_overlap.mjs (0 overlapping pairs at 1101–1920). */
+@media (min-width: 1101px) and (max-width: 1439px) {
+  .hud-container:has(> .hud-actions > .status-chip:nth-child(2)) { padding-inline: 24px; }
+  .hud-container:has(> .hud-actions > .status-chip:nth-child(2)) > .hud-status-group { gap: 8px !important; }
+  .hud-container:has(> .hud-actions > .status-chip:nth-child(2)) > .hud-status-group > .hud-stat-card { width: 150px !important; }
+  .hud-container:has(> .hud-actions > .status-chip:nth-child(2)) .hud-mini-stats { gap: 6px !important; }
+  .hud-container:has(> .hud-actions > .status-chip:nth-child(2)) .hud-mini-stats > div { min-width: 66px !important; padding-inline: 10px !important; }
+  .hud-container:has(> .hud-actions > .status-chip:nth-child(2)) .hud-mini-stats > div:last-child { min-width: 104px !important; }
+  .hud-container > .hud-actions:has(> .status-chip:nth-child(2)) { gap: 6px !important; margin-right: 8px !important; }
+  .hud-container > .hud-actions:has(> .status-chip:nth-child(2)) > .hud-btn { min-width: 72px; padding-inline: 14px !important; }
+}
+@media (min-width: 1101px) and (max-width: 1199px) {
+  .hud-container > .hud-actions:has(> .status-chip:nth-child(3)) > .status-chip[data-hud-field-actions],
+  .hud-container > .hud-actions:has(> .status-chip:nth-child(3)) > .status-chip[title="휴식 가능"] { display: none; }
+}
+@media (min-width: 1200px) and (max-width: 1279px) {
+  .hud-container > .hud-actions:has(> .status-chip:nth-child(4)) > .status-chip[data-hud-field-actions] { display: none; }
+}
+
 /* ---- 4. failed images (r124 review defect 10) ----
    App.tsx marks an <img> whose request failed with data-part1-img-failed. The broken-image glyph and the alt text
    disappear; the box keeps its size so the layout does not jump, and the dark frame behind it shows instead. */

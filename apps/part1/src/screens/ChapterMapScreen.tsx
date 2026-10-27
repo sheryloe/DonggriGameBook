@@ -59,8 +59,19 @@ function layoutWideChapterMap(nodes: readonly MapNode[], width: number, heights:
   const minCenterX = padding + nodeWidth / 2;
   const maxCenterX = width - padding - nodeWidth / 2;
   // Settle cards in authored top-to-bottom order: a card that lands on an earlier one steps aside when that is the
-  // shorter way out and stays on the canvas, otherwise it moves down. Earlier cards never move, so the authored
-  // up/down reading of the chapter survives and the field only grows downward.
+  // shorter way out, stays on the canvas and does not land on another earlier card; otherwise it moves down. Earlier
+  // cards never move, so the authored up/down reading of the chapter survives and the field only grows downward.
+  // r154: a step sideways used to be taken without looking at the other earlier cards, so a card wedged between a tall
+  // card on its right and a card on its left was pushed back and forth until the 200 passes ran out and stayed on top
+  // of one of them (CH02 with the deadline lines on, 288px 「배수문 통제실」 over 「폐선착장」).
+  const landsOnEarlier = (index: number, x: number, y: number) => {
+    const card = placed[index];
+    for (let k = 0; k < index; k += 1) {
+      const other = placed[k];
+      if (nodeWidth + gapX - Math.abs(x - other.x) > 0.5 && (other.height + card.height) / 2 + gapY - Math.abs(y - other.y) > 0.5) return true;
+    }
+    return false;
+  };
   for (let pass = 0; pass < 200; pass += 1) {
     let moved = false;
     for (let j = 0; j < placed.length; j += 1) {
@@ -75,7 +86,7 @@ function layoutWideChapterMap(nodes: readonly MapNode[], width: number, heights:
         moved = true;
         const direction = dx !== 0 ? Math.sign(dx) : card.authoredX >= earlier.authoredX ? 1 : -1;
         const sideX = card.x + direction * overlapX;
-        if (overlapX < down * 0.8 && sideX >= minCenterX - 0.5 && sideX <= maxCenterX + 0.5) card.x = sideX;
+        if (overlapX < down * 0.8 && sideX >= minCenterX - 0.5 && sideX <= maxCenterX + 0.5 && !landsOnEarlier(j, sideX, card.y)) card.x = sideX;
         else card.y += down;
       }
     }
