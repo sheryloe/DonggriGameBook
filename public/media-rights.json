@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.p1_public_media_rights.v1",
-  "closure_sha256": "92489ffe8639c3ec34dd0404dbac10a96ac655f33544c76d568934833fb899d8",
+  "closure_sha256": "45dd884fb9717a5ba7f64a8c8b05c42f44c37308f89fa838cf82ddd129a8618c",
   "files": 960,
   "scope": "P1 Web immutable media closure",
   "declarations": {
