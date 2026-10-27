@@ -223,3 +223,34 @@
 /* r166: the five record folds of the final screen live inside one parent fold (open from 721px up). */
 .ending-record-group__body { display: grid; gap: 10px; padding: 0 10px 10px; }
 .ending-record-group__body > .result-record-fold { margin: 0 !important; }
+
+/* r167 (rescore r163 rows 25/68): a chapter result at 375 was 1,881-2,028px (limit 1,800). Same panels, same sentences: the panel gap is 10px, the two halves of
+   「사람에게 남은 결과 / 지금 할 일」 lose padding and the second one reads as one line (heading and action side by side), the verdict panel and the limit note get tighter padding,
+   and a long chapter title (제4장 「상자들의 도시」) scales to one line instead of wrapping to two. */
+@media (max-width: 560px) {
+  .result-screen:not(.result-screen--ending) .result-layout { gap: 10px; }
+  .result-screen:not(.result-screen--ending) .result-layout h1 { font-size: min(3.05rem, 11.5vw) !important; }
+  .result-screen:not(.result-screen--ending) .result-human-next > div { padding: 12px 14px; }
+  .result-screen:not(.result-screen--ending) .result-human-next h2 { margin-bottom: 4px; }
+  .result-screen:not(.result-screen--ending) .result-human-next p { line-height: 1.5; }
+  .result-screen:not(.result-screen--ending) .result-human-next > div:last-child:not(:first-child) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+  .result-screen:not(.result-screen--ending) .result-human-next > div:last-child:not(:first-child) h2 { margin: 0; }
+  .result-screen:not(.result-screen--ending) .result-stats-limit { padding: 6px 12px; font-size: 0.8rem; line-height: 1.45; }
+  .result-screen:not(.result-screen--ending) .result-layout { padding-top: 16px; padding-bottom: 16px; }
+  .result-screen:not(.result-screen--ending) .result-readiness-panel { padding: 12px 14px; gap: 8px 12px; grid-template-columns: minmax(0, 1fr) auto; }
+  .result-screen:not(.result-screen--ending) .result-readiness-panel > p,
+  .result-screen:not(.result-screen--ending) .result-readiness-panel > ul,
+  .result-screen:not(.result-screen--ending) .result-readiness-panel > .result-verdict-losses { grid-column: 1 / -1; }
+  .result-screen:not(.result-screen--ending) .result-readiness-panel strong { margin-top: 2px; }
+  .result-screen:not(.result-screen--ending) .result-readiness-panel > p { font-size: 0.86rem; line-height: 1.5; }
+  .result-screen:not(.result-screen--ending) .ending-compass--folded { padding: 0 !important; background: none !important; border: 0 !important; }
+  .result-screen:not(.result-screen--ending) .result-verdict-losses { padding-top: 8px; }
+  .result-screen:not(.result-screen--ending) .result-verdict-losses li { font-size: 0.84rem; line-height: 1.45; }
+}
+/* r167: at 360 the long primary label 「손실 기록하고 다음 구역 이동」 is 240px of text in a 238px content box (24px side padding), which the nowrap/ellipsis rule cut by two pixels. */
+@media (max-width: 420px) {
+  .result-screen .result-layout .result-cta-row .primary-action.tactical-frame { padding-inline: 16px; }
+}
+@media (max-width: 340px) {
+  .result-screen:not(.result-screen--ending) .result-layout .result-cta-row .primary-action { white-space: normal; letter-spacing: 0.04em; line-height: 1.3; }
+}
