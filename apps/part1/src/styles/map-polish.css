@@ -235,7 +235,8 @@
 @media (max-width: 560px) {
   .map-screen .map-info .map-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .map-screen .map-info .map-meta > :nth-child(n+3) { grid-column: 1 / -1; }
-  .map-canvas .map-node .map-node-thumb-frame { height: 44px; margin-bottom: 4px; }
+  .map-canvas .map-node .map-node-thumb-frame { height: 40px; margin-bottom: 3px; }
+  .map-canvas .map-node .map-node-key-why { line-height: 1.25; }
 }
 
 /* r163 (rescore r159 rows 49 / 64, second pass): the scan found chapter 3 states at 2,539-2,601px (canvas 1,244-1,287) after the two-column layout. The three board tools sit in one
@@ -246,5 +247,20 @@
   .map-screen .map-primary-action-chips { gap: 4px; }
   .map-screen .map-info .map-meta { gap: 6px; }
   .map-screen .map-info .map-meta .status-chip { padding: 4px 8px; line-height: 1.35; }
-  .map-canvas .map-node { padding-top: 6px; padding-bottom: 6px; }
+  .map-canvas .map-node { padding-top: 4px; padding-bottom: 4px; }
+}
+
+/* r164 (rescore r163 defect 3): chapter 3's map page was 2,440px at 375 in its tallest state (limit 2,400; the r163 commit said 2,264). Third pass: the two help lines under the title are
+   smaller and tighter, the info panel and the primary-action card give back vertical padding (the board keeps its side padding: the canvas must stay 351px wide for two columns), and the status chips under the map are one line high where their text allows. */
+@media (max-width: 560px) {
+  .map-screen .map-board-heading > p { font-size: 0.8rem; line-height: 1.4; margin-block: 2px; }
+  .map-screen .map-board-heading .map-combat-hour-note { font-size: 0.78rem; line-height: 1.35; margin-top: 2px; }
+  .map-screen .map-info.glass-panel { padding-block: 12px; }
+  .map-screen .map-board-heading > .map-primary-action { padding: 8px 10px; gap: 6px; margin-top: 6px; }
+  .map-screen .map-info .map-current-description { margin-block: 2px; }
+  .map-screen .map-info .map-meta .status-chip { font-size: 0.78rem; }
+  /* the short chips (time, extra searches) are pills of their own width instead of full-width rows; the deadline rows, the goal and the skip button keep a full row */
+  .map-screen .map-info .map-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .map-screen .map-info .map-meta > .status-chip { width: auto !important; flex: 1 1 auto; }
+  .map-screen .map-info .map-meta > :nth-child(n+3), .map-screen .map-info .map-meta > button { flex: 1 1 100%; }
 }

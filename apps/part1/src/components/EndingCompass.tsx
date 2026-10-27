@@ -14,7 +14,7 @@ const AXES = ["route.truth", "route.control", "route.compassion", "route.underwo
 // r157 (2026-10-27, user-approved wording): an unseen ending shows one scene line under its route words (no title, no result, no condition).
 // r161: the final ending screen's gallery (retrospective view) shows it for the endings not seen yet too (rescore r159 defect 5).
 // Scorecard row 17: the unseen cards carried only the direction words.
-const ENDING_SCENE_HINT: Readonly<Record<string, string>> = {
+export const ENDING_SCENE_HINT: Readonly<Record<string, string>> = {
   P1_END_MIRROR_WITNESS: "꺼진 중계실에서 두 사람이 같은 페이지를 펴 보는 장면",
   P1_END_SIGNAL_KEEPERS: "잠긴 회선 앞에서 열쇠를 누가 쥘지 따지는 장면",
   P1_END_SMUGGLER_TIDE: "장부에 적힌 빚을 말없이 세어 보는 장면",

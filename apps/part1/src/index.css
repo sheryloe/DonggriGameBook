@@ -6535,3 +6535,5 @@ summary:focus-visible,
 
 /* r162 (rescore r159 row 98): 설정·오디오 are reachable on the title and the resume gate; while the cinematic prologue plays (data-prologue-state is not 「ready」) the early shell is not shown. */
 .part1-app:has([data-prologue-state]:not([data-prologue-state="ready"])) .audio-mixer-shell--early { display: none; }
+/* r164 (rescore r163 defect 1): on the title and the gate the toggles were 45x40 / 57x40 at 1280 (a desktop rule sets min-height 40px); every touch target is 44px. */
+.audio-mixer-shell--early .audio-mixer-toggle { min-height: 44px !important; min-width: 48px; }

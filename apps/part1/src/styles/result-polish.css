@@ -207,3 +207,6 @@
 @media (max-width: 560px) {
   .result-layout .result-stats > div { padding-inline: 8px; }
 }
+
+/* r164 (rescore r163 defect 4): the visible 「결말 갤러리」 of the final screen (ResultScreen) gets the same one-line scene hint as the ending compass for endings not seen yet. */
+.ending-gallery-list .ending-gallery-scene { display: block; margin-top: 2px; color: var(--text-muted); font-size: 0.82rem; font-style: italic; line-height: 1.5; word-break: keep-all; }

@@ -228,5 +228,5 @@
 /* r161 (rescore r159 row 32): the active 「✚ 상처를 묶고 버틴다」 card (the one with the 「성공 시 부상 11% → 3%」 line) was 131px at 375, one pixel over the 130px
    readability line; the other 243 cards are 89px at the median. A little less padding on that card only. */
 @media (max-width: 560px) {
-  .encounter-screen .encounter-buttons .encounter-action-card.bp-recovery-card:not([data-bp-idle="true"]) { padding-block: 7px; }
+  .encounter-screen .encounter-buttons .encounter-action-card.bp-recovery-card:not([data-bp-idle="true"]) { padding-block: 5px; gap: 3px; }
 }

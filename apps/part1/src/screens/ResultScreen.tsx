@@ -18,7 +18,7 @@ import { EvidenceArchive } from "../components/EvidenceArchive";
 import { ReplayDiscoveryArchive } from "../components/ReplayDiscoveryArchive";
 import { recordPart1ReplayDiscovery } from "../utils/replayDiscovery";
 import { getPart1EndingCoda } from "../content/part1EndingCoda";
-import { EndingCompass } from "../components/EndingCompass";
+import { EndingCompass, ENDING_SCENE_HINT } from "../components/EndingCompass";
 import { activeMinutes, formatMinutes, markRunStarted, runMinutes } from "../utils/runClock";
 import { EndingCodaPanel } from "../components/EndingCodaPanel";
 import { findReachableMapPath } from "../utils/chapterMapLayout";
@@ -594,6 +594,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                   <li key={entry.ending_id} data-ending-seen={seen ? "true" : "false"} data-ending-current={entry.ending_id === ending.endingId ? "true" : undefined}>
                     <strong>{seen ? entry.title : "미발견 결말"}</strong>
                     <span>{seen ? entry.summary : leanWords.length ? `${leanWords.join(" · ")} 쪽으로 기울면 열린다` : axes.length ? `${axes.join(" · ")} 조합이 달라지면 열린다` : "다른 경로 조합에서 열린다"}</span>
+                    {!seen && ENDING_SCENE_HINT[entry.ending_id] ? <em className="ending-gallery-scene" data-ending-scene-hint={entry.ending_id}>{ENDING_SCENE_HINT[entry.ending_id]}</em> : null}
                   </li>
                 );
               })}
