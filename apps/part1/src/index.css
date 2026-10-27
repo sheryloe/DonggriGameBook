@@ -6532,3 +6532,6 @@ summary:focus-visible,
 
 /* The 「인물 장면」 outcome's own scene sentence leads its body lines. */
 .scene-block.outcome-scene-lead p { color: var(--text-main); font-size: 1.04em; line-height: 1.75; }
+
+/* r162 (rescore r159 row 98): 설정·오디오 are reachable on the title and the resume gate; while the cinematic prologue plays (data-prologue-state is not 「ready」) the early shell is not shown. */
+.part1-app:has([data-prologue-state]:not([data-prologue-state="ready"])) .audio-mixer-shell--early { display: none; }

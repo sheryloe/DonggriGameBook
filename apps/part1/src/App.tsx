@@ -583,6 +583,119 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
     resumeGateOpen && shouldGateHydratedSession(currentScreenId, prologueSeen);
   const isCinematicPrologue = !showResumeGate && currentScreenId === "PROLOGUE";
 
+  // r162: the settings panel, the 설정/오디오 toggles and the mixer panel are one element used by two wrappers: the regular shell (HUD screens) and the early shell
+  // (title and resume gate). The cinematic prologue audit pins the regular shell to !isCinematicPrologue, so the early shell is hidden by CSS while the sequence plays.
+  const audioShellInner = (
+    <>
+      {settingsOpen ? (
+        <section id="part1-player-settings" className="audio-mixer-panel tactical-frame player-settings-panel" data-part1-player-settings="true" aria-label="설정">
+          <label className="audio-mixer-row"><span>글자 속도</span>
+            <select id="part1-setting-text-speed" value={playerSettings.textSpeed} onChange={(event) => updatePlayerSettings({ textSpeed: event.target.value as PlayerSettings["textSpeed"] })}>
+              <option value="slow">느리게</option><option value="normal">보통</option><option value="instant">즉시 표시</option>
+            </select>
+          </label>
+          <label className="audio-mixer-row"><span>글자 크기</span>
+            <select id="part1-setting-font-scale" value={playerSettings.fontScale} onChange={(event) => updatePlayerSettings({ fontScale: event.target.value as PlayerSettings["fontScale"] })}>
+              <option value="normal">보통</option><option value="large">크게</option>
+            </select>
+          </label>
+          <label className="audio-mixer-row"><span>내레이션 음성</span>
+            <input id="part1-setting-narration-voice" type="checkbox" checked={playerSettings.narrationVoice} onChange={(event) => updatePlayerSettings({ narrationVoice: event.target.checked })} />
+            <output>{playerSettings.narrationVoice ? "켬" : "끔 (대사만 음성으로)"}</output>
+          </label>
+          <label className="audio-mixer-row"><span>합성음 대체</span>
+            <input id="part1-setting-browser-tts" type="checkbox" checked={playerSettings.browserTts} onChange={(event) => updatePlayerSettings({ browserTts: event.target.checked })} />
+            <output>{playerSettings.browserTts ? "켬 (녹음 없는 대사를 기기 합성음으로)" : "끔"}</output>
+          </label>
+          <label className="audio-mixer-row"><span>흔들림·번쩍임</span>
+            <input id="part1-setting-shake" type="checkbox" checked={playerSettings.screenShake} onChange={(event) => updatePlayerSettings({ screenShake: event.target.checked })} />
+            <output>{playerSettings.screenShake ? "켬" : "끔 (잔상·깜빡임·화면 번쩍임도 멈춤)"}</output>
+          </label>
+          <label className="audio-mixer-row"><span>자동 진행</span>
+            <input id="part1-setting-auto-advance" type="checkbox" checked={playerSettings.autoAdvance} onChange={(event) => updatePlayerSettings({ autoAdvance: event.target.checked })} />
+            <output>{playerSettings.autoAdvance ? "켬" : "끔 (직접 눌러 진행)"}</output>
+          </label>
+          <label className="audio-mixer-row"><span>고대비</span>
+            <input id="part1-setting-contrast" type="checkbox" checked={playerSettings.highContrast} onChange={(event) => updatePlayerSettings({ highContrast: event.target.checked })} />
+            <output>{playerSettings.highContrast ? "켬 (흐린 글자·테두리를 밝게)" : "끔"}</output>
+          </label>
+        </section>
+      ) : null}
+      {dockInHud(<div className="audio-mixer-toggles" style={{ display: "flex", gap: "6px", justifyContent: "flex-end" }}>
+      <button
+        className="audio-mixer-toggle tactical-frame"
+        type="button"
+        data-part1-settings-toggle="true"
+        aria-expanded={settingsOpen}
+        aria-controls="part1-player-settings"
+        onClick={() => { setSettingsOpen((open) => !open); setAudioMixerOpen(false); }}
+      >
+        설정
+      </button>
+      <button
+        className="audio-mixer-toggle tactical-frame"
+        type="button"
+        data-part1-audio-mixer-toggle="true"
+        aria-expanded={audioMixerOpen}
+        aria-controls="part1-audio-mixer"
+        onClick={() => { setAudioMixerOpen((open) => !open); setSettingsOpen(false); }}
+      >
+        오디오
+      </button>
+      </div>)}
+      {audioMixerOpen ? (
+        <section
+          id="part1-audio-mixer"
+          className="audio-mixer-panel tactical-frame"
+          data-part1-audio-mixer="true"
+          aria-label="오디오 믹서"
+        >
+          {(
+            [
+              ["bgm", "배경음"],
+              ["sfx", "효과음"],
+              ["voice", "음성"],
+            ] as Array<[AudioChannel, string]>
+          ).map(([channel, label]) => (
+            <label key={channel} className="audio-mixer-row">
+              <span>{label}</span>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                step="5"
+                aria-label={`${label} 음량`}
+                value={Math.round(audioMix[channel] * 100)}
+                onChange={(event) =>
+                  updateAudioMix(channel, event.target.value)
+                }
+              />
+              <output aria-hidden="true">{Math.round(audioMix[channel] * 100)}</output>
+              <button
+                type="button"
+                className="audio-mixer-mute"
+                data-part1-audio-mute={channel}
+                aria-label={`${label} 음소거`}
+                aria-pressed={audioMix[channel] === 0}
+                onClick={() => {
+                  const current = audioMix[channel];
+                  if (current > 0) {
+                    lastAudioLevel.current[channel] = current;
+                    updateAudioMix(channel, "0");
+                    return;
+                  }
+                  updateAudioMix(channel, String(Math.round((lastAudioLevel.current[channel] || 1) * 100)));
+                }}
+              >
+                {audioMix[channel] === 0 ? "켜기" : "끄기"}
+              </button>
+            </label>
+          ))}
+        </section>
+      ) : null}
+    </>
+  );
+
   return (
     <div
       className={`part1-app ${dangerClass}`}
@@ -598,112 +711,13 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
       {!showResumeGate ? <SfxDirector /> : null}
       {!showResumeGate && !isCinematicPrologue ? (
         <div className="audio-mixer-shell" data-part1-audio-mixer-shell="true" data-docked={hudDockSlot?.kind} data-scrolled-away={audioBarAway && !hudDockSlot ? "true" : undefined}>
-          {settingsOpen ? (
-            <section id="part1-player-settings" className="audio-mixer-panel tactical-frame player-settings-panel" data-part1-player-settings="true" aria-label="설정">
-              <label className="audio-mixer-row"><span>글자 속도</span>
-                <select id="part1-setting-text-speed" value={playerSettings.textSpeed} onChange={(event) => updatePlayerSettings({ textSpeed: event.target.value as PlayerSettings["textSpeed"] })}>
-                  <option value="slow">느리게</option><option value="normal">보통</option><option value="instant">즉시 표시</option>
-                </select>
-              </label>
-              <label className="audio-mixer-row"><span>글자 크기</span>
-                <select id="part1-setting-font-scale" value={playerSettings.fontScale} onChange={(event) => updatePlayerSettings({ fontScale: event.target.value as PlayerSettings["fontScale"] })}>
-                  <option value="normal">보통</option><option value="large">크게</option>
-                </select>
-              </label>
-              <label className="audio-mixer-row"><span>내레이션 음성</span>
-                <input id="part1-setting-narration-voice" type="checkbox" checked={playerSettings.narrationVoice} onChange={(event) => updatePlayerSettings({ narrationVoice: event.target.checked })} />
-                <output>{playerSettings.narrationVoice ? "켬" : "끔 (대사만 음성으로)"}</output>
-              </label>
-              <label className="audio-mixer-row"><span>합성음 대체</span>
-                <input id="part1-setting-browser-tts" type="checkbox" checked={playerSettings.browserTts} onChange={(event) => updatePlayerSettings({ browserTts: event.target.checked })} />
-                <output>{playerSettings.browserTts ? "켬 (녹음 없는 대사를 기기 합성음으로)" : "끔"}</output>
-              </label>
-              <label className="audio-mixer-row"><span>흔들림·번쩍임</span>
-                <input id="part1-setting-shake" type="checkbox" checked={playerSettings.screenShake} onChange={(event) => updatePlayerSettings({ screenShake: event.target.checked })} />
-                <output>{playerSettings.screenShake ? "켬" : "끔 (잔상·깜빡임·화면 번쩍임도 멈춤)"}</output>
-              </label>
-              <label className="audio-mixer-row"><span>자동 진행</span>
-                <input id="part1-setting-auto-advance" type="checkbox" checked={playerSettings.autoAdvance} onChange={(event) => updatePlayerSettings({ autoAdvance: event.target.checked })} />
-                <output>{playerSettings.autoAdvance ? "켬" : "끔 (직접 눌러 진행)"}</output>
-              </label>
-              <label className="audio-mixer-row"><span>고대비</span>
-                <input id="part1-setting-contrast" type="checkbox" checked={playerSettings.highContrast} onChange={(event) => updatePlayerSettings({ highContrast: event.target.checked })} />
-                <output>{playerSettings.highContrast ? "켬 (흐린 글자·테두리를 밝게)" : "끔"}</output>
-              </label>
-            </section>
-          ) : null}
-          {dockInHud(<div className="audio-mixer-toggles" style={{ display: "flex", gap: "6px", justifyContent: "flex-end" }}>
-          <button
-            className="audio-mixer-toggle tactical-frame"
-            type="button"
-            data-part1-settings-toggle="true"
-            aria-expanded={settingsOpen}
-            aria-controls="part1-player-settings"
-            onClick={() => { setSettingsOpen((open) => !open); setAudioMixerOpen(false); }}
-          >
-            설정
-          </button>
-          <button
-            className="audio-mixer-toggle tactical-frame"
-            type="button"
-            data-part1-audio-mixer-toggle="true"
-            aria-expanded={audioMixerOpen}
-            aria-controls="part1-audio-mixer"
-            onClick={() => { setAudioMixerOpen((open) => !open); setSettingsOpen(false); }}
-          >
-            오디오
-          </button>
-          </div>)}
-          {audioMixerOpen ? (
-            <section
-              id="part1-audio-mixer"
-              className="audio-mixer-panel tactical-frame"
-              data-part1-audio-mixer="true"
-              aria-label="오디오 믹서"
-            >
-              {(
-                [
-                  ["bgm", "배경음"],
-                  ["sfx", "효과음"],
-                  ["voice", "음성"],
-                ] as Array<[AudioChannel, string]>
-              ).map(([channel, label]) => (
-                <label key={channel} className="audio-mixer-row">
-                  <span>{label}</span>
-                  <input
-                    type="range"
-                    min="0"
-                    max="100"
-                    step="5"
-                    aria-label={`${label} 음량`}
-                    value={Math.round(audioMix[channel] * 100)}
-                    onChange={(event) =>
-                      updateAudioMix(channel, event.target.value)
-                    }
-                  />
-                  <output aria-hidden="true">{Math.round(audioMix[channel] * 100)}</output>
-                  <button
-                    type="button"
-                    className="audio-mixer-mute"
-                    data-part1-audio-mute={channel}
-                    aria-label={`${label} 음소거`}
-                    aria-pressed={audioMix[channel] === 0}
-                    onClick={() => {
-                      const current = audioMix[channel];
-                      if (current > 0) {
-                        lastAudioLevel.current[channel] = current;
-                        updateAudioMix(channel, "0");
-                        return;
-                      }
-                      updateAudioMix(channel, String(Math.round((lastAudioLevel.current[channel] || 1) * 100)));
-                    }}
-                  >
-                    {audioMix[channel] === 0 ? "켜기" : "끄기"}
-                  </button>
-                </label>
-              ))}
-            </section>
-          ) : null}
+          {audioShellInner}
+        </div>
+      ) : null}
+      {/* r162 (rescore r159 row 98): 설정·오디오 on the title and the resume gate; the prologue sequence hides it (index.css .audio-mixer-shell--early). */}
+      {showResumeGate || isCinematicPrologue ? (
+        <div className="audio-mixer-shell audio-mixer-shell--early" data-part1-audio-mixer-shell="true" data-part1-early-dock="true">
+          {audioShellInner}
         </div>
       ) : null}
       {!showResumeGate && !isCinematicPrologue ? (
