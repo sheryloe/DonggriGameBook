@@ -18,6 +18,12 @@ function normalizeModuleId(id: string): string {
 function createManualChunks(id: string): string | undefined {
   const normalized = normalizeModuleId(id);
 
+  // r169: the P1 approved-voice manifest (755 cues, ~317KB packed) was 83% of the entry chunk and changes only when a voice is promoted. In its own chunk the entry script that changes
+  // with every release is ~65KB, and a returning player keeps the manifest from cache.
+  if (normalized.startsWith("\0part1-runtime-json-slim:voice")) {
+    return "voice-manifest";
+  }
+
   if (normalized.includes("/node_modules/react/") || normalized.includes("/node_modules/react-dom/")) {
     return "vendor-react";
   }
