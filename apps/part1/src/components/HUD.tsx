@@ -113,9 +113,10 @@ export const HUD: React.FC = () => {
               <div className="hud-mini-value" style={{ color: isLowStamina ? "var(--primary-color)" : "inherit" }}>{Math.floor(stamina)}</div>
             </div>
           ) : null}
-          <div className="tactical-frame" style={{ padding: "10px 14px", background: "rgba(156,207,214,0.06)", border: "none", minWidth: "112px", textAlign: "center" }}>
+          <div className="tactical-frame" role="group" aria-label={`시간 Day ${day} ${timeBlock}`} style={{ padding: "10px 14px", background: "rgba(156,207,214,0.06)", border: "none", minWidth: "112px", textAlign: "center" }}>
             <div className="hud-mini-label" title="이동·선택 1~4시간, 휴식 2~10시간이 흐릅니다. 기한은 이 시계로 셉니다.">시간</div>
-            <div className="hud-mini-value hud-time-value">Day {day} · {timeBlock}</div>
+            {/* r161: on a phone the clock reads 「D2 · 오후」 so the five cards stay on one row (the group's aria-label keeps 「Day 2」). */}
+            <div className="hud-mini-value hud-time-value"><span className="hud-day-long">Day </span><span className="hud-day-short" aria-hidden="true">D</span>{day} · {timeBlock}</div>
           </div>
         </div>
       </div>

@@ -179,3 +179,20 @@
    fits: the two corner brackets of .tactical-frame sit 2px outside the chip box and widen its scroll width. On the bar's chips they sit on the box edge. */
 .hud-container .hud-actions > .status-chip.tactical-frame::before { left: 0; }
 .hud-container .hud-actions > .status-chip.tactical-frame::after { right: 0; }
+
+/* r161 (rescore r159 row 61): at 375 the HUD was 116px (two rows) in chapter 1 and 162px (three rows) from chapter 2 on: with noise, infection, stamina and the clock on screen the
+   four cards need 264px and the row beside the injury card has 263 (measured on the rescore saves), so the clock wrapped to its own row. A narrower injury card, tighter cards
+   and 「D2」 for 「Day 2」 on phones (the clock's aria-label keeps 「Day 2」) keep one row: measured at 360 / 375 / 414 with typical numbers (15px spare at 360), with three-digit noise
+   and 오염, and at 375 and 414 even with noise 200, infection 100 and 오염 100; only that dying state at 360 still wraps. Text sizes are unchanged. */
+.hud-container .hud-day-short { display: none; }
+@media (max-width: 420px) {
+  .hud-container .hud-stat-card { min-width: 82px !important; }
+  .hud-container .hud-mini-stats { gap: 3px !important; }
+  .hud-container .hud-mini-stats > * { min-width: 38px !important; padding-inline: 4px !important; }
+  .hud-container .hud-mini-stats > button.hud-mini-card:has(.hud-mini-sub) { column-gap: 5px; }
+  .hud-container .hud-day-long { display: none; }
+  .hud-container .hud-day-short { display: inline; }
+  /* 「부상 누적」 and its number sat edge to edge (86px card, no gap); 4px between them, paid for with 2px less bar padding on each side. */
+  .hud-container > .hud-status-group > .hud-stat-card > div:first-child { gap: 4px; }
+  .hud-container { padding-inline: 6px !important; }
+}
