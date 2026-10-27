@@ -36,7 +36,8 @@ function validate(matrix, runtimeMatrix) {
     if (!scene || typeof scene !== "object" || Array.isArray(scene)) failures.push(`${rule.ending_id}:scene_shape`);
     if (typeof scene?.human_cost !== "string" || scene.human_cost.trim().length < 30) failures.push(`${rule.ending_id}:human_cost`);
     if (!Array.isArray(scene?.surviving_relationship) || scene.surviving_relationship.length !== 2) failures.push(`${rule.ending_id}:surviving_relationship`);
-    if (typeof scene?.carry_question !== "string" || !scene.carry_question.trim().endsWith("?")) failures.push(`${rule.ending_id}:carry_question`);
+    // r156 (2026-10-27, user approval): the closing line may be a plain sentence; it still must be a sentence (terminal check below) and name 하항.
+    if (typeof scene?.carry_question !== "string" || !scene.carry_question.trim()) failures.push(`${rule.ending_id}:carry_question`);
     if (sceneLines.length < 3 || sceneLines.length > 5 || sceneLines.some((line) => typeof line !== "string" || !line.trim())) failures.push(`${rule.ending_id}:sentence_count_or_empty`);
     if (!sceneLines.every((line) => typeof line === "string" && /[.?!]$/u.test(line.trim()))) failures.push(`${rule.ending_id}:sentence_terminal`);
     if (!scene.carry_question.includes("하항")) failures.push(`${rule.ending_id}:p2_p4_carry_place`);

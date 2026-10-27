@@ -1,18 +1,18 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-10-12T14:07:32.003Z",
+  "frozen_at_utc": "2026-10-27T04:46:04.224Z",
   "approval": "APR-DGB-REM-002",
   "status": "decision-h6-frozen",
   "source_files": [
     {
       "relative": "private/content/data/chapters/ch01.json",
-      "bytes": 299120,
-      "sha256": "1b812e36beea709e41ee77db713f7a186e2ac1fa1724e0c771a7548350eef220"
+      "bytes": 299156,
+      "sha256": "ca970ac06b09d8955f182c5d50b80b45e64e7d6ee28b1b1d2d2654ca0e460558"
     },
     {
       "relative": "private/content/data/chapters/ch02.json",
-      "bytes": 271130,
-      "sha256": "71df6a3aaef442eb2726a67a6270b27a7c43c041b1d4392d5b7f6d05937a7d8c"
+      "bytes": 271133,
+      "sha256": "05ae44ae49bf73f437549a443e6d587864a7235fd4160b038a9913c1ea93a49c"
     },
     {
       "relative": "private/content/data/chapters/ch03.json",
@@ -21,13 +21,13 @@
     },
     {
       "relative": "private/content/data/chapters/ch04.json",
-      "bytes": 248485,
-      "sha256": "82f60f5b0b125922799b98d84d6ecd401d9e8488276d6cda4fc1f90151c6cac0"
+      "bytes": 248481,
+      "sha256": "3aeebf262f9bbcbd794b0702d7f4dc072bc3e6de980bbf718feb579a4b17da31"
     },
     {
       "relative": "private/content/data/chapters/ch05.json",
-      "bytes": 282439,
-      "sha256": "c22cfbedfabf8062afc873cf44b3eb0455b2b5903d18347f29a6abb4b243da1b"
+      "bytes": 282427,
+      "sha256": "0f5054b3d8c65f59cfc0431b97a328e13ea5ed6367a84de76cddeff88590c331"
     },
     {
       "relative": "apps/part1/src/engine/eventRunner.ts",
@@ -65,7 +65,7 @@
       "sha256": "39138897e6ff1b3aa5937ea10111d2c89b9157c7159c0325cd9a487ffddee568"
     }
   ],
-  "source_fingerprint_sha256": "68677d51ec0420b91cc410ae64e9a38a5d9268c9917d1cf0ed4386638082b7c4",
+  "source_fingerprint_sha256": "2859d2aed259fbb24fb60bf0d8c4be264d8fc5322013a9fe154f488ede426cdd",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -301,7 +301,7 @@
     "covers_10000": true
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v35 source refresh after the 2026-10-13 r133 copy lane: ending closing scenes, 3 emphasis replacements and 10 emphasis removals in ch02-ch05, one survival.ts radio line rewritten as plain text (display copy only). Ending matrix, conditions, effects and resolver unchanged. Endings stay [24,64,48,96,280].",
-  "supersedes_authority_sha256": "2a335d1344d7b27b7e259f3485ebf06669ecd6cd8ca077e290be8f6708367ccb",
-  "authority_sha256": "6808403be07a6e3434ce64261ceb0ed286d975667b9eb32e886482d952253c57"
+  "refresh_reason": "P1 v36 source refresh after the 2026-10-27 r156 text lane: five ending closing lines rewritten as plain sentences, two choice chips (chapter 1 lobby archive risk, chapter 2 finish gain), two outcome lead lines in ch04 and ch05 (display copy only). Ending matrix, conditions, effects and resolver unchanged. Endings stay [24,64,48,96,280].",
+  "supersedes_authority_sha256": "6808403be07a6e3434ce64261ceb0ed286d975667b9eb32e886482d952253c57",
+  "authority_sha256": "92da54707f84a4827d9964cfb5310d5d987427a81ff824b8a0012acd3e2582b9"
 }
