@@ -210,3 +210,16 @@
 
 /* r164 (rescore r163 defect 4): the visible 「결말 갤러리」 of the final screen (ResultScreen) gets the same one-line scene hint as the ending compass for endings not seen yet. */
 .ending-gallery-list .ending-gallery-scene { display: block; margin-top: 2px; color: var(--text-muted); font-size: 0.82rem; font-style: italic; line-height: 1.5; word-break: keep-all; }
+
+/* r166 (rescore r163 rows 20 / 68): the final screen was 4,272px at 375 (limit 3,200). The two meta lists, the ending gallery and the discovery record (570 + 282px), fold into a one-line summary on phones
+   (open from 721px up); their content is unchanged and 「최종 기록 전체 보기」 still opens every fold. */
+.ending-gallery-fold > summary, .replay-archive-fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: 2px 4px; min-height: 44px; margin: 0; }
+.ending-gallery-fold > summary::-webkit-details-marker, .replay-archive-fold > summary::-webkit-details-marker { display: none; }
+.ending-gallery-fold > summary::before, .replay-archive-fold > summary::before { content: "▸"; color: var(--accent-color); margin-right: 6px; }
+.ending-gallery-fold[open] > summary::before, .replay-archive-fold[open] > summary::before { content: "▾"; }
+.ending-gallery-fold > summary:focus-visible, .replay-archive-fold > summary:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.ending-gallery-fold__hint { color: var(--text-muted); font-weight: 400; font-size: 0.82rem; }
+.ending-gallery-fold:not([open]) .ending-gallery-fold__hint::after { content: " ▾"; }
+/* r166: the five record folds of the final screen live inside one parent fold (open from 721px up). */
+.ending-record-group__body { display: grid; gap: 10px; padding: 0 10px 10px; }
+.ending-record-group__body > .result-record-fold { margin: 0 !important; }

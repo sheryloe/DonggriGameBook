@@ -69,10 +69,26 @@ function usePhoneWidth(): boolean {
   return phone;
 }
 
+/** The ending screen's five record folds (final state, bag, evidence, requests, relations) behind one line on phones; chapter results pass through. */
+const EndingRecordGroup: React.FC<{ enabled: boolean; openByDefault: boolean; children: React.ReactNode }> = ({ enabled, openByDefault, children }) => {
+  if (!enabled) return <>{children}</>;
+  return (
+    <details className="result-record-fold ending-record-group" data-result-fold="records" open={openByDefault}>
+      <summary>
+        <span className="result-record-fold__title">남은 기록 전체</span>
+        <span className="result-record-fold__meta">최종 상태 · 물자 · 회수 기록 · 의뢰 · 관계와 인계</span>
+      </summary>
+      <div className="ending-record-group__body">{children}</div>
+    </details>
+  );
+};
+
 const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof contentLoader.getChapter>> }> = ({ chapter }) => {
   const store = useGameStore();
   const { currentChapterId, stats, flags, inventory, failedQuestIds, day, timeBlock, survivalLog, completedEvents } = store;
   const [phase, setPhase] = useState(0);
+  // r166: on a phone the final screen (4,272px at 375) keeps the closing scene, the three snapshots and the next steps open and folds the meta lists (gallery, discovery record).
+  const [metaOpenByDefault] = useState(() => typeof window === "undefined" || !window.matchMedia || window.matchMedia("(min-width: 721px)").matches);
   const [handoffStatus, setHandoffStatus] = useState<"idle" | "failed" | "saved">("idle");
   const [warnedExitArmed, setWarnedExitArmed] = useState(false);
   // Gamer review 20/66 (2026-10-11): on a phone the chapter result ran ~3,460px; the 회수 기록 cards fold behind a count.
@@ -578,7 +594,8 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
 
         {ending && phase >= 1 ? (
           <section className="objective-panel tactical-frame ending-gallery" data-part1-ending-gallery={endingsSeen.length} aria-label="결말 갤러리">
-            <p className="panel-label">결말 갤러리 · {endingsSeen.length}/{(chapter.ending_matrix ?? []).length}</p>
+            <details className="ending-gallery-fold" open={metaOpenByDefault}>
+            <summary className="panel-label">결말 갤러리 · {endingsSeen.length}/{(chapter.ending_matrix ?? []).length}<span className="ending-gallery-fold__hint"> · 나머지 결말의 방향과 장면 보기</span></summary>
             <ul className="ending-gallery-list">
               {(chapter.ending_matrix ?? []).map((entry) => {
                 const seen = endingsSeen.includes(entry.ending_id);
@@ -599,6 +616,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                 );
               })}
             </ul>
+            </details>
           </section>
         ) : null}
         {ending && phase >= 1 ? <EndingCompass retrospectiveEndingId={ending.endingId} folded /> : null}
@@ -656,69 +674,72 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         {/* Gamer review 56/66: the compass follows the chapter numbers and the continue button, so a phone reaches both first. */}
         {!isLastChapter && phase >= 1 ? <EndingCompass phoneFold /> : null}
 
-        {/* Ending: the final tiles, bag and evidence fold behind one line each (rows 20/68 pattern). */}
-        {phase >= 1 && isLastChapter ? (
-          <details className="result-record-fold" data-result-fold="final-state">
-            <summary>
-              <span className="result-record-fold__title">최종 상태</span>
-              <span className="result-record-fold__meta">{finalStateLine}</span>
-            </summary>
-            {statTiles}
-          </details>
-        ) : null}
-        {phase >= 2 && !isLastChapter ? lootPanel : null}
-        {phase >= 2 && isLastChapter ? (
-          <details className="result-record-fold" data-result-fold="loot">
-            <summary>
-              <span className="result-record-fold__title">가방에 남은 물자</span>
-              <span className="result-record-fold__meta">{inventory.length ? `${inventory.length}가지 · ${inventory.slice(-3).map((item) => contentLoader.getItem(item.item_id)?.name_ko).filter(Boolean).join(" · ")}` : "남은 물자 없음"}</span>
-            </summary>
-            {lootPanel}
-          </details>
-        ) : null}
+        {/* r166 (rows 20/68): on a phone the five ending record folds sit behind one more line (448px -> 64px); from 721px they stay open. */}
+        <EndingRecordGroup enabled={isLastChapter && phase >= 1} openByDefault={metaOpenByDefault}>
+          {/* Ending: the final tiles, bag and evidence fold behind one line each (rows 20/68 pattern). */}
+          {phase >= 1 && isLastChapter ? (
+            <details className="result-record-fold" data-result-fold="final-state">
+              <summary>
+                <span className="result-record-fold__title">최종 상태</span>
+                <span className="result-record-fold__meta">{finalStateLine}</span>
+              </summary>
+              {statTiles}
+            </details>
+          ) : null}
+          {phase >= 2 && !isLastChapter ? lootPanel : null}
+          {phase >= 2 && isLastChapter ? (
+            <details className="result-record-fold" data-result-fold="loot">
+              <summary>
+                <span className="result-record-fold__title">가방에 남은 물자</span>
+                <span className="result-record-fold__meta">{inventory.length ? `${inventory.length}가지 · ${inventory.slice(-3).map((item) => contentLoader.getItem(item.item_id)?.name_ko).filter(Boolean).join(" · ")}` : "남은 물자 없음"}</span>
+              </summary>
+              {lootPanel}
+            </details>
+          ) : null}
 
-        {phase >= 2 && !isLastChapter && evidenceCount > 0 ? (
-          <div className="result-evidence-fold" data-result-evidence-fold={evidenceOpen ? "open" : "closed"} data-evidence-count={evidenceCount}>
-            <button type="button" className="result-evidence-fold__toggle" aria-expanded={evidenceOpen} aria-controls="part1-result-evidence-body" onClick={() => setEvidenceOpen((value) => !value)}>
-              <span className="result-record-fold__title">회수 기록</span>
-              <span className="result-record-fold__meta">{evidenceOpen ? "접기" : `회수 기록 ${evidenceCount}건 보기`}</span>
-            </button>
-            <div id="part1-result-evidence-body" hidden={!evidenceOpen}>
-              <EvidenceArchive variant="result" chapterId={currentChapterId} eventId={store.currentEventId} />
+          {phase >= 2 && !isLastChapter && evidenceCount > 0 ? (
+            <div className="result-evidence-fold" data-result-evidence-fold={evidenceOpen ? "open" : "closed"} data-evidence-count={evidenceCount}>
+              <button type="button" className="result-evidence-fold__toggle" aria-expanded={evidenceOpen} aria-controls="part1-result-evidence-body" onClick={() => setEvidenceOpen((value) => !value)}>
+                <span className="result-record-fold__title">회수 기록</span>
+                <span className="result-record-fold__meta">{evidenceOpen ? "접기" : `회수 기록 ${evidenceCount}건 보기`}</span>
+              </button>
+              <div id="part1-result-evidence-body" hidden={!evidenceOpen}>
+                <EvidenceArchive variant="result" chapterId={currentChapterId} eventId={store.currentEventId} />
+              </div>
             </div>
-          </div>
-        ) : null}
-        {phase >= 2 && isLastChapter ? (
-          <details className="result-record-fold" data-result-fold="evidence">
-            <summary>
-              <span className="result-record-fold__title">이 장에서 회수한 기록</span>
-              <span className="result-record-fold__meta">무엇을 어디서 얻었는지</span>
-            </summary>
-            <EvidenceArchive variant="result" chapterId={currentChapterId} eventId={store.currentEventId} />
-          </details>
-        ) : null}
+          ) : null}
+          {phase >= 2 && isLastChapter ? (
+            <details className="result-record-fold" data-result-fold="evidence">
+              <summary>
+                <span className="result-record-fold__title">이 장에서 회수한 기록</span>
+                <span className="result-record-fold__meta">무엇을 어디서 얻었는지</span>
+              </summary>
+              <EvidenceArchive variant="result" chapterId={currentChapterId} eventId={store.currentEventId} />
+            </details>
+          ) : null}
 
-        {/* Rows 20/68 (2026-10-03): the full request log (~1,000px on a phone) and the relationship ledger (~550px) repeated
-            what the verdict panel now names. They fold behind one line each that already carries the counts and standings.
-            2026-10-03 (rows 16/96): the ending screen folds them the same way (they were ~2,250px open on a phone). */}
-        {phase >= 2 ? (
-          <details className="result-record-fold" data-result-fold="quests">
-            <summary>
-              <span className="result-record-fold__title">의뢰 기록 전체</span>
-              <span className="result-record-fold__meta">완료 {questCount("completed")} · 진행 {questCount("active")} · 놓침 {questCount("missed")} · 실패 {questCount("failed")}</span>
-            </summary>
-            <QuestJournal variant="result" />
-          </details>
-        ) : null}
-        {phase >= 2 ? (
-          <details className="result-record-fold" data-result-fold="relations">
-            <summary>
-              <span className="result-record-fold__title">관계와 인계 기록</span>
-              <span className="result-record-fold__meta">{relationships.map((entry) => `${entry.label} ${entry.status}`).join(" · ")}{carryRows.length ? ` · 인계 ${carryRows.length}건` : ""}</span>
-            </summary>
-            <RelationshipLedger variant="result" />
-          </details>
-        ) : null}
+          {/* Rows 20/68 (2026-10-03): the full request log (~1,000px on a phone) and the relationship ledger (~550px) repeated
+              what the verdict panel now names. They fold behind one line each that already carries the counts and standings.
+              2026-10-03 (rows 16/96): the ending screen folds them the same way (they were ~2,250px open on a phone). */}
+          {phase >= 2 ? (
+            <details className="result-record-fold" data-result-fold="quests">
+              <summary>
+                <span className="result-record-fold__title">의뢰 기록 전체</span>
+                <span className="result-record-fold__meta">완료 {questCount("completed")} · 진행 {questCount("active")} · 놓침 {questCount("missed")} · 실패 {questCount("failed")}</span>
+              </summary>
+              <QuestJournal variant="result" />
+            </details>
+          ) : null}
+          {phase >= 2 ? (
+            <details className="result-record-fold" data-result-fold="relations">
+              <summary>
+                <span className="result-record-fold__title">관계와 인계 기록</span>
+                <span className="result-record-fold__meta">{relationships.map((entry) => `${entry.label} ${entry.status}`).join(" · ")}{carryRows.length ? ` · 인계 ${carryRows.length}건` : ""}</span>
+              </summary>
+              <RelationshipLedger variant="result" />
+            </details>
+          ) : null}
+        </EndingRecordGroup>
 
         {phase >= 2 && decisionReceipt.length > 0 ? (
           <section className="objective-panel tactical-frame" data-testid="part1-decision-receipt" style={{ background: "rgba(0,0,0,0.42)", border: "1px solid rgba(255,176,110,0.28)", marginTop: "16px" }}>

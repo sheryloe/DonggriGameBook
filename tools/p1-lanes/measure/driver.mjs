@@ -305,8 +305,25 @@ while (step < steps && (Date.now() - startT) < maxMinutes * 60000) {
       acted = await click(page.locator("button.primary-action").nth(pr.i), "result-advance:" + pr.t); desc = "result-advance:" + pr.t;
     } else {
       // last chapter: ending screen
-      if (!shotSeen.has("ending")) { shotSeen.add("ending"); await sleep(3000); await shot("ending_full", true); fs.writeFileSync(path.join(out, "ending_text.txt"), await page.evaluate(() => document.body.innerText)); }
-      if (sameCount > 3) { result.ended = "ending-reached"; break; }
+      if (!shotSeen.has("ending")) { shotSeen.add("ending"); await sleep(3000); await shot("ending_full", true); fs.writeFileSync(path.join(out, "ending_text.txt"), await page.evaluate(() => document.body.innerText));
+        // r166: block-by-block heights of the final screen (what makes it 4,000+px at 375), top-level children of the result layout and one level below for the tall ones.
+        fs.writeFileSync(path.join(out, "ending_blocks.json"), JSON.stringify(await page.evaluate(() => {
+          const rows = [];
+          const walk = (el, depth) => { for (const c of el.children) { const r = c.getBoundingClientRect(); if (r.height < 40) continue; rows.push({ depth, y: Math.round(r.top + scrollY), h: Math.round(r.height), tag: c.tagName.toLowerCase(), cls: (c.className || "").toString().split(" ").slice(0, 3).join("."), text: (c.innerText || "").replace(/\s+/g, " ").slice(0, 40) }); if (depth < 2 && r.height > 260) walk(c, depth + 1); } };
+          const root = document.querySelector(".result-layout") || document.querySelector(".result-screen") || document.body;
+          walk(root, 0);
+          return { docH: document.documentElement.scrollHeight, rows };
+        }), null, 1)); }
+      if (sameCount > 3) {
+        // r166: the final screen reveals itself in phases; dump its block heights once it has stopped changing (not at first sight).
+        try { fs.writeFileSync(path.join(out, "ending_blocks_final.json"), JSON.stringify(await page.evaluate(() => {
+          const rows = [];
+          const walk = (el, depth) => { for (const c of el.children) { const r = c.getBoundingClientRect(); if (r.height < 40) continue; rows.push({ depth, y: Math.round(r.top + scrollY), h: Math.round(r.height), tag: c.tagName.toLowerCase(), cls: (c.className || "").toString().split(" ").slice(0, 3).join("."), text: (c.innerText || "").replace(/\s+/g, " ").slice(0, 40) }); if (depth < 2 && r.height > 260) walk(c, depth + 1); } };
+          walk(document.querySelector(".result-layout") || document.querySelector(".result-screen") || document.body, 0);
+          return { docH: document.documentElement.scrollHeight, rows };
+        }), null, 1)); } catch { /* best effort */ }
+        result.ended = "ending-reached"; break;
+      }
       await sleep(800); continue;
     }
   } else if (screen === "FAILURE") {

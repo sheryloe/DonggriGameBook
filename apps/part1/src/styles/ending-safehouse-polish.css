@@ -70,6 +70,8 @@
   .result-screen--ending .ending-gallery-list li { padding: 8px 10px; font-size: 0.82rem; gap: 2px; }
   .result-screen--ending .ending-gallery-list li[data-ending-seen="false"] { grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
   .result-screen--ending .ending-gallery-list li[data-ending-seen="false"] span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; white-space: normal; word-break: keep-all; }
+  /* r166: the scene hint (r164) sat in the narrow 「auto」 column of row 2 and squeezed the direction line beside the title to ~21px; it takes its own full-width row. */
+  .result-screen--ending .ending-gallery-list li[data-ending-seen="false"] .ending-gallery-scene { grid-column: 1 / -1; }
 }
 
 /* Retrospective compass folded behind one line (row 95). */
