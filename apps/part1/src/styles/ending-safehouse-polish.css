@@ -302,3 +302,9 @@
   word-break: keep-all;
 }
 .safehouse-screen .safehouse-deadline-action > button { width: 100%; min-height: 44px; white-space: normal; }
+
+/* r159 (rescore r153 row 70): next to the two dock buttons at 1280 the scene-sense pill ended its first line in an ellipsis (「끊긴 구조 요청 아래에서, 같은 호출이…」, 254 of 209px,
+   29 steps of a run). Wider than a phone the line wraps instead; phones keep their own narrow-pill layout above. */
+@media (min-width: 561px) {
+  .screen-dock-row:has(> .screen-dock-slot:not(:empty)) > .part1-atmosphere-readout strong { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; word-break: keep-all; }
+}

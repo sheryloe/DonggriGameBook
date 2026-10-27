@@ -221,3 +221,6 @@
   /* The floating 설정·오디오 buttons sat on top of the last card; leave room to scroll it clear. */
   .encounter-screen .encounter-log { padding-bottom: 56px; }
 }
+
+/* r159 (rescore r153 row 37): the idle 「숨 고르기」 line was 39px (375) / 38px (1280), the only target under 44px left in the driver's list. */
+.encounter-screen .encounter-buttons .bp-recovery-card[data-bp-idle="true"] { min-height: 44px; align-items: center; }

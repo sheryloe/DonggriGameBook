@@ -44,3 +44,18 @@
   .part1-app .receipt-panel > header .receipt-toggle:focus-visible::before { border-color: var(--accent-color); }
   .audio-status-banner.tactical-frame > button { min-height: 44px; }
 }
+
+/* r159 (rescore r153 row 28): at 1280 the collapsed receipt cut the choice name (241 to 180px, 10 times) and the effect summary (442 to 227px,
+   7 times) with an ellipsis, the line a player reads right after choosing; the combat reward receipt's heading ended in one too (254 in 209px).
+   On desktop they wrap like they do on a phone (no clamp, nothing is cut). */
+@media (min-width: 721px) {
+  .part1-app .receipt-panel[data-collapsed="true"] > header > div > strong,
+  .receipt-panel.last-choice-receipt[data-collapsed="true"] > header > div > small,
+  .receipt-panel.last-choice-receipt .receipt-axis-summary {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+}

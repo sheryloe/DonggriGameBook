@@ -4936,16 +4936,19 @@ body {
 
 .prologue-sequence__desktop-rail li span {
   color: rgba(232, 198, 107, 0.52);
-  font-size: 0.62rem;
+  font-size: max(0.75rem, 12px);
 }
 
 .prologue-sequence__desktop-rail li strong {
-  overflow: hidden;
-  font-size: 0.64rem;
+  /* r159 (rescore r153 rows 57, 70): three of the four beat titles ended in an ellipsis at 1280 (254 of 209px) at 10.2px; the titles wrap at 12px. */
+  overflow: visible;
+  font-size: max(0.75rem, 12px);
   font-weight: 700;
   line-height: 1.45;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
 }
 
 .prologue-sequence__desktop-rail li.is-current { color: rgba(245, 240, 229, 0.96); }

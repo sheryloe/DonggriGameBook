@@ -174,3 +174,8 @@
   .hud-container .hud-mini-stats > button.hud-mini-card:has(.hud-mini-sub) .hud-mini-label { grid-column: 1 / -1; }
   .hud-container .hud-mini-stats > button.hud-mini-card .hud-mini-sub { margin-top: 0; }
 }
+
+/* r159 (rescore r153 rows 51, 70): the driver counted 「치료 가능」 (82 in 80px), 「추가 탐색 2/2」 (101 in 99) and the deadline chip as cut by 2px with an active ellipsis, but the text
+   fits: the two corner brackets of .tactical-frame sit 2px outside the chip box and widen its scroll width. On the bar's chips they sit on the box edge. */
+.hud-container .hud-actions > .status-chip.tactical-frame::before { left: 0; }
+.hud-container .hud-actions > .status-chip.tactical-frame::after { right: 0; }

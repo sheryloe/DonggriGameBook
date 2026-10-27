@@ -198,3 +198,12 @@
   .result-screen .result-layout > [data-testid="part1-replay-discovery-archive"],
   .result-screen .result-layout > details.result-audit-detail { margin-top: 0 !important; }
 }
+
+/* r159 (rescore r153 row 70): at 375 the driver counted 「손실 기록하고 다음 구역 이동」 / 「다음 구역으로 이동」 as cut (303 in 301px) although the text fits: the two corner brackets of
+   .tactical-frame sit 2px outside the button box and widen its scroll width. On these buttons the brackets sit on the box edge. The tile deltas (74px of text in 71px) were a real cut;
+   a little less tile padding on phones gives the pixels back (text, size and letter spacing unchanged). */
+.result-screen .result-cta-row .primary-action.tactical-frame::before { left: 0; }
+.result-screen .result-cta-row .primary-action.tactical-frame::after { right: 0; }
+@media (max-width: 560px) {
+  .result-layout .result-stats > div { padding-inline: 8px; }
+}
