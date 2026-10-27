@@ -16,7 +16,7 @@
 
 ## 입력 (읽을 것)
 1. **기준표** `G:\Donggri_DevDrive\storage\codex-control\specs\20260907-donggrolgamebook-p1-quest-redesign-v1\evidence\DonggrolGameBook\2026-10-21\P1_ROW_95_CRITERIA.md` — 96행의 「95점이 되려면」(측정 가능한 조건), 측정 방법, 레버, 사용자 결정, 상한. 95점 이상이었던 4행(21·69·91·97)은 이 표에 없으니 r142 채점표의 점수와 메모로 확인만 한다.
-2. **r153 절대 채점표(이전 값)** `...6-09-16\gamer-review-r16\GAMER_SCORECARD_100.r153-absolute-20261027.md` — 행 이름·번호·이전 점수(8,140)·행별 조건 상세·미충족 조건. 비교용으로만 `GAMER_SCORECARD_100.r142-preview-20261021.md`(r142 델타식 8,490)가 있다.
+2. **r153 절대 채점표(이전 값)** `...\2026-09-16\gamer-review-r16\GAMER_SCORECARD_100.r153-absolute-20261027.md` — 행 이름·번호·이전 점수(8,140)·행별 조건 상세·미충족 조건. 비교용으로만 `GAMER_SCORECARD_100.r142-preview-20261021.md`(r142 델타식 8,490)가 있다.
 3. **대상 빌드**: preview `https://108a59c8.donggrolgamebook.pages.dev/` (r159, 2026-10-27 체인 통과: 엔딩 5/5, content-guard exit 0, readback 19/19). 로컬 작업 트리는 같은 소스(HEAD)다. production(r136, `https://donggrolgamebook.pages.dev/`)은 비교용으로만 쓴다.
 4. **음성 기계 지표** `F:/temp/voice_metrics_all.json`(755 cue: 받아쓰기 일치 CER, 줄 안 최장 무음 `gap`, 음량 `rms`, 피크, 음색 밝기 `hot`(3~6.5kHz 대 0.5~1kHz, dB), 유성 비율 `voiced`, f0; 대본 `text`, 들린 말 `heard`). 음성 행 72·73·74~78 의 측정 조건에 쓴다. 다른 앱 소스는 아님.
 5. 이번 단계 이전 측정 결과(재사용 가능): `evidence\...\2026-10-21\P1_DEADLINE_SIM_9RUNS.md`, `P1_QUEST_CHASE_3RUNS.md`. 지난 릴리스 증거 폴더 `evidence\...\2026-10-21\lane-ui-r14x\`, `2026-10-27\lane-ui-r153\`.
