@@ -11,6 +11,16 @@ import { hasCompletePart1Evidence } from "@donggrol/app-runtime/campaign-handoff
 const SEEN_KEY = "donggri-part1-endings-seen-v1";
 const AXES = ["route.truth", "route.control", "route.compassion", "route.underworld"] as const;
 
+// r157 (2026-10-27, user-approved wording): an unseen ending shows one scene line under its route words (no title, no result, no condition).
+// Scorecard row 17: the unseen cards carried only the direction words.
+const ENDING_SCENE_HINT: Readonly<Record<string, string>> = {
+  P1_END_MIRROR_WITNESS: "꺼진 중계실에서 두 사람이 같은 페이지를 펴 보는 장면",
+  P1_END_SIGNAL_KEEPERS: "잠긴 회선 앞에서 열쇠를 누가 쥘지 따지는 장면",
+  P1_END_SMUGGLER_TIDE: "장부에 적힌 빚을 말없이 세어 보는 장면",
+  P1_END_CONTROLLED_PASSAGE: "문 앞에 남은 이름을 따로 적어 내려가는 장면",
+  P1_END_ASHEN_ESCAPE: "젖어 번진 이름을 소리 내어 다시 읽는 장면",
+};
+
 function seenEndings(): string[] {
   try {
     const raw = JSON.parse(localStorage.getItem(SEEN_KEY) ?? "[]");
@@ -156,6 +166,7 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: 
                   ? `${row.met}/${row.total}${row.pending ? ` · 마지막 장에서 ${row.pending}개 결정` : ""}`
                   : `마지막 장에서 ${row.pending}개 결정`}
             </small>
+            {!retrospectiveEndingId && row.title === "미발견 결말" && ENDING_SCENE_HINT[row.id] ? <small className="ending-compass-scene" data-ending-scene-hint={row.id}>{ENDING_SCENE_HINT[row.id]}</small> : null}
             {row.needs.length && (retrospectiveEndingId || showAllNeeds || row.id === best.id) ? <small className="ending-compass-need" data-need-count={row.needs.length}>필요 · {row.needs.join(" · ")}</small> : null}
             {retrospectiveEndingId && !row.reached && row.needs.length === 0 && row.total > 0 ? <small className="ending-compass-need" data-need-count="0">조건은 모두 채웠지만 이번 기록의 다른 흐름이 더 강했다</small> : null}
           </li>

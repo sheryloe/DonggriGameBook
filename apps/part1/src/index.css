@@ -6424,6 +6424,7 @@ summary:focus-visible,
 .ending-coda-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(5,7,8,0) 62%, rgba(5,7,8,0.55) 100%); }
 .ending-coda-beat-mark { position: absolute; right: 12px; bottom: 10px; z-index: 1; font-size: 0.72rem; letter-spacing: 0.12em; color: rgba(255, 210, 157, 0.82); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .ending-coda-visual { transition: none; transform: none !important; } }
+.ending-compass-list small.ending-compass-scene { grid-column: 1 / -1; white-space: normal; color: var(--text-muted); font-style: italic; line-height: 1.5; word-break: keep-all; }
 .ending-compass-list small.ending-compass-need { grid-column: 1 / -1; white-space: normal; color: var(--text-color, #d7dfe0); opacity: 0.82; line-height: 1.5; }
 
 /* Gamer review 68: on a 375px phone the pressure meter sat under the 150px threat image as its own 84px band. It now
