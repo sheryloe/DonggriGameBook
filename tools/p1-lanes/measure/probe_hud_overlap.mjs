@@ -1,6 +1,7 @@
 // Opens the chapter map from a saved run and, at each width, lists every pair of HUD items (vitals cards, chips, buttons) whose
 // boxes overlap, the HUD bar height and the text each chip shows (ellipsis check: scrollWidth > clientWidth).
 //   node probe_hud_overlap.mjs <base_url> <save.json> <width> [<width> ...]
+//   P1_HUD_HIDE_SUB=1 hides the small 오염 line in the infection card (baseline bar height without it).
 //   P1_HUD_EXTRA_REST=1 adds a 「휴식 가능」 chip (the fourth chip: deadline, 추가 탐색, 휴식 가능, 치료 가능) to see the crowded case.
 import { chromium } from "file:///G:/Donggri_DevDrive/repos/DonggrolGameBook/node_modules/playwright/index.mjs";
 import fs from "node:fs";
@@ -24,11 +25,12 @@ for (const w of (widths.length ? widths : ["1280"]).map(Number)) {
     const heal = row.querySelector('[title="치료 가능"]');
     row.insertBefore(chip, heal);
   });
+  if (process.env.P1_HUD_HIDE_SUB) await page.addStyleTag({ content: ".hud-mini-sub{display:none!important}" });
   await sleep(300);
   const out = await page.evaluate(() => {
     const hud = document.querySelector(".hud-container");
     const hr = hud.getBoundingClientRect();
-    const items = [...hud.querySelectorAll(".hud-status-group > .hud-stat-card, .hud-mini-stats > div, .hud-actions > *, .hud-chapter")]
+    const items = [...hud.querySelectorAll(".hud-status-group > .hud-stat-card, .hud-mini-stats > *, .hud-actions > *, .hud-chapter")]
       .filter((el) => el.getBoundingClientRect().width > 0)
       .map((el) => { const r = el.getBoundingClientRect(); return { t: (el.innerText || el.className || "").replace(/\s+/g, " ").trim().slice(0, 24), x: Math.round(r.left), y: Math.round(r.top), r: Math.round(r.right), b: Math.round(r.bottom), cut: el.scrollWidth > el.clientWidth + 1 }; });
     const pairs = [];

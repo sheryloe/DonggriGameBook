@@ -39,6 +39,7 @@ export const HUD: React.FC = () => {
   const infection = Number(stats.infection ?? stats.contamination ?? 0);
   const maxInfection = Number(stats.maxInfection ?? 100);
   const noise = Number(stats.noise ?? 0);
+  const contamination = Math.round(Number(stats.contamination ?? 0));
   const stamina = Number(stats.stamina ?? 0);
   const maxStamina = Number(stats.maxStamina ?? 100);
   const isHighInjury = injury > 70;
@@ -59,6 +60,8 @@ export const HUD: React.FC = () => {
   const fieldActionText = showActionChips && fieldActionsMax > 0 ? `추가 탐색 ${fieldActionsLeft}/${fieldActionsMax}` : null;
   const fieldActionTitle = `추가 탐색 ${fieldActionsLeft}회 남음 (이 장 ${fieldActionsMax}회) — 수색을 마친 구역을 다시 뒤지는 횟수`;
   const showNoise = noise > 0 || isHighNoise;
+  const showContamination = contamination > 0;
+  const isHighContamination = contamination > 70;
   const showInfection = infection > 0 || isHighInfection;
   // Gamer review 51/36: stamina is spent by encounter actions and bought back by rest, so it belongs next to the other vitals.
   const showStamina = stamina < maxStamina;
@@ -92,16 +95,17 @@ export const HUD: React.FC = () => {
 
         <div className="hud-mini-stats" style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
           {showNoise ? (
-            <div className={`tactical-frame ${isHighNoise ? "flicker-anim" : ""}`} style={{ padding: "10px 14px", background: "rgba(255,255,255,0.02)", border: "none", minWidth: "76px", textAlign: "center", color: isHighNoise ? "var(--primary-color)" : "inherit" }}>
-              <div className="hud-mini-label" title="소음이 높을수록 조우에서 안전한 행동의 성공률이 내려가고 감염체가 먼저 알아챕니다. 상한 200.">소음</div>
+            <button type="button" className={`hud-mini-card tactical-frame ${isHighNoise ? "flicker-anim" : ""}`} onClick={toggleStats} aria-label={`소음 ${noise} — 눌러서 규칙 보기`} data-hud-explain="noise" style={{ padding: "10px 14px", background: "rgba(255,255,255,0.02)", border: "none", minWidth: "76px", textAlign: "center", color: isHighNoise ? "var(--primary-color)" : "inherit" }}>
+              <div className="hud-mini-label" title="소음이 높을수록 조우에서 안전한 행동의 성공률이 내려가고 감염체가 먼저 알아챕니다. 상한 200. 눌러서 규칙 보기">소음</div>
               <div className="hud-mini-value">{noise}</div>
-            </div>
+            </button>
           ) : null}
-          {showInfection ? (
-            <div className={`tactical-frame ${isHighInfection ? "flicker-anim" : ""}`} style={{ padding: "10px 14px", background: "rgba(255,255,255,0.02)", border: "none", minWidth: "76px", textAlign: "center", color: isHighInfection ? "var(--primary-color)" : "inherit" }}>
-              <div className="hud-mini-label" title="이동·전투의 오염이 쌓여 오릅니다. 100%면 기록이 끝납니다. 은신처 응급 처치와 해독 물자로 내립니다.">감염 위험</div>
+          {showInfection || showContamination ? (
+            <button type="button" className={`hud-mini-card tactical-frame ${isHighInfection ? "flicker-anim" : ""}`} onClick={toggleStats} aria-label={`감염 위험 ${Math.round(clampPercent(infection, maxInfection))}${showContamination ? `, 오염 ${contamination}` : ""} — 눌러서 규칙 보기`} data-hud-explain="infection" style={{ padding: "10px 14px", background: "rgba(255,255,255,0.02)", border: "none", minWidth: "76px", textAlign: "center", color: isHighInfection ? "var(--primary-color)" : "inherit" }}>
+              <div className="hud-mini-label" title="이동·전투의 오염이 쌓여 오릅니다. 100%면 기록이 끝납니다. 은신처 응급 처치와 해독 물자로 내립니다. 눌러서 규칙 보기">감염 위험</div>
               <div className="hud-mini-value">{Math.round(clampPercent(infection, maxInfection))}</div>
-            </div>
+              {showContamination ? <div className="hud-mini-sub" data-hud-explain="contamination" title="이동·전투에서 쌓이는 오염입니다. 오염이 오르면 그 4분의 1만큼 감염 위험도 오릅니다. 눌러서 규칙 보기" style={{ color: isHighContamination ? "var(--primary-color)" : undefined }}>오염 {contamination}</div> : null}
+            </button>
           ) : null}
           {showStamina ? (
             <div className={`tactical-frame ${stamina <= 0 ? "flicker-anim" : ""}`} data-hud-stamina={stamina <= 0 ? "exhausted" : isLowStamina ? "low" : "ok"} style={{ padding: "10px 14px", background: "rgba(255,255,255,0.02)", border: "none", minWidth: "76px", textAlign: "center" }}>

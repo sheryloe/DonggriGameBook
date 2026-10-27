@@ -75,30 +75,32 @@ export const StatsModal: React.FC = () => {
           <button className="close-btn tactical-frame" type="button" onClick={toggleStats} style={{ border: "none", background: "rgba(227, 75, 75, 0.1)", color: "#ffb0a8" }}>닫기</button>
         </header>
 
-        <div className="stats-detail-grid" style={{ gap: "8px" }}>
+        {/* r158 (rescore r153 rows 6, 59): the rules block is the first block of the window, so a tap on the HUD noise / contamination / infection number shows it
+            without scrolling (it used to sit at y=1022 of a 2,986px window at 375). Text unchanged. */}
+        {/* Beta playtest (2026-10-21): 소음 and 오염 are on screen as bare numbers; neither the HUD nor the rules say what they do.
+            The rules below are the engine's own: encounterResolver.resolvePatternChance, eventRunner contamination/infection split,
+            and the first-arrival relief in eventRunner.stabilizeOnFirstArrival. */}
+        <div data-stat-rules="noise-contamination" style={{ marginTop: "4px", padding: "12px", border: "1px dashed rgba(156,207,214,0.2)", fontSize: "0.78rem", fontFamily: "var(--mono-family)", opacity: 0.72, lineHeight: "1.5" }}>
+          소음 6마다 교전 성공률이 1%p 내려갑니다. 96에서 멈춥니다(최대 -16%p).
+          <br />
+          오염이 오르면 그 4분의 1만큼 감염 위험도 오릅니다.
+          <br />
+          은신처에 처음 도착하면 소음·오염·감염 위험 -15, 부상 -8.
+        </div>
+
+        <div style={{ marginTop: "10px", padding: "12px", border: "1px dashed rgba(156,207,214,0.2)", fontSize: "0.78rem", fontFamily: "var(--mono-family)", opacity: 0.72, lineHeight: "1.5" }}>
+          [주의] 부상 또는 감염 위험이 100%에 도달하면 기록이 실패 처리됩니다.
+          <br />
+          휴식으로 수치를 회복할 수 있지만 기한을 놓치거나 사람들이 먼저 떠나게 할 수 있습니다.
+        </div>
+
+        <div className="stats-detail-grid" style={{ gap: "8px", marginTop: "12px" }}>
           {[...rows, ...routeRows].map(({ label, value, color }) => (
             <div key={label} className="stat-detail-item tactical-frame" style={{ background: "rgba(255,255,255,0.02)", padding: "14px", border: "none", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span className="stat-label" style={{ fontFamily: "var(--mono-family)", fontSize: "0.75rem", opacity: 0.7 }}>{label}</span>
               <span className="stat-value" style={{ fontFamily: "var(--heading-font)", fontSize: "1.1rem", fontWeight: 900, color }}>{value}</span>
             </div>
           ))}
-        </div>
-
-        <div style={{ marginTop: "20px", padding: "12px", border: "1px dashed rgba(156,207,214,0.2)", fontSize: "0.78rem", fontFamily: "var(--mono-family)", opacity: 0.72, lineHeight: "1.5" }}>
-          [주의] 부상 또는 감염 위험이 100%에 도달하면 기록이 실패 처리됩니다.
-          <br />
-          휴식으로 수치를 회복할 수 있지만 기한을 놓치거나 사람들이 먼저 떠나게 할 수 있습니다.
-        </div>
-
-        {/* Beta playtest (2026-10-21): 소음 and 오염 are on screen as bare numbers; neither the HUD nor the rules say what they do.
-            The rules below are the engine's own: encounterResolver.resolvePatternChance, eventRunner contamination/infection split,
-            and the first-arrival relief in eventRunner.stabilizeOnFirstArrival. */}
-        <div data-stat-rules="noise-contamination" style={{ marginTop: "10px", padding: "12px", border: "1px dashed rgba(156,207,214,0.2)", fontSize: "0.78rem", fontFamily: "var(--mono-family)", opacity: 0.72, lineHeight: "1.5" }}>
-          소음 6마다 교전 성공률이 1%p 내려갑니다. 96에서 멈춥니다(최대 -16%p).
-          <br />
-          오염이 오르면 그 4분의 1만큼 감염 위험도 오릅니다.
-          <br />
-          은신처에 처음 도착하면 소음·오염·감염 위험 -15, 부상 -8.
         </div>
 
         <QuestJournal />

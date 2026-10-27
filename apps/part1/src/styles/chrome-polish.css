@@ -102,8 +102,8 @@
   .hud-container:has(> .hud-actions > .status-chip:nth-child(2)) > .hud-status-group { gap: 8px !important; }
   .hud-container:has(> .hud-actions > .status-chip:nth-child(2)) > .hud-status-group > .hud-stat-card { width: 150px !important; }
   .hud-container:has(> .hud-actions > .status-chip:nth-child(2)) .hud-mini-stats { gap: 6px !important; }
-  .hud-container:has(> .hud-actions > .status-chip:nth-child(2)) .hud-mini-stats > div { min-width: 66px !important; padding-inline: 10px !important; }
-  .hud-container:has(> .hud-actions > .status-chip:nth-child(2)) .hud-mini-stats > div:last-child { min-width: 104px !important; }
+  .hud-container:has(> .hud-actions > .status-chip:nth-child(2)) .hud-mini-stats > * { min-width: 66px !important; padding-inline: 10px !important; }
+  .hud-container:has(> .hud-actions > .status-chip:nth-child(2)) .hud-mini-stats > :last-child { min-width: 104px !important; }
   .hud-container > .hud-actions:has(> .status-chip:nth-child(2)) { gap: 6px !important; margin-right: 8px !important; }
   .hud-container > .hud-actions:has(> .status-chip:nth-child(2)) > .hud-btn { min-width: 72px; padding-inline: 14px !important; }
 }
@@ -161,4 +161,16 @@
 .part1-app {
   word-break: keep-all;
   overflow-wrap: anywhere;
+}
+
+/* r158 (rescore r153 rows 6, 51, 59): 소음 / 오염 / 감염 위험 are buttons that open 「내 정보」, whose first block is the rule text. They look like the other vitals. */
+.hud-container .hud-mini-stats > button.hud-mini-card { font: inherit; cursor: pointer; }
+.hud-container .hud-mini-stats > button.hud-mini-card:hover { background: rgba(156, 207, 214, 0.12) !important; }
+.hud-container .hud-mini-stats > button.hud-mini-card:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.hud-container .hud-mini-stats > button.hud-mini-card .hud-mini-sub { margin-top: 1px; color: var(--text-muted); font-family: var(--body-font); font-size: 0.7rem; font-weight: 700; line-height: 1.15; white-space: nowrap; }
+/* On the stacked (<=1100px) bar the small line sits beside the value instead of under it, so the sticky bar does not grow (768: +14px as a third line). */
+@media (max-width: 1100px) {
+  .hud-container .hud-mini-stats > button.hud-mini-card:has(.hud-mini-sub) { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: baseline; column-gap: 8px; }
+  .hud-container .hud-mini-stats > button.hud-mini-card:has(.hud-mini-sub) .hud-mini-label { grid-column: 1 / -1; }
+  .hud-container .hud-mini-stats > button.hud-mini-card .hud-mini-sub { margin-top: 0; }
 }

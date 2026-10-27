@@ -6171,7 +6171,7 @@ html { scroll-padding-top: calc(var(--hud-height) + 8px); }
   .hud-stat-card { width: auto !important; min-width: 96px; padding: 6px 8px !important; }
   .hud-stat-card .hud-stat-label { font-size: 0.6rem; }
   .hud-mini-stats { gap: 6px !important; }
-  .hud-mini-stats > div { padding: 5px 8px !important; min-width: 46px !important; }
+  .hud-mini-stats > div, .hud-mini-stats > .hud-mini-card { padding: 5px 8px !important; min-width: 46px !important; }
   .hud-mini-label { font-size: 0.58rem; letter-spacing: 0; }
   .hud-mini-value { font-size: 0.9rem; }
   .hud-mini-value.hud-time-value { font-size: 0.74rem; white-space: nowrap; }
@@ -6268,7 +6268,7 @@ summary:focus-visible,
   .hud-status-group { gap: 8px !important; }
   .hud-stat-card { width: auto !important; min-width: 128px; padding: 8px 10px !important; }
   .hud-mini-stats { gap: 8px !important; }
-  .hud-mini-stats > div { padding: 6px 10px !important; min-width: 58px !important; }
+  .hud-mini-stats > div, .hud-mini-stats > .hud-mini-card { padding: 6px 10px !important; min-width: 58px !important; }
   .hud-mini-label { font-size: 0.6rem; }
   .hud-mini-value { font-size: 0.95rem; }
   .hud-mini-value.hud-time-value { font-size: 0.8rem; white-space: nowrap; }
@@ -6333,7 +6333,7 @@ summary:focus-visible,
 @media (max-height: 500px) and (orientation: landscape) {
   .hud-container { padding-block: 3px !important; gap: 2px 8px !important; }
   .hud-stat-card { min-width: 104px !important; padding: 3px 8px !important; }
-  .hud-mini-stats > div { padding: 2px 8px !important; min-width: 44px !important; }
+  .hud-mini-stats > div, .hud-mini-stats > .hud-mini-card { padding: 2px 8px !important; min-width: 44px !important; }
   .hud-mini-label { font-size: 0.55rem !important; }
   .hud-mini-value { font-size: 0.8rem !important; }
   .hud-mini-value.hud-time-value { font-size: 0.7rem !important; }
