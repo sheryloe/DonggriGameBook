@@ -284,6 +284,19 @@ function writeEncounterDetail(mode: "full" | "compact"): void {
   }
 }
 
+
+// r165 (Haiku playtest): a one-line note shown on the first two visits of a screen in this browser (localStorage; failures are ignored). Nothing is stored in the save.
+function useFirstVisitsNote(key: string, times: number): boolean {
+  const [show] = useState(() => {
+    try {
+      const seen = Number(localStorage.getItem(key) ?? "0") || 0;
+      localStorage.setItem(key, String(seen + 1));
+      return seen < times;
+    } catch { return false; }
+  });
+  return show;
+}
+
 export const BattleScreen: React.FC = () => {
   const battleState = useGameStore((state) => state.battleState);
   return battleState ? <BattleEncounter key={battleState.instanceId} /> : null;
@@ -292,6 +305,7 @@ export const BattleScreen: React.FC = () => {
 const BattleEncounter: React.FC = () => {
   const { battleState, stats, inventory, equippedItems, currentChapterId, currentNodeId, currentEventId, updateStat, addBattleLog, updateThreatPressure, removeInventoryItem, consumeEncounterResource } = useGameStore();
   const [isProcessing, setIsProcessing] = useState(false);
+  const battleNote = useFirstVisitsNote("donggri-part1-battle-note-v1", 2);
   const [recoveryUsed, setRecoveryUsed] = useState(false);
   const [isObserved, setIsObserved] = useState(false);
   const [patternRoll, setPatternRoll] = useState(0);
@@ -868,6 +882,11 @@ const BattleEncounter: React.FC = () => {
             {/* UI polish: one toggle folds every card; the label says what it will do, aria-expanded says the state. */}
             <button type="button" className="encounter-detail-toggle" data-part1-encounter-detail={detailMode} aria-expanded={detailMode === "full"} onClick={() => setDetailMode((mode) => (mode === "full" ? "compact" : "full"))}>{detailMode === "full" ? "수치 접기" : "수치 펼치기"}</button>
           </div>
+          {battleNote ? (
+            <p className="choice-coach tactical-frame" data-part1-battle-note="true" role="note">
+              접근 압박이 0이 되면 빠져나간다. 「성공하면 이탈」이 붙은 카드는 한 번에 빠져나갈 수 있고, 실패하면 카드에 적힌 부상·소음을 잃는다. 고르면 되돌릴 수 없다.
+            </p>
+          ) : null}
           {isExhausted(stamina) || anyPatternLocked ? (
             <div className="encounter-exhaustion-banner" role="status" data-part1-exhaustion-banner={isExhausted(stamina) ? "exhausted" : "low"}>
               {isExhausted(stamina) ? "탈진 — 성공률 -10%, 실패 시 노출 1.5배. 숨을 고르거나 가장 싼 대응부터." : `기력 ${Math.floor(stamina)} — 일부 대응은 잠긴다. 회복 카드가 남아 있다면 지금이다.`}

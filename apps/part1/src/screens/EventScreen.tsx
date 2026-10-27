@@ -994,7 +994,7 @@ const EventScreenBody: React.FC = () => {
                 A single-path scene now names the fork it leads into, under its title — on the first screen at every width. */}
             {singlePathFork ? (
               <p className="event-next-fork" data-single-path-fork="true">
-                <span className="eyebrow">다음 장면에서 고른다</span>
+                <span className="eyebrow">이 다음 장면의 갈림길 · 미리 보기(지금은 못 누른다)</span>
                 {singlePathFork.labels.map((label, index) => <React.Fragment key={label}>{index > 0 ? <i> 또는 </i> : null}<b>「{label}」</b></React.Fragment>)}
                 {singlePathFork.more > 0 ? <i> 외 {singlePathFork.more}가지</i> : null}
               </p>
@@ -1150,9 +1150,10 @@ const EventScreenBody: React.FC = () => {
             <OutcomeProgressionControl
               kind={outcomeKind ?? "merge-safe"}
               nextEventTitle={nextEventTitle}
-              disabled={!revealDone || pendingChoiceId !== null}
+              disabled={pendingChoiceId !== null}
+              revealing={!revealDone}
               autoAdvance={isCompactOutcome && autoAdvance && !outcomeHeld}
-              onContinue={() => selectChoice(outcomeChoice)}
+              onContinue={() => { if (!revealDone) { skipReveal(); return; } selectChoice(outcomeChoice); }}
             />
           ) : (
             <>
@@ -1186,7 +1187,10 @@ const EventScreenBody: React.FC = () => {
               const conditionNote = choiceConditionNote(choice, stats, flags, inventory, event.title);
               const isPending = pendingChoiceId === choice.choice_id;
               const isSinglePathCard = choice.choice_id === singlePathChoice?.choice_id;
-              const disabled = !enabled || pendingChoiceId !== null || !revealDone;
+              // r165 (Haiku playtest): while the text types out the cards were natively disabled and a tap did nothing at all (the first tap on a phone "did not work").
+              // Now only a real lock disables the button; a tap during the reveal finishes the text (the second tap chooses). selectChoice still refuses before revealDone.
+              const revealing = !revealDone;
+              const disabled = !enabled || pendingChoiceId !== null;
               // Gamer review 22/24: a foldable card leads with the action sentence; the cost sentence returns with 「+N 상세」 (chips already carry the numbers).
               const cardFoldable = chipList(choice, event, { stats, flags, inventory }, repeatVisit).length > 3;
               const cardExpanded = chipsExpanded[choice.choice_id] === true;
@@ -1199,11 +1203,11 @@ const EventScreenBody: React.FC = () => {
                   data-choice-kind={isSinglePathCard ? "single-path" : "branch"}
                   data-single-path-continue={isSinglePathCard ? "true" : undefined}
                   className={`choice-card novel-choice-card fx-choice-enter ${isSinglePathCard ? "is-single-path" : ""} ${!revealDone ? "is-locked" : ""} ${isPending ? "is-pending" : ""} ${enabled ? "is-available" : "is-unavailable"}`}
-                  onClick={() => selectChoice(choice)}
+                  onClick={() => { if (revealing) { skipReveal(); return; } selectChoice(choice); }}
                   onFocus={() => { if (isSinglePathCard) setSinglePathFocused(true); }}
                   onBlur={() => { if (isSinglePathCard) setSinglePathFocused(false); }}
                   disabled={disabled}
-                  aria-disabled={disabled}
+                  aria-disabled={disabled || revealing}
                   style={{ animationDelay: `${idx * 90}ms` }}
                 >
                   <span className="choice-intent" data-choice-key={idx < 9 ? idx + 1 : undefined}>{isSinglePathCard ? "한 갈래 길 · 누르지 않아도 이어진다" : choiceStartsEncounter(event, choice) ? "교전 선택" : "현장 선택"}</span>

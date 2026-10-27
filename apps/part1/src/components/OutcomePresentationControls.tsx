@@ -30,9 +30,11 @@ export const OutcomeProgressionControl: React.FC<{
   kind: OutcomePresentationKind;
   nextEventTitle: string | null;
   disabled: boolean;
+  /** The text is still typing out: the button looks locked, answers a tap by finishing the text and does not continue (r165). */
+  revealing?: boolean;
   autoAdvance?: boolean;
   onContinue: () => void;
-}> = ({ kind, nextEventTitle, disabled, autoAdvance = false, onContinue }) => (
+}> = ({ kind, nextEventTitle, disabled, revealing = false, autoAdvance = false, onContinue }) => (
   <section className={`outcome-receipt outcome-receipt-${kind}`} aria-label="결과 확인" data-outcome-affordance="progression-only" data-auto-advance={autoAdvance ? "routine" : "manual"}>
     <div className="outcome-receipt-heading">
       <span className="eyebrow">선택 결과</span>
@@ -40,10 +42,10 @@ export const OutcomeProgressionControl: React.FC<{
     </div>
     <button
       type="button"
-      className={`outcome-progression-control fx-choice-enter ${disabled ? "is-locked" : ""}`}
+      className={`outcome-progression-control fx-choice-enter ${disabled || revealing ? "is-locked" : ""}`}
       onClick={onContinue}
       disabled={disabled}
-      aria-disabled={disabled}
+      aria-disabled={disabled || revealing}
       data-testid="outcome-progression-control"
     >
       <span>{autoAdvance ? "지금 이동" : "다음 기록으로"}</span>

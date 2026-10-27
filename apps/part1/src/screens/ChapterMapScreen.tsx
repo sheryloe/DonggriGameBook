@@ -262,8 +262,22 @@ function thumbFocus(nodeId: string): { x: number; y: number } {
   return { x: 22 + (hash % 57), y: 30 + (Math.floor(hash / 57) % 41) };
 }
 
+
+// r165 (Haiku playtest): a one-line note shown on the first two visits of a screen in this browser (localStorage; failures are ignored). Nothing is stored in the save.
+function useFirstVisitsNote(key: string, times: number): boolean {
+  const [show] = useState(() => {
+    try {
+      const seen = Number(localStorage.getItem(key) ?? "0") || 0;
+      localStorage.setItem(key, String(seen + 1));
+      return seen < times;
+    } catch { return false; }
+  });
+  return show;
+}
+
 export const ChapterMapScreen: React.FC = () => {
   const store = useGameStore();
+  const mapNote = useFirstVisitsNote("donggri-part1-map-note-v1", 2);
   const { currentChapterId, currentNodeId, visitedNodes, day, timeBlock, elapsedHours, fieldActionBudget, pendingTravel } = store;
   const chapter = contentLoader.getChapter(currentChapterId ?? "");
   const travelPath = chapter && pendingTravel?.chapterId === chapter.chapter_id
@@ -652,6 +666,7 @@ export const ChapterMapScreen: React.FC = () => {
         <div className="map-board glass-panel tactical-frame" style={{ border: "none", background: "rgba(0, 0, 0, 0.3)" }}>
           <header className="map-board-heading">
             <h2>{chapterLabel(chapter.chapter_id)} 지역 지도</h2>
+            {mapNote ? <p className="choice-coach tactical-frame" data-part1-map-note="true" role="note">밝게 켜진 구역을 누르면 바로 이동한다. 카드에 적힌 시간·소음·오염이 그 이동으로 치르는 값이다.</p> : null}
             <p id="map-route-help">밝은 구역 = 이동 · 「현재 위치 열기」 = 이곳의 사건·휴식·추가 탐색 · 출구에서 「탈출 보류」일 때 누르면 남은 일을 버리고 탈출</p>
             {combatAhead ? <p className="map-combat-hour-note" data-map-combat-hour="true">이동 시간은 카드마다 적혀 있다. 교전은 이기든 지든 1시간이 더 흐른다.</p> : null}
             <section ref={primaryActionRef} className="map-primary-action tactical-frame" aria-label="다음 이동 요약">
