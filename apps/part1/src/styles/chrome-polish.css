@@ -196,3 +196,20 @@
   .hud-container > .hud-status-group > .hud-stat-card > div:first-child { gap: 4px; }
   .hud-container { padding-inline: 6px !important; }
 }
+
+/* r163 (rescore r159 rows 4 / 67): the 375 briefing was 1,547px (chapter 1) to 1,894px (chapters 2-4) against a 1,400px line. On phones the three facts (time, zones,
+   extra searches) sit in one row instead of three stacked tiles, the poster is a 21:9 strip instead of a 4:5 block, the title is a size smaller and the blocks are 6px closer.
+   Nothing is removed; the poster's chapter focus (object-position) still picks the part that shows. */
+@media (max-width: 560px) {
+  .briefing-screen .chapter-meta { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px; margin-top: 4px !important; }
+  .briefing-screen .chapter-meta div { padding: 8px 10px; }
+  .briefing-screen .chapter-poster { aspect-ratio: 21 / 9; max-width: none; }
+  .briefing-screen .briefing-copy { gap: 14px; }
+  .briefing-screen .briefing-copy h1 { font-size: 2.6rem !important; }
+  .briefing-screen .briefing-copy .primary-action { padding: 14px 32px !important; }
+  .briefing-screen .objective-panel { padding: 14px; gap: 8px; }
+  .briefing-screen .chapter-role { font-size: 1rem !important; margin-top: 8px !important; }
+  .briefing-screen .objective-list { font-size: 1rem !important; }
+  .briefing-screen .carry-over-panel .carry-over-row { gap: 4px; }
+  .briefing-screen .carry-over-panel .status-chip { padding: 3px 7px; font-size: 0.74rem; }
+}

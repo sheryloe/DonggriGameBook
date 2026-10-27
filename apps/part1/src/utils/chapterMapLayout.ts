@@ -9,7 +9,8 @@ export function layoutChapterMap(
 ) {
   const width = Math.max(1, Number.isFinite(measuredWidth) ? measuredWidth : 1);
   const padding = Math.min(14, width / 4);
-  const gap = 18;
+  // r163: 12px between cards (was 18) - with two columns the phone canvas is 6px shorter per row; the cards' own borders and the 2-column offset keep them apart.
+  const gap = 12;
   // r147: phones used 128px cards, which left 106px for the lock sentence (up to 8 lines). 148px, the width every wider screen already uses,
   // takes 111/78/130/56px off the CH02-CH05 canvases at 375 and cuts fewer lock sentences.
   const nodeWidth = Math.min(width - padding * 2, 148);
@@ -27,7 +28,12 @@ export function layoutChapterMap(
   );
   for (const node of ordered) {
     const height = heights[node.node_id] ?? 112;
-    const x = padding + nodeWidth / 2 + (maxX === minX ? 0.5 : (node.coordinates.x - minX) / (maxX - minX)) * usableWidth;
+    const rawX = padding + nodeWidth / 2 + (maxX === minX ? 0.5 : (node.coordinates.x - minX) / (maxX - minX)) * usableWidth;
+    // r163 (rescore r159 rows 49 / 64): the authored x spread was only 175px wide on a phone, so cards that were less than a card apart stacked into one
+    // column (canvas 1,233-1,411px at 375). When two cards fit side by side, each card goes to the nearer of two columns; the authored top-to-bottom
+    // order is untouched and the collision rule below still stacks cards that share a column.
+    const leftX = padding + nodeWidth / 2;
+    const x = usableWidth >= nodeWidth + gap ? (rawX < leftX + usableWidth / 2 ? leftX : leftX + usableWidth) : rawX;
     let y = padding + height / 2 + (maxY === minY ? 0 : (node.coordinates.y - minY) / (maxY - minY)) * 360;
     for (const previous of placed) {
       y = Math.max(y, previous.y);
