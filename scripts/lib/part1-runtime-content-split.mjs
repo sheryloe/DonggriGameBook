@@ -8,6 +8,10 @@ export const PART1_CHAPTER_IDS = Object.freeze(["CH01", "CH02", "CH03", "CH04", 
 const isPart1ChapterId = (value) => PART1_CHAPTER_IDS.includes(String(value ?? ""));
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 const jsonText = (value) => `${JSON.stringify(value, null, 2)}\n`;
+// r174: the browser reads bootstrap.json and the chapter chunks as data, so they are written without indentation (311KB of the 812KB bootstrap was whitespace) and without
+// the source pack's events_by_id index (a second copy of every event, 148KB; no browser code reads it). content-index.json stays indented.
+const compactJsonText = (value) => `${JSON.stringify(value)}\n`;
+const withoutEventsById = (chapter) => { const { events_by_id: _dropped, ...rest } = chapter ?? {}; return rest; };
 const filterRecord = (record, predicate) => Object.fromEntries(Object.entries(record ?? {}).filter(([, value]) => predicate(value)));
 
 function minimalReconciliationChapter(chapter) {
@@ -74,17 +78,17 @@ export function buildPart1RuntimeContentFiles(pack, fullPackBytes) {
   const bootstrap = {
     schema: PART1_CONTENT_SCHEMA,
     chapter_order: PART1_CHAPTER_IDS,
-    chapters: { CH01: pack.chapters.CH01 },
+    chapters: { CH01: withoutEventsById(pack.chapters.CH01) },
     ui_flows: { CH01: pack.ui_flows.CH01 },
     ...shared,
     legacy_reconciliation_chapters: reconciliationChapters,
   };
-  const bootstrapBody = jsonText(bootstrap);
+  const bootstrapBody = compactJsonText(bootstrap);
   const chunks = Object.fromEntries(PART1_CHAPTER_IDS.slice(1).map((chapterId) => {
-    const body = jsonText({
+    const body = compactJsonText({
       schema: PART1_CONTENT_SCHEMA,
       chapter_id: chapterId,
-      chapter: pack.chapters[chapterId],
+      chapter: withoutEventsById(pack.chapters[chapterId]),
       ui_flow: pack.ui_flows[chapterId],
     });
     return [chapterId, { body, descriptor: descriptor(`chapters/${chapterId.toLowerCase()}.json`, body, chapterId) }];

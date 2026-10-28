@@ -1285,7 +1285,7 @@ const EventScreenBody: React.FC = () => {
                           {chips.length > 3 && !expanded ? (
                             <span className="choice-chip choice-chip-more" aria-hidden="true" data-choice-chips-more={chips.length - 3}
                               onClick={(clickEvent) => { clickEvent.stopPropagation(); setChipsExpanded((value) => ({ ...value, [choice.choice_id]: true })); }}>
-                              +{chips.length - 3} 상세
+                              상세
                             </span>
                           ) : null}
                         </>

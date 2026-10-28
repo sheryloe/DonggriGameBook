@@ -155,6 +155,12 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const questStates = getQuestStates(chapter, store);
   const failedQuests = questStates.filter((entry) => entry.status === "failed");
   const missedQuests = questStates.filter((entry) => entry.status === "missed");
+  const declinedQuests = questStates.filter((entry) => entry.status === "declined");
+  // r174 (rescore r167 row 26, user decision 2026-10-28, wording A): one line that counts what this chapter closed — requests declined, missed or lost to a deadline.
+  const closedCount = declinedQuests.length + missedQuests.length + failedQuests.length;
+  const closedSummary = closedCount > 0
+    ? `이 장에서 닫은 것 ${closedCount}${[declinedQuests.length ? ` · 거절 ${declinedQuests.length}` : "", missedQuests.length ? ` · 놓침 ${missedQuests.length}` : "", failedQuests.length ? ` · 기한 초과 ${failedQuests.length}` : ""].join("")}`
+    : "";
   const questCount = (status: string) => questStates.filter((entry) => entry.status === status).length;
   const relationships = getRelationshipEntries(stats, currentChapterId);
   const carryRows = getCarryLedgerEntries(flags, currentChapterId);
@@ -650,10 +656,13 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                 {requiredObjectiveStates.filter((entry) => !entry.completed).map(({ objective }) => <li key={objective.objective_id}>{objective.text}</li>)}
               </ul>
             ) : null}
-            {!isLastChapter && (failedQuests.length || missedQuests.length) ? (
-              <div className="result-verdict-losses" data-failed-count={failedQuests.length} data-missed-count={missedQuests.length}>
-                <p className="panel-label">이 장에서 잃은 의뢰</p>
+            {!isLastChapter && closedCount > 0 ? (
+              <div className="result-verdict-losses" data-failed-count={failedQuests.length} data-missed-count={missedQuests.length} data-declined-count={declinedQuests.length} data-closed-count={closedCount}>
+                <p className="panel-label" data-part1-closed-summary="true">{closedSummary}</p>
                 <ul>
+                  {declinedQuests.length ? (
+                    <li data-loss="declined"><b>거절한 의뢰 {declinedQuests.length}건</b><span>{declinedQuests.map(({ quest }) => quest.title).join(" · ")}</span></li>
+                  ) : null}
                   {failedQuests.map(({ quest, failureText }) => (
                     <li key={quest.quest_track_id} data-loss="failed"><b>{quest.title}</b><span>{failureText ?? "실패"}</span></li>
                   ))}
