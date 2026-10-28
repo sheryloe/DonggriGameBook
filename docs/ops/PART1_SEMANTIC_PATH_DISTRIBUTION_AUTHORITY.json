@@ -1,13 +1,13 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-10-28T07:02:30.838Z",
+  "frozen_at_utc": "2026-10-28T12:00:17.647Z",
   "approval": "APR-DGB-REM-002",
   "status": "decision-h6-frozen",
   "source_files": [
     {
       "relative": "private/content/data/chapters/ch01.json",
-      "bytes": 300209,
-      "sha256": "8bc02ac6f42d8a75eb11837972ab3bfc2f56b7f0ddfb0b54c5bb7931f1f4563b"
+      "bytes": 300299,
+      "sha256": "5708887f97436805a0e4347f724e8ec5a3e932e6fd4f8563dd156b51e784778c"
     },
     {
       "relative": "private/content/data/chapters/ch02.json",
@@ -16,8 +16,8 @@
     },
     {
       "relative": "private/content/data/chapters/ch03.json",
-      "bytes": 258047,
-      "sha256": "ff3e1377aefa430d91234b9c6f57d1e2d57732690cdf3b9c5cdfd508e73d11f2"
+      "bytes": 258092,
+      "sha256": "ba2cb3f2c4e15291dcb95e7d7c56720e5b986bb13e6199b81a3ef51d32225198"
     },
     {
       "relative": "private/content/data/chapters/ch04.json",
@@ -65,7 +65,7 @@
       "sha256": "930f5df03bf42093da7b6add7317d420bd5645116f0ac629d89cacffb1066326"
     }
   ],
-  "source_fingerprint_sha256": "31cd88fec2be3e724217ebcf941d8ecb08457904733e5b9d68c716dc43fef515",
+  "source_fingerprint_sha256": "b35d34ff91ab06e34132faf49a354fe198a7a212cdd3b225dfb2e4c168a13406",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -301,7 +301,7 @@
     "covers_10000": true
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v40 source refresh after the 2026-10-28 r175 text lane: the first sentence of 64 outcome summaries now names the choice it follows and 9 choice labels lost a digit (chapter JSON text only), and bootstrap/chapter chunks were compacted in r174; no effect, condition, route, flag, quest or ending rule changed. Endings stay [24,64,48,96,280].",
-  "supersedes_authority_sha256": "a39a45d2462d10acd02e4c692916425bcad7e195d4ff430ebb3179f960c9a9c6",
-  "authority_sha256": "6b15b777533271c2119eb9c4bfba70a05ce6f9dc223f7799fdbf673720b0e575"
+  "refresh_reason": "P1 v41 source refresh after the 2026-10-28 r178 text lane: three fight choices (ch01_boss_fight, ch01_lockdown_archive, ch03_skip_basement) gained a risk_label warning in the pinned chapter JSON, text only; no effect, condition, route, flag, quest or ending rule changed. Endings stay [24,64,48,96,280].",
+  "supersedes_authority_sha256": "6b15b777533271c2119eb9c4bfba70a05ce6f9dc223f7799fdbf673720b0e575",
+  "authority_sha256": "4b6ed1ec7a99b2870a408f4d60e322c7a4207888d5e1be22c703d345801c314e"
 }

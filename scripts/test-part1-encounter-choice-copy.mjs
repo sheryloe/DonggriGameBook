@@ -146,7 +146,7 @@ for (const chapterId of CHAPTERS) {
 
 assert.equal(combatChoiceCount, 54);
 assert.equal(EXACT_IDS.size, 19);
-assert.equal(sha(nonTargetCombatCopy), "d5ab6a01a02f35cd349dee80102990b5efd6b562ec18a2e636e2c3438ff4d1db", "non-target combat copy changed");
+assert.equal(sha(nonTargetCombatCopy), "867ee714335e5552aba644352f852974973c117d9a6447fa239874c70e39991c", "non-target combat copy changed");
 if (process.argv.includes("--self-test-noncombat-preview-drift")) {
   const drifted = structuredClone(noncombatPreview);
   drifted[0][3] = `${String(drifted[0][3] ?? "")}x`;

@@ -10,8 +10,8 @@
       {
         "chapter_id": "CH01",
         "relative": "private/content/data/chapters/ch01.json",
-        "bytes": 300209,
-        "sha256": "8bc02ac6f42d8a75eb11837972ab3bfc2f56b7f0ddfb0b54c5bb7931f1f4563b"
+        "bytes": 300299,
+        "sha256": "5708887f97436805a0e4347f724e8ec5a3e932e6fd4f8563dd156b51e784778c"
       },
       {
         "chapter_id": "CH02",
@@ -22,8 +22,8 @@
       {
         "chapter_id": "CH03",
         "relative": "private/content/data/chapters/ch03.json",
-        "bytes": 258047,
-        "sha256": "ff3e1377aefa430d91234b9c6f57d1e2d57732690cdf3b9c5cdfd508e73d11f2"
+        "bytes": 258092,
+        "sha256": "ba2cb3f2c4e15291dcb95e7d7c56720e5b986bb13e6199b81a3ef51d32225198"
       },
       {
         "chapter_id": "CH04",
