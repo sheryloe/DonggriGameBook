@@ -257,3 +257,10 @@
   overflow-wrap: anywhere;
   word-break: keep-all;
 }
+
+/* r179 (rescore r178 defect 1): at 375 the chip's body text shrank the label in the inline-flex chip, and 「주의」 split into 「주 / 의」 on 67 chips (「얻는 것」 4, 「현재 노선」 1).
+   The label keeps its width and one line; the body text wraps beside it. */
+.event-screen .novel-choice-card .choice-chip > em {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
