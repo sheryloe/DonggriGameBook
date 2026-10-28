@@ -92,6 +92,70 @@ async function validateDescriptor(text: string, descriptor: ContentDescriptor): 
   if (hash !== descriptor.sha256) throw new Error(`part1_content_sha256_mismatch:${descriptor.url}:${hash}:${descriptor.sha256}`);
 }
 
+// 375-wide copies (750px webp, same picture) of the CH01 first-load art. Used on screens <= 600px; the original is used when the copy is not in the media index or fails to load.
+const PART1_SMALL_ART_QUERY = "(max-width: 600px)";
+const PART1_SMALL_ART: Readonly<Record<string, string>> = {
+  "/generated/images/poster_ch01_yeouido_ash.webp": "/generated/images/poster_ch01_yeouido_ash_m750.webp",
+  "/generated/images/teaser_ch01_preclimax.webp": "/generated/images/teaser_ch01_preclimax_m750.webp",
+  "/generated/images/teaser_ch01_pressure.webp": "/generated/images/teaser_ch01_pressure_m750.webp",
+  "/generated/images/teaser_ch01_entry.webp": "/generated/images/teaser_ch01_entry_m750.webp",
+  "/generated/images/portrait_npc_yoon_haein_ch01_anchor.webp": "/generated/images/portrait_npc_yoon_haein_ch01_anchor_m750.webp",
+  "/generated/images/bg_ch01_yeouido_ash_primary_v02.webp": "/generated/images/bg_ch01_yeouido_ash_primary_v02_m750.webp",
+  "/generated/images/bg_ch01_yeouido_ash_primary.webp": "/generated/images/bg_ch01_yeouido_ash_primary_m750.webp",
+};
+const smallArtByUrl = new Map<string, { original: string; small: string }>();
+const brokenSmallArt = new Set<string>();
+let smallArtGuardInstalled = false;
+
+const absoluteUrl = (url: string): string => (typeof document === "undefined" ? url : new URL(url, document.baseURI).href);
+
+function useSmallArt(): boolean {
+  return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(PART1_SMALL_ART_QUERY).matches;
+}
+
+function preferSmallArt(url: string | null): string | null {
+  if (!url || !useSmallArt()) return url;
+  const small = PART1_SMALL_ART[/\/generated\/images\/[^/?#]+\.webp$/u.exec(url)?.[0] ?? ""];
+  if (!small || brokenSmallArt.has(small)) return url;
+  let smallUrl: string;
+  try { smallUrl = resolvePart1RuntimeAssetUrl(small); } catch { return url; }
+  smallArtByUrl.set(absoluteUrl(smallUrl), { original: url, small });
+  installSmallArtGuard();
+  return smallUrl;
+}
+
+// A copy that failed to load is dropped for the rest of the session; the original takes its place.
+function originalForBrokenSmallArt(url: string): string | null {
+  const entry = smallArtByUrl.get(absoluteUrl(url));
+  if (!entry) return null;
+  brokenSmallArt.add(entry.small);
+  return entry.original;
+}
+
+function installSmallArtGuard(): void {
+  if (smallArtGuardInstalled || typeof document === "undefined") return;
+  smallArtGuardInstalled = true;
+  document.addEventListener("error", (event) => {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement)) return;
+    const original = originalForBrokenSmallArt(image.currentSrc || image.src);
+    if (!original) return;
+    // Capture phase: stops the image's own onError (e.g. the prologue's "signal lost" state) while the original loads instead.
+    event.stopPropagation();
+    image.src = original;
+  }, true);
+}
+
+function smallArtLoads(url: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    const image = new Image();
+    const timer = globalThis.setTimeout(() => resolve(true), 8_000);
+    image.onload = () => { globalThis.clearTimeout(timer); resolve(true); };
+    image.onerror = () => { globalThis.clearTimeout(timer); resolve(false); };
+    image.src = url;
+  });
+}
+
 class ContentLoader {
   private bundle: GameContentBundle | null = null;
   private index: Part1ContentIndex | null = null;
@@ -234,6 +298,10 @@ class ContentLoader {
   }
 
   resolveImageUrl(chapterId: string | null | undefined, artKey: string | null | undefined, fallback?: string | null): string | null {
+    return preferSmallArt(this.resolveOriginalImageUrl(chapterId, artKey, fallback));
+  }
+
+  private resolveOriginalImageUrl(chapterId: string | null | undefined, artKey: string | null | undefined, fallback?: string | null): string | null {
     const key = normalizeKey(artKey);
     if (!key) return fallback ? resolvePart1RuntimeAssetUrl(fallback) : null;
     if (key.startsWith("http://") || key.startsWith("https://")) return key;
@@ -273,7 +341,14 @@ class ContentLoader {
     this.failedMedia.audio.clear();
     try {
       await Promise.allSettled([
-        ...[...images].map(async (url) => { try { await preloadPart1Image(url, controller.signal); } catch (error) { if (!controller.signal.aborted) this.failedMedia.image.add(url); throw error; } }),
+        ...[...images].map(async (imageUrl) => {
+          let url = imageUrl;
+          if (smallArtByUrl.has(absoluteUrl(url))) {
+            if (await smallArtLoads(url)) return;
+            url = originalForBrokenSmallArt(url) ?? url;
+          }
+          try { await preloadPart1Image(url, controller.signal); } catch (error) { if (!controller.signal.aborted) this.failedMedia.image.add(url); throw error; }
+        }),
         ...[...audio].map(async (url) => { try { await preloadPart1Audio(url, controller.signal); } catch (error) { if (!controller.signal.aborted) this.failedMedia.audio.add(url); throw error; } }),
       ]);
     } finally {

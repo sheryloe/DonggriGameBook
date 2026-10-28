@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.part1.agency_outcome_audit.v1",
-  "generated_at": "2026-10-27T23:48:09.457Z",
+  "generated_at": "2026-10-28T07:42:49.670Z",
   "pass": true,
   "public_go_allowed": false,
   "thresholds": {
@@ -172,7 +172,7 @@
           "outcome_event_id": "EV_CH02_AGENCY_OUTCOME_CH02_COLD_ON",
           "gain_label": "강변 중계배터리 1개와 보급 수색 1회",
           "cost_label": "소음 6",
-          "risk_label": ""
+          "risk_label": "냉각로 굉음이 다음 교전에 남는다"
         },
         {
           "source_event_id": "EV_CH02_COLD_STORAGE",
@@ -300,7 +300,7 @@
           "outcome_event_id": "EV_CH03_SHOWROOM_SWEEP_OUTCOME_CH03_SHOWROOM_LOOT",
           "gain_label": "보급 수색 1회",
           "cost_label": "소음 4",
-          "risk_label": ""
+          "risk_label": "진열장 소리가 다음 교전에 남는다"
         },
         {
           "source_event_id": "EV_CH03_SHOWROOM_SWEEP",
@@ -432,7 +432,7 @@
           "outcome_event_id": "EV_CH05_SKYWALK_OUTCOME_CH05_SKYWALK_FAST",
           "gain_label": "",
           "cost_label": "소음 5",
-          "risk_label": ""
+          "risk_label": "하늘다리 소음이 교전에 남는다"
         },
         {
           "source_event_id": "EV_CH05_SKYWALK",
