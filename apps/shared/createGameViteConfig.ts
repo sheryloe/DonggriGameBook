@@ -484,6 +484,32 @@ function createPart1RuntimeJsonSlimPlugin(): Plugin {
   };
 }
 
+/**
+ * r171: the page named no share image (rescore r167 row 2). The share image is the approved chapter-one poster, addressed the way the player's browser addresses it: the hashed,
+ * immutable object key of the media index row (object_prefix changes only when the media set changes, so a hard-coded path in index.html would rot). Production origin; build only.
+ */
+const PART1_OG_ORIGIN = "https://donggrolgamebook.pages.dev";
+const PART1_OG_IMAGE_RUNTIME_PATH = "/generated/images/poster_ch01_yeouido_ash.webp";
+function createPart1OgImagePlugin(workspaceRoot: string): Plugin {
+  return {
+    name: "part1-og-image",
+    apply: "build",
+    transformIndexHtml(html) {
+      const index = JSON.parse(readFileSync(resolve(workspaceRoot, "packages/app-runtime/src/assets/part1ImmutableMediaIndex.json"), "utf8")) as { rows: Array<{ runtime_path: string; object_key: string }> };
+      const row = index.rows.find((entry) => entry.runtime_path === PART1_OG_IMAGE_RUNTIME_PATH);
+      if (!row) throw new Error("part1_og_image_row_missing");
+      const url = `${PART1_OG_ORIGIN}/${row.object_key}`;
+      const tags = [
+        `<meta property="og:image" content="${url}" />`,
+        `<meta property="og:image:alt" content="무너진 여의도 거리를 담은 동그롤 게임북 제1장 포스터" />`,
+        `<meta name="twitter:card" content="summary" />`,
+        `<meta name="twitter:image" content="${url}" />`,
+      ];
+      return html.replace("</head>", `    ${tags.join("\n    ")}\n  </head>`);
+    },
+  };
+}
+
 function resolveBuildOutDir(workspaceRoot: string, input: PartConfigInput): string {
   const defaultOutDir = resolve(workspaceRoot, `dist/${input.outDirName}`);
   const requested = input.partId === "P1"
@@ -540,7 +566,7 @@ export function createGameViteConfig(input: PartConfigInput): UserConfigExport {
     return {
       root: appRoot,
       publicDir: false,
-      plugins: [react(), ...(input.partId === "P1" ? [createPart1RuntimeJsonSlimPlugin()] : []), createPartPublicAssetsPlugin(workspaceRoot, input, remoteMediaOnly, buildOutDir, sameOriginPages, publicAssetBaseUrl)],
+      plugins: [react(), ...(input.partId === "P1" ? [createPart1RuntimeJsonSlimPlugin(), createPart1OgImagePlugin(workspaceRoot)] : []), createPartPublicAssetsPlugin(workspaceRoot, input, remoteMediaOnly, buildOutDir, sameOriginPages, publicAssetBaseUrl)],
       define: {
         "import.meta.env.VITE_PART_ID": JSON.stringify(input.partId),
         "import.meta.env.VITE_APP_ID": JSON.stringify(input.appId),

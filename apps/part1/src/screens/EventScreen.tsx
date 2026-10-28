@@ -61,8 +61,9 @@ export function outcomeReadingDelayMs(visibleText: string, multiplier = 1): numb
   const base = Math.min(ROUTINE_OUTCOME_MAX_ADVANCE_MS, Math.max(ROUTINE_OUTCOME_MIN_ADVANCE_MS, OUTCOME_READ_BASE_MS + letters * OUTCOME_READ_MS_PER_LETTER));
   return Math.round(base * multiplier);
 }
-const SINGLE_PATH_FALLBACK_MIN_MS = 4200;
-const SINGLE_PATH_FALLBACK_MAX_MS = 7000;
+// r171 (user decision 2026-10-28, rescore r167 rows 7/73): a single-path scene waits 3-5 s after its text (was 4.2-7 s) before moving on by itself; a tap still moves it at once.
+const SINGLE_PATH_FALLBACK_MIN_MS = 3000;
+const SINGLE_PATH_FALLBACK_MAX_MS = 5000;
 // Gamer review 73/80: a voiced single-path scene waits for its dialogue, then gives this short beat before moving on.
 const VOICE_TAIL_ADVANCE_MS = 1600;
 

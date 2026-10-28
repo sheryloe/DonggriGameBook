@@ -1,5 +1,5 @@
 // Gamer-perspective driver: real UI clicks, per-step measurements. Usage: node driver.mjs cfg.json
-import { chromium } from "file:///G:/Donggri_DevDrive/repos/DonggrolGameBook/node_modules/playwright/index.mjs";
+import { chromium, webkit, devices } from "file:///G:/Donggri_DevDrive/repos/DonggrolGameBook/node_modules/playwright/index.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -7,15 +7,16 @@ const cfg = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const {
   name, w, h, steps = 500, strategy = "first", battle = "first", url, outRoot = ".",
   patch = null, snapshotOnChapter = true, stopOnFailure = false, stopAtScreen = null, maxMinutes = 40,
-  prologueOnly = false, skipPrologue = false, heal = false, prefer = [], afterPrologueSteps = null, dpr = 1, shotEvery = 40, lcp = false, noPrologueWait = false,
+  prologueOnly = false, skipPrologue = false, engine = "chromium", heal = false, prefer = [], afterPrologueSteps = null, dpr = 1, shotEvery = 40, lcp = false, noPrologueWait = false,
 } = cfg;
 const out = path.join(outRoot, name);
 fs.mkdirSync(out, { recursive: true });
 const log = fs.createWriteStream(path.join(out, "steps.jsonl"));
 const SAVE_KEY = "donggri-part1-survival-save-v1";
 
-const browser = await chromium.launch({ headless: true, args: ["--autoplay-policy=no-user-gesture-required"] });
-const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr });
+// engine "webkit": Playwright's WebKit with the iPhone 13 profile (touch, iOS user agent), viewport/dpr from the cfg; it needs a user gesture for audio like a phone does.
+const browser = engine === "webkit" ? await webkit.launch({ headless: true }) : await chromium.launch({ headless: true, args: ["--autoplay-policy=no-user-gesture-required"] });
+const ctx = await browser.newContext(engine === "webkit" ? { ...devices["iPhone 13"], viewport: { width: w, height: h }, deviceScaleFactor: dpr } : { viewport: { width: w, height: h }, deviceScaleFactor: dpr });
 const page = await ctx.newPage();
 
 const issues = { console: [], pageerror: [], http: [], failed: [], aborted: [], media: [] };
