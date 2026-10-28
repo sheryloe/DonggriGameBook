@@ -1,33 +1,33 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-10-27T10:59:49.729Z",
+  "frozen_at_utc": "2026-10-28T03:29:56.136Z",
   "approval": "APR-DGB-REM-002",
   "status": "decision-h6-frozen",
   "source_files": [
     {
       "relative": "private/content/data/chapters/ch01.json",
-      "bytes": 299156,
-      "sha256": "ca970ac06b09d8955f182c5d50b80b45e64e7d6ee28b1b1d2d2654ca0e460558"
+      "bytes": 299782,
+      "sha256": "52b0f959c2f70e3c498051a66ecb0a6ef37355d6c4df61828dafae9be3fa9476"
     },
     {
       "relative": "private/content/data/chapters/ch02.json",
-      "bytes": 271133,
-      "sha256": "05ae44ae49bf73f437549a443e6d587864a7235fd4160b038a9913c1ea93a49c"
+      "bytes": 271605,
+      "sha256": "fccc21ece926a06c0efcd51b6bdb582ce1d16b06a143a91f34223bb2c66c066a"
     },
     {
       "relative": "private/content/data/chapters/ch03.json",
-      "bytes": 257091,
-      "sha256": "f7f8cf0fc6c21e457fb4db6aa474af7f6e1d5cff2ef7b3c53ee557392c19c9de"
+      "bytes": 257493,
+      "sha256": "0bdfebb78a64af10282f20b57b65a4841db26c516e7b95d8b3d3b436d48b83d8"
     },
     {
       "relative": "private/content/data/chapters/ch04.json",
-      "bytes": 248481,
-      "sha256": "3aeebf262f9bbcbd794b0702d7f4dc072bc3e6de980bbf718feb579a4b17da31"
+      "bytes": 248963,
+      "sha256": "16637b6f45d9030d538c1876a155e5e5316e312dd4aec13f9e28e91e6331c814"
     },
     {
       "relative": "private/content/data/chapters/ch05.json",
-      "bytes": 282427,
-      "sha256": "0f5054b3d8c65f59cfc0431b97a328e13ea5ed6367a84de76cddeff88590c331"
+      "bytes": 282901,
+      "sha256": "2a66151e7e3f8f0c22a1796ce6838407cdc538fa76bf7723f9b22c1c55c31f64"
     },
     {
       "relative": "apps/part1/src/engine/eventRunner.ts",
@@ -65,7 +65,7 @@
       "sha256": "930f5df03bf42093da7b6add7317d420bd5645116f0ac629d89cacffb1066326"
     }
   ],
-  "source_fingerprint_sha256": "d553bcf3016e236879e1077b9d525a1276c3d5fc455fdf929ad09b58396e86eb",
+  "source_fingerprint_sha256": "82b9fcaf5116afaef9d37cb4ae0c56b4495b1729816f4cc8d845053eface612b",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -301,7 +301,7 @@
     "covers_10000": true
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v37 source refresh after the 2026-10-27 r160 rules lane: chapter restart after a death (restoreChapterCheckpoint in gameStore.ts) halves injury / infection above 50 and noise above 100 and lifts stamina to a floor of 30, so a restart no longer begins with the numbers that ended the run (injury 99, stamina 0, noise 200). Chapter data, ending matrix, conditions, effects and the ending resolver unchanged. Endings stay [24,64,48,96,280].",
-  "supersedes_authority_sha256": "92da54707f84a4827d9964cfb5310d5d987427a81ff824b8a0012acd3e2582b9",
-  "authority_sha256": "d4888af92e4b9e61738319f9462c9f2918ced069200c0c7d7188c58834d2db45"
+  "refresh_reason": "P1 v38 source refresh after the 2026-10-28 r172 text lane: 60 choices (CH01-CH05) gained a risk_label (the card warning chip, labelled 주의) in the pinned chapter JSON, text only: no effect, condition, route, flag, quest or ending rule changed, and the five-ending dispatch passed 5/5 on the edited chapters. Endings stay [24,64,48,96,280].",
+  "supersedes_authority_sha256": "d4888af92e4b9e61738319f9462c9f2918ced069200c0c7d7188c58834d2db45",
+  "authority_sha256": "19fd1e3137ac6447f80a80586c9dfca5145a1810e90c7ce3ff50e72b383cbab7"
 }

@@ -182,7 +182,7 @@ function chipList(
   const authored = [
     choice.gain_label ? { label: "얻는 것", value: choice.gain_label, tone: "gain" } : null,
     choice.cost_label ? { label: "대가", value: choice.cost_label, tone: "cost" } : null,
-    choice.risk_label ? { label: "위험", value: choice.risk_label, tone: "risk" } : null,
+    choice.risk_label ? { label: "주의", value: choice.risk_label, tone: "risk" } : null,
   ].filter(Boolean) as Array<{ label: string; value: string; tone: string }>;
   const computed = resolveChoiceEconomyChips(event, choice, state, (target) => contentLoader.getItem(target.replace(/^item:/u, ""))?.name_ko ?? null, repeatAttempt);
   // 「소음 +3」 (computed) and an authored 「대가 · 소음 3」 are the same cost; compare without spaces and signs.
@@ -257,8 +257,14 @@ function chipList(
     .filter((chip): chip is { label: string; value: string; tone: string } => chip !== null)
     .filter((chip) => !computedTexts.has(flat(chip.value)) && !repeatsComputed(chip.value));
   // A gauge warning is never tucked behind 「+N 상세」: it follows the time chip.
-  const ordered = [...timed.filter((chip) => chip.tone === "time"), ...timed.filter((chip) => chip.tone === "risk"), ...timed.filter((chip) => chip.tone !== "time" && chip.tone !== "risk")];
-  return [...ordered, ...forced, ...authoredShown];
+  // r172 (rescore r167 rows 26/29, user decision 2026-10-28): the authored warning (「닫히는 것 · …」, 「실패하면 · …」, labelled 「주의」) came last, so on a card with three or more chips it sat behind 「+N 상세」.
+  // It now follows the time chip and the gauge warnings, ahead of the other computed chips and the authored gain and cost.
+  const authoredRisk = authoredShown.filter((chip) => chip.tone === "risk");
+  const authoredRest = authoredShown.filter((chip) => chip.tone !== "risk");
+  const timeChips = timed.filter((chip) => chip.tone === "time");
+  const gaugeRiskChips = timed.filter((chip) => chip.tone === "risk");
+  const otherChips = timed.filter((chip) => chip.tone !== "time" && chip.tone !== "risk");
+  return [...timeChips, ...gaugeRiskChips, ...authoredRisk, ...otherChips, ...forced, ...authoredRest];
 }
 
 function compactText(value: string | null | undefined, maxLength: number): string {
@@ -283,7 +289,7 @@ function compactChoicePreview(choice: Choice): string {
   const gain = compactText(choice.gain_label, 15);
   const risk = compactText(choice.risk_label, 15);
   const cost = compactText(choice.cost_label, 15);
-  if (gain && risk) return `얻음 ${gain} / 위험 ${risk}`;
+  if (gain && risk) return `얻음 ${gain} / 주의 ${risk}`;
   if (gain && cost) return `얻음 ${gain} / 대가 ${cost}`;
   return compactText(choice.preview, 56);
 }

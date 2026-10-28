@@ -146,7 +146,7 @@ for (const chapterId of CHAPTERS) {
 
 assert.equal(combatChoiceCount, 54);
 assert.equal(EXACT_IDS.size, 19);
-assert.equal(sha(nonTargetCombatCopy), "f868d82f557157846439757fabf715166a7ec3074c9c19a0f0400634e2b19aba", "non-target combat copy changed");
+assert.equal(sha(nonTargetCombatCopy), "9d5d4f0f1f4aa77dbc0ef01dc7f30842b13d8507aed5cd8df9e87f6f24ff6652", "non-target combat copy changed");
 if (process.argv.includes("--self-test-noncombat-preview-drift")) {
   const drifted = structuredClone(noncombatPreview);
   drifted[0][3] = `${String(drifted[0][3] ?? "")}x`;
@@ -186,8 +186,8 @@ assert.equal(repairedWriterChoice?.preview, "복도 안쪽 기침 소리를 따�
 assert.equal(repairedWriterChoice?.gain_label, "잠실 아래층 평판 1");
 assert.equal(sourceChoices.get("ch02_gate_assault").cost_label, "소음 3과 지하시장 평판 1");
 assert.equal(sourceChoices.get("ch04_boss_clear").gain_label, "퇴로·판교 진입권 1개");
-assert.equal(sourceChoices.get("ch04_boss_clear").risk_label, "");
+assert.equal(sourceChoices.get("ch04_boss_clear").risk_label, "실패하면 · 센서 못 끊고 후퇴");
 assert.equal(sourceChoices.get("ch05_cooling_break").gain_label, "통로 확보");
-assert.equal(sourceChoices.get("ch05_cooling_break").risk_label, "");
+assert.equal(sourceChoices.get("ch05_cooling_break").risk_label, "실패하면 · 통로 못 열고 철수");
 
 console.log("[part1-encounter-choice-copy] PASS combat=54 rewritten=19 generic=0 truth-repairs=6 non-target=34 dialogue=370 noncombat-previews=486 source-runtime=19/19");
