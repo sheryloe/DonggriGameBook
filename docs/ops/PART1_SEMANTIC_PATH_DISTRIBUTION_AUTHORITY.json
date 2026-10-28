@@ -1,33 +1,33 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-10-28T03:42:22.544Z",
+  "frozen_at_utc": "2026-10-28T07:02:30.838Z",
   "approval": "APR-DGB-REM-002",
   "status": "decision-h6-frozen",
   "source_files": [
     {
       "relative": "private/content/data/chapters/ch01.json",
-      "bytes": 299904,
-      "sha256": "bbb2b6dbdd9a44c16c9093ba8b617406b2c405c28481ea7bbbe637d73434967d"
+      "bytes": 300209,
+      "sha256": "8bc02ac6f42d8a75eb11837972ab3bfc2f56b7f0ddfb0b54c5bb7931f1f4563b"
     },
     {
       "relative": "private/content/data/chapters/ch02.json",
-      "bytes": 271718,
-      "sha256": "a176f98e76e7454a1239812d5decac20b32e7a9ab4e0e74892b0d6f3db807dc8"
+      "bytes": 272024,
+      "sha256": "2b74e26243d21604ce4a0793bc633243bf4016fd61e93235c31d6b8cc54ee85e"
     },
     {
       "relative": "private/content/data/chapters/ch03.json",
-      "bytes": 257580,
-      "sha256": "278b6042c05791cf6eec35b7673e6161b0919854157a992c87501eafb3d25ac3"
+      "bytes": 258047,
+      "sha256": "ff3e1377aefa430d91234b9c6f57d1e2d57732690cdf3b9c5cdfd508e73d11f2"
     },
     {
       "relative": "private/content/data/chapters/ch04.json",
-      "bytes": 249008,
-      "sha256": "7c04a5988b25f05fe0a16d4824d6da1766f98b6b8aad95ecebebba027fe98a47"
+      "bytes": 249256,
+      "sha256": "437ecdbd899d634ac28af8dccc1d259ce0efdf58d72e3b85ac0f4400fe80274f"
     },
     {
       "relative": "private/content/data/chapters/ch05.json",
-      "bytes": 282943,
-      "sha256": "16136dca163a68603d2394d5513520eb31810a1e42ed7fee4e276d08448be070"
+      "bytes": 283300,
+      "sha256": "ad0b8154b158580ac41c8fd88eedb8f0d54b780aebb5a0187245854eee4effa0"
     },
     {
       "relative": "apps/part1/src/engine/eventRunner.ts",
@@ -65,7 +65,7 @@
       "sha256": "930f5df03bf42093da7b6add7317d420bd5645116f0ac629d89cacffb1066326"
     }
   ],
-  "source_fingerprint_sha256": "a96b3a51590210278735d7b2181997a0b3a8886ac08d7401ef4d3680592054bd",
+  "source_fingerprint_sha256": "31cd88fec2be3e724217ebcf941d8ecb08457904733e5b9d68c716dc43fef515",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -301,7 +301,7 @@
     "covers_10000": true
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v39 source refresh after the 2026-10-28 r173 text lane: 11 more risk_label texts in the pinned chapter JSON (9 fight choices gained a warning, ch02_waterlock_tents was corrected, ch01_boss_fight lost a claim its effects do not back); text only, no effect, condition, route, flag, quest or ending rule changed. Endings stay [24,64,48,96,280].",
-  "supersedes_authority_sha256": "19fd1e3137ac6447f80a80586c9dfca5145a1810e90c7ce3ff50e72b383cbab7",
-  "authority_sha256": "a39a45d2462d10acd02e4c692916425bcad7e195d4ff430ebb3179f960c9a9c6"
+  "refresh_reason": "P1 v40 source refresh after the 2026-10-28 r175 text lane: the first sentence of 64 outcome summaries now names the choice it follows and 9 choice labels lost a digit (chapter JSON text only), and bootstrap/chapter chunks were compacted in r174; no effect, condition, route, flag, quest or ending rule changed. Endings stay [24,64,48,96,280].",
+  "supersedes_authority_sha256": "a39a45d2462d10acd02e4c692916425bcad7e195d4ff430ebb3179f960c9a9c6",
+  "authority_sha256": "6b15b777533271c2119eb9c4bfba70a05ce6f9dc223f7799fdbf673720b0e575"
 }

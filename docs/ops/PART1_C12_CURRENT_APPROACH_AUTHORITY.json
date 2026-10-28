@@ -10,42 +10,42 @@
       {
         "chapter_id": "CH01",
         "relative": "private/content/data/chapters/ch01.json",
-        "bytes": 299904,
-        "sha256": "bbb2b6dbdd9a44c16c9093ba8b617406b2c405c28481ea7bbbe637d73434967d"
+        "bytes": 300209,
+        "sha256": "8bc02ac6f42d8a75eb11837972ab3bfc2f56b7f0ddfb0b54c5bb7931f1f4563b"
       },
       {
         "chapter_id": "CH02",
         "relative": "private/content/data/chapters/ch02.json",
-        "bytes": 271718,
-        "sha256": "a176f98e76e7454a1239812d5decac20b32e7a9ab4e0e74892b0d6f3db807dc8"
+        "bytes": 272024,
+        "sha256": "2b74e26243d21604ce4a0793bc633243bf4016fd61e93235c31d6b8cc54ee85e"
       },
       {
         "chapter_id": "CH03",
         "relative": "private/content/data/chapters/ch03.json",
-        "bytes": 257580,
-        "sha256": "278b6042c05791cf6eec35b7673e6161b0919854157a992c87501eafb3d25ac3"
+        "bytes": 258047,
+        "sha256": "ff3e1377aefa430d91234b9c6f57d1e2d57732690cdf3b9c5cdfd508e73d11f2"
       },
       {
         "chapter_id": "CH04",
         "relative": "private/content/data/chapters/ch04.json",
-        "bytes": 249008,
-        "sha256": "7c04a5988b25f05fe0a16d4824d6da1766f98b6b8aad95ecebebba027fe98a47"
+        "bytes": 249256,
+        "sha256": "437ecdbd899d634ac28af8dccc1d259ce0efdf58d72e3b85ac0f4400fe80274f"
       },
       {
         "chapter_id": "CH05",
         "relative": "private/content/data/chapters/ch05.json",
-        "bytes": 282943,
-        "sha256": "16136dca163a68603d2394d5513520eb31810a1e42ed7fee4e276d08448be070"
+        "bytes": 283300,
+        "sha256": "ad0b8154b158580ac41c8fd88eedb8f0d54b780aebb5a0187245854eee4effa0"
       }
     ],
-    "current_semantic_projection_sha256": "1e98e40d4a3e0fdb581840cfd505e1cd961406f4a0fb9538ba8675d53feed43c",
+    "current_semantic_projection_sha256": "7100862e4b5d727abf22202caaef47434afde7e790c473e825a3a75502f4adc9",
     "current_choice_resource_projection_sha256": "0ebd9486251e3ffea75523582f6d95a710a6da677d502f7bd7dba1ea69795f03",
     "p2_p4_runtime_fingerprint_sha256": "0a92f6c6572f5c7cda9f306a514ea105bb911708fc215ff7efe1fc201e293061"
   },
   "method": {
     "denominator": 339,
     "excluded_outcome_choices": 304,
-    "excluded_outcome_digest_sha256": "11507558f1aa8d7861945a8b3a23f4cc7a72c9bbb14bf28310547b79ab9c9ada",
+    "excluded_outcome_digest_sha256": "b7d40326ca4c949cec209a01ab96f79957fab1a3208c3f802f11a8706708caf1",
     "primary_contract": "exactly one of information|social|stealth|resource|force",
     "secondary_contract": "zero to three evidence-backed approaches",
     "decision_event_denominator": 148,
@@ -249,7 +249,7 @@
       "node_id": "YD-02",
       "choice_id": "ch01_approach_force",
       "evidence": {
-        "label": "탄 4발로 셔터를 뚫는다",
+        "label": "탄을 써서 셔터를 뚫는다",
         "preview": "9mm 탄 4발을 써서 즉시 돌파한다. 대신 소음이 4 올라 뒤쪽 위협이 빨리 깨어난다.",
         "conditions": [],
         "effects": [
@@ -360,7 +360,7 @@
       "node_id": "YD-05",
       "choice_id": "ch01_archive_open",
       "evidence": {
-        "label": "오염 8을 감수하고 방송 로그를 건진다",
+        "label": "오염을 감수하고 방송 로그를 건진다",
         "preview": "방송 로그 1건과 자료실 물자를 회수한다. 오염이 8, 긴장이 1 올라가지만 진실의 근거가 남는다. [진실 점수 +1 · 기록국 +1]",
         "conditions": [
           "mental>=5"
@@ -3972,7 +3972,7 @@
       "node_id": "NR-05",
       "choice_id": "ch02_pier_boat",
       "evidence": {
-        "label": "연료 1통을 내고 보트로 간다",
+        "label": "연료 한 통을 내고 보트로 간다",
         "preview": "연료통을 비워 서진서의 보트 자리를 산다. 수로 지도와 신뢰가 남지만 돌아올 연료는 없다.",
         "conditions": [
           "item:itm_boat_fuel_can>=1"
@@ -9648,7 +9648,7 @@
       "node_id": "MJ-06",
       "choice_id": "ch04_badge_original",
       "evidence": {
-        "label": "잠금함을 열어 원본 배지 2개를 회수한다",
+        "label": "잠금함을 열어 원본 배지 두 개를 회수한다",
         "preview": "배지 2개와 보급 수색 1회, 암시장 점수 2, 기록국 평판 2를 얻는다. [암시장 점수 +2]",
         "conditions": [],
         "effects": [
@@ -9711,7 +9711,7 @@
       "node_id": "MJ-06",
       "choice_id": "ch04_badge_forge",
       "evidence": {
-        "label": "단말기로 배지 2개를 위조한다",
+        "label": "단말기로 배지 두 개를 위조한다",
         "preview": "배송·보안 배지를 각 1개 얻지만 소음 3과 긴장 1이 오르고 지하 점수는 2 내려간다. [암시장 점수 -2 · 암시장 +2]",
         "conditions": [
           "reputation.under_market>=3"
@@ -10031,7 +10031,7 @@
       "node_id": "MJ-07",
       "choice_id": "ch04_finish",
       "evidence": {
-        "label": "배지 2개와 판교 진입권을 봉인한다",
+        "label": "배지 두 개와 판교 진입권을 봉인한다",
         "preview": "제4장을 마무리하고 배지 2개, 판교 진입권 1장, 한소명 신뢰와 통제 선택을 다음 장으로 넘긴다.",
         "conditions": [],
         "effects": [
@@ -12280,7 +12280,7 @@
       "node_id": "PG-05",
       "choice_id": "ch05_data_record",
       "evidence": {
-        "label": "데이터 2건을 저장하고 외부 공개를 막는다",
+        "label": "데이터를 저장하고 외부 공개를 막는다",
         "preview": "남부 회랑 데이터 1건과 독도 인증값 1건을 얻지만 진실 점수는 3 내려간다. [잠실 상층 +3]",
         "conditions": [],
         "effects": [

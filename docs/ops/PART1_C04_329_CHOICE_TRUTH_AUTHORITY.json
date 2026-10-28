@@ -17,7 +17,7 @@
     "qa:part1:choice-resource-repeat-safety",
     "qa:part1:c04-choice-truth-authority"
   ],
-  "source_semantic_projection_sha256": "1e98e40d4a3e0fdb581840cfd505e1cd961406f4a0fb9538ba8675d53feed43c",
+  "source_semantic_projection_sha256": "7100862e4b5d727abf22202caaef47434afde7e790c473e825a3a75502f4adc9",
   "p2_p4_runtime_fingerprint_sha256": "0a92f6c6572f5c7cda9f306a514ea105bb911708fc215ff7efe1fc201e293061",
   "review_status_counts": {
     "candidate027-current-add": 8,
@@ -39,7 +39,7 @@
     {
       "row_key": "CH01::EV_CH01_APPROACH::ch01_approach_force",
       "review_status": "historical-evidence-unchanged",
-      "evidence_sha256": "4b2401dfc2a925291748766495d7787d960d71814436ed11ef3b29056a4dec0c"
+      "evidence_sha256": "fa5b3226065ab2e598985259ba7910f12003c299b048b3d6f42fa654dcbb6019"
     },
     {
       "row_key": "CH01::EV_CH01_LOBBY_SEARCH::ch01_lobby_archive",
@@ -54,7 +54,7 @@
     {
       "row_key": "CH01::EV_CH01_ARCHIVE_DECISION::ch01_archive_open",
       "review_status": "historical-evidence-unchanged",
-      "evidence_sha256": "54512a97090c085b7de3e6d3edb92ec63d967a226325df1436a9097822e5354c"
+      "evidence_sha256": "10899dcd66482bf585f0c65558f956f1891291b513a0ed99f96a8ef018983d73"
     },
     {
       "row_key": "CH01::EV_CH01_ARCHIVE_DECISION::ch01_archive_skip",
@@ -469,7 +469,7 @@
     {
       "row_key": "CH02::EV_CH02_PIER_BARGAIN::ch02_pier_boat",
       "review_status": "historical-evidence-unchanged",
-      "evidence_sha256": "a686b6c7d4fea153cc832fb4ad0aeb3d43a3ae8399580ae88f031724509c2a29"
+      "evidence_sha256": "cf941cb712bd67d6e86b2b7ba890466005f6d0acde65e022c170fb140821de81"
     },
     {
       "row_key": "CH02::EV_CH02_PIER_BARGAIN::ch02_pier_land",
@@ -1154,12 +1154,12 @@
     {
       "row_key": "CH04::EV_CH04_SECURITY_BADGES::ch04_badge_original",
       "review_status": "historical-evidence-unchanged",
-      "evidence_sha256": "6fd0b0a9fd6848e2757e77ccc10ec61b2bb28077449b7feae1ca16ab0bcd0652"
+      "evidence_sha256": "d58ca3ba1c53210939c72fbb767ce5637eb21c25e229319c9f79b520c41eed4a"
     },
     {
       "row_key": "CH04::EV_CH04_SECURITY_BADGES::ch04_badge_forge",
       "review_status": "current-three-reviewer-majority",
-      "evidence_sha256": "26901224d680352e35a943c2eb02da2a8c9af08fe1d51e53188332aee923df2d"
+      "evidence_sha256": "be82743291a16a07bfba7d874fce5cbbc62c173ebb22d34f3c5e0ec17c8a0933"
     },
     {
       "row_key": "CH04::EV_CH04_LINE_DECISION::ch04_line_on",
@@ -1189,7 +1189,7 @@
     {
       "row_key": "CH04::EV_CH04_EXTRACTION::ch04_finish",
       "review_status": "historical-evidence-unchanged",
-      "evidence_sha256": "5beebd8a8e6f62942faa4d6a4b767eb85cbd13f9804226a6ed7b29652dc412b6"
+      "evidence_sha256": "d2ffeb0cdaa0abe237b55a70751559e5b60933a01dc545d686d6a5ffad0d3a41"
     },
     {
       "row_key": "CH04::EV_CH04_RAIL_JAM::ch04_rail_continue",
@@ -1454,7 +1454,7 @@
     {
       "row_key": "CH05::EV_CH05_DATA_ACCESS::ch05_data_record",
       "review_status": "current-three-reviewer-majority",
-      "evidence_sha256": "c09d9d81ced6fef7598e938674486e7ff2001ee26c56e70677b1d7a533a54890"
+      "evidence_sha256": "401fde6a9982b602b03de612585de1b5c9a742e9a2814308633a737a8d469eda"
     },
     {
       "row_key": "CH05::EV_CH05_DATA_ACCESS::ch05_data_limited",
@@ -1722,5 +1722,5 @@
       "evidence_sha256": "a489d2f8b9aa0b70fba380c546b0906a09b68f401aced619dd01fc6ce547baff"
     }
   ],
-  "rows_projection_sha256": "8f0784caecd1cb4809c871f201472cbfbcf883772771964eb4d1fd80764c68ed"
+  "rows_projection_sha256": "e1ef4df9111fdad1b27ee85c9563bf1c32c982ea7a73cb0b16b66d9a137a3a0e"
 }
