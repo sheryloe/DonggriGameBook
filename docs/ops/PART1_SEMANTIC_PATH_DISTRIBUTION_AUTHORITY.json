@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-10-28T12:00:17.647Z",
+  "frozen_at_utc": "2026-10-28T14:02:00.788Z",
   "approval": "APR-DGB-REM-002",
   "status": "decision-h6-frozen",
   "source_files": [
@@ -16,8 +16,8 @@
     },
     {
       "relative": "private/content/data/chapters/ch03.json",
-      "bytes": 258092,
-      "sha256": "ba2cb3f2c4e15291dcb95e7d7c56720e5b986bb13e6199b81a3ef51d32225198"
+      "bytes": 258098,
+      "sha256": "b890456afe270d9bd225ea8477d9a417c20e695462d911130d79696d5c27cea1"
     },
     {
       "relative": "private/content/data/chapters/ch04.json",
@@ -26,8 +26,8 @@
     },
     {
       "relative": "private/content/data/chapters/ch05.json",
-      "bytes": 283300,
-      "sha256": "ad0b8154b158580ac41c8fd88eedb8f0d54b780aebb5a0187245854eee4effa0"
+      "bytes": 283322,
+      "sha256": "2682d0e15121251235ab35fba81650ee5e9316e2353ae8a500cf9c1d0b39c2e1"
     },
     {
       "relative": "apps/part1/src/engine/eventRunner.ts",
@@ -65,7 +65,7 @@
       "sha256": "930f5df03bf42093da7b6add7317d420bd5645116f0ac629d89cacffb1066326"
     }
   ],
-  "source_fingerprint_sha256": "b35d34ff91ab06e34132faf49a354fe198a7a212cdd3b225dfb2e4c168a13406",
+  "source_fingerprint_sha256": "11c12053349527abd92bd004da404cfe302dbe6c71dd44b1107307ea4ff9866a",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -301,7 +301,7 @@
     "covers_10000": true
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v41 source refresh after the 2026-10-28 r178 text lane: three fight choices (ch01_boss_fight, ch01_lockdown_archive, ch03_skip_basement) gained a risk_label warning in the pinned chapter JSON, text only; no effect, condition, route, flag, quest or ending rule changed. Endings stay [24,64,48,96,280].",
-  "supersedes_authority_sha256": "6b15b777533271c2119eb9c4bfba70a05ce6f9dc223f7799fdbf673720b0e575",
-  "authority_sha256": "4b6ed1ec7a99b2870a408f4d60e322c7a4207888d5e1be22c703d345801c314e"
+  "refresh_reason": "P1 v42 source refresh after the 2026-10-28 r180 text lane: four dialogue-block emphasis lines (CH03 EV_CH03_ENTRY_ryu_reply, CH05 EV_CH05_EXTRACTION han_reaction, kim_reaction, kim_close) that repeated the dialogue above them were rewritten as concrete observations in the pinned chapter JSON; emphasis is shown as text only and is not part of any voiced line; no effect, condition, route, flag, quest or ending rule changed. Endings stay [24,64,48,96,280].",
+  "supersedes_authority_sha256": "4b6ed1ec7a99b2870a408f4d60e322c7a4207888d5e1be22c703d345801c314e",
+  "authority_sha256": "5a94effccbfe0fa32aa68b726e95fa55576f69ac4817919243555342e7069dd2"
 }
