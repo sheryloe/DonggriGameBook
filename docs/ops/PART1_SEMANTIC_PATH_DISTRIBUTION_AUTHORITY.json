@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-10-28T14:02:00.788Z",
+  "frozen_at_utc": "2026-10-28T14:28:52.475Z",
   "approval": "APR-DGB-REM-002",
   "status": "decision-h6-frozen",
   "source_files": [
@@ -56,8 +56,8 @@
     },
     {
       "relative": "apps/part1/src/utils/survival.ts",
-      "bytes": 16132,
-      "sha256": "4cb6598ee7d927598859591edb879c04f5654ab29078547388310fc4d80c90ae"
+      "bytes": 16476,
+      "sha256": "3559ec7e3f782f90e5f4901d8d0ec0ebb5728ab368d5ba2f843cb7e8aae8d958"
     },
     {
       "relative": "apps/part1/src/store/gameStore.ts",
@@ -65,7 +65,7 @@
       "sha256": "930f5df03bf42093da7b6add7317d420bd5645116f0ac629d89cacffb1066326"
     }
   ],
-  "source_fingerprint_sha256": "11c12053349527abd92bd004da404cfe302dbe6c71dd44b1107307ea4ff9866a",
+  "source_fingerprint_sha256": "5d9d1cfda80fd70e337302c23a2ae0e6c2b2f4ad70b7f5d651c1648aca6cf5c1",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -301,7 +301,7 @@
     "covers_10000": true
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v42 source refresh after the 2026-10-28 r180 text lane: four dialogue-block emphasis lines (CH03 EV_CH03_ENTRY_ryu_reply, CH05 EV_CH05_EXTRACTION han_reaction, kim_reaction, kim_close) that repeated the dialogue above them were rewritten as concrete observations in the pinned chapter JSON; emphasis is shown as text only and is not part of any voiced line; no effect, condition, route, flag, quest or ending rule changed. Endings stay [24,64,48,96,280].",
-  "supersedes_authority_sha256": "4b6ed1ec7a99b2870a408f4d60e322c7a4207888d5e1be22c703d345801c314e",
-  "authority_sha256": "5a94effccbfe0fa32aa68b726e95fa55576f69ac4817919243555342e7069dd2"
+  "refresh_reason": "P1 v43 source refresh after the 2026-10-28 r181 rules lane: the CH03 rescue deadline (survival.ts) goes from 17 to 33 hours after chapter entry and the CH04 vendor deadline from 15 to 19; the CH05 relay stays 14. Deadline values only: no condition, route, ending or choice rule changed, and the five-ending dispatch passed 5/5 on the new values. Endings stay [24,64,48,96,280].",
+  "supersedes_authority_sha256": "5a94effccbfe0fa32aa68b726e95fa55576f69ac4817919243555342e7069dd2",
+  "authority_sha256": "05ba28ef06aec5579ff3e66accb3e186c50d2b719831cbbc324cffc8806e0f96"
 }

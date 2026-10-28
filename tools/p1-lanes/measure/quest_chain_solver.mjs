@@ -10,8 +10,8 @@ export const QUESTS = [
   ["qt_ch01_writer", "CH01", "EV_CH01_WRITER_RESCUE", 24],
   ["qt_ch02_scan", "CH02", "EV_CH02_TIDE_SCAN", 18],
   ["qt_ch02_sluice", "CH02", "EV_CH02_SLUICE_DIAGNOSTIC", 31],
-  ["qt_ch03_rescue", "CH03", "EV_CH03_RESCUE_DETOUR", 17],
-  ["qt_ch04_vendor", "CH04", "EV_CH04_VENDOR_BARTER", 15],
+  ["qt_ch03_rescue", "CH03", "EV_CH03_RESCUE_DETOUR", 33],
+  ["qt_ch04_vendor", "CH04", "EV_CH04_VENDOR_BARTER", 19],
   ["qt_ch05_relay", "CH05", "EV_CH05_ARC_RELAY", 14],
 ];
 const VITAL = new Set(["injury", "infection", "stamina", "mental", "noise", "contamination", "battery_charge", "filter_integrity", "heat", "carry_weight", "level", "exp", "stagger", "temporary_resistance", "maxInjury", "maxInfection", "maxStamina", "maxMental"]);

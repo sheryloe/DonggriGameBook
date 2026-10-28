@@ -50,6 +50,7 @@ export interface EndingVerdict {
 export const TIME_BLOCKS: TimeBlock[] = ["새벽", "오전", "오후", "밤"];
 
 // 2026-09-17 USER-20260917-P1-APPROVE-ALL-001: CH01 writer deadline 18h → 24h (gamer review item 44).
+// 2026-10-28 USER-20261028-P1-R181-CHAT-APPROVED (rescore r178 row 44, design lane-row44 candidate C): CH03 rescue 17h → 33h, CH04 vendor 15h → 19h; CH05 relay stays 14h (the dispatch's Ara-first plan resolves the relay at hour 21 and must keep failing: a designed loss). Nine natural runs of the old values lost 17 deadlines in six runs.
 export const PART1_DEADLINES: SurvivalDeadline[] = [
   {
     questId: "qt_ch01_writer",
@@ -107,7 +108,7 @@ export const PART1_DEADLINES: SurvivalDeadline[] = [
     label: "유리정원 구조 대기",
     chapterId: "CH03",
     completionEventId: "EV_CH03_RESCUE_DETOUR",
-    hoursAfterChapterEntry: 17,
+    hoursAfterChapterEntry: 33,
     failFlag: "deadline_ch03_rescue_missed",
     failText: "유리정원 구조 대상이 다른 층으로 끌려갔다.",
     consequence: {
@@ -124,7 +125,7 @@ export const PART1_DEADLINES: SurvivalDeadline[] = [
     label: "분류센터 거래선",
     chapterId: "CH04",
     completionEventId: "EV_CH04_VENDOR_BARTER",
-    hoursAfterChapterEntry: 15,
+    hoursAfterChapterEntry: 19,
     failFlag: "deadline_ch04_vendor_missed",
     failText: "분류센터 거래자가 물자를 싣고 사라졌다.",
     consequence: {

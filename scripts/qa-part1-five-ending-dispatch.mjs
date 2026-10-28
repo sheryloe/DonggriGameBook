@@ -94,7 +94,7 @@ plans.P1_END_CONTROLLED_PASSAGE.choices.EV_CH04_LINE_DECISION = "ch04_line_on";
 plans.P1_END_CONTROLLED_PASSAGE.choices.EV_CH05_COOLING_BREAK = "ch05_cooling_mark";
 
 // Reach the writer before 18 hours; defer the optional bridge wind survey to
-// rescue people before 17 hours. Ara-first relay losses remain real failures.
+// rescue people before 33 hours. Ara-first relay losses remain real failures.
 // This is a synthetic DEV test with the existing forced-battle resolution.
 const sharedRouteChoices = {
   EV_CH01_LOBBY_SEARCH: "ch01_lobby_corridor",
@@ -134,8 +134,8 @@ const deadlineExpectations = [
   { quest: "qt_ch02_sluice", chapter: "CH02", event: "EV_CH02_SLUICE_DIAGNOSTIC", hours: 31 },
   // 2026-09-15: with the garden boss gate honoured every plan takes JS-02→JS-05→JS-06 and reaches the skybridge inside
   // the 17h window, so the rescue resolves for all five endings; 잿빛 탈출 still comes from strain>=7 ∧ companion lost.
-  { quest: "qt_ch03_rescue", chapter: "CH03", event: "EV_CH03_RESCUE_DETOUR", hours: 17 },
-  { quest: "qt_ch04_vendor", chapter: "CH04", event: "EV_CH04_VENDOR_BARTER", hours: 15 },
+  { quest: "qt_ch03_rescue", chapter: "CH03", event: "EV_CH03_RESCUE_DETOUR", hours: 33 },
+  { quest: "qt_ch04_vendor", chapter: "CH04", event: "EV_CH04_VENDOR_BARTER", hours: 19 },
   { quest: "qt_ch05_relay", chapter: "CH05", event: "EV_CH05_ARC_RELAY", hours: 15, expired: true, absentFlags: ["ch05_relay_locked", "ch05_relay_bypass"] }
 ];
 

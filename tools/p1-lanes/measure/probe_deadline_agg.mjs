@@ -8,8 +8,8 @@ const Q = [
   { id: "qt_ch01_writer", label: "CH01 편집실 잔류자", ch: "CH01", ev: "EV_CH01_WRITER_RESCUE", node: "YD-04", entry: "EV_CH01_LOBBY_SEARCH", h: 24 },
   { id: "qt_ch02_scan", label: "CH02 조류 기록", ch: "CH02", ev: "EV_CH02_TIDE_SCAN", node: "NR-02", entry: "EV_CH02_MARKET_SWEEP", h: 18 },
   { id: "qt_ch02_sluice", label: "CH02 배수문 진단", ch: "CH02", ev: "EV_CH02_SLUICE_DIAGNOSTIC", node: "NR-06", entry: "EV_CH02_PIER_BARGAIN", h: 31 },
-  { id: "qt_ch03_rescue", label: "CH03 유리정원 구조", ch: "CH03", ev: "EV_CH03_RESCUE_DETOUR", node: "JS-07", entry: "EV_CH03_SKYBRIDGE", h: 17 },
-  { id: "qt_ch04_vendor", label: "CH04 분류센터 거래선", ch: "CH04", ev: "EV_CH04_VENDOR_BARTER", node: "MJ-03", entry: "EV_CH04_LOBBY_MEET", h: 15 },
+  { id: "qt_ch03_rescue", label: "CH03 유리정원 구조", ch: "CH03", ev: "EV_CH03_RESCUE_DETOUR", node: "JS-07", entry: "EV_CH03_SKYBRIDGE", h: 33 },
+  { id: "qt_ch04_vendor", label: "CH04 분류센터 거래선", ch: "CH04", ev: "EV_CH04_VENDOR_BARTER", node: "MJ-03", entry: "EV_CH04_LOBBY_MEET", h: 19 },
   { id: "qt_ch05_relay", label: "CH05 아크-P 중계", ch: "CH05", ev: "EV_CH05_ARC_RELAY", node: "PG-05", entry: "EV_CH05_KIM_ARA", h: 14 },
 ];
 const CHS = ["CH01", "CH02", "CH03", "CH04", "CH05"];
