@@ -10,32 +10,32 @@
       {
         "chapter_id": "CH01",
         "relative": "private/content/data/chapters/ch01.json",
-        "bytes": 299782,
-        "sha256": "52b0f959c2f70e3c498051a66ecb0a6ef37355d6c4df61828dafae9be3fa9476"
+        "bytes": 299904,
+        "sha256": "bbb2b6dbdd9a44c16c9093ba8b617406b2c405c28481ea7bbbe637d73434967d"
       },
       {
         "chapter_id": "CH02",
         "relative": "private/content/data/chapters/ch02.json",
-        "bytes": 271605,
-        "sha256": "fccc21ece926a06c0efcd51b6bdb582ce1d16b06a143a91f34223bb2c66c066a"
+        "bytes": 271718,
+        "sha256": "a176f98e76e7454a1239812d5decac20b32e7a9ab4e0e74892b0d6f3db807dc8"
       },
       {
         "chapter_id": "CH03",
         "relative": "private/content/data/chapters/ch03.json",
-        "bytes": 257493,
-        "sha256": "0bdfebb78a64af10282f20b57b65a4841db26c516e7b95d8b3d3b436d48b83d8"
+        "bytes": 257580,
+        "sha256": "278b6042c05791cf6eec35b7673e6161b0919854157a992c87501eafb3d25ac3"
       },
       {
         "chapter_id": "CH04",
         "relative": "private/content/data/chapters/ch04.json",
-        "bytes": 248963,
-        "sha256": "16637b6f45d9030d538c1876a155e5e5316e312dd4aec13f9e28e91e6331c814"
+        "bytes": 249008,
+        "sha256": "7c04a5988b25f05fe0a16d4824d6da1766f98b6b8aad95ecebebba027fe98a47"
       },
       {
         "chapter_id": "CH05",
         "relative": "private/content/data/chapters/ch05.json",
-        "bytes": 282901,
-        "sha256": "2a66151e7e3f8f0c22a1796ce6838407cdc538fa76bf7723f9b22c1c55c31f64"
+        "bytes": 282943,
+        "sha256": "16136dca163a68603d2394d5513520eb31810a1e42ed7fee4e276d08448be070"
       }
     ],
     "current_semantic_projection_sha256": "1e98e40d4a3e0fdb581840cfd505e1cd961406f4a0fb9538ba8675d53feed43c",
