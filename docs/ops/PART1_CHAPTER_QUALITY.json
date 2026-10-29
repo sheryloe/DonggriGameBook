@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.part1_chapter_quality.v1",
-  "generated_at": "2026-10-21T13:43:07.280Z",
+  "generated_at": "2026-10-29T07:19:13.543Z",
   "method": "agent playthrough on 2026-08-08 plus static measurement; each lens is 10 points, 50 per chapter",
   "lenses": {
     "prose": "제목 메아리와 3회를 넘는 문장 반복",
@@ -87,8 +87,8 @@
         "voice": 4,
         "agency": 7.7,
         "art": 10,
-        "density": 8.2,
-        "total": 39.4
+        "density": 8.1,
+        "total": 39.3
       }
     },
     {

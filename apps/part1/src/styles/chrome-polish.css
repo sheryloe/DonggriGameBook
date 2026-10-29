@@ -82,11 +82,15 @@
     text-align: left;
     line-height: 22px;
   }
-  /* r149 (row 30): 「추가 탐색 2/2」 is a short chip like 「치료 가능」 and keeps its whole text; the deadline chip below gives up the width. */
-  .hud-container .hud-actions > .status-chip[data-hud-field-actions] { flex: 0 0 auto; width: max-content; min-width: 0; overflow: visible; }
+  /* r149 (row 30), r185: the 「할 수 있는 일」 chip (탐색 2/2 · 휴식 · 치료) keeps its whole text; the deadline chip below gives up the width. */
+  .hud-container .hud-actions > .status-chip[data-hud-actions] { flex: 0 0 auto; width: max-content; min-width: 0; overflow: visible; }
   /* The deadline chip gives up width first but keeps 「기한 N시간 남음」 readable. */
   .hud-container .hud-actions > .status-chip[data-hud-deadline],
   .hud-container .hud-actions > .status-chip.flicker-anim { flex-shrink: 4; min-width: 8.5em; }
+  /* r185 (row 45): when the row cannot give the whole line (1101–1199 with the longest label, 「편집실 잔류자 구조 신호」 219px) the chip breaks into two lines
+     instead of ending in an ellipsis; at 1200+ the line fits in one. The bar stays 80px (two lines are 40px high). */
+  .hud-container .hud-actions > .status-chip[data-hud-deadline],
+  .hud-container .hud-actions > .status-chip.flicker-anim { white-space: normal; text-overflow: clip; line-height: 17px; padding-block: 4px; }
 }
 
 /* r154 (rescore r153, 2026-10-27): with the deadline chip, 「추가 탐색 N/M」 and 「치료 가능」 the button row needs 615px at 1280
@@ -107,12 +111,55 @@
   .hud-container > .hud-actions:has(> .status-chip:nth-child(2)) { gap: 6px !important; margin-right: 8px !important; }
   .hud-container > .hud-actions:has(> .status-chip:nth-child(2)) > .hud-btn { min-width: 72px; padding-inline: 14px !important; }
 }
-@media (min-width: 1101px) and (max-width: 1199px) {
-  .hud-container > .hud-actions:has(> .status-chip:nth-child(3)) > .status-chip[data-hud-field-actions],
-  .hud-container > .hud-actions:has(> .status-chip:nth-child(3)) > .status-chip[title="휴식 가능"] { display: none; }
+
+/* r185 (plan step 5, rows 45 / 51 / 57): the HUD shows six kinds — 부상·기력 (one body card), 소음, 감염 위험·오염 (the 오염 gauge lies on the card's bottom edge),
+   시간, 기한, 할 수 있는 일 (탐색 N/M · 휴식 · 치료 in one chip). 기력 is the body card's second line; the gauge adds no width and no height. */
+.hud-container .hud-stat-card .hud-stat-sub { display: block; margin-top: 3px; color: var(--text-muted); font-family: var(--body-font); font-size: 0.75rem; font-weight: 700; line-height: 1.15; text-align: left; white-space: nowrap; }
+.hud-container .hud-stat-card .hud-stat-sub[data-hud-stamina="low"], .hud-container .hud-stat-card .hud-stat-sub[data-hud-stamina="exhausted"] { color: var(--primary-color); }
+.hud-container .hud-stat-card:has(.hud-stat-sub) { gap: 0; }
+.hud-container .hud-mini-stats > button.hud-mini-card { position: relative; }
+.hud-container .hud-gauge { position: absolute; left: 6px; right: 6px; bottom: 3px; height: 3px; background: rgba(255, 255, 255, 0.12); overflow: hidden; pointer-events: none; }
+.hud-container .hud-gauge-fill { display: block; height: 100%; }
+/* Row 57: on phones no HUD text is under 12px (labels were 9.3–9.6px, chips 11.5px, 설정·오디오 11.8px). */
+@media (max-width: 640px) {
+  .part1-app .hud-container .hud-stat-card .hud-stat-label, .part1-app .hud-container .hud-mini-label { font-size: 0.75rem; letter-spacing: 0; }
+  .part1-app .hud-container .hud-mini-value.hud-time-value { font-size: 0.75rem; }
+  .part1-app .hud-container .hud-mini-stats > button.hud-mini-card .hud-mini-sub, .part1-app .hud-container .hud-stat-card .hud-stat-sub { font-size: 0.75rem; }
+  .part1-app .hud-container .hud-actions .status-chip { font-size: 0.75rem; }
+  .part1-app .audio-mixer-toggle { font-size: 0.75rem; }
 }
-@media (min-width: 1200px) and (max-width: 1279px) {
-  .hud-container > .hud-actions:has(> .status-chip:nth-child(4)) > .status-chip[data-hud-field-actions] { display: none; }
+/* Row 57, the rest of the phone map and 「내 정보」 window: the small lines (move costs, reach state, deadline rows, the atmosphere strip, quest and ledger labels) were 9.9–11.8px; 12px now. */
+@media (max-width: 560px) {
+  .part1-app .map-cost-chip, .part1-app .map-node-reach-state, .part1-app .map-node-reach-way,
+  .part1-app .map-deadline-row-meta, .part1-app .map-deadline-row-meta strong, .part1-app .map-deadline-row-route,
+  .part1-app .map-mobile-next-summary .eyebrow, .part1-app .map-info .eyebrow, .part1-app .part1-atmosphere-readout span, .part1-app .part1-atmosphere-readout strong,
+  .part1-app .quest-tag, .part1-app .quest-status, .part1-app .quest-journal__header .eyebrow, .part1-app .quest-journal__truth b, .part1-app .quest-journal__truth span,
+  .part1-app .relationship-ledger .eyebrow, .part1-app .relationship-ledger .panel-label, .part1-app .relationship-ledger article span,
+  .part1-app .last-choice-receipt > header .eyebrow { font-size: 0.75rem !important; }
+}
+
+/* r185 (row 59): 「내 정보」 first screen = the rules, the warning and the six numbers that move with every choice (two per row on phones); the clock/rest/ending-axis rows,
+   the quest list, the relationship ledger and the last four log lines sit in closed folds (one summary line each, 44px to tap). */
+.modal-content .stats-core-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.modal-content .stats-core-grid .stat-detail-item { flex-direction: column; align-items: flex-start !important; justify-content: flex-start !important; gap: 2px; padding: 8px 12px !important; }
+.modal-content .stats-core-grid .stat-detail-item .stat-label { font-size: 0.75rem !important; opacity: 0.85 !important; }
+.modal-content .stats-core-grid .stat-detail-item .stat-value { font-size: 1.05rem !important; }
+.stats-fold { margin-top: 8px; border: 1px solid rgba(156, 207, 214, 0.18); background: rgba(255, 255, 255, 0.02); }
+.stats-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 6px 12px; cursor: pointer; list-style: none; font-size: 0.8125rem; line-height: 1.3; }
+.stats-fold > summary::-webkit-details-marker { display: none; }
+.stats-fold > summary::after { content: "+"; flex: 0 0 auto; color: var(--accent-color); font-weight: 900; font-size: 1rem; }
+.stats-fold[open] > summary::after { content: "2"; }
+.stats-fold > summary > strong { color: var(--text-main); flex: 0 0 auto; }
+.stats-fold > summary > span { flex: 1 1 auto; min-width: 0; color: var(--text-muted); font-size: 0.75rem; text-align: right; }
+.stats-fold > summary:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -2px; }
+.stats-fold-body { padding: 0 10px 10px; }
+.stats-fold-body > section:first-child { margin-top: 0 !important; }
+@media (max-width: 560px) {
+  /* On a phone the window uses 94% of the height, with 16px padding and a 1.4 line height in the two rule blocks, so the first screen reaches the last fold's summary. */
+  .modal-content[aria-labelledby="stats-title"] { max-height: 94dvh !important; padding: 16px; }
+  .modal-content[aria-labelledby="stats-title"] .modal-header { margin-bottom: 12px; }
+  .modal-content[aria-labelledby="stats-title"] > div[style*="dashed"] { padding: 10px 12px !important; line-height: 1.4 !important; }
+  .stats-fold { margin-top: 6px; }
 }
 
 /* ---- 4. failed images (r124 review defect 10) ----

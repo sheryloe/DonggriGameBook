@@ -200,7 +200,7 @@
     text-align: left;
     cursor: pointer;
   }
-  .map-mobile-next-summary .eyebrow { display: block; margin: 0; font-size: 0.7rem; }
+  .map-mobile-next-summary .eyebrow { display: block; margin: 0; font-size: 0.75rem; }
   /* r163 (rescore r159 defect): 「현재 위치에 남은 사건 · 「현재 위치 열기」」 was cut at 242 of 260px in the bar's first line; it wraps to a second line instead. */
   .map-mobile-next-summary strong { display: block; font-size: 0.86rem; line-height: 1.3; overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; word-break: keep-all; }
   .map-mobile-next-summary small { display: -webkit-box; color: var(--text-muted); font-size: 0.75rem; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: normal; -webkit-line-clamp: 3; -webkit-box-orient: vertical; word-break: keep-all; }

@@ -6533,7 +6533,15 @@ summary:focus-visible,
 /* The 「인물 장면」 outcome's own scene sentence leads its body lines. */
 .scene-block.outcome-scene-lead p { color: var(--text-main); font-size: 1.04em; line-height: 1.75; }
 
-/* r162 (rescore r159 row 98): 설정·오디오 are reachable on the title and the resume gate; while the cinematic prologue plays (data-prologue-state is not 「ready」) the early shell is not shown. */
-.part1-app:has([data-prologue-state]:not([data-prologue-state="ready"])) .audio-mixer-shell--early { display: none; }
+/* r162 (rescore r159 row 98): 설정·오디오 are reachable on the title and the resume gate.
+   r185 (rescore r181 row 98, user decision 2026-10-29: 「재생 중에도 보이게」 replaces r162's 「재생 중엔 숨긴다」): while the cinematic prologue plays, waits at the mission card or exits
+   (data-prologue-state is not 「ready」) the same early shell stays, as two small toggles in the bottom corner, 6px from the edge, below the sequence's time line and hint (the shell is the
+   regular one's twin in App.tsx; the cinematic-prologue audit still pins the regular shell to !isCinematicPrologue). The settings panel opens above them only when asked for. */
+.part1-app:has([data-prologue-state]:not([data-prologue-state="ready"])) .audio-mixer-shell--early { bottom: calc(6px + env(safe-area-inset-bottom, 0px)); width: auto; opacity: 0.88; }
+.part1-app:has([data-prologue-state]:not([data-prologue-state="ready"])) .audio-mixer-shell--early:has(.audio-mixer-panel) { width: min(292px, calc(100vw - 24px)); opacity: 1; }
+/* On a phone the mission card fills the screen to its bottom edge (「기록 다시 재생」 reached the corner at 667px tall); the card leaves the top right free, so the toggles move there. */
+@media (max-width: 640px) {
+  .part1-app:has([data-prologue-state="mission"], [data-prologue-state="exiting"]) .audio-mixer-shell--early { top: calc(12px + env(safe-area-inset-top, 0px)) !important; bottom: auto !important; }
+}
 /* r164 (rescore r163 defect 1): on the title and the gate the toggles were 45x40 / 57x40 at 1280 (a desktop rule sets min-height 40px); every touch target is 44px. */
 .audio-mixer-shell--early .audio-mixer-toggle { min-height: 44px !important; min-width: 48px; }

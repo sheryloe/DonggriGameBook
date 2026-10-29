@@ -5,6 +5,25 @@ import { RelationshipLedger } from "./RelationshipLedger";
 import { ROUTE_AXIS_LABELS, routeValueLabel } from "../utils/koreanLabels";
 import { SAFEHOUSE_REST_BUDGET_MAX } from "../utils/safehouseRest";
 
+type StatRow = { label: string; value: string; color: string };
+
+function renderRow({ label, value, color }: StatRow) {
+  return (
+    <div key={label} className="stat-detail-item tactical-frame" style={{ background: "rgba(255,255,255,0.02)", padding: "14px", border: "none", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <span className="stat-label" style={{ fontFamily: "var(--mono-family)", fontSize: "0.75rem", opacity: 0.7 }}>{label}</span>
+      <span className="stat-value" style={{ fontFamily: "var(--heading-font)", fontSize: "1.1rem", fontWeight: 900, color }}>{value}</span>
+    </div>
+  );
+}
+
+// r185 (row 59): a closed fold for the blocks below the rules and the core numbers; the summary line says what is inside, one tap opens it.
+const StatsFold: React.FC<{ title: string; hint: string; children: React.ReactNode }> = ({ title, hint, children }) => (
+  <details className="stats-fold">
+    <summary><strong>{title}</strong><span>{hint}</span></summary>
+    <div className="stats-fold-body">{children}</div>
+  </details>
+);
+
 export const StatsModal: React.FC = () => {
   const { stats, day, timeBlock, elapsedHours, failedQuestIds, restCount, survivalLog, isStatsOpen, toggleStats, currentChapterId, safehouseRestBudgets } = useGameStore();
   const dialogRef = React.useRef<HTMLElement | null>(null);
@@ -35,6 +54,10 @@ export const StatsModal: React.FC = () => {
     { label: "휴식 횟수", value: `${restCount}회 · 이 장 남은 휴식 ${chapterRestsLeft}/${SAFEHOUSE_REST_BUDGET_MAX}`, color: chapterRestsLeft <= 0 ? "var(--primary-color)" : "var(--text-main)" },
     { label: "기한 실패", value: `${failedQuestIds.length}건`, color: failedQuestIds.length > 0 ? "var(--primary-color)" : "var(--accent-color)" },
   ];
+  // r185 (row 59): the window's first screen holds the rules and the six numbers that move with every choice; the clock, rest budget, failed deadlines and
+  // the ending axes sit in a fold under them (the rows are the same, just two groups).
+  const coreRows = rows.slice(0, 6);
+  const progressRows = rows.slice(6);
   // WI-159: the ending is read from these four axes; show where they stand right now.
   const routeRows = ["route.truth", "route.control", "route.compassion", "route.underworld"]
     .filter((key) => stats[key] != null && stats[key] !== "")
@@ -48,7 +71,8 @@ export const StatsModal: React.FC = () => {
     }
 
     if (event.key !== "Tab") return;
-    const focusable = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])") ?? []).filter((element) => !element.hasAttribute("disabled"));
+    // r185: the closed folds' inner buttons are not focusable, and each fold's summary is.
+    const focusable = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>("button, summary, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])") ?? []).filter((element) => !element.hasAttribute("disabled") && element.getClientRects().length > 0);
     if (focusable.length === 0) return;
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
@@ -94,24 +118,29 @@ export const StatsModal: React.FC = () => {
           휴식으로 수치를 회복할 수 있지만 기한을 놓치거나 사람들이 먼저 떠나게 할 수 있습니다.
         </div>
 
-        <div className="stats-detail-grid" style={{ gap: "8px", marginTop: "12px" }}>
-          {[...rows, ...routeRows].map(({ label, value, color }) => (
-            <div key={label} className="stat-detail-item tactical-frame" style={{ background: "rgba(255,255,255,0.02)", padding: "14px", border: "none", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span className="stat-label" style={{ fontFamily: "var(--mono-family)", fontSize: "0.75rem", opacity: 0.7 }}>{label}</span>
-              <span className="stat-value" style={{ fontFamily: "var(--heading-font)", fontSize: "1.1rem", fontWeight: 900, color }}>{value}</span>
-            </div>
-          ))}
+        <div className="stats-detail-grid stats-core-grid" style={{ gap: "8px", marginTop: "12px" }}>
+          {coreRows.map(renderRow)}
         </div>
 
-        <QuestJournal />
-        <RelationshipLedger />
+        <StatsFold title="진행 기록" hint="시간 · 휴식 · 기한 실패 · 결말 축">
+          <div className="stats-detail-grid" style={{ gap: "8px" }}>
+            {[...progressRows, ...routeRows].map(renderRow)}
+          </div>
+        </StatsFold>
 
-        <div style={{ marginTop: "14px", fontSize: "0.78rem", lineHeight: 1.6, color: "var(--text-muted)" }}>
-          <strong style={{ color: "var(--text-main)" }}>최근 기록</strong>
-          <ul style={{ margin: "8px 0 0", paddingLeft: "18px" }}>
+        <StatsFold title="작전 의뢰" hint="의뢰 상태와 기한">
+        <QuestJournal />
+        </StatsFold>
+
+        <StatsFold title="관계망 · 인계 기록" hint="사람들과의 관계">
+        <RelationshipLedger />
+        </StatsFold>
+
+        <StatsFold title="최근 기록" hint="마지막 4건">
+          <ul style={{ margin: "0", paddingLeft: "18px", fontSize: "0.78rem", lineHeight: 1.6, color: "var(--text-muted)" }}>
             {survivalLog.filter((entry) => !/\(\+0시간\)$/u.test(entry)).slice(-4).map((entry, index) => <li key={`${entry}-${index}`}>{entry}</li>)}
           </ul>
-        </div>
+        </StatsFold>
       </section>
     </div>
   );

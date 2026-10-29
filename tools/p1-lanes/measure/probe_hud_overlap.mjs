@@ -2,7 +2,7 @@
 // boxes overlap, the HUD bar height and the text each chip shows (ellipsis check: scrollWidth > clientWidth).
 //   node probe_hud_overlap.mjs <base_url> <save.json> <width> [<width> ...]
 //   P1_HUD_HIDE_SUB=1 hides the small 오염 line in the infection card (baseline bar height without it).
-//   P1_HUD_EXTRA_REST=1 adds a 「휴식 가능」 chip (the fourth chip: deadline, 추가 탐색, 휴식 가능, 치료 가능) to see the crowded case.
+//   P1_HUD_EXTRA_REST=1 fills the action chip with all three parts (the crowded case); =2 / =3 add extra synthetic chips (see below).
 import { chromium } from "file:///G:/Donggri_DevDrive/repos/DonggrolGameBook/node_modules/playwright/index.mjs";
 import fs from "node:fs";
 const [base, savePath, ...widths] = process.argv.slice(2);
@@ -16,15 +16,20 @@ for (const w of (widths.length ? widths : ["1280"]).map(Number)) {
   await page.goto(base, { waitUntil: "networkidle" });
   await page.getByRole("button", { name: /작전 계속/ }).first().click(); await sleep(2500);
   await page.evaluate(() => window.__part1Store?.getState?.().setScreen?.("CHAPTER_MAP")); await sleep(2500);
-  if (process.env.P1_HUD_EXTRA_REST) await page.evaluate(() => {
+  // r185: 탐색·휴식·치료 are one chip now. P1_HUD_EXTRA_REST=1 fills it with all three parts (탐색 2/2 · 휴식 · 치료, the old four-chip row's content);
+  // =2 / =3 also add one / two extra synthetic chips beside it.
+  if (process.env.P1_HUD_EXTRA_REST) await page.evaluate((n) => {
     const row = document.querySelector(".hud-actions");
-    if (row.querySelector('[title="휴식 가능"]')) return;
-    const chip = document.createElement("span");
-    chip.className = "status-chip tactical-frame"; chip.title = "휴식 가능"; chip.textContent = "휴식 가능";
-    chip.setAttribute("style", "background: rgba(156,207,214,0.12); border: none");
-    const heal = row.querySelector('[title="치료 가능"]');
-    row.insertBefore(chip, heal);
-  });
+    let act = row.querySelector("[data-hud-actions]");
+    if (!act) { act = document.createElement("span"); act.className = "status-chip tactical-frame"; act.setAttribute("data-hud-actions", "true"); act.setAttribute("style", "background: rgba(156,207,214,0.10); border: none"); row.insertBefore(act, row.querySelector(".hud-btn")); }
+    act.textContent = "탐색 2/2 · 휴식 · 치료";
+    for (const text of ["휴식 가능", "치료 가능"].slice(0, Math.max(0, n - 1))) {
+      const chip = document.createElement("span");
+      chip.className = "status-chip tactical-frame"; chip.title = text; chip.textContent = text;
+      chip.setAttribute("style", "background: rgba(156,207,214,0.12); border: none");
+      row.insertBefore(chip, row.querySelector(".hud-btn"));
+    }
+  }, Number(process.env.P1_HUD_EXTRA_REST) || 1);
   if (process.env.P1_HUD_HIDE_SUB) await page.addStyleTag({ content: ".hud-mini-sub{display:none!important}" });
   await sleep(300);
   const out = await page.evaluate(() => {

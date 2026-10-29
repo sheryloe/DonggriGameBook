@@ -57,8 +57,16 @@ export const HUD: React.FC = () => {
   // r149 (row 30): the chapter's repeat-search budget is always on the bar where the player can spend it (map, safehouse).
   const fieldActionsMax = Math.max(0, Math.floor(Number(chapter?.field_action_budget) || 0));
   const fieldActionsLeft = Math.min(fieldActionsMax, Math.max(0, Math.floor(Number(store.fieldActionBudget) || 0)));
-  const fieldActionText = showActionChips && fieldActionsMax > 0 ? `추가 탐색 ${fieldActionsLeft}/${fieldActionsMax}` : null;
-  const fieldActionTitle = `추가 탐색 ${fieldActionsLeft}회 남음 (이 장 ${fieldActionsMax}회) — 수색을 마친 구역을 다시 뒤지는 횟수`;
+  const hasFieldActions = showActionChips && fieldActionsMax > 0;
+  // r185 (row 51): 추가 탐색 · 휴식 · 치료 used to be three chips; they are one 「할 수 있는 일」 chip so the bar shows six kinds
+  // (부상·기력, 소음, 감염 위험·오염, 시간, 기한, 할 수 있는 일) and the deadline chip keeps the width (row 45).
+  const actionParts = [
+    hasFieldActions ? { text: `탐색 ${fieldActionsLeft}/${fieldActionsMax}`, title: `추가 탐색 ${fieldActionsLeft}회 남음 (이 장 ${fieldActionsMax}회) — 수색을 마친 구역을 다시 뒤지는 횟수` } : null,
+    canRest ? { text: "휴식", title: "휴식 가능" } : null,
+    canHeal ? { text: "치료", title: "치료 가능" } : null,
+  ].filter((part): part is { text: string; title: string } => part !== null);
+  const actionChipText = actionParts.map((part) => part.text).join(" · ");
+  const actionChipTitle = `지금 할 수 있는 일: ${actionParts.map((part) => part.title).join(" · ")}`;
   const showNoise = noise > 0 || isHighNoise;
   const showContamination = contamination > 0;
   const isHighContamination = contamination > 70;
@@ -91,6 +99,8 @@ export const HUD: React.FC = () => {
           <span className="stat-bar-container" role="progressbar" aria-label="부상 누적" aria-valuemin={0} aria-valuemax={maxInjury} aria-valuenow={injury} style={{ height: "4px", background: "rgba(255,255,255,0.05)" }}>
             <span className="stat-bar-fill" style={{ width: `${clampPercent(injury, maxInjury)}%`, background: isHighInjury ? "var(--primary-color)" : "var(--gold-color)", boxShadow: isHighInjury ? "0 0 10px var(--primary-color)" : "none" }} />
           </span>
+          {/* r185 (row 51): 기력 is the second line of the body card (it was its own card) — same data-hud-stamina states as before. */}
+          {showStamina ? <span className={`hud-stat-sub ${stamina <= 0 ? "flicker-anim" : ""}`} data-hud-stamina={stamina <= 0 ? "exhausted" : isLowStamina ? "low" : "ok"} title="교전에서 대응을 고를 때 쓰고, 은신처 휴식으로 회복합니다. 0이면 탈진 — 성공률이 내려갑니다." style={{ color: isLowStamina ? "var(--primary-color)" : undefined }}>기력 {Math.floor(stamina)}</span> : null}
         </button>
 
         <div className="hud-mini-stats" style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
@@ -105,13 +115,9 @@ export const HUD: React.FC = () => {
               <div className="hud-mini-label" title="이동·전투의 오염이 쌓여 오릅니다. 100%면 기록이 끝납니다. 은신처 응급 처치와 해독 물자로 내립니다. 눌러서 규칙 보기">감염 위험</div>
               <div className="hud-mini-value">{Math.round(clampPercent(infection, maxInfection))}</div>
               {showContamination ? <div className="hud-mini-sub" data-hud-explain="contamination" title="이동·전투에서 쌓이는 오염입니다. 오염이 오르면 그 4분의 1만큼 감염 위험도 오릅니다. 눌러서 규칙 보기" style={{ color: isHighContamination ? "var(--primary-color)" : undefined }}>오염 {contamination}</div> : null}
+              {/* r185 (row 51): 오염 is a gauge on the bottom edge of the card (no extra width or height); 100 is the scale of the stat. */}
+              {showContamination ? <span className="hud-gauge" role="progressbar" aria-label="오염" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, contamination)} data-hud-gauge="contamination"><span className="hud-gauge-fill" style={{ width: `${clampPercent(contamination, 100)}%`, background: isHighContamination ? "var(--primary-color)" : "var(--gold-color)" }} /></span> : null}
             </button>
-          ) : null}
-          {showStamina ? (
-            <div className={`tactical-frame ${stamina <= 0 ? "flicker-anim" : ""}`} data-hud-stamina={stamina <= 0 ? "exhausted" : isLowStamina ? "low" : "ok"} style={{ padding: "10px 14px", background: "rgba(255,255,255,0.02)", border: "none", minWidth: "76px", textAlign: "center" }}>
-              <div className="hud-mini-label" title="교전에서 대응을 고를 때 쓰고, 은신처 휴식으로 회복합니다. 0이면 탈진 — 성공률이 내려갑니다.">기력</div>
-              <div className="hud-mini-value" style={{ color: isLowStamina ? "var(--primary-color)" : "inherit" }}>{Math.floor(stamina)}</div>
-            </div>
           ) : null}
           <div className="tactical-frame" role="group" aria-label={`시간 Day ${day} ${timeBlock}`} style={{ padding: "10px 14px", background: "rgba(156,207,214,0.06)", border: "none", minWidth: "112px", textAlign: "center" }}>
             <div className="hud-mini-label" title="이동·선택 1~4시간, 휴식 2~10시간이 흐릅니다. 기한은 이 시계로 셉니다.">시간</div>
@@ -125,9 +131,7 @@ export const HUD: React.FC = () => {
         {/* r124 review 61 (2026-10-03): on phones the chip ends in an ellipsis, so the whole line is also its tooltip and accessible name. */}
         {urgentDeadlineText ? <span className="status-chip tactical-frame flicker-anim" title={urgentDeadlineText} aria-label={urgentDeadlineText} style={{ background: "rgba(227,75,75,0.14)", color: "#ffb0a8", border: "none" }}><span className="hud-deadline-full">{urgentDeadlineText}</span><span className="hud-deadline-short" aria-hidden="true">{urgentDeadlineShort}</span></span> : null}
         {calmDeadlineText ? <span className="status-chip tactical-frame" data-hud-deadline="calm" title={calmDeadlineText} aria-label={calmDeadlineText} style={{ background: "rgba(219,176,92,0.12)", color: "var(--gold-color)", border: "none" }}><span className="hud-deadline-full">{calmDeadlineText}</span><span className="hud-deadline-short" aria-hidden="true">{calmDeadlineShort}</span></span> : null}
-        {fieldActionText ? <span className="status-chip tactical-frame" data-hud-field-actions={fieldActionsLeft} title={fieldActionTitle} aria-label={fieldActionTitle} style={{ background: fieldActionsLeft > 0 ? "rgba(156,207,214,0.08)" : "rgba(227,75,75,0.10)", color: fieldActionsLeft > 0 ? "inherit" : "#ffb0a8", border: "none" }}>{fieldActionText}</span> : null}
-        {canRest ? <span className="status-chip tactical-frame" title="휴식 가능" style={{ background: "rgba(156,207,214,0.12)", border: "none" }}>휴식 가능</span> : null}
-        {canHeal ? <span className="status-chip tactical-frame" title="치료 가능" style={{ background: "rgba(232,198,107,0.12)", border: "none" }}>치료 가능</span> : null}
+        {actionParts.length > 0 ? <span className="status-chip tactical-frame" data-hud-actions="true" data-hud-field-actions={hasFieldActions ? fieldActionsLeft : undefined} title={actionChipTitle} aria-label={actionChipTitle} style={{ background: hasFieldActions && fieldActionsLeft <= 0 && !canRest && !canHeal ? "rgba(227,75,75,0.10)" : "rgba(156,207,214,0.10)", color: hasFieldActions && fieldActionsLeft <= 0 && !canRest && !canHeal ? "#ffb0a8" : "inherit", border: "none" }}>{actionChipText}</span> : null}
         <button className="hud-btn tactical-frame" type="button" onClick={toggleInventory} style={{ border: "none", background: "rgba(156, 207, 214, 0.1)", padding: "10px 18px" }}>보관함</button>
         <button className="hud-btn tactical-frame" type="button" onClick={toggleStats} style={{ border: "none", background: "rgba(255, 255, 255, 0.05)", padding: "10px 18px" }}>내 정보</button>
         {/* Gamer review 62 (2026-10-03): on phones the 설정·오디오 buttons and the autosave toast dock here (App/AutosaveBadge
