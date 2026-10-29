@@ -18,7 +18,8 @@ const CODA_CAMERA: Record<string, readonly [CameraStop, CameraStop, CameraStop, 
 };
 const CAMERA_REST: CameraStop = [50, 50, 1];
 
-export const EndingCodaPanel: React.FC<{ coda: Part1EndingCoda }> = ({ coda }) => {
+// r183 (row 96): `ownSkip={false}` hides the panel's own 「후일담 전체 보기」 button; the result screen then drives it through `revealAll` from its single 「후일담·최종 기록 전체 보기」 button.
+export const EndingCodaPanel: React.FC<{ coda: Part1EndingCoda; revealAll?: boolean; ownSkip?: boolean }> = ({ coda, revealAll = false, ownSkip = true }) => {
   const [visibleBeat, setVisibleBeat] = React.useState(0);
   const [seen, setSeen] = React.useState(false);
   const rootRef = React.useRef<HTMLElement | null>(null);
@@ -38,6 +39,9 @@ export const EndingCodaPanel: React.FC<{ coda: Part1EndingCoda }> = ({ coda }) =
     observer.observe(node);
     return () => observer.disconnect();
   }, [coda.endingId]);
+  React.useEffect(() => {
+    if (revealAll) setVisibleBeat(coda.beats.length - 1);
+  }, [revealAll, coda.endingId, coda.beats.length]);
   React.useEffect(() => {
     if (!seen) return;
     // Never step back: 「후일담 전체 보기」 jumps to the last beat and the pending timers must not fold it again.
@@ -76,7 +80,7 @@ export const EndingCodaPanel: React.FC<{ coda: Part1EndingCoda }> = ({ coda }) =
       <div aria-live="polite" style={{ display: "grid", gap: "12px", lineHeight: 1.75 }}>
         {coda.beats.slice(0, visibleBeat + 1).map((beat, index) => <p key={`${coda.endingId}-coda-${index}`} style={{ margin: 0 }}>{beat}</p>)}
       </div>
-      {visibleBeat < coda.beats.length - 1 ? (
+      {ownSkip && visibleBeat < coda.beats.length - 1 ? (
         <button className="secondary-action tactical-frame" type="button" onClick={() => setVisibleBeat(coda.beats.length - 1)} style={{ marginTop: "14px" }}>
           후일담 전체 보기
         </button>

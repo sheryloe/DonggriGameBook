@@ -95,6 +95,8 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const [evidenceOpen, setEvidenceOpen] = useState(false);
   // r168 (rescore r167 row 96): 「다시 듣기」 started the coda theme and changed nothing on screen, so a tap looked dead. The label says it is playing for a few seconds.
   const [codaReplaying, setCodaReplaying] = useState(false);
+  // r183 (row 96): 「후일담 전체 보기」 (coda panel) and 「최종 기록 전체 보기」 (after saving) were two of the four buttons on the ending screen. One button now does both: it shows the rest of the coda and opens every record fold.
+  const [codaRevealAll, setCodaRevealAll] = useState(false);
 
   useEffect(() => {
     applyFrameTone(currentChapterId);
@@ -300,10 +302,11 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
       <div className="result-cta-row" style={{ marginTop: "10px" }}>
         <button className="primary-action tactical-frame" type="button" data-part1-final-record-view="true" onClick={() => {
           playChoiceSelect();
+          setCodaRevealAll(true);
           document.querySelectorAll<HTMLDetailsElement>(".result-layout details").forEach((element) => { element.open = true; });
           const target = document.querySelector<HTMLElement>(".result-layout details, .result-layout .receipt-panel");
           target?.scrollIntoView({ block: "start", behavior: "smooth" });
-        }}>최종 기록 전체 보기</button>
+        }}>후일담·최종 기록 전체 보기</button>
       </div>
     </section>
   ) : null;
@@ -345,20 +348,9 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
     </div>
   ) : null;
 
+  // Ending screen only (r183): chapter results keep their one advance row above the record folds.
   const bottomCtaRow = phase >= 3 && handoffStatus !== "failed" ? (
     <div className="result-cta-row fx-result-cta">
-      {hasIncompleteRequired && !isLastChapter && canComplementOnMap ? (
-        <button
-          className="secondary-action tactical-frame"
-          type="button"
-          onClick={() => {
-            playChoiceSelect();
-            store.setScreen("CHAPTER_MAP");
-          }}
-        >
-          지도에서 보완
-        </button>
-      ) : null}
       {ending ? (
         <button
           className="secondary-action tactical-frame"
@@ -528,7 +520,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         ) : null}
 
         {/* Gamer review 88: the ending's own cut and coda lead, straight under the title. */}
-        {endingCoda && phase >= 1 ? <EndingCodaPanel coda={endingCoda} /> : null}
+        {endingCoda && phase >= 1 ? <EndingCodaPanel coda={endingCoda} revealAll={codaRevealAll} ownSkip={false} /> : null}
 
         {ending && phase >= 1 ? (
           <section
@@ -676,8 +668,12 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         ) : null}
 
         {!isLastChapter ? savedPanel : null}
+        {/* r183 (row 20): the same 「다음 구역으로 이동」 button used to appear here and again at the foot of the page; the one row now sits here and carries 「지도에서 보완」 too. */}
         {phase >= 3 && handoffStatus === "idle" && !isLastChapter ? (
           <div className="result-cta-row fx-result-cta" data-part1-result-top-cta="true" style={{ marginTop: "16px" }}>
+            {hasIncompleteRequired && canComplementOnMap ? (
+              <button className="secondary-action tactical-frame" type="button" onClick={() => { playChoiceSelect(); store.setScreen("CHAPTER_MAP"); }}>지도에서 보완</button>
+            ) : null}
             <button className="primary-action tactical-frame" type="button" onClick={advance}>{advanceLabel}</button>
           </div>
         ) : null}
@@ -813,7 +809,6 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
 
         {!isLastChapter ? failedPanel : null}
         {!isLastChapter ? newGameConfirm : null}
-        {!isLastChapter ? bottomCtaRow : null}
       </section>
     </main>
   );

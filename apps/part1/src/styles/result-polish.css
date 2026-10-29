@@ -260,3 +260,11 @@
 @media (max-width: 420px) {
   .result-screen:not(.result-screen--ending) .result-layout { padding-inline: 14px !important; width: min(100vw - 20px, 100%); }
 }
+
+/* r183 (rescore r181 row 66): at 375 the first row of chapter-result tiles (value + 「이 장 +2」 + 「최고 52%」) was 102px, the second row 84px; the line is 90px. Same four lines, same sizes: less padding and tighter line spacing. */
+@media (max-width: 560px) {
+  .result-screen:not(.result-screen--ending) .result-layout .result-stats > div { padding-block: 7px; }
+  .result-screen:not(.result-screen--ending) .result-layout .result-stats strong { margin-top: 2px; line-height: 1.15; }
+  .result-screen:not(.result-screen--ending) .result-layout .result-stats .result-stat-delta,
+  .result-screen:not(.result-screen--ending) .result-layout .result-stats .result-stat-peak { margin-top: 0; line-height: 1.2; }
+}

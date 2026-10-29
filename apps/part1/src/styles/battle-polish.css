@@ -242,3 +242,21 @@
   .encounter-screen .encounter-buttons .encounter-action-card.bp-card:has([data-bp-recovery-after]) .bp-card-key { line-height: 1.35; }
 }
 .encounter-screen .encounter-buttons-head .encounter-detail-toggle { flex: 0 0 auto; white-space: nowrap; }
+
+/* r183 (rescore r181 rows 32/40/63): at 375x812 the first fight showed 3 cards from 2 of 3 first-choice variants; the variant whose 「방금 선택」 summary wraps to two lines and whose
+   fight opens with an ambush line put the first card at y=642 (+40 while the route-shift line is up), the third at 812. The threat picture is cropped 150 -> 128px (the pressure bar still
+   rides its bottom edge), the receipt summary stays on one line during a fight (the full list is behind 「자세히」), and the gaps above and inside the response panel are 8px (16px before). Cards, text and sizes are untouched. */
+@media (max-width: 560px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage img.enemy-sprite { max-height: 128px !important; }
+  .part1-app[data-screen-id="BATTLE"] .receipt-panel.last-choice-receipt .receipt-axis-summary { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-line-clamp: unset; }
+  .part1-app .encounter-screen .encounter-layout { gap: 8px; }
+  .part1-app .encounter-screen .battle-actions.encounter-actions { gap: 8px; }
+}
+
+/* r183 (rescore r181 row 39): the settlement card's 「획득」 line — what a victory grants (named items; loot-table draws are counted, their content is rolled afterwards). */
+.encounter-screen .encounter-settlement .encounter-settlement-gain { margin: 0; font-size: 0.84rem; line-height: 1.4; color: var(--text-main); word-break: keep-all; }
+.encounter-screen .encounter-settlement .encounter-settlement-gain b { margin-right: 6px; color: var(--gold-color); font-weight: 700; }
+/* r183: the card grew by the 「획득」 line (166 -> 191-210px) and on a phone it is taller than the 149px stage it sits at the bottom of, so it covered the place line above. While it shows, the stage is as tall as the card. */
+@media (max-width: 560px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement) { min-height: 236px !important; }
+}
