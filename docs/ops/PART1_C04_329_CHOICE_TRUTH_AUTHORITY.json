@@ -17,7 +17,7 @@
     "qa:part1:choice-resource-repeat-safety",
     "qa:part1:c04-choice-truth-authority"
   ],
-  "source_semantic_projection_sha256": "7100862e4b5d727abf22202caaef47434afde7e790c473e825a3a75502f4adc9",
+  "source_semantic_projection_sha256": "1d23f0a4632bae37746c18220ac3d63560e0fb7db2a8478da32abecc7ec38b05",
   "p2_p4_runtime_fingerprint_sha256": "0a92f6c6572f5c7cda9f306a514ea105bb911708fc215ff7efe1fc201e293061",
   "review_status_counts": {
     "candidate027-current-add": 8,
@@ -969,12 +969,12 @@
     {
       "row_key": "CH03::EV_CH03_BASEMENT_CACHE::ch03_cache_open",
       "review_status": "historical-evidence-unchanged",
-      "evidence_sha256": "907896ae27f68e88e208a09e66500c9b39c0b11333bd9ed9aed39c734a9d6c6b"
+      "evidence_sha256": "aa631c878eb65af2366eb297b02abe552d13cc9408f8fc4bff621fe8d0428b38"
     },
     {
       "row_key": "CH03::EV_CH03_BASEMENT_CACHE::ch03_cache_skip",
       "review_status": "historical-evidence-unchanged",
-      "evidence_sha256": "2c1b0846bf56c471d2d5dc06e8fd6ce5093bee8a7907f96a61f9127024fdfa26"
+      "evidence_sha256": "57f41ed8a719ec62d4548c83589a628fc644d8c45f33e0c8f36f239afe85ca91"
     },
     {
       "row_key": "CH03::EV_CH03_GLASS_PREP::ch03_prep_done",
@@ -1004,7 +1004,7 @@
     {
       "row_key": "CH03::EV_CH03_SERVICE_SPIRAL::ch03_service_clear",
       "review_status": "historical-evidence-unchanged",
-      "evidence_sha256": "c8d5d0694a33321e4f855eb223c2bde9edf2cbf3137809967ab1aa720be70cbf"
+      "evidence_sha256": "8eb0c83694daceeaf12ac042882a309ea8f0cb4bd5c40c21de0df11b2217a0d4"
     },
     {
       "row_key": "CH03::EV_CH03_SERVICE_SPIRAL::ch03_service_request",
@@ -1722,5 +1722,5 @@
       "evidence_sha256": "a489d2f8b9aa0b70fba380c546b0906a09b68f401aced619dd01fc6ce547baff"
     }
   ],
-  "rows_projection_sha256": "e1ef4df9111fdad1b27ee85c9563bf1c32c982ea7a73cb0b16b66d9a137a3a0e"
+  "rows_projection_sha256": "6bd15fdb31bcf5ae3b3dbf0e66a82057c4f785d1dad7cd8943a85a8e40832c68"
 }

@@ -1,33 +1,33 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-10-28T14:28:52.475Z",
+  "frozen_at_utc": "2026-10-29T06:10:00.843Z",
   "approval": "APR-DGB-REM-002",
   "status": "decision-h6-frozen",
   "source_files": [
     {
       "relative": "private/content/data/chapters/ch01.json",
-      "bytes": 300299,
-      "sha256": "5708887f97436805a0e4347f724e8ec5a3e932e6fd4f8563dd156b51e784778c"
+      "bytes": 300336,
+      "sha256": "23848c111678b8e3547290f6e7e9d2f54b31b9b4c42cb2fda6532878882308f0"
     },
     {
       "relative": "private/content/data/chapters/ch02.json",
-      "bytes": 272024,
-      "sha256": "2b74e26243d21604ce4a0793bc633243bf4016fd61e93235c31d6b8cc54ee85e"
+      "bytes": 272059,
+      "sha256": "d17f40c9e8f09997a830b5277c5941d51626fcd1e6ffd1fe157d4162bcdd3b52"
     },
     {
       "relative": "private/content/data/chapters/ch03.json",
-      "bytes": 258098,
-      "sha256": "b890456afe270d9bd225ea8477d9a417c20e695462d911130d79696d5c27cea1"
+      "bytes": 258131,
+      "sha256": "80a1626d455aba046119f7e4f482200722cd2f3825509a832ca341d120371b1e"
     },
     {
       "relative": "private/content/data/chapters/ch04.json",
-      "bytes": 249256,
-      "sha256": "437ecdbd899d634ac28af8dccc1d259ce0efdf58d72e3b85ac0f4400fe80274f"
+      "bytes": 249286,
+      "sha256": "17cf0cb700ecc7c9c9edc85ac6e346f929aef6e325b089373d2fddc346d3b284"
     },
     {
       "relative": "private/content/data/chapters/ch05.json",
-      "bytes": 283322,
-      "sha256": "2682d0e15121251235ab35fba81650ee5e9316e2353ae8a500cf9c1d0b39c2e1"
+      "bytes": 283267,
+      "sha256": "77ee0800ebf6f31f8641468ff2304d3c22f2f0ab5d68a140edd3c772cc615081"
     },
     {
       "relative": "apps/part1/src/engine/eventRunner.ts",
@@ -65,7 +65,7 @@
       "sha256": "930f5df03bf42093da7b6add7317d420bd5645116f0ac629d89cacffb1066326"
     }
   ],
-  "source_fingerprint_sha256": "5d9d1cfda80fd70e337302c23a2ae0e6c2b2f4ad70b7f5d651c1648aca6cf5c1",
+  "source_fingerprint_sha256": "b9080c34012e094ac3f2a681bdbd3765ecab45c35bfebaca5310cb349869a3e9",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -301,7 +301,7 @@
     "covers_10000": true
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v43 source refresh after the 2026-10-28 r181 rules lane: the CH03 rescue deadline (survival.ts) goes from 17 to 33 hours after chapter entry and the CH04 vendor deadline from 15 to 19; the CH05 relay stays 14. Deadline values only: no condition, route, ending or choice rule changed, and the five-ending dispatch passed 5/5 on the new values. Endings stay [24,64,48,96,280].",
-  "supersedes_authority_sha256": "5a94effccbfe0fa32aa68b726e95fa55576f69ac4817919243555342e7069dd2",
-  "authority_sha256": "05ba28ef06aec5579ff3e66accb3e186c50d2b719831cbbc324cffc8806e0f96"
+  "refresh_reason": "P1 v44 source refresh after the 2026-10-29 r184 text lane (plan step 4): 15 text edits in the pinned chapter JSON (five 「B2」 choice labels now say 「지하 주차장」, five risk labels, one 「실패하면」 label, two carry lines, two chapter-entry bodies); text only, no effect, condition, route, flag, quest, deadline or ending rule changed. Endings stay [24,64,48,96,280].",
+  "supersedes_authority_sha256": "05ba28ef06aec5579ff3e66accb3e186c50d2b719831cbbc324cffc8806e0f96",
+  "authority_sha256": "6df2fc497713ae7f9d52ec14635fbc428ac02187506dbd35f4202a86ee804ed0"
 }

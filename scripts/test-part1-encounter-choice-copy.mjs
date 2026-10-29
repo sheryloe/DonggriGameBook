@@ -72,7 +72,7 @@ const EXPECTED = {
   ch02_ambush_push: ["부서진 부교를 방패 삼아 침수 매복을 밀어낸다", "부서진 부교를 세워 매복을 밀어내고 계류로를 연다. 쪼개진 판자에 팔이 베여 부상이 남고 금속 소음이 번진다."],
   ch03_stair_continue: ["난간 안쪽을 장악해 쇼룸 진입로를 연다", "난간 안쪽을 장악해 상층 평판이 1 오르지만 금속 충돌로 소음도 1 오른다."],
   ch03_showroom_clear: ["진열대를 엎어 쇼룸의 매복선을 둘로 가른다", "진열대로 매복선을 갈라 아래층 평판이 1 오르지만 무릎 부상도 2 오른다."],
-  ch03_service_clear: ["방치 차량을 밀어 B2 난민구역의 계단 입구를 연다", "배관 나선로를 정리해 보급 수색 1회와 지하시장 평판 1을 기록하고 오염이 1 오른다."],
+  ch03_service_clear: ["차량을 밀어 지하 주차장 계단을 연다", "배관 나선로를 정리해 보급 수색 1회와 지하시장 평판 1을 기록하고 오염이 1 오른다."],
   ch03_upper_clear: ["라운지 경보등을 미끼로 경비를 유리벽 쪽에 묶는다", "경보등으로 경비를 묶어 상층 평판이 1 오르고 짧은 경보로 소음도 1 오른다."],
   ch04_boss_clear: ["순서 센서를 끊어 피커 라인을 강제로 멈춘다", "피커 라인을 멈춰 퇴로를 열고 판교 진입권 1개를 확보한다."],
   ch04_rail_continue: ["의료 상자 사이의 연결쇠를 풀어 인계 선로를 연다", "연결쇠를 풀면 의료 화차가 움직여 문정 물류 평판이 2 오른다. 금속 고리가 레일을 때려 소음도 1 오른다."],
@@ -146,7 +146,7 @@ for (const chapterId of CHAPTERS) {
 
 assert.equal(combatChoiceCount, 54);
 assert.equal(EXACT_IDS.size, 19);
-assert.equal(sha(nonTargetCombatCopy), "867ee714335e5552aba644352f852974973c117d9a6447fa239874c70e39991c", "non-target combat copy changed");
+assert.equal(sha(nonTargetCombatCopy), "d268b3d0399d8a83b1e23f9f1ada9d6fe6d5f5971f7013c0131f3ab4fa8c0b5c", "non-target combat copy changed");
 if (process.argv.includes("--self-test-noncombat-preview-drift")) {
   const drifted = structuredClone(noncombatPreview);
   drifted[0][3] = `${String(drifted[0][3] ?? "")}x`;
@@ -159,7 +159,7 @@ assert.equal(sha(noncombatPreview), "46547ecc084540f7cf728bd7f78a6e5d38853c86f3a
 // 2026-10-03 (spoken-text-v1 + display-text-v1): 401 read-aloud scene-line rewrites and 711 on-screen title/summary/body/carry/ending rewrites across CH01-CH05; re-pinned from the measured value.
 // 2026-10-12 (L3, user rule: no AI-sounding text): 71 block emphasis strings rewritten as concrete observations; re-pinned from the measured value.
 // 2026-10-13 r133: 3 emphasis replacements and 10 emphasis removals (lines that only repeated the dialogue above); re-pinned from the measured value.
-assert.equal(sha(dialogue), "142f314c5212ff596f8c59fef7ce0dac10848876b76d9a0b172cc9921699e70d","approved dialogue changed outside the exact P0 text ledger");
+assert.equal(sha(dialogue), "64cb0b105895a966781d5a3c06ba2d9e8be599e7a9961b6f81224cc9ae8c1c1c","approved dialogue changed outside the exact P0 text ledger");
 assert.equal(approvedP0TextObserved.size, APPROVED_P0_TEXT.size, "approved P0 text block count changed");
 assert.equal(approvedMovementTextObserved.size, APPROVED_MOVEMENT_TEXT.size, "approved movement text count changed");
 assert.equal(approvedQuestResolutionObserved.size, APPROVED_QUEST_RESOLUTION_EFFECTS.size, "approved quest-resolution choice count changed");
