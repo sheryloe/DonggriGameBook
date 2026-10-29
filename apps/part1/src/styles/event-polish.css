@@ -264,3 +264,62 @@
   flex: 0 0 auto;
   white-space: nowrap;
 }
+
+/* r186 (plan step 6, rows 65/68/22): a 375px event page ran 2,931px (EV_CH03_ENTRY; limit 2,500) and the body started at y 371.
+   Only gaps, padding, line height and the height of the 「상세」 chip change here; every sentence, chip and card stays. */
+@media (max-width: 560px) {
+  .event-screen .event-copy.event-copy { padding-block: 14px !important; }
+  .event-screen .novel-event-header { gap: 8px; }
+  .event-screen .scene-stack { gap: 8px; }
+  .event-screen .scene-block { padding: 12px 14px; }
+  .event-screen .scene-block p { line-height: 1.62; }
+  .event-screen .scene-speaker-row { margin-bottom: 4px; }
+  .event-screen .event-copy .event-carry-line { padding: 8px 12px; line-height: 1.5; }
+  .event-screen .event-copy .event-carry-line .eyebrow { display: inline; margin: 0 8px 0 0; }
+  .event-screen .route-summary-receipt { gap: 4px; padding: 9px 12px 9px 15px; }
+  .event-screen .novel-choice-rail > .choice-coach { margin-bottom: 0; padding: 6px 12px; }
+  .event-screen .choice-list { gap: 8px; }
+  .event-screen .novel-choice-card { gap: 5px; padding: 10px 12px; }
+  .event-screen .choice-card .choice-condition-note,
+  .event-screen .choice-card .choice-lock-note { padding: 5px 8px; }
+  /* the 「상세」 chip keeps a 44px tap area but takes 30px of row height (the whole card is the button; 상세 is only a shortcut). */
+  .event-screen .novel-choice-card .choice-chip.choice-chip-more { margin-block: -7px; }
+}
+
+@media (max-width: 560px) {
+  .event-screen .event-copy .event-carry-line.is-folding { padding: 0; }
+  .event-screen .event-carry-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .event-screen .event-carry-toggle:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -2px; }
+  .event-screen .event-copy .event-carry-line.is-folding .eyebrow { display: block; margin: 0; font-size: max(0.75rem, 12px); }
+  .event-screen .event-carry-more { color: var(--accent-color); font-size: max(0.75rem, 12px); font-weight: 800; }
+  .event-screen .event-carry-text { margin: 0; padding: 0 12px 10px; }
+  .event-screen .event-carry-text[hidden] { display: none; }
+  .event-screen .event-layout.novel-event-layout { gap: 12px; }
+}
+
+@media (max-width: 560px) {
+  .event-screen .scene-speaker-avatar,
+  .event-screen .scene-speaker-silhouette { width: 40px; height: 40px; flex-basis: 40px; }
+  .event-screen .novel-choice-card { gap: 4px; }
+  .event-screen .novel-choice-card .choice-intent { line-height: 1.2; }
+}
+
+@media (max-width: 560px) {
+  .event-screen .scene-block { padding: 10px 14px; }
+  .event-screen .route-summary-receipt { padding-block: 8px; }
+  .part1-app:has(.event-screen) .part1-atmosphere-readout { margin-block: 6px 4px; }
+}

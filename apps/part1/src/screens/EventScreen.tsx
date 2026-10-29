@@ -619,6 +619,16 @@ const EventScreenBody: React.FC = () => {
   const coreSceneBlocks = React.useMemo(() => sceneBlocks.filter((block) => !foldedBlockIds.has(block.block_id)), [foldedBlockIds, sceneBlocks]);
   const foldBlocks = React.useMemo(() => sceneBlocks.filter((block) => foldedBlockIds.has(block.block_id)), [foldedBlockIds, sceneBlocks]);
   const [foldOpenFor, setFoldOpenFor] = React.useState<string | null>(null);
+  // r186: on a phone the 「이 선택이 남기는 것」 line is a one-row toggle (the paragraph was 100px of the longest event page); wider screens keep it open.
+  const [phoneLayout, setPhoneLayout] = React.useState(() => window.matchMedia?.("(max-width: 560px)").matches ?? false);
+  const [carryOpenFor, setCarryOpenFor] = React.useState<string | null>(null);
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(max-width: 560px)");
+    if (!query) return undefined;
+    const onChange = () => setPhoneLayout(query.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
   const [coreVoiceSettledFor, setCoreVoiceSettledFor] = React.useState<string | null>(null);
   const foldOpen = foldBlocks.length > 0 && Boolean(event?.event_id) && foldOpenFor === event?.event_id;
   const coreVoiceSettled = Boolean(event?.event_id) && coreVoiceSettledFor === event?.event_id;
@@ -1125,10 +1135,26 @@ const EventScreenBody: React.FC = () => {
           ) : null}
           {isOutcome && !isCompactOutcome ? <OutcomeAccessibilityStatus summary={outcomeCopy.summary} bodyLines={outcomeCopy.bodyLines} /> : null}
           {carryLine && !isCompactOutcome ? (
-            <p className="event-carry-line" data-event-carry-line="true">
-              <span className="eyebrow">{isOutcome ? "이 장면이 남기는 것" : "이 선택이 남기는 것"}</span>
-              {carryLine}
-            </p>
+            phoneLayout ? (
+              <div className="event-carry-line is-folding" data-event-carry-line="true" data-carry-fold={carryOpenFor === event.event_id ? "open" : "closed"}>
+                <button
+                  type="button"
+                  className="event-carry-toggle"
+                  aria-expanded={carryOpenFor === event.event_id}
+                  aria-controls="event-carry-text"
+                  onClick={(clickEvent) => { clickEvent.stopPropagation(); setCarryOpenFor(carryOpenFor === event.event_id ? null : event.event_id); }}
+                >
+                  <span className="eyebrow">{isOutcome ? "이 장면이 남기는 것" : "이 선택이 남기는 것"}</span>
+                  <span className="event-carry-more" aria-hidden="true">{carryOpenFor === event.event_id ? "접기" : "펴기"}</span>
+                </button>
+                <p id="event-carry-text" className="event-carry-text" hidden={carryOpenFor !== event.event_id}>{carryLine}</p>
+              </div>
+            ) : (
+              <p className="event-carry-line" data-event-carry-line="true">
+                <span className="eyebrow">{isOutcome ? "이 장면이 남기는 것" : "이 선택이 남기는 것"}</span>
+                {carryLine}
+              </p>
+            )
           ) : null}
         </article>
 
