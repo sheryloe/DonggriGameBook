@@ -197,7 +197,7 @@
   min-height: 44px;
   white-space: nowrap;
   padding: 0 8px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   background: rgba(5, 7, 8, 0.96);
 }
 /* The HUD's chips give up width first so the button row stays one line (item 60/61: HUD height unchanged). */
@@ -220,7 +220,7 @@
   min-height: 44px;
   white-space: nowrap;
   padding: 0 8px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   background: rgba(5, 7, 8, 0.96);
 }
 /* Fallback without a dock row: stacked just above the floating buttons (it used to sit on the 설정 button at ≥901px). */

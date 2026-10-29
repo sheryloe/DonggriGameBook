@@ -273,3 +273,10 @@
   .map-screen .map-info .map-meta > .status-chip { width: auto !important; flex: 1 1 auto; }
   .map-screen .map-info .map-meta > :nth-child(n+3), .map-screen .map-info .map-meta > button { flex: 1 1 100%; }
 }
+
+/* r189 (rescore r188): with the first strategy the 375 map ran 2,430px with a 1,266px canvas (limits 2,400 / 1,200); the card picture is 6px lower again and the node text a line tighter. */
+@media (max-width: 560px) {
+  .map-canvas .map-node .map-node-thumb-frame { height: 34px; margin-bottom: 2px; }
+  .map-canvas .map-node .map-node-key-why { line-height: 1.2; }
+  .map-canvas .map-node .map-node-research-preview { line-height: 1.25; }
+}

@@ -323,3 +323,12 @@
   .event-screen .route-summary-receipt { padding-block: 8px; }
   .part1-app:has(.event-screen) .part1-atmosphere-readout { margin-block: 6px 4px; }
 }
+
+/* r189: EV_CH03_ENTRY ran 2,534-2,552px at 375 (limit 2,500) after the r187 reorder; a few more px of line height and gaps, no text or chip change. */
+@media (max-width: 560px) {
+  .event-screen .scene-block p { line-height: 1.55; }
+  .event-screen .choice-list { gap: 6px; }
+  .event-screen .event-layout.novel-event-layout { gap: 10px; }
+  .event-screen .scene-speaker-avatar,
+  .event-screen .scene-speaker-silhouette { width: 34px; height: 34px; flex-basis: 34px; }
+}
