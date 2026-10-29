@@ -22,7 +22,7 @@ const checks = {
   semanticBinding: text.selector.includes("authority?: LastChoiceContentAuthority") && text.component.includes("buildLastChoiceSelectorModel(chapter, state, 7, contentLoader)") && text.store.includes("validateLastChoiceReceipt(normalized, chapter, contentLoader)"),
   noRawFallback: !text.component.includes("?? mutation.itemId") && !text.component.includes("?? key") && text.component.includes("resolveChoiceTargetLabel"),
   outcomeDoesNotRecord: text.runner.includes('event?.event_type !== "outcome"'),
-  paired211: text.pairedTest.includes("rows.length, 213") && text.pairedTest.includes("receipt_overwrites: 0") && text.pairedTest.includes("4da7c21efaa792fe3342c1e879cf002440650735036065c2515a10216ce16ee7"),
+  paired211: text.pairedTest.includes("rows.length, 213") && text.pairedTest.includes("receipt_overwrites: 0") && text.pairedTest.includes("87380cbf6c759c113e4f7b8ccc1d661cb64707aa80500f7d02a75ac0ea2141b7"),
 };
 const pass = Object.values(checks).every(Boolean);
 console.log(JSON.stringify({ pass, checks, files }, null, 2));

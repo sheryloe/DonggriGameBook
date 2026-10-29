@@ -14,7 +14,8 @@ const historicalSourceFingerprint = "74c218f7d2131e50347946fabea6e5497399e8ae3c2
 // 2026-09-16 (lane 6, USER-20260915-P1-GOAL-9800 / WI-167·170·177): incoming choice labels re-authored to match effects; outcome bodies and decisions unchanged, projection re-pinned from the measured value.
 // 2026-10-03 display-text-v1 (711 on-screen rewrites, outcome titles name what happened): measured re-pin.
 // r156 (2026-10-27, user-approved text lane): the live first lines of EV_CH04_TUNNEL_CACHE_OUTCOME_CH04_CACHE_FARM and EV_CH05_LOBBY_CHECKPOINT_OUTCOME_CH05_LOBBY_BYPASS no longer claim a delay / combat room the choice does not give; measured re-pin (reverting only those two lines reproduces the previous sha 54c2a5c9...).
-const expectedSemanticProjectionSha256 = "fadbf9a8c757dd42c5ebaad39325612a5179b65218ce7f458a91881bf6e63c5a"; // r117 measured re-pin: 47 outcome lines matched to their own effects (noise, items, injury), one gain label
+// r187 (2026-10-29, user-approved row 44 option B): the two CH03 rescue outcomes now continue to EV_CH03_UPPER_NEGOTIATION and sit on JS-06, and the three CH03 blackout outcomes continue to EV_CH03_RESCUE_DETOUR; measured re-pin (the pre-edit ch03.json reproduces the previous sha fadbf9a8...).
+const expectedSemanticProjectionSha256 = "d6951feca34833bb089cdcde70ece701a902c10bf8ec25997adc17b69824a9ee"; // r117 measured re-pin: 47 outcome lines matched to their own effects (noise, items, injury), one gain label
 const allowed = new Set(["unique-emotional-beat", "numeric-only-receipt", "merge-safe"]);
 const auditRuntime = process.argv.includes("--audit-runtime");
 const printProjection = process.argv.includes("--print-projection");

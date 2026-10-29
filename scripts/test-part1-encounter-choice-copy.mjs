@@ -166,8 +166,9 @@ assert.equal(approvedQuestResolutionObserved.size, APPROVED_QUEST_RESOLUTION_EFF
 for (const [blockId, expectedLines] of APPROVED_P0_TEXT) {
   assert.deepEqual(approvedP0TextObserved.get(blockId), expectedLines, `approved P0 text drift: ${blockId}`);
 }
-assert.equal(sha(combatStructureBeforeQuestResolution), "5b247a1c4823ccfb89976f4beb54bb4ed975efecdf620ece1276c4843c14fbb7", "combat structure changed outside the approved quest-resolution and STEP-14 bypass effects");
-assert.equal(sha(combatStructure), "91bf6c8abb22554b7d531a74f87550cb7543bd9d93edef69565e2d103b2d46e8", "combat IDs/order/effects/next changed");
+// r187 (2026-10-29, user-approved row 44 option B): the JS-05/JS-02 links into the CH03 upper lounge now enter EV_CH03_RESCUE_DETOUR first; both structure digests re-pinned from measured values (the pre-edit ch03.json reproduces 5b247a1c.../91bf6c8a...).
+assert.equal(sha(combatStructureBeforeQuestResolution), "f886dafb4b04abf74a4c5ae28301756463227a87698b036fb05f739a98a2fde4", "combat structure changed outside the approved quest-resolution and STEP-14 bypass effects");
+assert.equal(sha(combatStructure), "df6e84611d30ae96e8a020b0063db4f2a0386b12f6b5b97da81effd96a5497ab", "combat IDs/order/effects/next changed");
 
 const generic = /장애물을 치운다|다음 구역으로 이동한다|정면으로 압박한다|손을 덜 쓰는 쪽을 고른다|^피커 라인 정지$/u;
 for (const [choiceId, [label, preview]] of Object.entries(EXPECTED)) {

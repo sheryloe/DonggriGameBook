@@ -17,7 +17,7 @@
     "qa:part1:choice-resource-repeat-safety",
     "qa:part1:c04-choice-truth-authority"
   ],
-  "source_semantic_projection_sha256": "1d23f0a4632bae37746c18220ac3d63560e0fb7db2a8478da32abecc7ec38b05",
+  "source_semantic_projection_sha256": "e923fc8d9818850413ce594bfd66cd2ad70645ffc5db43e32bb50208fd566028",
   "p2_p4_runtime_fingerprint_sha256": "0a92f6c6572f5c7cda9f306a514ea105bb911708fc215ff7efe1fc201e293061",
   "review_status_counts": {
     "candidate027-current-add": 8,
@@ -849,7 +849,7 @@
     {
       "row_key": "CH03::EV_CH03_SKYBRIDGE::ch03_bridge_signal",
       "review_status": "historical-evidence-unchanged",
-      "evidence_sha256": "084cec8a8b92f0463d40f5e44b6a99ed803426475ebb499a33376d439ac248c1"
+      "evidence_sha256": "eb9c9b9e35b127292067799b561f8aaea446e7650bcaeeeadbb745cf194b376e"
     },
     {
       "row_key": "CH03::EV_CH03_SKYBRIDGE::ch03_bridge_silent",
@@ -1014,7 +1014,7 @@
     {
       "row_key": "CH03::EV_CH03_SERVICE_SPIRAL::ch03_skip_blackout",
       "review_status": "historical-evidence-unchanged",
-      "evidence_sha256": "91f34a0bf44b69c0d003584d5e14b88dcb53de3d7d61aff52279ad8f2e89fd4f"
+      "evidence_sha256": "c553c3ff0fd2d557f073b299a26caac8a9ba1ed2d8cf0367f7e988279e41a09f"
     },
     {
       "row_key": "CH03::EV_CH03_SHOWROOM_STORAGE::ch03_showroom_route",
@@ -1722,5 +1722,5 @@
       "evidence_sha256": "a489d2f8b9aa0b70fba380c546b0906a09b68f401aced619dd01fc6ce547baff"
     }
   ],
-  "rows_projection_sha256": "6bd15fdb31bcf5ae3b3dbf0e66a82057c4f785d1dad7cd8943a85a8e40832c68"
+  "rows_projection_sha256": "65904e6510b69a94ebd4f96968f30b203a45865330a02070b49c973952d29624"
 }

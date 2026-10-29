@@ -1,12 +1,12 @@
 # Part 1 Agency Outcome Audit
 
-- 생성 시각: 2026-10-28T07:42:49.670Z
+- 생성 시각: 2026-10-29T10:26:41.725Z
 - 통과: true
 - 공개 테스트 GO 허용: false
 - split choices: 213
 - split source events: 96
 - outcome events: 213
-- same-next readback: 2/2 resolved
+- same-next readback: 3/3 resolved
 
 ## Checks
 
@@ -17,7 +17,7 @@
 | AGENCY-OUTCOME-003 | 통과 (pass) | split choice가 가리키는 결과 이벤트는 runtime pack에 존재해야 한다. | missingOutcomes=0 |
 | AGENCY-OUTCOME-004 | 통과 (pass) | 결과 이벤트는 다시 본 루트로 이어지는 continuation을 가져야 한다. | missingContinuations=0 |
 | AGENCY-OUTCOME-005 | 통과 (pass) | AGENCY_OUTCOME 결과 이벤트는 플레이어가 읽을 수 있는 충분한 결과 텍스트를 가져야 한다. | thinOutcomes=0 |
-| AGENCY-OUTCOME-006 | 통과 (pass) | 같은 next_event_id로 합류하는 선택지는 모두 서로 다른 정직한 consequence_text로 즉시 결과를 되읽어야 한다. | sameNextGroups=2, resolved=2, unresolved=0 |
+| AGENCY-OUTCOME-006 | 통과 (pass) | 같은 next_event_id로 합류하는 선택지는 모두 서로 다른 정직한 consequence_text로 즉시 결과를 되읽어야 한다. | sameNextGroups=3, resolved=3, unresolved=0 |
 
 ## Chapters
 
@@ -25,7 +25,7 @@
 |---|---:|---:|---:|---:|---:|---:|
 | CH01 | 150 | 63 | 63 | 28 | 0 | 0 |
 | CH02 | 127 | 48 | 48 | 23 | 0 | 0 |
-| CH03 | 125 | 41 | 41 | 18 | 2 | 0 |
+| CH03 | 125 | 41 | 41 | 18 | 3 | 0 |
 | CH04 | 115 | 27 | 27 | 12 | 0 | 0 |
 | CH05 | 126 | 34 | 34 | 15 | 0 | 0 |
 

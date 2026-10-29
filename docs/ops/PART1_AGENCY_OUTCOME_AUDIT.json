@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.part1.agency_outcome_audit.v1",
-  "generated_at": "2026-10-28T07:42:49.670Z",
+  "generated_at": "2026-10-29T10:26:41.725Z",
   "pass": true,
   "public_go_allowed": false,
   "thresholds": {
@@ -14,8 +14,8 @@
     "splitSourceEvents": 96,
     "thinOutcomes": 0,
     "missingContinuations": 0,
-    "sameNextGroups": 2,
-    "resolvedSameNextGroups": 2,
+    "sameNextGroups": 3,
+    "resolvedSameNextGroups": 3,
     "unresolvedSameNextGroups": 0
   },
   "checks": [
@@ -53,7 +53,7 @@
       "id": "AGENCY-OUTCOME-006",
       "requirement": "같은 next_event_id로 합류하는 선택지는 모두 서로 다른 정직한 consequence_text로 즉시 결과를 되읽어야 한다.",
       "status": "pass",
-      "evidence": "sameNextGroups=2, resolved=2, unresolved=0"
+      "evidence": "sameNextGroups=3, resolved=3, unresolved=0"
     }
   ],
   "findings": [],
@@ -227,6 +227,19 @@
       "missingContinuations": [],
       "sameNextGroups": [
         {
+          "source_event_id": "EV_CH03_SKYBRIDGE",
+          "next_event_id": "EV_CH03_GLASS_PREP",
+          "choice_ids": [
+            "ch03_bridge_signal",
+            "ch03_bridge_silent"
+          ],
+          "consequence_texts": [
+            "신호탄을 올려 신호탄 1개와 진실 점수 1, 기록국 평판 1을 얻는 대신 소음 8과 긴장 2를 남겼다.",
+            "불빛을 끄고 건너 소음 1을 낮추고 잠실 상층 평판 1을 얻는 대신 진실 점수 1을 잃었다."
+          ],
+          "resolved": true
+        },
+        {
           "source_event_id": "EV_CH03_STAIR_AMBUSH",
           "next_event_id": "EV_CH03_SHOWROOM_SWEEP",
           "choice_ids": [
@@ -253,7 +266,7 @@
           "resolved": true
         }
       ],
-      "resolvedSameNextGroups": 2,
+      "resolvedSameNextGroups": 3,
       "unresolvedSameNextGroups": [],
       "sampleSplitChoices": [
         {

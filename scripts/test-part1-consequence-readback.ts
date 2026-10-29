@@ -29,8 +29,8 @@ for (const chapterId of chapterIds) {
   }
 }
 
-assert.equal(groups, 2);
-assert.equal(choices, 4);
+assert.equal(groups, 3);
+assert.equal(choices, 6);
 
 const bossCases = [
   ["CH01", { ch01_boss_route_direct: true }, /스피커를 끊어/u],

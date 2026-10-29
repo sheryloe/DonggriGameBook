@@ -120,7 +120,8 @@ export const MARGIN = 4;
 /** Above this much slack the deadline stops applying any pressure at all.
  * 2026-10-28 (user decision, row 44): 12 -> 20 hours. The CH03 rescue is 13 h from the chapter entry on the shortest route, but nine natural runs took 30-37 h and failed it every time;
  * 33 h (20 h of slack) leaves it a real deadline (79% of the chapter) while a first run can still make it. */
-export const MAX_SLACK = 20;
+// 2026-10-29 (user decision, row 44 option B, r187): 20 -> 26 hours. The CH03 rescue event moved from the skybridge (JS-07) to the upper lounge (JS-06), so its shortest reach fell from 13 h to 7 h while the deadline stays 33 h (26 h of slack); the elevator shortcut that skipped the lounge no longer defines the minimum.
+export const MAX_SLACK = 26;
 
 // Importable: the deadline test asserts against the same measurement, so the
 // report only runs when this file is the entry point.

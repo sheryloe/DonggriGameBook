@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-10-29T06:10:00.843Z",
+  "frozen_at_utc": "2026-10-29T10:17:26.075Z",
   "approval": "APR-DGB-REM-002",
   "status": "decision-h6-frozen",
   "source_files": [
@@ -16,8 +16,8 @@
     },
     {
       "relative": "private/content/data/chapters/ch03.json",
-      "bytes": 258131,
-      "sha256": "80a1626d455aba046119f7e4f482200722cd2f3825509a832ca341d120371b1e"
+      "bytes": 258436,
+      "sha256": "82bbb8d3ab233aace7fbfd8c24ce629d1de8522a58b9848a969d18d450fbd576"
     },
     {
       "relative": "private/content/data/chapters/ch04.json",
@@ -65,7 +65,7 @@
       "sha256": "930f5df03bf42093da7b6add7317d420bd5645116f0ac629d89cacffb1066326"
     }
   ],
-  "source_fingerprint_sha256": "b9080c34012e094ac3f2a681bdbd3765ecab45c35bfebaca5310cb349869a3e9",
+  "source_fingerprint_sha256": "ca5dee42518d2cc0c4d565cd037624b19f4e3d87c93e7ba7e679ec963f90a318",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -301,7 +301,7 @@
     "covers_10000": true
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v44 source refresh after the 2026-10-29 r184 text lane (plan step 4): 15 text edits in the pinned chapter JSON (five 「B2」 choice labels now say 「지하 주차장」, five risk labels, one 「실패하면」 label, two carry lines, two chapter-entry bodies); text only, no effect, condition, route, flag, quest, deadline or ending rule changed. Endings stay [24,64,48,96,280].",
-  "supersedes_authority_sha256": "05ba28ef06aec5579ff3e66accb3e186c50d2b719831cbbc324cffc8806e0f96",
-  "authority_sha256": "6df2fc497713ae7f9d52ec14635fbc428ac02187506dbd35f4202a86ee804ed0"
+  "refresh_reason": "P1 v46 source refresh (supersedes the same-day v45) after the 2026-10-29 r187 row 44 lane (user decision 2026-10-29, option B): the CH03 rescue event EV_CH03_RESCUE_DETOUR and its two outcomes move from JS-07 (skybridge) to JS-06 (upper lounge) with priority 60 -> 85, the four JS-05/JS-02 links into EV_CH03_UPPER_NEGOTIATION now enter the rescue event first, its outcomes continue to EV_CH03_UPPER_NEGOTIATION, ch03_bridge_signal continues to EV_CH03_GLASS_PREP, and the two rescue quest tracks no longer wait for flag:ch03_rescue_signal. Two consequence_text readback sentences were added to the two EV_CH03_SKYBRIDGE choices (which now share EV_CH03_GLASS_PREP). No choice effect, flag, reward, ending rule or deadline hour changed. Endings stay [24,64,48,96,280].",
+  "supersedes_authority_sha256": "753a0898abe7fc1619b88f322235230014b977e9668e0574b94b80bf8c4e85c6",
+  "authority_sha256": "cee7556d37d18f79d04b9c99e6cd8fdf0c2bfef0b6f6eae908a778a1063a2dc7"
 }

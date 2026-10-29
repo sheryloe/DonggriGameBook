@@ -84,7 +84,7 @@ assert.equal(rows.length, 213);
 assert.equal(new Set(rows.map((row) => row.chapter_id + "::" + row.outcome_event_id)).size, 213);
 assert.equal(rows.filter((row) => row.combat).length, 6);
 assert.equal(rows.filter((row) => row.targetEventConditions.length > 0).length, 44);
-assert.equal(projectionSha, "4da7c21efaa792fe3342c1e879cf002440650735036065c2515a10216ce16ee7");
+assert.equal(projectionSha, "87380cbf6c759c113e4f7b8ccc1d661cb64707aa80500f7d02a75ac0ea2141b7");
 const initial: any = useGameStore.getState();
 for (const [index, row] of rows.entries()) {
   const transaction = beginLastChoiceTransaction(row.chapter_id, row.source, row.choice);
