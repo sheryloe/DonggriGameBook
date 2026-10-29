@@ -244,6 +244,39 @@ function TravelCostChips({ cost, infectionNow = 0 }: { cost: { time: number; noi
   );
 }
 
+/** Gamer review 89/48/82 (r182): every place on a chapter map gets its own picture. A node's candidates are the art keys its events use, most used
+ *  first (ties by key). The old rule took each node's first candidate alone, so two places whose events share a key (CH02 NR-06 sluice room and NR-07
+ *  culvert both led with bg_dongjak_culvert on a 6-6 tie; CH04 MJ-02 and MJ-03 with bg_cold_warehouse) showed one picture twice. Now the places with the
+ *  fewest candidates choose first, each takes its first candidate whose resolved picture no other place holds, and only a place with nothing left
+ *  repeats its top pick. Candidates are compared by the picture they resolve to, since two keys can alias one file. */
+function assignNodeArt(
+  chapter: { nodes: Array<{ node_id: string }>; events: Array<{ node_id: string; presentation?: { art_key?: string | null } | null }> },
+  resolve: (artKey: string | null) => string | null,
+): Map<string, string | null> {
+  const candidates = new Map<string, string[]>();
+  for (const node of chapter.nodes) {
+    const counts = new Map<string, number>();
+    for (const event of chapter.events) {
+      const key = event.node_id === node.node_id ? event.presentation?.art_key : null;
+      if (key && /^(bg_|p1_ch)/u.test(key)) counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+    candidates.set(node.node_id, [...counts.entries()].sort((left, right) => right[1] - left[1] || left[0].localeCompare(right[0])).map(([key]) => key));
+  }
+  const order = chapter.nodes.map((node, index) => ({ id: node.node_id, index })).sort((left, right) => candidates.get(left.id)!.length - candidates.get(right.id)!.length || left.index - right.index);
+  const taken = new Set<string>();
+  const assigned = new Map<string, string | null>();
+  for (const { id } of order) {
+    const keys = candidates.get(id)!;
+    const options = keys.length > 0 ? keys : [null];
+    const free = options.find((key) => { const url = resolve(key); return url !== null && !taken.has(url); });
+    const key = free !== undefined ? free : options[0];
+    const url = resolve(key);
+    if (url) taken.add(url);
+    assigned.set(id, url);
+  }
+  return assigned;
+}
+
 /** Gamer review 89/49 (2026-10-20): the 16:9 picture filled the thumbnail box with no horizontal room, so a different object-position
  *  changed nothing. The picture is now zoomed 1.7x inside a clipping frame, around a point that is stable per node id
  *  (x 22..78%, y 30..70%), so neighbouring places show different parts of the scene. */
@@ -520,6 +553,15 @@ export const ChapterMapScreen: React.FC = () => {
   const atExit = Boolean(currentNode && chapter.exit_node_ids?.includes(currentNode.node_id));
   const exitHeld = atExit && lockedKeyEvents.length > 0;
   const lockedKeyReasons = lockedKeyEvents.map((entry) => ({ ...entry, readable: lockReasonWithPlace(entry.reason, chapter.events, chapter.nodes, { nodeId: currentNode?.node_id, selfTitles: [entry.title] }) }));
+  // r182 (row 50): a node card prints its lock sentence in at most three lines, so the whole sentence for every other shut key place sits in this
+  // fold in the left panel (the place the player stands on already has its own rows above).
+  const otherLockedKeyRows = chapter.nodes.filter((node) => node.node_id !== currentNode?.node_id).flatMap((node) => {
+    const keyHere = chapter.events.some((event) => event.node_id === node.node_id && ["boss", "extraction"].includes(String(event.event_type ?? "").toLowerCase()) && !store.completedEvents.includes(event.event_id));
+    const locked = keyHere ? eventRunner.lockedKeyEvents(chapter, node) : [];
+    if (locked.length === 0) return [];
+    const selfTitles = locked.map((entry) => entry.title);
+    return [{ nodeId: node.node_id, name: node.name, text: `${selfTitles.map((title) => `「${title}」`).join("·")} 잠김 · ${locked.map((entry) => lockReasonWithPlace(entry.reason, chapter.events, chapter.nodes, { nodeId: node.node_id, selfTitles })).join(" · ")}` }];
+  });
   // UI polish 2026-10-03 (r124 review 42): 「현재 위치 열기」 stayed pressable where nothing could open and the press did
   // nothing. This mirrors what eventRunner.enterNode does on a press of the current node — the travel target's own
   // event, a rest, the exit, or an event that can open here (a repeat search included) — and nothing else.
@@ -594,15 +636,8 @@ export const ChapterMapScreen: React.FC = () => {
   };
 
   // Gamer review 89/48: each place on the map carries a small crop of the scene it opens onto — the art its events already use.
-  const nodeArtUrl = (nodeId: string): string | null => {
-    const counts = new Map<string, number>();
-    for (const event of chapter.events) {
-      const key = event.node_id === nodeId ? event.presentation?.art_key : null;
-      if (key && /^(bg_|p1_ch)/u.test(key)) counts.set(key, (counts.get(key) ?? 0) + 1);
-    }
-    const key = [...counts.entries()].sort((left, right) => right[1] - left[1] || left[0].localeCompare(right[0]))[0]?.[0];
-    return contentLoader.resolveImageUrl(chapter.chapter_id, key ?? null, bgPath);
-  };
+  const nodeArtByNode = assignNodeArt(chapter, (artKey) => contentLoader.resolveImageUrl(chapter.chapter_id, artKey, bgPath));
+  const nodeArtUrl = (nodeId: string): string | null => nodeArtByNode.get(nodeId) ?? null;
 
   const getNodeType = (nodeId: string) => {
     const node = chapter.nodes.find((entry) => entry.node_id === nodeId);
@@ -651,6 +686,7 @@ export const ChapterMapScreen: React.FC = () => {
               store.setPendingTravel(null);
             }}>선택 탐색 건너뛰기</button> : null}
             {lockedKeyReasons.map((entry) => <div key={entry.eventId} className="status-chip tactical-frame map-locked-key-row" data-locked-key-event={entry.eventId} title={entry.reason} style={{ width: "100%", background: "rgba(227,75,75,0.12)", color: "#ffb0a8", justifyContent: "start", whiteSpace: "normal" }}><span>잠긴 사건 · {entry.title}</span><span className="map-locked-key-why">열리려면 · {entry.readable}</span></div>)}
+            {otherLockedKeyRows.length > 0 ? <details className="map-lock-full tactical-frame" data-map-lock-full="true"><summary>잠긴 핵심 구역 · 열리는 조건 전문 ({otherLockedKeyRows.length})</summary>{otherLockedKeyRows.map((row) => <p key={row.nodeId} data-map-lock-full-node={row.nodeId}><strong>{row.name}</strong> {row.text}</p>)}</details> : null}
             {canReturnToResult ? <button type="button" className="secondary-action tactical-frame" data-testid="return-to-chapter-result" onClick={() => {
               playChoiceSelect();
               store.setScreen("RESULT");
@@ -819,7 +855,7 @@ export const ChapterMapScreen: React.FC = () => {
             const moveRisk = moveCost ? travelCostText(moveCost) : null;
             const moveInfectionWarning = isReachable ? travelInfectionWarning(moveCost, infectionNow) : null;
             return (
-              <button key={node.node_id} type="button" data-map-node-id={node.node_id} aria-current={isCurrent ? "location" : undefined} data-travel-target={isTravelTarget ? "true" : undefined} className={`map-node tactical-frame ${isCurrent ? "current" : ""} ${isVisited ? "visited" : ""} ${isEnabled ? "reachable" : ""} ${isTravelTarget ? "travel-target" : ""} ${nodeType}`} title={blockedReason ? `필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : node.name} aria-label={[blockedReason ? `${node.name}, 잠긴 경로, 필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : moveRisk ? `${node.name}, ${moveRisk}` : node.name, moveInfectionWarning, deadlineWarning?.text, ...deadlinesHere.map((row) => `${row.deadline.label} 기한 장소, ${hoursText(row.hoursLeft)} 남음`), keyLockWhy ? (keyEventState === "partial" ? `${reachLine ? "도착하면 열 사건 있음" : "열 수 있는 사건 있음"}, ${keyLockLineFull}` : `핵심 사건 잠김, 열리려면 ${keyLockWhyFull}`) : null, blockedReason ? reachLine : null, strandsTarget ? "이 길로 가면 이동 목표로 돌아올 수 없음" : null, isRestEligibleNode(currentChapterId, node) ? "은신처" : null, nothingLeft ? "남은 일 없음" : null].filter(Boolean).join(", ")} style={{ left: mapLayout.points[node.node_id].x, top: mapLayout.points[node.node_id].y, background: isCurrent ? "var(--accent-color)" : isTravelTarget ? "linear-gradient(rgba(219,176,92,0.24), rgba(219,176,92,0.24)), rgba(8, 10, 11, 0.86)" : isEnabled ? "linear-gradient(rgba(156, 207, 214, 0.2), rgba(156, 207, 214, 0.2)), rgba(8, 10, 11, 0.84)" : "rgba(5, 7, 8, 0.85)", borderColor: isCurrent ? "var(--accent-color)" : isTravelTarget ? "var(--gold-color)" : isEnabled ? "rgba(156, 207, 214, 0.5)" : "rgba(255, 255, 255, 0.15)", color: isCurrent ? "#08262a" : "inherit", boxShadow: isCurrent ? "0 0 20px var(--accent-glow)" : isTravelTarget ? "0 0 18px rgba(219,176,92,0.28)" : isEnabled ? "0 0 10px rgba(156, 207, 214, 0.1)" : "none", width: mapLayout.nodeWidth }} onClick={() => { if (isEnabled) selectMapNode(node); }} disabled={!isEnabled}>
+              <button key={node.node_id} type="button" data-map-node-id={node.node_id} aria-current={isCurrent ? "location" : undefined} data-travel-target={isTravelTarget ? "true" : undefined} className={`map-node tactical-frame ${isCurrent ? "current" : ""} ${isVisited ? "visited" : ""} ${isEnabled ? "reachable" : ""} ${isTravelTarget ? "travel-target" : ""} ${nodeType}`} title={[blockedReason ? `필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : node.name, keyLockLineFull].filter(Boolean).join(" — ")} aria-label={[blockedReason ? `${node.name}, 잠긴 경로, 필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : moveRisk ? `${node.name}, ${moveRisk}` : node.name, moveInfectionWarning, deadlineWarning?.text, ...deadlinesHere.map((row) => `${row.deadline.label} 기한 장소, ${hoursText(row.hoursLeft)} 남음`), keyLockWhy ? (keyEventState === "partial" ? `${reachLine ? "도착하면 열 사건 있음" : "열 수 있는 사건 있음"}, ${keyLockLineFull}` : `핵심 사건 잠김, 열리려면 ${keyLockWhyFull}`) : null, blockedReason ? reachLine : null, strandsTarget ? "이 길로 가면 이동 목표로 돌아올 수 없음" : null, isRestEligibleNode(currentChapterId, node) ? "은신처" : null, nothingLeft ? "남은 일 없음" : null].filter(Boolean).join(", ")} style={{ left: mapLayout.points[node.node_id].x, top: mapLayout.points[node.node_id].y, background: isCurrent ? "var(--accent-color)" : isTravelTarget ? "linear-gradient(rgba(219,176,92,0.24), rgba(219,176,92,0.24)), rgba(8, 10, 11, 0.86)" : isEnabled ? "linear-gradient(rgba(156, 207, 214, 0.2), rgba(156, 207, 214, 0.2)), rgba(8, 10, 11, 0.84)" : "rgba(5, 7, 8, 0.85)", borderColor: isCurrent ? "var(--accent-color)" : isTravelTarget ? "var(--gold-color)" : isEnabled ? "rgba(156, 207, 214, 0.5)" : "rgba(255, 255, 255, 0.15)", color: isCurrent ? "#08262a" : "inherit", boxShadow: isCurrent ? "0 0 20px var(--accent-glow)" : isTravelTarget ? "0 0 18px rgba(219,176,92,0.28)" : isEnabled ? "0 0 10px rgba(156, 207, 214, 0.1)" : "none", width: mapLayout.nodeWidth }} onClick={() => { if (isEnabled) selectMapNode(node); }} disabled={!isEnabled}>
                 {nodeThumb ? <span className="map-node-thumb-frame" aria-hidden="true"><img className="map-node-thumb" src={nodeThumb} alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ transformOrigin: `${thumbFocus(node.node_id).x}% ${thumbFocus(node.node_id).y}%` }} /></span> : null}
                 <div className="map-node-icon" aria-hidden="true" />
                 <span className="map-node-name">{node.name}</span>

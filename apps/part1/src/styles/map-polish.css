@@ -76,14 +76,20 @@
 /* ---- 50: why a key event is shut, in two lines instead of one run-on ---- */
 .map-screen .map-meta .map-locked-key-row { display: grid; gap: 2px; padding: 7px 10px; line-height: 1.4; }
 .map-locked-key-row .map-locked-key-why { color: var(--text-main); font-weight: 600; font-size: 0.74rem; }
-/* 2026-10-20 (rescore r134 row 50): the lock sentence was 11px and cut after 3 lines (2 on phones); 12px and 4 (3). */
+/* r182 (row 50): the full lock sentences the node cards clip at three lines. A closed fold is one 44px row. */
+.map-screen .map-meta .map-lock-full { width: 100%; padding: 0; background: rgba(227, 75, 75, 0.08); color: var(--text-main); font-size: 0.78rem; line-height: 1.45; }
+.map-screen .map-meta .map-lock-full > summary { display: flex; align-items: center; min-height: 44px; padding: 4px 10px; cursor: pointer; font-weight: 700; color: #ffb0a8; word-break: keep-all; }
+.map-screen .map-meta .map-lock-full > p { margin: 0; padding: 6px 10px 8px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.76rem; word-break: keep-all; overflow-wrap: anywhere; }
+.map-screen .map-meta .map-lock-full > p strong { display: block; color: var(--text-main); }
+/* 2026-10-20 (rescore r134 row 50): the lock sentence was 11px and cut after 3 lines (2 on phones); 12px and 4 (3).
+   r182 (row 50, atom 「card sentence at most 3 lines」, r181 scan375 longest 5): 3 lines at every width. The whole sentence stays in the card's tooltip and aria-label, and the left panel prints it in full for the place the player stands on. */
 .map-canvas .map-node .map-node-key-why {
   margin-top: 2px;
   color: var(--text-muted);
   font-size: 0.75rem;
   line-height: 1.35;
   display: -webkit-box;
-  -webkit-line-clamp: 6;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -199,7 +205,7 @@
   .map-mobile-next-summary strong { display: block; font-size: 0.86rem; line-height: 1.3; overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; word-break: keep-all; }
   .map-mobile-next-summary small { display: -webkit-box; color: var(--text-muted); font-size: 0.75rem; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: normal; -webkit-line-clamp: 3; -webkit-box-orient: vertical; word-break: keep-all; }
   .map-mobile-next .map-mobile-next-locate { min-height: 44px; min-width: 0; width: auto; padding: 6px 12px; font-size: 0.76rem; white-space: nowrap; }
-  .map-canvas .map-node .map-node-key-why { -webkit-line-clamp: 5; }
+  .map-canvas .map-node .map-node-key-why { -webkit-line-clamp: 3; }
 }
 @media (prefers-reduced-motion: reduce) { .map-mobile-next { transition: none; } }
 .map-canvas .map-node .map-node-deadline-place strong { display: block; font-weight: 900; }
@@ -219,8 +225,11 @@
 .map-deadline-row .map-deadline-row-route.is-over { color: #ffb0a8; }
 .map-canvas .map-node .map-node-deadline-open { display: block; margin-top: 2px; font-weight: 800; overflow-wrap: anywhere; word-break: keep-all; }
 /* ---- 41/89: locked node thumbnail brightness (row 41/89 target: mean brightness >= 40) ---- */
+.map-canvas .map-node:disabled { opacity: 0.85; }
 .map-canvas .map-node:disabled .map-node-thumb {
-  filter: grayscale(0.55) brightness(0.72);
+  /* r182: the card itself is drawn at 0.75 opacity when disabled (index.css; 0.85 here), so the picture is lifted (brightness 1.3, contrast 0.6 pulls the dark pixels up without clipping them) to reach a rendered mean of 40+ (r181 brightness 0.72: 28.1). Grayscale and the haze keep it reading as shut. */
+  filter: grayscale(0.7) brightness(1.3) contrast(0.6);
+  opacity: 1;
 }
 
 /* ---- 64: node card touch target and height optimization (row 64) ---- */
