@@ -216,7 +216,7 @@
   .encounter-screen .encounter-buttons .encounter-action-card.bp-recovery-card { padding: 9px 12px; gap: 4px; }
   .encounter-screen .encounter-buttons .bp-card-num { display: none !important; }
   .encounter-screen .encounter-buttons .bp-card-key { font-size: 0.84rem; }
-  .encounter-screen .encounter-buttons .bp-card-tags .encounter-slip-tag { font-size: 0.66rem !important; }
+  .encounter-screen .encounter-buttons .bp-card-tags .encounter-slip-tag { font-size: 0.75rem !important; }
 
   /* The floating 설정·오디오 buttons sat on top of the last card; leave room to scroll it clear. */
   .encounter-screen .encounter-log { padding-bottom: 56px; }

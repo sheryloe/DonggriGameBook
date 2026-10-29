@@ -280,3 +280,10 @@
   .map-canvas .map-node .map-node-key-why { line-height: 1.2; }
   .map-canvas .map-node .map-node-research-preview { line-height: 1.25; }
 }
+
+/* r190: the worst 375 canvas was 1,213px (limit 1,200) before the 12px text floor; the card picture is 30px and the preview line one step tighter to pay for it. */
+@media (max-width: 560px) {
+  .map-canvas .map-node .map-node-thumb-frame { height: 30px; margin-bottom: 2px; }
+  .map-canvas .map-node .map-node-research-preview { margin-top: 1px; line-height: 1.2; }
+  .map-canvas .map-node { padding-top: 3px; padding-bottom: 3px; }
+}

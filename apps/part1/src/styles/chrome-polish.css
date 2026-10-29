@@ -260,3 +260,28 @@
   .briefing-screen .carry-over-panel .carry-over-row { gap: 4px; }
   .briefing-screen .carry-over-panel .status-chip { padding: 3px 7px; font-size: 0.74rem; }
 }
+
+/* r190 (rescore r189 row 57): the 375px full-screen scan found 53 texts under 12px (10.24-11.84px). Floor of 12px for the small labels, chips and captions; nothing is removed.
+   `.part1-app` raises the specificity above the per-screen rules (some of them carry !important). */
+@media (max-width: 560px) {
+  .part1-app .eyebrow,
+  .part1-app .panel-label,
+  .part1-app .receipt-axis-summary,
+  .part1-app .battle-header .status-chip,
+  .part1-app [class*="carry-over-row"] .status-chip,
+  .part1-app .encounter-tags .status-chip,
+  .part1-app .encounter-slip-tag,
+  .part1-app .bp-settlement-caption,
+  .part1-app .encounter-settlement-skip,
+  .part1-app .result-stat-delta,
+  .part1-app .axis-shift-toast__note,
+  .part1-app [class*="prologue-sequence__tr"],
+  .part1-app .prologue-sequence__status,
+  .part1-app .route-summary-receipt__kicker,
+  .part1-app .route-summary-receipt__lock,
+  .part1-app .ending-coda-beat-mark,
+  .part1-app .map-node-research-preview,
+  .part1-app .map-locked-key-why,
+  .part1-app .choice-chip > em,
+  .part1-app .outcome-route-shift .eyebrow { font-size: 12px !important; }
+}

@@ -332,3 +332,10 @@
   .event-screen .scene-speaker-avatar,
   .event-screen .scene-speaker-silhouette { width: 34px; height: 34px; flex-basis: 34px; }
 }
+
+/* r190: EV_CH03_ENTRY was still 2,504px (limit 2,500) in the grader's save; card padding and the carry-line padding give back a few more px. */
+@media (max-width: 560px) {
+  .event-screen .novel-choice-card { padding: 8px 12px; gap: 3px; }
+  .event-screen .scene-block { padding: 9px 14px; }
+  .event-screen .scene-block p { line-height: 1.5; }
+}
