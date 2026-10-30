@@ -285,3 +285,15 @@
   .part1-app .choice-chip > em,
   .part1-app .outcome-route-shift .eyebrow { font-size: 12px !important; }
 }
+
+/* r192 (rescore r191 row 57): the r190 scan did not open these. On phones the 설정 window labels, the 오디오 window (label, level, 끄기), the 보관함 tabs and item meta lines, the failure
+   readout's 「한계 100%」 and the map card's type pill (text drawn by ::before) were 10.24-11.84px; 12px now. Nothing is removed. */
+@media (max-width: 560px) {
+  .part1-app .audio-mixer-row > span,
+  .part1-app .audio-mixer-row > output,
+  .part1-app .audio-mixer-row > .audio-mixer-mute,
+  .part1-app .inventory-tabs .tab-btn,
+  .part1-app .item-meta span,
+  .part1-app .failure-readouts small,
+  .part1-app .map-canvas .map-node .map-node-icon { font-size: 12px !important; }
+}

@@ -294,3 +294,28 @@
   .map-canvas .map-node .map-node-thumb-frame { height: 34px; }
   .map-canvas .map-node .map-node-key-why { padding-inline: 12px; }
 }
+
+/* r192 (rescore r191 defect 3): the worst 375 canvas (first strategy, chapter 1) was 1,199px against the 1,200px limit; one more lock-sentence line would have crossed it. The picture stays
+   34px; the space between the lines of a card is tighter (a card is 6-16px lower, the canvas about 30px) so the worst canvas has 12px or more to spare. */
+@media (max-width: 560px) {
+  .map-screen .map-canvas .map-node { padding-top: 2px; padding-bottom: 2px; }
+  .map-screen .map-canvas .map-node .map-node-thumb-frame { margin-bottom: 1px; }
+  .map-screen .map-canvas .map-node .map-node-name { line-height: 1.25; }
+  .map-screen .map-canvas .map-node .map-node-state,
+  .map-screen .map-canvas .map-node .map-node-safehouse-label,
+  .map-screen .map-canvas .map-node .map-node-deadline-place { margin-top: 2px; }
+  .map-screen .map-canvas .map-node .map-node-key,
+  .map-screen .map-canvas .map-node .map-node-reach,
+  .map-screen .map-canvas .map-node .map-node-key-why,
+  .map-screen .map-canvas .map-node .map-node-deadline-warning { margin-top: 1px; }
+  .map-screen .map-canvas .map-node .map-node-cost { margin-top: 3px; }
+  .map-screen .map-canvas .map-node .map-node-reach,
+  .map-screen .map-canvas .map-node .map-node-risk-warning,
+  .map-screen .map-canvas .map-node .map-node-deadline-warning { line-height: 1.25; }
+}
+
+/* r192 (rescore r191 defect 4): at 1280 one lock sentence (「판교 진입권」 잠김 · 먼저 「분류 라인 '피커'」(패키지 분류 메인홀)…) ran 133px in a 130px box and the last 3px were cut.
+   The clamp's ellipsis is what runs past the box. A 12px side padding (the one r191 gave phones) keeps it inside; an 8px negative margin gives most of that width back (text 122px, box 146px inside the 152px card). */
+@media (min-width: 561px) {
+  .map-canvas .map-node .map-node-key-why { padding-inline: 12px; margin-inline: -8px; }
+}
