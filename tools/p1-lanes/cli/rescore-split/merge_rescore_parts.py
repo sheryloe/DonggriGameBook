@@ -15,19 +15,26 @@ BAND = re.compile(r"^\|\s*([A-J])\b[^|]*\|\s*\*{0,2}(\d+)\*{0,2}\s*\|")
 
 
 def parse(path):
+    """Rows are read only under a heading that starts with `## 행`, band sums only under `## 구간 합계`; other tables
+    (승인 Y 원자, 측정 불가, 내려간 행) also start with `| <row> |` and must not count as rows."""
     rows, bands = {}, {}
+    section = ""
     for line in pathlib.Path(path).read_text(encoding="utf-8").splitlines():
-        m = ROW.match(line)
-        if m:
-            n = int(m.group(1))
-            if 1 <= n <= 100:
-                if n in rows:
-                    raise SystemExit(f"{path}: row {n} appears twice")
-                rows[n] = (m.group(2), float(m.group(3)), line)
-                continue
-        b = BAND.match(line)
-        if b:
-            bands[b.group(1)] = int(b.group(2))
+        if line.startswith("## "):
+            section = "rows" if line.startswith("## 행") else ("bands" if line.startswith("## 구간 합계") else "")
+            continue
+        if section == "rows":
+            m = ROW.match(line)
+            if m:
+                n = int(m.group(1))
+                if 1 <= n <= 100:
+                    if n in rows:
+                        raise SystemExit(f"{path}: row {n} appears twice")
+                    rows[n] = (m.group(2), float(m.group(3)), line)
+        elif section == "bands":
+            b = BAND.match(line)
+            if b:
+                bands[b.group(1)] = int(b.group(2))
     return rows, bands
 
 
