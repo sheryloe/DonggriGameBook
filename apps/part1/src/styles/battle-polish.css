@@ -260,3 +260,17 @@
 @media (max-width: 560px) {
   .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement) { min-height: 236px !important; }
 }
+
+/* r191 (rescore r190 row 70): the one-line receipt summary during a fight (r183) was cut by an ellipsis in every first-strategy 375 run (296-538px of text in a 229px line).
+   It wraps and shows the whole list; the 「자세히」 button stays. */
+@media (max-width: 560px) {
+  .part1-app[data-screen-id="BATTLE"] .receipt-panel.last-choice-receipt .receipt-axis-summary {
+    display: block;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+    line-height: 1.35;
+  }
+}

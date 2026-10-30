@@ -59,3 +59,16 @@
     word-break: keep-all;
   }
 }
+
+/* r191 (rescore r190 row 70): since the 12px floor (r190) the combat reward receipt's heading 「서비스 계단 매복」 (123px) lost 5px to its 「전투 정산」 label and ended in an ellipsis on a phone.
+   On a phone the title wraps (keep-all) instead of being cut, the same as the desktop rule above; the floor stays. */
+@media (max-width: 560px) {
+  .part1-app .combat-reward-receipt[data-collapsed="true"] > header > div > strong {
+    min-width: 0;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+}

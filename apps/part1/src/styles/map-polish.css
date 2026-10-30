@@ -287,3 +287,10 @@
   .map-canvas .map-node .map-node-research-preview { margin-top: 1px; line-height: 1.2; }
   .map-canvas .map-node { padding-top: 3px; padding-bottom: 3px; }
 }
+
+/* r191 (rescore r190 rows 49/50/89): the card picture was 30px (126x30, a strip) since r190; it is 34px again (36px made the worst 375 canvas 1,213px, limit 1,200).
+   The lock sentence is clamped to 3 lines with an ellipsis; when line 3 ended in 「 · 」 the ellipsis ran 4px past the 126px box and was cut. A 12px side padding keeps the ellipsis inside the box (measured on 5 sentences: 0px past the box; 4, 8, 10px and uneven paddings still left 1-4px on some). */
+@media (max-width: 560px) {
+  .map-canvas .map-node .map-node-thumb-frame { height: 34px; }
+  .map-canvas .map-node .map-node-key-why { padding-inline: 12px; }
+}
