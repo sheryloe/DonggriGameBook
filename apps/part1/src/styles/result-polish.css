@@ -268,3 +268,12 @@
   .result-screen:not(.result-screen--ending) .result-layout .result-stats .result-stat-delta,
   .result-screen:not(.result-screen--ending) .result-layout .result-stats .result-stat-peak { margin-top: 0; line-height: 1.2; }
 }
+
+/* r193 (rescore r192 defect 1): at 375 the chapter-5 (ending-style) result tiles are 84px wide with 8px padding, a 68px line; 「이 장 그대로」 (12px mono, 74px) ended in an ellipsis in 3 of 6 runs.
+   The line now wraps instead of being cut (every width, every tile), and the ending tiles take 4px of side padding at phone width so the phrase still fits on one line at 375. At 360 (63px line) it wraps to two lines.
+   Chapter-result tiles (88px line at 375) are unchanged. */
+.result-screen .result-stat-delta { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .result-screen.result-screen--ending .result-layout .result-stats > div { padding-inline: 4px; }
+  .result-screen.result-screen--ending .result-stat-delta { letter-spacing: 0; }
+}

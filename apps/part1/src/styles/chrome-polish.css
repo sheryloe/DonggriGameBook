@@ -297,3 +297,12 @@
   .part1-app .failure-readouts small,
   .part1-app .map-canvas .map-node .map-node-icon { font-size: 12px !important; }
 }
+
+/* r193 (rescore r192 defect 4): the wide 「기한 의뢰」 button of the 1280 safehouse (「선착장의 거래」) scrolled 1,024px in a 1,010px box in 2 of 3 runs. `.primary-action:hover::before` (index.css) sends the box's top-left corner mark to left: 100%
+   in 0.5s; the mark is 12px wide, so it stood 12px past the right edge (cut by overflow: hidden, but counted in the scroll width: 1,010 + 12 + the 2px of the bottom-right mark). The corner marks of buttons now sit flush inside
+   the box and the hover slide ends in the top-right corner. Nothing is added or removed; the 2px of scroll width that every button's bottom-right mark added is gone too. */
+.primary-action.tactical-frame::before { left: 0; }
+.primary-action.tactical-frame::after { right: 0; }
+.primary-action.tactical-frame:hover::before,
+.choice-card.tactical-frame:hover::before,
+.battle-buttons button.tactical-frame:hover::before { left: calc(100% - 12px); }
