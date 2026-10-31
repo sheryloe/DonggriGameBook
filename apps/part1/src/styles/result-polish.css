@@ -277,3 +277,17 @@
   .result-screen.result-screen--ending .result-layout .result-stats > div { padding-inline: 4px; }
   .result-screen.result-screen--ending .result-stat-delta { letter-spacing: 0; }
 }
+
+/* r194 (rescore r193 row 66): the chapter-5 (ending-style) result tiles were 102px high at 375 (first row) and 116px at 360 (「이 장 그대로」 wrapped to two lines), over the 90px line.
+   Same compaction the chapter results got in r183 (7px block padding, tight line spacing), plus 2px of tile side padding and a narrower record frame at phone width so 「이 장 그대로」 (12px mono, ~74px) stays on one line at 360 as well. */
+@media (max-width: 560px) {
+  .result-screen.result-screen--ending .result-layout .result-stats > div { padding-block: 7px; }
+  .result-screen.result-screen--ending .result-layout .result-stats strong { margin-top: 2px; line-height: 1.15; }
+  .result-screen.result-screen--ending .result-layout .result-stats .result-stat-delta,
+  .result-screen.result-screen--ending .result-layout .result-stats .result-stat-peak { margin-top: 0; line-height: 1.2; }
+}
+@media (max-width: 420px) {
+  .result-screen.result-screen--ending .result-record-fold > .result-stats { padding-inline: 8px; gap: 6px !important; }
+  .result-screen.result-screen--ending .result-layout .result-stats > div { padding-inline: 2px; }
+  .result-screen.result-screen--ending .result-stat-delta { white-space: nowrap; }
+}

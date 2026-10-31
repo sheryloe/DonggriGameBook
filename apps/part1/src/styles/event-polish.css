@@ -344,3 +344,14 @@
    has a 12-character label that has not wrapped since r179 (white-space: nowrap), so the chip content ran 188px in a 161px chip. A label still keeps one line while it fits; one wider than the chip less 24px (room for the value)
    wraps at its spaces. 「주의」, 「얻는 것」, 「단파 증폭기」 and the other short labels are untouched. */
 .event-screen .novel-choice-card .choice-chip > em { white-space: normal; max-width: calc(100% - 24px); overflow-wrap: normal; word-break: keep-all; }
+
+/* r194 (rescore r193 row 22): the largest 375 event card went 254 -> 268px with r193's wrap rule (EV_CH01_ROOFTOP_SIGNAL: its 188px chip label 「마지막 뉴스 오프닝 테이프」 now takes two lines, as it has to).
+   The same rule left only 24px beside the label, so 「방송국 비상 송출 로그」 (137px + 「+1」) in EV_CH01_ARCHIVE_DECISION wrapped too; the label now keeps 16px for its value and stays on one line while it fits.
+   The 14px the wrapped chips added are taken back out of the chip rows at phone width (chip padding 3px 3px, min height 24px, row gap 3px). No text or chip is removed, the 12px text stays. */
+@media (max-width: 560px) {
+  .event-screen .novel-choice-card .choice-chip > em { max-width: calc(100% - 16px); }
+  .event-screen .novel-choice-card:not(.is-single-path) .choice-chip,
+  .event-screen .novel-event-layout .ch01-choice-list.is-revealed .novel-choice-card .choice-chip { padding: 3px; min-height: 24px; }
+  .event-screen .novel-event-layout .novel-choice-card:not(.is-single-path) .choice-chip-row,
+  .event-screen .novel-event-layout .ch01-choice-list.is-revealed .novel-choice-card .choice-chip-row { row-gap: 3px; }
+}
