@@ -274,3 +274,13 @@
     line-height: 1.35;
   }
 }
+
+/* r196 (row 31): an ordinary fight shows its enemy's registry line (behavior + weak points) under the place line, the way a boss shows its rule.
+   Cool tone, not gold, so it does not read as a boss. Wraps to at most two lines on a phone; the 12px floor holds. */
+.encounter-screen .encounter-kind-rule { margin: 4px 0 0; padding: 3px 10px; border-left: 2px solid rgba(156, 207, 214, 0.55); color: #cfe3e6; font-size: 0.82rem; line-height: 1.45; background: rgba(156, 207, 214, 0.07); word-break: keep-all; max-width: 760px; }
+@media (max-width: 640px) {
+  .encounter-screen .encounter-kind-rule { font-size: 0.8rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .encounter-screen .encounter-kind-rule { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; }
+}

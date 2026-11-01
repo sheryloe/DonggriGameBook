@@ -110,6 +110,13 @@ export const StatsModal: React.FC = () => {
           오염이 오르면 그 4분의 1만큼 감염 위험도 오릅니다.
           <br />
           은신처에 처음 도착하면 소음·오염·감염 위험 -15, 부상 -8.
+          {/* r196 (row 47): three rules that only the survival log and a passing notice used to state; wording follows eventRunner.enterNode (WI-157), ChapterMapScreen canDeferTravel and eventRunner keyDefeat (WI-175). */}
+          <br />
+          <span data-stat-rule="travel-detour">이동 목표가 걸려 있으면 처음 들른 경유 노드는 이동만 하고 사건이 열리지 않습니다. 그 노드를 다시 누르면 엽니다.</span>
+          <br />
+          <span data-stat-rule="optional-travel-defer">선택 탐색 목표가 걸린 채 다른 길을 누르면 그 목표는 자동으로 보류됩니다.</span>
+          <br />
+          <span data-stat-rule="key-fight-retry">핵심 교전에서 져도 그 사건은 닫히지 않습니다. 숨을 고른 뒤 다시 도전할 수 있습니다.</span>
         </div>
 
         <div style={{ marginTop: "10px", padding: "12px", border: "1px dashed rgba(156,207,214,0.2)", fontSize: "0.78rem", fontFamily: "var(--mono-family)", opacity: 0.72, lineHeight: "1.5" }}>
