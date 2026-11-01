@@ -355,3 +355,20 @@
   .event-screen .novel-event-layout .novel-choice-card:not(.is-single-path) .choice-chip-row,
   .event-screen .novel-event-layout .ch01-choice-list.is-revealed .novel-choice-card .choice-chip-row { row-gap: 3px; }
 }
+
+/* r195 (rescore r194 row 22): 94 of 333 phone choice cards (375px, probe_card_widths) were taller than 160px, largest 254px. More of the card's own air comes out;
+   every sentence, chip, 12px text size and the 44px 「상세」 tap area stay. Card padding 8/10px -> 6px (the CH01 revealed cards kept 10px/6px gaps because their
+   selector was more specific than the r190 rule), gap -> 2px; the key-number badge (pointer:fine only) no longer makes the 「현장 선택」 line 17px instead of 14px; the preview
+   and the lock/condition notes lose a little line height and padding; chips 24 -> 22px minimum, chip row 2px margin gone. */
+@media (max-width: 560px) {
+  .event-screen .novel-choice-card,
+  .event-screen .ch01-choice-list.is-revealed .novel-choice-card { padding: 6px 12px; gap: 2px; }
+  .event-screen .novel-choice-card .choice-intent[data-choice-key]::before { line-height: 1; }
+  .event-screen .novel-choice-card strong { line-height: 1.24; }
+  .event-screen .novel-choice-card small.choice-preview-compact { line-height: 1.4; }
+  .event-screen .choice-card .choice-condition-note,
+  .event-screen .choice-card .choice-lock-note { padding: 3px 8px; line-height: 1.38; }
+  .event-screen .novel-event-layout .novel-choice-card .choice-chip-row { margin-top: 0; }
+  .event-screen .novel-event-layout .novel-choice-card:not(.is-single-path) .choice-chip:not(.choice-chip-more),
+  .event-screen .novel-event-layout .ch01-choice-list.is-revealed .novel-choice-card .choice-chip:not(.choice-chip-more) { padding: 2px 3px; min-height: 22px; }
+}

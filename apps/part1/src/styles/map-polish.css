@@ -340,3 +340,17 @@
   .map-screen .map-info .map-current-description { padding-top: 8px; }
   .map-screen .map-info .map-meta { gap: 4px; }
 }
+
+/* r195 (rescore r194, row 90): the phone map's blurred backdrop (index.css, scale(1.12) of a canvas-sized box) was drawn 1,014px tall for chapter 3
+   (canvas 906px × 1.12) from a 1672×941 drawing, i.e. stretched 1.08× vertically. The edge bleed that hides the blur's soft border now comes from a
+   12px outset instead of the scale, and the box never exceeds the drawing's own 941px height (the drawing file is unchanged; canvas size unchanged). */
+@media (max-width: 720px) {
+  .map-canvas .map-canvas-backdrop {
+    inset: auto;
+    top: -12px;
+    left: -12px;
+    width: calc(100% + 24px);
+    height: min(calc(100% + 24px), 941px);
+    transform: none;
+  }
+}

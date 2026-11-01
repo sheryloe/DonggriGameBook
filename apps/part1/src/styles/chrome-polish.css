@@ -306,3 +306,31 @@
 .primary-action.tactical-frame:hover::before,
 .choice-card.tactical-frame:hover::before,
 .battle-buttons button.tactical-frame:hover::before { left: calc(100% - 12px); }
+
+/* r195 (rescore r194, row 30): on phones 「탐색 N/M」 was in the DOM but not on screen. index.css (≤640px, G61) sets display:none on every HUD chip that
+   is not the deadline chip, so the chip was 0×0 on 34 of 34 map samples. The whole chip text (탐색 2/2 · 치료, 99px) cannot share the one
+   phone button row (deadline chip, 보관함, 내 정보, 설정·오디오) — the row is nowrap and the HUD stays under 120px (row 61) — so on phones only the
+   leading 「탐색 N/M」 (HUD.tsx .hud-action-lead, 57px) is drawn; 휴식·치료 (.hud-action-rest) stay in the tooltip / aria-label and in the map's own panels.
+   The row then gives 6px of padding back: gaps 6→4, 보관함·내 정보 min 48px wide, 설정·오디오 min 46px wide (44px high everywhere); text stays 12px.
+   Chips without a search budget (휴식·치료 only) keep the old phone behaviour (hidden). The row needs 363px, so below 375px (measured: the dock ran 6–9px off a 360px screen)
+   the chip stays hidden as before. */
+@media (min-width: 375px) and (max-width: 640px) {
+  .part1-app .hud-container .hud-actions > .status-chip[data-hud-field-actions] {
+    display: block;
+    flex: 0 0 auto;
+    width: max-content;
+    min-width: 0;
+    max-width: none;
+    padding: 4px 5px;
+    overflow: visible;
+    white-space: nowrap;
+    text-overflow: clip;
+    text-align: left;
+    line-height: 22px;
+  }
+  .part1-app .hud-container .hud-actions > .status-chip[data-hud-field-actions] .hud-action-rest { display: none; }
+  .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) { gap: 4px !important; }
+  .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) > .hud-btn { padding-inline: 6px !important; min-width: 48px; }
+  .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) .hud-dock-slot .audio-mixer-toggle { padding: 0 6px; min-width: 46px; }
+  .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) .hud-dock-slot .audio-mixer-toggles { gap: 4px; }
+}
