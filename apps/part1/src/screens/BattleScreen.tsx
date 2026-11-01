@@ -529,6 +529,7 @@ const BattleEncounter: React.FC = () => {
     loadout,
     stamina,
   }), [battleState?.enemyGroupId, currentChapterId, infection, injury, isBoss, isHumanThreat, loadout, noise, observedBonus, pressurePercent, stamina]);
+  /* r197 (row 47): same test as eventRunner isKeyEvent (boss / extraction / priority >= 70); a lost key fight does not close its event (WI-175). */ const keyEvt = contentLoader.getChapter(currentChapterId ?? "")?.events.find((event) => event.event_id === currentEventId); const keyFight = Boolean(keyEvt && (["boss", "extraction"].includes(String(keyEvt.event_type ?? "").toLowerCase()) || Number(keyEvt.priority ?? 0) >= 70));
   const bossRule = isBoss ? bossRuleLabel(currentChapterId, battleState?.enemyGroupId ?? "") : null; /* r196 (row 31): an ordinary fight shows its enemy's own registry line (behavior + weak points) as the one-line rule. */ const kindEnemy = enemyInfo?.enemy as { behavior?: string; weak_points?: string[] } | undefined; const kindRule = !isBoss && !isHumanThreat && kindEnemy?.behavior ? `${kindEnemy.behavior}${kindEnemy.weak_points?.length ? ` · 약점 ${kindEnemy.weak_points.join("·")}` : ""}` : null;
   useEffect(() => {
     if (!startStatsRef.current) startStatsRef.current = { injury: injuryPercent, infection: infectionPercent, noise, stamina };
@@ -813,6 +814,7 @@ const BattleEncounter: React.FC = () => {
               outside too); name where this fight is happening instead, and keep the chapter line as the fallback. */}
           <p className="encounter-hint">{encounterPlaceLine ?? chapterEncounterHint(currentChapterId)}</p>{kindRule ? <p className="encounter-kind-rule" data-part1-kind-rule="true">{kindRule}</p> : null}
           {isBoss && bossRule && bossCardSeen ? <p className="encounter-boss-rule" data-part1-boss-rule="true" data-boss-observed={isObserved ? "true" : "false"}>{bossRule}{isObserved ? "" : " · 먼저 살피면 약점을 찌르는 대응이 열린다"}</p> : null}
+          {keyFight ? <p className="encounter-key-rule" data-part1-key-rule="true">핵심 교전에서 져도 그 사건은 닫히지 않습니다. 숨을 고른 뒤 다시 도전할 수 있습니다.</p> : null}
         </div>
         <div className="status-chip tactical-frame encounter-alert">{isHumanThreat ? "인간 위협" : isBoss ? "중대 감염체" : "감염체 접근"}</div>
       </header>

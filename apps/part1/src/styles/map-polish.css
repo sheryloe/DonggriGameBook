@@ -354,3 +354,7 @@
     transform: none;
   }
 }
+
+/* r197 (rescore r194, row 47): the two travel rules that only the survival log and a passing notice stated now sit under the map help line, one line each,
+   with the same sentences as the stats window. They inherit the help line's 0.78rem (12.48px); nothing is clamped. */
+#map-route-help .map-route-rule { display: block; margin-top: 3px; padding-left: 8px; border-left: 2px solid rgba(156, 207, 214, 0.45); word-break: keep-all; }
