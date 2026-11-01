@@ -334,3 +334,39 @@
   .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) .hud-dock-slot .audio-mixer-toggle { padding: 0 6px; min-width: 46px; }
   .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) .hud-dock-slot .audio-mixer-toggles { gap: 4px; }
 }
+
+/* r198 (rescore r197 row 59): the three rules r196 added to the 내 정보 rule block made it 249px and the window 851px inside a 763px frame (88px of scroll at 375x812; r194 had none).
+   The rule text is unchanged. The two rule blocks use a 12px floor size, a 1.3 line height and 6px/10px padding, and the gaps between blocks shrink, so the window needs no scroll. */
+@media (max-width: 560px) {
+  .modal-content[aria-labelledby="stats-title"] .modal-header { margin-bottom: 8px; }
+  .modal-content[aria-labelledby="stats-title"] > div[style*="dashed"] { padding: 6px 10px !important; line-height: 1.3 !important; font-size: 0.75rem !important; margin-top: 6px !important; }
+  .modal-content[aria-labelledby="stats-title"] > div[data-stat-rules] { margin-top: 2px !important; }
+  .modal-content[aria-labelledby="stats-title"] > .stats-core-grid { margin-top: 8px !important; }
+  .modal-content[aria-labelledby="stats-title"] .stats-fold { margin-top: 4px; }
+  .modal-content[aria-labelledby="stats-title"] { max-height: 96dvh !important; padding: 14px 16px; }
+  .modal-content[aria-labelledby="stats-title"] .stats-core-grid { gap: 6px !important; }
+  .modal-content[aria-labelledby="stats-title"] .stats-core-grid .stat-detail-item { padding: 6px 12px !important; }
+}
+
+/* r198 (rescore r197 row 30): r195 drew the 「탐색 N/M」 chip from 375px up only; at 360px it was still display:none (0x0). The row needs 363px at 375, so 360 gets the same chip with 3px more air taken out:
+   chip padding 5->3px, row gap 4->3px, 보관함·내 정보 min width 48->44px (the 44px touch target is unchanged), 설정·오디오 padding 6->4px. Below 360px the chip stays hidden as in r195. */
+@media (min-width: 360px) and (max-width: 374px) {
+  .part1-app .hud-container .hud-actions > .status-chip[data-hud-field-actions] {
+    display: block;
+    flex: 0 0 auto;
+    width: max-content;
+    min-width: 0;
+    max-width: none;
+    padding: 4px 3px;
+    overflow: visible;
+    white-space: nowrap;
+    text-overflow: clip;
+    text-align: left;
+    line-height: 22px;
+  }
+  .part1-app .hud-container .hud-actions > .status-chip[data-hud-field-actions] .hud-action-rest { display: none; }
+  .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) { gap: 3px !important; }
+  .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) > .hud-btn { padding-inline: 5px !important; min-width: 44px; }
+  .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) .hud-dock-slot .audio-mixer-toggle { padding: 0 4px; min-width: 44px; }
+  .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) .hud-dock-slot .audio-mixer-toggles { gap: 3px; }
+}

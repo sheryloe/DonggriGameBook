@@ -287,3 +287,14 @@
 
 /* r197 (rescore r194, row 47): the key-fight rule (a lost boss/extraction/priority>=70 fight does not close its event) as one unclamped line in the encounter header. */
 .encounter-screen .encounter-key-rule { margin: 4px 0 0; padding: 3px 10px; border-left: 2px solid rgba(227, 163, 75, 0.6); color: #f0dcc0; font-size: 0.78rem; line-height: 1.4; background: rgba(227, 163, 75, 0.07); word-break: keep-all; max-width: 760px; }
+
+/* r198 (rescore r197 rows 32/40/63): the one-line rule labels r196/r197 added to the encounter header (kind rule 43+4px, key rule) pushed the third card of a 375x812 first fight (pick 0, with the ambush line)
+   from top 773 to 817, so only two card tops showed. The rule text, its 12px+ size and the 44px targets stay; padding, line height and gaps inside the header give back about 25px. */
+@media (max-width: 640px) {
+  .encounter-screen .encounter-header .eyebrow { margin-bottom: 0; }
+  .encounter-screen .encounter-header h1 { line-height: 1.1; }
+  .encounter-screen .encounter-header .encounter-ambush-line { margin: 3px 0 0; line-height: 1.4; }
+  .encounter-screen .encounter-header .encounter-hint { margin-top: 1px; line-height: 1.4; }
+  .encounter-screen .encounter-header .encounter-kind-rule { margin: 2px 0 0; padding: 1px 8px; line-height: 1.32; }
+  .encounter-screen .encounter-header .encounter-key-rule { margin: 2px 0 0; padding: 1px 8px; line-height: 1.32; }
+}
