@@ -326,6 +326,8 @@ export const ChapterMapScreen: React.FC = () => {
   const canvasRef = useRef<HTMLDivElement>(null);
   const lastAutoFocusKey = useRef<string | null>(null);
   const [canvasSize, setCanvasSize] = useState<{ width: number; heights: Record<string, number> }>({ width: 360, heights: {} });
+  const measureCanvasRef = useRef<(() => void) | null>(null);
+  const lastMeasuredRef = useRef<string | null>(null);
   useLayoutEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -333,14 +335,27 @@ export const ChapterMapScreen: React.FC = () => {
       const width = canvas.clientWidth;
       if (!width) return;
       const heights = Object.fromEntries(Array.from(canvas.querySelectorAll<HTMLElement>("[data-map-node-id]")).map((element) => [element.dataset.mapNodeId!, element.offsetHeight]));
+      const signature = `${width}:${JSON.stringify(heights)}`;
+      if (lastMeasuredRef.current === signature) return;
+      lastMeasuredRef.current = signature;
       setCanvasSize((previous) => previous.width === width && JSON.stringify(previous.heights) === JSON.stringify(heights) ? previous : { width, heights });
     };
+    lastMeasuredRef.current = null;
+    measureCanvasRef.current = measure;
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(canvas);
     canvas.querySelectorAll("[data-map-node-id]").forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); measureCanvasRef.current = null; };
   }, [chapter?.chapter_id]);
+  // r199 (rescore r197 row 41): a travel goal (and the deadline/cost lines that follow a store change) grows the far card
+  // in one commit, but the ResizeObserver only reports it a frame later, so for one or two frames that card sat on its
+  // neighbour. Measuring right after every commit re-lays the map out before the browser paints. setCanvasSize is only
+  // called when the measured width/heights differ from the last measurement (calling it with an unchanged value from an
+  // effect without dependencies loops until React throws "Maximum update depth exceeded").
+  useLayoutEffect(() => {
+    measureCanvasRef.current?.();
+  });
 
   useLayoutEffect(() => {
     const autoFocusNodeId = pendingTravel?.chapterId === currentChapterId
