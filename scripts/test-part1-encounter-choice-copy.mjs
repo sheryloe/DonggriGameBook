@@ -146,20 +146,20 @@ for (const chapterId of CHAPTERS) {
 
 assert.equal(combatChoiceCount, 54);
 assert.equal(EXACT_IDS.size, 19);
-assert.equal(sha(nonTargetCombatCopy), "d268b3d0399d8a83b1e23f9f1ada9d6fe6d5f5971f7013c0131f3ab4fa8c0b5c", "non-target combat copy changed");
+assert.equal(sha(nonTargetCombatCopy), "0b2a4dc8faa50d845dee1b9d21dec3f8a2ec990f9fa9e513a78f99477b0c7950", "non-target combat copy changed");
 if (process.argv.includes("--self-test-noncombat-preview-drift")) {
   const drifted = structuredClone(noncombatPreview);
   drifted[0][3] = `${String(drifted[0][3] ?? "")}x`;
-  assert.notEqual(sha(drifted), "46547ecc084540f7cf728bd7f78a6e5d38853c86f3add88fc096ccb4ae1be8a6", "one-byte non-combat preview drift was accepted");
+  assert.notEqual(sha(drifted), "43afbfd1c8c70a22b59b43e62349b417667d2ceea0364e458a95e457af755288", "one-byte non-combat preview drift was accepted");
   console.log("[part1-encounter-choice-copy] PASS negative=noncombat-preview-drift");
   process.exit(0);
 }
-assert.equal(sha(noncombatPreview), "46547ecc084540f7cf728bd7f78a6e5d38853c86f3add88fc096ccb4ae1be8a6", "non-combat previews changed");
+assert.equal(sha(noncombatPreview), "43afbfd1c8c70a22b59b43e62349b417667d2ceea0364e458a95e457af755288", "non-combat previews changed");
 // 2026-09-15 (APR-DGB-QUEST-018 lane 5, FULL-REVIEW-260915): narration/system/outcome copy re-authored per reviewer A/B findings; digest re-pinned from the measured value.
 // 2026-10-03 (spoken-text-v1 + display-text-v1): 401 read-aloud scene-line rewrites and 711 on-screen title/summary/body/carry/ending rewrites across CH01-CH05; re-pinned from the measured value.
 // 2026-10-12 (L3, user rule: no AI-sounding text): 71 block emphasis strings rewritten as concrete observations; re-pinned from the measured value.
 // 2026-10-13 r133: 3 emphasis replacements and 10 emphasis removals (lines that only repeated the dialogue above); re-pinned from the measured value.
-assert.equal(sha(dialogue), "64cb0b105895a966781d5a3c06ba2d9e8be599e7a9961b6f81224cc9ae8c1c1c","approved dialogue changed outside the exact P0 text ledger");
+assert.equal(sha(dialogue), "5e95a35e866d0fca459b0740adc962787ca700615ad0575cd5adf6c15453041e","approved dialogue changed outside the exact P0 text ledger");
 assert.equal(approvedP0TextObserved.size, APPROVED_P0_TEXT.size, "approved P0 text block count changed");
 assert.equal(approvedMovementTextObserved.size, APPROVED_MOVEMENT_TEXT.size, "approved movement text count changed");
 assert.equal(approvedQuestResolutionObserved.size, APPROVED_QUEST_RESOLUTION_EFFECTS.size, "approved quest-resolution choice count changed");

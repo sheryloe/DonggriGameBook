@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.part1_chapter_quality.v1",
-  "generated_at": "2026-10-29T08:17:49.519Z",
+  "generated_at": "2026-11-02T12:29:53.930Z",
   "method": "agent playthrough on 2026-08-08 plus static measurement; each lens is 10 points, 50 per chapter",
   "lenses": {
     "prose": "제목 메아리와 3회를 넘는 문장 반복",
@@ -76,7 +76,7 @@
         "title_echo": 1,
         "third_person_in_dialogue": 0,
         "foreign_speaker": 2,
-        "outcome_repeats_action": 8,
+        "outcome_repeats_action": 9,
         "duplicate_line_types": 13,
         "worst_line_repeat": 2,
         "excess_repeats_over_3": 0,
@@ -85,10 +85,10 @@
       "score": {
         "prose": 9.5,
         "voice": 4,
-        "agency": 7.7,
+        "agency": 7.4,
         "art": 10,
         "density": 8.1,
-        "total": 39.3
+        "total": 39
       }
     },
     {
@@ -130,8 +130,8 @@
         "title_echo": 1,
         "third_person_in_dialogue": 0,
         "foreign_speaker": 6,
-        "outcome_repeats_action": 6,
-        "duplicate_line_types": 37,
+        "outcome_repeats_action": 11,
+        "duplicate_line_types": 38,
         "worst_line_repeat": 2,
         "excess_repeats_over_3": 0,
         "choiceless_events": 0
@@ -139,12 +139,12 @@
       "score": {
         "prose": 9.6,
         "voice": 0,
-        "agency": 7.9,
+        "agency": 6.1,
         "art": 10,
         "density": 10,
-        "total": 37.5
+        "total": 35.7
       }
     }
   ],
-  "part_average": 42.9
+  "part_average": 42.4
 }

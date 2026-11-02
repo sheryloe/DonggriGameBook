@@ -10,42 +10,42 @@
       {
         "chapter_id": "CH01",
         "relative": "private/content/data/chapters/ch01.json",
-        "bytes": 300336,
-        "sha256": "23848c111678b8e3547290f6e7e9d2f54b31b9b4c42cb2fda6532878882308f0"
+        "bytes": 300406,
+        "sha256": "9fe7a2e95c99b58c092abf376576c05f8b4bb18c1085ebd0305604db2905b953"
       },
       {
         "chapter_id": "CH02",
         "relative": "private/content/data/chapters/ch02.json",
-        "bytes": 272059,
-        "sha256": "d17f40c9e8f09997a830b5277c5941d51626fcd1e6ffd1fe157d4162bcdd3b52"
+        "bytes": 272088,
+        "sha256": "4e09599c912c642358862ed195aca8a7dc2e7c1aa08d81dc9c1f8a1e201baf0b"
       },
       {
         "chapter_id": "CH03",
         "relative": "private/content/data/chapters/ch03.json",
-        "bytes": 258436,
-        "sha256": "82bbb8d3ab233aace7fbfd8c24ce629d1de8522a58b9848a969d18d450fbd576"
+        "bytes": 258490,
+        "sha256": "f3b721e9ba5037662cc921645ddfdfec224b17a4f9a12fac4ca29fbbb474d124"
       },
       {
         "chapter_id": "CH04",
         "relative": "private/content/data/chapters/ch04.json",
-        "bytes": 249286,
-        "sha256": "17cf0cb700ecc7c9c9edc85ac6e346f929aef6e325b089373d2fddc346d3b284"
+        "bytes": 249289,
+        "sha256": "e39eadb59d68f7236eb755500c1f14e5d5f8fdcd9ec04a165a62e2e95267e48f"
       },
       {
         "chapter_id": "CH05",
         "relative": "private/content/data/chapters/ch05.json",
-        "bytes": 283267,
-        "sha256": "77ee0800ebf6f31f8641468ff2304d3c22f2f0ab5d68a140edd3c772cc615081"
+        "bytes": 283313,
+        "sha256": "3deecbcd0fe24be2e07545eef5cd5e827b3abe7336faecf0336f6f1012df1652"
       }
     ],
-    "current_semantic_projection_sha256": "e923fc8d9818850413ce594bfd66cd2ad70645ffc5db43e32bb50208fd566028",
+    "current_semantic_projection_sha256": "df5ac5990551d74d58aebd217c66249ff559edf07cee309241df208c53aef495",
     "current_choice_resource_projection_sha256": "0ebd9486251e3ffea75523582f6d95a710a6da677d502f7bd7dba1ea69795f03",
     "p2_p4_runtime_fingerprint_sha256": "0a92f6c6572f5c7cda9f306a514ea105bb911708fc215ff7efe1fc201e293061"
   },
   "method": {
     "denominator": 339,
     "excluded_outcome_choices": 304,
-    "excluded_outcome_digest_sha256": "789feeb85f08865d0a0c3fabd59a5b9fd5f1f75c1aa187cadc63793ba6c0cc50",
+    "excluded_outcome_digest_sha256": "305babb7f30599747cce33e396e1cc7a5b657802b5f5b1295a32b939412681cb",
     "primary_contract": "exactly one of information|social|stealth|resource|force",
     "secondary_contract": "zero to three evidence-backed approaches",
     "decision_event_denominator": 148,
@@ -2046,7 +2046,7 @@
       "node_id": "YD-05",
       "choice_id": "ch01_archive_vault_open",
       "evidence": {
-        "label": "침수 자료실에서 기록을 회수한다",
+        "label": "보관함을 열어 젖지 않은 물자를 챙긴다",
         "preview": "보관함을 열어 젖지 않은 물자를 한 차례 골라 담는다. 잠금쇠가 울려 소음이 2 오른다.",
         "conditions": [],
         "effects": [
@@ -3187,7 +3187,7 @@
       "node_id": "YD-04",
       "choice_id": "ch01_locker_archive_skip",
       "evidence": {
-        "label": "우회로 표시를 노리고 기록을 회수한다",
+        "label": "락커는 열지 않고 우회 표식만 대조한다",
         "preview": "락커의 우회 표식을 원고와 다시 대조한다. 방향은 확실해지지만 종이가 젖어 이름 하나가 흐려진다.",
         "conditions": [
           "flag:ch01_route_archive"
@@ -3270,7 +3270,7 @@
       "node_id": "YD-04",
       "choice_id": "ch01_locker_writer_skip",
       "evidence": {
-        "label": "편집실 복도에서 생존자를 확인한다",
+        "label": "락커는 열지 않고 생존자 흔적만 살핀다",
         "preview": "편집실 복도에서 생존자 흔적만 확인하고 다음 구간으로 이동한다.",
         "conditions": [
           "flag:ch01_route_writer"
@@ -3483,7 +3483,7 @@
       "node_id": "YD-07",
       "choice_id": "ch01_rooftop_skip",
       "evidence": {
-        "label": "판단을 보류한다",
+        "label": "수색을 접고 발신 흔적만 챙긴다",
         "preview": "옥상 추가 수색을 접고 발신 흔적 하나만 잘라 챙긴다. 금속판이 바람에 넘어져 소음 2가 오른다.",
         "conditions": [
           "infection<99"
@@ -6470,7 +6470,7 @@
       "node_id": "JS-01",
       "choice_id": "ch03_entry_from_land",
       "evidence": {
-        "label": "육로로 돌아온 발로 진입한다",
+        "label": "육로로 돌아와 그대로 진입한다",
         "preview": "물을 피해 돌아온 만큼 늦었지만 젖지 않은 장비가 남아 있다. [긴장 +1]",
         "conditions": [
           "flag:ch02_land_route"
@@ -6604,7 +6604,7 @@
       "node_id": "JS-02",
       "choice_id": "ch03_skip_basement",
       "evidence": {
-        "label": "지하 물자는 두고 곧장 서비스로로 오른다",
+        "label": "지하 물자는 두고 곧장 서비스 계단으로 오른다",
         "preview": "지하의 배급 논의를 건너뛰어 누적 부담 1이 남은 채 서비스 계단 교전에 들어간다.",
         "conditions": [],
         "effects": [
@@ -7488,7 +7488,7 @@
       "choice_id": "ch03_blackout_fix",
       "evidence": {
         "label": "발전실에서 고장 난 곳을 고친다",
-        "preview": "분전반을 복구해 질서와 상층 평판이 1씩 오르지만 차단기 소음도 1 오른다. [통제 점수 +1]",
+        "preview": "분전반을 복구해 통제 점수와 상층 평판이 1씩 오르지만 차단기 소음도 1 오른다. [통제 점수 +1]",
         "conditions": [],
         "effects": [
           {
@@ -9097,7 +9097,7 @@
       "node_id": "JS-08",
       "choice_id": "ch03_glass_armory",
       "evidence": {
-        "label": "지도에 빈칸을 남긴다",
+        "label": "정비함을 뒤지고 빈 자리를 지도에 남긴다",
         "preview": "정비함을 한 차례 수색하고 흩어진 나사를 밟아 소음이 1 오른다.",
         "conditions": [
           "noise<140"

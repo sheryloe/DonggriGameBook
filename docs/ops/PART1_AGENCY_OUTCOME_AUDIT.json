@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.part1.agency_outcome_audit.v1",
-  "generated_at": "2026-10-29T10:26:41.725Z",
+  "generated_at": "2026-11-02T12:30:58.426Z",
   "pass": true,
   "public_go_allowed": false,
   "thresholds": {
@@ -405,7 +405,7 @@
           "outcome_event_id": "EV_CH04_SECURITY_BADGES_OUTCOME_CH04_BADGE_FORGE",
           "gain_label": "위조 배지 2개",
           "cost_label": "소음 +3·긴장 +1",
-          "risk_label": "뒷길 점수 -2"
+          "risk_label": "암시장 점수 -2"
         }
       ]
     },

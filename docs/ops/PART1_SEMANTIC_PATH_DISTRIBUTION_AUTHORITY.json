@@ -1,33 +1,33 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-10-29T10:17:26.075Z",
+  "frozen_at_utc": "2026-11-02T12:20:23.374Z",
   "approval": "APR-DGB-REM-002",
   "status": "decision-h6-frozen",
   "source_files": [
     {
       "relative": "private/content/data/chapters/ch01.json",
-      "bytes": 300336,
-      "sha256": "23848c111678b8e3547290f6e7e9d2f54b31b9b4c42cb2fda6532878882308f0"
+      "bytes": 300406,
+      "sha256": "9fe7a2e95c99b58c092abf376576c05f8b4bb18c1085ebd0305604db2905b953"
     },
     {
       "relative": "private/content/data/chapters/ch02.json",
-      "bytes": 272059,
-      "sha256": "d17f40c9e8f09997a830b5277c5941d51626fcd1e6ffd1fe157d4162bcdd3b52"
+      "bytes": 272088,
+      "sha256": "4e09599c912c642358862ed195aca8a7dc2e7c1aa08d81dc9c1f8a1e201baf0b"
     },
     {
       "relative": "private/content/data/chapters/ch03.json",
-      "bytes": 258436,
-      "sha256": "82bbb8d3ab233aace7fbfd8c24ce629d1de8522a58b9848a969d18d450fbd576"
+      "bytes": 258490,
+      "sha256": "f3b721e9ba5037662cc921645ddfdfec224b17a4f9a12fac4ca29fbbb474d124"
     },
     {
       "relative": "private/content/data/chapters/ch04.json",
-      "bytes": 249286,
-      "sha256": "17cf0cb700ecc7c9c9edc85ac6e346f929aef6e325b089373d2fddc346d3b284"
+      "bytes": 249289,
+      "sha256": "e39eadb59d68f7236eb755500c1f14e5d5f8fdcd9ec04a165a62e2e95267e48f"
     },
     {
       "relative": "private/content/data/chapters/ch05.json",
-      "bytes": 283267,
-      "sha256": "77ee0800ebf6f31f8641468ff2304d3c22f2f0ab5d68a140edd3c772cc615081"
+      "bytes": 283313,
+      "sha256": "3deecbcd0fe24be2e07545eef5cd5e827b3abe7336faecf0336f6f1012df1652"
     },
     {
       "relative": "apps/part1/src/engine/eventRunner.ts",
@@ -65,7 +65,7 @@
       "sha256": "930f5df03bf42093da7b6add7317d420bd5645116f0ac629d89cacffb1066326"
     }
   ],
-  "source_fingerprint_sha256": "ca5dee42518d2cc0c4d565cd037624b19f4e3d87c93e7ba7e679ec963f90a318",
+  "source_fingerprint_sha256": "4481daa39b912559d3b9bdf6ae869077920aa128372f58b08b88eac608493860",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -301,7 +301,7 @@
     "covers_10000": true
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v46 source refresh (supersedes the same-day v45) after the 2026-10-29 r187 row 44 lane (user decision 2026-10-29, option B): the CH03 rescue event EV_CH03_RESCUE_DETOUR and its two outcomes move from JS-07 (skybridge) to JS-06 (upper lounge) with priority 60 -> 85, the four JS-05/JS-02 links into EV_CH03_UPPER_NEGOTIATION now enter the rescue event first, its outcomes continue to EV_CH03_UPPER_NEGOTIATION, ch03_bridge_signal continues to EV_CH03_GLASS_PREP, and the two rescue quest tracks no longer wait for flag:ch03_rescue_signal. Two consequence_text readback sentences were added to the two EV_CH03_SKYBRIDGE choices (which now share EV_CH03_GLASS_PREP). No choice effect, flag, reward, ending rule or deadline hour changed. Endings stay [24,64,48,96,280].",
-  "supersedes_authority_sha256": "753a0898abe7fc1619b88f322235230014b977e9668e0574b94b80bf8c4e85c6",
-  "authority_sha256": "cee7556d37d18f79d04b9c99e6cd8fdf0c2bfef0b6f6eae908a778a1063a2dc7"
+  "refresh_reason": "P1 v47 source refresh after the 2026-11-02 r200 sentence review lane (user decision 2026-11-02): 38 player-visible sentence corrections in the CH01-CH05 chapter JSON (choice labels, risk labels, carry and summary lines, one non-protected preview), none in a protected or voiced line. No choice effect, flag, reward, ending rule or deadline hour changed. Endings stay [24,64,48,96,280].",
+  "supersedes_authority_sha256": "cee7556d37d18f79d04b9c99e6cd8fdf0c2bfef0b6f6eae908a778a1063a2dc7",
+  "authority_sha256": "1b3b9599c45e7e1dc8a2bf6ec0e54fc91e8a0a144fdf541fccda2222350b8cc5"
 }
