@@ -15,7 +15,7 @@ const historicalSourceFingerprint = "74c218f7d2131e50347946fabea6e5497399e8ae3c2
 // 2026-10-03 display-text-v1 (711 on-screen rewrites, outcome titles name what happened): measured re-pin.
 // r156 (2026-10-27, user-approved text lane): the live first lines of EV_CH04_TUNNEL_CACHE_OUTCOME_CH04_CACHE_FARM and EV_CH05_LOBBY_CHECKPOINT_OUTCOME_CH05_LOBBY_BYPASS no longer claim a delay / combat room the choice does not give; measured re-pin (reverting only those two lines reproduces the previous sha 54c2a5c9...).
 // r187 (2026-10-29, user-approved row 44 option B): the two CH03 rescue outcomes now continue to EV_CH03_UPPER_NEGOTIATION and sit on JS-06, and the three CH03 blackout outcomes continue to EV_CH03_RESCUE_DETOUR; measured re-pin (the pre-edit ch03.json reproduces the previous sha fadbf9a8...).
-const expectedSemanticProjectionSha256 = "0090f597190695637e8e3e5e5981a2173e77ba3f924921ed783daebe8a823b9a"; // r200 measured re-pin (sentence-review lane: outcome continue labels and two story/outcome sentences); prior r117 measured re-pin: 47 outcome lines matched to their own effects (noise, items, injury), one gain label
+const expectedSemanticProjectionSha256 = "bac897406798e3b975d3e06622984967a52f58ceaea4efaebb77760a5f67bea3"; // r200 measured re-pin (sentence-review lane: outcome continue labels and two story/outcome sentences); prior r117 measured re-pin: 47 outcome lines matched to their own effects (noise, items, injury), one gain label
 const allowed = new Set(["unique-emotional-beat", "numeric-only-receipt", "merge-safe"]);
 const auditRuntime = process.argv.includes("--audit-runtime");
 const printProjection = process.argv.includes("--print-projection");

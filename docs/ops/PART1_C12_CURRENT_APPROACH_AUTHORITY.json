@@ -10,42 +10,42 @@
       {
         "chapter_id": "CH01",
         "relative": "private/content/data/chapters/ch01.json",
-        "bytes": 300406,
-        "sha256": "9fe7a2e95c99b58c092abf376576c05f8b4bb18c1085ebd0305604db2905b953"
+        "bytes": 300284,
+        "sha256": "48b2162e50c3e8c45105daa9f6ff92e73b643dcf68f098e9fe6f8eaabc8e0579"
       },
       {
         "chapter_id": "CH02",
         "relative": "private/content/data/chapters/ch02.json",
-        "bytes": 272088,
-        "sha256": "4e09599c912c642358862ed195aca8a7dc2e7c1aa08d81dc9c1f8a1e201baf0b"
+        "bytes": 272046,
+        "sha256": "b17f4d674d0b658bebb1b60deffb23ac9fa52252fdf7107c63cbcf461a711307"
       },
       {
         "chapter_id": "CH03",
         "relative": "private/content/data/chapters/ch03.json",
-        "bytes": 258490,
-        "sha256": "f3b721e9ba5037662cc921645ddfdfec224b17a4f9a12fac4ca29fbbb474d124"
+        "bytes": 258405,
+        "sha256": "92d611204f3801296c15e8625dc09321413f9064e0b94bbcdf855f4ea7030399"
       },
       {
         "chapter_id": "CH04",
         "relative": "private/content/data/chapters/ch04.json",
-        "bytes": 249289,
-        "sha256": "e39eadb59d68f7236eb755500c1f14e5d5f8fdcd9ec04a165a62e2e95267e48f"
+        "bytes": 249153,
+        "sha256": "031b6b2c652f3cdaad9b2c6efdbefd19ec695c38fd09e9e47e4733e9758e0fd2"
       },
       {
         "chapter_id": "CH05",
         "relative": "private/content/data/chapters/ch05.json",
-        "bytes": 283313,
-        "sha256": "3deecbcd0fe24be2e07545eef5cd5e827b3abe7336faecf0336f6f1012df1652"
+        "bytes": 283303,
+        "sha256": "b94e0965b9c6a623154fce9a28bb9a3c3a51b8983de183543ca506713dc07478"
       }
     ],
-    "current_semantic_projection_sha256": "df5ac5990551d74d58aebd217c66249ff559edf07cee309241df208c53aef495",
+    "current_semantic_projection_sha256": "02534dce83b322c944858a058971f1f0fecc0c152f0a598cd1b46919a2c70225",
     "current_choice_resource_projection_sha256": "0ebd9486251e3ffea75523582f6d95a710a6da677d502f7bd7dba1ea69795f03",
     "p2_p4_runtime_fingerprint_sha256": "0a92f6c6572f5c7cda9f306a514ea105bb911708fc215ff7efe1fc201e293061"
   },
   "method": {
     "denominator": 339,
     "excluded_outcome_choices": 304,
-    "excluded_outcome_digest_sha256": "305babb7f30599747cce33e396e1cc7a5b657802b5f5b1295a32b939412681cb",
+    "excluded_outcome_digest_sha256": "46ce654ea9ec0d30d8ccbc50ea49ece0315f366aa2148c1ebd192ac7f30ac7ce",
     "primary_contract": "exactly one of information|social|stealth|resource|force",
     "secondary_contract": "zero to three evidence-backed approaches",
     "decision_event_denominator": 148,
@@ -3143,7 +3143,7 @@
       "node_id": "YD-04",
       "choice_id": "ch01_locker_archive_open",
       "evidence": {
-        "label": "편집실 복도에서 기록을 회수한다",
+        "label": "기록 쪽 락커를 연다",
         "preview": "기록 쪽 락커를 열어 보급품을 찾고 접힌 우회 지도를 펼친다. 문짝이 벽을 때려 소음 2가 오른다.",
         "conditions": [
           "flag:ch01_route_archive"
