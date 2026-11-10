@@ -159,7 +159,8 @@ assert.equal(sha(noncombatPreview), "43afbfd1c8c70a22b59b43e62349b417667d2ceea03
 // 2026-10-03 (spoken-text-v1 + display-text-v1): 401 read-aloud scene-line rewrites and 711 on-screen title/summary/body/carry/ending rewrites across CH01-CH05; re-pinned from the measured value.
 // 2026-10-12 (L3, user rule: no AI-sounding text): 71 block emphasis strings rewritten as concrete observations; re-pinned from the measured value.
 // 2026-10-13 r133: 3 emphasis replacements and 10 emphasis removals (lines that only repeated the dialogue above); re-pinned from the measured value.
-assert.equal(sha(dialogue), "5e95a35e866d0fca459b0740adc962787ca700615ad0575cd5adf6c15453041e","approved dialogue changed outside the exact P0 text ledger");
+// 2026-11-10 r202: the CH01 briefing carry line now names the player (기록국 현장 회수대원 서지훈); re-pinned from the measured value.
+assert.equal(sha(dialogue), "29f62bc449647e9cf4ba1ed62825ed1aa83a4a63bbda9410034f37d3d8bbcfe2","approved dialogue changed outside the exact P0 text ledger");
 assert.equal(approvedP0TextObserved.size, APPROVED_P0_TEXT.size, "approved P0 text block count changed");
 assert.equal(approvedMovementTextObserved.size, APPROVED_MOVEMENT_TEXT.size, "approved movement text count changed");
 assert.equal(approvedQuestResolutionObserved.size, APPROVED_QUEST_RESOLUTION_EFFECTS.size, "approved quest-resolution choice count changed");

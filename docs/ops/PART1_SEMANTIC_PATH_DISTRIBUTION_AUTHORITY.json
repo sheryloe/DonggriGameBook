@@ -1,33 +1,33 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-11-02T13:27:17.085Z",
+  "frozen_at_utc": "2026-11-10T13:08:03.029Z",
   "approval": "APR-DGB-REM-002",
   "status": "decision-h6-frozen",
   "source_files": [
     {
       "relative": "private/content/data/chapters/ch01.json",
-      "bytes": 300284,
-      "sha256": "48b2162e50c3e8c45105daa9f6ff92e73b643dcf68f098e9fe6f8eaabc8e0579"
+      "bytes": 300295,
+      "sha256": "ee9135976adf86f7e4cbda06da68458756e22430f090c04020e20c1cd0c2d8c0"
     },
     {
       "relative": "private/content/data/chapters/ch02.json",
-      "bytes": 272046,
-      "sha256": "b17f4d674d0b658bebb1b60deffb23ac9fa52252fdf7107c63cbcf461a711307"
+      "bytes": 272025,
+      "sha256": "05515a4501ba8ccd1f3865088e7c028274e2a89f6da409b6192ab0d6b3dbabc7"
     },
     {
       "relative": "private/content/data/chapters/ch03.json",
-      "bytes": 258405,
-      "sha256": "92d611204f3801296c15e8625dc09321413f9064e0b94bbcdf855f4ea7030399"
+      "bytes": 258397,
+      "sha256": "687d423fe8f7225ef58dc1bd47255d3a4b1af9f9206bc5e521157e482d93955d"
     },
     {
       "relative": "private/content/data/chapters/ch04.json",
       "bytes": 249153,
-      "sha256": "031b6b2c652f3cdaad9b2c6efdbefd19ec695c38fd09e9e47e4733e9758e0fd2"
+      "sha256": "e09ec5fd0ae310463604f6e0d06a144e2c4892cd7e13a94fe377c1a83854c0f9"
     },
     {
       "relative": "private/content/data/chapters/ch05.json",
-      "bytes": 283303,
-      "sha256": "b94e0965b9c6a623154fce9a28bb9a3c3a51b8983de183543ca506713dc07478"
+      "bytes": 283283,
+      "sha256": "1714b57ee3a6f107d12ac88c754aac20b1b2a7312f355ca841b187315aafb17f"
     },
     {
       "relative": "apps/part1/src/engine/eventRunner.ts",
@@ -65,7 +65,7 @@
       "sha256": "930f5df03bf42093da7b6add7317d420bd5645116f0ac629d89cacffb1066326"
     }
   ],
-  "source_fingerprint_sha256": "862fcea95e73f223b809b9e92072a249b5082d2f8f42822ac2a8c25b6192e352",
+  "source_fingerprint_sha256": "52496e9306b23ff787e41c736e3a49c569979adb1bee686c515a385ab5cbc5fa",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -301,7 +301,7 @@
     "covers_10000": true
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v48 source refresh after the 2026-11-02 r201 outcome-label lane (user decision 2026-11-02): 76 player-visible choice labels rewritten in the CH01-CH05 chapter JSON (auto-generated continue labels that did not match their outcome, plus one copied decision label), none in a protected or voiced line. No choice effect, flag, reward, preview, ending rule or deadline hour changed. Endings stay [24,64,48,96,280].",
-  "supersedes_authority_sha256": "1b3b9599c45e7e1dc8a2bf6ec0e54fc91e8a0a144fdf541fccda2222350b8cc5",
-  "authority_sha256": "b3459b29bf2800e214df7e6843bb5ed112aef9d9fed17ba79b2af9657912f512"
+  "refresh_reason": "P1 v49 source refresh after the 2026-11-10 r202 text lane (user decision 2026-11-10): 13 player-visible choice labels and 1 event carry line rewritten in the CH01-CH05 chapter JSON (12 continue labels that repeated their outcome text, the ch05_server_purge decision label that contradicted its outcome, and the CH01 briefing carry line that now names the player character), none in a protected or voiced line. No choice effect, flag, reward, preview, ending rule or deadline hour changed. Endings stay [24,64,48,96,280].",
+  "supersedes_authority_sha256": "b3459b29bf2800e214df7e6843bb5ed112aef9d9fed17ba79b2af9657912f512",
+  "authority_sha256": "28ada6e2b76b77c2bf39af7d507c3370d6954b7ff6aa5247ae89b162cce588ff"
 }

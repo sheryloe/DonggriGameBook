@@ -17,7 +17,7 @@
     "qa:part1:choice-resource-repeat-safety",
     "qa:part1:c04-choice-truth-authority"
   ],
-  "source_semantic_projection_sha256": "02534dce83b322c944858a058971f1f0fecc0c152f0a598cd1b46919a2c70225",
+  "source_semantic_projection_sha256": "0f7d808eca6c068727c733ba413f0c16cd78f7e678d4c303b6ba341b64b97679",
   "p2_p4_runtime_fingerprint_sha256": "0a92f6c6572f5c7cda9f306a514ea105bb911708fc215ff7efe1fc201e293061",
   "review_status_counts": {
     "candidate027-current-add": 8,
@@ -1529,7 +1529,7 @@
     {
       "row_key": "CH05::EV_CH05_SERVER_PURGE::ch05_server_purge",
       "review_status": "current-three-reviewer-majority",
-      "evidence_sha256": "e63223e06803e5abced2ff3663870017a9506a557640b5ef301cdccd8ed3be57"
+      "evidence_sha256": "5989edab944328fb66d7b1a9336159da6f59dd6b5466fbdc91c2493efced00b6"
     },
     {
       "row_key": "CH05::EV_CH05_SERVER_PURGE::ch05_server_grab",
@@ -1722,5 +1722,5 @@
       "evidence_sha256": "a489d2f8b9aa0b70fba380c546b0906a09b68f401aced619dd01fc6ce547baff"
     }
   ],
-  "rows_projection_sha256": "e2ea0e5fcd984f6c1e1743d1f2b3bc093f3d8155b32849bda0ea201724fd8637"
+  "rows_projection_sha256": "29241a6d949a4f44b47debf7a2db0a1434a9b6e93daff3ee8a411d7aa7b26e8a"
 }

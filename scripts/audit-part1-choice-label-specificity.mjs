@@ -29,7 +29,7 @@ const LABELS={
   "ch05_signal_boost": "소음을 감수하고 보행로 중계기를 증폭해 독도 신호를 고정한다",
   "ch05_signal_cut": "오염된 케이블을 잘라 독도 신호를 고정한다",
   "ch05_console_auto": "보안 단말의 자동 경보를 켜 로비를 감시한다",
-  "ch05_server_purge": "서버 자료를 삭제하고 추가 회수 없이 전진한다",
+  "ch05_server_purge": "삭제 큐에서 숨은 주소를 되살린다",
   "ch05_server_diag_loop": "소음을 감수하고 진단 로그를 대조해 감식 흔적을 남긴다",
   "ch05_relay_lock": "릴레이 포트를 잠가 승인 회선을 통제한다",
   "ch05_core_prep": "응급 처치로 부상을 낮추고 코어 진입 채비를 갖춘다"
