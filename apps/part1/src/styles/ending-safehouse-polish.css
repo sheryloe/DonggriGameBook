@@ -77,13 +77,13 @@
 /* Retrospective compass folded behind one line (row 95). */
 .result-screen--ending .ending-compass--folded { padding: 0 !important; background: none !important; border: 0 !important; margin-top: 16px; }
 .result-screen--ending .ending-compass-fold { margin: 0; }
-.result-screen--ending .ending-compass-fold__body { padding: 4px 14px 14px; border-top: 1px solid rgba(156, 207, 214, 0.14); }
+.result-screen--ending .ending-compass-fold__body { padding: 4px 14px 14px; border-top: 1px solid var(--line-soft); }
 
 /* Ending folds sit in one stack with even spacing. */
 .result-screen--ending .result-layout > .result-record-fold,
 .result-screen--ending .result-layout > [data-testid="part1-replay-discovery-archive"] { margin-top: 12px !important; }
 .result-screen--ending .result-record-fold > .result-stats { margin: 0; padding: 12px 14px; }
-.result-screen--ending .result-record-fold > .objective-panel { margin: 0 !important; border: 0 !important; border-top: 1px solid rgba(156, 207, 214, 0.14) !important; }
+.result-screen--ending .result-record-fold > .objective-panel { margin: 0 !important; border: 0 !important; border-top: 1px solid var(--line-soft) !important; }
 .result-screen--ending [data-testid="part1-decision-receipt"],
 .result-screen--ending [data-testid="part1-ending-state-receipt"],
 .result-screen--ending .result-layout > details.result-audit-detail { margin-top: 12px !important; padding: 4px 14px !important; }
@@ -271,8 +271,8 @@
   display: block;
   margin-top: 4px;
   padding: 5px 8px;
-  border: 1px solid rgba(219, 176, 92, 0.38);
-  border-radius: 6px;
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
   background: rgba(219, 176, 92, 0.1);
   color: var(--gold-color, #dbb05c);
   font-size: max(0.8rem, 12.5px);
@@ -282,7 +282,7 @@
   word-break: keep-all;
 }
 .safehouse-screen .choice-card .rest-deadline-line.is-over {
-  border-color: rgba(227, 75, 75, 0.5);
+  border-color: var(--line-danger);
   background: rgba(227, 75, 75, 0.12);
   color: #ffb0a8;
 }

@@ -66,7 +66,7 @@
   gap: 2px;
   margin: 0;
   padding: 10px 14px;
-  border: 1px solid rgba(219, 176, 92, 0.42);
+  border: 1px solid var(--line-soft);
   background: rgba(219, 176, 92, 0.08);
   color: #f6d99a;
   font-weight: 800;
@@ -113,15 +113,17 @@
   min-width: 72px;
   min-height: 44px;
   padding: 6px 14px;
-  border: 1px solid rgba(132, 194, 163, 0.5);
+  border: 1px solid var(--line-strong);
   background: rgba(7, 13, 12, 0.7);
   color: #e3f1ea;
   font-weight: 800;
   cursor: pointer;
 }
 .event-screen .outcome-hold-toggle[aria-pressed="true"] {
-  border-color: rgba(232, 198, 107, 0.7);
+  border-color: var(--line-strong);
   color: var(--gold-color);
+  outline: 2px solid var(--line-strong);
+  outline-offset: -3px;
 }
 .event-screen .outcome-hold-toggle:focus-visible {
   outline: 2px solid var(--accent-color);
@@ -185,7 +187,7 @@
 
 /* Gamer review 22 — when the condition line is the only lock line, it reads as the lock. */
 .event-screen .choice-card .choice-condition-note.is-lock-reason {
-  border-color: rgba(227, 75, 75, 0.28);
+  border-color: var(--line-danger);
   background: rgba(227, 75, 75, 0.08);
   color: #ffb0a8;
   opacity: 1;
@@ -195,7 +197,7 @@
    the choices only move when the player opens it. */
 .event-screen .scene-fold {
   background: rgba(5, 7, 8, 0.62);
-  border: 1px solid rgba(156, 207, 214, 0.28);
+  border: 1px solid var(--line-soft);
 }
 .event-screen .scene-fold-toggle {
   display: block;
@@ -215,7 +217,7 @@
   outline-offset: -3px;
 }
 .event-screen .scene-fold[data-scene-fold="open"] .scene-fold-toggle {
-  border-bottom: 1px solid rgba(156, 207, 214, 0.2);
+  border-bottom: 1px solid var(--line-soft);
 }
 .event-screen .scene-fold-panel {
   max-height: min(42dvh, 520px);
@@ -247,8 +249,8 @@
   display: block;
   min-width: 0;
   padding: 6px 9px;
-  border: 1px solid rgba(219, 176, 92, 0.42);
-  border-radius: 6px;
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
   background: rgba(219, 176, 92, 0.1);
   color: var(--gold-color, #dbb05c);
   font-size: max(0.8rem, 12.5px);

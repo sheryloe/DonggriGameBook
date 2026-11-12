@@ -52,7 +52,7 @@
   font-size: 0.76rem;
   line-height: 18px;
   background: rgba(5, 7, 8, 0.86);
-  border-left: 3px solid rgba(212, 175, 55, 0.7);
+  border-left: 3px solid var(--line-strong);
   pointer-events: none;
   /* fade: `axis-toast` 4.2 s in index.css (one fade-in, one fade-out) */
 }
@@ -94,7 +94,7 @@
 .event-screen .event-next-fork {
   margin: 8px 0 0;
   padding: 6px 10px;
-  border-left: 3px solid rgba(219, 176, 92, 0.7);
+  border-left: 3px solid var(--line-strong);
   background: rgba(219, 176, 92, 0.08);
   color: var(--text-main);
   font-size: 0.86rem;

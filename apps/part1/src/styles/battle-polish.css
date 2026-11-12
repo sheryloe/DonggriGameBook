@@ -18,17 +18,17 @@
 .encounter-screen .encounter-buttons .encounter-action-card.bp-recovery-card {
   background: rgba(156, 207, 214, 0.07);
   color: var(--text-main);
-  border: 1px solid rgba(156, 207, 214, 0.2);
+  border: 1px solid var(--line-soft);
   border-left-width: 3px;
   min-height: 0;
   gap: 5px;
   padding: 11px 13px;
   align-content: start;
 }
-.encounter-screen .encounter-buttons .bp-card[data-bp-chance="high"] { border-left-color: #7fd6b6; }
-.encounter-screen .encounter-buttons .bp-card[data-bp-chance="mid"] { border-left-color: var(--gold-color); }
-.encounter-screen .encounter-buttons .bp-card[data-bp-chance="low"] { border-left-color: #ff8f84; }
-.encounter-screen .encounter-buttons .bp-card[data-affordable="false"] { border-left-color: rgba(255, 255, 255, 0.18); }
+.encounter-screen .encounter-buttons .bp-card[data-bp-chance="high"] { border-left-color: var(--line-strong); }
+.encounter-screen .encounter-buttons .bp-card[data-bp-chance="mid"] { border-left-color: var(--line-strong); }
+.encounter-screen .encounter-buttons .bp-card[data-bp-chance="low"] { border-left-color: var(--line-danger); }
+.encounter-screen .encounter-buttons .bp-card[data-affordable="false"] { border-left-color: var(--line-soft); }
 
 .encounter-screen .encounter-buttons .bp-card-title {
   display: flex !important;
@@ -62,7 +62,7 @@
   font-size: 0.68rem !important;
   line-height: 1.5;
 }
-.encounter-screen .encounter-buttons .bp-tag-escape { border-color: rgba(127, 214, 182, 0.7) !important; color: #9ee0c8 !important; background: rgba(127, 214, 182, 0.1); }
+.encounter-screen .encounter-buttons .bp-tag-escape { border-color: var(--line-strong) !important; color: #9ee0c8 !important; background: rgba(127, 214, 182, 0.1); }
 .encounter-screen .encounter-buttons .bp-tag-observe { border-style: dashed !important; }
 
 .encounter-screen .encounter-buttons .bp-card-key {
@@ -87,7 +87,7 @@
 .encounter-screen .encounter-buttons[data-detail="full"] .encounter-action-chip-row { margin-top: 2px; }
 
 /* The recovery card that can do nothing folds to one quiet line. */
-.encounter-screen .encounter-buttons .bp-recovery-card { border-left-color: #7fd6b6; }
+.encounter-screen .encounter-buttons .bp-recovery-card { border-left-color: var(--line-strong); }
 .encounter-screen .encounter-buttons .bp-recovery-card[data-bp-idle="true"] {
   display: flex;
   flex-wrap: wrap;
@@ -95,7 +95,7 @@
   gap: 4px 12px;
   padding-top: 8px;
   padding-bottom: 8px;
-  border-left-color: rgba(255, 255, 255, 0.14);
+  border-left-color: var(--line-soft);
 }
 .encounter-screen .encounter-buttons .bp-recovery-card[data-bp-idle="true"] .bp-card-title { font-size: 0.9rem; }
 .encounter-screen .encounter-buttons .bp-recovery-card[data-bp-idle="true"] .bp-card-num { display: none !important; }
@@ -126,7 +126,7 @@
 
 /* ---------- settlement ---------- */
 /* The panel let the pressure label and readout behind it bleed through (rgba .9 over text). */
-.encounter-screen .encounter-settlement { background: rgba(5, 7, 8, 0.97); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55); }
+.encounter-screen .encounter-settlement { background: rgba(5, 7, 8, 0.97); box-shadow: none; }
 .encounter-screen .bp-settlement-caption {
   display: flex;
   justify-content: space-between;
@@ -277,7 +277,7 @@
 
 /* r196 (row 31): an ordinary fight shows its enemy's registry line (behavior + weak points) under the place line, the way a boss shows its rule.
    Cool tone, not gold, so it does not read as a boss. Wraps to at most two lines on a phone; the 12px floor holds. */
-.encounter-screen .encounter-kind-rule { margin: 4px 0 0; padding: 3px 10px; border-left: 2px solid rgba(156, 207, 214, 0.55); color: #cfe3e6; font-size: 0.82rem; line-height: 1.45; background: rgba(156, 207, 214, 0.07); word-break: keep-all; max-width: 760px; }
+.encounter-screen .encounter-kind-rule { margin: 4px 0 0; padding: 3px 10px; border-left: 2px solid var(--line-strong); color: #cfe3e6; font-size: 0.82rem; line-height: 1.45; background: rgba(156, 207, 214, 0.07); word-break: keep-all; max-width: 760px; }
 @media (max-width: 640px) {
   .encounter-screen .encounter-kind-rule { font-size: 0.8rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }
@@ -286,7 +286,7 @@
 }
 
 /* r197 (rescore r194, row 47): the key-fight rule (a lost boss/extraction/priority>=70 fight does not close its event) as one unclamped line in the encounter header. */
-.encounter-screen .encounter-key-rule { margin: 4px 0 0; padding: 3px 10px; border-left: 2px solid rgba(227, 163, 75, 0.6); color: #f0dcc0; font-size: 0.78rem; line-height: 1.4; background: rgba(227, 163, 75, 0.07); word-break: keep-all; max-width: 760px; }
+.encounter-screen .encounter-key-rule { margin: 4px 0 0; padding: 3px 10px; border-left: 2px solid var(--line-strong); color: #f0dcc0; font-size: 0.78rem; line-height: 1.4; background: rgba(227, 163, 75, 0.07); word-break: keep-all; max-width: 760px; }
 
 /* r198 (rescore r197 rows 32/40/63): the one-line rule labels r196/r197 added to the encounter header (kind rule 43+4px, key rule) pushed the third card of a 375x812 first fight (pick 0, with the ambush line)
    from top 773 to 817, so only two card tops showed. The rule text, its 12px+ size and the 44px targets stay; padding, line height and gaps inside the header give back about 25px. */
