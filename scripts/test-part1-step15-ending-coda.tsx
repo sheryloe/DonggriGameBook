@@ -31,7 +31,8 @@ const resultSource = fs.readFileSync(path.join(root, "apps/part1/src/screens/Res
 const codaSource = fs.readFileSync(path.join(root, "apps/part1/src/components/EndingCodaPanel.tsx"), "utf8");
 const archiveSource = fs.readFileSync(path.join(root, "apps/part1/src/components/ReplayDiscoveryArchive.tsx"), "utf8");
 if (!resultSource.includes('data-testid="part1-ending-result-snapshots"') || !resultSource.includes('data-snapshot-count="3"')) failures.push("three_snapshot_surface");
-if (!resultSource.includes("<details className=\"result-audit-detail\">") || !resultSource.includes("결말 영수증 전체 보기")) failures.push("collapsed_causal_audit");
+// r205: the ending receipt now sits in the one merged fold (선택·판정 기록 전체 보기), still a closed <details> that contains the receipt section.
+if (!resultSource.includes("<details className=\"result-audit-detail\" data-result-audit-fold=\"merged\">") || !resultSource.includes("선택·판정 기록 전체 보기") || !resultSource.includes("실제 선택으로 만든 결말 영수증")) failures.push("collapsed_causal_audit");
 if (!codaSource.includes("beat * 15_000") || !codaSource.includes("후일담 전체 보기")) failures.push("coda_timeline_or_skip");
 if (!codaSource.includes('data-testid="part1-ending-coda-visual"') || !codaSource.includes('resolveImageUrl("CH05", coda.visualSlot)')) failures.push("ending_visual_binding");
 if (!archiveSource.includes('data-spoiler-safe="true"') || !archiveSource.includes("미발견 결말의 이름과 조건은 공개하지 않습니다")) failures.push("spoiler_safe_surface");

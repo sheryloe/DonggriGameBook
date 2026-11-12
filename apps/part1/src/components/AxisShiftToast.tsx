@@ -15,9 +15,14 @@ function placeCount(count: number): string {
   return `${SPOKEN_COUNT[count] ?? String(count)} 곳`;
 }
 
-export function routeShiftEndingNote(mutations: readonly RouteMutation[]): string {
+// r205 (user review of r204): over a fight the toast carried 「이 값은 다섯 결말의 조건에 쓰이지 않는다. 다른 경로가 결말을 정한다.」. The note is now a three-way answer: this shift touches an ending condition
+// ("used", with the long sentence for the event result), no ending reads this axis ("unused": the toast is not shown, the event result carries no note), or the CH05 matrix is not loaded yet ("unknown": the shift is
+// named without a note; no chapter chunk is fetched for a toast).
+export type RouteShiftEndingUse = { state: "used"; note: string } | { state: "unused" } | { state: "unknown" };
+
+export function routeShiftEndingUse(mutations: readonly RouteMutation[]): RouteShiftEndingUse {
   const matrix = contentLoader.getChapter("CH05")?.ending_matrix ?? null;
-  if (!matrix || matrix.length === 0) return "이 기울기는 장마다 쌓여, 다섯 결말 가운데 어디에 닿을지를 정한다.";
+  if (!matrix || matrix.length === 0) return { state: "unknown" };
   const closer = new Set<string>();
   const farther = new Set<string>();
   // r126 review (2026-10-03): CH04 「거래 경로 → 정식 거래」 said 「이 값은 결말 조건에 바로 걸리지 않는다. 다른 경로가 결말을
@@ -50,8 +55,13 @@ export function routeShiftEndingNote(mutations: readonly RouteMutation[]): strin
     : closer.size ? `결말 ${placeCount(closer.size)}에 한 걸음 가까워졌다.`
     : farther.size ? `결말 ${placeCount(farther.size)}에서 한 걸음 멀어졌다.`
     : null;
-  if (main || asideLines.length) return [main, ...asideLines].filter(Boolean).join(" ");
-  return "이 값은 다섯 결말의 조건에 쓰이지 않는다. 다른 경로가 결말을 정한다.";
+  if (main || asideLines.length) return { state: "used", note: [main, ...asideLines].filter(Boolean).join(" ") };
+  return { state: "unused" };
+}
+
+export function routeShiftEndingNote(mutations: readonly RouteMutation[]): string {
+  const use = routeShiftEndingUse(mutations);
+  return use.state === "used" ? use.note : "";
 }
 
 export function routeShiftMutations(axisMutations: ReadonlyArray<{ kind: string; key: string; before: unknown; after: unknown }>): RouteMutation[] {
@@ -74,6 +84,9 @@ export const AxisShiftToast: React.FC = () => {
   const [message, setMessage] = useState<{ key: number; text: string; note: string } | null>(null);
   // Scene the line expired on; the empty reserved line is kept only while the player is still there.
   const [expiredOn, setExpiredOn] = useState<SceneKey | null>(null);
+  // r205: the toast is one or two lines high depending on its words; the held space keeps the height the toast really had (22px or 40px on a phone), not a fixed two lines.
+  const slotRef = React.useRef<HTMLDivElement | null>(null);
+  const [heldHeight, setHeldHeight] = useState<number | null>(null);
   const sceneKeyRef = React.useRef(sceneKey);
   sceneKeyRef.current = sceneKey;
   // The receipt restored from a save is the previous session's choice; announcing it again after 「작전 계속」 made an
@@ -87,23 +100,25 @@ export const AxisShiftToast: React.FC = () => {
     if (!receipt || receipt.sequence === mountedSequenceRef.current) return;
     const mutations = routeShiftMutations(receipt.axisMutations);
     if (!mutations.length) return;
-    setMessage({ key: receipt.sequence, text: mutations.map((mutation) => routeShiftText(mutation.key, mutation.after)).join(" · "), note: routeShiftEndingNote(mutations) });
+    const use = routeShiftEndingUse(mutations);
+    if (use.state === "unused") return;
+    setMessage({ key: receipt.sequence, text: mutations.map((mutation) => routeShiftText(mutation.key, mutation.after)).join(" · "), note: use.state === "used" ? "결말 조건에 쓰이는 축" : "" });
     setExpiredOn(null);
     if (hideTimerRef.current !== null) window.clearTimeout(hideTimerRef.current);
     // Two parts (shift + ending note): 4.2 s to read them (was 2.6 s for one).
-    hideTimerRef.current = window.setTimeout(() => { hideTimerRef.current = null; setMessage(null); setExpiredOn(sceneKeyRef.current); }, 4200);
+    hideTimerRef.current = window.setTimeout(() => { hideTimerRef.current = null; const height = slotRef.current?.getBoundingClientRect().height ?? 0; setHeldHeight(height > 0 ? Math.round(height) : null); setMessage(null); setExpiredOn(sceneKeyRef.current); }, 4200);
   }, [receipt?.sequence]);
 
   const holdSpace = !message && expiredOn !== null && expiredOn === sceneKey;
   return (
-    <div className="axis-shift-slot" role="status" aria-live="polite" data-part1-axis-shift-slot="true" data-axis-shift-hold={holdSpace ? "true" : undefined}>
+    <div ref={slotRef} className="axis-shift-slot" role="status" aria-live="polite" data-part1-axis-shift-slot="true" data-axis-shift-hold={holdSpace ? "true" : undefined} style={holdSpace && heldHeight ? { height: heldHeight } : undefined}>
       {message ? (
-        <p key={message.key} className="axis-shift-toast" data-part1-axis-shift="true" data-axis-shift-note="true" title={`경로가 기울었다 · ${message.text} — ${message.note}`}>
+        <p key={message.key} className="axis-shift-toast" data-part1-axis-shift="true" data-axis-shift-note="true" title={message.note ? `경로가 기울었다 · ${message.text} — ${message.note}` : `경로가 기울었다 · ${message.text}`}>
           <span className="eyebrow">경로가 기울었다</span>
           <strong>{message.text}</strong>
           {/* A space between the two: on a phone they flow as one text, and the live region read 「구조 쪽으로이 기울기는…」 without it. */}
           {" "}
-          <small className="axis-shift-toast__note">{message.note}</small>
+          {message.note ? <small className="axis-shift-toast__note">{message.note}</small> : null}
         </p>
       ) : null}
     </div>

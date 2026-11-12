@@ -370,3 +370,18 @@
   .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) .hud-dock-slot .audio-mixer-toggle { padding: 0 4px; min-width: 44px; }
   .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) .hud-dock-slot .audio-mixer-toggles { gap: 3px; }
 }
+
+/* r205 (rescore r204): the 설정 selects (글자 속도·글자 크기) were 26px and the 오디오 window's 끄기 buttons 32px. Both are 44px touch targets now; the text size is unchanged. */
+.part1-app .player-settings-panel .audio-mixer-row select,
+.part1-app .audio-mixer-row .audio-mixer-mute { min-height: 44px; }
+
+/* r205 (rescore r204): the r198 give-back (above, 560px and down) is enough at 375x812 but the 360x740 phone still scrolled the 내 정보 window (84px in a fresh first-event state: 794px of content in a 710px frame).
+   Under 375px the window may use the whole height, and its padding, the two rule blocks and the six stat tiles give back a few more px. Text, its 12px floor and the 44px rows of the folds below stay. */
+@media (max-width: 374px) {
+  .modal-content[aria-labelledby="stats-title"] { max-height: 100dvh !important; padding: 8px 12px !important; }
+  .modal-content[aria-labelledby="stats-title"] .modal-header { margin-bottom: 2px; }
+  .modal-content[aria-labelledby="stats-title"] > div[style*="dashed"] { padding: 3px 8px !important; margin-top: 3px !important; line-height: 1.25 !important; }
+  .modal-content[aria-labelledby="stats-title"] .stats-core-grid { gap: 4px !important; margin-top: 4px !important; }
+  .modal-content[aria-labelledby="stats-title"] .stats-core-grid .stat-detail-item { padding: 2px 10px !important; line-height: 1.25 !important; }
+  .modal-content[aria-labelledby="stats-title"] .stats-fold { margin-top: 2px; }
+}

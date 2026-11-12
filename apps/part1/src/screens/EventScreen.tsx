@@ -1024,7 +1024,7 @@ const EventScreenBody: React.FC = () => {
                 A single-path scene now names the fork it leads into, under its title — on the first screen at every width. */}
             {singlePathFork ? (
               <p className="event-next-fork" data-single-path-fork="true">
-                <span className="eyebrow">이 다음 장면의 갈림길 · 미리 보기(지금은 못 누른다)</span>
+                <span className="eyebrow">다음 갈림길 미리 보기</span>
                 {singlePathFork.labels.map((label, index) => <React.Fragment key={label}>{index > 0 ? <i> 또는 </i> : null}<b>「{label}」</b></React.Fragment>)}
                 {singlePathFork.more > 0 ? <i> 외 {singlePathFork.more}가지</i> : null}
               </p>

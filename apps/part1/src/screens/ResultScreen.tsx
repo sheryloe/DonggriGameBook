@@ -218,6 +218,17 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
     : hasIncompleteRequired ? "손실 기록하고 다음 구역 이동" : "다음 구역으로 이동";
   const decisionReceipt = buildPart1ResultReceipt({ chapterId: chapter.chapter_id, flags, stats, completedEvents, survivalLog });
   const endingReceipt = ending ? tryBuildPart1EndingReceipt(store, ending.endingId) : null;
+  // r205: the cost-receipt list is shared by the one ending fold and the chapter-result fold.
+  const decisionReceiptList = (
+    <ol style={{ margin: "10px 0 0", paddingLeft: "22px", display: "grid", gap: "12px" }}>
+      {decisionReceipt.map((row) => (
+        <li key={row.stage} data-stage={row.stage} data-tone={row.tone}>
+          <strong style={{ display: "block", color: row.stage === "decision" ? "#ffb06e" : "var(--accent-color)" }}>{row.label}</strong>
+          <span style={{ color: "var(--text-muted)" }}>{row.text}</span>
+        </li>
+      ))}
+    </ol>
+  );
   // r94: active play time (visible + recently touched) when it has accrued; wall-clock only for records that predate it.
   const playedMinutes = React.useMemo(() => activeMinutes() ?? runMinutes(), []);
   const chapterMinutes = React.useMemo(() => activeMinutes(currentChapterId), [currentChapterId]);
@@ -748,22 +759,8 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           ) : null}
         </EndingRecordGroup>
 
-        {phase >= 2 && decisionReceipt.length > 0 ? (
-          <section className="objective-panel tactical-frame" data-testid="part1-decision-receipt" style={{ background: "rgba(0,0,0,0.42)", border: "1px solid rgba(255,176,110,0.28)", marginTop: "16px" }}>
-            <details className="result-audit-detail">
-              <summary>선택 계보 · 비용 영수증 전체 보기</summary>
-              <ol style={{ margin: "10px 0 0", paddingLeft: "22px", display: "grid", gap: "12px" }}>
-                {decisionReceipt.map((row) => (
-                  <li key={row.stage} data-stage={row.stage} data-tone={row.tone}>
-                    <strong style={{ display: "block", color: row.stage === "decision" ? "#ffb06e" : "var(--accent-color)" }}>{row.label}</strong>
-                    <span style={{ color: "var(--text-muted)" }}>{row.text}</span>
-                  </li>
-                ))}
-              </ol>
-            </details>
-          </section>
-        ) : null}
-
+        {/* r205 (user review of r204): the three folded audits (cost receipt, ending receipt, verdict reasons) were three separate one-line folds of 54-64px each on the ending screen.
+            On the ending they are one fold with three titled parts; a chapter result keeps its own single fold. The testids and the rows inside are unchanged. */}
         {endingReceipt ? (
           <section
             className="objective-panel tactical-frame"
@@ -772,40 +769,67 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
             data-source-state-fingerprint={endingReceipt.sourceStateFingerprint}
             style={{ background: "rgba(0,0,0,0.44)", border: "1px solid rgba(156,207,214,0.32)", marginTop: "16px" }}
           >
-            <details className="result-audit-detail">
-            <summary>실제 선택으로 만든 결말 영수증 전체 보기</summary>
-            <ol style={{ margin: "10px 0 0", paddingLeft: "22px", display: "grid", gap: "10px" }}>
-              {endingReceipt.decisive.map((row, index) => (
-                <li key={row.refs[0]?.key ?? index} data-decisive={index} data-ref-count={row.refs.length}>
-                  <strong style={{ display: "block", color: "#ffb06e" }}>{row.label}</strong>
-                  <span>{row.text}</span>
-                </li>
-              ))}
-            </ol>
-            <div style={{ display: "grid", gap: "10px", marginTop: "14px" }}>
-              {([
-                ["human-cost", endingReceipt.humanCost],
-                ["surviving-relationship", endingReceipt.survivingRelationship],
-                ["carry-question", endingReceipt.carryQuestion],
-              ] as const).map(([axis, row]) => (
-                <p key={axis} data-axis={axis} data-ref-count={row.refs.length} style={{ margin: 0 }}>
-                  <strong style={{ display: "block", color: axis === "carry-question" ? "#ffd29d" : "var(--accent-color)" }}>{row.label}</strong>
-                  <span style={{ color: "var(--text-muted)" }}>{row.text}</span>
-                </p>
-              ))}
-            </div>
+            <details className="result-audit-detail" data-result-audit-fold="merged">
+              <summary>선택·판정 기록 전체 보기</summary>
+              {phase >= 2 && decisionReceipt.length > 0 ? (
+                <div className="result-audit-part" data-testid="part1-decision-receipt">
+                  <h3 className="result-audit-part__title">선택 계보 · 비용 영수증</h3>
+                  {decisionReceiptList}
+                </div>
+              ) : null}
+              <div className="result-audit-part" data-audit-part="ending-receipt">
+                <h3 className="result-audit-part__title">실제 선택으로 만든 결말 영수증</h3>
+                <ol style={{ margin: "10px 0 0", paddingLeft: "22px", display: "grid", gap: "10px" }}>
+                  {endingReceipt.decisive.map((row, index) => (
+                    <li key={row.refs[0]?.key ?? index} data-decisive={index} data-ref-count={row.refs.length}>
+                      <strong style={{ display: "block", color: "#ffb06e" }}>{row.label}</strong>
+                      <span>{row.text}</span>
+                    </li>
+                  ))}
+                </ol>
+                <div style={{ display: "grid", gap: "10px", marginTop: "14px" }}>
+                  {([
+                    ["human-cost", endingReceipt.humanCost],
+                    ["surviving-relationship", endingReceipt.survivingRelationship],
+                    ["carry-question", endingReceipt.carryQuestion],
+                  ] as const).map(([axis, row]) => (
+                    <p key={axis} data-axis={axis} data-ref-count={row.refs.length} style={{ margin: 0 }}>
+                      <strong style={{ display: "block", color: axis === "carry-question" ? "#ffd29d" : "var(--accent-color)" }}>{row.label}</strong>
+                      <span style={{ color: "var(--text-muted)" }}>{row.text}</span>
+                    </p>
+                  ))}
+                </div>
+              </div>
+              {ending ? (
+                <div className="result-audit-part" data-audit-part="ending-reasons">
+                  <h3 className="result-audit-part__title">결말 판정 근거</h3>
+                  <ul style={{ margin: "10px 0 0", paddingLeft: "18px", lineHeight: 1.7, color: "var(--text-muted)" }}>
+                    {ending.reasons.map((reason) => <li key={reason}>{reason}</li>)}
+                  </ul>
+                </div>
+              ) : null}
             </details>
           </section>
-        ) : null}
-
-        {ending ? (
-          <details className="objective-panel tactical-frame result-audit-detail" style={{ background: "rgba(0,0,0,0.32)", border: "none", marginTop: "16px" }}>
-            <summary>결말 판정 근거 전체 보기</summary>
-            <ul style={{ margin: "10px 0 0", paddingLeft: "18px", lineHeight: 1.7, color: "var(--text-muted)" }}>
-              {ending.reasons.map((reason) => <li key={reason}>{reason}</li>)}
-            </ul>
-          </details>
-        ) : null}
+        ) : (
+          <>
+            {phase >= 2 && decisionReceipt.length > 0 ? (
+              <section className="objective-panel tactical-frame" data-testid="part1-decision-receipt" style={{ background: "rgba(0,0,0,0.42)", border: "1px solid rgba(255,176,110,0.28)", marginTop: "16px" }}>
+                <details className="result-audit-detail">
+                  <summary>선택 계보 · 비용 영수증 전체 보기</summary>
+                  {decisionReceiptList}
+                </details>
+              </section>
+            ) : null}
+            {ending ? (
+              <details className="objective-panel tactical-frame result-audit-detail" style={{ background: "rgba(0,0,0,0.32)", border: "none", marginTop: "16px" }}>
+                <summary>결말 판정 근거 전체 보기</summary>
+                <ul style={{ margin: "10px 0 0", paddingLeft: "18px", lineHeight: 1.7, color: "var(--text-muted)" }}>
+                  {ending.reasons.map((reason) => <li key={reason}>{reason}</li>)}
+                </ul>
+              </details>
+            ) : null}
+          </>
+        )}
 
         {!isLastChapter ? failedPanel : null}
         {!isLastChapter ? newGameConfirm : null}

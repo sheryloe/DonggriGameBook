@@ -298,3 +298,19 @@
   .encounter-screen .encounter-header .encounter-kind-rule { margin: 2px 0 0; padding: 1px 8px; line-height: 1.32; }
   .encounter-screen .encounter-header .encounter-key-rule { margin: 2px 0 0; padding: 1px 8px; line-height: 1.32; }
 }
+
+/* r205 (user review of r204, item 3): on a phone the place line (「철도 인계장 — …하역 구역.」) sat 1-2px above the kind-rule box and read as one block, and the CH04 yard line (37 characters) was cut to one line with an ellipsis.
+   The place line takes up to two lines (no clamp beyond that) and 6px of air before the kind rule. The 12px text size is unchanged. */
+@media (max-width: 640px) {
+  .encounter-screen .encounter-header .encounter-hint { margin: 2px 0 6px; -webkit-line-clamp: 2; }
+  .encounter-screen .encounter-header .encounter-kind-rule { margin-top: 0; }
+}
+
+/* r205 (rescore r204, item 8): the r198 / r183 give-backs keep 3 card tops on a 375x812 first fight, but a 360x740 phone showed 2 (third card top 800 in a 740px screen).
+   Below 375px the picture band is 100px (the pressure bar still rides its bottom edge), the receipt summary, the screen padding and the response panel give back a few px; the item-3 air above stays. */
+@media (max-width: 374px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage img.enemy-sprite { max-height: 100px !important; }
+  .part1-app[data-screen-id="BATTLE"] .last-choice-receipt { padding-block: 4px; }
+  .part1-app .encounter-screen .battle-actions.encounter-actions { padding-top: 6px; padding-bottom: 8px; gap: 6px; }
+  .part1-app .encounter-screen { padding-top: 6px; gap: 6px; }
+}

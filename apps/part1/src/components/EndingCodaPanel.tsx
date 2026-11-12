@@ -1,7 +1,6 @@
 import React from "react";
 import type { Part1EndingCoda } from "../content/part1EndingCoda";
 import { contentLoader } from "../loaders/contentLoader";
-import { PART1_ENDING_CODA_TRACKS } from "../utils/bgm";
 
 type CameraStop = readonly [originX: number, originY: number, scale: number];
 
@@ -24,7 +23,6 @@ export const EndingCodaPanel: React.FC<{ coda: Part1EndingCoda; revealAll?: bool
   const [seen, setSeen] = React.useState(false);
   const rootRef = React.useRef<HTMLElement | null>(null);
   const visual = contentLoader.resolveImageUrl("CH05", coda.visualSlot);
-  const codaTrackTitle = coda.audioSlot in PART1_ENDING_CODA_TRACKS ? PART1_ENDING_CODA_TRACKS[coda.audioSlot as keyof typeof PART1_ENDING_CODA_TRACKS].title : null;
   const [originX, originY, scale] = seen ? CODA_CAMERA[coda.endingId]?.[visibleBeat] ?? CAMERA_REST : CAMERA_REST;
 
   // WI-180: the 15-second beats start when the panel is actually in view, not when the result mounts.
@@ -74,8 +72,7 @@ export const EndingCodaPanel: React.FC<{ coda: Part1EndingCoda; revealAll?: bool
         </div>
       ) : null}
       <p className="panel-label">결말 후일담</p>
-      {/* Row 75: each ending has its own coda track; name the one that is playing so the music reads as this ending's. */}
-      {codaTrackTitle ? <p className="ending-coda-track" data-part1-coda-track={coda.audioSlot}>♪ 결말 테마 「{codaTrackTitle}」</p> : null}
+      {/* Row 75 named the playing coda track here; r205: the result header already says 「♪ 결말 테마 「…」」 with the replay button, so the card no longer repeats it. */}
       <p data-testid="part1-ending-named-reaction" style={{ color: "#ffd29d", marginTop: "10px" }}>{coda.namedHumanReaction}</p>
       <div aria-live="polite" style={{ display: "grid", gap: "12px", lineHeight: 1.75 }}>
         {coda.beats.slice(0, visibleBeat + 1).map((beat, index) => <p key={`${coda.endingId}-coda-${index}`} style={{ margin: 0 }}>{beat}</p>)}

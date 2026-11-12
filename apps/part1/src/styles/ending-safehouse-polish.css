@@ -315,3 +315,9 @@
 @media (max-width: 380px) {
   .screen-dock-row:has(> .screen-dock-slot:not(:empty)) > .part1-atmosphere-readout strong { font-size: max(0.78rem, 12px); }
 }
+
+/* r205: on the ending screen the cost receipt, the ending receipt and the verdict reasons are three titled parts of one fold (ResultScreen, data-result-audit-fold="merged").
+   The decision-receipt testid now sits on the first part, so it takes the part spacing, not the old section padding. */
+.result-screen--ending [data-testid="part1-ending-state-receipt"] .result-audit-part { margin: 14px 0 0 !important; padding: 0 !important; }
+.result-screen--ending [data-testid="part1-ending-state-receipt"] .result-audit-part + .result-audit-part { padding-top: 12px !important; border-top: 1px solid var(--line-soft); }
+.result-audit-part__title { margin: 0; color: var(--gold-color); font-family: inherit; font-size: 0.9rem; font-weight: 700; line-height: 1.4; letter-spacing: 0; text-transform: none; }

@@ -472,7 +472,7 @@ export const ChapterMapScreen: React.FC = () => {
   const exitNodeSettled = Boolean(currentNode && chapter.exit_node_ids?.includes(currentNode.node_id)
     && lockedKeyEvents.length === 0
     && (currentNode.event_ids ?? []).every((eventId) => store.completedEvents.includes(eventId) || !eventRunner.canOpenEvent(eventId)));
-  // What 「현재 위치 열기」 will actually do on a held exit: open what is left here first, or take the loss exit.
+  // What 「이곳 사건 열기」 will actually do on a held exit: open what is left here first, or take the loss exit.
   const openableHere = (currentNode?.event_ids ?? []).some((eventId) => !store.completedEvents.includes(eventId) && eventRunner.canOpenEvent(eventId));
   const canReturnToResult = exitNodeSettled || chapter.events.some((event) => store.completedEvents.includes(event.event_id)
     && (event.next_event_id?.startsWith("END_")
@@ -488,6 +488,11 @@ export const ChapterMapScreen: React.FC = () => {
   const bgImage = bgPath ? resolvePart1RuntimeAssetUrl(bgPath) : undefined;
   const mapAsset = CH_MAP[chapter.chapter_id];
   const mapImage = mapAsset ? resolvePart1RuntimeAssetUrl(mapAsset.src) : undefined;
+  // r205 (rescore r204 row 90): on the wide board the raster is drawn with object-fit: cover into a canvas taller than 16:9, so the width it is drawn at is the canvas height x 16/9 (1,293px for chapter 3),
+  // not the canvas width. The old sizes (880px) picked the 1280w file, which was drawn 1.01-1.02x at 1280 for chapters 3 and 4. sizes now carries the drawn width and the browser picks the 1672px file for those; nothing new is made.
+  const mapRasterSizes = wideMap
+    ? `${Math.ceil(Math.max(canvasSize.width, mapLayout.height * 16 / 9))}px`
+    : "(max-width: 640px) calc(100vw - 24px), (max-width: 1199px) calc(100vw - 32px), min(880px, calc(100vw - 332px))";
   const mapSrcSet = mapAsset?.candidates
     .map((candidate) => `${resolvePart1RuntimeAssetUrl(candidate.src)} ${candidate.width}w`)
     .join(", ");
@@ -551,7 +556,7 @@ export const ChapterMapScreen: React.FC = () => {
   const targetIsHere = Boolean(travelTarget && travelTarget.node_id === currentNodeId);
   const targetRouteHint = travelTarget
     ? targetNeedsIntermediateStep ? `${suggestedNode!.name} 경유 · 현재 위치에서 직접 이동 불가`
-      : targetIsHere ? "이동 목표에 도착했습니다 · 「현재 위치 열기」로 사건을 엽니다"
+      : targetIsHere ? "이동 목표에 도착했습니다 · 「이곳 사건 열기」로 사건을 엽니다"
       : !suggestedNode ? "현재 조건으로 목표까지 이어지는 경로가 없습니다." : null
     : null;
   const suggestedCost = suggestedNode ? connectionByTarget.get(suggestedNode.node_id)?.cost : undefined;
@@ -577,7 +582,7 @@ export const ChapterMapScreen: React.FC = () => {
     const selfTitles = locked.map((entry) => entry.title);
     return [{ nodeId: node.node_id, name: node.name, text: `${selfTitles.map((title) => `「${title}」`).join("·")} 잠김 · ${locked.map((entry) => lockReasonWithPlace(entry.reason, chapter.events, chapter.nodes, { nodeId: node.node_id, selfTitles })).join(" · ")}` }];
   });
-  // UI polish 2026-10-03 (r124 review 42): 「현재 위치 열기」 stayed pressable where nothing could open and the press did
+  // UI polish 2026-10-03 (r124 review 42): 「이곳 사건 열기」 (was 「현재 위치 열기」) stayed pressable where nothing could open and the press did
   // nothing. This mirrors what eventRunner.enterNode does on a press of the current node — the travel target's own
   // event, a rest, the exit, or an event that can open here (a repeat search included) — and nothing else.
   const currentHasAction = Boolean(currentNode && (
@@ -588,10 +593,10 @@ export const ChapterMapScreen: React.FC = () => {
   ));
   const nextActionTitle = travelTarget
     ? suggestedNode ? `다음 이동 · ${suggestedNode.name}` : targetIsHere ? `도착 · ${travelTarget.name}` : "목표 경로를 확인하세요"
-    : openableHere ? "현재 위치에 남은 사건 · 「현재 위치 열기」"
+    : openableHere ? "이곳에 남은 사건 · 「이곳 사건 열기」"
     : exitHeld && reachableIds.size === 0 ? "탈출 보류 · 손실을 안고 탈출할지 정하세요"
     : exitHeld ? "탈출 보류 · 돌아가 조건을 채우거나 손실을 안고 탈출"
-    : atExit ? "탈출 준비 완료 · 「현재 위치 열기」로 탈출"
+    : atExit ? "탈출 준비 완료 · 「이곳 사건 열기」로 탈출"
     : suggestedNode ? `${suggestedNode.name} 이동 가능` : "밝은 구역을 선택";
   const nextActionDetail = travelTarget && !suggestedNode ? targetRouteHint
     : exitHeld && !openableHere && !travelTarget
@@ -708,7 +713,7 @@ export const ChapterMapScreen: React.FC = () => {
             }}>정산으로 돌아가기</button> : null}
             {chapter.exit_node_ids?.includes(currentNodeId ?? "") ? (lockedKeyEvents.length === 0
               ? <div className="status-chip tactical-frame flicker-anim" data-exit-state="ready" style={{ width: "100%", background: "var(--gold-color)", color: "#000", fontWeight: 900 }}>탈출 경로 준비 완료</div>
-              : <div className="status-chip tactical-frame" data-exit-state="held" style={{ width: "100%", background: "rgba(227,75,75,0.14)", color: "#ffb0a8", justifyContent: "start", whiteSpace: "normal" }}>{openableHere ? "탈출 보류 · 핵심 사건이 남았다. 「현재 위치 열기」는 이곳에 남은 사건부터 연다 — 그 뒤 다시 누르면 손실을 안고 탈출한다." : "탈출 보류 · 핵심 사건이 남았다. 「손실을 안고 탈출」을 누르면 남은 핵심 사건을 포기하고 이 장을 마친다."}</div>) : null}
+              : <div className="status-chip tactical-frame" data-exit-state="held" style={{ width: "100%", background: "rgba(227,75,75,0.14)", color: "#ffb0a8", justifyContent: "start", whiteSpace: "normal" }}>{openableHere ? "탈출 보류 · 핵심 사건이 남았다. 「이곳 사건 열기」는 이곳에 남은 사건부터 연다 — 그 뒤 다시 누르면 손실을 안고 탈출한다." : "탈출 보류 · 핵심 사건이 남았다. 「손실을 안고 탈출」을 누르면 남은 핵심 사건을 포기하고 이 장을 마친다."}</div>) : null}
           </div>
 
 
@@ -718,8 +723,16 @@ export const ChapterMapScreen: React.FC = () => {
           <header className="map-board-heading">
             <h2>{chapterLabel(chapter.chapter_id)} 지역 지도</h2>
             {mapNote ? <p className="choice-coach tactical-frame" data-part1-map-note="true" role="note">밝게 켜진 구역을 누르면 바로 이동한다. 카드에 적힌 시간·소음·오염이 그 이동으로 치르는 값이다.</p> : null}
-            <p id="map-route-help">밝은 구역 = 이동 · 「현재 위치 열기」 = 이곳의 사건·휴식·추가 탐색 · 출구에서 「탈출 보류」일 때 누르면 남은 일을 버리고 탈출{/* r197 (row 47): the two travel rules that only the survival log and a passing notice used to state; same wording as StatsModal data-stat-rule (eventRunner.enterNode WI-157, canDeferTravel). */}<span className="map-route-rule" data-map-rule="travel-detour">이동 목표가 걸려 있으면 처음 들른 경유 노드는 이동만 하고 사건이 열리지 않습니다. 그 노드를 다시 누르면 엽니다.</span><span className="map-route-rule" data-map-rule="optional-travel-defer">선택 탐색 목표가 걸린 채 다른 길을 누르면 그 목표는 자동으로 보류됩니다.</span></p>
-            {combatAhead ? <p className="map-combat-hour-note" data-map-combat-hour="true">이동 시간은 카드마다 적혀 있다. 교전은 이기든 지든 1시간이 더 흐른다.</p> : null}
+            {/* r205: the help under the title was five paragraphs on a 375 phone. The one line that names the two buttons stays (it is the aria-describedby text of the map); the exit, travel and
+                hour rules (same sentences as before, r197 / StatsModal data-stat-rule) fold behind 「이동 규칙 더 보기」. */}
+            <p id="map-route-help">밝은 구역 = 이동 · 「이곳 사건 열기」 = 이곳의 사건·휴식·추가 탐색</p>
+            <details className="map-help-fold tactical-frame" data-map-help-fold="true">
+              <summary>이동 규칙 더 보기</summary>
+              <p className="map-route-rule" data-map-rule="exit-hold">출구에서 「탈출 보류」일 때 누르면 남은 일을 버리고 탈출합니다.</p>
+              <p className="map-route-rule" data-map-rule="travel-detour">이동 목표가 걸려 있으면 처음 들른 경유 노드는 이동만 하고 사건이 열리지 않습니다. 그 노드를 다시 누르면 엽니다.</p>
+              <p className="map-route-rule" data-map-rule="optional-travel-defer">선택 탐색 목표가 걸린 채 다른 길을 누르면 그 목표는 자동으로 보류됩니다.</p>
+              {combatAhead ? <p className="map-combat-hour-note" data-map-combat-hour="true">이동 시간은 카드마다 적혀 있다. 교전은 이기든 지든 1시간이 더 흐른다.</p> : null}
+            </details>
             <section ref={primaryActionRef} className="map-primary-action tactical-frame" aria-label="다음 이동 요약">
               <div>
                 <p className="eyebrow">다음 행동</p>
@@ -736,8 +749,8 @@ export const ChapterMapScreen: React.FC = () => {
             </section>
             {mapNotice ? <p className="map-action-notice status-chip tactical-frame" role="status" aria-live="polite" data-map-action-notice="true">{mapNotice}</p> : null}
             <div className="map-board-tools">
-              <button type="button" className="secondary-action tactical-frame" data-map-focus="current" onClick={() => focusMapNode(currentNodeId ?? chapter.entry_node_id)}>{currentNodeId ? "현재 위치 보기" : "시작 위치 보기"}</button>
-              {currentNode ? <button type="button" className={`${targetIsHere || (!travelTarget && openableHere) || (chapter.exit_node_ids?.includes(currentNode.node_id) && lockedKeyEvents.length > 0) ? "primary-action" : "secondary-action"} tactical-frame`} data-map-open-current="true" data-map-open-current-state={currentHasAction ? "ready" : "empty"} disabled={!currentHasAction} title={currentHasAction ? undefined : "이곳에서 지금 열 수 있는 사건·휴식·추가 탐색이 없습니다. 밝은 구역으로 이동하세요."} onClick={() => { if (currentHasAction) selectMapNode(currentNode); }}>{!currentHasAction ? "이곳은 열 것 없음" : chapter.exit_node_ids?.includes(currentNode.node_id) && lockedKeyEvents.length > 0 && !openableHere ? "손실을 안고 탈출" : "현재 위치 열기"}</button> : null}
+              <button type="button" className="secondary-action tactical-frame" data-map-focus="current" onClick={() => focusMapNode(currentNodeId ?? chapter.entry_node_id)}>{currentNodeId ? "내 위치 보기" : "시작 위치 보기"}</button>
+              {currentNode ? <button type="button" className={`${targetIsHere || (!travelTarget && openableHere) || (chapter.exit_node_ids?.includes(currentNode.node_id) && lockedKeyEvents.length > 0) ? "primary-action" : "secondary-action"} tactical-frame`} data-map-open-current="true" data-map-open-current-state={currentHasAction ? "ready" : "empty"} disabled={!currentHasAction} title={currentHasAction ? undefined : "이곳에서 지금 열 수 있는 사건·휴식·추가 탐색이 없습니다. 밝은 구역으로 이동하세요."} onClick={() => { if (currentHasAction) selectMapNode(currentNode); }}>{!currentHasAction ? "이곳은 열 것 없음" : chapter.exit_node_ids?.includes(currentNode.node_id) && lockedKeyEvents.length > 0 && !openableHere ? "손실을 안고 탈출" : "이곳 사건 열기"}</button> : null}
               {travelTarget ? <button type="button" className="secondary-action tactical-frame" data-map-focus="target" onClick={() => {
                 const focusId = suggestedNode?.node_id ?? travelTarget.node_id;
                 focusMapNode(focusId);
@@ -751,7 +764,7 @@ export const ChapterMapScreen: React.FC = () => {
           {/* Gamer review 49: on phones the drawing sits at the top at its own aspect; the rest of the tall node field
               now lies on a blurred, darkened stretch of the same image (same file, no extra download) instead of flat black. */}
           {mapImage ? <img className="map-canvas-backdrop" src={mapImage} alt="" aria-hidden="true" /> : null}
-          {mapImage ? <img className="map-canvas-raster" src={mapImage} srcSet={mapSrcSet} sizes="(max-width: 640px) calc(100vw - 24px), (max-width: 1199px) calc(100vw - 32px), min(880px, calc(100vw - 332px))" alt="" aria-hidden="true" decoding="async" draggable={false} /> : null}
+          {mapImage ? <img className="map-canvas-raster" src={mapImage} srcSet={mapSrcSet} sizes={mapRasterSizes} alt="" aria-hidden="true" decoding="async" draggable={false} /> : null}
           <div className="map-canvas-grid" aria-hidden="true" />
           <svg className="map-lines" viewBox={`0 0 ${mapLayout.width} ${mapLayout.height}`} preserveAspectRatio="none" aria-hidden="true">
             {chapter.nodes.flatMap((node) => node.connections.map((connection) => {

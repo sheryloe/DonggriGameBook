@@ -76,7 +76,8 @@
   /* Beta playtest (2026-10-21): the ending note after the shift (「결말 두 곳에 한 걸음 가까워지고, 두 곳에서 멀어졌다」,
      「이 값은 다섯 결말의 조건에 쓰이지 않는다…」) ended in an ellipsis in 47 of the toasts seen at 375. On a phone the shift and its
      note flow as one text over two lines; the slot keeps that two-line height after the words fade, so nothing moves under a finger. */
-  .axis-shift-slot .axis-shift-toast { display: block; height: 40px; white-space: normal; }
+  /* r205: the note is now a few words (「결말 조건에 쓰이는 축」) or absent, so the toast is one line (22px) unless the shift text itself wraps (40px); the held space copies the toast's real height (AxisShiftToast). */
+  .axis-shift-slot .axis-shift-toast { display: block; height: auto; min-height: 22px; white-space: normal; }
   .axis-shift-slot .axis-shift-toast strong { display: inline; margin-right: 6px; }
   .axis-shift-toast .axis-shift-toast__note { display: inline; overflow: visible; text-overflow: clip; white-space: normal; }
   .axis-shift-slot[data-axis-shift-hold]:empty { height: 40px; }

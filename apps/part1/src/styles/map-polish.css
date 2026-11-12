@@ -358,3 +358,13 @@
 /* r197 (rescore r194, row 47): the two travel rules that only the survival log and a passing notice stated now sit under the map help line, one line each,
    with the same sentences as the stats window. They inherit the help line's 0.78rem (12.48px); nothing is clamped. */
 #map-route-help .map-route-rule { display: block; margin-top: 3px; padding-left: 8px; border-left: 2px solid var(--line-strong); word-break: keep-all; }
+
+/* r205 (user review of r204): the help under the map title was five paragraphs on a 375 first screen. One line stays (#map-route-help); the three rules and the one-hour note sit in a fold.
+   The rule sentences are unchanged; the fold's summary is a 44px target. */
+.map-screen .map-board-heading > .map-help-fold { margin: 2px 0 4px; padding: 0; background: rgba(0, 0, 0, 0.28); }
+.map-screen .map-board-heading > .map-help-fold > summary { display: flex; align-items: center; min-height: 44px; padding: 4px 10px; cursor: pointer; color: var(--accent-color); font-size: 0.8rem; font-weight: 700; word-break: keep-all; }
+.map-screen .map-board-heading > .map-help-fold > p { margin: 0; padding: 6px 10px 6px 12px; border-top: 1px solid var(--line-soft); }
+.map-help-fold .map-route-rule { display: block; border-left: 2px solid var(--line-strong); word-break: keep-all; }
+@media (min-width: 1200px) {
+  .map-screen .map-board-heading > .map-help-fold { grid-column: 1 / -1; }
+}
