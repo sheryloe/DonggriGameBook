@@ -314,3 +314,9 @@
   .part1-app .encounter-screen .battle-actions.encounter-actions { padding-top: 6px; padding-bottom: 8px; gap: 6px; }
   .part1-app .encounter-screen { padding-top: 6px; gap: 6px; }
 }
+
+/* r206: the 100px band below 375px kept the middle of the picture, so the head sat under the pressure label and only the torso showed.
+   The band now keeps the upper part of the picture (heads and upper bodies). Band height and card count are unchanged. */
+@media (max-width: 374px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage img.enemy-sprite { object-position: 50% 22%; }
+}

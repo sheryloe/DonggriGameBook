@@ -810,26 +810,33 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
               ) : null}
             </details>
           </section>
-        ) : (
-          <>
-            {phase >= 2 && decisionReceipt.length > 0 ? (
-              <section className="objective-panel tactical-frame" data-testid="part1-decision-receipt" style={{ background: "rgba(0,0,0,0.42)", border: "1px solid rgba(255,176,110,0.28)", marginTop: "16px" }}>
-                <details className="result-audit-detail">
-                  <summary>선택 계보 · 비용 영수증 전체 보기</summary>
+        ) : ending ? (
+          /* r206: an ending with no state receipt (older saves) showed the cost receipt and the verdict reasons as two folds; it now uses the same one fold. */
+          <section className="objective-panel tactical-frame" data-audit-fold-host="ending-no-receipt" style={{ background: "rgba(0,0,0,0.44)", border: "1px solid rgba(156,207,214,0.32)", marginTop: "16px" }}>
+            <details className="result-audit-detail" data-result-audit-fold="merged">
+              <summary>선택·판정 기록 전체 보기</summary>
+              {phase >= 2 && decisionReceipt.length > 0 ? (
+                <div className="result-audit-part" data-testid="part1-decision-receipt">
+                  <h3 className="result-audit-part__title">선택 계보 · 비용 영수증</h3>
                   {decisionReceiptList}
-                </details>
-              </section>
-            ) : null}
-            {ending ? (
-              <details className="objective-panel tactical-frame result-audit-detail" style={{ background: "rgba(0,0,0,0.32)", border: "none", marginTop: "16px" }}>
-                <summary>결말 판정 근거 전체 보기</summary>
+                </div>
+              ) : null}
+              <div className="result-audit-part" data-audit-part="ending-reasons">
+                <h3 className="result-audit-part__title">결말 판정 근거</h3>
                 <ul style={{ margin: "10px 0 0", paddingLeft: "18px", lineHeight: 1.7, color: "var(--text-muted)" }}>
                   {ending.reasons.map((reason) => <li key={reason}>{reason}</li>)}
                 </ul>
-              </details>
-            ) : null}
-          </>
-        )}
+              </div>
+            </details>
+          </section>
+        ) : phase >= 2 && decisionReceipt.length > 0 ? (
+          <section className="objective-panel tactical-frame" data-testid="part1-decision-receipt" style={{ background: "rgba(0,0,0,0.42)", border: "1px solid rgba(255,176,110,0.28)", marginTop: "16px" }}>
+            <details className="result-audit-detail">
+              <summary>선택 계보 · 비용 영수증 전체 보기</summary>
+              {decisionReceiptList}
+            </details>
+          </section>
+        ) : null}
 
         {!isLastChapter ? failedPanel : null}
         {!isLastChapter ? newGameConfirm : null}

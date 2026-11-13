@@ -21,8 +21,9 @@ function audit({ eventSource, resultSource, cssSource, eventPolishCssSource }) {
     mobile_choice_concealment: cssSource.includes(".ch01-choice-list.is-concealed") && cssSource.includes("display: none"),
     safe_area: cssSource.includes("env(safe-area-inset-bottom)"),
     human_first_result: resultSource.includes("사람에게 남은 결과") && resultSource.includes("지금 할 일"),
+    // r206: the no-receipt ending uses the same merged fold (two merged folds in source, no separate verdict fold).
     // r205: on the ending the three audits are one fold (선택·판정 기록 전체 보기) with three titled parts; the chapter-result folds keep their own titles.
-    collapsed_audit: resultSource.includes("선택·판정 기록 전체 보기") && resultSource.includes("실제 선택으로 만든 결말 영수증") && resultSource.includes("결말 판정 근거") && resultSource.includes("선택 계보 · 비용 영수증 전체 보기") && resultSource.includes("결말 판정 근거 전체 보기"),
+    collapsed_audit: resultSource.includes("선택·판정 기록 전체 보기") && resultSource.includes("실제 선택으로 만든 결말 영수증") && resultSource.includes("결말 판정 근거") && resultSource.includes("선택 계보 · 비용 영수증 전체 보기") && resultSource.split('data-result-audit-fold="merged"').length - 1 === 2 && !resultSource.includes("결말 판정 근거 전체 보기"),
   };
   return { checks, failures: Object.entries(checks).filter(([, pass]) => !pass).map(([id]) => id) };
 }
