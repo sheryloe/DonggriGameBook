@@ -1,18 +1,18 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-11-10T13:08:03.029Z",
+  "frozen_at_utc": "2026-11-15T05:03:13.808Z",
   "approval": "APR-DGB-REM-002",
   "status": "decision-h6-frozen",
   "source_files": [
     {
       "relative": "private/content/data/chapters/ch01.json",
-      "bytes": 300295,
-      "sha256": "ee9135976adf86f7e4cbda06da68458756e22430f090c04020e20c1cd0c2d8c0"
+      "bytes": 300333,
+      "sha256": "cca6b2f9125921a5639d44965855fa02b8510ddb75e210dcc1a1c7fef0162dfd"
     },
     {
       "relative": "private/content/data/chapters/ch02.json",
-      "bytes": 272025,
-      "sha256": "05515a4501ba8ccd1f3865088e7c028274e2a89f6da409b6192ab0d6b3dbabc7"
+      "bytes": 272144,
+      "sha256": "90e4d3cb2329f46fc9693e5e526734ad30420f29ab4db7e5674df8c78a00ccea"
     },
     {
       "relative": "private/content/data/chapters/ch03.json",
@@ -21,18 +21,18 @@
     },
     {
       "relative": "private/content/data/chapters/ch04.json",
-      "bytes": 249153,
-      "sha256": "e09ec5fd0ae310463604f6e0d06a144e2c4892cd7e13a94fe377c1a83854c0f9"
+      "bytes": 249164,
+      "sha256": "9335c1adbb4ee1c58e92cff4a0ea1a0bc138a6d31e6f7fdda85e999884ce906e"
     },
     {
       "relative": "private/content/data/chapters/ch05.json",
-      "bytes": 283283,
-      "sha256": "1714b57ee3a6f107d12ac88c754aac20b1b2a7312f355ca841b187315aafb17f"
+      "bytes": 283270,
+      "sha256": "3f3686cd1986d61549b345f8bfd0cfc54fafe69464abe772871509765fb27ff2"
     },
     {
       "relative": "apps/part1/src/engine/eventRunner.ts",
-      "bytes": 41963,
-      "sha256": "20ac1014c8450f59b89352b3fd58c5c1a7777d76a0fcf3178f7e9dfb1a838b07"
+      "bytes": 41935,
+      "sha256": "f890dd59598443a3dfae95cfbae88a2b516191b0382842a39abcfdea15b55be4"
     },
     {
       "relative": "apps/part1/src/engine/conditions.ts",
@@ -61,11 +61,11 @@
     },
     {
       "relative": "apps/part1/src/store/gameStore.ts",
-      "bytes": 45236,
-      "sha256": "930f5df03bf42093da7b6add7317d420bd5645116f0ac629d89cacffb1066326"
+      "bytes": 45721,
+      "sha256": "241bddd98fd49519c5f01359af92aada58ba804fa140d62bd95d57e101ab4419"
     }
   ],
-  "source_fingerprint_sha256": "52496e9306b23ff787e41c736e3a49c569979adb1bee686c515a385ab5cbc5fa",
+  "source_fingerprint_sha256": "26557da1dc96c812e65dc6ec41e950ef25b28934c16cbe4aff3f60a72e24146e",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -301,7 +301,7 @@
     "covers_10000": true
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v49 source refresh after the 2026-11-10 r202 text lane (user decision 2026-11-10): 13 player-visible choice labels and 1 event carry line rewritten in the CH01-CH05 chapter JSON (12 continue labels that repeated their outcome text, the ch05_server_purge decision label that contradicted its outcome, and the CH01 briefing carry line that now names the player character), none in a protected or voiced line. No choice effect, flag, reward, preview, ending rule or deadline hour changed. Endings stay [24,64,48,96,280].",
-  "supersedes_authority_sha256": "b3459b29bf2800e214df7e6843bb5ed112aef9d9fed17ba79b2af9657912f512",
-  "authority_sha256": "28ada6e2b76b77c2bf39af7d507c3370d6954b7ff6aa5247ae89b162cce588ff"
+  "refresh_reason": "P1 v50 source refresh after the 2026-11-15 r208 closeout lane (user decision 2026-11-15, closeout audit A8/A11): 8 player-visible text fields rewritten in the CH01-CH05 chapter JSON (the CH02 sluice-bypass outcome summary, body line and continue label that contradicted its contamination +2 effect, 3 carry lines and 1 body line that restated no fact, and the CH05 data-broadcast outcome summary), none in a protected or voiced line; the engine files eventRunner.ts and gameStore.ts changed only the killed-failure body text. No choice effect, flag, reward, preview, ending rule or deadline hour changed. Endings stay [24,64,48,96,280].",
+  "supersedes_authority_sha256": "28ada6e2b76b77c2bf39af7d507c3370d6954b7ff6aa5247ae89b162cce588ff",
+  "authority_sha256": "0877b6a000268531ee07531613281157c623c3393a5139edd6c3abee00bd4676"
 }

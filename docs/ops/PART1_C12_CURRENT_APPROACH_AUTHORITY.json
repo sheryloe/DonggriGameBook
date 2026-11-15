@@ -10,14 +10,14 @@
       {
         "chapter_id": "CH01",
         "relative": "private/content/data/chapters/ch01.json",
-        "bytes": 300295,
-        "sha256": "ee9135976adf86f7e4cbda06da68458756e22430f090c04020e20c1cd0c2d8c0"
+        "bytes": 300333,
+        "sha256": "cca6b2f9125921a5639d44965855fa02b8510ddb75e210dcc1a1c7fef0162dfd"
       },
       {
         "chapter_id": "CH02",
         "relative": "private/content/data/chapters/ch02.json",
-        "bytes": 272025,
-        "sha256": "05515a4501ba8ccd1f3865088e7c028274e2a89f6da409b6192ab0d6b3dbabc7"
+        "bytes": 272144,
+        "sha256": "90e4d3cb2329f46fc9693e5e526734ad30420f29ab4db7e5674df8c78a00ccea"
       },
       {
         "chapter_id": "CH03",
@@ -28,14 +28,14 @@
       {
         "chapter_id": "CH04",
         "relative": "private/content/data/chapters/ch04.json",
-        "bytes": 249153,
-        "sha256": "e09ec5fd0ae310463604f6e0d06a144e2c4892cd7e13a94fe377c1a83854c0f9"
+        "bytes": 249164,
+        "sha256": "9335c1adbb4ee1c58e92cff4a0ea1a0bc138a6d31e6f7fdda85e999884ce906e"
       },
       {
         "chapter_id": "CH05",
         "relative": "private/content/data/chapters/ch05.json",
-        "bytes": 283283,
-        "sha256": "1714b57ee3a6f107d12ac88c754aac20b1b2a7312f355ca841b187315aafb17f"
+        "bytes": 283270,
+        "sha256": "3f3686cd1986d61549b345f8bfd0cfc54fafe69464abe772871509765fb27ff2"
       }
     ],
     "current_semantic_projection_sha256": "0f7d808eca6c068727c733ba413f0c16cd78f7e678d4c303b6ba341b64b97679",
@@ -45,7 +45,7 @@
   "method": {
     "denominator": 339,
     "excluded_outcome_choices": 304,
-    "excluded_outcome_digest_sha256": "568e26dca26e2bb48a6d96c8fd6b4ccacb81e0009150708d9e06da3293116c55",
+    "excluded_outcome_digest_sha256": "69a1da07905f21dfde6f6f97c00daf1d636a92051e058289735081761e4aa50d",
     "primary_contract": "exactly one of information|social|stealth|resource|force",
     "secondary_contract": "zero to three evidence-backed approaches",
     "decision_event_denominator": 148,

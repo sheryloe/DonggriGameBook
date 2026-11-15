@@ -174,6 +174,12 @@ function normalizeRelationshipStats(stats: GameState["stats"]): GameState["stats
   }));
 }
 
+/** Death text for a body that stopped: names the place the run ended (the chapter node) instead of one wording for every chapter. */
+export function killedFailureBody(chapterId: string | null | undefined, nodeId: string | null | undefined): string {
+  const nodeName = chapterId && nodeId ? contentLoader.getChapter(chapterId)?.nodes.find((node) => node.node_id === nodeId)?.name : null;
+  return `${nodeName ? `${nodeName}에서 ` : ""}부상이 한계에 닿아 몸이 멈췄다. 마지막 위치 신호는 그 자리에 남아 있다.`;
+}
+
 function criticalFailurePatch(state: GameState, stats: GameState["stats"], source: CriticalFailureSource | undefined): Partial<GameState> {
   const lifecycle = () => failCurrentMainQuest(contentLoader.getChapter(state.currentChapterId ?? ""), { ...state, stats });
   // A run that already ended stays ended: later stat writes (stamina, noise, healing) must not
@@ -205,7 +211,7 @@ function criticalFailurePatch(state: GameState, stats: GameState["stats"], sourc
       failureState: {
         kind: "killed",
         title: "움직임이 끊긴 기록",
-        body: "몸이 먼저 멈췄다. 마지막 신호는 벽과 물소리 사이에 걸려, 누군가의 회수만을 기다린다.",
+        body: killedFailureBody(state.currentChapterId, state.currentNodeId),
         chapterId: state.currentChapterId,
         eventId: state.currentEventId,
         nodeId: state.currentNodeId,

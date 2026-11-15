@@ -191,7 +191,7 @@ export const FailureScreen: React.FC = () => {
                     {checkpointInjury !== null && checkpointInfection !== null ? <p data-failure-checkpoint-stats="true"><b>다시 시작할 때 수치</b><span>부상 {checkpointInjury}% · 감염 위험 {checkpointInfection}%{checkpointInjury >= 60 ? " — 부상이 높은 채로 시작합니다" : ""}</span></p> : null}
                     {restartRecovery && restartRecovery.changes.length ? <p data-failure-restart-recovery="true"><b>숨을 고르고 들어간다</b><span>{restartRecovery.changes.map((row) => `${row.label} ${row.from}${row.unit}→${row.to}${row.unit}`).join(" · ")}</span></p> : null}
                     {checkpointLoss ? <p data-failure-chapter-loss="true"><b>잃는 것</b><span>이 장에서 연 장면 {checkpointLoss.events} · 완료한 의뢰 {checkpointLoss.quests}{questsCompletedBeforeChapter > 0 ? ` (들어오기 전에 끝낸 ${questsCompletedBeforeChapter}개는 남음)` : ""} · 새 증거 {checkpointLoss.evidence}</span></p> : null}
-                    {checkpointLoss && gainedThisChapter ? <p data-failure-chapter-items="true"><b>얻은 물자</b><span>{gainedThisChapter}</span></p> : null}
+                    {checkpointLoss && gainedThisChapter ? <p data-failure-chapter-items="true"><b>사라지는 물자</b><span>이 장에서 얻은 {gainedThisChapter}</span></p> : null}
                   </section>
                 ) : null}
                 <section className="failure-block failure-block--wipe" aria-label="처음부터 새 기록">

@@ -136,6 +136,34 @@ function lockReasonWithPlace(
   });
 }
 
+/** r208 (closeout B): the card's lock sentence ran 4-8 lines against a 3-line clamp. The card keeps one place name per requirement and counts the rest;
+ *  the tooltip, the aria-label and the fold below the map keep the whole sentence (lockReasonWithPlace). */
+function compactLockReason(reason: string, lockedTitles: readonly string[]): string {
+  const parts = reason.split(" · ").map((part) => part.trim()).filter(Boolean);
+  const named: { prefix: string; names: string[]; extra: number }[] = [];
+  const others: string[] = [];
+  let genericEarlier = 0;
+  for (const part of parts) {
+    const prefix = /^(먼저|놓친 기회) /u.exec(part)?.[1];
+    if (!prefix) {
+      // 「판교 진입권 1개 필요」 next to a locked 「판교 진입권」 says the same thing twice; the generic 「앞선 일」 sentence is the tail of the count below.
+      const needItem = /^(.+?) \d+개 필요$/u.exec(part)?.[1];
+      if (needItem && lockedTitles.some((title) => title.includes(needItem))) continue;
+      if (part === "이 장의 앞선 일을 먼저 마쳐야 한다") { genericEarlier += 1; continue; }
+      others.push(part.replace("이미 지나간 기회가 필요하다", "지난 기회 필요"));
+      continue;
+    }
+    const body = part.slice(prefix.length + 1);
+    const names = [...body.matchAll(/「([^」]+)」/gu)].map((match) => match[1]);
+    const extra = Number(/ 외 (\d+)가지/u.exec(body)?.[1] ?? 0) + (/ 또는 다른 앞선 행동/u.test(body) ? 1 : 0);
+    if (names.length === 0) others.push(part);
+    else named.push({ prefix, names, extra });
+  }
+  const first = named[0];
+  const namedText = first ? `${first.prefix} 「${first.names[0]}」${(() => { const rest = named.reduce((sum, entry) => sum + entry.names.length + entry.extra, 0) - 1 + genericEarlier; return rest > 0 ? ` 외 ${rest}` : ""; })()}` : genericEarlier > 0 ? "앞선 일 먼저" : "";
+  return [namedText, ...others].filter(Boolean).join(" · ");
+}
+
 /** 「필요: 손전등 1개 필요」 said 필요 twice. */
 function needText(reason: string): string {
   return reason.replace(/ 필요$/u, "").replace(/ 필요( 또는 |, )/gu, "$1");
@@ -934,9 +962,10 @@ export const ChapterMapScreen: React.FC = () => {
             const keyLockWhy = lockedKeyHere.length > 0 ? lockedKeyHere.map((entry) => lockReasonWithPlace(entry.reason, chapter.events, chapter.nodes, { nodeId: node.node_id, selfTitles: lockedKeyHere.map((row) => row.title), maxNames: 2 })).join(" · ") : null;
             // r125 bug 3 (2026-10-03): on the first CH01 map 「샛강 비상계단」 read 「열 수 있는 사건 있음」 though no road led there
             // yet. The 「아직 갈 수 없음」 line (reachLine, above) now covers every place, key or not.
-            const keyLockLine = !keyLockWhy ? null
-              : keyEventState === "partial" ? `${lockedKeyHere.map((entry) => `「${entry.title}」`).join("·")} 잠김 · ${keyLockWhy}`
-              : `열리려면 · ${keyLockWhy}`;
+            const keyLockShort = keyLockWhy ? compactLockReason(keyLockWhy, lockedKeyHere.map((entry) => entry.title)) : null;
+            const keyLockLine = !keyLockShort ? null
+              : keyEventState === "partial" ? `${lockedKeyHere.length === 1 && lockedKeyHere[0].title.length <= 8 ? `「${lockedKeyHere[0].title}」` : `사건 ${lockedKeyHere.length}개`} 잠김 · ${keyLockShort}`
+              : `열리려면 · ${keyLockShort}`;
             const keyLockLineFull = !keyLockWhyFull ? null
               : keyEventState === "partial" ? `${lockedKeyHere.map((entry) => `「${entry.title}」`).join("·")} 잠김 · ${keyLockWhyFull}`
               : `열리려면 · ${keyLockWhyFull}`;

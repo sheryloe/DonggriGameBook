@@ -1,4 +1,4 @@
-import { useGameStore } from "../store/gameStore";
+import { killedFailureBody, useGameStore } from "../store/gameStore";
 import { BattleState, Chapter, Choice, CriticalFailureSource, Effect, EvidenceArchiveSource, GameEvent, LastChoiceMutationSource, LastChoiceReceipt, LootTable, MapNode } from "../types/game";
 import { contentLoader } from "../loaders/contentLoader";
 import { isRestEligibleNode } from "../utils/survival";
@@ -322,7 +322,7 @@ class EventRunner {
       return;
     }
     if (Number(latestStore.stats.injury ?? 0) >= 100) {
-      latestStore.failRun({ kind: "killed", title: "움직임이 끊긴 기록", body: "몸이 먼저 멈췄다. 마지막 신호는 벽과 물소리 사이에 걸려, 누군가의 회수만을 기다린다." });
+      latestStore.failRun({ kind: "killed", title: "움직임이 끊긴 기록", body: killedFailureBody(latestStore.currentChapterId, latestStore.currentNodeId) });
       return;
     }
     if (keyDefeat) {

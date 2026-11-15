@@ -7,7 +7,7 @@ import { RouteSummaryReceipt } from "../components/RouteSummaryReceipt";
 import { chapterLabel } from "../utils/koreanLabels";
 import { playFrameCue } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
-import { applyFrameTone, part1FrameTone, runFrameCue, SIGNAL_CUT_MS } from "../utils/frameFx";
+import { applyFrameTone, part1FrameTone, prefersReducedMotion, runFrameCue, SIGNAL_CUT_MS } from "../utils/frameFx";
 import { cancelNarration, eventNarrationText, playAuthoredOrBrowserTts } from "../utils/narration";
 import { markInteraction } from "../utils/telemetry";
 import { checkConditions, describeCondition, evaluateCondition, stripConditionPrefix } from "../engine/conditions";
@@ -674,6 +674,8 @@ const EventScreenBody: React.FC = () => {
   }, [bodyLines.length, hasAuthoredSceneBlocks, isCh01VerticalSlice, isCompactOutcome, coreSceneBlocks, outcomeSceneLead]);
   // Gamer review 25: routine outcomes have nothing to type out beyond the title, so they are readable (and auto-advance) at once.
   const revealDone = isCompactOutcome || revealCompleted >= revealUnitCount;
+  // r208 (C3): the yellow emphasis line waits for the typing to finish; with typing off or reduced motion there is nothing to wait for.
+  const emphasisPending = !revealDone && getPlayerSettings().textSpeed !== "instant" && !prefersReducedMotion();
 
   React.useEffect(() => {
     if (!isCh01VerticalSlice || !choicesRevealed || !revealDone || (event?.choices?.length ?? 0) < 2) return;
@@ -1103,7 +1105,8 @@ const EventScreenBody: React.FC = () => {
                         <Typewriter text={line} speed={25} delay={bIdx * 420 + lIdx * 160} onComplete={markRevealComplete} instant={revealSkipped || voiceRevealThrough >= (sceneLineOrder.get(`${block.block_id}::${lIdx}`) ?? Number.POSITIVE_INFINITY)} />
                       </p>
                     ))}
-                    {block.emphasis ? <strong>{block.emphasis}</strong> : null}
+                    {/* r208 (C3): the yellow emphasis line shows once the lines above it are typed (instant when typing is off or skipped); it keeps its room so nothing moves. */}
+                    {block.emphasis ? <strong data-emphasis-pending={emphasisPending ? "true" : undefined} style={emphasisPending ? { visibility: "hidden" } : undefined}>{block.emphasis}</strong> : null}
                   </section>
                   );
                 })

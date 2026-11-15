@@ -171,7 +171,7 @@ export const SafehouseScreen: React.FC = () => {
           <section className="safehouse-deadline-actions tactical-frame" data-safehouse-deadline-actions="true" aria-label="기한 의뢰 사건">
             {deadlineEventRows.map(({ event, row }) => (
               <div key={event.event_id} className="safehouse-deadline-action">
-                <small className="safehouse-deadline-action-note">기한 의뢰 · {row!.deadline.label} · {Number(row!.hoursLeft.toFixed(1))}시간 남음</small>
+                <small className="safehouse-deadline-action-note">{/* r208: the summary line above already gives this clock's name and hours; only another deadline repeats them here. */}기한 의뢰{row!.deadline.questId === nearestDeadline?.deadline.questId ? "" : ` · ${row!.deadline.label} · ${Number(row!.hoursLeft.toFixed(1))}시간 남음`}</small>
                 <button className="primary-action tactical-frame" type="button" data-safehouse-event-id={event.event_id} data-deadline-event={row!.deadline.questId} data-pending-travel-target={event.event_id === pendingTargetEventId ? "true" : undefined} onClick={() => enterEvent(event.event_id)}>{event.event_id === pendingTargetEventId ? `이동 목표 진행: ${event.title}` : event.title}</button>
               </div>
             ))}

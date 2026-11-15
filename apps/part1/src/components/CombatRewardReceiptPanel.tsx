@@ -67,7 +67,7 @@ export const CombatRewardReceiptPanel: React.FC = () => {
   // The receipt belongs to the chapter it was earned in and to play screens only: it must not
   // linger over the next chapter's briefing, a fresh battle, or a failure/prologue screen.
   if (!receipt || receipt.chapterId !== currentChapterId) return null;
-  if (["BRIEFING", "BATTLE", "FAILURE", "PROLOGUE"].includes(screen ?? "")) return null;
+  if (["BRIEFING", "BATTLE", "FAILURE", "PROLOGUE", "SAFEHOUSE"].includes(screen ?? "")) return null;
   if (rewardSequenceAtLastEncounterStart !== null && rewardSequence <= rewardSequenceAtLastEncounterStart) return null;
   // r124 review 28/39: a fight that only moved story markers left a 「전투 정산 · 확보 0」 panel over the next scene.
   // The play-screen panel now appears only when the fight gave something the player can see: an item or a stat change.

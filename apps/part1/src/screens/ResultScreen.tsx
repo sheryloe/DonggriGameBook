@@ -216,7 +216,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const advanceLabel = isLastChapter
     ? hasIncompleteRequired ? "불완전 기록으로 최종 기록 보기" : "최종 기록 보기"
     : hasIncompleteRequired ? "손실 기록하고 다음 구역 이동" : "다음 구역으로 이동";
-  const decisionReceipt = buildPart1ResultReceipt({ chapterId: chapter.chapter_id, flags, stats, completedEvents, survivalLog });
+  const decisionReceipt = buildPart1ResultReceipt({ chapterId: chapter.chapter_id, flags, stats, completedEvents, survivalLog, requiredObjectives: requiredObjectiveStates.map((entry) => ({ id: entry.objective.objective_id, done: entry.completed })) });
   const endingReceipt = ending ? tryBuildPart1EndingReceipt(store, ending.endingId) : null;
   // r205: the cost-receipt list is shared by the one ending fold and the chapter-result fold.
   const decisionReceiptList = (

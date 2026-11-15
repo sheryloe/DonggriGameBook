@@ -8,6 +8,7 @@ import { playSignalBurst, startEmergencyHum, unlockAudio } from "../utils/audio"
 import { startPart1Bgm } from "../utils/bgm";
 import { runFrameCue, SIGNAL_CUT_MS } from "../utils/frameFx";
 import { CarryOverPanel } from "../components/CarryOverPanel";
+import { closestEndingBriefingLine } from "../components/EndingCompass";
 import { P1_RELATION_AXES } from "../utils/relationshipLedger";
 
 const CH_POSTER: Record<string, string> = {
@@ -51,7 +52,7 @@ function useBriefingConditionsFolded(): boolean {
 }
 
 export const BriefingScreen: React.FC = () => {
-  const { currentChapterId, stats } = useGameStore();
+  const { currentChapterId, stats, flags, inventory } = useGameStore();
   const [isEntering, setIsEntering] = React.useState(false);
   const foldedByWidth = useBriefingConditionsFolded();
   // A user's own toggle overrides the width default until the width class changes again.
@@ -84,6 +85,8 @@ export const BriefingScreen: React.FC = () => {
   const currentInfection = Math.round(Number(stats.infection ?? stats.contamination ?? 0));
   const maxInfection = Math.round(Number(stats.maxInfection ?? 100));
   const chapterDeadlines = PART1_DEADLINES.filter((deadline) => deadline.chapterId === chapter.chapter_id);
+  // r208 (C1): the last chapter's briefing says which ending the record leans to now and one condition it still lacks.
+  const closestEndingLine = chapter.chapter_id === "CH05" ? closestEndingBriefingLine(chapter.ending_matrix, stats, flags, inventory) : null;
   const poster = contentLoader.resolveImageUrl(chapter.chapter_id, `poster_${chapter.chapter_id.toLowerCase()}`, CH_POSTER[chapter.chapter_id]);
   const teaser = contentLoader.resolveImageUrl(chapter.chapter_id, `teaser_${chapter.chapter_id.toLowerCase()}_entry`, CH_TEASER[chapter.chapter_id]);
 
@@ -131,6 +134,7 @@ export const BriefingScreen: React.FC = () => {
           </div>
 
           <CarryOverPanel chapterId={chapter.chapter_id} />
+          {closestEndingLine ? <p className="briefing-closest-ending" data-briefing-closest-ending="true" style={{ margin: "0 0 12px", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--gold-color)" }}>{closestEndingLine}</p> : null}
           <div className="objective-panel tactical-frame" style={{ border: "none", background: "rgba(156, 207, 214, 0.05)" }}>
             <p className="panel-label">주요 작전 목표</p>
             <ul className="objective-list required" style={{ fontSize: "1.05rem" }} aria-label="필수 목표">

@@ -12,6 +12,8 @@ type ReceiptInput = {
   flags: Record<string, boolean>;
   stats: Record<string, unknown>;
   completedEvents: string[];
+  // Required objectives of the chapter with their state (optional; the chapter-1 fallback line names the missed ones).
+  requiredObjectives?: { id: string; done: boolean }[];
   // Kept as a compatibility-only input. The capped log must never decide a receipt branch.
   survivalLog?: string[];
 };
@@ -129,16 +131,33 @@ function bossCallback(input: ReceiptInput): string {
   return "";
 }
 
+// Short names for chapter 1's three required goals (the objective text in the data is a full sentence).
+const CH01_OBJECTIVE_SHORT_NAMES: Record<string, string> = {
+  obj_ch01_01: "옥상 단파 증폭기",
+  obj_ch01_02: "침수 자료실의 방송 로그",
+  obj_ch01_03: "편집실 잔류자 확인",
+};
+
+function chapterOneObjectiveLine(required: { id: string; done: boolean }[] | undefined): string | null {
+  if (!required || required.length === 0) return null;
+  const done = required.filter((entry) => entry.done).length;
+  const missed = required.filter((entry) => !entry.done).map((entry) => CH01_OBJECTIVE_SHORT_NAMES[entry.id]).filter(Boolean);
+  if (missed.length === 0) return `필수 목표 ${required.length}개를 모두 채우고 수몰시장으로 갑니다.`;
+  return `필수 목표는 ${done}/${required.length}만 채우고 나왔습니다. 놓친 것은 ${missed.join(", ")}입니다.`;
+}
+
 function carryoverBase(input: ReceiptInput): string {
   const { chapterId, flags, stats } = input;
   if (chapterId === "CH01") {
     if (flags.ch01_archive_opened) return `방송 로그는 챙겼지만, 몸에 밴 ${withSubjectParticle(`오염 ${Math.min(100, Number(stats.contamination ?? 0))}`)} 수몰시장까지 따라갑니다.`;
     if (flags.ch01_archive_skipped) return "자료실을 막아 소리는 줄였지만, 두고 온 방송 증거 탓에 수몰시장에서는 모르는 것이 많은 채로 움직입니다.";
+    const objectiveLine = chapterOneObjectiveLine(input.requiredObjectives);
+    if (objectiveLine) return objectiveLine;
   }
   if (chapterId === "CH02") {
     const raw = stats["route.underworld"];
-    const market = raw == null || raw === "" ? "시장 사람들과의 관계는 아직 정해지지 않았고" : `시장 사람들과는 ${routeValueLabel(raw)} 쪽으로 관계가 굳었고`;
-    return `${market}, ${withSubjectParticle(`정노아의 신뢰 ${Number(stats["trust.npc_jung_noah"] ?? 0)}`)} 다음 거래의 출발점이 됩니다.`;
+    const market = raw == null || raw === "" ? "시장 사람들과의 관계는 아직 정해지지 않았습니다" : `시장 사람들과는 ${routeValueLabel(raw)} 쪽으로 관계가 굳었습니다`;
+    return `${market}. 정노아에게 쌓은 신뢰는 ${Number(stats["trust.npc_jung_noah"] ?? 0)}이고, 다음 거래는 그 값에서 시작합니다.`;
   }
   if (chapterId === "CH03") {
     if (flags.ch03_water_to_lower) return "지하 급수를 살린 대신 상층에서 움직일 여유는 포기했습니다. 이 전력 배분은 분류센터에서 누가 먼저 보급을 받느냐로 이어집니다.";

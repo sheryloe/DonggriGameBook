@@ -64,6 +64,53 @@ function conditionHint(condition: string, stats: Record<string, unknown>, now = 
 
 // Gamer review 95/96: at the end of the run the compass turns round — every condition is settled, so for each ending the
 // player did not reach it lists what this record lacked. That is the concrete answer to "what would a second run change".
+type EndingRow = { id: string; title: string; met: number; total: number; pending: number; needs: string[]; pendingNeeds: string[]; reached: boolean };
+
+/** One row per ending: how many of its conditions the record meets and what each missing one needs (shared by the compass and the chapter 5 briefing line). */
+function buildEndingRows(matrix: readonly EndingMatrixRule[], stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown, retrospectiveEndingId?: string): EndingRow[] {
+  const seen = seenEndings();
+  // The ending resolver derives the evidence bundle from the four chapter evidence flags (survival.ts); the raw store
+  // never holds it, so the compass must derive it the same way or 「거울의 증언」 always shows one condition missing.
+  const state = { stats, flags: { ...flags, part1_evidence_bundle_complete: hasCompletePart1Evidence(flags) }, inventory } as Parameters<typeof checkConditions>[1];
+  return matrix.map((rule) => {
+    const conditions = (rule.conditions ?? []).map((condition: unknown) => String(condition));
+    const decidable = retrospectiveEndingId ? conditions : conditions.filter((condition: string) => !isFinalChapterOnly(condition));
+    const unmet = decidable.filter((condition: string) => !checkConditions([condition], state));
+    const met = decidable.length - unmet.length;
+    const needs = unmet.map((condition: string) => conditionHint(condition, stats, retrospectiveEndingId ? "이번 기록" : "지금"));
+    const reached = rule.ending_id === retrospectiveEndingId;
+    // Conditions only chapter 5 can settle: named for the briefing line, never counted as misses.
+    const pendingNeeds = conditions.filter((condition: string) => !decidable.includes(condition) && !checkConditions([condition], state)).map((condition: string) => conditionHint(condition, stats, "지금"));
+    return { id: rule.ending_id, title: seen.includes(rule.ending_id) || reached ? rule.title : "미발견 결말", met, total: decidable.length, pending: conditions.length - decidable.length, needs: reached ? [] : needs, pendingNeeds, reached };
+  });
+}
+
+function closestForecastRow(rows: EndingRow[]): EndingRow {
+  return rows.reduce((top, row) => (row.total > 0 && row.met / row.total > (top.total > 0 ? top.met / top.total : -1) ? row : top), rows[0]);
+}
+
+/** The route words an ending leans on, for an ending whose title the player has not seen yet. */
+function endingLean(matrix: readonly EndingMatrixRule[], id: string): string | null {
+  const rule = matrix.find((entry) => entry.ending_id === id);
+  const words = (rule?.conditions ?? []).flatMap((condition: unknown) => {
+    const text = String(condition);
+    const route = /^route\.([a-z_]+)=([a-z_]+)$/u.exec(text);
+    if (route) return [routeValueLabel(route[2])];
+    if (/^route\.strain>=/u.test(text)) return ["누적 부담"];
+    return [];
+  });
+  return words.length ? `${Array.from(new Set(words)).join(" · ")} 쪽` : null;
+}
+
+/** Chapter 5 briefing line (r208, C1): the ending the record leans to now and one condition it still lacks. Ending rules are untouched. */
+export function closestEndingBriefingLine(matrix: readonly EndingMatrixRule[] | null | undefined, stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown): string | null {
+  if (!matrix || matrix.length === 0) return null;
+  const best = closestForecastRow(buildEndingRows(matrix, stats, flags, inventory));
+  if (!best || best.total === 0) return null;
+  const name = best.title === "미발견 결말" ? (endingLean(matrix, best.id) ?? best.title) : `「${best.title}」`;
+  return `지금 기록이 가장 가까운 결말: ${name} · 조건 ${best.met}/${best.total}${best.needs.length ? ` · 모자란 조건: ${best.needs[0]}` : best.pendingNeeds.length ? ` · 남은 조건: ${best.pendingNeeds[0] === "숨은 조건" ? `이 장에서 ${best.pending}개 결정` : best.pendingNeeds[0]}` : ""}`;
+}
+
 /** Phone width (<= 480px); the forecast compass between chapters folds there (about 280px saved). */
 function usePhoneCompass(): boolean {
   const query = "(max-width: 480px)";
@@ -97,34 +144,12 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: 
   const isPhone = usePhoneCompass();
 
   if (!matrix || matrix.length === 0) return null;
-  const seen = seenEndings();
-  // The ending resolver derives the evidence bundle from the four chapter evidence flags (survival.ts); the raw store
-  // never holds it, so the compass must derive it the same way or 「거울의 증언」 always shows one condition missing.
-  const state = { stats, flags: { ...flags, part1_evidence_bundle_complete: hasCompletePart1Evidence(flags) }, inventory };
-  const rows = matrix.map((rule) => {
-    const conditions = (rule.conditions ?? []).map((condition: unknown) => String(condition));
-    const decidable = retrospectiveEndingId ? conditions : conditions.filter((condition: string) => !isFinalChapterOnly(condition));
-    const unmet = decidable.filter((condition: string) => !checkConditions([condition], state));
-    const met = decidable.length - unmet.length;
-    const needs = unmet.map((condition: string) => conditionHint(condition, stats as Record<string, unknown>, retrospectiveEndingId ? "이번 기록" : "지금"));
-    const reached = rule.ending_id === retrospectiveEndingId;
-    return { id: rule.ending_id, title: seen.includes(rule.ending_id) || reached ? rule.title : "미발견 결말", met, total: decidable.length, pending: conditions.length - decidable.length, needs: reached ? [] : needs, reached };
-  });
-  const best = retrospectiveEndingId ? rows.find((row) => row.reached) ?? rows[0] : rows.reduce((top, row) => (row.total > 0 && row.met / row.total > (top.total > 0 ? top.met / top.total : -1) ? row : top), rows[0]);
+  const rows = buildEndingRows(matrix, stats, flags, inventory, retrospectiveEndingId);
+  const best = retrospectiveEndingId ? rows.find((row) => row.reached) ?? rows[0] : closestForecastRow(rows);
   const foldableNeeds = rows.filter((row) => row.id !== best.id && row.needs.length > 0).length;
   // Gamer review 17 (2026-10-03): between chapters five rows all read 「미발견 결말」 — nothing told them apart. Each unseen
   // ending now carries the route words it leans on, and the closest one is listed first. The ending screen keeps its order.
-  const leanOf = (id: string): string | null => {
-    const rule = matrix.find((entry) => entry.ending_id === id);
-    const words = (rule?.conditions ?? []).flatMap((condition: unknown) => {
-      const text = String(condition);
-      const route = /^route\.([a-z_]+)=([a-z_]+)$/u.exec(text);
-      if (route) return [routeValueLabel(route[2])];
-      if (/^route\.strain>=/u.test(text)) return ["누적 부담"];
-      return [];
-    });
-    return words.length ? `${Array.from(new Set(words)).join(" · ")} 쪽` : null;
-  };
+  const leanOf = (id: string): string | null => endingLean(matrix, id);
   // Gamer review 20/66 (2026-10-11): between chapters only the leading ending is listed until 「다른 결말 N곳의 조건 보기」.
   const forecastOrder = [best, ...rows.filter((row) => row.id !== best.id)];
   const listed = retrospectiveEndingId ? rows : showAllNeeds ? forecastOrder : forecastOrder.slice(0, 1);

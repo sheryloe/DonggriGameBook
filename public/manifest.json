@@ -4,6 +4,18 @@
   "description": "한국형 아포칼립스 텍스트 웹게임",
   "icons": [
     {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050708'/%3E%3Cpath d='M16 10 10.5 26M16 10l5.5 16M12 20.5h8' stroke='%239ccfd6' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8' r='2.2' fill='%23dbb05c'/%3E%3Cpath d='M10.5 6.2a7 7 0 0 0 0 3.6M21.5 6.2a7 7 0 0 1 0 3.6' stroke='%23dbb05c' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E",
       "sizes": "any",
       "type": "image/svg+xml",

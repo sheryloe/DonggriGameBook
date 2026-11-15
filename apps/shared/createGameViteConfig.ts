@@ -242,7 +242,7 @@ function copyPartPublicAssets(
     }
   }
 
-  for (const fileName of ["manifest.json", "robots.txt", "_headers", "_redirects", "service-info.html", "third-party-notices.json", "media-rights.json"]) {
+  for (const fileName of ["manifest.json", "robots.txt", "_headers", "_redirects", "service-info.html", "third-party-notices.json", "media-rights.json", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png"]) {
     const source = join(publicRoot, fileName);
     if (existsSync(source)) {
       copyFile(source, join(outRoot, fileName));
