@@ -22,10 +22,11 @@ void mount().catch(() => {
   if (!root) return;
   const notice = document.createElement("main");
   notice.setAttribute("role", "alert");
-  notice.textContent = "앱 화면을 불러오지 못했습니다. 저장 기록은 그대로 보존했습니다.";
+  // r207 (closeout A1): same wording as the screen-chunk notice in components/ErrorBoundary.tsx.
+  notice.textContent = "연결이 끊겨 게임 화면을 받지 못했습니다. 기록은 이 기기에 그대로 있습니다.";
   const retry = document.createElement("button");
   retry.type = "button";
-  retry.textContent = "앱 다시 불러오기";
+  retry.textContent = "다시 받기";
   retry.style.minHeight = "48px";
   retry.addEventListener("click", () => window.location.reload());
   notice.append(retry);

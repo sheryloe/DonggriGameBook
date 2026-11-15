@@ -21,7 +21,7 @@ for (const token of [
   "개인 식별 정보를 서버로 전송하거나 분석하지 않습니다",
   "콘텐츠 경고",
   "제3자 소프트웨어/SBOM",
-  "미디어 권리 선언과 exact closure",
+  '<a href="/media-rights.json">미디어 권리 선언</a>',
 ]) assert.ok(serviceInfo.includes(token), token);
 assert.equal(/<form\b|analytics|googletag|doubleclick|advertis/iu.test(serviceInfo), false);
 assert.ok(prologue.includes('href="/service-info.html"'));

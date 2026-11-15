@@ -18,7 +18,7 @@ import { HUD } from "./components/HUD";
 import { InventoryModal } from "./components/InventoryModal";
 import { StatsModal } from "./components/StatsModal";
 import { AmbientFX, Part1AtmosphereReadout } from "./components/AmbientFX";
-import { ErrorBoundary } from "./components/ErrorBoundary";
+import { ErrorBoundary, ScreenChunkLoadError } from "./components/ErrorBoundary";
 import { ManualCaptureOverlay } from "./components/ManualCaptureOverlay";
 import {
   getAudioMix,
@@ -37,14 +37,132 @@ import { LastChoiceReceiptPanel } from "./components/LastChoiceReceiptPanel";
 import { CombatRewardReceiptPanel } from "./components/CombatRewardReceiptPanel";
 import "./index.css";
 
-const BriefingScreen = React.lazy(() => import("./screens/BriefingScreen").then((module) => ({ default: module.BriefingScreen })));
-const ChapterMapScreen = React.lazy(() => import("./screens/ChapterMapScreen").then((module) => ({ default: module.ChapterMapScreen })));
-const EventScreen = React.lazy(() => import("./screens/EventScreen").then((module) => ({ default: module.EventScreen })));
-const BattleScreen = React.lazy(() => import("./screens/BattleScreen").then((module) => ({ default: module.BattleScreen })));
-const ResultScreen = React.lazy(() => import("./screens/ResultScreen").then((module) => ({ default: module.ResultScreen })));
-const FailureScreen = React.lazy(() => import("./screens/FailureScreen").then((module) => ({ default: module.FailureScreen })));
-const SafehouseScreen = React.lazy(() => import("./screens/SafehouseScreen").then((module) => ({ default: module.SafehouseScreen })));
-const DeadlineConsequenceScreen = React.lazy(() => import("./screens/DeadlineConsequenceScreen").then((module) => ({ default: module.DeadlineConsequenceScreen })));
+// r207 (closeout A1): the eight screens are separate chunks. A chunk that had not been fetched yet when the connection dropped (the first fight, three taps after the first map)
+// threw into the 「작전 오류」 screen. Three things now stand in front of that: the chunks are fetched ahead once the title is up and the browser is idle (prefetchScreenChunksWhenIdle),
+// a failed fetch is asked for again twice, and what still fails becomes a ScreenChunkLoadError — the boundary shows a connection notice with 「다시 받기」 instead of the crash screen.
+const SCREEN_CHUNK_RETRY_DELAYS_MS = [0, 400, 1200];
+const screenChunkPrefetchers: Array<() => Promise<unknown>> = [];
+
+/** Vite asks for a chunk's stylesheet once per page. A <link> whose fetch failed stays in <head>, so the next attempt would skip it and bring the screen up unstyled
+ *  (measured on the r207 preview with the fight's stylesheet blocked: four cards with 1px borders). Chromium still hangs an empty sheet on such a link, so `link.sheet`
+ *  cannot tell; the failure is marked from the link's own error event (it does not bubble, hence the capture phase). */
+if (typeof document !== "undefined") {
+  document.addEventListener("error", (event) => {
+    if (event.target instanceof HTMLLinkElement && event.target.rel === "stylesheet") event.target.dataset.part1StylesheetFailed = "true";
+  }, true);
+}
+function refetchStylesheet(link: HTMLLinkElement): Promise<void> {
+  return new Promise<void>((resolve, reject) => {
+    const fresh = link.cloneNode() as HTMLLinkElement;
+    delete fresh.dataset.part1StylesheetFailed;
+    fresh.addEventListener("load", () => { link.remove(); resolve(); });
+    fresh.addEventListener("error", () => { fresh.remove(); reject(new Error("part1_screen_chunk_stylesheet")); });
+    link.after(fresh);
+  });
+}
+/** Vite's preload helper names the stylesheet it could not fetch (「Unable to preload CSS for /assets/…css」). */
+function failedStylesheetHref(error: unknown): string | null {
+  return /Unable to preload CSS for (\S+)/u.exec(error instanceof Error ? error.message : "")?.[1] ?? null;
+}
+
+/** The address of the module a failed import() names in its message (Chromium, Firefox); null when the message carries none (WebKit) or it is not ours. */
+function failedChunkUrl(error: unknown): string | null {
+  const found = /https?:\/\/[^\s'")]+/u.exec(error instanceof Error ? error.message : "")?.[0]?.replace(/[?&]retry=\d+$/u, "");
+  try {
+    return found && new URL(found).origin === window.location.origin ? found : null;
+  } catch {
+    return null;
+  }
+}
+
+/** After a new release the old chunk names are gone and Pages answers them with index.html (200 text/html): asking again cannot work, only a reload brings the new names.
+ *  The same holds when the server answers but one press of 「다시 받기」 has already failed. Offline, nothing answers and this is false, so the notice keeps 「다시 받기」. */
+async function screenChunkNeedsReload(chunkUrl: string | null, manualRetries: number): Promise<boolean> {
+  try {
+    if (chunkUrl) {
+      const response = await fetch(chunkUrl, { cache: "no-store" });
+      return response.ok && ((response.headers.get("content-type") ?? "").includes("text/html") || manualRetries >= 1);
+    }
+    const entry = document.querySelector<HTMLScriptElement>('script[type="module"][src]')?.getAttribute("src");
+    const response = await fetch(window.location.pathname, { cache: "no-store" });
+    return response.ok && (Boolean(entry && !(await response.text()).includes(entry)) || manualRetries >= 1);
+  } catch {
+    return false;
+  }
+}
+
+function lazyScreen<M>(load: () => Promise<M>, pick: (module: M) => React.ComponentType | undefined): React.FC {
+  let manualRetries = 0;
+  // Measured in Chromium (r207 probe, one request for four import() calls): a module whose fetch failed stays failed for the life of the page, so importing the same address again
+  // never reaches the network. Once an address has failed, the chunk is imported from that address with a retry mark, which the browser fetches as a new module.
+  let failedUrl: string | null = null;
+  // The stylesheets this screen's own attempts could not fetch. Only these hold the screen back; another screen's failed stylesheet is asked for again in passing
+  // and never blocks this one (the first version of this refetched every failed link first, and a blocked fight stylesheet stopped the briefing).
+  const failedStylesheets = new Set<string>();
+  const remember = (error: unknown) => {
+    failedUrl = failedChunkUrl(error) ?? failedUrl;
+    const href = failedStylesheetHref(error);
+    if (href) failedStylesheets.add(href);
+  };
+  let Lazy: React.LazyExoticComponent<React.ComponentType>;
+  const loadOnce = async () => {
+    const failedLinks = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"][data-part1-stylesheet-failed]'));
+    const mine = failedLinks.filter((link) => failedStylesheets.has(link.getAttribute("href") ?? ""));
+    for (const link of failedLinks) if (!mine.includes(link)) void refetchStylesheet(link).catch(() => undefined);
+    await Promise.all(mine.map(refetchStylesheet));
+    failedStylesheets.clear();
+    const module = failedUrl
+      ? await import(/* @vite-ignore */ `${failedUrl}${failedUrl.includes("?") ? "&" : "?"}retry=${Date.now()}`) as M
+      : await load();
+    const Screen = pick(module);
+    if (!Screen) throw new Error("part1_screen_chunk_export_missing");
+    return { default: Screen };
+  };
+  const loadWithRetry = async () => {
+    for (const delay of SCREEN_CHUNK_RETRY_DELAYS_MS) {
+      if (delay > 0) await new Promise((resolve) => window.setTimeout(resolve, delay));
+      try {
+        const loaded = await loadOnce();
+        manualRetries = 0;
+        return loaded;
+      } catch (error) {
+        remember(error);
+      }
+    }
+    const needsReload = await screenChunkNeedsReload(failedUrl, manualRetries);
+    throw new ScreenChunkLoadError(needsReload, () => { manualRetries += 1; Lazy = React.lazy(loadWithRetry); });
+  };
+  Lazy = React.lazy(loadWithRetry);
+  // A failed prefetch is silent, but it remembers what failed so the screen's own attempt goes straight to a fresh fetch.
+  screenChunkPrefetchers.push(() => load().catch(remember));
+  return () => <Lazy />;
+}
+
+/** One quiet pass over the screen chunks after the title is up. */
+function prefetchScreenChunksWhenIdle(): () => void {
+  let cancelled = false;
+  const run = async () => {
+    for (const prefetch of screenChunkPrefetchers) {
+      if (cancelled) return;
+      await prefetch();
+    }
+  };
+  if (typeof window.requestIdleCallback === "function") {
+    const handle = window.requestIdleCallback(() => { void run(); }, { timeout: 4000 });
+    return () => { cancelled = true; window.cancelIdleCallback(handle); };
+  }
+  const timer = window.setTimeout(() => { void run(); }, 1500);
+  return () => { cancelled = true; window.clearTimeout(timer); };
+}
+
+const BriefingScreen = lazyScreen(() => import("./screens/BriefingScreen"), (module) => module.BriefingScreen);
+const ChapterMapScreen = lazyScreen(() => import("./screens/ChapterMapScreen"), (module) => module.ChapterMapScreen);
+const EventScreen = lazyScreen(() => import("./screens/EventScreen"), (module) => module.EventScreen);
+const BattleScreen = lazyScreen(() => import("./screens/BattleScreen"), (module) => module.BattleScreen);
+const ResultScreen = lazyScreen(() => import("./screens/ResultScreen"), (module) => module.ResultScreen);
+const FailureScreen = lazyScreen(() => import("./screens/FailureScreen"), (module) => module.FailureScreen);
+const SafehouseScreen = lazyScreen(() => import("./screens/SafehouseScreen"), (module) => module.SafehouseScreen);
+const DeadlineConsequenceScreen = lazyScreen(() => import("./screens/DeadlineConsequenceScreen"), (module) => module.DeadlineConsequenceScreen);
 
 const RESUME_GATE_SCREENS = new Set([
   "BRIEFING",
@@ -265,6 +383,12 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
   }, [bootRetryNonce, initialContentLoad]);
 
   useEffect(() => installPart1AudioLifecycleHandlers(), []);
+
+  // r207 (closeout A1): once the title (or the resume gate) is up, fetch the screen chunks ahead while the browser is idle.
+  useEffect(() => {
+    if (loading || error || typeof window === "undefined") return;
+    return prefetchScreenChunksWhenIdle();
+  }, [loading, error]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;

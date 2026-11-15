@@ -320,3 +320,25 @@
 @media (max-width: 374px) {
   .part1-app .encounter-screen .battle-stage.encounter-stage img.enemy-sprite { object-position: 50% 22%; }
 }
+
+/* r207 (closeout A2): below 375px the boss entry card (absolute, inset 0) sat in the 121px stage with 133px of text, so the 「중대 감염체 · 제N장」 line and 「누르면 바로 시작」 were cut 6px each.
+   Only while that card is up, the stage is 9rem tall and the card gives back padding, gap and line height. An ordinary fight is untouched (the r205/r206 100px band and three card tops stay). */
+@media (max-width: 374px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-boss-card) { min-height: 9rem !important; }
+  .part1-app .encounter-screen .encounter-boss-card { padding: 6px 16px; gap: 5px; }
+  .part1-app .encounter-screen .encounter-boss-card span { line-height: 1.45; }
+}
+
+/* r207 (closeout A4): on a phone the pressure bar rides the bottom 56px of the threat picture (index.css, gamer review 68). When the picture fails there is nothing to ride:
+   the stage folded to 21px and the bar, pulled 56px up, was cut away with the number the fight is about. Without a picture the bar sits in the stage on its own. */
+@media (max-width: 640px) {
+  .encounter-screen .battle-stage.encounter-stage:has(img.enemy-sprite[data-part1-img-failed]),
+  .encounter-screen .battle-stage.encounter-stage:has(.battle-placeholder) { min-height: 96px !important; }
+  .encounter-screen .battle-stage.encounter-stage:has(img.enemy-sprite[data-part1-img-failed]) .encounter-pressure,
+  .encounter-screen .battle-stage.encounter-stage:has(.battle-placeholder) .encounter-pressure { margin-top: 0; }
+}
+/* r207 (A4, measured): the bar is also lifted 20px by the desktop rule's `bottom` once it is position: relative; without a picture that put its label 11px above the stage. */
+@media (max-width: 640px) {
+  .encounter-screen .battle-stage.encounter-stage:has(img.enemy-sprite[data-part1-img-failed]) .encounter-pressure,
+  .encounter-screen .battle-stage.encounter-stage:has(.battle-placeholder) .encounter-pressure { bottom: auto; }
+}

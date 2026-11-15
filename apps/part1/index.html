@@ -19,7 +19,8 @@
     <meta property="og:description" content="기록과 생존 사이의 갈등. 제1~5장의 여정을 지금 시작하세요." />
   </head>
   <body>
-    <div id="root"></div>
+    <!-- r207 (closeout A7): on a slow connection the page was blank until the bundle arrived (9 s at 50 KB/s). This line is in the HTML itself; React replaces it when the app mounts. -->
+    <div id="root"><p role="status" style="position:fixed;inset:0;margin:0;display:flex;align-items:center;justify-content:center;background:#050708;color:#d7dfe0;font:16px/1.5 ui-monospace,Consolas,monospace">기록을 불러오는 중</p></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
