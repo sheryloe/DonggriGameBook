@@ -1,4 +1,4 @@
-import { killedFailureBody, useGameStore } from "../store/gameStore";
+import { killedFailureBody, turnedFailureBody, useGameStore } from "../store/gameStore";
 import { BattleState, Chapter, Choice, CriticalFailureSource, Effect, EvidenceArchiveSource, GameEvent, LastChoiceMutationSource, LastChoiceReceipt, LootTable, MapNode } from "../types/game";
 import { contentLoader } from "../loaders/contentLoader";
 import { isRestEligibleNode } from "../utils/survival";
@@ -318,7 +318,7 @@ class EventRunner {
     store.endBattle();
     const latestStore = useGameStore.getState();
     if (Number(latestStore.stats.infection ?? latestStore.stats.contamination ?? 0) >= 100) {
-      latestStore.failRun({ kind: "turned", title: "오염 전환", body: "상처 안쪽의 열이 이름을 밀어냈다. 기록은 남았지만, 그 기록을 읽을 사람이 더는 같은 박자로 숨 쉬지 않는다." });
+      latestStore.failRun({ kind: "turned", title: "오염 전환", body: turnedFailureBody(latestStore.currentChapterId, latestStore.currentNodeId) });
       return;
     }
     if (Number(latestStore.stats.injury ?? 0) >= 100) {

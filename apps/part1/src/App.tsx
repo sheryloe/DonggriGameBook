@@ -41,6 +41,8 @@ import "./index.css";
 // threw into the 「작전 오류」 screen. Three things now stand in front of that: the chunks are fetched ahead once the title is up and the browser is idle (prefetchScreenChunksWhenIdle),
 // a failed fetch is asked for again twice, and what still fails becomes a ScreenChunkLoadError — the boundary shows a connection notice with 「다시 받기」 instead of the crash screen.
 const SCREEN_CHUNK_RETRY_DELAYS_MS = [0, 400, 1200];
+/** r209: how long a screen's own attempt waits for that screen's prefetch that is still running (its stylesheet may be mid-flight). */
+const SCREEN_CHUNK_PREFETCH_WAIT_MS = 12000;
 const screenChunkPrefetchers: Array<() => Promise<unknown>> = [];
 
 /** Vite asks for a chunk's stylesheet once per page. A <link> whose fetch failed stays in <head>, so the next attempt would skip it and bring the screen up unstyled
@@ -99,6 +101,10 @@ function lazyScreen<M>(load: () => Promise<M>, pick: (module: M) => React.Compon
   // The stylesheets this screen's own attempts could not fetch. Only these hold the screen back; another screen's failed stylesheet is asked for again in passing
   // and never blocks this one (the first version of this refetched every failed link first, and a blocked fight stylesheet stopped the briefing).
   const failedStylesheets = new Set<string>();
+  // r209 (Codex review, reproduced on the r208 build with the stylesheet held in flight and its script failing): the idle prefetch had put this screen's <link> in <head> and was still waiting for it.
+  // The screen's own attempt found the link already there, did not wait for it, recovered the script on a retry and showed the screen with no stylesheet (background-size auto, and it stayed that way
+  // once the link failed). The attempt now waits for the running prefetch first; whatever that prefetch learned (failed stylesheet, failed script address) is then handled by the code below.
+  let prefetching: Promise<void> | null = null;
   const remember = (error: unknown) => {
     failedUrl = failedChunkUrl(error) ?? failedUrl;
     const href = failedStylesheetHref(error);
@@ -106,6 +112,7 @@ function lazyScreen<M>(load: () => Promise<M>, pick: (module: M) => React.Compon
   };
   let Lazy: React.LazyExoticComponent<React.ComponentType>;
   const loadOnce = async () => {
+    if (prefetching) await Promise.race([prefetching, new Promise<void>((resolve) => window.setTimeout(resolve, SCREEN_CHUNK_PREFETCH_WAIT_MS))]);
     const failedLinks = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"][data-part1-stylesheet-failed]'));
     const mine = failedLinks.filter((link) => failedStylesheets.has(link.getAttribute("href") ?? ""));
     for (const link of failedLinks) if (!mine.includes(link)) void refetchStylesheet(link).catch(() => undefined);
@@ -134,7 +141,11 @@ function lazyScreen<M>(load: () => Promise<M>, pick: (module: M) => React.Compon
   };
   Lazy = React.lazy(loadWithRetry);
   // A failed prefetch is silent, but it remembers what failed so the screen's own attempt goes straight to a fresh fetch.
-  screenChunkPrefetchers.push(() => load().catch(remember));
+  screenChunkPrefetchers.push(() => {
+    const running = load().then(() => undefined, remember).then(() => { if (prefetching === running) prefetching = null; });
+    prefetching = running;
+    return running;
+  });
   return () => <Lazy />;
 }
 

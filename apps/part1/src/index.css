@@ -1018,6 +1018,12 @@ input:focus-visible {
   left: 100%;
 }
 
+/* r209: on a framed primary button ::before is the 12px top-left corner bracket (.tactical-frame sets its size after the shimmer rule above), so the hover rule slid the bracket out
+   past the right edge (scrollWidth 210 vs clientWidth 208 on 「작전 지역 진입」, reported as clipped). The bracket stays in its corner. */
+.primary-action.tactical-frame:hover::before {
+  left: -2px;
+}
+
 .primary-action:disabled,
 .choice-card:disabled,
 .battle-buttons button:disabled {

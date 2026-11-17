@@ -18,6 +18,31 @@ export function getPart1SaveState(): Part1SaveStateDetail {
   return currentState;
 }
 
+// r209: whether the most recent write of the run record failed (quota, permission, readback). Reading `currentState` is not enough: a later
+// notice about an unreadable record on start-up is also "degraded", but nothing the player did since is lost. The error screens use this to
+// stop promising that a reload resumes where the player is.
+let lastSaveFailed = false;
+export function getPart1LastSaveFailed(): boolean {
+  return lastSaveFailed;
+}
+
+/** Keys this game writes in the browser (the save and its backup/quarantine copies, settings, seen-lists, run clock, audio mix). The campaign hand-off record
+ *  (`donggrol:campaign-handoff:v1`) and every other part's keys are not ours to wipe. */
+const PART1_STORAGE_KEY_PREFIXES = ["donggri-part1-", "part1-"] as const;
+
+/** Removes only this game's keys; returns the keys it removed. Throws if one is still there afterwards. */
+export function clearPart1BrowserRecords(storage: Storage): string[] {
+  const keys: string[] = [];
+  for (let index = 0; index < storage.length; index += 1) {
+    const key = storage.key(index);
+    if (key !== null && PART1_STORAGE_KEY_PREFIXES.some((prefix) => key.startsWith(prefix))) keys.push(key);
+  }
+  for (const key of keys) storage.removeItem(key);
+  if (keys.some((key) => storage.getItem(key) !== null)) throw Object.assign(new Error("part1_clear_readback_mismatch"), { name: "ReadbackError" });
+  lastSaveFailed = false;
+  return keys;
+}
+
 // Two tabs on one record used to overwrite each other: the older tab's next click wrote its whole stale state back.
 // Once another tab has saved, this tab stops writing until it reloads the newer record.
 let staleBecauseOfOtherTab = false;
@@ -37,6 +62,7 @@ export function removePart1PersistedState(storage: Storage, name: string): boole
     if (storage.getItem(name) !== null || storage.getItem(backupKey) !== null) {
       throw Object.assign(new Error("part1_save_remove_readback_mismatch"), { name: "ReadbackError" });
     }
+    lastSaveFailed = false;
     emit({ status: "ready", code: "removed", message: "기기 진행 기록과 복구 기록을 초기화했습니다." });
     return true;
   } catch (error) {
@@ -102,8 +128,10 @@ export function createPart1SafeStateStorage(storage: Storage): StateStorage {
         else if (previous !== null && storage.getItem(`${name}:quarantine`) === null) storage.setItem(`${name}:quarantine`, previous);
         storage.setItem(name, value);
         if (storage.getItem(name) !== value) throw Object.assign(new Error("part1_save_readback_mismatch"), { name: "ReadbackError" });
+        lastSaveFailed = false;
         emit({ status: "ready", code: "saved", message: "진행 기록이 기기에 저장되었습니다." });
       } catch (error) {
+        lastSaveFailed = true;
         emit(failure(error, "readback"));
       }
     },

@@ -117,6 +117,7 @@ export const BriefingScreen: React.FC = () => {
             <p className="chapter-role" style={{ fontSize: "1.1rem", borderLeft: "2px solid var(--accent-color)", paddingLeft: "16px", marginTop: "12px" }}>{chapter.quest_tracks?.find((quest) => quest.kind === "main")?.summary ?? ""}</p>
             {hookTitle ? <p className="briefing-hook" data-briefing-hook="true">첫 갈림길 — 「{hookTitle}」</p> : null}
           </header>
+          {closestEndingLine ? <p className="briefing-closest-ending" data-briefing-closest-ending="true" style={{ margin: "0 0 14px", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--gold-color)" }}>{closestEndingLine}</p> : null}
 
           <div style={{ display: "flex", gap: "16px", alignItems: "center", flexWrap: "wrap" }}>
             <button className="primary-action tactical-frame" type="button" onClick={enterChapter} disabled={isEntering} style={{ padding: "18px 54px", fontSize: "1.2rem", fontWeight: "bold" }}>작전 지역 진입</button>
@@ -134,7 +135,6 @@ export const BriefingScreen: React.FC = () => {
           </div>
 
           <CarryOverPanel chapterId={chapter.chapter_id} />
-          {closestEndingLine ? <p className="briefing-closest-ending" data-briefing-closest-ending="true" style={{ margin: "0 0 12px", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--gold-color)" }}>{closestEndingLine}</p> : null}
           <div className="objective-panel tactical-frame" style={{ border: "none", background: "rgba(156, 207, 214, 0.05)" }}>
             <p className="panel-label">주요 작전 목표</p>
             <ul className="objective-list required" style={{ fontSize: "1.05rem" }} aria-label="필수 목표">

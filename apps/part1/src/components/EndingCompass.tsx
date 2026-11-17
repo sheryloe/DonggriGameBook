@@ -108,7 +108,9 @@ export function closestEndingBriefingLine(matrix: readonly EndingMatrixRule[] | 
   const best = closestForecastRow(buildEndingRows(matrix, stats, flags, inventory));
   if (!best || best.total === 0) return null;
   const name = best.title === "미발견 결말" ? (endingLean(matrix, best.id) ?? best.title) : `「${best.title}」`;
-  return `지금 기록이 가장 가까운 결말: ${name} · 조건 ${best.met}/${best.total}${best.needs.length ? ` · 모자란 조건: ${best.needs[0]}` : best.pendingNeeds.length ? ` · 남은 조건: ${best.pendingNeeds[0] === "숨은 조건" ? `이 장에서 ${best.pending}개 결정` : best.pendingNeeds[0]}` : ""}`;
+  // r209: the denominator counts the conditions this chapter still has to settle, so 「2/2 · 남은 조건」 can no longer read as "all met but one".
+  const pendingTail = best.pendingNeeds.length ? ` · 이 장에서 정할 조건: ${best.pendingNeeds[0] === "숨은 조건" ? `${best.pending}개` : best.pendingNeeds[0]}` : "";
+  return `지금 기록이 가장 가까운 결말: ${name} · 조건 ${best.met}/${best.total + best.pending}${best.needs.length ? ` · 모자란 조건: ${best.needs[0]}` : pendingTail}`;
 }
 
 /** Phone width (<= 480px); the forecast compass between chapters folds there (about 280px saved). */
@@ -166,7 +168,7 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: 
   const label = <p className="panel-label">{retrospectiveEndingId ? "다른 결말까지 이번 기록에 모자랐던 것" : "기록이 기울어 가는 쪽"}</p>;
   const asFold = Boolean(retrospectiveEndingId && folded) || Boolean(phoneFold && isPhone && !retrospectiveEndingId);
   const forecastFoldMeta = best.total > 0
-    ? `지금은 ${best.title === "미발견 결말" ? (leanOf(best.id) ?? best.title) : best.title} · 조건 ${best.met}/${best.total}`
+    ? `지금은 ${best.title === "미발견 결말" ? (leanOf(best.id) ?? best.title) : best.title} · 조건 ${best.met}/${best.total + best.pending}`
     : `마지막 장에서 ${best.pending}개 결정`;
 
   return (
@@ -181,7 +183,7 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: 
         {listed.map((row) => (
           <li key={row.id} data-leading={row.id === best.id ? "true" : "false"}>
             <strong>{row.title}</strong>
-            <span className="ending-compass-dots" aria-label={row.total > 0 ? `조건 ${row.met}/${row.total}` : `마지막 장에서 ${row.pending}개 결정`}>
+            <span className="ending-compass-dots" aria-label={row.total > 0 ? `조건 ${row.met}/${row.total + row.pending}` : `마지막 장에서 ${row.pending}개 결정`}>
               {Array.from({ length: row.total }, (_, index) => <i key={index} data-met={index < row.met ? "true" : "false"} />)}
             </span>
             <small>
@@ -189,7 +191,7 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: 
               {row.reached
                 ? "이번 결말"
                 : row.total > 0
-                  ? `${row.met}/${row.total}${row.pending ? ` · 마지막 장에서 ${row.pending}개 결정` : ""}`
+                  ? `${row.met}/${row.total + row.pending}${row.pending ? ` · 마지막 장에서 ${row.pending}개 결정` : ""}`
                   : `마지막 장에서 ${row.pending}개 결정`}
             </small>
             {row.title === "미발견 결말" && ENDING_SCENE_HINT[row.id] ? <small className="ending-compass-scene" data-ending-scene-hint={row.id}>{ENDING_SCENE_HINT[row.id]}</small> : null}

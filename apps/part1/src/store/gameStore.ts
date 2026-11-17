@@ -180,6 +180,12 @@ export function killedFailureBody(chapterId: string | null | undefined, nodeId: 
   return `${nodeName ? `${nodeName}에서 ` : ""}부상이 한계에 닿아 몸이 멈췄다. 마지막 위치 신호는 그 자리에 남아 있다.`;
 }
 
+/** Death text for an infection that reached 100%: same shape as killedFailureBody (place, the number that ended it, where the last signal is). r209: replaced the line about the reader no longer breathing the same beat. */
+export function turnedFailureBody(chapterId: string | null | undefined, nodeId: string | null | undefined): string {
+  const nodeName = chapterId && nodeId ? contentLoader.getChapter(chapterId)?.nodes.find((node) => node.node_id === nodeId)?.name : null;
+  return `${nodeName ? `${nodeName}에서 ` : ""}감염 위험이 100%에 닿아 몸이 더는 버티지 못했다. 마지막 위치 신호는 그 자리에 남아 있다.`;
+}
+
 function criticalFailurePatch(state: GameState, stats: GameState["stats"], source: CriticalFailureSource | undefined): Partial<GameState> {
   const lifecycle = () => failCurrentMainQuest(contentLoader.getChapter(state.currentChapterId ?? ""), { ...state, stats });
   // A run that already ended stays ended: later stat writes (stamina, noise, healing) must not
@@ -195,7 +201,7 @@ function criticalFailurePatch(state: GameState, stats: GameState["stats"], sourc
       failureState: {
         kind: "turned",
         title: "오염 전환",
-        body: "상처 안쪽의 열이 이름을 밀어냈다. 기록은 남았지만, 그 기록을 읽을 사람이 더는 같은 박자로 숨 쉬지 않는다.",
+        body: turnedFailureBody(state.currentChapterId, state.currentNodeId),
         chapterId: state.currentChapterId,
         eventId: state.currentEventId,
         nodeId: state.currentNodeId,

@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-11-15T05:03:13.808Z",
+  "frozen_at_utc": "2026-11-17T02:23:41.938Z",
   "approval": "APR-DGB-REM-002",
   "status": "decision-h6-frozen",
   "source_files": [
@@ -31,8 +31,8 @@
     },
     {
       "relative": "apps/part1/src/engine/eventRunner.ts",
-      "bytes": 41935,
-      "sha256": "f890dd59598443a3dfae95cfbae88a2b516191b0382842a39abcfdea15b55be4"
+      "bytes": 41878,
+      "sha256": "24364b74f3b1c0687a24ef82a0f63f2cb3c80def47453f1dfb842efad14108ba"
     },
     {
       "relative": "apps/part1/src/engine/conditions.ts",
@@ -61,11 +61,11 @@
     },
     {
       "relative": "apps/part1/src/store/gameStore.ts",
-      "bytes": 45721,
-      "sha256": "241bddd98fd49519c5f01359af92aada58ba804fa140d62bd95d57e101ab4419"
+      "bytes": 46288,
+      "sha256": "65cf9d21379afeed732f021a07eb13cf3836c8c87b5914470ef789552679672a"
     }
   ],
-  "source_fingerprint_sha256": "26557da1dc96c812e65dc6ec41e950ef25b28934c16cbe4aff3f60a72e24146e",
+  "source_fingerprint_sha256": "b7b15a49e9692f164b6341460ed1fdd1363b4baf2b80cc2da954eb23569bd92e",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -301,7 +301,7 @@
     "covers_10000": true
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v50 source refresh after the 2026-11-15 r208 closeout lane (user decision 2026-11-15, closeout audit A8/A11): 8 player-visible text fields rewritten in the CH01-CH05 chapter JSON (the CH02 sluice-bypass outcome summary, body line and continue label that contradicted its contamination +2 effect, 3 carry lines and 1 body line that restated no fact, and the CH05 data-broadcast outcome summary), none in a protected or voiced line; the engine files eventRunner.ts and gameStore.ts changed only the killed-failure body text. No choice effect, flag, reward, preview, ending rule or deadline hour changed. Endings stay [24,64,48,96,280].",
-  "supersedes_authority_sha256": "28ada6e2b76b77c2bf39af7d507c3370d6954b7ff6aa5247ae89b162cce588ff",
-  "authority_sha256": "0877b6a000268531ee07531613281157c623c3393a5139edd6c3abee00bd4676"
+  "refresh_reason": "P1 v51 source refresh after the 2026-11-17 r209 closeout lane (Codex independent review follow-up): engine files eventRunner.ts and gameStore.ts changed only the infection-failure body text: gameStore.ts adds turnedFailureBody (same shape as killedFailureBody) and eventRunner.ts imports and calls it. No chapter JSON, choice effect, flag, reward, preview, ending rule or deadline hour changed. Endings stay [24,64,48,96,280].",
+  "supersedes_authority_sha256": "0877b6a000268531ee07531613281157c623c3393a5139edd6c3abee00bd4676",
+  "authority_sha256": "551e86e771e043a5e3467be663c763824db8adb62d27ebc615ef53c64d93f6e9"
 }
