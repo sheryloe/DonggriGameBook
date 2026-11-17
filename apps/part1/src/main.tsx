@@ -22,8 +22,8 @@ void mount().catch(() => {
   if (!root) return;
   const notice = document.createElement("main");
   notice.setAttribute("role", "alert");
-  // r207 (closeout A1): same wording as the screen-chunk notice in components/ErrorBoundary.tsx.
-  notice.textContent = "연결이 끊겨 게임 화면을 받지 못했습니다. 기록은 이 기기에 그대로 있습니다.";
+  // r207 (closeout A1): the record line matches the screen-chunk notice in components/ErrorBoundary.tsx. r210: the cause is unknown here (offline, blocked script, new release), so the line does not name one.
+  notice.textContent = "게임 화면을 열지 못했습니다. 기록은 이 기기에 그대로 있습니다.";
   const retry = document.createElement("button");
   retry.type = "button";
   retry.textContent = "다시 받기";

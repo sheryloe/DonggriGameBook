@@ -85,6 +85,12 @@ function parseJson<T>(text: string, resourceId: string): T {
   }
 }
 
+/** r210 (final review N2): the chapter files keep one address per chapter. A tab opened before a release holds the old index, so the new file's size or hash no longer matches it.
+ *  Asking again returns the same file, so the notice for this failure offers a reload instead of a retry (App.tsx). */
+export function isPart1StaleReleaseDetail(detail: { kind: string; message: string } | undefined): boolean {
+  return detail?.kind === "content" && /^part1_content_(bytes|sha256)_mismatch:/u.test(detail.message);
+}
+
 async function validateDescriptor(text: string, descriptor: ContentDescriptor): Promise<void> {
   const bytes = new TextEncoder().encode(text).byteLength;
   if (bytes !== descriptor.bytes) throw new Error(`part1_content_bytes_mismatch:${descriptor.url}:${bytes}:${descriptor.bytes}`);
@@ -273,7 +279,13 @@ class ContentLoader {
 
   private async loadChapterChunk(chapterId: Part1ChapterId, descriptor: ContentDescriptor, signal: AbortSignal): Promise<Chapter> {
     const text = await fetchPart1Text(descriptor.url, signal);
-    await validateDescriptor(text, descriptor);
+    try {
+      await validateDescriptor(text, descriptor);
+    } catch (error) {
+      // The mismatch used to be thrown into a caller that swallows it (the next-chapter button did nothing, no notice). Say it, then keep throwing.
+      emitPart1ResourceState({ kind: "content", status: "error", resourceId: descriptor.url, attempt: 0, maxAttempts: 0, message: error instanceof Error ? error.message : String(error) });
+      throw error;
+    }
     const chunk = parseJson<Part1ChapterChunk>(text, descriptor.url);
     if (chunk.schema !== PART1_CONTENT_SCHEMA || chunk.chapter_id !== chapterId || chunk.chapter?.chapter_id !== chapterId || chunk.ui_flow?.chapter_id !== chapterId) {
       throw new Error(`part1_chapter_chunk_identity_mismatch:${chapterId}`);

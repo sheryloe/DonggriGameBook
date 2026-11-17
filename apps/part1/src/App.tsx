@@ -9,8 +9,8 @@ import { SfxDirector } from "./components/SfxDirector";
 import { hardResetPart1Run, PART1_SAVE_KEY, useGameStore } from "./store/gameStore";
 import { chapterLabel } from "./utils/koreanLabels";
 import { markRunStarted, startActiveClock } from "./utils/runClock";
-import { getPart1SaveState, markPart1SaveOwnedByOtherTab, type Part1SaveStateDetail } from "./store/part1SafeStorage";
-import { contentLoader, type GameContentBundle } from "./loaders/contentLoader";
+import { getPart1LastSaveFailed, getPart1SaveState, markPart1SaveOwnedByOtherTab, type Part1SaveStateDetail } from "./store/part1SafeStorage";
+import { contentLoader, isPart1StaleReleaseDetail, type GameContentBundle } from "./loaders/contentLoader";
 import { part1RuntimeClosureRecoveryMessage } from "./loaders/runtimeClosure";
 import type { Part1ResourceKind, Part1ResourceStateDetail } from "./loaders/runtimeLoadPolicy";
 import { eventRunner } from "./engine/eventRunner";
@@ -273,6 +273,8 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
   const [audioWarning, setAudioWarning] = useState<string | null>(null);
   const [resourceNotices, setResourceNotices] = useState<Partial<Record<Part1ResourceKind, Part1ResourceStateDetail>>>({});
   const [saveNotice, setSaveNotice] = useState<Part1SaveStateDetail>(() => getPart1SaveState());
+  /** r210 (N2): when the last save failed, the first press of 「새로 열기」 only warns (same two-step as the error screen's reload). */
+  const [staleReloadArmed, setStaleReloadArmed] = useState(false);
   const [bootRetryNonce, setBootRetryNonce] = useState(0);
   const [audioMixerOpen, setAudioMixerOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -857,7 +859,20 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
       ) : null}
       {!showResumeGate && !isCinematicPrologue ? (
         <div className="resource-status-stack" aria-live="polite">
-          {(Object.entries(resourceNotices) as Array<[Part1ResourceKind, Part1ResourceStateDetail | undefined]>).map(([kind, notice]) => notice ? (
+          {(Object.entries(resourceNotices) as Array<[Part1ResourceKind, Part1ResourceStateDetail | undefined]>).map(([kind, notice]) => notice && isPart1StaleReleaseDetail(notice) ? (
+            // r210 (final review N2): the chapter file on the server is newer than this tab's index. Asking again returns the same file, so the only way on is a reload (the record is saved).
+            <section key={kind} className="resource-status-banner resource-status-content tactical-frame" data-part1-resource-kind="content" data-part1-resource-status="stale-release" role="alert">
+              <span>{getPart1LastSaveFailed()
+                ? "새 판이 올라와 다음 장을 받지 못했습니다. 마지막 저장이 실패했습니다. 새로 열면 그 뒤 진행이 사라질 수 있습니다."
+                : "새 판이 올라와 다음 장을 받지 못했습니다. 새로 열면 저장된 자리에서 이어집니다."}</span>
+              <div>
+                <button type="button" data-part1-stale-release-reload="true" onClick={() => {
+                  if (getPart1LastSaveFailed() && !staleReloadArmed) { setStaleReloadArmed(true); return; }
+                  window.location.reload();
+                }}>{staleReloadArmed ? "저장 안 된 진행을 버리고 새로 열기" : "새로 열기"}</button>
+              </div>
+            </section>
+          ) : notice ? (
             <section key={kind} className={`resource-status-banner resource-status-${kind} tactical-frame`} data-part1-resource-kind={kind} data-part1-resource-status={notice.status} role={kind === "content" ? "alert" : "status"}>
               <span>{notice.message}</span>
               <div>

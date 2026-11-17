@@ -134,7 +134,7 @@ export class ErrorBoundary extends Component<Props, State> {
             </button>
             {this.state.resetArmed ? (
               <div id="part1-error-reset-confirm" role="alert" data-part1-error-reset-confirm="true" style={{ marginTop: "12px", fontFamily: "var(--mono-family)", fontSize: "0.9rem", lineHeight: 1.7 }}>
-                <p style={{ margin: 0 }}>이 기기의 1부 진행 기록·설정·본 결말 목록이 지워집니다. 다른 부의 기록은 지우지 않습니다. 되돌릴 수 없습니다.</p>
+                <p style={{ margin: 0 }}>이 게임(서울 기록선)의 진행 기록·설정·본 결말 목록이 지워집니다. 같은 사이트의 다른 기록은 지우지 않습니다. 되돌릴 수 없습니다.</p>
                 {this.state.resetFailed ? <p style={{ margin: "8px 0 0" }}>브라우저가 기록 삭제를 막았습니다. 브라우저 설정에서 이 사이트의 저장 데이터를 지워 주세요.</p> : null}
                 <button
                   className="secondary-action tactical-frame"

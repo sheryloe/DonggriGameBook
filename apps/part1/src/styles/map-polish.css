@@ -323,7 +323,8 @@
 /* r193 (rescore r192 defects 3/4, scan of CH01-CH05 lock sentences at 1280/1024/768/375): a lock sentence that is centred inside its 3-line clamp still scrolled 2-3px wider than its box for 3 of 24 sentences
    (1280: CH03 「정전 복구」…, CH04 「한소명 기록」…; 375: CH04) because the clamp's ellipsis stands past the edge of a centred line, whatever the side padding (12, 16 and 24px all left the same 2px).
    Justified lines with a centred last line keep one-line sentences centred and leave 0px of scroll width: 0 of 24 sentences x 4 widths and 0 of 174 word-boundary prefixes of them were cut (3 before). */
-.map-screen .map-canvas .map-node .map-node-key-why { text-align: justify; text-align-last: center; }
+/* r210 (final review N8): r208 shortened these sentences and justified lines opened wide gaps (「먼저   「   한소명 기록」 외 3」); centred again, the scroll width is re-measured on the same sentence set. */
+.map-screen .map-canvas .map-node .map-node-key-why { text-align: center; }
 
 /* r194 (rescore r193 rows 64/68): the worst 375 map page (chapter 1, a stranded-goal state with six locked cards) was 2,376px against the 2,400px limit, 24px to spare. Only vertical padding, margins and line heights
    of the heading block and the info panel give space back (about 60px of the page, whatever the state); every sentence, the 34px node pictures, the 44px buttons and the 12px text stay. */

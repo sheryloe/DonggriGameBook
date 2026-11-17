@@ -5584,6 +5584,8 @@ body {
 /* P1 bounded resource recovery: content blocks transitions; media remains playable. */
 .resource-boot-failure { min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: #050708; color: var(--text-main); }
 .resource-recovery-card { width: min(560px, 100%); padding: 28px; background: rgba(5, 7, 8, 0.96); }
+/* r210 (final review N9): the notice's last text line stood on the button (0px gap; 3-line save-failed text touched it). */
+.resource-recovery-card > button { margin-top: 16px; }
 .resource-status-stack { position: fixed; inset: auto max(12px, env(safe-area-inset-right)) max(72px, calc(env(safe-area-inset-bottom) + 64px)) max(12px, env(safe-area-inset-left)); z-index: 80; display: grid; gap: 8px; pointer-events: none; }
 .resource-status-banner { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; background: rgba(5, 7, 8, 0.96); border-left: 4px solid var(--line-strong); }
 .resource-status-content { border-left-color: var(--line-strong); }

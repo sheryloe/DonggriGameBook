@@ -131,18 +131,26 @@ function bossCallback(input: ReceiptInput): string {
   return "";
 }
 
-// Short names for chapter 1's three required goals (the objective text in the data is a full sentence).
-const CH01_OBJECTIVE_SHORT_NAMES: Record<string, string> = {
+// Short names for the required goals of chapters 1-3 (the objective text in the data is a full sentence). r210 (final review N3): chapters 2 and 3 name their misses too.
+const OBJECTIVE_SHORT_NAMES: Record<string, string> = {
   obj_ch01_01: "옥상 단파 증폭기",
   obj_ch01_02: "침수 자료실의 방송 로그",
   obj_ch01_03: "편집실 잔류자 확인",
+  obj_ch02_01: "냉동 창고의 강변 중계배터리",
+  obj_ch02_02: "폐선착장의 수로 지도",
+  obj_ch02_03: "배수문 개폐 결정",
+  obj_ch03_01: "상층 라운지의 축전기 주인 결정",
+  obj_ch03_02: "송신정원의 중계 렌즈",
+  obj_ch03_03: "두 대피소 중 인정할 규칙 결정",
 };
 
-function chapterOneObjectiveLine(required: { id: string; done: boolean }[] | undefined): string | null {
+/** The line that stands where a chapter's branch flags are all empty: how many required goals the chapter closed and which it left. Null when nothing names a miss. */
+function requiredObjectiveLine(chapterId: string, required: { id: string; done: boolean }[] | undefined): string | null {
   if (!required || required.length === 0) return null;
   const done = required.filter((entry) => entry.done).length;
-  const missed = required.filter((entry) => !entry.done).map((entry) => CH01_OBJECTIVE_SHORT_NAMES[entry.id]).filter(Boolean);
-  if (missed.length === 0) return `필수 목표 ${required.length}개를 모두 채우고 수몰시장으로 갑니다.`;
+  const missed = required.filter((entry) => !entry.done).map((entry) => OBJECTIVE_SHORT_NAMES[entry.id]).filter(Boolean);
+  if (done === required.length) return chapterId === "CH01" ? `필수 목표 ${required.length}개를 모두 채우고 수몰시장으로 갑니다.` : `필수 목표 ${required.length}개를 모두 채웠습니다.`;
+  if (missed.length === 0) return null;
   return `필수 목표는 ${done}/${required.length}만 채우고 나왔습니다. 놓친 것은 ${missed.join(", ")}입니다.`;
 }
 
@@ -151,8 +159,6 @@ function carryoverBase(input: ReceiptInput): string {
   if (chapterId === "CH01") {
     if (flags.ch01_archive_opened) return `방송 로그는 챙겼지만, 몸에 밴 ${withSubjectParticle(`오염 ${Math.min(100, Number(stats.contamination ?? 0))}`)} 수몰시장까지 따라갑니다.`;
     if (flags.ch01_archive_skipped) return "자료실을 막아 소리는 줄였지만, 두고 온 방송 증거 탓에 수몰시장에서는 모르는 것이 많은 채로 움직입니다.";
-    const objectiveLine = chapterOneObjectiveLine(input.requiredObjectives);
-    if (objectiveLine) return objectiveLine;
   }
   if (chapterId === "CH02") {
     const raw = stats["route.underworld"];
@@ -175,7 +181,8 @@ function carryoverBase(input: ReceiptInput): string {
     const lobby = flags.ch05_map_obtained ? "안전 지도" : flags.ch05_logs_stolen ? "경비 로그" : null;
     return `${lobby ? `${withObjectParticle(lobby)} 들고 ` : ""}${access}. 여기서 고른 것과 치른 값은 다음 파트로 그대로 이어집니다.`;
   }
-  return "여기서 고른 것들이 다음 구역의 출발점이 됩니다.";
+  // r210: a chapter whose branch flags are all empty used to end on the same sentence for every chapter (chapter 3 after skipping the power routing).
+  return requiredObjectiveLine(chapterId, input.requiredObjectives) ?? "여기서 고른 것들이 다음 구역의 출발점이 됩니다.";
 }
 
 function carryover(input: ReceiptInput): string {
