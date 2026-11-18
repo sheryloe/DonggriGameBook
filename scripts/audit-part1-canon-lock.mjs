@@ -78,9 +78,12 @@ check(
     ashen.conditions[1] === "!flag:ch05_kim_ara_alive",
   "ashen_collapse_condition_drift"
 );
+// r213 (USER-20261118-P1-R213-ENDING-PRIORITY-55): ashen escape is the lowest-priority rule (55), so any other ending whose own conditions
+// hold wins over it; ashen is reached when only its own conditions hold or by the no-match fallback.
 check(
-  Number(ashen?.priority ?? 0) > Math.max(...ch05.ending_matrix.filter((rule) => rule.ending_id !== "P1_END_ASHEN_ESCAPE").map((rule) => Number(rule.priority ?? 0))),
-  "ashen_not_forced_override"
+  Number(ashen?.priority) === 55 &&
+    Number(ashen?.priority) < Math.min(...ch05.ending_matrix.filter((rule) => rule.ending_id !== "P1_END_ASHEN_ESCAPE").map((rule) => Number(rule.priority))),
+  "ashen_lowest_priority_drift"
 );
 
 const seedText = JSON.stringify(seedBlock ?? {});
@@ -140,7 +143,7 @@ check(storeSource.includes("hasCompletePart1Evidence(runtime.flags)"), "runtime_
 check(storeSource.includes("derivePart1CampaignAxes(runtime.stats, runtime.flags)"), "runtime_axis_derivation_missing");
 check(survivalSource.includes("hasCompletePart1Evidence(state.flags)"), "web_ending_evidence_derivation_missing");
 check(handoffSource.includes("PART1_CAMPAIGN_AXIS_STAT_KEYS") && handoffSource.includes("part1CampaignAxisStats"), "web_handoff_axis_receipt_missing");
-check(generatorSource.includes("ending_id: \"P1_END_ASHEN_ESCAPE\"") && generatorSource.includes("priority: 110"), "generator_ashen_authority_drift");
+check(generatorSource.includes("ending_id: \"P1_END_ASHEN_ESCAPE\"") && generatorSource.includes("priority: 55"), "generator_ashen_authority_drift");
 check(simulatorSource.includes("state.flags.part1_evidence_bundle_complete = [1, 2, 3, 4].every"), "simulator_evidence_derivation_missing");
 
 const liveChoices = new Map();

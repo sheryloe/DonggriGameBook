@@ -330,7 +330,7 @@ function useFirstVisitsNote(key: string, times: number): boolean {
 // r212: 「이 교전 자동 진행」 plays the rest of one encounter. Every round it takes the card with the best success chance in the hand now (ties: the smaller price of a failure)
 // and presses it through the same handlePattern a tap runs, so the card draw, the odds, the rewards and the order of the dice are exactly what pressing those cards by hand gives.
 // It hands the screen back to the player at one of these. (It replaces r211's 「같은 카드로 계속」, which only swapped one press for one press.)
-const AUTO_RUN_STOP_VITALS = 80; // the line the map's recovery warning uses (부상 80% or more)
+const AUTO_RUN_WARN_VITALS = 80; // the line the map's recovery warning uses (부상 80% or more); r213: the run goes on past it and says so above the log
 const AUTO_RUN_FATAL_CHANCE = 0.05; // the card line already names a fatal roll from 5%
 const AUTO_RUN_MAX_ROUNDS = 30;
 const AUTO_RUN_DELAY_MS = 1100;
@@ -818,7 +818,8 @@ const BattleEncounter: React.FC = () => {
     addPopup(`기력 +${recoveryGain}`, "distance");
   };
   // r212: the card the auto run presses now. Spent supplies (ammo, medical item, bait) are never spent without the player: cards that would use one are left out, and the run stops when only those are left.
-  const chooseAutoCard = (): { pattern: EncounterPattern; chance: number; skippedSupply: boolean } | { stop: string } => {
+  // r213: stamina 0 and injury/infection 80% no longer stop it (free cards still run). Cards whose failure carries a fatal chance of 5% or more are left out too; it stops when only those are left.
+  const chooseAutoCard = (): { pattern: EncounterPattern; chance: number; skippedSupply: boolean; skippedFatal: boolean } | { stop: string } => {
     const affordable = offeredPatterns.filter((pattern) => canAffordEncounterPattern(pattern, stamina) && !(isObserved && pattern.tags.includes("observe")));
     if (affordable.length === 0) return { stop: "고를 수 있는 카드가 없습니다(기력)" };
     const rated = affordable.map((pattern, order) => {
@@ -832,18 +833,26 @@ const BattleEncounter: React.FC = () => {
     const free = rated.filter((entry) => !entry.spends);
     if (free.length === 0) return { stop: "남은 카드가 모두 물자(탄약·의료품·미끼)를 씁니다" };
     free.sort((left, right) => right.chance - left.chance || left.failureCost - right.failureCost || left.order - right.order);
-    const best = free[0];
-    if (best.fatal >= AUTO_RUN_FATAL_CHANCE) return { stop: `${withTopicParticle(`「${best.pattern.label}」`)} 실패하면 ${isHumanThreat ? "치명상" : "감염 위기"} ${fatalPercent(best.fatal)}%` };
-    return { pattern: best.pattern, chance: best.chance, skippedSupply: rated.some((entry) => entry.spends && entry.chance > best.chance) };
+    const safe = free.filter((entry) => entry.fatal < AUTO_RUN_FATAL_CHANCE);
+    if (safe.length === 0) {
+      const top = free[0];
+      return { stop: `남은 카드는 모두 실패하면 ${isHumanThreat ? "치명상" : "감염 위기"} ${fatalPercent(free.reduce((least, entry) => Math.min(least, entry.fatal), 1))}% 이상입니다(${withTopicParticle(`「${top.pattern.label}」`)} 성공률 ${top.chance}%)` };
+    }
+    const best = safe[0];
+    return {
+      pattern: best.pattern,
+      chance: best.chance,
+      skippedSupply: rated.some((entry) => entry.spends && entry.chance > best.chance),
+      skippedFatal: free.some((entry) => entry.fatal >= AUTO_RUN_FATAL_CHANCE && entry.chance > best.chance),
+    };
   };
   const autoBlockedBy = (): string | null => {
-    if (injuryPercent >= AUTO_RUN_STOP_VITALS) return `부상 ${Math.ceil(injuryPercent)}%`;
-    if (infectionPercent >= AUTO_RUN_STOP_VITALS) return `감염 위험 ${Math.ceil(infectionPercent)}%`;
-    if (isExhausted(stamina)) return "기력 0";
     if (autoRoundsRef.current >= AUTO_RUN_MAX_ROUNDS) return `${AUTO_RUN_MAX_ROUNDS}라운드를 넘김`;
     return null;
   };
   // A boss encounter keeps its first round for the player (the card that names the rule has been read, the first answer is theirs).
+  // r213: past 80% the run keeps going; the warning above the log says which bar is high (injury first, then infection).
+  const autoVitalWarning = injuryPercent >= AUTO_RUN_WARN_VITALS ? `부상 ${Math.ceil(injuryPercent)}% — 자동 진행 중` : infectionPercent >= AUTO_RUN_WARN_VITALS ? `감염 위험 ${Math.ceil(infectionPercent)}% — 자동 진행 중` : null;
   const autoStartBlockedBy = (): string | null => {
     if (isProcessing || settlement || completionRef.current || threatPressure <= 0) return "지금은 시작할 수 없습니다";
     if (isBoss && (!bossCardSeen || roundsPlayedRef.current === 0)) return "보스전은 첫 라운드를 직접 고릅니다";
@@ -858,7 +867,7 @@ const BattleEncounter: React.FC = () => {
     const choice = chooseAutoCard();
     if ("stop" in choice) { stopAutoRun(`자동 진행 멈춤 · ${choice.stop} — 직접 고르세요`); return; }
     autoRoundsRef.current += 1;
-    setAutoNote(choice.skippedSupply ? "성공률이 더 높은 물자 카드는 건너뜀" : null);
+    setAutoNote([choice.skippedSupply ? "성공률이 더 높은 물자 카드는 건너뜀" : null, choice.skippedFatal ? "성공률이 더 높은 치명 위험 카드는 건너뜀" : null].filter(Boolean).join(" · ") || null);
     autoStepLockRef.current = true;
     handlePattern(choice.pattern, true);
   };
@@ -1021,12 +1030,13 @@ const BattleEncounter: React.FC = () => {
             <p className="panel-label">대응{battleNote ? <span className="encounter-head-note" data-part1-battle-note="true" role="note">「성공하면 이탈」 카드는 한 번에 빠져나간다. 고르면 되돌릴 수 없다.</span> : null}</p>
             {/* UI polish: one toggle folds every card; the label says what it will do, aria-expanded says the state. */}
             <span className="encounter-head-actions">
-              <button type="button" className="encounter-detail-toggle encounter-auto-toggle" data-part1-auto-run={autoRun ? "on" : "off"} aria-pressed={autoRun} disabled={!autoRun && Boolean(autoStartBlockedBy())} title={autoRun ? "자동 진행을 멈추고 직접 고른다" : (autoStartBlockedBy() ?? "라운드마다 지금 손패에서 성공률이 가장 높은 카드를 대신 고른다(같으면 실패했을 때 잃는 게 작은 쪽). 부상·감염 위험 80% 이상, 기력 0, 치명 위험 5% 이상이거나 물자를 쓰는 카드만 남으면 멈추고 직접 고르게 한다.")} onClick={toggleAutoRun}>{autoRun ? "자동 진행 멈추기" : "이 교전 자동 진행"}</button>
+              <button type="button" className="encounter-detail-toggle encounter-auto-toggle" data-part1-auto-run={autoRun ? "on" : "off"} aria-pressed={autoRun} disabled={!autoRun && Boolean(autoStartBlockedBy())} title={autoRun ? "자동 진행을 멈추고 직접 고른다" : (autoStartBlockedBy() ?? "라운드마다 지금 손패에서 성공률이 가장 높은 카드를 대신 고른다(같으면 실패했을 때 잃는 게 작은 쪽). 기력 0이면 기력을 안 쓰는 카드로 이어 가고, 실패 시 치명 5% 이상인 카드나 물자를 쓰는 카드만 남으면 멈추고 직접 고르게 한다. 30라운드에서도 멈춘다.")} onClick={toggleAutoRun}>{autoRun ? "자동 진행 멈추기" : "이 교전 자동 진행"}</button>
               <button type="button" className="encounter-detail-toggle" data-part1-encounter-detail={detailMode} aria-expanded={detailMode === "full"} onClick={() => setDetailMode((mode) => (mode === "full" ? "compact" : "full"))}>{detailMode === "full" ? "수치 접기" : "수치 펼치기"}</button>
             </span>
           </div>
           {autoRun || autoLog.length > 0 || autoNote ? (
             <div className="encounter-auto-panel" role="status" aria-live="polite" data-part1-auto-panel={autoRun ? "running" : "stopped"}>
+              {autoRun && autoVitalWarning ? <p className="encounter-auto-vitals" data-part1-auto-vitals="true">{autoVitalWarning}</p> : null}
               {autoLog.length > 0 ? <ol className="encounter-auto-log" data-part1-auto-log="true">{autoLog.map((line, index) => <li key={`${autoRoundsRef.current}-${index}-${line}`}>{line}</li>)}</ol> : null}
               {autoRun || autoNote ? <p className="encounter-auto-note" data-part1-auto-note={autoRun ? "running" : "stopped"}>{autoRun ? `자동 진행 중${autoNote ? ` · ${autoNote}` : ""}` : autoNote}</p> : null}
               {autoRun ? <button type="button" className="encounter-detail-toggle encounter-auto-skip" data-part1-auto-skip="true" onClick={skipAutoWaits}>건너뛰기</button> : null}

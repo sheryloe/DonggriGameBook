@@ -1,8 +1,8 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-11-17T02:23:41.938Z",
-  "approval": "APR-DGB-REM-002",
-  "status": "decision-h6-frozen",
+  "frozen_at_utc": "2026-11-18T14:32:49.615Z",
+  "approval": "USER-20261118-P1-R213-ENDING-PRIORITY-55",
+  "status": "decision-h7-frozen",
   "source_files": [
     {
       "relative": "private/content/data/chapters/ch01.json",
@@ -26,8 +26,8 @@
     },
     {
       "relative": "private/content/data/chapters/ch05.json",
-      "bytes": 283270,
-      "sha256": "3f3686cd1986d61549b345f8bfd0cfc54fafe69464abe772871509765fb27ff2"
+      "bytes": 283269,
+      "sha256": "083a2b4b5c9d3dc899f1822ceb1b3efd43f41b04aee01d9e929ddb9d4aa521cd"
     },
     {
       "relative": "apps/part1/src/engine/eventRunner.ts",
@@ -65,7 +65,7 @@
       "sha256": "65cf9d21379afeed732f021a07eb13cf3836c8c87b5914470ef789552679672a"
     }
   ],
-  "source_fingerprint_sha256": "b7b15a49e9692f164b6341460ed1fdd1363b4baf2b80cc2da954eb23569bd92e",
+  "source_fingerprint_sha256": "8624f462e5ab56e5b4e2bc2b8bbe184345c4f6166da541497fdc206d90b484cf",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -106,14 +106,14 @@
     },
     {
       "ending_id": "P1_END_ASHEN_ESCAPE",
-      "priority": 110,
+      "priority": 55,
       "conditions": [
         "route.strain>=7",
         "!flag:ch05_kim_ara_alive"
       ]
     }
   ],
-  "selector_projection_sha256": "5051e67b1c53722258e45a98942d7a523b9521e7757c498644642b791f69fb9c",
+  "selector_projection_sha256": "813aaaf0711c4a556a2ba9234043b058046bbd9f571aafc190a42ea5e9e77355",
   "canonicalization": {
     "rules": [
       "A semantic path is one unique terminal determinant signature over the nine declared axes after progress normalization.",
@@ -215,10 +215,6 @@
   "eligible_terminal_definition": "CH05 RESULT determinant signatures only; terminal failures/deaths/deadline-loss excluded to D-17",
   "collapse_priority": [
     {
-      "ending_id": "P1_END_ASHEN_ESCAPE",
-      "priority": 110
-    },
-    {
       "ending_id": "P1_END_MIRROR_WITNESS",
       "priority": 100
     },
@@ -236,6 +232,10 @@
     },
     {
       "ending_id": "P1_END_ASHEN_ESCAPE",
+      "priority": 55
+    },
+    {
+      "ending_id": "P1_END_ASHEN_ESCAPE",
       "priority": "fallback"
     }
   ],
@@ -248,9 +248,21 @@
     },
     {
       "left": "P1_END_ASHEN_ESCAPE",
-      "right": "all",
+      "right": "P1_END_CONTROLLED_PASSAGE",
+      "winner": "P1_END_CONTROLLED_PASSAGE",
+      "reason": "priority 60 > 55 when route.strain>=7 AND ch05_kim_ara_alive is false overlap lock AND silence"
+    },
+    {
+      "left": "P1_END_ASHEN_ESCAPE",
+      "right": "P1_END_SMUGGLER_TIDE",
+      "winner": "P1_END_SMUGGLER_TIDE",
+      "reason": "priority 70 > 55 when route.strain>=7 AND ch05_kim_ara_alive is false overlap forge AND bypass AND silence"
+    },
+    {
+      "left": "P1_END_ASHEN_ESCAPE",
+      "right": "none",
       "winner": "P1_END_ASHEN_ESCAPE",
-      "reason": "priority 110 collapse only when route.strain>=7 AND ch05_kim_ara_alive is false; otherwise ashen is reached solely as the no-match fallback"
+      "reason": "priority 55 is the lowest: ashen is reached when only its own conditions (route.strain>=7 AND ch05_kim_ara_alive false) hold, or as the no-match fallback"
     }
   ],
   "calibration": {
@@ -259,17 +271,17 @@
     "counts": {
       "P1_END_MIRROR_WITNESS": 24,
       "P1_END_SIGNAL_KEEPERS": 64,
-      "P1_END_SMUGGLER_TIDE": 48,
-      "P1_END_CONTROLLED_PASSAGE": 96,
-      "P1_END_ASHEN_ESCAPE": 280
+      "P1_END_SMUGGLER_TIDE": 64,
+      "P1_END_CONTROLLED_PASSAGE": 128,
+      "P1_END_ASHEN_ESCAPE": 232
     },
     "fallback_count": 152,
     "shares_basis_points": {
       "P1_END_MIRROR_WITNESS": 469,
       "P1_END_SIGNAL_KEEPERS": 1250,
-      "P1_END_SMUGGLER_TIDE": 938,
-      "P1_END_CONTROLLED_PASSAGE": 1875,
-      "P1_END_ASHEN_ESCAPE": 5469
+      "P1_END_SMUGGLER_TIDE": 1250,
+      "P1_END_CONTROLLED_PASSAGE": 2500,
+      "P1_END_ASHEN_ESCAPE": 4531
     }
   },
   "intended_distribution_ranges_basis_points": {
@@ -282,26 +294,104 @@
       "max_basis_points": 1400
     },
     "P1_END_SMUGGLER_TIDE": {
-      "min_basis_points": 800,
-      "max_basis_points": 1100
+      "min_basis_points": 1100,
+      "max_basis_points": 1400
     },
     "P1_END_CONTROLLED_PASSAGE": {
-      "min_basis_points": 1700,
-      "max_basis_points": 2100
+      "min_basis_points": 2300,
+      "max_basis_points": 2700
     },
     "P1_END_ASHEN_ESCAPE": {
-      "min_basis_points": 5200,
-      "max_basis_points": 5800
+      "min_basis_points": 4300,
+      "max_basis_points": 4800
     }
   },
   "range_checks": {
     "all_five_nonzero_in_calibration": true,
     "minimum_sum": 9200,
-    "maximum_sum": 10960,
+    "maximum_sum": 10860,
     "covers_10000": true
   },
+  "range_redeclaration": {
+    "approval": "USER-20261118-P1-R213-ENDING-PRIORITY-55",
+    "declared_on": "2026-11-18",
+    "decision": "ashen escape priority 110 -> 55 and intended ranges re-declared as a new variant; the user approved this chat decision in advance of the counter run",
+    "previous_variant_status": "decision-h6-frozen",
+    "previous_authority_sha256": "551e86e771e043a5e3467be663c763824db8adb62d27ebc615ef53c64d93f6e9",
+    "previous_ashen_priority": 110,
+    "new_ashen_priority": 55,
+    "previous_ranges_basis_points": {
+      "P1_END_MIRROR_WITNESS": {
+        "min_basis_points": 400,
+        "max_basis_points": 560
+      },
+      "P1_END_SIGNAL_KEEPERS": {
+        "min_basis_points": 1100,
+        "max_basis_points": 1400
+      },
+      "P1_END_SMUGGLER_TIDE": {
+        "min_basis_points": 800,
+        "max_basis_points": 1100
+      },
+      "P1_END_CONTROLLED_PASSAGE": {
+        "min_basis_points": 1700,
+        "max_basis_points": 2100
+      },
+      "P1_END_ASHEN_ESCAPE": {
+        "min_basis_points": 5200,
+        "max_basis_points": 5800
+      }
+    },
+    "previous_counts": {
+      "P1_END_MIRROR_WITNESS": 24,
+      "P1_END_SIGNAL_KEEPERS": 64,
+      "P1_END_SMUGGLER_TIDE": 48,
+      "P1_END_CONTROLLED_PASSAGE": 96,
+      "P1_END_ASHEN_ESCAPE": 280
+    },
+    "previous_shares_basis_points": {
+      "P1_END_MIRROR_WITNESS": 469,
+      "P1_END_SIGNAL_KEEPERS": 1250,
+      "P1_END_SMUGGLER_TIDE": 938,
+      "P1_END_CONTROLLED_PASSAGE": 1875,
+      "P1_END_ASHEN_ESCAPE": 5469
+    },
+    "changed_ranges": {
+      "P1_END_SMUGGLER_TIDE": {
+        "from": [
+          800,
+          1100
+        ],
+        "to": [
+          1100,
+          1400
+        ]
+      },
+      "P1_END_CONTROLLED_PASSAGE": {
+        "from": [
+          1700,
+          2100
+        ],
+        "to": [
+          2300,
+          2700
+        ]
+      },
+      "P1_END_ASHEN_ESCAPE": {
+        "from": [
+          5200,
+          5800
+        ],
+        "to": [
+          4300,
+          4800
+        ]
+      }
+    },
+    "reason": "with priority 55 the smuggler tide, controlled passage and ashen escape counts move to [64, 128, 232] of 512; the old ranges no longer contain them."
+  },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v51 source refresh after the 2026-11-17 r209 closeout lane (Codex independent review follow-up): engine files eventRunner.ts and gameStore.ts changed only the infection-failure body text: gameStore.ts adds turnedFailureBody (same shape as killedFailureBody) and eventRunner.ts imports and calls it. No chapter JSON, choice effect, flag, reward, preview, ending rule or deadline hour changed. Endings stay [24,64,48,96,280].",
-  "supersedes_authority_sha256": "0877b6a000268531ee07531613281157c623c3393a5139edd6c3abee00bd4676",
-  "authority_sha256": "551e86e771e043a5e3467be663c763824db8adb62d27ebc615ef53c64d93f6e9"
+  "refresh_reason": "P1 v52 ending priority change (user decision 2026-11-18, approval phrase USER-20261118-P1-R213-ENDING-PRIORITY-55): ch05.json ending_matrix P1_END_ASHEN_ESCAPE priority 110 -> 55, every condition string, ending id and the fallback unchanged. With 55 any other ending whose own conditions hold wins over the ashen escape. Measured 512-population with the real evaluator and resolver: [24,64,48,96,280] -> [24,64,64,128,232]. Intended ranges re-declared as variant H7 for smuggler 1100-1400, controlled 2300-2700, ashen 4300-4800 bp (mirror and signal unchanged); previous ranges and counts are kept in range_redeclaration. No other chapter JSON, engine file, choice effect, flag, reward or deadline changed.",
+  "supersedes_authority_sha256": "551e86e771e043a5e3467be663c763824db8adb62d27ebc615ef53c64d93f6e9",
+  "authority_sha256": "93e31a392a5b7f55254d9fa6e32107d586805969e5abe7d669eeba4299ed6afc"
 }

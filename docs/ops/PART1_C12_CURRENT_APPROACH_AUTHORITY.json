@@ -34,8 +34,8 @@
       {
         "chapter_id": "CH05",
         "relative": "private/content/data/chapters/ch05.json",
-        "bytes": 283270,
-        "sha256": "3f3686cd1986d61549b345f8bfd0cfc54fafe69464abe772871509765fb27ff2"
+        "bytes": 283269,
+        "sha256": "083a2b4b5c9d3dc899f1822ceb1b3efd43f41b04aee01d9e929ddb9d4aa521cd"
       }
     ],
     "current_semantic_projection_sha256": "0f7d808eca6c068727c733ba413f0c16cd78f7e678d4c303b6ba341b64b97679",

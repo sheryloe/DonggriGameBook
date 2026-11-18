@@ -176,13 +176,28 @@ const mirrorWithCollapse = state({
   stats: { "route.truth": "truth", "route.compassion": "rescue", "route.control": "bypass", "route.strain": 7 },
   flags: { ...COMPLETE_EVIDENCE, part1_hidden_evidence_ch05: true, ch05_kim_ara_alive: false },
 });
-check("G: 거울 조건과 겹쳐도 긴장 7 AND 동행 사망이면 잿빛 탈출 우선", selectPart1Ending(mirrorWithCollapse, endingMatrix).endingId === "P1_END_ASHEN_ESCAPE");
+check("r213: 거울 조건 중 동행 생존이 빠지고 긴장 7 AND 동행 사망이면 잿빛 자체 조건으로 도달(fallback 아님)", selectPart1Ending(mirrorWithCollapse, endingMatrix).endingId === "P1_END_ASHEN_ESCAPE" && resolvePart1EndingRule(endingMatrix, (condition) => checkConditions([condition], mirrorWithCollapse)).usedFallback === false);
+
+// r213 (USER-20261118-P1-R213-ENDING-PRIORITY-55): ashen escape has priority 55, the lowest of the five, so another ending whose own conditions hold beats it
+// even when strain >= 7 and the companion is dead.
+const ashenPriority = Number(endingMatrix.find((rule) => rule.ending_id === "P1_END_ASHEN_ESCAPE")?.priority);
+check("r213: 잿빛 탈출 priority 55, 다른 네 결말 priority 보다 낮다", ashenPriority === 55 && endingMatrix.filter((rule) => rule.ending_id !== "P1_END_ASHEN_ESCAPE").every((rule) => Number(rule.priority) > ashenPriority));
+const controlledWithCollapse = state({
+  stats: { "route.control": "lock", "route.truth": "silence", "route.strain": 9 },
+  flags: { ...COMPLETE_EVIDENCE, ch05_kim_ara_alive: false },
+});
+check("r213: 긴장 9 AND 동행 사망이어도 잠금+침묵 조건이 맞으면 통제된 통로(60 > 55)", selectPart1Ending(controlledWithCollapse, endingMatrix).endingId === "P1_END_CONTROLLED_PASSAGE");
 
 const smugglerWithoutAra = state({
   stats: { "route.underworld": "forge", "route.control": "bypass" },
   flags: { ...COMPLETE_EVIDENCE, ch05_kim_ara_alive: false },
 });
-check("밀수 노선과 겹쳐도 김아라 상실이면 잿빛 탈출 우선", selectPart1Ending(smugglerWithoutAra, endingMatrix).endingId === "P1_END_ASHEN_ESCAPE");
+const smugglerWithCollapse = state({
+  stats: { "route.underworld": "forge", "route.control": "bypass", "route.truth": "silence", "route.strain": 8 },
+  flags: { ...COMPLETE_EVIDENCE, ch05_kim_ara_alive: false },
+});
+check("r213: 긴장 8 AND 동행 사망이어도 위조+우회+침묵 조건이 맞으면 밀수 조류(70 > 55)", selectPart1Ending(smugglerWithCollapse, endingMatrix).endingId === "P1_END_SMUGGLER_TIDE");
+check("위조+우회만 있고 침묵이 없으면 밀수 조류 조건이 안 맞고, 긴장 7 미만에 동행 사망이면 어느 결말 조건도 못 채워 fallback 잿빛 탈출", selectPart1Ending(smugglerWithoutAra, endingMatrix).endingId === "P1_END_ASHEN_ESCAPE");
 
 const staleBundleTrue = state({
   stats: { "route.truth": "truth", "route.compassion": "rescue", "route.control": "bypass" },

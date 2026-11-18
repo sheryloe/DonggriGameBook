@@ -86,6 +86,35 @@ const endings = Object.fromEntries([...signaturesByEnding.entries()].map(([endin
   }];
 }));
 const failures = [] as string[];
+
+// r213: declared ranges are bound to an approval. The original H6 ranges stand without one; any other range set must carry a range_redeclaration whose approval
+// phrase is on this list, whose previous ranges are the ones it replaces, and whose new ranges equal the approved ones. A range edit with a recomputed
+// authority hash but no approved redeclaration fails here, so the mutation_rule ("post-counter range edits are rejected") holds for edits as well as for tampering.
+type RangeMap = Record<string, { min_basis_points: number; max_basis_points: number }>;
+const rangeMap = (ranges: Record<string, [number, number]>): RangeMap => Object.fromEntries(Object.entries(ranges).map(([id, [min, max]]) => [id, { min_basis_points: min, max_basis_points: max }]));
+const rangeKey = (ranges: unknown) => JSON.stringify(Object.entries((ranges ?? {}) as RangeMap).sort(([a], [b]) => a.localeCompare(b)).map(([id, r]) => [id, r?.min_basis_points, r?.max_basis_points]));
+const H6_RANGES = rangeMap({ P1_END_MIRROR_WITNESS: [400, 560], P1_END_SIGNAL_KEEPERS: [1100, 1400], P1_END_SMUGGLER_TIDE: [800, 1100], P1_END_CONTROLLED_PASSAGE: [1700, 2100], P1_END_ASHEN_ESCAPE: [5200, 5800] });
+const APPROVED_RANGE_REDECLARATIONS: Record<string, { from: RangeMap; to: RangeMap; ashenPriority: number }> = {
+  "USER-20261118-P1-R213-ENDING-PRIORITY-55": {
+    from: H6_RANGES,
+    to: rangeMap({ P1_END_MIRROR_WITNESS: [400, 560], P1_END_SIGNAL_KEEPERS: [1100, 1400], P1_END_SMUGGLER_TIDE: [1100, 1400], P1_END_CONTROLLED_PASSAGE: [2300, 2700], P1_END_ASHEN_ESCAPE: [4300, 4800] }),
+    ashenPriority: 55,
+  },
+};
+const redeclaration = authority.range_redeclaration as { approval?: string; previous_ranges_basis_points?: unknown } | undefined;
+if (rangeKey(authority.intended_distribution_ranges_basis_points) === rangeKey(H6_RANGES)) {
+  if (redeclaration) failures.push("range_redeclaration_without_range_change");
+} else {
+  const approved = redeclaration?.approval ? APPROVED_RANGE_REDECLARATIONS[redeclaration.approval] : undefined;
+  if (!approved) failures.push("range_edit_without_approval");
+  else {
+    if (rangeKey(redeclaration?.previous_ranges_basis_points) !== rangeKey(approved.from)) failures.push("range_redeclaration_previous_ranges_mismatch");
+    if (rangeKey(authority.intended_distribution_ranges_basis_points) !== rangeKey(approved.to)) failures.push("range_edit_not_matching_approval");
+    if (authority.approval !== redeclaration?.approval) failures.push("range_redeclaration_approval_not_current");
+    const ashenRule = ch05.ending_matrix.find((rule) => rule.ending_id === "P1_END_ASHEN_ESCAPE");
+    if (Number(ashenRule?.priority) !== approved.ashenPriority) failures.push("range_redeclaration_ashen_priority_mismatch");
+  }
+}
 if (total !== 512) failures.push(`population:${total}`);
 for (const [endingId, row] of Object.entries(endings) as Array<[string, { count: number; in_predeclared_range: boolean }]>) {
   if (row.count < 1) failures.push(`zero:${endingId}`);

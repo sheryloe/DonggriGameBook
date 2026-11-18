@@ -353,4 +353,6 @@
 .encounter-screen .encounter-auto-log li { padding: 1px 0; }
 .encounter-screen .encounter-auto-log li:last-child { color: var(--text-color, #e8e4da); }
 .encounter-screen .encounter-auto-note { margin: 0; color: var(--text-muted); font-size: max(0.75rem, 12px); line-height: 1.3; word-break: keep-all; }
+/* r213: injury or infection at 80% or more no longer stops the run; this line above the log keeps that visible. */
+.encounter-screen .encounter-auto-vitals { grid-column: 1 / -1; margin: 0; color: var(--hf-danger, #e34b4b); font-size: max(0.75rem, 12px); font-weight: 700; line-height: 1.3; word-break: keep-all; }
 .encounter-screen .encounter-auto-skip { flex: 0 0 auto; white-space: nowrap; }

@@ -51,9 +51,27 @@ const MATRIX_G: Record<string, string[]> = {
 };
 // 2026-09-06 variant H6 (APR-DGB-REM-002): controlled = lock + silence; signal = truth + lock + companion alive.
 const MATRIX_H6: Record<string, string[]> = { ...MATRIX_G, P1_END_SIGNAL_KEEPERS: ["route.truth=truth", "route.control=lock", "flag:ch05_kim_ara_alive"], P1_END_CONTROLLED_PASSAGE: ["route.control=lock", "route.truth=silence"] };
+// 2026-11-18 variant H7 (USER-20261118-P1-R213-ENDING-PRIORITY-55): same conditions as H6; only the ashen escape priority moves 110 -> 55 (ch05.json), so every other
+// ending whose own conditions hold wins over it. Ranges for smuggler, controlled and ashen are re-declared below, written as a new variant with the old ones kept in
+// range_redeclaration; the H6 entry is untouched.
+const MATRIX_H7: Record<string, string[]> = { ...MATRIX_H6 };
+const H6_RANGES = { P1_END_MIRROR_WITNESS: [400, 560], P1_END_SIGNAL_KEEPERS: [1100, 1400], P1_END_SMUGGLER_TIDE: [800, 1100], P1_END_CONTROLLED_PASSAGE: [1700, 2100], P1_END_ASHEN_ESCAPE: [5200, 5800] } as const;
+const H7_RANGES = { P1_END_MIRROR_WITNESS: [400, 560], P1_END_SIGNAL_KEEPERS: [1100, 1400], P1_END_SMUGGLER_TIDE: [1100, 1400], P1_END_CONTROLLED_PASSAGE: [2300, 2700], P1_END_ASHEN_ESCAPE: [4300, 4800] } as const;
+const H7_APPROVAL = "USER-20261118-P1-R213-ENDING-PRIORITY-55";
+const OVERLAP_H6 = [
+  { left: "P1_END_MIRROR_WITNESS", right: "P1_END_SMUGGLER_TIDE", winner: "P1_END_MIRROR_WITNESS", reason: "priority 100 > 70 when truth·rescue·bypass overlap forge (mirror needs truth, smuggler needs silence, so the overlap is empty after G)" },
+  { left: "P1_END_ASHEN_ESCAPE", right: "all", winner: "P1_END_ASHEN_ESCAPE", reason: "priority 110 collapse only when route.strain>=7 AND ch05_kim_ara_alive is false; otherwise ashen is reached solely as the no-match fallback" },
+];
+const OVERLAP_H7 = [
+  OVERLAP_H6[0],
+  { left: "P1_END_ASHEN_ESCAPE", right: "P1_END_CONTROLLED_PASSAGE", winner: "P1_END_CONTROLLED_PASSAGE", reason: "priority 60 > 55 when route.strain>=7 AND ch05_kim_ara_alive is false overlap lock AND silence" },
+  { left: "P1_END_ASHEN_ESCAPE", right: "P1_END_SMUGGLER_TIDE", winner: "P1_END_SMUGGLER_TIDE", reason: "priority 70 > 55 when route.strain>=7 AND ch05_kim_ara_alive is false overlap forge AND bypass AND silence" },
+  { left: "P1_END_ASHEN_ESCAPE", right: "none", winner: "P1_END_ASHEN_ESCAPE", reason: "priority 55 is the lowest: ashen is reached when only its own conditions (route.strain>=7 AND ch05_kim_ara_alive false) hold, or as the no-match fallback" },
+];
 const VARIANTS = {
   g: { matrix: MATRIX_G, approval: "APR-DGB-P1-DEC-003", status: "decision-g-frozen", ranges: { P1_END_MIRROR_WITNESS: [400, 560], P1_END_SIGNAL_KEEPERS: [550, 750], P1_END_SMUGGLER_TIDE: [800, 1100], P1_END_CONTROLLED_PASSAGE: [800, 1100], P1_END_ASHEN_ESCAPE: [6700, 7300] }, backup: String.raw`E:\DonggriPlatform_Asset\backups\DonggrolGameBook\2026-09-06\p1-decisions-semantic-authority`, reason: "ending matrix variant G applied by scripts/ops-part1-ending-matrix-g.mjs (USER-20260906-P1-DECISIONS-001): ashen = strain>=7 AND companion dead; smuggler adds silence; mirror evidence OR; signal drops strain cap. Intended ranges re-declared for G; c12/c04 and runtime closure are resealed after this file." },
   h6: { matrix: MATRIX_H6, approval: "APR-DGB-REM-002", status: "decision-h6-frozen", ranges: { P1_END_MIRROR_WITNESS: [400, 560], P1_END_SIGNAL_KEEPERS: [1100, 1400], P1_END_SMUGGLER_TIDE: [800, 1100], P1_END_CONTROLLED_PASSAGE: [1700, 2100], P1_END_ASHEN_ESCAPE: [5200, 5800] }, backup: String.raw`E:\DonggriPlatform_Asset\backups\DonggrolGameBook\2026-09-06\p1-remainder-semantic-authority`, reason: "ending matrix variant H6 applied by scripts/ops-part1-ending-matrix-g.mjs --variant=h6 (USER-20260906-P1-REMAINDER-001): controlled = lock AND silence (data_first gate dropped); signal = truth AND lock AND companion alive (compassion=rescue dropped). Measured 512-population: ashen 5469 · mirror 469 · signal 1250 · smuggler 938 · controlled 1875 bp. Intended ranges re-declared; c12/c04 and runtime closure are resealed after this file." },
+  h7: { matrix: MATRIX_H7, approval: H7_APPROVAL, status: "decision-h7-frozen", ranges: H7_RANGES, backup: "E:/DonggriPlatform_Asset/backups/DonggrolGameBook/2026-11-18/lane-r213/p1-r213-semantic-authority", reason: "ending matrix variant H7 (USER-20261118-P1-R213-ENDING-PRIORITY-55): ashen escape priority 110 -> 55 in ch05.json, conditions unchanged; smuggler, controlled and ashen ranges re-declared. Measured 512-population: ashen 4531 · mirror 469 · signal 1250 · smuggler 1250 · controlled 2500 bp." },
 } as const;
 const variantArg = (argv.find((arg) => arg.startsWith("--variant="))?.slice("--variant=".length) ?? "g") as keyof typeof VARIANTS;
 if (!VARIANTS[variantArg]) throw new Error(`unknown_variant:${variantArg}`);
@@ -109,13 +127,24 @@ const unsigned = {
   canonicalization: { rules: canonicalRules, rules_sha256: sha256(JSON.stringify(canonicalRules)), axes },
   eligible_terminal_definition: current.eligible_terminal_definition,
   collapse_priority: [...matrixProjection].sort((l, r) => Number(r.priority) - Number(l.priority)).map(({ ending_id, priority }) => ({ ending_id, priority })).concat([{ ending_id: "P1_END_ASHEN_ESCAPE", priority: "fallback" as unknown as number }]),
-  overlap_resolution: [
-    { left: "P1_END_MIRROR_WITNESS", right: "P1_END_SMUGGLER_TIDE", winner: "P1_END_MIRROR_WITNESS", reason: "priority 100 > 70 when truth·rescue·bypass overlap forge (mirror needs truth, smuggler needs silence, so the overlap is empty after G)" },
-    { left: "P1_END_ASHEN_ESCAPE", right: "all", winner: "P1_END_ASHEN_ESCAPE", reason: "priority 110 collapse only when route.strain>=7 AND ch05_kim_ara_alive is false; otherwise ashen is reached solely as the no-match fallback" },
-  ],
+  overlap_resolution: variantArg === "h7" ? OVERLAP_H7 : OVERLAP_H6,
   calibration: { implementation: "engine evaluator (checkConditions) + resolvePart1EndingRule over the nine-axis population", population: total, counts, fallback_count: fallbackCount, shares_basis_points: shares },
   intended_distribution_ranges_basis_points: intendedRanges,
   range_checks: { all_five_nonzero_in_calibration: true, minimum_sum: minimumSum, maximum_sum: maximumSum, covers_10000: true },
+  ...(variantArg === "h7" ? { range_redeclaration: {
+    approval: H7_APPROVAL,
+    declared_on: "2026-11-18",
+    decision: "ashen escape priority 110 -> 55 and intended ranges re-declared as a new variant; the user approved this chat decision in advance of the counter run",
+    previous_variant_status: current.status,
+    previous_authority_sha256: current.authority_sha256,
+    previous_ashen_priority: 110,
+    new_ashen_priority: 55,
+    previous_ranges_basis_points: current.intended_distribution_ranges_basis_points,
+    previous_counts: current.calibration.counts,
+    previous_shares_basis_points: current.calibration.shares_basis_points,
+    changed_ranges: Object.fromEntries(Object.keys(H7_RANGES).filter((id) => JSON.stringify(H7_RANGES[id as keyof typeof H7_RANGES]) !== JSON.stringify(H6_RANGES[id as keyof typeof H6_RANGES])).map((id) => [id, { from: H6_RANGES[id as keyof typeof H6_RANGES], to: H7_RANGES[id as keyof typeof H7_RANGES] }])),
+    reason: "with priority 55 the smuggler tide, controlled passage and ashen escape counts move to [64, 128, 232] of 512; the old ranges no longer contain them.",
+  } } : {}),
   mutation_rule: current.mutation_rule,
   refresh_reason: VARIANT.reason,
   supersedes_authority_sha256: current.authority_sha256,

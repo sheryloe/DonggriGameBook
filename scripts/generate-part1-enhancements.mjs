@@ -336,7 +336,7 @@ const endingMatrix = [
     ending_id: "P1_END_ASHEN_ESCAPE",
     title: "Ashen Escape",
     summary: "생존만 겨우 건졌고, 구조와 증거는 재 속에 흩어졌다. 다음 여정은 소문과 후회 위에서 시작된다.",
-    priority: 110,
+    priority: 55,
     hint: "피로가 과도하게 쌓이거나 김아라를 놓치거나, 증거 수집에 실패하면 다른 노선보다 먼저 이 결말로 떨어진다.",
     conditions: ["route.strain>=7|!flag:ch05_kim_ara_alive|!flag:part1_evidence_bundle_complete"]
   }
