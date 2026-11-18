@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
-import { chapterLabel, withObjectParticle } from "../utils/koreanLabels";
+import { chapterLabel, withObjectParticle, withTopicParticle } from "../utils/koreanLabels";
 import { getPlayerSettings } from "../utils/playerSettings";
 import { playBattleAction, playBossReveal, playCombatJudgement, playFrameCue, playPressureRise, playSignalBurst, playResultReveal } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
@@ -327,12 +327,15 @@ function useFirstVisitsNote(key: string, times: number): boolean {
   return show;
 }
 
-// r211 (B1): 「같은 카드로 계속」 pins the card the player just chose. Whenever that card is on offer the screen taps it (the same handlePattern a tap runs); when it is not on offer the player picks as before. The card draw, the odds, the rewards and the order of the dice are untouched.
-// It switches itself off at one of these.
-const AUTO_REPEAT_STOP_VITALS = 50;
-const AUTO_REPEAT_MIN_STAMINA = 30;
-const AUTO_REPEAT_MAX_ROUNDS = 20;
-const AUTO_REPEAT_DELAY_MS = 1300;
+// r212: 「이 교전 자동 진행」 plays the rest of one encounter. Every round it takes the card with the best success chance in the hand now (ties: the smaller price of a failure)
+// and presses it through the same handlePattern a tap runs, so the card draw, the odds, the rewards and the order of the dice are exactly what pressing those cards by hand gives.
+// It hands the screen back to the player at one of these. (It replaces r211's 「같은 카드로 계속」, which only swapped one press for one press.)
+const AUTO_RUN_STOP_VITALS = 80; // the line the map's recovery warning uses (부상 80% or more)
+const AUTO_RUN_FATAL_CHANCE = 0.05; // the card line already names a fatal roll from 5%
+const AUTO_RUN_MAX_ROUNDS = 30;
+const AUTO_RUN_DELAY_MS = 1100;
+const AUTO_RUN_FAST_DELAY_MS = 60;
+const AUTO_RUN_LOG_LINES = 4;
 
 export const BattleScreen: React.FC = () => {
   const battleState = useGameStore((state) => state.battleState);
@@ -346,14 +349,15 @@ const BattleEncounter: React.FC = () => {
   const [recoveryUsed, setRecoveryUsed] = useState(false);
   const [isObserved, setIsObserved] = useState(false);
   const [patternRoll, setPatternRoll] = useState(0);
-  // r211 (B1): the last card the player chose (the one 「같은 카드로 계속」 repeats), whether the repeat is running, and the line that says why it stopped.
-  const [repeatCardId, setRepeatCardId] = useState<string | null>(null);
-  const [pinnedCardId, setPinnedCardId] = useState<string | null>(null);
-  const [autoRepeat, setAutoRepeat] = useState(false);
+  // r212: 「이 교전 자동 진행」: whether it is running, the short record of what it chose and how each round went, the line that says why it stopped, and 「건너뛰기」 (no wait between rounds).
+  const [autoRun, setAutoRun] = useState(false);
   const [autoNote, setAutoNote] = useState<string | null>(null);
-  const autoRepeatRef = useRef(false);
+  const [autoLog, setAutoLog] = useState<string[]>([]);
+  const autoRunRef = useRef(false);
+  const autoFastRef = useRef(false);
   const autoRoundsRef = useRef(0);
-  const lastRoundRef = useRef<{ cardId: string; outcome: "success" | "partial" | "failure"; consumed: boolean } | null>(null);
+  const autoStepLockRef = useRef(false);
+  const roundsPlayedRef = useRef(0);
   const [lastOdds, setLastOdds] = useState<string | null>(null);
   const [stamp, setStamp] = useState<{ outcome: "success" | "partial" | "failure"; text: string; key: number } | null>(null);
   const [shake, setShake] = useState(false);
@@ -610,10 +614,11 @@ const BattleEncounter: React.FC = () => {
 
   // Gamer review 98/34: the action cards already carry [01]..[0N]; on a keyboard those number keys play them and 0 catches a breath.
   const keyActionsRef = useRef<{ pattern: (index: number) => void; recover: () => void; auto: () => void } | null>(null);
-  // r211 (B1): after each re-draw the repeat waits long enough to read the result stamp, then takes its next step.
+  // r212: after each re-draw the auto run waits long enough to read the result stamp (or not at all after 「건너뛰기」), then takes its next step.
   useEffect(() => {
-    if (!autoRepeatRef.current) return undefined;
-    const timer = scheduleEncounterTimer(() => keyActionsRef.current?.auto(), AUTO_REPEAT_DELAY_MS);
+    autoStepLockRef.current = false;
+    if (!autoRunRef.current) return undefined;
+    const timer = scheduleEncounterTimer(() => keyActionsRef.current?.auto(), autoFastRef.current ? AUTO_RUN_FAST_DELAY_MS : AUTO_RUN_DELAY_MS);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [patternRoll]);
@@ -715,15 +720,18 @@ const BattleEncounter: React.FC = () => {
     if (resolution.exhausted) addBattleLog(EXHAUSTION_NOTE);
   };
 
-  const stopAutoRepeat = (note: string | null) => {
-    autoRepeatRef.current = false;
-    setAutoRepeat(false);
-    setPinnedCardId(null);
+  const stopAutoRun = (note: string | null) => {
+    autoRunRef.current = false;
+    autoFastRef.current = false;
+    autoStepLockRef.current = false;
+    setAutoRun(false);
     setAutoNote(note);
   };
 
-  const handlePattern = (pattern: EncounterPattern) => {
+  const handlePattern = (pattern: EncounterPattern, fromAuto = false) => {
     if (!isCurrentEncounter() || completionRef.current || isProcessing || threatPressure <= 0 || !canAffordEncounterPattern(pattern, stamina)) return;
+    // A card the player presses while the run is going takes the screen back.
+    if (!fromAuto && autoRunRef.current) stopAutoRun("직접 골라서 자동 진행을 껐습니다");
     const startedAt = performance.now();
     if (isBoss && !bossCardSeen) setBossCardSeen(true);
     setIsProcessing(true);
@@ -739,10 +747,7 @@ const BattleEncounter: React.FC = () => {
       outcome: resolution.outcome,
     });
     tallyRef.current[resolution.outcome] += 1;
-    // Reading a rhythm is a one-time gain (「관찰 이점은 한 번뿐」), so a repeat never offers it.
-    const repeatable = !pattern.tags.includes("observe") && !pattern.observedAfterUse;
-    lastRoundRef.current = { cardId: pattern.id, outcome: resolution.outcome, consumed: Boolean(resolution.consumeSacrifice || resolution.consumeAmmo || resolution.consumeMedical) };
-    setRepeatCardId(repeatable ? pattern.id : null);
+    roundsPlayedRef.current += 1;
     const repeatObserve = isObserved && pattern.observedAfterUse && resolution.outcome !== "failure";
     const outcomeLog = repeatObserve
       ? `${resolution.outcome === "success" ? "[관찰]" : "[부분 성공]"} 이미 읽은 박자를 다시 확인했다 — 관찰 이점은 한 번뿐이라 더 오르지 않는다.`
@@ -759,7 +764,13 @@ const BattleEncounter: React.FC = () => {
     // Gamer review D1: a 1.2s stamp says what just happened before the numbers move.
     const stampDeltas = Object.entries(resolution.statDeltas).filter(([key, value]) => value && key !== "stamina").map(([key, value]) => `${({ injury: "부상", infection: "감염", contamination: "오염", noise: "소음", mental: "판단력" } as Record<string, string>)[key] ?? key} ${Number(value) > 0 ? "+" : ""}${value}`).slice(0, 3).join(" · ");
     const reliefStamp = pressureAtCap ? "압박 최대 유지" : reliefPct < 0 ? `압박 +${-reliefPct}%` : reliefPct > 0 ? `거리 -${reliefPct}%` : "거리 그대로";
-    setStamp({ outcome: resolution.outcome, text: `${resolution.outcome === "success" ? "성공" : resolution.outcome === "partial" ? "부분 성공" : "실패"} · ${reliefStamp}${stampDeltas ? ` · ${stampDeltas}` : ""}`, key: Date.now() });
+    const stampText = `${resolution.outcome === "success" ? "성공" : resolution.outcome === "partial" ? "부분 성공" : "실패"} · ${reliefStamp}${stampDeltas ? ` · ${stampDeltas}` : ""}`;
+    setStamp({ outcome: resolution.outcome, text: stampText, key: Date.now() });
+    // r212: the auto run keeps one short line per round (round, the card, its chance, the result) so the encounter can be read afterwards.
+    if (fromAuto) {
+      const logLine = `${autoRoundsRef.current}. ${pattern.label} ${chancePercent(resolution.chance)}% → ${stampText}`;
+      setAutoLog((lines) => [...lines, logLine].slice(-AUTO_RUN_LOG_LINES));
+    }
     scheduleEncounterTimer(() => setStamp(null), 1200);
     // Gamer review 76: each judgement tier has its own short cue (rising / flat / falling); a clean success also keeps
     // the signal burst, and partial/failure add the impact cue when the encounter goes on.
@@ -806,42 +817,71 @@ const BattleEncounter: React.FC = () => {
     addBattleLog(`[한정 회복] 숨을 한 번 고르고 ${withObjectParticle(`기력 ${recoveryGain}`)} 회복했다. ${recoveryPressurePercent > 0 ? `멈춘 사이 접근 압박이 ${recoveryPressurePercent}% 늘었다.` : "압박은 이미 최대라 더 늘지 않았다."}`);
     addPopup(`기력 +${recoveryGain}`, "distance");
   };
-  // r211 (B1): one step of 「같은 카드로 계속」. It presses the same card again only while that card is on offer and nothing says the player should look at the screen.
-  const repeatCardOffered = repeatCardId ? offeredPatterns.find((pattern) => pattern.id === repeatCardId) ?? null : null;
-  const pinnedCardOffered = pinnedCardId ? offeredPatterns.find((pattern) => pattern.id === pinnedCardId) ?? null : null;
-  const repeatBlockedBy = (): string | null => {
-    if (injuryPercent >= AUTO_REPEAT_STOP_VITALS) return `부상 ${Math.ceil(injuryPercent)}%`;
-    if (infectionPercent >= AUTO_REPEAT_STOP_VITALS) return `감염 위험 ${Math.ceil(infectionPercent)}%`;
-    if (stamina < AUTO_REPEAT_MIN_STAMINA) return `기력 ${Math.floor(stamina)}`;
+  // r212: the card the auto run presses now. Spent supplies (ammo, medical item, bait) are never spent without the player: cards that would use one are left out, and the run stops when only those are left.
+  const chooseAutoCard = (): { pattern: EncounterPattern; chance: number; skippedSupply: boolean } | { stop: string } => {
+    const affordable = offeredPatterns.filter((pattern) => canAffordEncounterPattern(pattern, stamina) && !(isObserved && pattern.tags.includes("observe")));
+    if (affordable.length === 0) return { stop: "고를 수 있는 카드가 없습니다(기력)" };
+    const rated = affordable.map((pattern, order) => {
+      const preview = offeredPreviews.get(pattern.id) ?? previewEncounterPattern(pattern, resolutionContext);
+      const forced = resolveEncounterPattern(pattern, resolutionContext, { outcome: 0, relief: 0, fatal: 1 }, "success");
+      const failure = preview.failure.exposureStatDeltas;
+      // The price of a failure: the fatal chance in points plus what the failure adds to injury, infection and noise.
+      const failureCost = preview.failure.fatalChance * 100 + Math.max(0, failure.injury ?? 0) + Math.max(0, failure.infection ?? 0) + Math.max(0, failure.noise ?? 0);
+      return { pattern, order, chance: chancePercent(preview.chance), failureCost, fatal: preview.failure.fatalChance, spends: forced.consumeAmmo || forced.consumeMedical || forced.consumeSacrifice };
+    });
+    const free = rated.filter((entry) => !entry.spends);
+    if (free.length === 0) return { stop: "남은 카드가 모두 물자(탄약·의료품·미끼)를 씁니다" };
+    free.sort((left, right) => right.chance - left.chance || left.failureCost - right.failureCost || left.order - right.order);
+    const best = free[0];
+    if (best.fatal >= AUTO_RUN_FATAL_CHANCE) return { stop: `${withTopicParticle(`「${best.pattern.label}」`)} 실패하면 ${isHumanThreat ? "치명상" : "감염 위기"} ${fatalPercent(best.fatal)}%` };
+    return { pattern: best.pattern, chance: best.chance, skippedSupply: rated.some((entry) => entry.spends && entry.chance > best.chance) };
+  };
+  const autoBlockedBy = (): string | null => {
+    if (injuryPercent >= AUTO_RUN_STOP_VITALS) return `부상 ${Math.ceil(injuryPercent)}%`;
+    if (infectionPercent >= AUTO_RUN_STOP_VITALS) return `감염 위험 ${Math.ceil(infectionPercent)}%`;
+    if (isExhausted(stamina)) return "기력 0";
+    if (autoRoundsRef.current >= AUTO_RUN_MAX_ROUNDS) return `${AUTO_RUN_MAX_ROUNDS}라운드를 넘김`;
     return null;
   };
-  const autoRepeatStep = () => {
-    if (!autoRepeatRef.current) return;
-    if (!isCurrentEncounter() || completionRef.current || threatPressure <= 0) { stopAutoRepeat(null); return; }
-    const reason = lastRoundRef.current?.consumed ? "물자를 씀"
-      : repeatBlockedBy()
-        ?? (autoRoundsRef.current >= AUTO_REPEAT_MAX_ROUNDS ? `${AUTO_REPEAT_MAX_ROUNDS}번 골랐음` : null);
-    if (reason) { stopAutoRepeat(`자동 선택 멈춤 · ${reason}`); return; }
-    if (!pinnedCardOffered) { setAutoNote("같은 카드가 나오지 않음 · 이번엔 직접 고른다"); return; }
-    if (!canAffordEncounterPattern(pinnedCardOffered, stamina)) { stopAutoRepeat("자동 선택 멈춤 · 기력이 모자람"); return; }
-    setAutoNote(null);
-    autoRoundsRef.current += 1;
-    handlePattern(pinnedCardOffered);
+  // A boss encounter keeps its first round for the player (the card that names the rule has been read, the first answer is theirs).
+  const autoStartBlockedBy = (): string | null => {
+    if (isProcessing || settlement || completionRef.current || threatPressure <= 0) return "지금은 시작할 수 없습니다";
+    if (isBoss && (!bossCardSeen || roundsPlayedRef.current === 0)) return "보스전은 첫 라운드를 직접 고릅니다";
+    return autoBlockedBy();
   };
-  const toggleRepeat = () => {
-    if (autoRepeat) { stopAutoRepeat(null); return; }
-    if (!repeatCardOffered || isProcessing || repeatBlockedBy()) return;
-    autoRepeatRef.current = true;
-    autoRoundsRef.current = 1;
-    setAutoRepeat(true);
-    setPinnedCardId(repeatCardOffered.id);
+  const autoRunStep = () => {
+    if (!autoRunRef.current || autoStepLockRef.current) return; // one press per hand: a 「건너뛰기」 and the wait timer can both ask for the same step
+    if (!isCurrentEncounter() || completionRef.current || threatPressure <= 0) { stopAutoRun(null); return; }
+    if (isProcessing) { scheduleEncounterTimer(() => keyActionsRef.current?.auto(), 200); return; }
+    const blocked = autoBlockedBy();
+    if (blocked) { stopAutoRun(`자동 진행 멈춤 · ${blocked} — 여기서부터 직접 고르세요`); return; }
+    const choice = chooseAutoCard();
+    if ("stop" in choice) { stopAutoRun(`자동 진행 멈춤 · ${choice.stop} — 직접 고르세요`); return; }
+    autoRoundsRef.current += 1;
+    setAutoNote(choice.skippedSupply ? "성공률이 더 높은 물자 카드는 건너뜀" : null);
+    autoStepLockRef.current = true;
+    handlePattern(choice.pattern, true);
+  };
+  const toggleAutoRun = () => {
+    if (autoRun) { stopAutoRun("자동 진행을 멈췄습니다"); return; }
+    if (autoStartBlockedBy()) return;
+    autoRunRef.current = true;
+    autoFastRef.current = false;
+    autoRoundsRef.current = 0;
+    setAutoRun(true);
+    setAutoLog([]);
     setAutoNote(null);
-    handlePattern(repeatCardOffered);
+    autoRunStep();
+  };
+  const skipAutoWaits = () => {
+    if (!autoRunRef.current) return;
+    autoFastRef.current = true;
+    keyActionsRef.current?.auto();
   };
   keyActionsRef.current = {
     pattern: (index) => { const pattern = offeredPatterns[index]; if (pattern) handlePattern(pattern); },
     recover: handleBoundedRecovery,
-    auto: autoRepeatStep,
+    auto: autoRunStep,
   };
 
   const recoveryUrgent = recoveryGain > 0 && (isExhausted(stamina) || stamina < minPatternCost || stamina < 30);
@@ -981,13 +1021,17 @@ const BattleEncounter: React.FC = () => {
             <p className="panel-label">대응{battleNote ? <span className="encounter-head-note" data-part1-battle-note="true" role="note">「성공하면 이탈」 카드는 한 번에 빠져나간다. 고르면 되돌릴 수 없다.</span> : null}</p>
             {/* UI polish: one toggle folds every card; the label says what it will do, aria-expanded says the state. */}
             <span className="encounter-head-actions">
-              {repeatCardId || autoRepeat ? (
-                <button type="button" className="encounter-detail-toggle encounter-repeat-toggle" data-part1-repeat-card={autoRepeat ? "on" : "off"} aria-pressed={autoRepeat} disabled={!autoRepeat && (!repeatCardOffered || isProcessing || Boolean(repeatBlockedBy()))} aria-label={`${autoRepeat ? "같은 카드 자동 선택 끄기" : "같은 카드로 계속"}${(autoRepeat ? pinnedCardOffered : repeatCardOffered) ? `: ${(autoRepeat ? pinnedCardOffered : repeatCardOffered)!.label}` : ""}`} title="방금 고른 카드를 붙들어 두고, 그 카드가 나올 때마다 대신 고른다. 나오지 않으면 직접 고른다. 부상·감염 위험이 50% 이상이거나, 기력이 30 미만이거나, 물자를 쓰면 꺼진다." onClick={toggleRepeat}>{autoRepeat ? "자동 선택 끄기" : "같은 카드로 계속"}</button>
-              ) : null}
+              <button type="button" className="encounter-detail-toggle encounter-auto-toggle" data-part1-auto-run={autoRun ? "on" : "off"} aria-pressed={autoRun} disabled={!autoRun && Boolean(autoStartBlockedBy())} title={autoRun ? "자동 진행을 멈추고 직접 고른다" : (autoStartBlockedBy() ?? "라운드마다 지금 손패에서 성공률이 가장 높은 카드를 대신 고른다(같으면 실패했을 때 잃는 게 작은 쪽). 부상·감염 위험 80% 이상, 기력 0, 치명 위험 5% 이상이거나 물자를 쓰는 카드만 남으면 멈추고 직접 고르게 한다.")} onClick={toggleAutoRun}>{autoRun ? "자동 진행 멈추기" : "이 교전 자동 진행"}</button>
               <button type="button" className="encounter-detail-toggle" data-part1-encounter-detail={detailMode} aria-expanded={detailMode === "full"} onClick={() => setDetailMode((mode) => (mode === "full" ? "compact" : "full"))}>{detailMode === "full" ? "수치 접기" : "수치 펼치기"}</button>
             </span>
           </div>
-          {autoRepeat || autoNote ? <p className="encounter-repeat-note" role="status" data-part1-repeat-note={autoRepeat ? "running" : "stopped"}>{autoRepeat ? `같은 카드 자동 선택 중${pinnedCardOffered ? ` · ${pinnedCardOffered.label}` : ""}${autoNote ? ` · ${autoNote}` : ""}` : autoNote}</p> : null}
+          {autoRun || autoLog.length > 0 || autoNote ? (
+            <div className="encounter-auto-panel" role="status" aria-live="polite" data-part1-auto-panel={autoRun ? "running" : "stopped"}>
+              {autoLog.length > 0 ? <ol className="encounter-auto-log" data-part1-auto-log="true">{autoLog.map((line, index) => <li key={`${autoRoundsRef.current}-${index}-${line}`}>{line}</li>)}</ol> : null}
+              {autoRun || autoNote ? <p className="encounter-auto-note" data-part1-auto-note={autoRun ? "running" : "stopped"}>{autoRun ? `자동 진행 중${autoNote ? ` · ${autoNote}` : ""}` : autoNote}</p> : null}
+              {autoRun ? <button type="button" className="encounter-detail-toggle encounter-auto-skip" data-part1-auto-skip="true" onClick={skipAutoWaits}>건너뛰기</button> : null}
+            </div>
+          ) : null}
           {isExhausted(stamina) || anyPatternLocked ? (
             <div className="encounter-exhaustion-banner" role="status" data-part1-exhaustion-banner={isExhausted(stamina) ? "exhausted" : "low"}>
               {isExhausted(stamina) ? "탈진 — 성공률 -10%, 실패 시 노출 1.5배. 숨을 고르거나 가장 싼 대응부터." : `기력 ${Math.floor(stamina)} — 일부 대응은 잠긴다. 회복 카드가 남아 있다면 지금이다.`}

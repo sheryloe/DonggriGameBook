@@ -487,6 +487,15 @@ export const ChapterMapScreen: React.FC = () => {
     observer.observe(element);
     return () => observer.disconnect();
   }, [chapter?.chapter_id]);
+  // r212 (item 3): the 「누적 부담 N / 기준」 line reads its threshold from the chapter 5 ending table, which a run loads only when chapter 4 ends. Once any strain has built up the table is fetched here (a failed fetch changes nothing: the line just stays out).
+  const [, setEndingTableReady] = useState(false);
+  const strainBuilt = Number(store.stats["route.strain"] ?? 0) > 0;
+  useEffect(() => {
+    if (!strainBuilt || contentLoader.getChapter("CH05")) return undefined;
+    let cancelled = false;
+    contentLoader.ensureChapter("CH05").then(() => { if (!cancelled) setEndingTableReady(true); }).catch(() => undefined);
+    return () => { cancelled = true; };
+  }, [strainBuilt]);
 
   if (!chapter) {
     return <main className="screen-container screen-center"><p className="muted-copy glitch-text" data-text="지도 자료가 손상되었습니다.">지도 자료가 손상되었습니다.</p></main>;
