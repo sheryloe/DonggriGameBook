@@ -7,7 +7,7 @@ import { chapterLabel } from "../utils/koreanLabels";
 import { playChoiceSelect, stopEmergencyHum } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
 import { isMedicalSupply } from "../utils/itemSemantics";
-import { getSafehouseRestAvailability, SAFEHOUSE_REST_BUDGET_MAX } from "../utils/safehouseRest";
+import { getSafehouseRestAvailability, recoveryWarningText, SAFEHOUSE_REST_BUDGET_MAX } from "../utils/safehouseRest";
 import "../styles/ending-safehouse-polish.css";
 
 // Gamer review 46/37: each rest says what it returns. These mirror restSpec in gameStore.restAtSafehouse — keep them in step.
@@ -79,6 +79,12 @@ export const SafehouseScreen: React.FC = () => {
     medical: getSafehouseRestAvailability("medical", useGameStore.getState(), (itemId) => contentLoader.getItem(itemId)),
     overnight: getSafehouseRestAvailability("overnight", useGameStore.getState(), (itemId) => contentLoader.getItem(itemId)),
   };
+  // r211 (B2): the rests below that can be taken now are the ways to recover; the warning appears from 부상 80% or 기력 0.
+  const recoveryWarning = recoveryWarningText(stats, [
+    availability.short.allowed ? "짧은 휴식" : "",
+    availability.medical.allowed && hasMedical ? "응급 처치" : "",
+    availability.overnight.allowed ? "하룻밤 쉼" : "",
+  ].filter(Boolean));
   // Only when the missing supply is the blocker; a spent rest budget keeps its own reason.
   const medicalMissing = !hasMedical && (availability.medical.allowed || /의료/u.test(availability.medical.reason ?? ""));
   const restRemaining = currentChapterId ? Number(safehouseRestBudgets[currentChapterId] ?? SAFEHOUSE_REST_BUDGET_MAX) : 0;
@@ -151,6 +157,7 @@ export const SafehouseScreen: React.FC = () => {
           </div>
           <div className="status-chip tactical-frame" style={{ background: "rgba(156, 207, 214, 0.12)", border: "none" }}>Day {day} · {timeBlock} · 누적 {elapsedHours}시간</div>
         </header>
+        {recoveryWarning ? <p className="safehouse-recovery-warning" data-safehouse-recovery-warning="true" role="note" style={{ margin: "12px 0 0", color: "var(--primary-color)", fontSize: "0.9rem", lineHeight: 1.6 }}>{recoveryWarning}</p> : null}
         {nearestDeadline ? (
           <p className="safehouse-deadline-hint" data-safehouse-deadline-hint="true" style={{ margin: "12px 0 0", color: "var(--gold-color)", fontSize: "0.9rem", lineHeight: 1.6 }}>
             가장 급한 기한 · {nearestDeadline.deadline.label} {nearestDeadline.hoursLeft}시간 남음 — 짧은 휴식 뒤 {restLeft(2)} · 응급 처치 뒤 {restLeft(3)} · 하룻밤 뒤 {restLeft(10)}

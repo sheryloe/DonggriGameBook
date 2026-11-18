@@ -28,3 +28,15 @@ export function getSafehouseRestAvailability(kind: RestKind, state: Pick<GameSta
   if (kind === "medical" && !state.inventory.some((entry) => entry.quantity > 0 && isMedicalSupply(getItem(entry.item_id)))) return { allowed: false, reason: "사용할 의료 물자 1개가 필요하다.", remaining };
   return { allowed: true, reason: "", remaining };
 }
+
+/** r211 (B2): the line the map and the safehouse keep while the body is near its limit (부상 80% or more, 기력 0). Before this only the death screen said to recover first.
+ *  `means` are the ways to recover that exist right now; with none, the line says so instead of naming one. */
+export function recoveryWarningText(stats: Record<string, unknown>, means: string[]): string | null {
+  const injury = Math.round(Number(stats.injury ?? 0));
+  const stamina = Number(stats.stamina ?? 100);
+  const parts = [injury >= 80 ? `부상 ${injury}%` : null, stamina <= 0 ? "기력 0" : null].filter((part): part is string => part !== null);
+  if (parts.length === 0) return null;
+  return means.length > 0
+    ? `${parts.join(" · ")} — 다음 교전 전에 회복: ${means.join(" · ")}`
+    : `${parts.join(" · ")} — 지금 쓸 수 있는 회복 수단이 없습니다. 다음 교전이 위험합니다.`;
+}

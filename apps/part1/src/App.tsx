@@ -522,7 +522,8 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
       if (detail.status === "error" || detail.status === "offline") {
         setResourceNotices((current) => ({ ...current, [detail.kind]: detail }));
       } else if (detail.kind === "content" && detail.status === "ready") {
-        setResourceNotices((current) => ({ ...current, content: undefined }));
+        // r211 (E9): a success clears only the notice for the same address. A chapter prefetch that succeeded used to wipe the stale-release notice another chapter's file had just raised.
+        setResourceNotices((current) => (current.content && current.content.resourceId !== detail.resourceId ? current : { ...current, content: undefined }));
       }
     };
     const cancelOnPageHide = () => contentLoader.cancelPending("pagehide");
@@ -863,8 +864,8 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
             // r210 (final review N2): the chapter file on the server is newer than this tab's index. Asking again returns the same file, so the only way on is a reload (the record is saved).
             <section key={kind} className="resource-status-banner resource-status-content tactical-frame" data-part1-resource-kind="content" data-part1-resource-status="stale-release" role="alert">
               <span>{getPart1LastSaveFailed()
-                ? "새 판이 올라와 다음 장을 받지 못했습니다. 마지막 저장이 실패했습니다. 새로 열면 그 뒤 진행이 사라질 수 있습니다."
-                : "새 판이 올라와 다음 장을 받지 못했습니다. 새로 열면 저장된 자리에서 이어집니다."}</span>
+                ? "새 버전이 올라와 다음 장을 받지 못했습니다. 마지막 저장이 실패했습니다. 새로 열면 그 뒤 진행이 사라질 수 있습니다."
+                : "새 버전이 올라와 다음 장을 받지 못했습니다. 새로 열면 저장된 자리에서 이어집니다."}</span>
               <div>
                 <button type="button" data-part1-stale-release-reload="true" onClick={() => {
                   if (getPart1LastSaveFailed() && !staleReloadArmed) { setStaleReloadArmed(true); return; }

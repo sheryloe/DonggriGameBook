@@ -142,7 +142,7 @@ export class ErrorBoundary extends Component<Props, State> {
                   onClick={this.wipePart1Records}
                   style={{ marginTop: "12px", width: "100%" }}
                 >
-                  1부 기록 지우고 재시작
+                  기록 지우고 재시작
                 </button>
                 <button
                   className="secondary-action tactical-frame"

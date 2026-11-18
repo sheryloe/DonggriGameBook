@@ -92,6 +92,8 @@ export function isPart1StaleReleaseDetail(detail: { kind: string; message: strin
 }
 
 async function validateDescriptor(text: string, descriptor: ContentDescriptor): Promise<void> {
+  // r211 (E9): a 200 answer that is a web page (a Wi-Fi sign-in page, a fallback index.html) is not a newer release; it fails like any other bad answer and the notice offers a retry.
+  if (/^\s*</u.test(text)) throw new Error(`part1_content_html_response:${descriptor.url}`);
   const bytes = new TextEncoder().encode(text).byteLength;
   if (bytes !== descriptor.bytes) throw new Error(`part1_content_bytes_mismatch:${descriptor.url}:${bytes}:${descriptor.bytes}`);
   const hash = await sha256Text(text);
@@ -283,7 +285,9 @@ class ContentLoader {
       await validateDescriptor(text, descriptor);
     } catch (error) {
       // The mismatch used to be thrown into a caller that swallows it (the next-chapter button did nothing, no notice). Say it, then keep throwing.
-      emitPart1ResourceState({ kind: "content", status: "error", resourceId: descriptor.url, attempt: 0, maxAttempts: 0, message: error instanceof Error ? error.message : String(error) });
+      // The stale-release test reads the raw message (App.tsx); every other failure shows the plain line the network errors show.
+      const raw = error instanceof Error ? error.message : String(error);
+      emitPart1ResourceState({ kind: "content", status: "error", resourceId: descriptor.url, attempt: 0, maxAttempts: 0, message: /^part1_content_(bytes|sha256)_mismatch:/u.test(raw) ? raw : "다음 작전 기록을 불러오지 못했습니다." });
       throw error;
     }
     const chunk = parseJson<Part1ChapterChunk>(text, descriptor.url);

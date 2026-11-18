@@ -100,8 +100,13 @@ export function routeValueLabel(value: unknown): string {
   return ROUTE_VALUE_LABELS[String(value)] ?? "변경됨";
 }
 
+/** r211 (E11): a closing quote or bracket carries no sound; 「거울의 증언」 takes its particle from 언, not from 」. */
+function withoutClosers(text: string): string {
+  return String(text ?? "").trim().replace(/[」』)）\]］】〉》"'”’]+$/u, "").trim();
+}
+
 function lastSyllableHasBatchim(text: string): boolean | null {
-  const trimmed = String(text ?? "").trim();
+  const trimmed = withoutClosers(text);
   if (!trimmed) return null;
   const last = trimmed[trimmed.length - 1];
   const code = last.charCodeAt(0);
@@ -137,7 +142,8 @@ export function withDirectionParticle(noun: string): string {
   const trimmed = String(noun ?? "").trim();
   const batchim = lastSyllableHasBatchim(trimmed);
   if (batchim === null) return trimmed;
-  const code = trimmed.charCodeAt(trimmed.length - 1);
-  const isRieul = (code >= 0xac00 && code <= 0xd7a3 && (code - 0xac00) % 28 === 8) || "178".includes(trimmed[trimmed.length - 1]);
+  const sounded = withoutClosers(trimmed);
+  const code = sounded.charCodeAt(sounded.length - 1);
+  const isRieul = (code >= 0xac00 && code <= 0xd7a3 && (code - 0xac00) % 28 === 8) || "178".includes(sounded[sounded.length - 1]);
   return `${trimmed}${batchim && !isRieul ? "으로" : "로"}`;
 }

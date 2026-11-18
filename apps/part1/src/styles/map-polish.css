@@ -369,3 +369,6 @@
 @media (min-width: 1200px) {
   .map-screen .map-board-heading > .map-help-fold { grid-column: 1 / -1; }
 }
+
+/* r211 (B2): one line under the next-action card while the body is near its limit. */
+.map-recovery-warning { margin: 8px 0 0; padding: 8px 12px; color: var(--primary-color); font-size: 0.86rem; line-height: 1.5; word-break: keep-all; }

@@ -132,8 +132,8 @@ export function closestEndingBriefingLine(matrix: readonly EndingMatrixRule[] | 
   const pendingTail = best.pendingNeeds.length
     ? ` · 이 장에서 정할 조건: ${best.pendingNeeds[0] === "숨은 조건" ? `${best.pending}개` : best.pendingNeeds[0]}`
     : best.pending > 0 ? ` · 이 장에서 ${best.pending}개 결정` : "";
-  // r210 (final review N4): chapter 5's choices also move the truth and control routes, so an ending that asks for one of them can change before the end.
-  const routeTail = (matrix.find((rule) => rule.ending_id === best.id)?.conditions ?? []).some((condition: unknown) => /^route\.(truth|control)=/u.test(String(condition))) ? " · 이 장의 선택으로 진실·통제 경로가 바뀌면 달라짐" : "";
+  // r210 (final review N4): chapter 5's choices also move the truth and control routes, so an ending that asks for one of them can change before the end. r211 (E10): the rescue (compassion) and trade (underworld) routes move there too.
+  const routeTail = (matrix.find((rule) => rule.ending_id === best.id)?.conditions ?? []).some((condition: unknown) => /^route\.(truth|control|compassion|underworld)=/u.test(String(condition))) ? " · 이 장의 선택으로 경로가 바뀌면 달라짐" : "";
   return `지금 기록이 가장 가까운 결말: ${name} · 조건 ${best.met}/${best.total + best.pending}${best.needs.length ? ` · 모자란 조건: ${best.needs[0]}` : pendingTail}${routeTail}`;
 }
 

@@ -23,6 +23,7 @@ import { activeMinutes, formatMinutes, markRunStarted, runMinutes } from "../uti
 import { EndingCodaPanel } from "../components/EndingCodaPanel";
 import { findReachableMapPath } from "../utils/chapterMapLayout";
 import { getQuestStates } from "../utils/questState";
+import { requiredObjectivesFillableFrom } from "../utils/deadlineEventPolicy";
 import { getCarryLedgerEntries, getRelationshipEntries } from "../utils/relationshipLedger";
 import "../styles/result-polish.css";
 import "../styles/ending-safehouse-polish.css";
@@ -190,9 +191,12 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const title = ending?.title ?? chapter.title;
   // "지도에서 보완" is only offered when something on the map can still be opened; otherwise the
   // button would drop the player onto a map with zero open routes and no way back.
-  const canComplementOnMap = chapter.events.some((event) => !completedEvents.includes(event.event_id)
+  const canOpenSomethingOnMap = chapter.events.some((event) => !completedEvents.includes(event.event_id)
     && Boolean(event.node_id) && event.node_id !== store.currentNodeId && eventRunner.canOpenEvent(event.event_id)
     && findReachableMapPath(chapter.nodes, store.currentNodeId, event.node_id!, (requires) => checkConditions(requires ?? [], store)).length > 0);
+  // r211 (E2): something being open is not enough. When the scene that would finish a missing required goal is shut (its deadline ran out) or no road reaches it, the map has nothing to complement, and the button used to lead there anyway.
+  const requiredStillFillable = !hasIncompleteRequired || requiredObjectivesFillableFrom(chapter, store.currentNodeId, store) > 0;
+  const canComplementOnMap = canOpenSomethingOnMap && requiredStillFillable;
   const readinessTitle = hasIncompleteRequired ? "불완전 회수" : "목표 회수 완료";
   const readinessCopy = isLastChapter
     ? hasIncompleteRequired
@@ -201,7 +205,9 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
     : hasIncompleteRequired
       ? canComplementOnMap
         ? "필수 목표가 남아 있습니다. 지도에서 보완하거나, 손실을 기록한 채 다음 구역으로 넘어갈 수 있습니다."
-        : "필수 목표가 남아 있지만 이 구역에서 더 열 수 있는 사건은 없습니다. 손실을 기록한 채 다음 구역으로 넘어갑니다."
+        : canOpenSomethingOnMap
+          ? "필수 목표가 남아 있지만 이 구역에서 더 채울 수 없습니다. 손실을 기록한 채 다음 구역으로 넘어갑니다."
+          : "필수 목표가 남아 있지만 이 구역에서 더 열 수 있는 사건은 없습니다. 손실을 기록한 채 다음 구역으로 넘어갑니다."
       // Beta playtest (2026-10-21): 「놓침 3건」 and 「기록 손실이 없습니다」 shared a screen and read as a contradiction;
       // the missed quests are optional work, the sentence is about the required goals. Say both.
       : missedQuests.length > 0
@@ -742,7 +748,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           {phase >= 2 ? (
             <details className="result-record-fold" data-result-fold="quests">
               <summary>
-                <span className="result-record-fold__title">의뢰 기록 전체</span>
+                <span className="result-record-fold__title">{isLastChapter ? "제5장 의뢰 기록" : "의뢰 기록 전체"}</span>
                 <span className="result-record-fold__meta">완료 {questCount("completed")} · 진행 {questCount("active")} · 놓침 {questCount("missed")} · 실패 {questCount("failed")}</span>
               </summary>
               <QuestJournal variant="result" />

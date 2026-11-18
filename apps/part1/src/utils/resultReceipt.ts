@@ -1,4 +1,4 @@
-import { chapterLabel, routeValueLabel, withObjectParticle, withSubjectParticle } from "./koreanLabels";
+import { chapterLabel, routeValueLabel, withAndParticle, withObjectParticle, withSubjectParticle } from "./koreanLabels";
 
 export type Part1ResultReceiptRow = {
   stage: "hook" | "decision" | "payoff";
@@ -142,7 +142,17 @@ const OBJECTIVE_SHORT_NAMES: Record<string, string> = {
   obj_ch03_01: "상층 라운지의 축전기 주인 결정",
   obj_ch03_02: "송신정원의 중계 렌즈",
   obj_ch03_03: "두 대피소 중 인정할 규칙 결정",
+  obj_ch04_01: "판교 물류 진입선 통과",
+  obj_ch04_02: "판교 진입권 확보",
+  obj_ch04_03: "판교행 길 결정",
 };
+
+/** 「A입니다」 / 「A와 B입니다」 / 「A와 B, 그리고 C입니다」: a list of nouns joined by commas alone read as one long noun. */
+function missedGoalList(names: string[]): string {
+  if (names.length < 2) return names[0] ?? "";
+  const [first, second, ...rest] = names;
+  return `${withAndParticle(first)} ${second}${rest.map((name) => `, 그리고 ${name}`).join("")}`;
+}
 
 /** The line that stands where a chapter's branch flags are all empty: how many required goals the chapter closed and which it left. Null when nothing names a miss. */
 function requiredObjectiveLine(chapterId: string, required: { id: string; done: boolean }[] | undefined): string | null {
@@ -151,7 +161,7 @@ function requiredObjectiveLine(chapterId: string, required: { id: string; done: 
   const missed = required.filter((entry) => !entry.done).map((entry) => OBJECTIVE_SHORT_NAMES[entry.id]).filter(Boolean);
   if (done === required.length) return chapterId === "CH01" ? `필수 목표 ${required.length}개를 모두 채우고 수몰시장으로 갑니다.` : `필수 목표 ${required.length}개를 모두 채웠습니다.`;
   if (missed.length === 0) return null;
-  return `필수 목표는 ${done}/${required.length}만 채우고 나왔습니다. 놓친 것은 ${missed.join(", ")}입니다.`;
+  return `필수 목표는 ${done}/${required.length}만 채우고 나왔습니다. 놓친 것은 ${missedGoalList(missed)}입니다.`;
 }
 
 function carryoverBase(input: ReceiptInput): string {
@@ -188,7 +198,10 @@ function carryoverBase(input: ReceiptInput): string {
 function carryover(input: ReceiptInput): string {
   const callback = bossCallback(input);
   const base = carryoverBase(input);
-  return callback ? `${callback} ${base}` : base;
+  // r211 (E5): chapters 2 and 4 always end on their own sentence (market trust, medicine and line priority), so a missing required goal was named only in the panel below. The same 「놓친 것은 …」 line follows it.
+  const missLine = input.chapterId === "CH02" || input.chapterId === "CH04" ? requiredObjectiveLine(input.chapterId, input.requiredObjectives) : null;
+  const tail = missLine && missLine.startsWith("필수 목표는 ") ? ` ${missLine}` : "";
+  return `${callback ? `${callback} ` : ""}${base}${tail}`;
 }
 
 /** 받침 유무로 을/를을 고른다 (마지막 글자가 한글 음절이 아니면 "를"). */

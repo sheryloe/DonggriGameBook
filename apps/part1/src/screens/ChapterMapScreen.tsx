@@ -2,18 +2,21 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { resolvePart1RuntimeAssetUrl } from "@donggrol/app-runtime/part1-assets";
 import { useGameStore } from "../store/gameStore";
-import type { Chapter, Effect, GameState, MapNode } from "../types/game";
+import type { MapNode } from "../types/game";
 import { contentLoader } from "../loaders/contentLoader";
 import { chapterLabel } from "../utils/koreanLabels";
 import { eventRunner } from "../engine/eventRunner";
 import { playChoiceSelect, playMapLocked, playMapTravel, unlockAudio } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
 import { applyFrameTone, runFrameCue, SIGNAL_CUT_MS } from "../utils/frameFx";
-import { describeDeadline, getActiveDeadlines, isRestEligibleNode, PART1_DEADLINES } from "../utils/survival";
+import { describeDeadline, getActiveDeadlines, getItemUseEffect, isRestEligibleNode, PART1_DEADLINES } from "../utils/survival";
+import { recoveryWarningText } from "../utils/safehouseRest";
+import { itemUseHelpsNow } from "../utils/itemUseAvailability";
 import { markInteraction } from "../utils/telemetry";
 import { checkConditions, describeConditions } from "../engine/conditions";
 import { fastestMapRouteHours, findReachableMapPath, layoutChapterMap } from "../utils/chapterMapLayout";
 import { isItemEligibleForChapter } from "../utils/itemSemantics";
+import { requiredObjectiveEventIdsAt, requiredObjectivesClosedByMove } from "../utils/deadlineEventPolicy";
 import "../styles/map-polish.css";
 
 // UI polish 2026-10-03 (gamer review 41/49): from this canvas width up, the map is laid out in two dimensions on the
@@ -167,82 +170,6 @@ function compactLockReason(reason: string, lockedTitles: readonly string[]): str
 /** 「필요: 손전등 1개 필요」 said 필요 twice. */
 function needText(reason: string): string {
   return reason.replace(/ 필요$/u, "").replace(/ 필요( 또는 |, )/gu, "$1");
-}
-
-/** r207 (closeout C2): how many unfinished required objectives can no longer be finished once the player stands on `fromNodeId`.
- *  An objective is counted only when that is certain. Everything still obtainable from there is gathered as a best case: every scene on a place that can still be walked to, every choice
- *  of it, every scene those chain into on such a place (a chained boss/extraction/priority>=70 scene still has to pass its own conditions, as in the engine). A condition this cannot decide (a stat, a negation, a flag or item that no scene of the chapter hands out) counts as met.
- *  Roads are re-opened with what the best case holds, and each objective's own `complete_when` is asked of the engine's checkConditions against it. */
-function requiredObjectivesClosedFrom(chapter: Chapter, fromNodeId: string, state: Pick<GameState, "stats" | "flags" | "inventory" | "completedEvents">): number {
-  const unfinished = chapter.objectives.filter((objective) => objective.required && !(objective.complete_when ?? []).some((condition) => (
-    condition.startsWith("event:") ? state.completedEvents.includes(condition.replace(/^event:/u, "")) : checkConditions([condition], state)
-  )));
-  if (unfinished.length === 0) return 0;
-  const handsOut = (effect: Effect) => (effect.op === "set_flag" && effect.value !== false) || effect.op === "grant_item";
-  // The four effect lists a scene carries besides its choices (a fight's result effects included: CH01's boss gate flag is a victory effect).
-  const sceneEffects = (event: Chapter["events"][number]) => [...(event.on_enter_effects ?? []), ...(event.on_complete_effects ?? []), ...(event.combat?.victory_effects ?? []), ...(event.combat?.defeat_effects ?? [])];
-  const produced = new Set<string>();
-  for (const event of chapter.events) {
-    for (const effect of [...sceneEffects(event), ...(event.choices ?? []).flatMap((choice) => choice.effects ?? [])]) {
-      if (handsOut(effect)) produced.add(String(effect.target));
-    }
-  }
-  const decidable = (condition: string) => String(condition).split("|").every((part) => {
-    const token = part.trim().replace(/\s*>=\s*\d+$/u, "");
-    return /^(flag|item):[A-Za-z0-9_.-]+$/u.test(token) && produced.has(token);
-  });
-  const best = { stats: state.stats, flags: { ...state.flags }, inventory: state.inventory.map((item) => ({ ...item })) };
-  const met = (conditions: string[] | undefined) => checkConditions((conditions ?? []).filter(decidable), best);
-  const nodeById = new Map(chapter.nodes.map((node) => [node.node_id, node]));
-  const possible = new Set<string>();
-  const chained = new Set<string>();
-  let grew = true;
-  const take = (effects: Effect[] | undefined) => {
-    for (const effect of effects ?? []) {
-      if (!handsOut(effect)) continue;
-      const key = String(effect.target).replace(/^(flag|item):/u, "");
-      if (effect.op === "set_flag") {
-        if (best.flags[key] !== true) { best.flags[key] = true; grew = true; }
-      } else if (!best.inventory.some((item) => item.item_id === key && item.quantity >= 99)) {
-        const held = best.inventory.find((item) => item.item_id === key);
-        if (held) held.quantity = 99; else best.inventory.push({ ...(state.inventory[0] ?? {}), item_id: key, quantity: 99 } as GameState["inventory"][number]);
-        grew = true;
-      }
-    }
-  };
-  // Same test as eventRunner's isKeyEvent: a scene chained into opens past its own conditions unless it is a key scene (guardKeyEvent keeps those shut).
-  const isKey = (event: Chapter["events"][number]) => ["boss", "extraction"].includes(String(event.event_type ?? "").toLowerCase()) || Number(event.priority ?? 0) >= 70;
-  const chain = (eventId: string | null | undefined) => { if (eventId && !chained.has(eventId)) { chained.add(eventId); grew = true; } };
-  for (let pass = 0; grew && pass < chapter.events.length + chapter.nodes.length + 2; pass += 1) {
-    grew = false;
-    const reach = new Set<string>([fromNodeId]);
-    const queue = [fromNodeId];
-    for (let index = 0; index < queue.length; index += 1) {
-      for (const connection of nodeById.get(queue[index])?.connections ?? []) {
-        if (reach.has(connection.to) || !nodeById.has(connection.to) || !met(connection.requires)) continue;
-        reach.add(connection.to);
-        queue.push(connection.to);
-      }
-    }
-    for (const event of chapter.events) {
-      const here = !event.node_id || reach.has(event.node_id);
-      if (!here || !(chained.has(event.event_id) ? !isKey(event) || met(event.conditions) : Boolean(event.node_id) && met(event.conditions))) continue;
-      if (!possible.has(event.event_id)) { possible.add(event.event_id); grew = true; }
-      take(sceneEffects(event));
-      chain(event.next_event_id);
-      chain(event.fail_event_id);
-      chain(event.combat?.fail_event_id);
-      chain(event.combat?.setback_event_id);
-      for (const choice of event.choices ?? []) {
-        if (!met(choice.conditions)) continue;
-        take(choice.effects);
-        chain(choice.next_event_id);
-      }
-    }
-  }
-  return unfinished.filter((objective) => !(objective.complete_when ?? []).some((condition) => (
-    condition.startsWith("event:") ? possible.has(condition.replace(/^event:/u, "")) : !decidable(condition) || checkConditions([condition], best)
-  ))).length;
 }
 
 const CH_BG: Record<string, string> = {
@@ -695,14 +622,37 @@ export const ChapterMapScreen: React.FC = () => {
     || atExit
     || (currentNode.event_ids ?? []).some((eventId) => eventRunner.canOpenEvent(eventId))
   ));
-  const nextActionTitle = travelTarget
+  // r211 (E1): a place that still holds a required-goal scene says so before the move target does. The game's own pointer used to lead past it (chapter 5: research isolation → 하부 비상벙커 without 김아라).
+  const requiredHere = !targetIsHere && requiredObjectiveEventIdsAt(chapter, currentNodeId, store, (eventId) => eventRunner.canOpenEvent(eventId)).length > 0;
+  // r211 (B2): 부상 80% or more / 기력 0 says how to recover before the next fight, with the ways that exist now (a safehouse in this chapter, a medical item that would change a number).
+  const safehouseNode = chapter.nodes.find((entry) => isRestEligibleNode(chapter.chapter_id, entry)) ?? null;
+  const healItemInBag = store.inventory.some((item) => {
+    const effect = getItemUseEffect(contentLoader.getItem(item.item_id));
+    return item.quantity > 0 && Boolean(effect) && itemUseHelpsNow(store.stats, effect!, true);
+  });
+  const recoveryWarning = recoveryWarningText(store.stats, [
+    safehouseNode ? `${safehouseNode.node_id === currentNodeId ? "이곳" : safehouseNode.name}의 휴식·응급 처치` : "",
+    healItemInBag ? "보관함의 의료품" : "",
+  ].filter(Boolean));
+  // r211 (B3): 누적 부담 near or past the value an ending asks for. The threshold is read from the chapter 5 ending table (no ending name: unseen titles stay hidden), and the ending conditions themselves are untouched.
+  const strainThreshold = (() => {
+    const values = (contentLoader.getChapter("CH05")?.ending_matrix ?? []).flatMap((rule) => (rule.conditions ?? []).map((condition: unknown) => /^route\.strain>=(\d+)$/u.exec(String(condition))?.[1]).filter((value): value is string => Boolean(value)).map(Number));
+    return values.length > 0 ? Math.min(...values) : null;
+  })();
+  const strainNow = Math.round(Number(store.stats["route.strain"] ?? 0));
+  const strainLine = strainThreshold !== null && strainNow >= strainThreshold - 3
+    ? `누적 부담 ${strainNow} / ${strainThreshold}${strainNow >= strainThreshold ? " · 이 값을 요구하는 결말의 조건 하나가 채워진 상태" : ` · 기준까지 ${strainThreshold - strainNow} · 이 값을 요구하는 결말이 있음`}`
+    : null;
+  const nextActionTitle = requiredHere ? "이곳에 필수 사건이 남음 · 「이곳 사건 열기」"
+    : travelTarget
     ? suggestedNode ? `다음 이동 · ${suggestedNode.name}` : targetIsHere ? `도착 · ${travelTarget.name}` : "목표 경로를 확인하세요"
     : openableHere ? "이곳에 남은 사건 · 「이곳 사건 열기」"
     : exitHeld && reachableIds.size === 0 ? "탈출 보류 · 손실을 안고 탈출할지 정하세요"
     : exitHeld ? "탈출 보류 · 돌아가 조건을 채우거나 손실을 안고 탈출"
     : atExit ? "탈출 준비 완료 · 「이곳 사건 열기」로 탈출"
     : suggestedNode ? `${suggestedNode.name} 이동 가능` : "밝은 구역을 선택";
-  const nextActionDetail = travelTarget && !suggestedNode ? targetRouteHint
+  const nextActionDetail = requiredHere ? (travelTarget ? `이동 목표 · ${travelTarget.name} · 이곳 사건은 이동하기 전에 열 수 있음` : "필수 목표를 채우는 사건이 이곳에 있음")
+    : travelTarget && !suggestedNode ? targetRouteHint
     : exitHeld && !openableHere && !travelTarget
       ? `남은 핵심 사건 · ${lockedKeyReasons.map((entry) => `${entry.title} — ${entry.readable}`).join(" · ")}${reachableIds.size === 0 ? " · 이곳에서 이어지는 길이 없습니다" : ""}`
     : suggestedRisk ?? (reachableIds.size === 0 ? "이곳에서 이어지는 길이 없습니다." : `${reachableIds.size}개 경로가 열려 있습니다.`);
@@ -851,10 +801,12 @@ export const ChapterMapScreen: React.FC = () => {
                   : nearestDeadline ? <span className="status-chip tactical-frame map-primary-deadline-calm">기한 {describeDeadline(nearestDeadline.deadline, elapsedHours, store.chapterEnteredAt)}</span> : null}
               </div>
             </section>
+            {recoveryWarning ? <p className="map-recovery-warning tactical-frame" data-map-recovery-warning="true" role="note">{recoveryWarning}</p> : null}
+            {strainLine ? <p className="map-recovery-warning map-strain-line tactical-frame" data-map-strain-line="true" role="note" style={{ color: "var(--gold-color)" }}>{strainLine}</p> : null}
             {mapNotice ? <p className="map-action-notice status-chip tactical-frame" role="status" aria-live="polite" data-map-action-notice="true">{mapNotice}</p> : null}
             <div className="map-board-tools">
               <button type="button" className="secondary-action tactical-frame" data-map-focus="current" onClick={() => focusMapNode(currentNodeId ?? chapter.entry_node_id)}>{currentNodeId ? "내 위치 보기" : "시작 위치 보기"}</button>
-              {currentNode ? <button type="button" className={`${targetIsHere || (!travelTarget && openableHere) || (chapter.exit_node_ids?.includes(currentNode.node_id) && lockedKeyEvents.length > 0) ? "primary-action" : "secondary-action"} tactical-frame`} data-map-open-current="true" data-map-open-current-state={currentHasAction ? "ready" : "empty"} disabled={!currentHasAction} title={currentHasAction ? undefined : "이곳에서 지금 열 수 있는 사건·휴식·추가 탐색이 없습니다. 밝은 구역으로 이동하세요."} onClick={() => { if (currentHasAction) selectMapNode(currentNode); }}>{!currentHasAction ? "이곳은 열 것 없음" : chapter.exit_node_ids?.includes(currentNode.node_id) && lockedKeyEvents.length > 0 && !openableHere ? "손실을 안고 탈출" : "이곳 사건 열기"}</button> : null}
+              {currentNode ? <button type="button" className={`${targetIsHere || requiredHere || (!travelTarget && openableHere) || (chapter.exit_node_ids?.includes(currentNode.node_id) && lockedKeyEvents.length > 0) ? "primary-action" : "secondary-action"} tactical-frame`} data-map-open-current="true" data-map-open-current-state={currentHasAction ? "ready" : "empty"} disabled={!currentHasAction} title={currentHasAction ? undefined : "이곳에서 지금 열 수 있는 사건·휴식·추가 탐색이 없습니다. 밝은 구역으로 이동하세요."} onClick={() => { if (currentHasAction) selectMapNode(currentNode); }}>{!currentHasAction ? "이곳은 열 것 없음" : chapter.exit_node_ids?.includes(currentNode.node_id) && lockedKeyEvents.length > 0 && !openableHere ? "손실을 안고 탈출" : "이곳 사건 열기"}</button> : null}
               {travelTarget ? <button type="button" className="secondary-action tactical-frame" data-map-focus="target" onClick={() => {
                 const focusId = suggestedNode?.node_id ?? travelTarget.node_id;
                 focusMapNode(focusId);
@@ -986,13 +938,15 @@ export const ChapterMapScreen: React.FC = () => {
             const strandsTarget = Boolean(travelTarget && isReachable && node.node_id !== travelTarget.node_id && node.node_id !== currentNodeId
               && findReachableMapPath(chapter.nodes, node.node_id, travelTarget.node_id, (requires) => checkConditions(requires, store)).length === 0);
             // r207 (closeout C2): the warning said only that the move target could not be reached again. It now says what that costs, when the engine is certain of it.
-            const closedObjectives = strandsTarget ? requiredObjectivesClosedFrom(chapter, node.node_id, store) : 0;
+            // r211 (E1): the move target's own card carries the same line. Going there is one tap, and it is the card the game itself points at.
+            const closedObjectives = strandsTarget || (isTravelTarget && isReachable && !isCurrent) ? requiredObjectivesClosedByMove(chapter, currentNodeId, node.node_id, store) : 0;
+            const leavesObjectives = closedObjectives > 0;
             const strandsText = closedObjectives > 0 ? `가면 필수 목표 ${closedObjectives}개를 못 챙김` : "이동 목표로 돌아올 길 없음";
             const strandsTextFull = closedObjectives > 0 ? `이 길로 가면 필수 목표 ${closedObjectives}개를 끝낼 곳으로 돌아올 수 없음` : "이 길로 가면 이동 목표로 돌아올 수 없음";
             const moveRisk = moveCost ? travelCostText(moveCost) : null;
             const moveInfectionWarning = isReachable ? travelInfectionWarning(moveCost, infectionNow) : null;
             return (
-              <button key={node.node_id} type="button" data-map-node-id={node.node_id} aria-current={isCurrent ? "location" : undefined} data-travel-target={isTravelTarget ? "true" : undefined} className={`map-node tactical-frame ${isCurrent ? "current" : ""} ${isVisited ? "visited" : ""} ${isEnabled ? "reachable" : ""} ${isTravelTarget ? "travel-target" : ""} ${nodeType}`} title={[blockedReason ? `필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : node.name, keyLockLineFull].filter(Boolean).join(" — ")} aria-label={[blockedReason ? `${node.name}, 잠긴 경로, 필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : moveRisk ? `${node.name}, ${moveRisk}` : node.name, moveInfectionWarning, deadlineWarning?.text, ...deadlinesHere.map((row) => `${row.deadline.label} 기한 장소, ${hoursText(row.hoursLeft)} 남음`), keyLockWhy ? (keyEventState === "partial" ? `${reachLine ? "도착하면 열 사건 있음" : "열 수 있는 사건 있음"}, ${keyLockLineFull}` : `핵심 사건 잠김, 열리려면 ${keyLockWhyFull}`) : null, blockedReason ? reachLine : null, strandsTarget ? strandsTextFull : null, isRestEligibleNode(currentChapterId, node) ? "은신처" : null, nothingLeft ? "남은 일 없음" : null].filter(Boolean).join(", ")} style={{ left: mapLayout.points[node.node_id].x, top: mapLayout.points[node.node_id].y, background: isCurrent ? "var(--accent-color)" : isTravelTarget ? "linear-gradient(rgba(219,176,92,0.24), rgba(219,176,92,0.24)), rgba(8, 10, 11, 0.86)" : isEnabled ? "linear-gradient(rgba(156, 207, 214, 0.2), rgba(156, 207, 214, 0.2)), rgba(8, 10, 11, 0.84)" : "rgba(5, 7, 8, 0.85)", borderColor: isCurrent ? "var(--accent-color)" : isTravelTarget ? "var(--gold-color)" : isEnabled ? "rgba(156, 207, 214, 0.5)" : "rgba(255, 255, 255, 0.15)", color: isCurrent ? "#08262a" : "inherit", boxShadow: isCurrent ? "0 0 20px var(--accent-glow)" : isTravelTarget ? "0 0 18px rgba(219,176,92,0.28)" : isEnabled ? "0 0 10px rgba(156, 207, 214, 0.1)" : "none", width: mapLayout.nodeWidth }} onClick={() => { if (isEnabled) selectMapNode(node); }} disabled={!isEnabled}>
+              <button key={node.node_id} type="button" data-map-node-id={node.node_id} aria-current={isCurrent ? "location" : undefined} data-travel-target={isTravelTarget ? "true" : undefined} className={`map-node tactical-frame ${isCurrent ? "current" : ""} ${isVisited ? "visited" : ""} ${isEnabled ? "reachable" : ""} ${isTravelTarget ? "travel-target" : ""} ${nodeType}`} title={[blockedReason ? `필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : node.name, keyLockLineFull].filter(Boolean).join(" — ")} aria-label={[blockedReason ? `${node.name}, 잠긴 경로, 필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : moveRisk ? `${node.name}, ${moveRisk}` : node.name, moveInfectionWarning, deadlineWarning?.text, ...deadlinesHere.map((row) => `${row.deadline.label} 기한 장소, ${hoursText(row.hoursLeft)} 남음`), keyLockWhy ? (keyEventState === "partial" ? `${reachLine ? "도착하면 열 사건 있음" : "열 수 있는 사건 있음"}, ${keyLockLineFull}` : `핵심 사건 잠김, 열리려면 ${keyLockWhyFull}`) : null, blockedReason ? reachLine : null, strandsTarget || leavesObjectives ? strandsTextFull : null, isRestEligibleNode(currentChapterId, node) ? "은신처" : null, nothingLeft ? "남은 일 없음" : null].filter(Boolean).join(", ")} style={{ left: mapLayout.points[node.node_id].x, top: mapLayout.points[node.node_id].y, background: isCurrent ? "var(--accent-color)" : isTravelTarget ? "linear-gradient(rgba(219,176,92,0.24), rgba(219,176,92,0.24)), rgba(8, 10, 11, 0.86)" : isEnabled ? "linear-gradient(rgba(156, 207, 214, 0.2), rgba(156, 207, 214, 0.2)), rgba(8, 10, 11, 0.84)" : "rgba(5, 7, 8, 0.85)", borderColor: isCurrent ? "var(--accent-color)" : isTravelTarget ? "var(--gold-color)" : isEnabled ? "rgba(156, 207, 214, 0.5)" : "rgba(255, 255, 255, 0.15)", color: isCurrent ? "#08262a" : "inherit", boxShadow: isCurrent ? "0 0 20px var(--accent-glow)" : isTravelTarget ? "0 0 18px rgba(219,176,92,0.28)" : isEnabled ? "0 0 10px rgba(156, 207, 214, 0.1)" : "none", width: mapLayout.nodeWidth }} onClick={() => { if (isEnabled) selectMapNode(node); }} disabled={!isEnabled}>
                 {nodeThumb ? <span className="map-node-thumb-frame" aria-hidden="true"><img className="map-node-thumb" src={nodeThumb} alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ transformOrigin: `${thumbFocus(node.node_id).x}% ${thumbFocus(node.node_id).y}%` }} /></span> : null}
                 <div className="map-node-icon" aria-hidden="true" />
                 <span className="map-node-name">{node.name}</span>
@@ -1007,7 +961,7 @@ export const ChapterMapScreen: React.FC = () => {
                 {deadlinesHere.map((row) => <small key={row.deadline.questId} className={`map-node-deadline-place${row.urgent ? " is-urgent" : ""}`} data-map-node-deadline-place={row.deadline.questId}><span>기한 장소</span> <strong>{hoursText(row.hoursLeft)} 남음</strong>{isVisited && !isCurrent && eventRunner.canOpenEvent(row.deadline.completionEventId) ? <span className="map-node-deadline-open" data-map-node-deadline-open={row.deadline.questId}>기한 의뢰 사건 남음</span> : null}</small>)}
                 {isReachable && moveCost ? <small className="map-node-cost"><TravelCostChips cost={moveCost} infectionNow={infectionNow} /></small> : null}
                 {moveInfectionWarning ? <small className="map-node-risk-warning" data-map-node-risk-warning={moveInfectionWarning.includes("기록이 끝난다") && moveInfectionWarning.includes("→ 100%") ? "fatal" : "infection"}>{moveInfectionWarning.includes("→ 100%") ? "이 이동이면 감염 100% · 기록이 끝난다" : `감염 위험 ${INFECTION_WARN_AT}% 넘음 · 100%면 끝`}</small> : null}
-                {strandsTarget ? <small className="map-node-deadline-warning" data-map-node-strands-target="true" data-map-node-closed-objectives={closedObjectives > 0 ? closedObjectives : undefined} title={strandsTextFull}>{strandsText}</small> : null}
+                {strandsTarget || leavesObjectives ? <small className="map-node-deadline-warning" data-map-node-strands-target={strandsTarget ? "true" : undefined} data-map-node-closed-objectives={closedObjectives > 0 ? closedObjectives : undefined} title={strandsTextFull}>{strandsText}</small> : null}
                 {isReachable && deadlineWarning ? <small className="map-node-deadline-warning" data-map-node-deadline={deadlineWarning.kind}>{deadlineWarning.text}</small> : null}
                 {blockedReason ? <small className="map-node-need">필요: {needText(blockedReason)}</small> : null}
               </button>
