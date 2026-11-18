@@ -650,8 +650,12 @@ export const ChapterMapScreen: React.FC = () => {
   })();
   const strainNow = Math.round(Number(store.stats["route.strain"] ?? 0));
   const strainLine = strainThreshold !== null && strainNow >= strainThreshold - 3
-    ? `누적 부담 ${strainNow} / ${strainThreshold}${strainNow >= strainThreshold ? " · 이 값을 요구하는 결말의 조건 하나가 채워진 상태" : ` · 기준까지 ${strainThreshold - strainNow} · 이 값을 요구하는 결말이 있음`}`
+    ? `누적 부담 ${strainNow} / ${strainThreshold}${strainNow >= strainThreshold ? " · 이 값을 요구하는 결말의 조건 하나 충족" : ` · 기준까지 ${strainThreshold - strainNow} · 이 값을 요구하는 결말이 있음`}`
     : null;
+  // r214 (N6): the phone's fixed 「다음 행동」 bar carries the two lines below (the header copies scrolled off screen when the map opened on the current place). One word for the recovery, the same number for the strain.
+  const barRecoveryLine = recoveryWarning ? `회복 먼저 · ${recoveryWarning.split(" — ")[0]}` : null;
+  const barStrainLine = strainLine && strainThreshold !== null ? `누적 부담 ${strainNow} / ${strainThreshold}${strainNow >= strainThreshold ? " · 결말 조건 하나 충족" : ` · 기준까지 ${strainThreshold - strainNow}`}` : null;
+  const barAlertCount = (barRecoveryLine ? 1 : 0) + (barStrainLine ? 1 : 0);
   const nextActionTitle = requiredHere ? "이곳에 필수 사건이 남음 · 「이곳 사건 열기」"
     : travelTarget
     ? suggestedNode ? `다음 이동 · ${suggestedNode.name}` : targetIsHere ? `도착 · ${travelTarget.name}` : "목표 경로를 확인하세요"
@@ -810,7 +814,7 @@ export const ChapterMapScreen: React.FC = () => {
                   : nearestDeadline ? <span className="status-chip tactical-frame map-primary-deadline-calm">기한 {describeDeadline(nearestDeadline.deadline, elapsedHours, store.chapterEnteredAt)}</span> : null}
               </div>
             </section>
-            {recoveryWarning ? <p className="map-recovery-warning tactical-frame" data-map-recovery-warning="true" role="note">{recoveryWarning}</p> : null}
+            {recoveryWarning ? <p className="map-recovery-warning tactical-frame" data-map-recovery-warning="true" role="note" style={{ color: "var(--primary-color)" }}>{recoveryWarning}</p> : null}
             {strainLine ? <p className="map-recovery-warning map-strain-line tactical-frame" data-map-strain-line="true" role="note" style={{ color: "var(--gold-color)" }}>{strainLine}</p> : null}
             {mapNotice ? <p className="map-action-notice status-chip tactical-frame" role="status" aria-live="polite" data-map-action-notice="true">{mapNotice}</p> : null}
             <div className="map-board-tools">
@@ -981,10 +985,12 @@ export const ChapterMapScreen: React.FC = () => {
       </section>
       {/* Portalled to <body>: the board's backdrop-filter and the screen's entrance transform would pin a fixed bar to the board. */}
       {typeof document !== "undefined" ? createPortal(
-            <div className="map-mobile-next tactical-frame map-screen-mobile-next" data-map-mobile-next={summaryOutOfView ? "shown" : "hidden"} aria-hidden={summaryOutOfView ? undefined : true}>
+            <div className="map-mobile-next tactical-frame map-screen-mobile-next" data-map-mobile-next={summaryOutOfView ? "shown" : "hidden"} data-map-bar-alerts={barAlertCount} aria-hidden={summaryOutOfView ? undefined : true}>
               <button type="button" className="map-mobile-next-summary" tabIndex={summaryOutOfView ? 0 : -1} onClick={() => primaryActionRef.current?.scrollIntoView({ block: "center", behavior: "smooth" })}>
                 <span className="eyebrow">다음 행동</span>
                 <strong>{nextActionTitle}</strong>
+                {barRecoveryLine ? <small className="map-mobile-next-alert" data-map-bar-recovery="true" style={{ color: "var(--primary-color)", fontWeight: 700 }}>{barRecoveryLine}</small> : null}
+                {barStrainLine ? <small className="map-mobile-next-alert" data-map-bar-strain="true" style={{ color: "var(--gold-color)" }}>{barStrainLine}</small> : null}
                 {suggestedCost ? <small>이동 {suggestedCost.time}시간{suggestedDeadlineNote ? ` · ${suggestedHoursLeft !== null && suggestedHoursLeft <= 0 ? "기한 초과" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft!)} 남음`}` : ""}</small> : null}
               </button>
               <button type="button" className="secondary-action map-mobile-next-locate" tabIndex={summaryOutOfView ? 0 : -1} onClick={() => focusMapNode(suggestedNode && suggestedNode.node_id !== currentNodeId ? suggestedNode.node_id : currentNodeId ?? chapter.entry_node_id)}>{suggestedNode && suggestedNode.node_id !== currentNodeId ? "위치 보기" : "현재 위치"}</button>

@@ -142,9 +142,10 @@ const OBJECTIVE_SHORT_NAMES: Record<string, string> = {
   obj_ch03_01: "상층 라운지의 축전기 주인 결정",
   obj_ch03_02: "송신정원의 중계 렌즈",
   obj_ch03_03: "두 대피소 중 인정할 규칙 결정",
-  obj_ch04_01: "판교 물류 진입선 통과",
+  // r214: 「판교」 stood in all three names (「판교 물류 진입선 통과와 판교 진입권 확보, 그리고 판교행 길 결정」); it stays in the one that names the destination.
+  obj_ch04_01: "물류 진입선 통과",
   obj_ch04_02: "판교 진입권 확보",
-  obj_ch04_03: "판교행 길 결정",
+  obj_ch04_03: "철로·터널 중 길 결정",
 };
 
 /** 「A입니다」 / 「A와 B입니다」 / 「A와 B, 그리고 C입니다」: a list of nouns joined by commas alone read as one long noun. */

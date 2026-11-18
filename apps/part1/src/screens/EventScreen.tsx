@@ -24,6 +24,7 @@ import { hasTrackedTrust, resolveChoiceEconomyChips } from "../utils/choiceEcono
 import { relationshipTier } from "../utils/relationshipLedger";
 import { getPlayerSettings, textSpeedMultiplier } from "../utils/playerSettings";
 import { routeShiftText } from "../utils/koreanLabels";
+import { choiceEndingShiftLine } from "../components/EndingCompass";
 import { routeShiftEndingNote, routeShiftMutations } from "../components/AxisShiftToast";
 import "../styles/event-polish.css";
 
@@ -1243,6 +1244,7 @@ const EventScreenBody: React.FC = () => {
               // Gamer review 22/24: a foldable card leads with the action sentence; the cost sentence returns with 「+N 상세」 (chips already carry the numbers).
               const cardFoldable = chipList(choice, event, { stats, flags, inventory }, repeatVisit).length > 3;
               const cardExpanded = chipsExpanded[choice.choice_id] === true;
+              const endingShift = chapter?.chapter_id === "CH05" && !isOutcome && !isSinglePathCard && (event.choices?.length ?? 0) > 1 ? choiceEndingShiftLine(chapter.ending_matrix, stats, flags, inventory, choice.effects ?? []) : null;
               return (
                 <button
                   key={choice.choice_id}
@@ -1279,6 +1281,8 @@ const EventScreenBody: React.FC = () => {
                       <small className="choice-preview-compact">{compactChoicePreview(choice)}</small>
                     </>
                   ) : null}
+                  {/* r214 (decision 3-2): on a chapter 5 branch card, what this choice does to the ending the record leans to (the briefing line's row). */}
+                  {enabled && endingShift ? <span className="choice-ending-shift" data-choice-ending-shift={endingShift.verdict}>{endingShift.text}</span> : null}
                   {enabled && deadlineLeads.has(choice.choice_id) ? (() => {
                     const lead = deadlineLeads.get(choice.choice_id)!;
                     const title = chapter?.quest_tracks?.find((quest) => quest.quest_track_id === lead.questId)?.title ?? lead.label;

@@ -245,6 +245,11 @@
   transition: filter 0.2s ease-out;
 }
 
+/* r214 (decision 3-2): one 12px line on a chapter 5 branch card: the route it changes and whether the ending the record leans to gets farther, closer or stays. */
+.event-screen .choice-card .choice-ending-shift { display: block; min-width: 0; color: var(--text-muted); font-size: max(0.75rem, 12px); line-height: 1.35; overflow-wrap: anywhere; word-break: keep-all; }
+.event-screen .choice-card .choice-ending-shift[data-choice-ending-shift="farther"] { color: var(--primary-color); font-weight: 700; }
+.event-screen .choice-card .choice-ending-shift[data-choice-ending-shift="closer"] { color: var(--gold-color, #dbb05c); font-weight: 700; }
+
 .event-screen .choice-card .choice-deadline-lead {
   display: block;
   min-width: 0;
