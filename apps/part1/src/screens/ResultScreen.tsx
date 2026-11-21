@@ -161,9 +161,13 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const declinedQuests = questStates.filter((entry) => entry.status === "declined");
   // r174 (rescore r167 row 26, user decision 2026-10-28, wording A): one line that counts what this chapter closed — requests declined, missed or lost to a deadline.
   const closedCount = declinedQuests.length + missedQuests.length + failedQuests.length;
+  // r215 (gap #13): a lost request is 「기한 초과」 only when its recorded reason is the deadline; a mission failure is named as one.
+  const failedByMission = failedQuests.filter((entry) => entry.terminalReason === "mission_failure").length;
+  const failedByDeadline = failedQuests.length - failedByMission;
   const closedSummary = closedCount > 0
-    ? `이 장에서 닫은 것 ${closedCount}${[declinedQuests.length ? ` · 거절 ${declinedQuests.length}` : "", missedQuests.length ? ` · 놓침 ${missedQuests.length}` : "", failedQuests.length ? ` · 기한 초과 ${failedQuests.length}` : ""].join("")}`
+    ? `이 장에서 닫은 것 ${closedCount}${[declinedQuests.length ? ` · 거절 ${declinedQuests.length}` : "", missedQuests.length ? ` · 놓침 ${missedQuests.length}` : "", failedByDeadline ? ` · 기한 초과 ${failedByDeadline}` : "", failedByMission ? ` · 작전 실패 ${failedByMission}` : ""].join("")}`
     : "";
+  const closedNames = [declinedQuests.length ? `거절한 의뢰 ${declinedQuests.length}건` : "", missedQuests.length ? `놓친 의뢰 ${missedQuests.length}건` : "", failedByDeadline ? `기한이 지난 의뢰 ${failedByDeadline}건` : "", failedByMission ? `작전 실패로 끝난 의뢰 ${failedByMission}건` : ""].filter(Boolean).join(", ");
   const questCount = (status: string) => questStates.filter((entry) => entry.status === status).length;
   const relationships = getRelationshipEntries(stats, currentChapterId);
   const carryRows = getCarryLedgerEntries(flags, currentChapterId);
@@ -210,8 +214,9 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           : "필수 목표가 남아 있지만 이 구역에서 더 열 수 있는 사건은 없습니다. 손실을 기록한 채 다음 구역으로 넘어갑니다."
       // Beta playtest (2026-10-21): 「놓침 3건」 and 「기록 손실이 없습니다」 shared a screen and read as a contradiction;
       // the missed quests are optional work, the sentence is about the required goals. Say both.
-      : missedQuests.length > 0
-        ? `필수 목표는 정리됐습니다. 놓친 의뢰 ${missedQuests.length}건은 기록에 남고, 다음 구역으로 가는 데는 영향이 없습니다.`
+      // r215 (gap #13): declined and failed requests stay in the record too; 「기록 손실이 없습니다」 is said only when nothing was closed.
+      : closedCount > 0
+        ? `필수 목표는 정리됐습니다. ${closedNames}은 기록에 남고, 다음 구역으로 가는 데는 영향이 없습니다.`
         : "필수 목표가 정리됐습니다. 다음 구역으로 넘어가도 기록 손실이 없습니다.";
   // WI-184 (C-23): the intro panel names the next action; the verdict panel below keeps the full sentence.
   const readinessSummary = isLastChapter
@@ -222,7 +227,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const advanceLabel = isLastChapter
     ? hasIncompleteRequired ? "불완전 기록으로 최종 기록 보기" : "최종 기록 보기"
     : hasIncompleteRequired ? "손실 기록하고 다음 구역 이동" : "다음 구역으로 이동";
-  const decisionReceipt = buildPart1ResultReceipt({ chapterId: chapter.chapter_id, flags, stats, completedEvents, survivalLog, requiredObjectives: requiredObjectiveStates.map((entry) => ({ id: entry.objective.objective_id, done: entry.completed })) });
+  const decisionReceipt = buildPart1ResultReceipt({ chapterId: chapter.chapter_id, flags, stats, completedEvents, survivalLog, startStats, requiredObjectives: requiredObjectiveStates.map((entry) => ({ id: entry.objective.objective_id, done: entry.completed })) });
   const endingReceipt = ending ? tryBuildPart1EndingReceipt(store, ending.endingId) : null;
   // r205: the cost-receipt list is shared by the one ending fold and the chapter-result fold.
   const decisionReceiptList = (
@@ -281,11 +286,15 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
 
   React.useEffect(() => { stopEmergencyHum(); }, []);
   const [newGameArmed, setNewGameArmed] = useState(false);
+  // r215 (gap #1): the hand-over save is checked before the run is wiped. When it fails nothing is erased; the player retries or starts without handing this ending over.
+  const [newGameSaveFailed, setNewGameSaveFailed] = useState(false);
   const isPhone = usePhoneWidth();
-  const startNewGame = () => {
+  const startNewGame = (withoutHandoff = false) => {
     playChoiceSelect();
     // The ending is kept for the next part before the run is wiped, as 「최종 기록 보기」 would have kept it.
-    if (isLastChapter && ending && handoffStatus !== "saved") persistPart1CampaignHandoff(store, ending);
+    if (!withoutHandoff && isLastChapter && ending && handoffStatus !== "saved") {
+      if (!persistPart1CampaignHandoff(store, ending)) { setNewGameSaveFailed(true); return; }
+    }
     if (!hardResetPart1Run()) return;
     markRunStarted(true);
     stopStoryBgm();
@@ -355,11 +364,21 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
     </section>
   ) : null;
 
-  const newGameConfirm = phase >= 3 && ending && newGameArmed ? (
+  const newGameConfirm = phase >= 3 && ending && newGameArmed && newGameSaveFailed ? (
+    <div id="result-new-game-confirm" className="resume-abandon-confirm" role="alert" data-part1-new-game-save-failed="true">
+      <p>인계 기록을 저장하지 못했습니다. 아직 아무것도 지우지 않았습니다. 다시 시도하거나, 이번 결말을 다음 파트로 넘기지 않고 새 게임을 시작할 수 있습니다.</p>
+      <p>저장 없이 시작하면 진행·물자·결정이 지워지고 프롤로그부터 다시 시작합니다. 이전에 보관해 둔 인계 기록이 있으면 그대로 남습니다.</p>
+      <div className="resume-operation-actions">
+        <button className="primary-action tactical-frame" type="button" data-testid="part1-new-game-retry" onClick={() => startNewGame()}>저장 다시 시도</button>
+        <button className="secondary-action tactical-frame" type="button" data-testid="part1-new-game-without-handoff" onClick={() => startNewGame(true)}>저장 없이 새 게임</button>
+        <button className="secondary-action tactical-frame" type="button" onClick={() => { setNewGameSaveFailed(false); setNewGameArmed(false); }}>취소</button>
+      </div>
+    </div>
+  ) : phase >= 3 && ending && newGameArmed ? (
     <div id="result-new-game-confirm" className="resume-abandon-confirm" role="alert">
       <p>이번 결말은 다음 파트 인계 기록으로 보관되고, 진행·물자·결정은 지워진 채 프롤로그부터 다시 시작합니다.</p>
       <div className="resume-operation-actions">
-        <button className="secondary-action tactical-frame" type="button" data-testid="part1-new-game-confirm" onClick={startNewGame}>기록 보관하고 새 게임</button>
+        <button className="secondary-action tactical-frame" type="button" data-testid="part1-new-game-confirm" onClick={() => startNewGame()}>기록 보관하고 새 게임</button>
         <button className="secondary-action tactical-frame" type="button" onClick={() => setNewGameArmed(false)}>취소</button>
       </div>
     </div>
@@ -375,7 +394,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           data-testid="part1-new-game-from-ending"
           aria-expanded={newGameArmed}
           aria-controls="result-new-game-confirm"
-          onClick={() => { playChoiceSelect(); setNewGameArmed((armed) => !armed); }}
+          onClick={() => { playChoiceSelect(); setNewGameSaveFailed(false); setNewGameArmed((armed) => !armed); }}
         >
           다른 선택으로 새 게임
         </button>

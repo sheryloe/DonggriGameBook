@@ -1,5 +1,7 @@
 import type { GameState } from "../types/game";
-import { withDirectionParticle, withSubjectParticle, withTopicParticle } from "./koreanLabels";
+import { hasCompletePart1Evidence } from "@donggrol/app-runtime/campaign-handoff";
+import { P1_RELATION_AXES } from "./relationshipLedger";
+import { withAndParticle, withDirectionParticle, withObjectParticle, withSubjectParticle, withTopicParticle } from "./koreanLabels";
 
 export type EndingReceiptRefKind = "completed_event" | "flag" | "stat" | "failed_quest_count" | "failed_quest";
 
@@ -312,9 +314,19 @@ function relationshipRow(input: EndingReceiptInput, mode: EndingReceiptRule["rel
       refs: [eventRef(input, market, groups.market), trust],
     };
   }
+  // r215 (gap #8): the people whose trust the record still holds (the ledger's trust axes, besides the two named above) are read from the state instead of ruled out by a fixed sentence.
+  const kept = P1_RELATION_AXES.filter((axis) => axis.kind === "trust" && axis.key !== "trust.npc_kim_ara" && axis.key !== "trust.npc_jung_noah" && typeof input.stats[axis.key] === "number" && Number(input.stats[axis.key]) > 0);
+  if (kept.length > 0) {
+    const names = kept.map((axis) => `${axis.label}(신뢰 ${Number(input.stats[axis.key])})`).join(", ");
+    return {
+      label: "살아남은 관계",
+      text: `정노아와의 거래는 성립하지 않았고(신뢰 ${trust.observed}) 김아라도 잃었습니다. 다음 파트로 이어지는 것은 ${withAndParticle(names)}의 관계입니다.`,
+      refs: [eventRef(input, market, groups.market), trust, ...kept.map((axis) => statRef(input, axis.key))],
+    };
+  }
   return {
     label: "살아남은 관계",
-    text: `정노아와의 거래는 성립하지 않았고(신뢰 ${trust.observed}) 김아라도 잃었습니다. 다음 파트로 이어지는 관계가 남지 않았습니다.`,
+    text: `정노아와의 거래는 성립하지 않았고(신뢰 ${trust.observed}) 김아라도 잃었습니다. 신뢰가 남은 사람도 기록에 없어 다음 파트로 이어지는 관계가 없습니다.`,
     refs: [eventRef(input, market, groups.market), trust],
   };
 }
@@ -352,6 +364,21 @@ function carryRow(input: EndingReceiptInput, rule: EndingReceiptRule): EndingRec
   }
   if (rule.carry === "signal" && dataRecorded) {
     text = "송출하지 않고 보관한 신호를 하항에 가져갔을 때, 누가 열쇠를 맡고 언제 회선을 다시 열어야 할까?";
+  }
+  if (rule.carry === "ashen") {
+    // r215 (gap #10): the question names only what this record holds: a missed record (the archive left behind or the evidence bundle incomplete), a rescue put off or not made, and how the data was handled.
+    const missedRecord = input.completedEvents.includes(EVENT.archiveSkip) || !hasCompletePart1Evidence(input.flags);
+    const rescue = input.completedEvents.includes(EVENT.araWait) ? "미룬 구조" : input.flags.ch05_kim_ara_alive === true ? null : "구하지 못한 구조";
+    const subject = [missedRecord ? "놓친 기록" : null, rescue].filter((part): part is string => Boolean(part));
+    const subjectText = subject.length === 2 ? `${withAndParticle(subject[0])} ${subject[1]}` : subject[0] ?? "남은 기록";
+    const tail = input.completedEvents.includes(EVENT.dataLimited)
+      ? "제한 공개가 영구한 침묵으로 굳지 않을까?"
+      : input.completedEvents.includes(EVENT.dataRecord)
+        ? "비공개로 둔 기록이 영구한 침묵으로 굳지 않을까?"
+        : input.completedEvents.includes(EVENT.dataBroadcast)
+          ? "이미 내보낸 기록을 하항에서 누가 다시 확인해 줄까?"
+          : "닫아 둔 기록이 영구한 침묵으로 굳지 않을까?";
+    text = `${withObjectParticle(subjectText)} 하항에서 어떻게 다시 증언해야, ${tail}`;
   }
   if (rule.carry === "ashen" && rule.decisive.some((row) => row.group === "core")) {
     text = "남은 데이터와 코어에서 내린 결정을 하항에서 어떻게 다시 설명해야 할까?";

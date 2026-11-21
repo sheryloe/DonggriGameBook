@@ -207,11 +207,13 @@
   .map-mobile-next .map-mobile-next-locate { min-height: 44px; min-width: 0; width: auto; padding: 6px 12px; font-size: 0.76rem; white-space: nowrap; }
   .map-canvas .map-node .map-node-key-why { -webkit-line-clamp: 3; }
 }
-/* r214 (N6): the bar also carries the recovery and strain lines (one line each); the screen keeps room for them below the last place. */
+/* r214 (N6): the bar also carries the recovery and strain lines (one line each).
+   r215 (F4): the r214 padding rules (.map-screen:has(.map-mobile-next...)) never matched — the bar is portalled to <body> — and the strips under the map (current-state readout, last-choice receipt) sit outside .map-screen,
+   so the end of the page was always under the bar. The bar's own height (--map-bar-height, measured by ChapterMapScreen; 0, 1 or 2 alert lines, any width) is now the room under the last strip; the map keeps a short padding. */
 @media (max-width: 720px) {
   .map-mobile-next-summary small.map-mobile-next-alert { -webkit-line-clamp: 2; }
-  .map-screen:has(.map-mobile-next[data-map-bar-alerts="1"]) { padding-bottom: 104px; }
-  .map-screen:has(.map-mobile-next[data-map-bar-alerts="2"]) { padding-bottom: 124px; }
+  .part1-app[data-screen-id="CHAPTER_MAP"] .screen-container.map-screen { padding-bottom: 12px; }
+  .part1-app[data-screen-id="CHAPTER_MAP"] .screen-wrapper { padding-bottom: calc(var(--map-bar-height, 63px) + 16px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) { .map-mobile-next { transition: none; } }
 .map-canvas .map-node .map-node-deadline-place strong { display: block; font-weight: 900; }

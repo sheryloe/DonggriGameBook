@@ -825,23 +825,40 @@ const BattleEncounter: React.FC = () => {
   // r213: stamina 0 and injury/infection 80% no longer stop it (free cards still run). Cards whose failure carries a fatal chance of 5% or more are left out too; it stops when only those are left.
   // r214 (N3/N4): at stamina 0 the run takes 「숨 고르기」 first (once per encounter; its price, the pressure it adds, goes in the record line). When no other card is left it presses an already-read observation card
   // rather than stopping on a hand that still has a playable card. A stop names the kinds of card it left out, only the kinds that are in this hand.
+  // r215 (F6/F8): the hand as the run reads it, at the stamina and pressure it is rated at (now, or the way it would stand after 「숨 고르기」).
+  const rateHand = (context: typeof resolutionContext, reuse: boolean) => offeredPatterns.map((pattern, order) => {
+    const preview = (reuse ? offeredPreviews.get(pattern.id) : undefined) ?? previewEncounterPattern(pattern, context);
+    const forced = resolveEncounterPattern(pattern, context, { outcome: 0, relief: 0, fatal: 1 }, "success");
+    const failure = preview.failure.exposureStatDeltas;
+    // The price of a failure: the fatal chance in points plus what the failure adds to injury, infection and noise.
+    const failureCost = preview.failure.fatalChance * 100 + Math.max(0, failure.injury ?? 0) + Math.max(0, failure.infection ?? 0) + Math.max(0, failure.noise ?? 0);
+    return { pattern, order, chance: chancePercent(preview.chance), failureCost, fatal: preview.failure.fatalChance, affordable: canAffordEncounterPattern(pattern, context.stamina), read: isObserved && pattern.tags.includes("observe"), spends: forced.consumeAmmo || forced.consumeMedical || forced.consumeSacrifice };
+  });
+  const autoPlayable = (list: ReturnType<typeof rateHand>) => list.filter((entry) => !entry.spends && entry.fatal < AUTO_RUN_FATAL_CHANCE);
+  // The stop sentence names the cards it left out (the folded card face does not say which one spends supplies), only the kinds that are in this hand.
+  const leftOutSentence = (rated: ReturnType<typeof rateHand>): string => {
+    const names = (list: ReturnType<typeof rateHand>) => list.slice(0, 2).map((entry) => `「${entry.pattern.label}」`).join("·");
+    const parts = [
+      ["기력이 모자란", rated.filter((entry) => !entry.affordable)],
+      ["물자를 쓰는", rated.filter((entry) => entry.affordable && entry.spends)],
+      ["실패하면 치명 5% 이상인", rated.filter((entry) => entry.affordable && !entry.spends && entry.fatal >= AUTO_RUN_FATAL_CHANCE)],
+    ] as const;
+    return parts.filter(([, list]) => list.length > 0).map(([kind, list]) => `${kind} ${names(list)}`).join(", ");
+  };
   const chooseAutoCard = (): { pattern: EncounterPattern; chance: number; skippedSupply: boolean; skippedFatal: boolean; reusedRead: boolean } | { breath: true } | { stop: string } => {
-    const rated = offeredPatterns.map((pattern, order) => {
-      const preview = offeredPreviews.get(pattern.id) ?? previewEncounterPattern(pattern, resolutionContext);
-      const forced = resolveEncounterPattern(pattern, resolutionContext, { outcome: 0, relief: 0, fatal: 1 }, "success");
-      const failure = preview.failure.exposureStatDeltas;
-      // The price of a failure: the fatal chance in points plus what the failure adds to injury, infection and noise.
-      const failureCost = preview.failure.fatalChance * 100 + Math.max(0, failure.injury ?? 0) + Math.max(0, failure.infection ?? 0) + Math.max(0, failure.noise ?? 0);
-      return { pattern, order, chance: chancePercent(preview.chance), failureCost, fatal: preview.failure.fatalChance, affordable: canAffordEncounterPattern(pattern, stamina), read: isObserved && pattern.tags.includes("observe"), spends: forced.consumeAmmo || forced.consumeMedical || forced.consumeSacrifice };
-    });
+    const rated = rateHand(resolutionContext, true);
     const open = rated.filter((entry) => entry.affordable);
-    const playable = (list: typeof rated) => list.filter((entry) => !entry.spends && entry.fatal < AUTO_RUN_FATAL_CHANCE);
-    const fresh = playable(open.filter((entry) => !entry.read));
-    if (recoveryGain > 0 && !isProcessing && (isExhausted(stamina) || (fresh.length === 0 && rated.some((entry) => !entry.affordable)))) return { breath: true };
-    const pool = fresh.length > 0 ? fresh : playable(open);
+    const fresh = autoPlayable(open.filter((entry) => !entry.read));
+    const pool = fresh.length > 0 ? fresh : autoPlayable(open);
+    if (recoveryGain > 0 && !isProcessing && (isExhausted(stamina) || (fresh.length === 0 && rated.some((entry) => !entry.affordable)))) {
+      // r215 (F6): the breath is taken only when the hand after it has a card the run may press. Otherwise the run stops before it, so the player can use the breath themselves.
+      const afterContext = { ...resolutionContext, stamina: Math.min(maxStamina, stamina + recoveryGain), pressurePercent: Math.max(0, Math.min(100, ((threatPressure + recoveryPressureRise) / maxThreatPressure) * 100)) };
+      const ratedAfter = rateHand(afterContext, false);
+      if (autoPlayable(ratedAfter.filter((entry) => entry.affordable)).length > 0) return { breath: true };
+      if (pool.length === 0) return { stop: `숨 고르기를 써도 남은 것은 ${leftOutSentence(ratedAfter)}뿐이라 자동으로 고르지 않습니다` };
+    }
     if (pool.length === 0) {
-      const kinds = [rated.some((entry) => !entry.affordable) ? "기력이 모자란 카드" : null, rated.some((entry) => entry.affordable && entry.spends) ? "물자를 쓰는 카드" : null, rated.some((entry) => entry.affordable && !entry.spends && entry.fatal >= AUTO_RUN_FATAL_CHANCE) ? "실패하면 치명 5% 이상인 카드" : null].filter((kind): kind is string => Boolean(kind));
-      return { stop: `남은 카드는 ${kinds.join(", ")}뿐이라 자동으로 고르지 않습니다` };
+      return { stop: `남은 것은 ${leftOutSentence(rated)}뿐이라 자동으로 고르지 않습니다` };
     }
     pool.sort((left, right) => right.chance - left.chance || left.failureCost - right.failureCost || left.order - right.order);
     const best = pool[0];
@@ -1050,12 +1067,12 @@ const BattleEncounter: React.FC = () => {
             <p className="panel-label">대응</p>
             {/* UI polish: one toggle folds every card; the label says what it will do, aria-expanded says the state. */}
             <span className="encounter-head-actions">
-              <button type="button" className="encounter-detail-toggle encounter-auto-toggle" data-part1-auto-run={autoRun ? "on" : "off"} aria-pressed={autoRun} disabled={!autoRun && Boolean(autoStartBlockedBy())} title={autoRun ? "자동 진행을 멈추고 직접 고른다" : (autoStartBlockedBy() ?? "라운드마다 지금 손패에서 성공률이 가장 높은 카드를 대신 고른다(같으면 실패했을 때 잃는 게 작은 쪽). 기력 0이면 먼저 「숨 고르기」를 한 번 쓰고(접근 압박이 늘어난다), 다른 카드가 없으면 이미 읽은 관찰 카드를 다시 고른다. 실패 시 치명 5% 이상인 카드나 물자를 쓰는 카드만 남으면 멈추고 직접 고르게 한다. 30라운드에서도 멈춘다.")} onClick={toggleAutoRun}>{autoRun ? "자동 진행 멈추기" : "이 교전 자동 진행"}</button>
+              <button type="button" className="encounter-detail-toggle encounter-auto-toggle" data-part1-auto-run={autoRun ? "on" : "off"} aria-pressed={autoRun} disabled={!autoRun && Boolean(autoStartBlockedBy())} title={autoRun ? "자동 진행을 멈추고 직접 고른다" : (autoStartBlockedBy() ?? "라운드마다 지금 손패에서 성공률이 가장 높은 카드를 대신 고른다(같으면 실패했을 때 잃는 게 작은 쪽). 기력 0이면 먼저 「숨 고르기」를 한 번 쓴다(접근 압박이 늘 수 있다). 그 뒤에도 고를 카드가 없으면 숨 고르기 전에 멈춘다. 다른 카드가 없으면 이미 읽은 관찰 카드를 다시 고른다. 실패 시 치명 5% 이상인 카드나 물자를 쓰는 카드만 남으면 멈추고 직접 고르게 한다. 30라운드에서도 멈춘다.")} onClick={toggleAutoRun}>{autoRun ? "자동 진행 멈추기" : "이 교전 자동 진행"}</button>
               <button type="button" className="encounter-detail-toggle" data-part1-encounter-detail={detailMode} aria-expanded={detailMode === "full"} onClick={() => setDetailMode((mode) => (mode === "full" ? "compact" : "full"))}>{detailMode === "full" ? "수치 접기" : "수치 펼치기"}</button>
             </span>
           </div>
           {/* r214 (N1): the note shared the button row and was squeezed to 77-92px (6-8 lines). It is its own line under the buttons. */}
-          {battleNote ? <p className="encounter-head-note" data-part1-battle-note="true" role="note">「성공하면 이탈」 카드는 고르면 되돌릴 수 없다.</p> : null}
+          {battleNote ? <p className="encounter-head-note" data-part1-battle-note="true" role="note">「성공하면 이탈」 카드는 성공하면 교전이 바로 끝난다.</p> : null}
           {isBoss && !settlement && threatPressure > 0 && (!bossCardSeen || roundsPlayedRef.current === 0) ? <p className="encounter-head-note" data-part1-auto-why="true">보스전은 첫 라운드를 직접 고릅니다.</p> : null}
           {!settlement && (autoRun || autoLog.length > 0 || autoNote) ? (
             <div className="encounter-auto-panel" role="status" aria-live="polite" data-part1-auto-panel={autoRun ? "running" : "stopped"}>

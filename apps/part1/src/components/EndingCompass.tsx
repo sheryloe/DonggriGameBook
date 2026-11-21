@@ -2,7 +2,10 @@ import React, { useEffect, useState } from "react";
 import { contentLoader } from "../loaders/contentLoader";
 import { checkConditions } from "../engine/conditions";
 import { useGameStore } from "../store/gameStore";
+import { shouldApplyEffect } from "../engine/effectConditions";
+import type { Effect, GameState } from "../types/game";
 import { routeAxisLabel, routeValueLabel, withDirectionParticle, withObjectParticle, withTopicParticle } from "../utils/koreanLabels";
+import { PART1_FALLBACK_ENDING_ID, resolvePart1EndingRule } from "@donggrol/app-runtime/ending-resolver";
 import type { EndingMatrixRule } from "@donggrol/app-runtime/ending-resolver";
 import { hasCompletePart1Evidence } from "@donggrol/app-runtime/campaign-handoff";
 
@@ -34,6 +37,55 @@ function seenEndings(): string[] {
 /** Conditions that only the final chapter can settle (its own flags) are shown as pending, not as misses. */
 function isFinalChapterOnly(condition: string): boolean {
   return /ch05_/u.test(condition);
+}
+
+/** Flag names a condition reads (「flag:a」「!flag:a」, alternatives 「x|y」 give each part's flag). */
+function conditionFlagNames(condition: string): string[] {
+  return condition.split("|").map((part) => /^!?flag:(.+)$/u.exec(part.trim())?.[1]).filter((name): name is string => Boolean(name));
+}
+
+/** r215 (F1): a chapter 5 flag condition stays pending (not counted) until the event that decides that flag has been passed; after that it counts like any other condition. */
+function isUndecidedFinalChapter(condition: string, settledFlags?: ReadonlySet<string>): boolean {
+  if (!isFinalChapterOnly(condition)) return false;
+  const names = conditionFlagNames(condition);
+  return !(settledFlags && names.length > 0 && names.every((name) => settledFlags.has(name)));
+}
+
+type EffectLike = { op?: string; target?: unknown; value?: unknown; meta?: Record<string, unknown> };
+type ChoiceLike = { choice_id: string; effects?: ReadonlyArray<EffectLike> };
+export type ChapterEventLike = { event_id: string; repeatable?: boolean; choices?: ReadonlyArray<ChoiceLike>; on_enter_effects?: ReadonlyArray<EffectLike>; on_complete_effects?: ReadonlyArray<EffectLike> };
+
+const flagNameOf = (target: unknown): string => String(target ?? "").replace(/^flag:/u, "");
+const flagWriteOps = new Set(["set_flag", "clear_flag", "unlock_node", "unlock_route"]);
+const eventEffects = (event: ChapterEventLike): EffectLike[] => [...(event.on_enter_effects ?? []), ...(event.choices ?? []).flatMap((choice) => choice.effects ?? []), ...(event.on_complete_effects ?? [])];
+
+/** r215 (F1): the chapter 5 flags (named by the ending rules) whose deciding event has been passed — or that are already set, or that no event of the chapter writes. */
+export function settledFinalChapterFlags(matrix: readonly EndingMatrixRule[] | null | undefined, events: readonly ChapterEventLike[] | null | undefined, completedEvents: readonly string[], flags: Record<string, boolean>): Set<string> {
+  const settled = new Set<string>();
+  const done = new Set(completedEvents);
+  const names = new Set((matrix ?? []).flatMap((rule) => (rule.conditions ?? []).map((condition: unknown) => String(condition)).filter(isFinalChapterOnly).flatMap(conditionFlagNames)));
+  for (const name of names) {
+    const setters = (events ?? []).filter((event) => eventEffects(event).some((effect) => flagWriteOps.has(String(effect.op)) && flagNameOf(effect.target) === name));
+    if (flags[name] || setters.every((event) => done.has(event.event_id))) settled.add(name);
+  }
+  return settled;
+}
+
+/** r215 (F2): flags another card of the same event sets while this card does not. The event is not repeatable, so choosing this card closes them for good. */
+export function choiceClosedFlags(event: ChapterEventLike, choice: ChoiceLike, stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown): Set<string> {
+  const closed = new Set<string>();
+  if (event.repeatable) return closed;
+  const state = { stats, flags, inventory } as unknown as Pick<GameState, "stats" | "flags" | "inventory">;
+  const setsTrue = (effect: EffectLike) => effect.op === "set_flag" && (effect.value === undefined ? true : Boolean(effect.value)) && shouldApplyEffect(effect as Effect, state);
+  const own = new Set([...(choice.effects ?? []), ...(event.on_enter_effects ?? []), ...(event.on_complete_effects ?? [])].filter(setsTrue).map((effect) => flagNameOf(effect.target)));
+  for (const sibling of event.choices ?? []) {
+    if (sibling.choice_id === choice.choice_id) continue;
+    for (const effect of sibling.effects ?? []) {
+      const name = flagNameOf(effect.target);
+      if (setsTrue(effect) && !own.has(name)) closed.add(name);
+    }
+  }
+  return closed;
 }
 
 // Gamer review 17: the dots said how close each ending was, not what was missing. Each unmet condition now reads as the
@@ -76,14 +128,14 @@ function conditionFact(condition: string, stats: Record<string, unknown>): strin
 type EndingRow = { id: string; title: string; met: number; total: number; pending: number; needs: string[]; pendingNeeds: string[]; reached: boolean };
 
 /** One row per ending: how many of its conditions the record meets and what each missing one needs (shared by the compass and the chapter 5 briefing line). */
-function buildEndingRows(matrix: readonly EndingMatrixRule[], stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown, retrospectiveEndingId?: string, includeFinalChapter = false): EndingRow[] {
+function buildEndingRows(matrix: readonly EndingMatrixRule[], stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown, retrospectiveEndingId?: string, includeFinalChapter = false, settledFlags?: ReadonlySet<string>): EndingRow[] {
   const seen = seenEndings();
   // The ending resolver derives the evidence bundle from the four chapter evidence flags (survival.ts); the raw store
   // never holds it, so the compass must derive it the same way or 「거울의 증언」 always shows one condition missing.
   const state = { stats, flags: { ...flags, part1_evidence_bundle_complete: hasCompletePart1Evidence(flags) }, inventory } as Parameters<typeof checkConditions>[1];
   return matrix.map((rule) => {
     const conditions = (rule.conditions ?? []).map((condition: unknown) => String(condition));
-    const decidable = retrospectiveEndingId || includeFinalChapter ? conditions : conditions.filter((condition: string) => !isFinalChapterOnly(condition));
+    const decidable = retrospectiveEndingId || includeFinalChapter ? conditions : conditions.filter((condition: string) => !isUndecidedFinalChapter(condition, settledFlags));
     const unmet = decidable.filter((condition: string) => !checkConditions([condition], state));
     const met = decidable.length - unmet.length;
     const needs = unmet.map((condition: string) => conditionHint(condition, stats, retrospectiveEndingId ? "이번 기록" : "지금"));
@@ -121,44 +173,89 @@ function endingLean(matrix: readonly EndingMatrixRule[], id: string): string | n
   return words.length ? `${Array.from(new Set(words)).join(" · ")} 쪽` : null;
 }
 
-/** r214 (decision 3-2): the line on a chapter 5 choice card. It applies the card's own route / flag / strain effects to a copy of the record and says what that does to the ending the record leans to now
- *  (the same row the briefing line names; every condition counts here, because this chapter's own choices settle the final-chapter flags). The ending rules and the card's effects are only read. */
-export function choiceEndingShiftLine(matrix: readonly EndingMatrixRule[] | null | undefined, stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown, effects: ReadonlyArray<{ op?: string; target?: unknown; value?: unknown }>): { text: string; verdict: "farther" | "closer" | "same" } | null {
+export type ChoiceEndingShift = { text: string; verdict: "farther" | "closer" | "same"; endingName: string; silent: boolean };
+
+const stateOf = (stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown) => ({ stats, flags: { ...flags, part1_evidence_bundle_complete: hasCompletePart1Evidence(flags) }, inventory }) as unknown as Parameters<typeof checkConditions>[1];
+
+/** The ending name the briefing and the cards use: its title once the player has seen it, else the route words it leans on. */
+function endingNameFor(matrix: readonly EndingMatrixRule[], row: EndingRow): string {
+  return row.title === "미발견 결말" ? (endingLean(matrix, row.id) ?? row.title) : `「${row.title}」`;
+}
+
+/** r215 (F1): the one place that picks the ending the record leans to — the briefing line and every card line call it, so they can not name different endings.
+ *  A chapter 5 flag condition does not count until the event that decides it has been passed. */
+function leaningRow(matrix: readonly EndingMatrixRule[], stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown, settledFlags?: ReadonlySet<string>): EndingRow | null {
+  const best = closestForecastRow(buildEndingRows(matrix, stats, flags, inventory, undefined, false, settledFlags));
+  return best && best.total > 0 ? best : null;
+}
+
+/** r214 (decision 3-2) / r215 (F1·F2·F3·F5): the line on a chapter 5 choice card. It applies the card's own effects (each one only when the engine would, `meta.if` included) to a copy of the record
+ *  and says what that does to the ending the briefing line names. Every condition of that ending counts here, because this chapter's own choices settle the final-chapter flags.
+ *  A card that changes nothing about it returns `silent` (no line). The ending rules and the card's effects are only read. */
+export function choiceEndingShiftLine(matrix: readonly EndingMatrixRule[] | null | undefined, stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown, effects: ReadonlyArray<EffectLike>, context: { settledFlags?: ReadonlySet<string>; closedFlags?: ReadonlySet<string> } = {}): ChoiceEndingShift | null {
   if (!matrix || matrix.length === 0) return null;
-  const best = closestForecastRow(buildEndingRows(matrix, stats, flags, inventory, undefined, true));
-  if (!best || best.total === 0) return null;
+  const best = leaningRow(matrix, stats, flags, inventory, context.settledFlags);
+  const rule = best ? matrix.find((entry) => entry.ending_id === best.id) : undefined;
+  if (!best || !rule) return null;
   const nextStats: Record<string, unknown> = { ...stats };
   const nextFlags: Record<string, boolean> = { ...flags };
   const shifts: string[] = [];
   for (const effect of effects) {
+    if (!shouldApplyEffect(effect as Effect, { stats: nextStats, flags: nextFlags, inventory } as unknown as Pick<GameState, "stats" | "flags" | "inventory">)) continue;
     const target = String(effect.target ?? "");
     if (effect.op === "set_value" || effect.op === "set_route") {
-      if (/^route\.(truth|control|compassion|underworld)$/u.test(target) && String(stats[target] ?? "") !== String(effect.value ?? "")) {
-        const unset = stats[target] == null || stats[target] === "";
-        shifts.push(`${withObjectParticle(routeAxisLabel(target) ?? "경로")} ${withDirectionParticle(routeValueLabel(effect.value))} ${unset ? "정함" : "바꿈"}`);
+      if (/^route\.(truth|control|compassion|underworld)$/u.test(target) && String(nextStats[target] ?? "") !== String(effect.value ?? "")) {
+        const unset = nextStats[target] == null || nextStats[target] === "";
+        const axis = routeAxisLabel(target) ?? "경로";
+        const value = routeValueLabel(effect.value);
+        shifts.push(`${axis.includes(value) ? `${value} 쪽으로` : `${withObjectParticle(axis)} ${withDirectionParticle(value)}`} ${unset ? "정함" : "바꿈"}`);
       }
       nextStats[target] = effect.value;
     } else if (effect.op === "add_stat" && target === "route.strain") {
       const amount = Number(effect.value ?? 0);
-      if (amount !== 0) shifts.push(`누적 부담 ${amount > 0 ? "+" : ""}${amount}`);
+      if (amount !== 0) shifts.push(`누적 부담이 ${Math.abs(amount)} ${amount > 0 ? "늘어남" : "줄어듦"}`);
       nextStats[target] = Number(nextStats[target] ?? 0) + amount;
     } else if (effect.op === "set_flag" || effect.op === "clear_flag") {
-      nextFlags[target.replace(/^flag:/u, "")] = effect.op === "set_flag" && (effect.value === undefined ? true : Boolean(effect.value));
+      nextFlags[flagNameOf(target)] = effect.op === "set_flag" && (effect.value === undefined ? true : Boolean(effect.value));
     }
   }
-  const after = buildEndingRows(matrix, nextStats, nextFlags, inventory, undefined, true).find((row) => row.id === best.id) ?? best;
-  const name = best.title === "미발견 결말" ? (endingLean(matrix, best.id) ?? best.title) : `「${best.title}」`;
-  const verdict = after.met < best.met ? "farther" : after.met > best.met ? "closer" : "same";
-  const tail = verdict === "farther" ? "에서 멀어짐" : verdict === "closer" ? "에 가까워짐" : "까지 거리 그대로";
-  return { text: `${shifts.length ? `이 선택은 ${shifts.join(" · ")}` : "이 선택은 경로를 바꾸지 않음"} · 지금 가장 가까운 결말(${name})${tail}`, verdict };
+  const stateBefore = stateOf(stats, flags, inventory);
+  const stateAfter = stateOf(nextStats, nextFlags, inventory);
+  const conditions = (rule.conditions ?? []).map((condition: unknown) => String(condition));
+  const metBefore = conditions.filter((condition) => checkConditions([condition], stateBefore)).length;
+  const metAfter = conditions.filter((condition) => checkConditions([condition], stateAfter)).length;
+  // Flag conditions of that ending the card changes (named as people say them), and the one it shuts for good.
+  let closes = false;
+  for (const condition of conditions) {
+    const parts = condition.split("|").map((part) => part.trim());
+    for (const part of parts) {
+      const label = /^!?flag:/u.test(part) ? CONDITION_HINTS[part] : undefined;
+      if (!label) continue;
+      const was = checkConditions([part], stateBefore);
+      const now = checkConditions([part], stateAfter);
+      if (was !== now) shifts.push(`${label} 조건${now ? "을 채움" : "이 깨짐"}`);
+      else if (parts.length === 1 && !was && part.startsWith("flag:") && context.closedFlags?.has(part.slice(5))) { shifts.push(`${label} 조건을 닫음`); closes = true; }
+    }
+  }
+  const direction = closes || metAfter < metBefore ? "farther" : metAfter > metBefore ? "closer" : "same";
+  const tail = direction === "farther" ? "에서 멀어짐" : direction === "closer" ? "에 가까워짐" : "까지 거리 그대로";
+  const endingName = endingNameFor(matrix, best);
+  // The strain ending is what the record falls to when nothing else is reached; moving toward or away from it is told but never coloured as a gain or a loss.
+  const strainEnding = conditions.some((condition) => /^route\.strain>=/u.test(condition));
+  return {
+    text: `이 선택은 ${shifts.join(" · ")} · 지금 가장 가까운 결말(${endingName})${tail}`,
+    verdict: strainEnding ? "same" : direction,
+    endingName,
+    silent: direction === "same" && shifts.length === 0,
+  };
 }
 
 /** Chapter 5 briefing line (r208, C1): the ending the record leans to now and one condition it still lacks. Ending rules are untouched. */
-export function closestEndingBriefingLine(matrix: readonly EndingMatrixRule[] | null | undefined, stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown): string | null {
+export function closestEndingBriefingLine(matrix: readonly EndingMatrixRule[] | null | undefined, stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown, settledFlags?: ReadonlySet<string>): string | null {
   if (!matrix || matrix.length === 0) return null;
-  const best = closestForecastRow(buildEndingRows(matrix, stats, flags, inventory));
-  if (!best || best.total === 0) return null;
-  const name = best.title === "미발견 결말" ? (endingLean(matrix, best.id) ?? best.title) : `「${best.title}」`;
+  const best = leaningRow(matrix, stats, flags, inventory, settledFlags);
+  if (!best) return null;
+  const name = endingNameFor(matrix, best);
   // r209: the denominator counts the conditions this chapter still has to settle, so 「2/2 · 남은 조건」 can no longer read as "all met but one".
   // r210 (final review N5): a chapter-5 condition that is true right now (the other half of 「누적 부담 7 이상 + 김아라를 잃음」) is still undecided, so the tail says how many this chapter settles.
   const pendingTail = best.pendingNeeds.length
@@ -167,6 +264,19 @@ export function closestEndingBriefingLine(matrix: readonly EndingMatrixRule[] | 
   // r210 (final review N4): chapter 5's choices also move the truth and control routes, so an ending that asks for one of them can change before the end. r211 (E10): the rescue (compassion) and trade (underworld) routes move there too.
   const routeTail = (matrix.find((rule) => rule.ending_id === best.id)?.conditions ?? []).some((condition: unknown) => /^route\.(truth|control|compassion|underworld)=/u.test(String(condition))) ? " · 이 장의 선택으로 경로가 바뀌면 달라짐" : "";
   return `지금 기록이 가장 가까운 결말: ${name} · 조건 ${best.met}/${best.total + best.pending}${best.needs.length ? ` · 모자란 조건: ${best.needs[0]}` : pendingTail}${routeTail}`;
+}
+
+/** r215 (decision 2-2): the ending the result screen would pick if the run ended with the record as it is (the resolver's own rule; nothing unmet is hidden). The default ending is named as it is. */
+export function endingIfEndedNowLine(matrix: readonly EndingMatrixRule[] | null | undefined, stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown): string | null {
+  if (!matrix || matrix.length === 0) return null;
+  const state = stateOf(stats, flags, inventory);
+  const resolution = resolvePart1EndingRule(matrix, (condition) => checkConditions([condition], state));
+  const rule = resolution.rule;
+  if (!rule) return null;
+  const known = rule.ending_id === PART1_FALLBACK_ENDING_ID || seenEndings().includes(rule.ending_id);
+  const lean = known ? null : endingLean(matrix, rule.ending_id);
+  const name = known ? `「${rule.title}」` : lean ? `${lean} 결말` : "아직 못 본 결말";
+  return `지금 이대로 끝나면: ${name}${resolution.usedFallback ? " · 어느 결말의 조건도 채우지 못해 기본값이 됨" : ""}`;
 }
 
 /** Phone width (<= 480px); the forecast compass between chapters folds there (about 280px saved). */

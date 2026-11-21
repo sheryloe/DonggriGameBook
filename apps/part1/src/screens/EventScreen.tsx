@@ -24,7 +24,8 @@ import { hasTrackedTrust, resolveChoiceEconomyChips } from "../utils/choiceEcono
 import { relationshipTier } from "../utils/relationshipLedger";
 import { getPlayerSettings, textSpeedMultiplier } from "../utils/playerSettings";
 import { routeShiftText } from "../utils/koreanLabels";
-import { choiceEndingShiftLine } from "../components/EndingCompass";
+import { choiceClosedFlags, choiceEndingShiftLine, settledFinalChapterFlags } from "../components/EndingCompass";
+import type { ChoiceEndingShift } from "../components/EndingCompass";
 import { routeShiftEndingNote, routeShiftMutations } from "../components/AxisShiftToast";
 import "../styles/event-polish.css";
 
@@ -558,7 +559,7 @@ export const EventScreen: React.FC = () => {
 };
 
 const EventScreenBody: React.FC = () => {
-  const { currentChapterId, currentEventId, stats, flags, inventory, deadlineFlags, questTerminalStates, questResolutionReceipts } = useGameStore();
+  const { currentChapterId, currentEventId, stats, flags, inventory, deadlineFlags, questTerminalStates, questResolutionReceipts, completedEvents } = useGameStore();
   const [pendingChoiceId, setPendingChoiceId] = React.useState<string | null>(null);
   const [revealCompleted, setRevealCompleted] = React.useState(0);
   const [revealSkipped, setRevealSkipped] = React.useState(false);
@@ -814,6 +815,17 @@ const EventScreenBody: React.FC = () => {
   const [choiceCoachSeen, setChoiceCoachSeen] = React.useState(hasSeenChoiceCoach);
   const outcomeChoice = isOutcome ? event?.choices?.[0] ?? null : null;
   const singlePathChoice = !isOutcome && event && !event.combat && event.choices?.length === 1 ? event.choices[0] : null;
+  // r215 (F1·F2·F3): chapter 5 branch cards say what the choice does to the ending the briefing line names (the same row; chapter 5 flags count once the event that decides them has been passed).
+  const endingShifts = new Map<string, ChoiceEndingShift | null>();
+  if (chapter?.chapter_id === "CH05" && event && !isOutcome && (event.choices?.length ?? 0) > 1) {
+    const settledFlags = settledFinalChapterFlags(chapter.ending_matrix, chapter.events, completedEvents, flags);
+    for (const choice of event.choices ?? []) {
+      endingShifts.set(choice.choice_id, eventRunner.canSelectChoice(choice) ? choiceEndingShiftLine(chapter.ending_matrix, stats, flags, inventory, choice.effects ?? [], { settledFlags, closedFlags: choiceClosedFlags(event, choice, stats, flags, inventory) }) : null);
+    }
+  }
+  const shiftEntries = [...endingShifts.values()].filter((shift): shift is ChoiceEndingShift => Boolean(shift));
+  const silentShiftCount = shiftEntries.filter((shift) => shift.silent).length;
+  const endingShiftNote = silentShiftCount > 0 ? `${silentShiftCount === shiftEntries.length ? "이 장면의 선택은" : "줄이 없는 선택은"} 지금 가장 가까운 결말(${shiftEntries[0].endingName})까지의 거리를 바꾸지 않음` : null;
   const singlePathFallbackDelay = Math.min(
     SINGLE_PATH_FALLBACK_MAX_MS,
     SINGLE_PATH_FALLBACK_MIN_MS + Math.ceil(narrationText.length / 120) * 420,
@@ -1225,6 +1237,7 @@ const EventScreenBody: React.FC = () => {
                 고르면 되돌릴 수 없다. 카드에 적힌 시간·소음·물자가 이 선택으로 치를 값이다.
               </p>
             ) : null}
+            {endingShiftNote ? <p className="choice-ending-shift-note" data-choice-ending-shift-note="true">{endingShiftNote}</p> : null}
             <nav
               ref={choiceListRef}
               id={isCh01VerticalSlice ? "ch01-choice-list" : undefined}
@@ -1244,7 +1257,7 @@ const EventScreenBody: React.FC = () => {
               // Gamer review 22/24: a foldable card leads with the action sentence; the cost sentence returns with 「+N 상세」 (chips already carry the numbers).
               const cardFoldable = chipList(choice, event, { stats, flags, inventory }, repeatVisit).length > 3;
               const cardExpanded = chipsExpanded[choice.choice_id] === true;
-              const endingShift = chapter?.chapter_id === "CH05" && !isOutcome && !isSinglePathCard && (event.choices?.length ?? 0) > 1 ? choiceEndingShiftLine(chapter.ending_matrix, stats, flags, inventory, choice.effects ?? []) : null;
+              const endingShift = isSinglePathCard ? null : endingShifts.get(choice.choice_id) ?? null;
               return (
                 <button
                   key={choice.choice_id}
@@ -1282,7 +1295,7 @@ const EventScreenBody: React.FC = () => {
                     </>
                   ) : null}
                   {/* r214 (decision 3-2): on a chapter 5 branch card, what this choice does to the ending the record leans to (the briefing line's row). */}
-                  {enabled && endingShift ? <span className="choice-ending-shift" data-choice-ending-shift={endingShift.verdict}>{endingShift.text}</span> : null}
+                  {enabled && endingShift && !endingShift.silent ? <span className="choice-ending-shift" data-choice-ending-shift={endingShift.verdict}>{endingShift.text}</span> : null}
                   {enabled && deadlineLeads.has(choice.choice_id) ? (() => {
                     const lead = deadlineLeads.get(choice.choice_id)!;
                     const title = chapter?.quest_tracks?.find((quest) => quest.quest_track_id === lead.questId)?.title ?? lead.label;

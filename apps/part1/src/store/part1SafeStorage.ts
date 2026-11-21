@@ -71,13 +71,28 @@ export function removePart1PersistedState(storage: Storage, name: string): boole
   }
 }
 
+// r215 (gap #2): the engine reads these fields without a guard (`completedEvents.includes`, `Object.keys(stats)`), so a record whose copy of one is the wrong kind of value (`completedEvents: "BROKEN"`)
+// opened the game on a crash instead of the last good copy. A field that is absent is left alone (older saves and newer fields); one that is present must be the kind the engine reads.
+const ARRAY_FIELDS = ["completedEvents", "inventory", "visitedNodes", "failedQuestIds", "missedQuestIds"] as const;
+const OBJECT_FIELDS = ["stats", "flags"] as const;
+const NUMBER_FIELDS = ["day", "elapsedHours", "restCount"] as const;
+
+/** The first core field of a saved state that holds the wrong kind of value, or null when every core field present is the right kind. */
+export function part1SaveShapeProblem(state: Record<string, unknown>): string | null {
+  for (const key of ARRAY_FIELDS) if (state[key] !== undefined && !Array.isArray(state[key])) return key;
+  for (const key of OBJECT_FIELDS) if (state[key] !== undefined && !(state[key] !== null && typeof state[key] === "object" && !Array.isArray(state[key]))) return key;
+  for (const key of NUMBER_FIELDS) if (state[key] !== undefined && !(typeof state[key] === "number" && Number.isFinite(state[key]))) return key;
+  return null;
+}
+
 function envelope(raw: string | null): { valid: boolean; unsupported: boolean } {
   if (raw === null) return { valid: false, unsupported: false };
   try {
     const value = JSON.parse(raw) as { state?: unknown; version?: unknown };
     const version = Number(value?.version);
     const objectState = Boolean(value?.state) && typeof value.state === "object" && !Array.isArray(value.state);
-    return { valid: objectState && Number.isSafeInteger(version) && version >= 0 && version <= CURRENT_VERSION, unsupported: Number.isSafeInteger(version) && version > CURRENT_VERSION };
+    const shapeOk = objectState && part1SaveShapeProblem(value.state as Record<string, unknown>) === null;
+    return { valid: objectState && shapeOk && Number.isSafeInteger(version) && version >= 0 && version <= CURRENT_VERSION, unsupported: Number.isSafeInteger(version) && version > CURRENT_VERSION };
   } catch {
     return { valid: false, unsupported: false };
   }
