@@ -2,7 +2,7 @@ import React from "react";
 import { useGameStore } from "../store/gameStore";
 import { QuestJournal } from "./QuestJournal";
 import { RelationshipLedger } from "./RelationshipLedger";
-import { ROUTE_AXIS_LABELS, routeValueLabel, strainThresholdFromEndingTable, TERM_GUIDE } from "../utils/koreanLabels";
+import { ROUTE_AXIS_LABELS, routeValueLabel, strainDisplayName, strainThresholdFromEndingTable, TERM_GUIDE } from "../utils/koreanLabels";
 import { contentLoader } from "../loaders/contentLoader";
 import { SAFEHOUSE_REST_BUDGET_MAX } from "../utils/safehouseRest";
 
@@ -172,7 +172,7 @@ export const StatsModal: React.FC = () => {
 
         <StatsFold title="최근 기록" hint="마지막 4건">
           <ul style={{ margin: "0", paddingLeft: "18px", fontSize: "0.78rem", lineHeight: 1.6, color: "var(--text-muted)" }}>
-            {survivalLog.filter((entry) => !/\(\+0시간\)$/u.test(entry)).slice(-4).map((entry, index) => <li key={`${entry}-${index}`}>{entry}</li>)}
+            {survivalLog.filter((entry) => !/\(\+0시간\)$/u.test(entry)).slice(-4).map((entry, index) => <li key={`${entry}-${index}`}>{strainDisplayName(entry)}</li>)}
           </ul>
         </StatsFold>
       </section>

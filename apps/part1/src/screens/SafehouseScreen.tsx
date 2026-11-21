@@ -3,7 +3,7 @@ import { medicalStrength, useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
 import { describeDeadline, getActiveDeadlines, getItemUseEffect } from "../utils/survival";
-import { chapterLabel } from "../utils/koreanLabels";
+import { chapterLabel, strainDisplayName } from "../utils/koreanLabels";
 import { playChoiceSelect, stopEmergencyHum } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
 import { isMedicalSupply } from "../utils/itemSemantics";
@@ -39,7 +39,7 @@ const SAFEHOUSE_BACKDROPS: Record<string, string> = {
 // Gamer review 51 (2026-10-03): the log is the engine's record; on this screen its log-style prefixes read as system output
 // (「선택 결과 - …」, 「챕터 정산」). Display only — the stored lines are unchanged.
 function safehouseLogLine(entry: string): string {
-  return entry.replace(/^선택 결과 - /u, "결과 · ").replace(/챕터 정산/gu, "장 정산").replace(/ \/ 얻은 것: /gu, " · 얻은 것 ").replace(/ \/ 위험: /gu, " · 위험 ");
+  return strainDisplayName(entry).replace(/^선택 결과 - /u, "결과 · ").replace(/챕터 정산/gu, "장 정산").replace(/ \/ 얻은 것: /gu, " · 얻은 것 ").replace(/ \/ 위험: /gu, " · 위험 ");
 }
 
 /** A path the media index does not know yet throws in the resolver; the room then simply has no picture. */

@@ -148,6 +148,15 @@ export function withDirectionParticle(noun: string): string {
   return `${trimmed}${batchim && !isRieul ? "으로" : "로"}`;
 }
 
+/**
+ * r217: the same number has one name on screen. The chapter files write route.strain as 「긴장 +1」 in a few choice labels and previews, while the card chip, the 용어 풀이, the map bar,
+ * 내 정보 and the ending screen say 「누적 부담」. Display only: a 「긴장」 that is followed by an amount (「긴장 +2」, 「긴장이 1」, 「긴장 2가」) reads 「누적 부담」; prose without an amount is untouched,
+ * and the stored text (chapter JSON, saved log lines) is not rewritten.
+ */
+export function strainDisplayName(text: string): string {
+  return text.replace(/긴장(?=(?:이|가|은|는)?\s*[+-]?\d)/gu, "누적 부담");
+}
+
 /** r216: the smallest 「route.strain>=N」 an ending of the chapter 5 table asks for (one calculation for the map bar and the 용어 풀이); null while the table is not loaded. */
 export function strainThresholdFromEndingTable(matrix: ReadonlyArray<{ conditions?: ReadonlyArray<unknown> }> | null | undefined): number | null {
   const values = (matrix ?? []).flatMap((rule) => (rule.conditions ?? []).map((condition) => /^route\.strain>=(\d+)$/u.exec(String(condition))?.[1]).filter((value): value is string => Boolean(value)).map(Number));

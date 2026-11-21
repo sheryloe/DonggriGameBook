@@ -4,7 +4,7 @@ import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
 import { Typewriter } from "../components/Typewriter";
 import { RouteSummaryReceipt } from "../components/RouteSummaryReceipt";
-import { chapterLabel, TERM_GUIDE } from "../utils/koreanLabels";
+import { chapterLabel, strainDisplayName, TERM_GUIDE } from "../utils/koreanLabels";
 import { playFrameCue } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
 import { applyFrameTone, part1FrameTone, prefersReducedMotion, runFrameCue, SIGNAL_CUT_MS } from "../utils/frameFx";
@@ -182,9 +182,9 @@ function chipList(
   repeatAttempt = false,
 ): Array<{ label: string; value: string; tone: string }> {
   const authored = [
-    choice.gain_label ? { label: "얻는 것", value: choice.gain_label, tone: "gain" } : null,
-    choice.cost_label ? { label: "대가", value: choice.cost_label, tone: "cost" } : null,
-    choice.risk_label ? { label: "주의", value: choice.risk_label, tone: "risk" } : null,
+    choice.gain_label ? { label: "얻는 것", value: strainDisplayName(choice.gain_label), tone: "gain" } : null,
+    choice.cost_label ? { label: "대가", value: strainDisplayName(choice.cost_label), tone: "cost" } : null,
+    choice.risk_label ? { label: "주의", value: strainDisplayName(choice.risk_label), tone: "risk" } : null,
   ].filter(Boolean) as Array<{ label: string; value: string; tone: string }>;
   const computed = resolveChoiceEconomyChips(event, choice, state, (target) => contentLoader.getItem(target.replace(/^item:/u, ""))?.name_ko ?? null, repeatAttempt);
   // 「소음 +3」 (computed) and an authored 「대가 · 소음 3」 are the same cost; compare without spaces and signs.
@@ -287,13 +287,13 @@ function previewLead(preview: string): string {
 }
 
 function compactChoicePreview(choice: Choice): string {
-  if (choice.preview) return compactText(previewLead(choice.preview), 56);
-  const gain = compactText(choice.gain_label, 15);
-  const risk = compactText(choice.risk_label, 15);
-  const cost = compactText(choice.cost_label, 15);
+  if (choice.preview) return compactText(previewLead(strainDisplayName(choice.preview)), 56);
+  const gain = compactText(strainDisplayName(choice.gain_label ?? ""), 15);
+  const risk = compactText(strainDisplayName(choice.risk_label ?? ""), 15);
+  const cost = compactText(strainDisplayName(choice.cost_label ?? ""), 15);
   if (gain && risk) return `얻음 ${gain} / 주의 ${risk}`;
   if (gain && cost) return `얻음 ${gain} / 대가 ${cost}`;
-  return compactText(choice.preview, 56);
+  return compactText(strainDisplayName(choice.preview ?? ""), 56);
 }
 
 function firstThreeCue(chapterId: string | null | undefined, eventId: string | null | undefined) {
@@ -1293,7 +1293,7 @@ const EventScreenBody: React.FC = () => {
                   <strong>{choice.label}</strong>
                   {isSinglePathCard ? (
                     <>
-                      {choice.preview ? <small className="choice-preview-full">{choice.preview}</small> : null}
+                      {choice.preview ? <small className="choice-preview-full">{strainDisplayName(choice.preview)}</small> : null}
                       {voiceLinesPending || !autoAdvance || singlePathFocused || modalOpen ? null : <span key={`armed-${event.event_id}-${pageVisible ? "on" : "off"}`} className="single-path-timer" aria-hidden="true" style={{ animationDuration: `${singlePathAdvanceDelay}ms` }} />}
                       {/* Gamer review 7: the note repeated the card's own head line ("자동 진행 경로") in a 60-character sentence;
                           it now says only when the scene moves on and that a tap moves it now. */}
@@ -1305,7 +1305,7 @@ const EventScreenBody: React.FC = () => {
                     </>
                   ) : choice.preview ? (
                     <>
-                      <small className="choice-preview-full" data-preview-mode={cardFoldable && !cardExpanded ? "lead" : "full"}>{cardFoldable && !cardExpanded ? previewLead(choice.preview) : choice.preview}</small>
+                      <small className="choice-preview-full" data-preview-mode={cardFoldable && !cardExpanded ? "lead" : "full"}>{strainDisplayName(cardFoldable && !cardExpanded ? previewLead(choice.preview) : choice.preview)}</small>
                       <small className="choice-preview-compact">{compactChoicePreview(choice)}</small>
                     </>
                   ) : null}
