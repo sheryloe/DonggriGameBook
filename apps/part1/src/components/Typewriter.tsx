@@ -97,7 +97,7 @@ export const Typewriter: React.FC<TypewriterProps> = ({
   }, [text, speed, delay, onComplete, instant]);
 
   return (
-    <span className={`typing-container ${className}`}>
+    <span className={`typing-container ${className}${!isComplete && displayedText.length === 0 ? " is-pending" : ""}`}>
       {/* a11y: screen readers get the whole line at once; the per-frame reveal is visual only (it used to stream
           a few characters at a time into the scene's live region). */}
       <span className="sr-only">{text}</span>

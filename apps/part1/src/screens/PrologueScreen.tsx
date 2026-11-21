@@ -396,8 +396,10 @@ export const PrologueScreen: React.FC = () => {
           <p className="prologue-sequence__status">보존 신호 01 // 재생 대기</p>
           <h1 ref={readyHeadingRef} id="prologue-ready-title" tabIndex={-1}>죽은 도시에서<br />호출 하나가 돌아왔다.</h1>
           <p>여의도 폐방송동에서 회수된 마지막 {Math.floor(PROLOGUE_TOTAL_DURATION_MS / 1000)}초입니다.</p>
-          {/* r180 (rescore row 100, user decision 2026-10-28): the target length of a normal first run, from the reading-time estimate in lane-row100 (100 min, 70-140 min, 15-25 min a chapter). */}
-          <p className="prologue-sequence__run-length" data-part1-run-length="100">처음 끝까지 약 1시간 40분, 한 장에 15~25분입니다.</p>
+          {/* r180 (rescore row 100, user decision 2026-10-28) put 100 min / 15-25 min a chapter here. r216 (gap #24) re-measured it on the six driver runs of r215: the screens each run really showed (scene lines, 70% of the choice-card text,
+              3 s a choice, 6 s a battle press, 6 s a map step, 10 s any other screen) at 400 chars a minute gives 94 min for the five chapters (79-119 at 500-300 chars a minute) and, per chapter, 17 / 14 / 28 / 20 / 15 min.
+              The chapter files' estimated_first_run_minutes (10/10/10/10/12) is a different, shorter number and is left as it is. */}
+          <p className="prologue-sequence__run-length" data-part1-run-length="94">처음 끝까지 약 1시간 30분, 한 장에 15~20분입니다. 제3장만 30분 가까이 걸립니다.</p>
           {endingsFound ? (
             <p className="prologue-endings-progress" data-part1-endings-progress={endingsFound.found}>
               이 브라우저에서 찾은 결말 {endingsFound.found}/{endingsFound.total}

@@ -2,7 +2,8 @@ import React from "react";
 import { useGameStore } from "../store/gameStore";
 import { QuestJournal } from "./QuestJournal";
 import { RelationshipLedger } from "./RelationshipLedger";
-import { ROUTE_AXIS_LABELS, routeValueLabel } from "../utils/koreanLabels";
+import { ROUTE_AXIS_LABELS, routeValueLabel, strainThresholdFromEndingTable, TERM_GUIDE } from "../utils/koreanLabels";
+import { contentLoader } from "../loaders/contentLoader";
 import { SAFEHOUSE_REST_BUDGET_MAX } from "../utils/safehouseRest";
 
 type StatRow = { label: string; value: string; color: string };
@@ -36,8 +37,20 @@ export const StatsModal: React.FC = () => {
     return () => previousFocusRef.current?.focus();
   }, [isStatsOpen]);
 
+  // r216 (gap #15): the same 「누적 부담 N / 기준」 the map bar shows. The threshold sits in the chapter 5 ending table, which a run loads when chapter 4 ends; as on the map, once any strain has built up the table is fetched here.
+  const [, setEndingTableReady] = React.useState(false);
+  const strainBuilt = Number(stats["route.strain"] ?? 0) > 0;
+  React.useEffect(() => {
+    if (!isStatsOpen || !strainBuilt || contentLoader.getChapter("CH05")) return undefined;
+    let cancelled = false;
+    contentLoader.ensureChapter("CH05").then(() => { if (!cancelled) setEndingTableReady(true); }).catch(() => undefined);
+    return () => { cancelled = true; };
+  }, [isStatsOpen, strainBuilt]);
+
   if (!isStatsOpen) return null;
 
+  const strainNow = Math.round(Number(stats["route.strain"] ?? 0));
+  const strainThreshold = strainThresholdFromEndingTable(contentLoader.getChapter("CH05")?.ending_matrix);
   const injury = Number(stats.injury ?? 0);
   const infection = Number(stats.infection ?? stats.contamination ?? 0);
   const chapterRestsLeft = currentChapterId ? Number(safehouseRestBudgets[currentChapterId] ?? SAFEHOUSE_REST_BUDGET_MAX) : SAFEHOUSE_REST_BUDGET_MAX;
@@ -49,6 +62,8 @@ export const StatsModal: React.FC = () => {
     { label: "오염", value: String(Math.round(Number(stats.contamination ?? 0))), color: Number(stats.contamination ?? 0) > 70 ? "var(--primary-color)" : "var(--text-muted)" },
     // 9. Same warning line as the HUD (above 70).
     { label: "소음", value: String(stats.noise ?? 0), color: Number(stats.noise) > 70 ? "var(--primary-color)" : "var(--text-muted)" },
+    // r216: same number and same threshold as the map bar (「누적 부담 N / 기준」); the 용어 풀이 fold below says what builds it.
+    { label: "누적 부담", value: strainThreshold !== null ? `${strainNow} / ${strainThreshold}` : String(strainNow), color: strainThreshold !== null && strainNow >= strainThreshold ? "var(--primary-color)" : "var(--text-main)" },
     { label: "현재 시간", value: `Day ${day} · ${timeBlock}`, color: "var(--accent-color)" },
     { label: "누적 경과", value: `${elapsedHours}시간`, color: "var(--text-main)" },
     { label: "휴식 횟수", value: `${restCount}회 · 이 장 남은 휴식 ${chapterRestsLeft}/${SAFEHOUSE_REST_BUDGET_MAX}`, color: chapterRestsLeft <= 0 ? "var(--primary-color)" : "var(--text-main)" },
@@ -56,8 +71,8 @@ export const StatsModal: React.FC = () => {
   ];
   // r185 (row 59): the window's first screen holds the rules and the six numbers that move with every choice; the clock, rest budget, failed deadlines and
   // the ending axes sit in a fold under them (the rows are the same, just two groups).
-  const coreRows = rows.slice(0, 6);
-  const progressRows = rows.slice(6);
+  const coreRows = rows.slice(0, 7);
+  const progressRows = rows.slice(7);
   // WI-159: the ending is read from these four axes; show where they stand right now.
   const routeRows = ["route.truth", "route.control", "route.compassion", "route.underworld"]
     .filter((key) => stats[key] != null && stats[key] !== "")
@@ -128,6 +143,18 @@ export const StatsModal: React.FC = () => {
         <div className="stats-detail-grid stats-core-grid" style={{ gap: "8px", marginTop: "12px" }}>
           {coreRows.map(renderRow)}
         </div>
+
+        {/* r216 (gap #15): one place that says what the words mean; closed by default, the first card that carries one of them points here. */}
+        <StatsFold title="용어 풀이" hint="누적 부담 · 경로 축 · 접근 압박 · 오염 · 기력">
+          <dl className="stats-terms" data-part1-term-guide="true">
+            {TERM_GUIDE.map((term) => (
+              <div key={term.key} data-term={term.key}>
+                <dt>{term.label}</dt>
+                <dd>{term.body({ strainThreshold })}</dd>
+              </div>
+            ))}
+          </dl>
+        </StatsFold>
 
         <StatsFold title="진행 기록" hint="시간 · 휴식 · 기한 실패 · 결말 축">
           <div className="stats-detail-grid" style={{ gap: "8px" }}>

@@ -147,3 +147,63 @@ export function withDirectionParticle(noun: string): string {
   const isRieul = (code >= 0xac00 && code <= 0xd7a3 && (code - 0xac00) % 28 === 8) || "178".includes(sounded[sounded.length - 1]);
   return `${trimmed}${batchim && !isRieul ? "으로" : "로"}`;
 }
+
+/** r216: the smallest 「route.strain>=N」 an ending of the chapter 5 table asks for (one calculation for the map bar and the 용어 풀이); null while the table is not loaded. */
+export function strainThresholdFromEndingTable(matrix: ReadonlyArray<{ conditions?: ReadonlyArray<unknown> }> | null | undefined): number | null {
+  const values = (matrix ?? []).flatMap((rule) => (rule.conditions ?? []).map((condition) => /^route\.strain>=(\d+)$/u.exec(String(condition))?.[1]).filter((value): value is string => Boolean(value)).map(Number));
+  return values.length > 0 ? Math.min(...values) : null;
+}
+
+/**
+ * r216 (gap #15·#16): the words a first-time player meets before anything explains them, in one place. `body` is the 「내 정보」 › 「용어 풀이」 text; `short` is the one line
+ * shown the first time a card carries one of the `chips` labels. Numbers that belong to the data (the strain threshold) come in through the context, they are not typed here.
+ * Facts follow the engine: eventRunner/gameStore never lower route.strain on rest, set_value overwrites a route, the ending table reads route values, and the battle meter is named 「접근 압박 · 0이면 이탈」.
+ */
+export interface TermGuideEntry {
+  key: string;
+  label: string;
+  /** Card chip labels (resolveChoiceEconomyChips) that make this term appear on a screen; empty when the screen itself already names and explains it. */
+  chips: readonly string[];
+  short: string;
+  body: (context: { strainThreshold: number | null }) => string;
+}
+
+export const TERM_GUIDE: readonly TermGuideEntry[] = [
+  {
+    key: "strain",
+    label: "누적 부담",
+    chips: ["누적 부담"],
+    short: "「누적 부담」은 카드에 적힌 만큼 쌓이고 휴식으로는 줄지 않는다. 쌓인 값은 결말 조건에도 쓰인다. 풀이는 「내 정보」의 「용어 풀이」에 있다.",
+    body: ({ strainThreshold }) => `위험한 선택을 고르면 카드에 「누적 부담 +N」으로 적힌 만큼 쌓입니다. 휴식·치료·물자는 이 수치를 줄이지 않습니다. ${strainThreshold !== null
+      ? `${strainThreshold} 이상이면 이 값을 요구하는 결말의 조건 하나가 채워집니다. 그 결말은 같은 조건표의 다른 조건도 함께 채워져야 하므로, 이 값 하나로 결말이 정해지지는 않습니다. 지도 아래 띠에도 같은 수가 「누적 부담 N / ${strainThreshold}」로 표시됩니다.`
+      : "결말이 요구하는 값은 제5장 자료를 불러오면 이곳에 적힙니다."}`,
+  },
+  {
+    key: "route",
+    label: "경로 축과 성향 점수",
+    chips: ["진실 경로", "통제 경로", "구조 경로", "거래 경로", "진실 성향", "통제 성향", "구조 성향", "거래 성향"],
+    short: "「…성향 +1」은 그 방향을 고른 횟수의 점수이고, 「…경로」는 선택으로 정해지는 이름 붙은 값이다. 결말은 경로 값을 읽는다. 풀이는 「내 정보」의 「용어 풀이」에 있다.",
+    body: () => "경로(진실·통제·구조·거래)는 이름이 붙은 값입니다. 진실 경로라면 「진실」이나 「침묵」이고, 뒤의 선택이 덮어씁니다. 성향은 같은 방향을 고를 때 +1, 반대로 고를 때 -1이 되는 점수입니다. 결말 조건표가 직접 읽는 것은 경로 값이고, 성향 점수는 그 방향으로 얼마나 기울었는지 남긴 기록입니다.",
+  },
+  {
+    key: "pressure",
+    label: "접근 압박",
+    chips: [],
+    short: "",
+    body: () => "교전에서 감염체가 얼마나 가까이 왔는지 보여 주는 막대입니다. 0이 되면 빠져나가고 교전이 끝납니다. 카드가 실패하거나 숨을 고르는 동안에는 올라갑니다. 전투 화면의 막대에 「접근 압박 · 0이면 이탈」이라고 적혀 있습니다.",
+  },
+  {
+    key: "contamination",
+    label: "오염과 감염 위험",
+    chips: ["오염"],
+    short: "「오염」이 오르면 그 4분의 1만큼 감염 위험도 따라 오른다. 감염 위험이 100%가 되면 기록이 끊긴다.",
+    body: () => "카드의 「오염 +N」만큼 오염이 오르고, 오를 때마다 그 4분의 1만큼 감염 위험도 오릅니다. 감염 위험이 100%가 되면 부상 100%와 같이 그 장의 기록이 끊깁니다. 은신처에 처음 도착하면 줄어들고, 휴식으로도 회복할 수 있지만 기한을 씁니다.",
+  },
+  {
+    key: "stamina",
+    label: "기력",
+    chips: [],
+    short: "",
+    body: () => "교전 카드와 무리한 행동을 쓸 때 줄어듭니다. 0이 되면 탈진해서 쓸 수 있는 카드가 줄어듭니다. 교전 중 숨 고르기와 은신처 휴식으로 회복합니다.",
+  },
+];

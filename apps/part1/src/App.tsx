@@ -12,6 +12,7 @@ import { markRunStarted, startActiveClock } from "./utils/runClock";
 import { getPart1LastSaveFailed, getPart1SaveState, markPart1SaveOwnedByOtherTab, type Part1SaveStateDetail } from "./store/part1SafeStorage";
 import { contentLoader, isPart1StaleReleaseDetail, type GameContentBundle } from "./loaders/contentLoader";
 import { part1RuntimeClosureRecoveryMessage } from "./loaders/runtimeClosure";
+import runtimeClosure from "./content/runtimeClosure.json";
 import type { Part1ResourceKind, Part1ResourceStateDetail } from "./loaders/runtimeLoadPolicy";
 import { eventRunner } from "./engine/eventRunner";
 import { HUD } from "./components/HUD";
@@ -257,6 +258,44 @@ function useScrollAwayBar(pinned: boolean): boolean {
 }
 const RESUME_SCREEN_LABELS: Record<string, string> = { PROLOGUE: "프롤로그", BRIEFING: "브리핑", CHAPTER_MAP: "지도", EVENT: "현장", BATTLE: "교전", SAFEHOUSE: "은신처", DEADLINE_CONSEQUENCE: "기한 결과", RESULT: "장 결과", FAILURE: "기록 중단" };
 
+// r216 (gap #25): the settings panel's 「만든 것 · 버전」. The release number is the one hand-kept value here; the content and media ids come from the build's own runtimeClosure.json,
+// and the credit sentences are read from the same public/media-rights.json the footer notice and /service-info.html are built from (nothing is retyped, so it cannot drift from it).
+const PART1_RELEASE_LABEL = "r216";
+interface MediaRightsFile { declarations?: { art?: string; tts?: string; bgm_sfx?: string }; counts?: Record<string, number>; release_boundary?: string }
+function shortClosureId(value: string): string {
+  const parts = String(value ?? "").split("-");
+  return parts.length >= 3 ? `${parts[0]}-${parts[1].slice(0, 8)}-${parts[2].slice(0, 8)}` : String(value ?? "");
+}
+const SettingsCredits: React.FC = () => {
+  const [rights, setRights] = useState<MediaRightsFile | "failed" | null>(null);
+  const loadRights = () => {
+    if (rights && rights !== "failed") return;
+    fetch("/media-rights.json", { cache: "no-cache" })
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error("media-rights"))))
+      .then((json: MediaRightsFile) => setRights(json))
+      .catch(() => setRights("failed"));
+  };
+  const declarations = rights && rights !== "failed" ? rights.declarations : undefined;
+  return (
+    <details className="settings-credits" data-part1-credits="true" onToggle={(event) => { if ((event.currentTarget as HTMLDetailsElement).open) loadRights(); }}>
+      <summary>만든 것 · 버전</summary>
+      <div className="settings-credits__body">
+        <p data-part1-version="true">릴리스 {PART1_RELEASE_LABEL} · 콘텐츠 {shortClosureId(runtimeClosure.content_version)}</p>
+        <p>글꼴: 글꼴 파일을 내려받지 않고 기기에 설치된 시스템 글꼴을 씁니다.</p>
+        {declarations ? (
+          <>
+            <p>그림: {declarations.art}</p>
+            <p>음성: {declarations.tts}</p>
+            <p>배경음악·효과음: {declarations.bgm_sfx}</p>
+            {rights && rights !== "failed" && rights.release_boundary ? <p>{rights.release_boundary}</p> : null}
+          </>
+        ) : rights === "failed" ? <p role="status">권리 목록을 불러오지 못했습니다. 아래 「미디어 권리 선언」 링크로 직접 볼 수 있습니다.</p> : <p role="status">권리 목록을 불러오는 중입니다.</p>}
+        <p className="settings-credits__links"><a href="/service-info.html" target="_blank" rel="noopener">서비스 정보</a> · <a href="/media-rights.json" target="_blank" rel="noopener">미디어 권리 선언</a> · <a href="/third-party-notices.json" target="_blank" rel="noopener">제3자 소프트웨어</a></p>
+      </div>
+    </details>
+  );
+};
+
 const App: React.FC<AppProps> = ({ initialContentLoad }) => {
   const {
     currentScreenId,
@@ -285,6 +324,8 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
   // Gamer review 77: muting one channel meant dragging its slider to zero and guessing the old level on the way back.
   const lastAudioLevel = useRef<Record<AudioChannel, number>>({ bgm: 1, sfx: 1, voice: 1 });
   const [onboardingDismissed, setOnboardingDismissed] = useState(() => hasSeenOnboarding());
+  // r216 (gap #16): 「다시 보지 않기」 used to be final. The settings panel reopens the same overlay on any screen; a new game leaves the 「다시 보지 않기」 choice as it is (it is a browser setting, not part of the run).
+  const [onboardingReopened, setOnboardingReopened] = useState(false);
   const [playerSettings, setPlayerSettings] = useState(() => getPlayerSettings());
   useEffect(() => subscribePlayerSettings(setPlayerSettings), []);
   const [audioMix, setAudioMixState] = useState<AudioMix>(() => getAudioMix());
@@ -757,6 +798,8 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
             <input id="part1-setting-contrast" type="checkbox" checked={playerSettings.highContrast} onChange={(event) => updatePlayerSettings({ highContrast: event.target.checked })} />
             <output>{playerSettings.highContrast ? "켬 (흐린 글자·테두리를 밝게)" : "끔"}</output>
           </label>
+          <button type="button" className="secondary-action tactical-frame settings-reopen-guide" data-part1-onboarding-reopen="true" onClick={() => { setSettingsOpen(false); setOnboardingReopened(true); }}>처음 안내 다시 보기</button>
+          <SettingsCredits />
         </section>
       ) : null}
       {dockInHud(<div className="audio-mixer-toggles" style={{ display: "flex", gap: "6px", justifyContent: "flex-end" }}>
@@ -842,6 +885,7 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
     >
       <AmbientFX />
       {!showResumeGate && !isCinematicPrologue && !onboardingDismissed && currentScreenId === "BRIEFING" && currentChapterId === "CH01" ? <OnboardingOverlay onClose={() => setOnboardingDismissed(true)} /> : null}
+      {!showResumeGate && !isCinematicPrologue && onboardingReopened ? <OnboardingOverlay onClose={() => setOnboardingReopened(false)} /> : null}
       {/* Gamer review 97: keyboard and screen-reader users land on the HUD first; this jumps straight to the scene. */}
       {!showResumeGate && !isCinematicPrologue ? <a className="skip-to-content" href="#part1-main">본문으로 건너뛰기</a> : null}
       {!showResumeGate && !isCinematicPrologue ? <HUD /> : null}

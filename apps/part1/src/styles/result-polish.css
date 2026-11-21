@@ -136,8 +136,10 @@
 .failure-screen .failure-card h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: 1.04; letter-spacing: -0.04em; }
 .failure-screen .failure-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; margin: 20px 0 14px; }
 .failure-screen .failure-readouts > div { padding: 12px 14px; }
-.failure-screen .failure-readouts > div[data-fatal="false"] { opacity: 0.55; }
-.failure-screen .failure-readouts > div[data-fatal="false"] strong { color: var(--text-main); }
+/* r216 (gap #17): the non-fatal readout used to be faded with opacity .55, which took the label to about 2.1:1. Emphasis now comes from the fatal one's red ground and ring; every label and value keeps its full colour. */
+.failure-screen .failure-readouts > div[data-fatal="false"] { background: rgba(255, 255, 255, 0.04); }
+.failure-screen .failure-readouts > div[data-fatal="false"] strong { color: #dfe5e2; font-weight: 600; }
+.failure-screen .failure-readouts > div > span { color: #d5dbd8; }
 .failure-screen .failure-readouts > div[data-fatal="true"] { background: rgba(227, 75, 75, 0.18); box-shadow: inset 0 0 0 1px rgba(255, 143, 134, 0.55); }
 .failure-screen .failure-readouts strong { margin-top: 4px; font-size: clamp(1.6rem, 6vw, 2rem); line-height: 1.1; }
 .failure-screen .failure-readouts small { display: block; margin-top: 2px; color: #ffb0a8; font-family: var(--mono-family); font-size: 0.72rem; }
@@ -290,4 +292,27 @@
   .result-screen.result-screen--ending .result-record-fold > .result-stats { padding-inline: 8px; gap: 6px !important; }
   .result-screen.result-screen--ending .result-layout .result-stats > div { padding-inline: 2px; }
   .result-screen.result-screen--ending .result-stat-delta { white-space: nowrap; }
+}
+
+/* r216 (gap #18): coda step / hold controls. */
+.ending-coda-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.ending-coda-controls .secondary-action { min-height: 44px; }
+.ending-coda-controls__note { color: var(--text-muted); font-size: 0.8rem; line-height: 1.5; }
+
+/* r216 (gap #19): on a page narrower than 320px (a 375px phone at 200% zoom is 188px) the result column took its widest child's width and ran off the right edge. Only pages under 320px are affected. */
+@media (max-width: 319px) {
+  .result-screen .result-layout { grid-template-columns: minmax(0, 1fr); }
+  .result-screen .result-layout > * { min-width: 0; }
+  .result-screen .result-layout [style*="minmax(210px"], .result-screen .result-layout [style*="minmax(180px"], .result-screen .result-layout [style*="minmax(150px"], .failure-screen .failure-restart-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .result-screen .result-layout button, .result-screen .result-layout .secondary-action, .result-screen .result-layout .primary-action { white-space: normal; max-width: 100%; }
+}
+
+/* r216: the jump line under the ending title, and a flatter coda picture on phones (16:9 -> 2.6:1, about 55px less before the closing scene); the jump line is hidden from 900px up, where the action is already about two screens down. */
+.result-screen .result-jump-next { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 10px; padding: 6px 14px; background: rgba(156, 207, 214, 0.1); border: 1px solid var(--line-soft); color: var(--accent-color); font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+.result-screen .result-jump-next:hover, .result-screen .result-jump-next:focus-visible { background: rgba(156, 207, 214, 0.2); outline: 2px solid var(--accent-color); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .result-screen--ending .ending-coda-frame { aspect-ratio: 2.6 / 1; }
+}
+@media (min-width: 900px) {
+  .result-screen .result-jump-next { display: none; }
 }

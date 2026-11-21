@@ -524,6 +524,17 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
               <button type="button" className="result-ending-coda-replay tactical-frame" data-part1-ending-coda-replay="true" aria-pressed={codaReplaying} onClick={() => { void replayPart1EndingCoda(endingCoda?.audioSlot); setCodaReplaying(true); window.setTimeout(() => setCodaReplaying(false), 4000); }}>{codaReplaying ? "듣는 중…" : "다시 듣기"}</button>
             </p>
           ) : null}
+          {/* r216 (UI: panels stacked before the next action): the goal line and 「다른 선택으로 새 게임」 sit after the coda and the closing scene (about the third screen at 375). This one line, in the first screen, takes the reader to them;
+              nothing is folded or removed, and the order of the ending text, the coda and the actions is the same. */}
+          {ending && phase >= 3 ? (
+            <button type="button" className="result-jump-next tactical-frame" data-part1-jump-next="true" onClick={() => {
+              const target = document.getElementById("part1-ending-next");
+              if (!target) return;
+              target.scrollIntoView({ block: "start", behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+              if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+              target.focus({ preventScroll: true });
+            }}>목표 확인 · 다른 선택으로 새 게임 ↓</button>
+          ) : null}
           {/* Gamer review 100: a finished record says how long it took and how much of the ending set it leaves open. */}
           {isLastChapter && ending && playedMinutes !== null ? (
             <p className="result-run-length" data-part1-run-minutes={playedMinutes} style={{ marginTop: "10px", color: "var(--text-muted)", fontSize: "0.9rem" }}>
@@ -579,7 +590,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         {/* Gamer review 95/96 (2026-10-03): on a phone the record-keeping and new-game buttons sat ~8,300px down, under every
             ledger. They now follow the closing scene, with one line on the goals and one on the endings still unseen. */}
         {ending && phase >= 3 ? (
-          <section className="ending-next tactical-frame" aria-label="결말 이후 할 일" data-part1-ending-next="true">
+          <section id="part1-ending-next" className="ending-next tactical-frame" aria-label="결말 이후 할 일" data-part1-ending-next="true">
             <p className="ending-next__goal" data-complete={hasIncompleteRequired ? "false" : "true"}>
               <b>{readinessTitle}</b> · 필수 목표 {completedRequiredCount}/{requiredObjectives.length || 0}
             </p>

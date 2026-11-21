@@ -381,3 +381,12 @@
   .event-screen .novel-event-layout .novel-choice-card:not(.is-single-path) .choice-chip:not(.choice-chip-more),
   .event-screen .novel-event-layout .ch01-choice-list.is-revealed .novel-choice-card .choice-chip:not(.choice-chip-more) { padding: 2px 3px; min-height: 22px; }
 }
+
+/* r216 (UI 「흐린 선택지」): while the scene text types out, the cards sat at opacity .42 (text about 2.4:1). They keep their colours now; the not-yet-open state is a desaturated look and a dashed inner line.
+   A tap during the reveal still finishes the text first, as before. */
+.event-screen .choice-card.is-locked,
+.event-screen .choice-card.fx-choice-enter.is-locked { opacity: 1; filter: grayscale(0.6) brightness(0.94); outline: 1px dashed rgba(156, 207, 214, 0.3); outline-offset: -3px; }
+
+/* r216 (UI 「빈 대사 칸」): a block whose first line has not started typing is not drawn (frame and speaker row included). Its room stays reserved, so nothing under it moves. */
+.event-screen .scene-block:has(.typing-container.is-pending):not(:has(.typing-container:not(.is-pending))) { opacity: 0; }
+.event-screen .scene-block { transition: opacity 0.18s ease-out; }

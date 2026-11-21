@@ -4,7 +4,7 @@ import { resolvePart1RuntimeAssetUrl } from "@donggrol/app-runtime/part1-assets"
 import { useGameStore } from "../store/gameStore";
 import type { MapNode } from "../types/game";
 import { contentLoader } from "../loaders/contentLoader";
-import { chapterLabel, withTopicParticle } from "../utils/koreanLabels";
+import { chapterLabel, strainThresholdFromEndingTable, withTopicParticle } from "../utils/koreanLabels";
 import { eventRunner } from "../engine/eventRunner";
 import { playChoiceSelect, playMapLocked, playMapTravel, unlockAudio } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
@@ -662,10 +662,7 @@ export const ChapterMapScreen: React.FC = () => {
     healItemInBag ? "보관함의 의료품" : "",
   ].filter(Boolean));
   // r211 (B3): 누적 부담 near or past the value an ending asks for. The threshold is read from the chapter 5 ending table (no ending name: unseen titles stay hidden), and the ending conditions themselves are untouched.
-  const strainThreshold = (() => {
-    const values = (contentLoader.getChapter("CH05")?.ending_matrix ?? []).flatMap((rule) => (rule.conditions ?? []).map((condition: unknown) => /^route\.strain>=(\d+)$/u.exec(String(condition))?.[1]).filter((value): value is string => Boolean(value)).map(Number));
-    return values.length > 0 ? Math.min(...values) : null;
-  })();
+  const strainThreshold = strainThresholdFromEndingTable(contentLoader.getChapter("CH05")?.ending_matrix);
   const strainNow = Math.round(Number(store.stats["route.strain"] ?? 0));
   const strainLine = strainThreshold !== null && strainNow >= strainThreshold - 3
     ? `누적 부담 ${strainNow} / ${strainThreshold}${strainNow >= strainThreshold ? " · 이 값을 요구하는 결말의 조건 하나 충족" : ` · 기준까지 ${strainThreshold - strainNow} · 이 값을 요구하는 결말이 있음`}`

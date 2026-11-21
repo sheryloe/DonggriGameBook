@@ -63,7 +63,7 @@ export const OnboardingOverlay: React.FC<{ onClose: () => void }> = ({ onClose }
         </ul>
         {/* r124 review 5 (2026-10-03): 「설정」 moved from the bottom-right corner into the top row at every width — the HUD's
             button row on the map and in scenes, the scene-sense row on screens without a HUD (this briefing included). */}
-        <p className="onboarding-note">지도와 장면 화면 위쪽의 수치를 누르면 뜻을 볼 수 있다. 글자 속도와 크기는 화면 위쪽 오른쪽 「설정」에서 바꾼다.</p>
+        <p className="onboarding-note">지도와 장면 화면 위쪽의 수치를 누르면 뜻을 볼 수 있다. 글자 속도와 크기는 화면 위쪽 오른쪽 「설정」에서 바꾼다. 누적 부담·경로 축·접근 압박·오염·기력의 뜻은 「내 정보」의 「용어 풀이」에 있고, 이 안내는 「설정」에서 다시 열 수 있다.</p>
         <div className="onboarding-actions">
           <label><input id="part1-onboarding-remember" type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} /> 다시 보지 않기</label>
           <button ref={closeRef} type="button" className="primary-action tactical-frame" data-part1-onboarding-close="true" onClick={close}>알겠어요</button>

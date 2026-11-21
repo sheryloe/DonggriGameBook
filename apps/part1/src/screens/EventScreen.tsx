@@ -4,7 +4,7 @@ import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
 import { Typewriter } from "../components/Typewriter";
 import { RouteSummaryReceipt } from "../components/RouteSummaryReceipt";
-import { chapterLabel } from "../utils/koreanLabels";
+import { chapterLabel, TERM_GUIDE } from "../utils/koreanLabels";
 import { playFrameCue } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
 import { applyFrameTone, part1FrameTone, prefersReducedMotion, runFrameCue, SIGNAL_CUT_MS } from "../utils/frameFx";
@@ -510,6 +510,15 @@ function hasSeenChoiceCoach(): boolean {
 function markChoiceCoachSeen(): void {
   try { localStorage.setItem(CHOICE_COACH_KEY, "seen"); } catch { /* storage unavailable */ }
 }
+// r216 (gap #15): the first card that carries a chip for 누적 부담 / 오염 / 경로·성향 gets one line saying what the word means (TERM_GUIDE.short, the same table as 내 정보 › 용어 풀이).
+// A term counts as read once a choice is made on the screen that showed it. Browser setting only; nothing goes into the save.
+const TERM_NOTES_KEY = "donggri-part1-term-notes-v1";
+function readTermNotesSeen(): string[] {
+  try { const parsed = JSON.parse(localStorage.getItem(TERM_NOTES_KEY) ?? "[]"); return Array.isArray(parsed) ? parsed.map(String) : []; } catch { return []; }
+}
+function writeTermNotesSeen(keys: string[]): void {
+  try { localStorage.setItem(TERM_NOTES_KEY, JSON.stringify(keys)); } catch { /* storage unavailable */ }
+}
 
 /**
  * Gamer review 25/20: 121 of the 213 outcome screens were adjudicated "merge-safe" by two independent reviewers — a
@@ -813,6 +822,7 @@ const EventScreenBody: React.FC = () => {
   }, [coreVoiceSettled, event?.event_id, foldBlocks, foldOpen, narrationVoice, sceneLineOrder]);
 
   const [choiceCoachSeen, setChoiceCoachSeen] = React.useState(hasSeenChoiceCoach);
+  const [termNotesSeen, setTermNotesSeen] = React.useState<string[]>(readTermNotesSeen);
   const outcomeChoice = isOutcome ? event?.choices?.[0] ?? null : null;
   const singlePathChoice = !isOutcome && event && !event.combat && event.choices?.length === 1 ? event.choices[0] : null;
   // r215 (F1·F2·F3): chapter 5 branch cards say what the choice does to the ending the briefing line names (the same row; chapter 5 flags count once the event that decides them has been passed).
@@ -835,6 +845,7 @@ const EventScreenBody: React.FC = () => {
     // The note is shown only at a real fork; the briefing's single path (clicked or auto-advanced) used to mark it seen,
     // so no new player ever saw it at the first fork.
     if (!choiceCoachSeen && !isOutcome && (event.choices?.length ?? 0) > 1) { markChoiceCoachSeen(); setChoiceCoachSeen(true); }
+    if (termNote) { const next = [...termNotesSeen, termNote.key]; writeTermNotesSeen(next); setTermNotesSeen(next); }
     const startedAt = performance.now();
     setPendingChoiceId(choice.choice_id);
     cancelNarration();
@@ -921,6 +932,9 @@ const EventScreenBody: React.FC = () => {
     );
   }
   const repeatVisit = Boolean(event.repeatable && useGameStore.getState().completedEvents.includes(event.event_id));
+  const termNote = !isOutcome && (event.choices?.length ?? 0) > 0
+    ? TERM_GUIDE.find((term) => term.short !== "" && !termNotesSeen.includes(term.key) && (event.choices ?? []).some((choice) => chipList(choice, event, { stats, flags, inventory }, repeatVisit).some((chip) => term.chips.includes(chip.label))))
+    : undefined;
   // r149: at a fork, the open choices that lead on to a running deadline quest's completion event say so (deadlineLeadChoices above).
   const deadlineLeads = chapter ? deadlineLeadChoices(chapter.events, event, { stats, flags, inventory }, getActiveDeadlines(useGameStore.getState(), currentChapterId)) : new Map<string, { questId: string; label: string }>();
 
@@ -1237,6 +1251,7 @@ const EventScreenBody: React.FC = () => {
                 고르면 되돌릴 수 없다. 카드에 적힌 시간·소음·물자가 이 선택으로 치를 값이다.
               </p>
             ) : null}
+            {termNote ? <p className="choice-coach choice-term-note tactical-frame" data-part1-term-note={termNote.key} role="note">{termNote.short}</p> : null}
             {endingShiftNote ? <p className="choice-ending-shift-note" data-choice-ending-shift-note="true">{endingShiftNote}</p> : null}
             <nav
               ref={choiceListRef}
