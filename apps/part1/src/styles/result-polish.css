@@ -298,6 +298,13 @@
 .ending-coda-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
 .ending-coda-controls .secondary-action { min-height: 44px; }
 .ending-coda-controls__note { color: var(--text-muted); font-size: 0.8rem; line-height: 1.5; }
+/* r218: paragraphs 2-4 of the coda sit behind this fold (closed on arrival). */
+.ending-coda-fold { margin-top: 12px; }
+.ending-coda-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 6px 12px; background: rgba(156, 207, 214, 0.1); border: 1px solid var(--line-soft); color: var(--accent-color); font-weight: 800; cursor: pointer; list-style: none; }
+.ending-coda-fold > summary::-webkit-details-marker { display: none; }
+.ending-coda-fold > summary::after { content: "펴기"; font-size: 0.78rem; font-weight: 800; }
+.ending-coda-fold[open] > summary::after { content: "접기"; }
+.ending-coda-fold > summary:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 
 /* r216 (gap #19): on a page narrower than 320px (a 375px phone at 200% zoom is 188px) the result column took its widest child's width and ran off the right edge. Only pages under 320px are affected. */
 @media (max-width: 319px) {

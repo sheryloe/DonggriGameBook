@@ -1,4 +1,5 @@
 import React from "react";
+import { createPortal } from "react-dom";
 import { useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
@@ -924,6 +925,65 @@ const EventScreenBody: React.FC = () => {
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  // r218: on a phone a long scene runs 500-900px before the first card, so the choices were never on the first screen. While the first choice card
+  // (or the CH01 「선택지 열기」 button) is still below the screen, a fixed bar at the bottom says how many choices wait and scrolls to them.
+  // It hides as soon as the card's top is on screen, and also while any button/summary of the page sits where the bar would be (nothing is ever covered).
+  const choiceBandCount = !isOutcome ? event?.choices?.length ?? 0 : 0;
+  const [choiceBandShown, setChoiceBandShown] = React.useState(false);
+  const choiceBandRef = React.useRef<HTMLDivElement | null>(null);
+  const choiceBandTarget = React.useCallback((): HTMLElement | null => {
+    const launcher = document.querySelector<HTMLElement>(".event-screen .ch01-decision-launcher");
+    if (launcher) return launcher;
+    return choiceListRef.current?.querySelector<HTMLElement>(".novel-choice-card") ?? null;
+  }, []);
+  React.useEffect(() => {
+    setChoiceBandShown(false);
+    if (!choiceBandCount || typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const phone = window.matchMedia("(max-width: 480px)");
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const target = phone.matches && !modalOpen ? choiceBandTarget() : null;
+      let show = false;
+      if (target) {
+        const viewport = window.innerHeight;
+        show = target.getBoundingClientRect().top >= viewport - 1;
+        if (show) {
+          const zoneTop = viewport - (choiceBandRef.current?.offsetHeight || 60) - 12;
+          const buttons = document.querySelectorAll<HTMLElement>(".event-screen button, .event-screen summary, .event-screen a[href]");
+          for (const control of buttons) {
+            const rect = control.getBoundingClientRect();
+            if (rect.width < 2 || rect.height < 2 || control.getClientRects().length === 0) continue;
+            if (rect.bottom > zoneTop && rect.top < viewport && rect.right > 0 && rect.left < window.innerWidth && getComputedStyle(control).visibility !== "hidden") { show = false; break; }
+          }
+        }
+      }
+      setChoiceBandShown((current) => (current === show ? current : show));
+    };
+    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(update); };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    const settle = window.setTimeout(schedule, 400);
+    // The page keeps growing while lines type and fonts settle; a control that moves under the bar afterwards must hide it too.
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
+    observer?.observe(document.body);
+    return () => { observer?.disconnect(); window.cancelAnimationFrame(frame); window.clearTimeout(settle); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); };
+  }, [choiceBandCount, choiceBandTarget, choicesRevealed, event?.event_id, modalOpen, revealDone]);
+  const goToChoices = React.useCallback(() => {
+    // Same as 「건너뛰기」: finish the typewriter first (the card tops do not move: the lines keep their height), then bring the first card under the HUD.
+    skipReveal();
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+      const target = choiceBandTarget();
+      if (!target) return;
+      const hud = document.querySelector<HTMLElement>(".hud-container");
+      const hudStyle = hud ? getComputedStyle(hud) : null;
+      const hudBottom = hud && hudStyle && (hudStyle.position === "sticky" || hudStyle.position === "fixed") ? hud.getBoundingClientRect().bottom : 0;
+      const top = target.getBoundingClientRect().top + window.scrollY - Math.max(0, hudBottom) - 10;
+      window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    }));
+  }, [choiceBandTarget, skipReveal]);
+
   if (!event) {
     return (
       <main className="screen-container screen-center">
@@ -1361,6 +1421,23 @@ const EventScreenBody: React.FC = () => {
           )}
         </aside>
       </section>
+      {/* Portalled to <body> like the map's 「다음 행동」 bar: the article's backdrop-filter would pin a fixed bar to the article. */}
+      {choiceBandCount > 0 && typeof document !== "undefined" ? createPortal(
+        <div
+          ref={choiceBandRef}
+          className="event-choice-band tactical-frame"
+          data-event-choice-band={choiceBandShown ? "shown" : "hidden"}
+          data-event-choice-band-count={choiceBandCount}
+          aria-hidden={choiceBandShown ? undefined : true}
+        >
+          <button type="button" className="event-choice-band-go" tabIndex={choiceBandShown ? 0 : -1} onClick={goToChoices}>
+            <span className="eyebrow">다음 행동</span>
+            <strong>{singlePathChoice ? "이어지는 길" : `선택 ${choiceBandCount}개`}<span aria-hidden="true"> ↓</span></strong>
+            {!revealDone ? <small>누르면 본문을 끝까지 보여 주고 이동합니다</small> : null}
+          </button>
+        </div>,
+        document.body,
+      ) : null}
     </main>
   );
 };

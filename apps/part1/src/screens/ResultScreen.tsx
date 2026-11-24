@@ -569,24 +569,6 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         {/* Gamer review 88: the ending's own cut and coda lead, straight under the title. */}
         {endingCoda && phase >= 1 ? <EndingCodaPanel coda={endingCoda} revealAll={codaRevealAll} ownSkip={false} /> : null}
 
-        {ending && phase >= 1 ? (
-          <section
-            className="objective-panel tactical-frame fx-result-loot"
-            data-testid="part1-ending-closing-scene"
-            aria-labelledby="part1-ending-closing-scene-title"
-            style={{ background: "rgba(0,0,0,0.48)", border: "1px solid rgba(255,176,110,0.28)", marginBottom: "20px" }}
-          >
-            <p id="part1-ending-closing-scene-title" className="panel-label">그 뒤, 남은 것</p>
-            <div style={{ display: "grid", gap: "12px", marginTop: "10px", lineHeight: 1.75 }}>
-              {ending.closingScene.map((line, index) => (
-                <p key={`${ending.endingId}-closing-${index}`} style={{ margin: 0, color: index === ending.closingScene.length - 1 ? "#ffd29d" : "var(--text-color)" }}>
-                  {line}
-                </p>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
         {/* Gamer review 95/96 (2026-10-03): on a phone the record-keeping and new-game buttons sat ~8,300px down, under every
             ledger. They now follow the closing scene, with one line on the goals and one on the endings still unseen. */}
         {ending && phase >= 3 ? (
@@ -611,6 +593,26 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
             {failedPanel}
             {newGameConfirm}
             {bottomCtaRow}
+          </section>
+        ) : null}
+
+        {/* r218: the closing scene follows the goal and 「새 게임」 action (it sat between the coda and the action, 500px of text, and pushed the action to the third screen at 375).
+            The coda paragraphs, the closing lines and their order are unchanged. */}
+        {ending && phase >= 1 ? (
+          <section
+            className="objective-panel tactical-frame fx-result-loot"
+            data-testid="part1-ending-closing-scene"
+            aria-labelledby="part1-ending-closing-scene-title"
+            style={{ background: "rgba(0,0,0,0.48)", border: "1px solid rgba(255,176,110,0.28)", marginBottom: "20px" }}
+          >
+            <p id="part1-ending-closing-scene-title" className="panel-label">그 뒤, 남은 것</p>
+            <div style={{ display: "grid", gap: "12px", marginTop: "10px", lineHeight: 1.75 }}>
+              {ending.closingScene.map((line, index) => (
+                <p key={`${ending.endingId}-closing-${index}`} style={{ margin: 0, color: index === ending.closingScene.length - 1 ? "#ffd29d" : "var(--text-color)" }}>
+                  {line}
+                </p>
+              ))}
+            </div>
           </section>
         ) : null}
 
