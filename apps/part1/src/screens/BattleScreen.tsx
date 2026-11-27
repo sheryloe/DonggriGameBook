@@ -21,7 +21,7 @@ import { applyFrameTone, frameToneLabel, part1FrameTone, runFrameCue } from "../
 import { markInteraction } from "../utils/telemetry";
 import type { EncounterPattern, PatternTag } from "../utils/encounterPatterns";
 import {
-  EXHAUSTION_NOTE, PRESSURE_OVERFLOW_RATIO, isExhausted, boundedRecoveryGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, partialChancePercent, chapterEncounterHint, encounterReadByRounds, ensureAffordableEncounterPatterns, orderOfferedPatterns, pickEncounterPatterns, previewEncounterPattern, repeatNote, resolveEncounterPattern, survivalLoadoutBonus, OBSERVED_CHANCE_BONUS, type EncounterPatternPreview, type EncounterResolution } from "../utils/encounterResolver";
+  EXHAUSTION_NOTE, PRESSURE_OVERFLOW_RATIO, isExhausted, boundedRecoveryGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, partialChancePercent, chapterEncounterHint, encounterReadByRounds, ensureAffordableEncounterPatterns, orderOfferedPatterns, pickEncounterPatterns, previewEncounterPattern, repeatNote, repeatShortNote, bossSecondPhaseNote, BOSS_SECOND_MOVE, encounterBossProfile, inBossSecondPhase, resolveEncounterPattern, survivalLoadoutBonus, OBSERVED_CHANCE_BONUS, type EncounterPatternPreview, type EncounterResolution } from "../utils/encounterResolver";
 
 import "../styles/battle-polish.css";
 
@@ -285,7 +285,7 @@ function encounterGainLine(success: boolean, chapterId: string | null, eventId: 
   return parts.length ? parts.join(" · ") : "없음";
 }
 
-function patternChips(pattern: EncounterPattern, preview: EncounterPatternPreview, stamina: number, sacrificeItemLabel?: string, gaugeMax = 100, spend: { medicalLabel?: string; ammoLabel?: string; observed?: boolean; used?: Record<string, number>; exhausted?: boolean } = {}, pressureNow?: number): Array<{ label: string; value: string }> {
+function patternChips(pattern: EncounterPattern, preview: EncounterPatternPreview, stamina: number, sacrificeItemLabel?: string, gaugeMax = 100, spend: { medicalLabel?: string; ammoLabel?: string; observed?: boolean; used?: Record<string, number>; exhausted?: boolean; phase?: { chapterId: string | null; enemyGroupId: string; isBoss: boolean; pressurePercent: number } } = {}, pressureNow?: number): Array<{ label: string; value: string }> {
   const chips = [
     { label: "성공", value: `${chancePercent(preview.chance)}% · ${reliefLabel(preview.success.pressureRelief, gaugeMax, pressureNow)}` },
     // The folded card already carries the two deciding costs; the unfolded one now spells out every cost of a partial
@@ -301,6 +301,8 @@ function patternChips(pattern: EncounterPattern, preview: EncounterPatternPrevie
   if (pattern.tags.includes("weapon") && spend.ammoLabel) chips.push({ label: "탄약", value: `성공·부분 ${spend.ammoLabel} 1` });
   if (spend.observed && pattern.observedAfterUse && !(spend.used && spend.used[pattern.id])) chips.push({ label: "관찰", value: "이미 관찰함 · 추가 이점 없음" });
   const again = spend.used ? repeatNote(pattern, spend.used[pattern.id] ?? 0, spend.exhausted === true) : null;
+  const secondNote = spend.phase ? bossSecondPhaseNote(pattern, spend.phase) : null;
+  if (secondNote) chips.push({ label: "보스 후반", value: secondNote.replace(/^후반 · /u, "") });
   if (again) chips.push({ label: "되풀이", value: again });
   else if (pattern.observedAfterUse && !spend.observed) chips.push({ label: "관찰", value: "처음 읽을 때 거리를 크게 줄이고, 이후 모든 카드 성공률이 오른다" });
   const successBenefit = stateBenefitLabel(preview.success);
@@ -589,10 +591,12 @@ const BattleEncounter: React.FC = () => {
   const contextKey = `${currentChapterId ?? ""} ${currentNodeId ?? ""} ${currentEventId ?? ""} ${battleState?.enemyGroupId ?? ""}`.toLowerCase();
   const drawInputsRef = useRef({ loadout, injury, infection, stamina });
   drawInputsRef.current = { loadout, injury, infection, stamina };
+  // r222: in a boss's second half (distance at or under SECOND_PHASE_PERCENT) the hand carries one card of the kind that lands now; crossing that line redraws the hand once.
+  const bossSecondPhase = inBossSecondPhase({ isBoss, pressurePercent });
   const offeredPatterns = useMemo(() => {
     const draw = drawInputsRef.current;
-    return orderOfferedPatterns(ensureAffordableEncounterPatterns(pickEncounterPatterns(currentChapterId, frameTone, isObserved, draw.loadout, contextKey, draw.injury, draw.infection), draw.stamina), usedPatternsRef.current);
-  }, [contextKey, currentChapterId, frameTone, isObserved, patternRoll]);
+    return orderOfferedPatterns(ensureAffordableEncounterPatterns(pickEncounterPatterns(currentChapterId, frameTone, isObserved, draw.loadout, contextKey, draw.injury, draw.infection, bossSecondPhase), draw.stamina), usedPatternsRef.current);
+  }, [contextKey, currentChapterId, frameTone, isObserved, patternRoll, bossSecondPhase]);
   const minPatternCost = Math.min(...offeredPatterns.map((pattern) => pattern.staminaCost), 999);
   const anyPatternLocked = offeredPatterns.some((pattern) => !canAffordEncounterPattern(pattern, stamina));
   const spendLabels = {
@@ -601,6 +605,7 @@ const BattleEncounter: React.FC = () => {
     observed: isObserved,
     used: usedPatterns,
     exhausted: isExhausted(stamina),
+    phase: { chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss, pressurePercent },
   };
   const offeredPreviews = useMemo(() => new Map(offeredPatterns.map((pattern) => [pattern.id, previewEncounterPattern(pattern, resolutionContext)])), [offeredPatterns, resolutionContext]);
 
@@ -992,7 +997,7 @@ const BattleEncounter: React.FC = () => {
           {/* The chapter hint was one fixed sentence for every fight in a chapter (「폐방송동의 스피커가…」 in the street
               outside too); name where this fight is happening instead, and keep the chapter line as the fallback. */}
           <p className="encounter-hint">{encounterPlaceLine ?? chapterEncounterHint(currentChapterId)}</p>{kindRule ? <p className="encounter-kind-rule" data-part1-kind-rule="true">{kindRule}</p> : null}
-          {isBoss && bossRule && bossCardSeen ? <p className="encounter-boss-rule" data-part1-boss-rule="true" data-boss-observed={isObserved ? "true" : "false"}>{bossRule}{isObserved ? "" : " · 먼저 살피면 약점을 찌르는 대응이 열린다"}</p> : null}
+          {isBoss && bossRule && bossCardSeen ? <p className="encounter-boss-rule" data-part1-boss-rule="true" data-boss-observed={isObserved ? "true" : "false"}>{bossRule}{isObserved ? "" : " · 먼저 살피면 약점을 찌르는 대응이 열린다"}{bossSecondPhase && encounterBossProfile({ chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss }) ? ` · 후반: 약점 대응은 덜 먹히고 ${BOSS_SECOND_MOVE[encounterBossProfile({ chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss })!].label}이 먹힌다` : ""}</p> : null}
           {keyFight ? <p className="encounter-key-rule" data-part1-key-rule="true">핵심 교전에서 져도 그 사건은 닫히지 않습니다. 숨을 고른 뒤 다시 도전할 수 있습니다.</p> : null}
         </div>
         <div className="status-chip tactical-frame encounter-alert">{isHumanThreat ? "인간 위협" : isBoss ? "중대 감염체" : "감염체 접근"}</div>
@@ -1132,6 +1137,9 @@ const BattleEncounter: React.FC = () => {
               const key = keyCostLine(pattern, preview, stamina);
               const chancePct = chancePercent(preview.chance);
               const recoveryAfter = affordable ? recoveryAfterLine(preview.success, injuryPercent, infectionPercent) : null;
+              const usedCount = usedPatterns[pattern.id] ?? 0;
+              const foldedRepeat = repeatShortNote(pattern, usedCount, isObserved, isExhausted(stamina));
+              const foldedPhase = bossSecondPhaseNote(pattern, { chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss, pressurePercent });
               return (
                 <button key={`${pattern.id}-${patternRoll}-${index}`} type="button" className="tactical-frame encounter-action-card bp-card" data-affordable={affordable} data-encounter-slip={isSlipPast ? "true" : undefined} data-bp-chance={chancePct >= 55 ? "high" : chancePct >= 40 ? "mid" : "low"} onClick={() => handlePattern(pattern)} disabled={isProcessing || !affordable} aria-describedby={`bp-cost-${index}`} title={`실패 시 전체: ${outcomeCostLabel(preview.failure, maxThreatPressure, threatPressure)}\n부분 성공: ${outcomeCostLabel(preview.partial, maxThreatPressure, threatPressure)}`}>
                   <span className="bp-card-title"><em className="encounter-action-icon" aria-hidden="true">{patternGlyph(pattern.label, pattern.tags)}</em>{pattern.label}{affordable ? <span className="bp-card-partial" data-bp-partial={partialChancePercent(preview.chance)} title="성공하지 못해도 이 확률로 부분 성공이 됩니다. 대가는 수치 펼치기에서 봅니다.">부분 {partialChancePercent(preview.chance)}%</span> : null}<small className="bp-card-num" aria-hidden="true">[{index + 1}]</small></span>
@@ -1151,6 +1159,8 @@ const BattleEncounter: React.FC = () => {
                         {recoveryAfter ? <b className="bp-chance bp-chance-gain" data-bp-recovery-after="true">{recoveryAfter}</b> : null}
                         {key.stamina ? <span className="bp-card-stamina">{key.stamina}</span> : null}
                         <span className="bp-card-costs">{key.failure.length ? `실패하면 ${key.failure.join(" · ")}` : "실패해도 대가 적음"}</span>
+                        {foldedRepeat ? <small className="bp-card-repeat" data-bp-repeat={usedCount} style={{ display: "block", flexBasis: "100%", color: "var(--gold-color)", fontSize: "0.8rem" }}>{foldedRepeat}</small> : null}
+                        {foldedPhase ? <small className="bp-card-repeat bp-card-phase" data-bp-phase="true" style={{ display: "block", flexBasis: "100%", color: "var(--gold-color)", fontSize: "0.8rem" }}>{foldedPhase}</small> : null}
                       </>
                     ) : <span className="bp-card-costs encounter-locked-need">{`기력 ${pattern.staminaCost} 필요 · 지금 ${Math.floor(stamina)}`}</span>}
                   </span>

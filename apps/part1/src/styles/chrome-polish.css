@@ -415,7 +415,8 @@
 .onboarding-actions .primary-action { order: 3; }
 .onboarding-actions .onboarding-back { order: 2; min-height: 44px; }
 /* r219 (rubric 27): the noise chip's 「−N%p」 line (what the noise costs a fight now) gives way on the narrowest phones, where the four cards only just fit one row; the label still says 「·최대」 at the limit and the tooltip / aria-label carry the number. */
-@media (max-width: 360px) {
+/* r222 (rubric 27): the infection chip no longer carries a second number (the 오염 value is the gauge), so the four cards fit one row at 360 with 「−N%p」 shown: the rule that hid it is removed; 「·최대」 stays hidden only at 320. */
+@media (max-width: 330px) {
   .hud-container .hud-mini-stats > button.hud-mini-card[data-hud-explain="noise"] .hud-mini-sub,
   .hud-container .hud-mini-stats > button.hud-mini-card[data-hud-explain="noise"] .hud-mini-limit { display: none; }
 }

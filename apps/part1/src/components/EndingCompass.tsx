@@ -157,6 +157,14 @@ function overriddenBy(matrix: readonly EndingMatrixRule[], rowId: string, applie
   return { title: applied.title, facts };
 }
 
+/** r222 (rubric 14/30): the ending the record is nearest to IS the ending the result screen would pick right now — the resolver's own rule (conditions, else the closest ending, else the default one).
+ *  The briefing line, the compass lead and every card line call this one function, so none of them can name a different ending from 「지금 이대로 끝나면」. The share of conditions met is shown beside it, not used to choose. */
+function resolverLeadRow(rows: EndingRow[], matrix: readonly EndingMatrixRule[], stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown): EndingRow {
+  const state = stateOf(stats, flags, inventory);
+  const id = resolvePart1EndingRule(matrix, (condition) => checkConditions([condition], state)).rule?.ending_id;
+  return rows.find((row) => row.id === id) ?? closestForecastRow(rows);
+}
+
 function closestForecastRow(rows: EndingRow[]): EndingRow {
   return rows.reduce((top, row) => (row.total > 0 && row.met / row.total > (top.total > 0 ? top.met / top.total : -1) ? row : top), rows[0]);
 }
@@ -180,13 +188,15 @@ const stateOf = (stats: Record<string, unknown>, flags: Record<string, boolean>,
 
 /** The ending name the briefing and the cards use: its title once the player has seen it, else the route words it leans on. */
 function endingNameFor(matrix: readonly EndingMatrixRule[], row: EndingRow): string {
+  // r222: the default ending is named as it is, in every line (「지금 이대로 끝나면」 already did), so two lines never call one ending by two names.
+  if (row.id === PART1_FALLBACK_ENDING_ID) return `「${matrix.find((rule) => rule.ending_id === row.id)?.title ?? row.title}」`;
   return row.title === "미발견 결말" ? (endingLean(matrix, row.id) ?? row.title) : `「${row.title}」`;
 }
 
 /** r215 (F1): the one place that picks the ending the record leans to — the briefing line and every card line call it, so they can not name different endings.
  *  A chapter 5 flag condition does not count until the event that decides it has been passed. */
 function leaningRow(matrix: readonly EndingMatrixRule[], stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown, settledFlags?: ReadonlySet<string>): EndingRow | null {
-  const best = closestForecastRow(buildEndingRows(matrix, stats, flags, inventory, undefined, false, settledFlags));
+  const best = resolverLeadRow(buildEndingRows(matrix, stats, flags, inventory, undefined, false, settledFlags), matrix, stats, flags, inventory);
   return best && best.total > 0 ? best : null;
 }
 
@@ -321,7 +331,7 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: 
 
   if (!matrix || matrix.length === 0) return null;
   const rows = buildEndingRows(matrix, stats, flags, inventory, retrospectiveEndingId);
-  const best = retrospectiveEndingId ? rows.find((row) => row.reached) ?? rows[0] : closestForecastRow(rows);
+  const best = retrospectiveEndingId ? rows.find((row) => row.reached) ?? rows[0] : resolverLeadRow(rows, matrix, stats, flags, inventory);
   const foldableNeeds = rows.filter((row) => row.id !== best.id && row.needs.length > 0).length;
   // Gamer review 17 (2026-10-03): between chapters five rows all read 「미발견 결말」 — nothing told them apart. Each unseen
   // ending now carries the route words it leans on, and the closest one is listed first. The ending screen keeps its order.
@@ -342,8 +352,8 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: 
   // r214 (N10): the fold line names the winning ending only; its facts (「통제 경로 → 통제 유지 · …」) stay in the opened row (overrideLine), which kept the 360 fold at 6 lines.
   const foldMeta = nearest
     ? nearestOverride
-      ? `다른 결말 ${rows.length - 1}곳 · 가장 가까웠던 ${withTopicParticle(nearestName)} 조건을 모두 채웠지만, 우선순위가 앞선 「${nearestOverride.title}」 조건이 먼저 적용됐습니다`
-      : `다른 결말 ${rows.length - 1}곳 · 가장 가까웠던 ${nearestName} 조건 ${nearest.met}/${nearest.total}${nearest.needs.length ? ` — ${nearest.needs[0]}` : ""}`
+      ? `다른 결말 ${rows.length - 1}곳 · 그중 가장 가까웠던 ${withTopicParticle(nearestName)} 조건을 모두 채웠지만, 우선순위가 앞선 「${nearestOverride.title}」 조건이 먼저 적용됐습니다`
+      : `다른 결말 ${rows.length - 1}곳 · 그중 가장 가까웠던 ${nearestName} 조건 ${nearest.met}/${nearest.total}${nearest.needs.length ? ` — ${nearest.needs[0]}` : ""}`
     : `다른 결말 ${rows.length - 1}곳`;
   const overrideLine = (id: string): string => {
     const reason = retrospectiveEndingId ? overriddenBy(matrix, id, retrospectiveEndingId, stats) : null;

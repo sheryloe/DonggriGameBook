@@ -260,7 +260,7 @@ const RESUME_SCREEN_LABELS: Record<string, string> = { PROLOGUE: "프롤로그",
 
 // r216 (gap #25): the settings panel's 「만든 것 · 버전」. The release number is the one hand-kept value here; the content and media ids come from the build's own runtimeClosure.json,
 // and the credit sentences are read from the same public/media-rights.json the footer notice and /service-info.html are built from (nothing is retyped, so it cannot drift from it).
-const PART1_RELEASE_LABEL = "r221";
+const PART1_RELEASE_LABEL = "r222";
 interface MediaRightsFile { declarations?: { art?: string; tts?: string; bgm_sfx?: string }; counts?: Record<string, number>; release_boundary?: string }
 function shortClosureId(value: string): string {
   const parts = String(value ?? "").split("-");
@@ -469,13 +469,28 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
             };
             const staleEvents = before.completedEvents.filter(unknownEvent);
             const pendingStale = before.pendingTravel && unknownEvent(before.pendingTravel.eventId);
+            // r222 (rubric 42): the same check for flags. A chapter-prefixed flag (「ch0N_…」) is dropped when its name appears in none of the five chapters (a flag set in one chapter is read in another, so all five are
+            // read once for this check; if one cannot be loaded the check is skipped). Flags without that prefix (evidence and route flags the engine itself writes) are never judged.
+            // A new game (no chapter-prefixed flag yet) loads nothing extra; only a record that holds such a flag the loaded chapters do not mention reads the other chapters.
+            let staleFlagNames: string[] = [];
+            const prefixedFlags = Object.keys(before.flags ?? {}).filter((name) => /^ch0[1-5]_/u.test(name));
+            const loadedText = ["CH01", "CH02", "CH03", "CH04", "CH05"].map((chapterId) => contentLoader.getChapter(chapterId)).filter(Boolean).map((chapter) => JSON.stringify(chapter)).join(" ");
+            if (prefixedFlags.some((name) => !loadedText.includes(name))) {
+              try {
+                const chapters = await Promise.all(["CH01", "CH02", "CH03", "CH04", "CH05"].map((chapterId) => contentLoader.ensureChapter(chapterId)));
+                const allText = chapters.map((chapter) => JSON.stringify(chapter)).join(" ");
+                staleFlagNames = prefixedFlags.filter((name) => !allText.includes(name));
+              } catch { staleFlagNames = []; }
+            }
             useGameStore.setState({
               contentRevision: PART1_CONTENT_REVISION,
               ...(staleEvents.length ? { completedEvents: before.completedEvents.filter((eventId) => !staleEvents.includes(eventId)) } : {}),
               ...(pendingStale ? { pendingTravel: null } : {}),
+              ...(staleFlagNames.length ? { flags: Object.fromEntries(Object.entries(before.flags).filter(([name]) => !staleFlagNames.includes(name))) } : {}),
             });
-            if (staleEvents.length || pendingStale) {
-              const line = `새 버전으로 열면서 지금 기록에 없는 사건 ${staleEvents.length + (pendingStale ? 1 : 0)}건의 표시를 정리했습니다.`;
+            if (staleEvents.length || pendingStale || staleFlagNames.length) {
+              const eventCount = staleEvents.length + (pendingStale ? 1 : 0);
+              const line = `새 버전으로 열면서 지금 기록에 없는 ${[eventCount ? `사건 ${eventCount}건` : "", staleFlagNames.length ? `기록 표시 ${staleFlagNames.length}개` : ""].filter(Boolean).join("과 ")}를 정리했습니다.`;
               useGameStore.getState().appendSurvivalLog(line);
               setRevisionNotice(line);
             }

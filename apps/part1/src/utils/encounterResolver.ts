@@ -1,4 +1,4 @@
-import { ENCOUNTER_PATTERNS, type BossProfile, type EncounterPattern, type LoadoutBonus } from "./encounterPatterns";
+import { ENCOUNTER_PATTERNS, type BossProfile, type EncounterPattern, type LoadoutBonus, type PatternTag } from "./encounterPatterns";
 import type { Item } from "../types/game";
 import { exactSacrificeCandidate, resolveRuntimeLoadout } from "./inventoryResourceSafety";
 
@@ -29,6 +29,61 @@ export interface EncounterResolutionContext {
 }
 
 /**
+ * r222 (USER-20261128-P1-R222-EVAL-GAPS, rubric 17/21/20): each boss has a second move. Once its distance is down to SECOND_PHASE_PERCENT the boss has got used to the response that
+ * opened it (its own weakness cards lose odds and distance), and a different kind of card is what lands. The kind differs per boss, so the five fights are not one "read, then weak point" solution.
+ * The odds, the card face and the applied result all come from these functions (the same path as the repeat rule below).
+ */
+export const SECOND_PHASE_PERCENT = 55;
+export const SECOND_PHASE_WEAKNESS_CHANCE_PENALTY = 0.1;
+export const SECOND_PHASE_WEAKNESS_RELIEF = 0.55;
+export const SECOND_PHASE_MOVE_CHANCE_BONUS = 0.12;
+export const BOSS_SECOND_MOVE: Readonly<Record<BossProfile, { tag: PatternTag; label: string }>> = {
+  editing: { tag: "utility", label: "도구·빛으로 장면을 끊는 유인" },
+  listening: { tag: "water", label: "물소리로 덮는 대응" },
+  glass: { tag: "barrier", label: "빛길을 막는 차단" },
+  picker: { tag: "stealth", label: "몸을 숨기는 은신" },
+  mirror: { tag: "retreat", label: "거리를 벌리는 이탈" },
+};
+/** The boss profile of this fight, or null for an ordinary one. */
+export function encounterBossProfile(context: { chapterId: string | null; enemyGroupId?: string; isBoss?: boolean }): BossProfile | null {
+  return context.isBoss ? bossProfileForContext(context.chapterId, `${context.chapterId ?? ""} ${context.enemyGroupId ?? ""}`.toLowerCase()) : null;
+}
+export function inBossSecondPhase(context: { isBoss?: boolean; pressurePercent: number }): boolean {
+  return Boolean(context.isBoss) && context.pressurePercent <= SECOND_PHASE_PERCENT;
+}
+/** r222: the line a boss card shows in the second half — what stopped working and what lands now (null when this card is neither). */
+export function bossSecondPhaseNote(pattern: EncounterPattern, context: { chapterId: string | null; enemyGroupId?: string; isBoss?: boolean; pressurePercent: number }): string | null {
+  const profile = encounterBossProfile(context);
+  if (!profile || !inBossSecondPhase(context)) return null;
+  if (pattern.bossProfile === profile) return "후반 · 보스가 이 대응에 익숙해졌다 · 성공률 -10%p · 거리는 55%만 준다";
+  if (pattern.tags.includes(BOSS_SECOND_MOVE[profile].tag)) return `후반 · ${BOSS_SECOND_MOVE[profile].label}이 먹힌다 · 성공률 +12%p`;
+  return null;
+}
+
+/**
+ * r222 (rubric 20): noise had no price once it reached 96 (the odds term stops there). Past that every point of noise makes a failed card hurt more,
+ * and a tired body (stamina under STAMINA_TIRED_BELOW) loses odds on the heavy cards (stamina cost of STAMINA_HEAVY_COST or more).
+ */
+/** r222 (rubric 21): a boss's failed card costs more (injury and infection x this) so a first-time player's boss win rate is not 97-99%. */
+export const BOSS_EXPOSURE_FACTOR = 1.4;
+/** r222 (rubric 21): a failed or partial card in a boss fight is this much more likely to be the last one (fatal severity x this). */
+export const BOSS_FATAL_SEVERITY_FACTOR = 2.5;
+export const NOISE_ODDS_CAP_AT = 96;
+export const NOISE_FAILURE_INJURY_STEP = 0.004;
+export const NOISE_FAILURE_INJURY_CAP = 0.4;
+export const STAMINA_TIRED_BELOW = 60;
+export const STAMINA_HEAVY_COST = 5;
+export const STAMINA_TIRED_DIVISOR = 250;
+export const STAMINA_TIRED_CAP = 0.1;
+export function noiseInjuryFactor(noise: number): number {
+  return 1 + Math.min(NOISE_FAILURE_INJURY_CAP, Math.max(0, noise - NOISE_ODDS_CAP_AT) * NOISE_FAILURE_INJURY_STEP);
+}
+export function tiredChancePenalty(pattern: EncounterPattern, stamina: number | undefined): number {
+  if (stamina === undefined || stamina <= 0 || pattern.staminaCost < STAMINA_HEAVY_COST) return 0;
+  return Math.min(STAMINA_TIRED_CAP, Math.max(0, STAMINA_TIRED_BELOW - stamina) / STAMINA_TIRED_DIVISOR);
+}
+
+/**
  * r221 (rubric 17/18): a threat gets used to a response. Using the same card again in one encounter costs odds
  * (REPEAT_CHANCE_STEP per earlier use, at most REPEAT_CHANCE_CAP) and shortens the distance it wins
  * (relief factor below). A card that only reads the enemy (observedAfterUse) gives its benefit once: used again it
@@ -50,7 +105,7 @@ export function encounterReadByRounds(usedPatterns: Readonly<Record<string, numb
   return Object.values(usedPatterns ?? {}).reduce((sum, count) => sum + Number(count || 0), 0) >= READ_BY_ROUNDS;
 }
 /** The first time one of the two base observation cards lands it shows the threat's rhythm and closes the distance by this factor more (a boss weakness card keeps its own relief on its first use). */
-export const READ_FIRST_RELIEF = 2;
+export const READ_FIRST_RELIEF = 1.5;
 export function patternRepeatUses(pattern: EncounterPattern, context: { usedPatterns?: Readonly<Record<string, number>>; stamina?: number }): number {
   if (isExhausted(context.stamina)) return 0;
   return Math.max(0, Math.floor(Number(context.usedPatterns?.[pattern.id] ?? 0)) || 0);
@@ -63,6 +118,13 @@ export function repeatNote(pattern: EncounterPattern, uses: number, exhausted = 
   const drop = Math.round(Math.min(REPEAT_CHANCE_CAP, uses * REPEAT_CHANCE_STEP) * 100);
   const factor = Math.round(repeatReliefFactor(pattern, uses) * 100);
   return `이번 교전에서 ${uses}번 썼다 · 성공률 -${drop}%p · 거리는 ${factor}%만 준다`;
+}
+/** r222 (rubric 17/23): the one line the folded card shows for a card already used in this encounter (same constants as the odds and the distance; the odds on the face already include the read bonus). */
+export function repeatShortNote(pattern: EncounterPattern, uses: number, observed: boolean, exhausted = false): string | null {
+  if (uses <= 0 || exhausted) return null;
+  const drop = Math.round(Math.min(REPEAT_CHANCE_CAP, uses * REPEAT_CHANCE_STEP) * 100);
+  const factor = Math.round(repeatReliefFactor(pattern, uses) * 100);
+  return `되풀이 ${uses}번 · 성공 -${drop}%p · 거리 ${factor}%만${observed ? " (읽은 뒤 +12%p는 이미 반영)" : ""}`;
 }
 export function repeatReliefFactor(pattern: EncounterPattern, uses: number): number {
   if (uses <= 0) return BASE_OBSERVATION_PATTERN_SET.has(pattern.id) ? READ_FIRST_RELIEF : 1;
@@ -244,7 +306,7 @@ export function encounterPatternStateOutcome(patternId: string, outcome: Pattern
   return { statDeltas: {}, consumeSacrifice: patternId === "sacrifice_pack" && outcome !== "failure" };
 }
 
-export function pickEncounterPatterns(chapterId: string | null, frameTone: string, isObserved: boolean, loadout: LoadoutBonus, contextKey: string, injury: number, infection: number): EncounterPattern[] {
+export function pickEncounterPatterns(chapterId: string | null, frameTone: string, isObserved: boolean, loadout: LoadoutBonus, contextKey: string, injury: number, infection: number, bossSecondPhase = false): EncounterPattern[] {
   const selected: EncounterPattern[] = [];
   const profile = bossProfileForContext(chapterId, contextKey);
   const baseVisible = (pattern: EncounterPattern) => BASE_OBSERVATION_PATTERN_SET.has(pattern.id) || isObserved || !pattern.observedAfterUse;
@@ -272,6 +334,16 @@ export function pickEncounterPatterns(chapterId: string | null, frameTone: strin
       const bossPick = weightedPick(bossPool, (pattern) => patternChapterWeight(pattern, chapterId, frameTone, contextKey) + 20);
       selected.push(bossPick);
       pool = pool.filter((pattern) => pattern.id !== bossPick.id);
+    }
+    // r222: in the boss's second half the hand always carries one card of the kind that lands now (when the pool has one).
+    if (bossSecondPhase) {
+      const moveTag = BOSS_SECOND_MOVE[profile].tag;
+      const movePool = pool.filter((pattern) => pattern.tags.includes(moveTag) && pattern.bossProfile !== profile && !BASE_OBSERVATION_PATTERN_SET.has(pattern.id));
+      if (movePool.length > 0) {
+        const movePick = weightedPick(movePool, (pattern) => patternChapterWeight(pattern, chapterId, frameTone, contextKey));
+        selected.push(movePick);
+        pool = pool.filter((pattern) => pattern.id !== movePick.id);
+      }
     }
   }
 
@@ -318,10 +390,16 @@ export function boundedRecoveryGain(stamina: number, maxStamina: number, already
   return Math.max(0, Math.min(BOUNDED_RECOVERY_STAMINA, maximum - current));
 }
 
-export function resolvePatternChance(pattern: EncounterPattern, input: { observedBonus: number; noise: number; pressurePercent: number; loadout: LoadoutBonus; chapterId: string | null; stamina?: number; usedPatterns?: Readonly<Record<string, number>> }): number {
+export function resolvePatternChance(pattern: EncounterPattern, input: { observedBonus: number; noise: number; pressurePercent: number; loadout: LoadoutBonus; chapterId: string | null; stamina?: number; usedPatterns?: Readonly<Record<string, number>>; isBoss?: boolean; enemyGroupId?: string }): number {
   let chance = pattern.baseChance + ENCOUNTER_BASE_BONUS + input.observedBonus - Math.min(0.16, input.noise / 600) - input.pressurePercent / PRESSURE_CHANCE_DIVISOR;
   if (isExhausted(input.stamina)) chance -= EXHAUSTION_CHANCE_PENALTY;
   chance -= Math.min(REPEAT_CHANCE_CAP, patternRepeatUses(pattern, input) * REPEAT_CHANCE_STEP);
+  chance -= tiredChancePenalty(pattern, input.stamina);
+  const secondProfile = encounterBossProfile(input);
+  if (secondProfile && inBossSecondPhase(input)) {
+    if (pattern.bossProfile === secondProfile) chance -= SECOND_PHASE_WEAKNESS_CHANCE_PENALTY;
+    else if (pattern.tags.includes(BOSS_SECOND_MOVE[secondProfile].tag)) chance += SECOND_PHASE_MOVE_CHANCE_BONUS;
+  }
   if (pattern.tags.includes("stealth")) chance += input.loadout.utilityChance * 0.6;
   if (pattern.tags.includes("utility")) chance += input.loadout.utilityChance;
   if (pattern.tags.includes("weapon")) chance += input.loadout.weaponChance;
@@ -445,8 +523,8 @@ function exhaustionAdjustedExposure(exposure: EncounterPattern["failExposure"] |
 
 function exposureDeltas(exposure: EncounterPattern["failExposure"] | null, context: EncounterResolutionContext): Partial<Record<ExposureStat, number>> {
   if (!exposure) return {};
-  const injury = Math.max(0, Math.round(exposure.injury * 0.55 - context.loadout.armorReduction));
-  const infection = context.isHumanThreat ? 0 : Math.max(0, Math.round(exposure.infection * 0.32));
+  const injury = Math.max(0, Math.round(exposure.injury * 0.55 * noiseInjuryFactor(context.noise) * (context.isBoss ? BOSS_EXPOSURE_FACTOR : 1) - context.loadout.armorReduction));
+  const infection = context.isHumanThreat ? 0 : Math.max(0, Math.round(exposure.infection * 0.32 * (context.isBoss ? BOSS_EXPOSURE_FACTOR : 1)));
   return {
     ...(injury ? { injury } : {}),
     ...(infection ? { infection, contamination: infection } : {}),
@@ -487,13 +565,13 @@ export function resolveEncounterPattern(
   const nextInjury = context.injury + (statDeltas.injury ?? 0);
   const nextInfection = context.infection + (statDeltas.infection ?? 0);
   const fatalChance = adjusted.exposure
-    ? fatalOutcomeChance({ nextInjury, nextInfection, severity: adjusted.exposure.fatalSeverity, isHumanThreat: context.isHumanThreat })
+    ? fatalOutcomeChance({ nextInjury, nextInfection, severity: adjusted.exposure.fatalSeverity * (context.isBoss ? BOSS_FATAL_SEVERITY_FACTOR : 1), isHumanThreat: context.isHumanThreat })
     : 0;
   return {
     patternId: pattern.id,
     outcome,
     chance,
-    pressureRelief: pressureReliefForOutcome(pattern, outcome, rolls.relief, repeatReliefFactor(pattern, patternRepeatUses(pattern, context))),
+    pressureRelief: pressureReliefForOutcome(pattern, outcome, rolls.relief, repeatReliefFactor(pattern, patternRepeatUses(pattern, context)) * (encounterBossProfile(context) && inBossSecondPhase(context) && pattern.bossProfile === encounterBossProfile(context) ? SECOND_PHASE_WEAKNESS_RELIEF : 1)),
     baseStaminaCost: pattern.staminaCost,
     exposure: adjusted.exposure,
     exposureStatDeltas,
@@ -541,8 +619,8 @@ export function previewEncounterPattern(pattern: EncounterPattern, context: Enco
  * stay long. Human threats use the ordinary formula. The internal value may rise above the start (failure) up to
  * PRESSURE_OVERFLOW_RATIO × start; the meter shows at most 100%.
  */
-export const ORDINARY_PRESSURE = { base: 18, min: 22, max: 30 } as const;
-export const BOSS_PRESSURE = { base: 62, min: 66, max: 78 } as const;
+export const ORDINARY_PRESSURE = { base: 24, min: 28, max: 38 } as const;
+export const BOSS_PRESSURE = { base: 100, min: 104, max: 120 } as const;
 export const PRESSURE_OVERFLOW_RATIO = 1.0; // 2026-10-12: 1.25 let unlucky boss fights run past 20 turns; failures may undo progress but not exceed the start.
 
 export function initialEncounterPressure(noiseResponse: number, isBoss: boolean): number {

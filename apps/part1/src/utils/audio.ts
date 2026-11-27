@@ -84,6 +84,8 @@ declare global {
     bgmTransitions?: number;
     /** r219: how many times a BGM play() that WebKit aborted (AbortError) was started again. */
     bgmAbortRetries?: number;
+    /** r222: how many times the BGM watchdog found no music playing 3 s after a start request and asked for the track again. */
+    bgmWatchdogRestarts?: number;
     activeVoiceGeneration?: number;
   };
   }
@@ -613,6 +615,33 @@ async function playBgmElement(element: HTMLAudioElement, src: string, generation
   }
 }
 
+/**
+ * r222 (rubric 47): the WebKit run (preview 5bd99467, iPhone profile) showed silent stretches after a BGM play() was aborted: 2 of 36 periodic readings had no music element playing, and after the
+ * fifth AbortError none was playing 1.5 s and 4 s later (the next screen change started music again). The per-element retry above cannot see that case (the request was already superseded, or the
+ * old track had been faded out). This watchdog looks again 3 s after every start request: when the request is still the current one, the page is visible, the player has not chosen silence, music
+ * is audible by the mixer and no owned BGM element is playing, the same track is asked once more (at most BGM_WATCHDOG_MAX_RESTARTS times in a row for one track).
+ */
+const BGM_WATCHDOG_MS = 3000;
+const BGM_WATCHDOG_MAX_RESTARTS = 2;
+let bgmWatchdogTimer: number | null = null;
+let bgmWatchdogTrack: { src: string; restarts: number } = { src: "", restarts: 0 };
+function armBgmWatchdog(src: string, volume: number, generation: number): void {
+  if (typeof window === "undefined") return;
+  if (bgmWatchdogTimer !== null) window.clearTimeout(bgmWatchdogTimer);
+  bgmWatchdogTimer = window.setTimeout(() => {
+    bgmWatchdogTimer = null;
+    if (generation !== bgmStartGeneration || document.hidden || playerChoseSilence || lifecycleResumeRequired || currentBgmVolume() <= 0) return;
+    const audible = [...ownedBgmElements].some((element) => !element.paused && !element.ended && element.volume > 0);
+    if (audible) { if (bgmWatchdogTrack.src === src) bgmWatchdogTrack = { src, restarts: 0 }; return; }
+    if (bgmWatchdogTrack.src !== src) bgmWatchdogTrack = { src, restarts: 0 };
+    if (bgmWatchdogTrack.restarts >= BGM_WATCHDOG_MAX_RESTARTS) return;
+    bgmWatchdogTrack.restarts += 1;
+    const debug = ensureAudioDebug();
+    if (debug) debug.bgmWatchdogRestarts = (debug.bgmWatchdogRestarts ?? 0) + 1;
+    void startStoryBgm(src, volume);
+  }, BGM_WATCHDOG_MS);
+}
+
 export async function startStoryBgm(src = "/audio/story1.mp3", volume = 0.22): Promise<void> {
   if (typeof window === "undefined" || playerChoseSilence) return;
   src = resolveLoopSrc(src);
@@ -629,6 +658,7 @@ export async function startStoryBgm(src = "/audio/story1.mp3", volume = 0.22): P
     return;
   }
   pendingStoryBgm = null;
+  armBgmWatchdog(src, volume, requestGeneration);
   await unlockAudio();
   if (requestGeneration !== bgmStartGeneration || document.hidden) return;
   const resolvedSrc = new URL(src, window.location.href).href;

@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-11-27T12:38:03.043Z",
+  "frozen_at_utc": "2026-11-27T17:17:14.793Z",
   "approval": "USER-20261127-P1-R221-UNLOCK-BATTLE-ENDING",
   "status": "decision-h8-frozen",
   "source_files": [
@@ -56,8 +56,8 @@
     },
     {
       "relative": "apps/part1/src/utils/survival.ts",
-      "bytes": 21852,
-      "sha256": "021e590ae37d6c84383ab12a495341bbfc21513a98f3d6773f79eb69d0c0720c"
+      "bytes": 26811,
+      "sha256": "03cedac65a931eb435597c33446c51ca2dc4c419f479ee237f4186318c2a6192"
     },
     {
       "relative": "apps/part1/src/store/gameStore.ts",
@@ -65,7 +65,7 @@
       "sha256": "d22859a2314b22373a031afb297816fb53ee90ac8c94a2fc180bd27d4fdf4886"
     }
   ],
-  "source_fingerprint_sha256": "303ea5e02f44bb43f1bf39a1f7b2e7b6075264ad4381e44fe4206ace4db83730",
+  "source_fingerprint_sha256": "a05eb695a719814e51a55eec32a9abd04aa1036eba7efbbaf841522791f7bbd8",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -422,7 +422,7 @@
     "reason": "with the closest-ending fallback the counts move from [24, 64, 64, 128, 232] (152 default-ending paths) to the declared distribution; the default ending is reached by at most 40 of 512 paths and every ending holds at least 5 % and at most 40 %."
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "r221 h8 source refresh (USER-20261127-P1-R221-UNLOCK-BATTLE-ENDING): the result-screen basis line got its particle (「거울의 증언」으로) in survival.ts after the first h8 write; no ending condition, priority, range or count changed.",
-  "supersedes_authority_sha256": "5a9a1317a99abd09f8927134edc8736085d40c193e0bf51e35dc579d93cd0df4",
-  "authority_sha256": "c326661aa39e548cba9bdda621d974c532954c8061a78af3bb03b3d915847de4"
+  "refresh_reason": "r222 source refresh (USER-20261128-P1-R222-EVAL-GAPS): survival.ts reads the closest-ending text variants (a mirror ending reached without the truth, a controlled passage or smuggler tide reached with it) and the verdict carries its unmet conditions; no ending condition, priority, range, count or distribution changed (512 paths: 92/64/84/160/112, default 32).",
+  "supersedes_authority_sha256": "c326661aa39e548cba9bdda621d974c532954c8061a78af3bb03b3d915847de4",
+  "authority_sha256": "d6e4cf7d9cfd939fcc758d0e12fb49ce2ad93ec15b72cbaf1a1123c8276800af"
 }

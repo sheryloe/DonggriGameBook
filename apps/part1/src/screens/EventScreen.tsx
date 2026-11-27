@@ -56,8 +56,12 @@ const PLAYER_CALLSIGN = "서지훈";
 // nobody reads that. It now waits by what is on screen: 1 s plus 55 ms a letter (about 18 letters a second, a quick
 // skim of a recap the player just chose), never under the old 1.8 s and never over 9 s; 「느리게」 stretches it 1.6×.
 // r219: paragraphs type one after another; a long scene's per-character pace speeds up so the whole reveal fits this budget (ms, at the chosen text speed).
-const TYPING_BUDGET_MS = 7000;
-const TYPING_PARAGRAPH_GAP_MS = 140;
+// r222 (rubric 26): the whole scene used to take 0.9-6.6 s (mean 4.3 s) to type; the budget, the per-letter pace and the gap between paragraphs are shorter, and a paragraph that has not started is not drawn at all (no empty box holds its place).
+const TYPING_BUDGET_MS = 3500;
+const TYPING_PARAGRAPH_GAP_MS = 0;
+const TYPING_MS_PER_LETTER_SCENE = 15;
+const TYPING_MS_PER_LETTER_BODY = 12;
+const TYPING_MS_PER_LETTER_TITLE = 30;
 const ROUTINE_OUTCOME_MIN_ADVANCE_MS = 1800;
 const ROUTINE_OUTCOME_MAX_ADVANCE_MS = 9000;
 const OUTCOME_READ_BASE_MS = 1000;
@@ -701,10 +705,10 @@ const EventScreenBody: React.FC = () => {
     const textLines = hasAuthoredSceneBlocks
       ? coreSceneBlocks.flatMap((block) => block.lines.map((line) => ({ key: `${block.block_id}::${line}`, length: line.length })))
       : [...(outcomeSceneLead ? [outcomeSceneLead] : []), ...bodyLines].map((line, index) => ({ key: `body::${index}`, length: line.length }));
-    const lineBase = hasAuthoredSceneBlocks ? 25 : 20;
+    const lineBase = hasAuthoredSceneBlocks ? TYPING_MS_PER_LETTER_SCENE : TYPING_MS_PER_LETTER_BODY;
     const titleLength = (outcomeSceneTitle ?? event?.title ?? "").length;
     const mult = textSpeedMultiplier();
-    const unscaled = (titleLength * 50 + textLines.reduce((sum, line) => sum + line.length * lineBase, 0)) * mult + textLines.length * TYPING_PARAGRAPH_GAP_MS;
+    const unscaled = (titleLength * TYPING_MS_PER_LETTER_TITLE + textLines.reduce((sum, line) => sum + line.length * lineBase, 0)) * mult + textLines.length * TYPING_PARAGRAPH_GAP_MS;
     const scale = unscaled > TYPING_BUDGET_MS ? TYPING_BUDGET_MS / unscaled : 1;
     // Each hand-over (a paragraph finishing, React re-rendering, the next one starting) costs ~250 ms of its own.
     return { scale, totalMs: Math.round(unscaled * scale) + (textLines.length + 1) * 250, lineBase };
@@ -713,6 +717,8 @@ const EventScreenBody: React.FC = () => {
   const revealDone = isCompactOutcome || revealCompleted >= revealUnitCount;
   // r208 (C3): the yellow emphasis line waits for the typing to finish; with typing off or reduced motion there is nothing to wait for.
   const emphasisPending = !revealDone && getPlayerSettings().textSpeed !== "instant" && !prefersReducedMotion();
+  // r222: a paragraph whose turn has not come is not drawn (display none, still mounted so it types when released); skip, instant text and reduced motion draw everything.
+  const paragraphWaiting = (ordinal: number | undefined, voiceOrder?: number): boolean => emphasisPending && !revealSkipped && ordinal !== undefined && revealCompleted < ordinal && voiceRevealThrough < (voiceOrder ?? Number.POSITIVE_INFINITY);
 
   React.useEffect(() => {
     if (!isCh01VerticalSlice || !choicesRevealed || !revealDone || (event?.choices?.length ?? 0) < 2) return;
@@ -1150,7 +1156,7 @@ const EventScreenBody: React.FC = () => {
               {failChip ? <div className="status-tag tactical-frame event-fail-chip" data-event-fail-chip={failChip.kind} title={failChip.title}>{failChip.text}</div> : null}
             </div>
             <h1 className={`event-title${outcomeSceneTitle ? " is-scene-result" : ""}`}>
-              <Typewriter key={`${event.event_id}-title`} text={outcomeSceneTitle ?? event.title} speed={50 * typingPlan.scale} onComplete={markRevealComplete} instant={revealSkipped || isCompactOutcome} />
+              <Typewriter key={`${event.event_id}-title`} text={outcomeSceneTitle ?? event.title} speed={TYPING_MS_PER_LETTER_TITLE * typingPlan.scale} onComplete={markRevealComplete} instant={revealSkipped || isCompactOutcome} />
             </h1>
             {/* r125 review 8 (2026-10-03): the first scene is a single path and the first real fork waited a screen later.
                 A single-path scene now names the fork it leads into, under its title — on the first screen at every width. */}
@@ -1211,9 +1217,10 @@ const EventScreenBody: React.FC = () => {
                   <section
                     key={block.block_id}
                     className={`scene-block fx-scene-block ${block.kind}`}
+                    data-reveal-waiting={paragraphWaiting(coreLineOrdinal.get(`${block.block_id}::0`), sceneLineOrder.get(`${block.block_id}::0`)) ? "true" : undefined}
                     data-speaker-id={block.speaker_id ?? undefined}
                     data-speaker-visual={visual.kind}
-                    style={{ animationDelay: `${bIdx * 120}ms` }}
+                    style={{ animationDelay: `${bIdx * 120}ms`, ...(paragraphWaiting(coreLineOrdinal.get(`${block.block_id}::0`), sceneLineOrder.get(`${block.block_id}::0`)) ? { display: "none" } : {}) }}
                   >
                     {speakerLabel ? (
                       <header className="scene-speaker-row">
@@ -1232,7 +1239,7 @@ const EventScreenBody: React.FC = () => {
                     ) : null}
                     {block.lines.map((line, lIdx) => (
                       <p key={`${block.block_id}-${lIdx}`}>
-                        <Typewriter text={line} speed={25 * typingPlan.scale} delay={TYPING_PARAGRAPH_GAP_MS} hold={revealCompleted < (coreLineOrdinal.get(`${block.block_id}::${lIdx}`) ?? 0)} onComplete={markRevealComplete} instant={revealSkipped || voiceRevealThrough >= (sceneLineOrder.get(`${block.block_id}::${lIdx}`) ?? Number.POSITIVE_INFINITY)} />
+                        <Typewriter text={line} speed={TYPING_MS_PER_LETTER_SCENE * typingPlan.scale} delay={TYPING_PARAGRAPH_GAP_MS} hold={revealCompleted < (coreLineOrdinal.get(`${block.block_id}::${lIdx}`) ?? 0)} onComplete={markRevealComplete} instant={revealSkipped || voiceRevealThrough >= (sceneLineOrder.get(`${block.block_id}::${lIdx}`) ?? Number.POSITIVE_INFINITY)} />
                       </p>
                     ))}
                     {/* r208 (C3): the yellow emphasis line shows once the lines above it are typed (instant when typing is off or skipped); it keeps its room so nothing moves. */}
@@ -1243,16 +1250,16 @@ const EventScreenBody: React.FC = () => {
               : (
                 <>
                   {outcomeSceneLead ? (
-                    <section key={`${event.event_id}-lead`} className="scene-block fx-scene-block narration outcome-scene-lead" data-outcome-scene-lead="true">
+                    <section key={`${event.event_id}-lead`} className="scene-block fx-scene-block narration outcome-scene-lead" data-outcome-scene-lead="true" style={paragraphWaiting(1) ? { display: "none" } : undefined}>
                       <p>
-                        <Typewriter text={outcomeSceneLead} speed={20 * typingPlan.scale} delay={TYPING_PARAGRAPH_GAP_MS} hold={revealCompleted < 1} onComplete={markRevealComplete} instant={revealSkipped} />
+                        <Typewriter text={outcomeSceneLead} speed={TYPING_MS_PER_LETTER_BODY * typingPlan.scale} delay={TYPING_PARAGRAPH_GAP_MS} hold={revealCompleted < 1} onComplete={markRevealComplete} instant={revealSkipped} />
                       </p>
                     </section>
                   ) : null}
                   {bodyLines.map((line, index) => (
-                    <section key={`${event.event_id}-body-${index}`} className="scene-block fx-scene-block narration">
+                    <section key={`${event.event_id}-body-${index}`} className="scene-block fx-scene-block narration" style={paragraphWaiting(index + (outcomeSceneLead ? 1 : 0) + 1) ? { display: "none" } : undefined}>
                       <p>
-                        <Typewriter text={line} speed={20 * typingPlan.scale} delay={TYPING_PARAGRAPH_GAP_MS} hold={revealCompleted < index + (outcomeSceneLead ? 1 : 0) + 1} onComplete={markRevealComplete} instant={revealSkipped} />
+                        <Typewriter text={line} speed={TYPING_MS_PER_LETTER_BODY * typingPlan.scale} delay={TYPING_PARAGRAPH_GAP_MS} hold={revealCompleted < index + (outcomeSceneLead ? 1 : 0) + 1} onComplete={markRevealComplete} instant={revealSkipped} />
                       </p>
                     </section>
                   ))}

@@ -49,6 +49,8 @@ export interface EndingVerdict {
   basis: "conditions" | "closest" | "default";
   /** r221: one line for the result screen when no ending's conditions were all met (null otherwise): which ending it is and what the record lacked. */
   closestNote: string | null;
+  /** r222: the conditions of the chosen ending that did not hold (empty when its own conditions held); the coda reads it to tell a record that did not disclose the truth from one that did. */
+  unmetConditions: string[];
 }
 
 /** r221: one unmet ending condition as a player reads it (what the record lacked). */
@@ -340,6 +342,44 @@ const MIRROR_WITHOUT_EVIDENCE_TEXT = {
   humanCost: "증거는 끝까지 챙기지 못했다. 그 대가로 우회 회선에 흔적이 남았다. 그 흔적을 따라가면 일행이 어디 있는지, 증언해 줄 사람이 누구인지 드러난다. 누가 따라올지는 아직 아무도 모른다.",
 } as const;
 
+/**
+ * r222 (USER-20261128-P1-R222-EVAL-GAPS, rubric 7): the closest ending read over a record that did not fill one of its conditions. The authored matrix text is the base for the record it describes;
+ * a record that did not disclose the truth (route.truth is not 「공개」) gets a mirror ending that does not promise a testimony, and a record that did disclose it gets a controlled passage / smuggler tide
+ * that does not say the truth stayed partly hidden. Only text: the ending, its conditions and its priority are the resolver's.
+ */
+const MIRROR_WITHOUT_TRUTH_TEXT = {
+  summary: "김아라와 함께 빠져나왔다. 하지만 진실은 바깥에 알리지 못했고, 우회 회선에 흔적이 남았다. 쫓기는 일은 피할 수 없다.",
+  summaryAndEvidence: "김아라와 함께 빠져나왔다. 하지만 진실은 바깥에 알리지 못했고 증거도 다 챙기지 못했다. 우회 회선에 흔적이 남았다. 쫓기는 일은 피할 수 없다.",
+  humanCost: "김아라는 구했지만 진실은 끝내 밖으로 내보내지 못했다. 우회 회선에는 흔적이 남았다. 그 흔적을 따라가면 일행이 어디 있는지 드러난다. 누가 따라올지는 아직 아무도 모른다.",
+  humanCostAndEvidence: "김아라는 구했지만 진실은 끝내 밖으로 내보내지 못했고 증거도 다 챙기지 못했다. 우회 회선에는 흔적이 남았다. 그 흔적을 따라가면 일행이 어디 있는지 드러난다. 누가 따라올지는 아직 아무도 모른다.",
+  firstRelationship: "김아라는 자신을 구한 서지훈 곁에 남는다. 이제 설계자의 말투 뒤에 숨지 않겠다고 했다. 밖에 알리지 못한 일은 다음에 사람들 앞에서 직접 말하겠다고 했다. 목소리는 낮았지만 한 번도 흔들리지 않았다.",
+  carryQuestion: "하항에 닿으면 밖에 알리지 못한 일을 종이에 적어 서지훈과 김아라가 한 부씩 나눠 든다. 누구에게 먼저 보일지는 둘이 함께 정한다.",
+} as const;
+const CONTROLLED_TRUTH_DISCLOSED_TEXT = {
+  summary: "질서를 지켰고 통로도 확보했다. 진실은 이미 바깥으로 나갔지만, 회선은 잠긴 채라 그 뒤의 일은 명단을 쥔 쪽이 먼저 알게 된다.",
+  humanCost: "회선을 잠그고 명단을 정리한 덕에 대열은 살았다. 진실은 이미 공개됐지만, 명단 밖에서 기다리던 사람들은 문 바깥에 그대로 남았다. 다음 검문선에도 같은 사정으로 기다리는 사람들이 있을 것이다.",
+} as const;
+const SMUGGLER_TRUTH_DISCLOSED_TEXT = {
+  summary: "위조와 뒷길로 살아남았다. 진실은 이미 알려졌지만, 위조 통행권의 흔적 때문에 그 말을 공식 기록으로 받아 줄 곳이 거의 없다.",
+  humanCost: "위조와 우회로 일행은 살았다. 진실을 공개했지만 위조 통행권이 함께 남아, 공식 증거로 내밀 수 있는 기록에도 공동체의 신뢰에도 되돌리기 어려운 흠이 남았다. 살아남은 사람들의 이름은 이제 어느 명단에도 정식으로 오르지 않는다.",
+} as const;
+interface ClosestEndingText { summary: string; humanCost: string; firstRelationship?: string; carryQuestion?: string }
+export function closestEndingText(endingId: string, basis: string, unmetConditions: readonly string[], routeTruth?: unknown): ClosestEndingText | null {
+  if (basis !== "closest") return null;
+  const unmetTruth = unmetConditions.some((condition) => /^route\.truth=/u.test(condition));
+  const unmetEvidence = unmetConditions.some((condition) => /part1_evidence_bundle_complete|part1_hidden_evidence_ch05/u.test(condition));
+  if (endingId === "P1_END_MIRROR_WITNESS") {
+    if (unmetTruth) return unmetEvidence
+      ? { summary: MIRROR_WITHOUT_TRUTH_TEXT.summaryAndEvidence, humanCost: MIRROR_WITHOUT_TRUTH_TEXT.humanCostAndEvidence, firstRelationship: MIRROR_WITHOUT_TRUTH_TEXT.firstRelationship, carryQuestion: MIRROR_WITHOUT_TRUTH_TEXT.carryQuestion }
+      : { summary: MIRROR_WITHOUT_TRUTH_TEXT.summary, humanCost: MIRROR_WITHOUT_TRUTH_TEXT.humanCost, firstRelationship: MIRROR_WITHOUT_TRUTH_TEXT.firstRelationship, carryQuestion: MIRROR_WITHOUT_TRUTH_TEXT.carryQuestion };
+    if (unmetEvidence) return { summary: MIRROR_WITHOUT_EVIDENCE_TEXT.summary, humanCost: MIRROR_WITHOUT_EVIDENCE_TEXT.humanCost };
+  }
+  // These two say the truth was disclosed, so they only apply when the record says so (an unset axis keeps the authored text).
+  if (endingId === "P1_END_CONTROLLED_PASSAGE" && unmetTruth && routeTruth === "truth") return CONTROLLED_TRUTH_DISCLOSED_TEXT;
+  if (endingId === "P1_END_SMUGGLER_TIDE" && unmetTruth && routeTruth === "truth") return SMUGGLER_TRUTH_DISCLOSED_TEXT;
+  return null;
+}
+
 const ASHEN_RECORD_TEXT = {
   lostAraKeptEvidence: {
     summary: "목숨만 겨우 건졌다. 증거는 챙겼지만 김아라는 구하지 못했다. 다음 길은 소문과 후회를 안고 시작한다.",
@@ -400,7 +440,7 @@ export function selectPart1Ending(
     : "잃은 증거와 생존 부담이 다음 지역에서 치러야 할 대가를 설명한다.";
 
   const ashenRecord = rule.ending_id === "P1_END_ASHEN_ESCAPE" ? ashenRecordText(endingState.flags) : null;
-  const mirrorLacksEvidence = rule.ending_id === "P1_END_MIRROR_WITNESS" && resolution.basis === "closest" && resolution.unmetConditions.some((condition) => /part1_evidence_bundle_complete|part1_hidden_evidence_ch05/u.test(condition));
+  const closestText = closestEndingText(rule.ending_id, resolution.basis, resolution.unmetConditions, state.stats["route.truth"]);
   const unmetText = resolution.unmetConditions.map(unmetEndingConditionText).join(" · ");
   // r221: when no ending's conditions were all met, say so once and name what the record lacked. The closest ending is chosen by the shared resolver (fewest unmet conditions, a person/relay/forgery
   // condition never unmet, ties by priority); the default ending is only taken when none is near.
@@ -414,9 +454,10 @@ export function selectPart1Ending(
     title: rule.title,
     basis: resolution.basis,
     closestNote,
-    summary: ashenRecord?.summary ?? (mirrorLacksEvidence ? MIRROR_WITHOUT_EVIDENCE_TEXT.summary : rule.summary),
+    unmetConditions: [...resolution.unmetConditions],
+    summary: ashenRecord?.summary ?? closestText?.summary ?? rule.summary,
     closingScene: rule.closing_scene
-      ? [ashenRecord?.humanCost ?? (mirrorLacksEvidence ? MIRROR_WITHOUT_EVIDENCE_TEXT.humanCost : rule.closing_scene.human_cost), ...rule.closing_scene.surviving_relationship, rule.closing_scene.carry_question]
+      ? [ashenRecord?.humanCost ?? closestText?.humanCost ?? rule.closing_scene.human_cost, ...rule.closing_scene.surviving_relationship.map((line, index) => (index === 0 && closestText?.firstRelationship) || line), closestText?.carryQuestion ?? rule.closing_scene.carry_question]
       : [],
     reasons: [
       ...commonReasons,

@@ -243,7 +243,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   // r94: active play time (visible + recently touched) when it has accrued; wall-clock only for records that predate it.
   const playedMinutes = React.useMemo(() => activeMinutes() ?? runMinutes(), []);
   const chapterMinutes = React.useMemo(() => activeMinutes(currentChapterId), [currentChapterId]);
-  const endingCoda = ending ? getPart1EndingCoda(ending.endingId) : null;
+  const endingCoda = ending ? getPart1EndingCoda(ending.endingId, { truthUndisclosed: ending.basis === "closest" && (ending.unmetConditions ?? []).some((condition) => /^route\.truth=/u.test(condition)) }) : null;
   const endingCodaTrack = part1EndingCodaTrack(endingCoda?.audioSlot);
   // J4: reached endings persist per browser so the gallery can show what this player has and has not seen.
   const endingsSeen = React.useMemo(() => {
