@@ -192,7 +192,7 @@ function leaningRow(matrix: readonly EndingMatrixRule[], stats: Record<string, u
 /** r214 (decision 3-2) / r215 (F1·F2·F3·F5): the line on a chapter 5 choice card. It applies the card's own effects (each one only when the engine would, `meta.if` included) to a copy of the record
  *  and says what that does to the ending the briefing line names. Every condition of that ending counts here, because this chapter's own choices settle the final-chapter flags.
  *  A card that changes nothing about it returns `silent` (no line). The ending rules and the card's effects are only read. */
-export function choiceEndingShiftLine(matrix: readonly EndingMatrixRule[] | null | undefined, stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown, effects: ReadonlyArray<EffectLike>, context: { settledFlags?: ReadonlySet<string>; closedFlags?: ReadonlySet<string> } = {}): ChoiceEndingShift | null {
+export function choiceEndingShiftLine(matrix: readonly EndingMatrixRule[] | null | undefined, stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown, effects: ReadonlyArray<EffectLike>, context: { settledFlags?: ReadonlySet<string>; closedFlags?: ReadonlySet<string>; laterEvents?: ReadonlyArray<ChapterEventLike> } = {}): ChoiceEndingShift | null {
   if (!matrix || matrix.length === 0) return null;
   const best = leaningRow(matrix, stats, flags, inventory, context.settledFlags);
   const rule = best ? matrix.find((entry) => entry.ending_id === best.id) : undefined;
@@ -200,6 +200,7 @@ export function choiceEndingShiftLine(matrix: readonly EndingMatrixRule[] | null
   const nextStats: Record<string, unknown> = { ...stats };
   const nextFlags: Record<string, boolean> = { ...flags };
   const shifts: string[] = [];
+  const shiftedAxes = new Set<string>();
   for (const effect of effects) {
     if (!shouldApplyEffect(effect as Effect, { stats: nextStats, flags: nextFlags, inventory } as unknown as Pick<GameState, "stats" | "flags" | "inventory">)) continue;
     const target = String(effect.target ?? "");
@@ -209,6 +210,7 @@ export function choiceEndingShiftLine(matrix: readonly EndingMatrixRule[] | null
         const axis = routeAxisLabel(target) ?? "경로";
         const value = routeValueLabel(effect.value);
         shifts.push(`${axis.includes(value) ? `${value} 쪽으로` : `${withObjectParticle(axis)} ${withDirectionParticle(value)}`} ${unset ? "정함" : "바꿈"}`);
+        shiftedAxes.add(target);
       }
       nextStats[target] = effect.value;
     } else if (effect.op === "add_stat" && target === "route.strain") {
@@ -219,6 +221,10 @@ export function choiceEndingShiftLine(matrix: readonly EndingMatrixRule[] | null
       nextFlags[flagNameOf(target)] = effect.op === "set_flag" && (effect.value === undefined ? true : Boolean(effect.value));
     }
   }
+  // r219 (rubric 13 / F7): an axis this card sets is not final when an event that has not been played yet sets the same axis again (read from the chapter's own events, not a list).
+  const laterEvents = context.laterEvents ?? [];
+  const resetLater = [...shiftedAxes].some((axis) => laterEvents.some((later) => eventEffects(later).some((effect) => (effect.op === "set_value" || effect.op === "set_route") && String(effect.target ?? "") === axis)));
+  if (resetLater) shifts.push("뒤에서 다시 정할 수 있음");
   const stateBefore = stateOf(stats, flags, inventory);
   const stateAfter = stateOf(nextStats, nextFlags, inventory);
   const conditions = (rule.conditions ?? []).map((condition: unknown) => String(condition));

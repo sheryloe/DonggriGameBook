@@ -297,10 +297,18 @@ function rangedValue([min, max]: [number, number], roll: number): number {
   return min + Math.floor(normalizedRoll(roll) * (max - min + 1));
 }
 
+/** The roll band just above the success chance that counts as a partial result. */
+export const PARTIAL_BAND = 0.18;
+
+/** r219 (rubric 23): the chance of a partial result, from the same band the roll uses (outcomeForRoll), for the card. */
+export function partialChancePercent(chance: number): number {
+  return Math.round((Math.min(1, chance + PARTIAL_BAND) - chance) * 100);
+}
+
 function outcomeForRoll(chance: number, roll: number): PatternOutcome {
   const value = normalizedRoll(roll);
   if (value < chance) return "success";
-  if (value < Math.min(1, chance + 0.18)) return "partial";
+  if (value < Math.min(1, chance + PARTIAL_BAND)) return "partial";
   return "failure";
 }
 

@@ -112,6 +112,55 @@ function failure(error: unknown, fallback: Part1SaveStateDetail["code"]): Part1S
   };
 }
 
+// r219 (rubric 40): 「저장 내보내기 / 가져오기」 in 설정. The file is the saved record exactly as it is stored (no new field). A file brought back in must pass the same checks as a start-up read
+// (readable JSON, an object state, the right kind of core fields, a version this build knows) plus the marks of a run record; the record in use is kept as the recovery copy first, and
+// the running page stops writing, so nothing can put the old state back before the reload.
+const MAX_IMPORT_BYTES = 2_000_000;
+
+/** null when the text may be imported as this game's record, else the reason in the player's words. */
+export function part1SaveFileProblem(raw: string): string | null {
+  if (raw.length > MAX_IMPORT_BYTES) return "파일이 너무 큽니다. 이 게임에서 내려받은 저장 파일이 아닙니다.";
+  const checked = envelope(raw);
+  if (checked.unsupported) return "더 새로운 버전에서 만든 기록이라 이 버전에서는 열 수 없습니다.";
+  if (!checked.valid) return "저장 기록 형식이 아닙니다. 이 게임에서 내려받은 파일을 고르세요.";
+  const state = (JSON.parse(raw) as { state: Record<string, unknown> }).state;
+  if (typeof state.currentScreenId !== "string" && !Array.isArray(state.completedEvents) && (state.stats === undefined || typeof state.stats !== "object")) return "진행 기록으로 보이지 않는 파일입니다.";
+  return null;
+}
+
+/** The record in use, as stored, or null when there is none that this build could read back. */
+export function exportPart1SaveText(storage: Storage, name: string): string | null {
+  try {
+    const active = storage.getItem(name);
+    return active !== null && envelope(active).valid ? active : null;
+  } catch {
+    return null;
+  }
+}
+
+export function importPart1SaveFile(storage: Storage, name: string, raw: string): { ok: true } | { ok: false; reason: string } {
+  const problem = part1SaveFileProblem(raw);
+  if (problem) return { ok: false, reason: problem };
+  const backupKey = `${name}:last-valid`;
+  let previous: string | null = null;
+  try {
+    previous = storage.getItem(name);
+    // The usual 「last-valid」 copy is replaced by the first write after the reload, so the record in use is also kept under its own key (`:before-import`) until the next import.
+    if (envelope(previous).valid) { storage.setItem(backupKey, previous!); storage.setItem(`${name}:before-import`, previous!); }
+    storage.setItem(name, raw);
+    if (storage.getItem(name) !== raw) throw Object.assign(new Error("part1_import_readback_mismatch"), { name: "ReadbackError" });
+    staleBecauseOfOtherTab = true;
+    lastSaveFailed = false;
+    emit({ status: "ready", code: "saved", message: "가져온 기록을 저장했습니다." });
+    return { ok: true };
+  } catch (error) {
+    try { if (previous !== null) storage.setItem(name, previous); } catch { /* storage full: the record in use is whatever is there */ }
+    lastSaveFailed = true;
+    emit(failure(error, "readback"));
+    return { ok: false, reason: failure(error, "readback").message };
+  }
+}
+
 export function createPart1SafeStateStorage(storage: Storage): StateStorage {
   return {
     getItem(name) {

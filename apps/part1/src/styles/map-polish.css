@@ -216,6 +216,20 @@
   .part1-app[data-screen-id="CHAPTER_MAP"] .screen-wrapper { padding-bottom: calc(var(--map-bar-height, 63px) + 16px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) { .map-mobile-next { transition: none; } }
+/* r219 (rubric 33): at 360 and below the bar is two lines at most: the action (one line, cut with an ellipsis; the full text is the summary above the map), then one line of
+   alerts (recovery and strain read as one) or, with none, the cost line. */
+.map-mobile-next-summary small.map-mobile-next-merged { display: none; }
+@media (max-width: 360px) {
+  .map-mobile-next-summary .eyebrow { display: none; }
+  .map-mobile-next-summary strong { display: -webkit-box; -webkit-line-clamp: 1; line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; white-space: normal; }
+  .map-mobile-next-summary small { -webkit-line-clamp: 1; line-clamp: 1; }
+  .map-mobile-next-summary small.map-mobile-next-alert { display: none; }
+  .map-mobile-next-summary small.map-mobile-next-merged { display: -webkit-box; -webkit-line-clamp: 1; line-clamp: 1; }
+  .map-mobile-next-summary:has(small.map-mobile-next-alert) small:not(.map-mobile-next-alert):not(.map-mobile-next-merged) { display: none; }
+  .map-mobile-next-summary:has(small.map-mobile-next-alert):not(:has(small.map-mobile-next-merged)) small.map-mobile-next-alert:first-of-type { display: -webkit-box; }
+}
+.map-route-axes { margin: 6px 0 0; padding: 6px 10px; font-size: 0.8rem; line-height: 1.45; color: var(--text-muted); }
+.map-route-axes small { font-size: inherit; color: var(--text-muted); opacity: 0.9; }
 .map-canvas .map-node .map-node-deadline-place strong { display: block; font-weight: 900; }
 /* r129 review 52 (2026-10-12): at 375 a node scrolled or focused into view ended under the two-row sticky HUD (0–106px).
    Every scroll into a node (keyboard focus, 「위치 찾기」, scrollIntoView) now stops below the HUD and above the phone's

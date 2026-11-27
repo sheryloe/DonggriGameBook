@@ -409,6 +409,21 @@
 .stats-terms dt { color: var(--text-main); font-weight: 800; font-size: 0.86rem; }
 .stats-terms dd { margin: 4px 0 0; color: var(--text-muted); font-size: 0.8rem; line-height: 1.6; }
 .player-settings-panel .settings-reopen-guide { width: 100%; min-height: 44px; margin-top: 8px; }
+/* r219 (rubric 27): large text — a three-digit noise value plus 「−16%p」 pushed the four cards onto a third row at 375 (HUD 123 -> 179px). The line gives way here too; 「·최대」 in the label and the tooltip remain. */
+:root[data-font-scale="large"] .hud-container .hud-mini-stats > button.hud-mini-card[data-hud-explain="noise"] .hud-mini-sub { display: none; }
+/* r219 (rubric 1/24): label, then 「앞으로」, then the primary button — the DOM has the primary button before 「앞으로」. */
+.onboarding-actions .primary-action { order: 3; }
+.onboarding-actions .onboarding-back { order: 2; min-height: 44px; }
+/* r219 (rubric 27): the noise chip's 「−N%p」 line (what the noise costs a fight now) gives way on the narrowest phones, where the four cards only just fit one row; the label still says 「·최대」 at the limit and the tooltip / aria-label carry the number. */
+@media (max-width: 360px) {
+  .hud-container .hud-mini-stats > button.hud-mini-card[data-hud-explain="noise"] .hud-mini-sub,
+  .hud-container .hud-mini-stats > button.hud-mini-card[data-hud-explain="noise"] .hud-mini-limit { display: none; }
+}
+/* r219 (rubric 40): 저장 내보내기 / 가져오기 — two 44px buttons side by side, the note and the confirm row under them. */
+.settings-save-transfer { margin-top: 8px; display: grid; gap: 6px; }
+.settings-save-transfer__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.settings-save-transfer__row > button { flex: 1 1 120px; min-height: 44px; }
+.settings-save-transfer__note { margin: 0; color: var(--text-muted); font-size: max(0.8rem, 12.5px); line-height: 1.5; overflow-wrap: anywhere; }
 .settings-credits { margin-top: 8px; border: 1px solid var(--line-soft); }
 .settings-credits > summary { display: flex; align-items: center; min-height: 44px; padding: 0 10px; cursor: pointer; color: var(--text-main); font-weight: 700; font-size: 0.82rem; }
 .settings-credits__body { display: grid; gap: 6px; padding: 4px 10px 10px; color: var(--text-muted); font-size: 0.78rem; line-height: 1.6; }

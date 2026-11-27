@@ -55,6 +55,9 @@ const PLAYER_CALLSIGN = "서지훈";
 // 2026-10-03 (gamer review 7/25): a routine result is 88–154 letters (median 108) and moved on after a flat 1.8 s —
 // nobody reads that. It now waits by what is on screen: 1 s plus 55 ms a letter (about 18 letters a second, a quick
 // skim of a recap the player just chose), never under the old 1.8 s and never over 9 s; 「느리게」 stretches it 1.6×.
+// r219: paragraphs type one after another; a long scene's per-character pace speeds up so the whole reveal fits this budget (ms, at the chosen text speed).
+const TYPING_BUDGET_MS = 7000;
+const TYPING_PARAGRAPH_GAP_MS = 140;
 const ROUTINE_OUTCOME_MIN_ADVANCE_MS = 1800;
 const ROUTINE_OUTCOME_MAX_ADVANCE_MS = 9000;
 const OUTCOME_READ_BASE_MS = 1000;
@@ -212,7 +215,7 @@ function chipList(
     if (!nearest || hours <= 0) return chip;
     const left = Number((nearest.hoursLeft - hours).toFixed(1));
     if (left > 8) return chip;
-    return { ...chip, value: `${chip.value} · ${left <= 0 ? `${nearest.deadline.label} 기한 초과` : `기한까지 ${left}시간`}` };
+    return { ...chip, value: `${chip.value} · ${left <= 0 ? `${nearest.deadline.label} 기한 실패` : `기한까지 ${left}시간`}` };
   });
   // An authored 「9mm 탄 -4」 or 「소음 3」 repeats a computed chip when every numbered part names a computed chip (same
   // name start) with the same amount.
@@ -684,6 +687,28 @@ const EventScreenBody: React.FC = () => {
       : bodyLines.length + (outcomeSceneLead ? 1 : 0);
     return Math.max(1, 1 + textLineCount);
   }, [bodyLines.length, hasAuthoredSceneBlocks, isCh01VerticalSlice, isCompactOutcome, coreSceneBlocks, outcomeSceneLead]);
+  // r219 (rubric 26): paragraphs used to type all at once (up to ten cursors, ~3 s for the whole scene). They now type one after another:
+  // the title first, then line 1, 2, ... — line N is held until N units are done. Skip, 문자 속도 「즉시」, reduced motion and the voice's
+  // own reveal still show a line at once (Typewriter completes held lines that are instant). A long scene speeds the per-character pace up
+  // so the whole reveal stays under TYPING_BUDGET_MS; the fallback timer below waits for that plan, not a fixed 4.2 s.
+  const coreLineOrdinal = React.useMemo(() => {
+    const order = new Map<string, number>();
+    let lineNumber = 0;
+    for (const block of coreSceneBlocks) for (let lineIndex = 0; lineIndex < block.lines.length; lineIndex += 1) order.set(`${block.block_id}::${lineIndex}`, ++lineNumber);
+    return order;
+  }, [coreSceneBlocks]);
+  const typingPlan = React.useMemo(() => {
+    const textLines = hasAuthoredSceneBlocks
+      ? coreSceneBlocks.flatMap((block) => block.lines.map((line) => ({ key: `${block.block_id}::${line}`, length: line.length })))
+      : [...(outcomeSceneLead ? [outcomeSceneLead] : []), ...bodyLines].map((line, index) => ({ key: `body::${index}`, length: line.length }));
+    const lineBase = hasAuthoredSceneBlocks ? 25 : 20;
+    const titleLength = (outcomeSceneTitle ?? event?.title ?? "").length;
+    const mult = textSpeedMultiplier();
+    const unscaled = (titleLength * 50 + textLines.reduce((sum, line) => sum + line.length * lineBase, 0)) * mult + textLines.length * TYPING_PARAGRAPH_GAP_MS;
+    const scale = unscaled > TYPING_BUDGET_MS ? TYPING_BUDGET_MS / unscaled : 1;
+    // Each hand-over (a paragraph finishing, React re-rendering, the next one starting) costs ~250 ms of its own.
+    return { scale, totalMs: Math.round(unscaled * scale) + (textLines.length + 1) * 250, lineBase };
+  }, [bodyLines, coreSceneBlocks, event?.title, hasAuthoredSceneBlocks, outcomeSceneLead, outcomeSceneTitle]);
   // Gamer review 25: routine outcomes have nothing to type out beyond the title, so they are readable (and auto-advance) at once.
   const revealDone = isCompactOutcome || revealCompleted >= revealUnitCount;
   // r208 (C3): the yellow emphasis line waits for the typing to finish; with typing off or reduced motion there is nothing to wait for.
@@ -728,12 +753,12 @@ const EventScreenBody: React.FC = () => {
   }, [revealDone, revealUnitCount]);
 
   React.useEffect(() => {
-    const fallbackDelay = Math.min(4200, 900 + revealUnitCount * 360) * textSpeedMultiplier();
+    const fallbackDelay = Math.max(Math.min(4200, 900 + revealUnitCount * 360) * textSpeedMultiplier(), typingPlan.totalMs + 1500);
     const timer = window.setTimeout(() => {
       setRevealCompleted(revealUnitCount);
     }, fallbackDelay);
     return () => window.clearTimeout(timer);
-  }, [event?.event_id, revealUnitCount]);
+  }, [event?.event_id, revealUnitCount, typingPlan.totalMs]);
 
   React.useEffect(() => {
     applyFrameTone(currentChapterId);
@@ -831,7 +856,7 @@ const EventScreenBody: React.FC = () => {
   if (chapter?.chapter_id === "CH05" && event && !isOutcome && (event.choices?.length ?? 0) > 1) {
     const settledFlags = settledFinalChapterFlags(chapter.ending_matrix, chapter.events, completedEvents, flags);
     for (const choice of event.choices ?? []) {
-      endingShifts.set(choice.choice_id, eventRunner.canSelectChoice(choice) ? choiceEndingShiftLine(chapter.ending_matrix, stats, flags, inventory, choice.effects ?? [], { settledFlags, closedFlags: choiceClosedFlags(event, choice, stats, flags, inventory) }) : null);
+      endingShifts.set(choice.choice_id, eventRunner.canSelectChoice(choice) ? choiceEndingShiftLine(chapter.ending_matrix, stats, flags, inventory, choice.effects ?? [], { settledFlags, closedFlags: choiceClosedFlags(event, choice, stats, flags, inventory), laterEvents: chapter.events.filter((entry) => entry.event_id !== event.event_id && !completedEvents.includes(entry.event_id)) }) : null);
     }
   }
   const shiftEntries = [...endingShifts.values()].filter((shift): shift is ChoiceEndingShift => Boolean(shift));
@@ -930,6 +955,9 @@ const EventScreenBody: React.FC = () => {
   // It hides as soon as the card's top is on screen, and also while any button/summary of the page sits where the bar would be (nothing is ever covered).
   const choiceBandCount = !isOutcome ? event?.choices?.length ?? 0 : 0;
   const [choiceBandShown, setChoiceBandShown] = React.useState(false);
+  // r219: when a control (a fold's summary, a button) sits where the bar goes, the bar rides up above it instead of disappearing (r218 ⑥: large-text 360
+  // CH01 briefing had neither bar nor card on the first screen). It still never covers a control; with no clear slot above, it hides as before.
+  const [choiceBandLift, setChoiceBandLift] = React.useState(0);
   const choiceBandRef = React.useRef<HTMLDivElement | null>(null);
   const choiceBandTarget = React.useCallback((): HTMLElement | null => {
     const launcher = document.querySelector<HTMLElement>(".event-screen .ch01-decision-launcher");
@@ -938,6 +966,7 @@ const EventScreenBody: React.FC = () => {
   }, []);
   React.useEffect(() => {
     setChoiceBandShown(false);
+    setChoiceBandLift(0);
     if (!choiceBandCount || typeof window === "undefined" || typeof window.matchMedia !== "function") return;
     const phone = window.matchMedia("(max-width: 480px)");
     let frame = 0;
@@ -945,19 +974,32 @@ const EventScreenBody: React.FC = () => {
       frame = 0;
       const target = phone.matches && !modalOpen ? choiceBandTarget() : null;
       let show = false;
+      let lift = 0;
       if (target) {
         const viewport = window.innerHeight;
         show = target.getBoundingClientRect().top >= viewport - 1;
         if (show) {
-          const zoneTop = viewport - (choiceBandRef.current?.offsetHeight || 60) - 12;
-          const buttons = document.querySelectorAll<HTMLElement>(".event-screen button, .event-screen summary, .event-screen a[href]");
-          for (const control of buttons) {
+          const bandHeight = choiceBandRef.current?.offsetHeight || 60;
+          const rects: DOMRect[] = [];
+          for (const control of document.querySelectorAll<HTMLElement>(".event-screen button, .event-screen summary, .event-screen a[href]")) {
             const rect = control.getBoundingClientRect();
             if (rect.width < 2 || rect.height < 2 || control.getClientRects().length === 0) continue;
-            if (rect.bottom > zoneTop && rect.top < viewport && rect.right > 0 && rect.left < window.innerWidth && getComputedStyle(control).visibility !== "hidden") { show = false; break; }
+            if (rect.right > 0 && rect.left < window.innerWidth && getComputedStyle(control).visibility !== "hidden") rects.push(rect);
+          }
+          const hits = (zoneTop: number, zoneBottom: number) => rects.filter((rect) => rect.bottom > zoneTop && rect.top < zoneBottom);
+          const baseBottom = viewport - 10;
+          const blockers = hits(baseBottom - bandHeight - 2, viewport);
+          if (blockers.length > 0) {
+            const hud = document.querySelector<HTMLElement>(".hud-container");
+            const hudBottom = hud && ["sticky", "fixed"].includes(getComputedStyle(hud).position) ? hud.getBoundingClientRect().bottom : 0;
+            const liftedBottom = Math.min(...blockers.map((rect) => rect.top)) - 8;
+            const liftedTop = liftedBottom - bandHeight;
+            if (liftedTop >= hudBottom + 8 && hits(liftedTop - 2, liftedBottom + 2).length === 0) lift = Math.round(baseBottom - liftedBottom);
+            else show = false;
           }
         }
       }
+      setChoiceBandLift((current) => (current === lift ? current : lift));
       setChoiceBandShown((current) => (current === show ? current : show));
     };
     const schedule = () => { if (!frame) frame = window.requestAnimationFrame(update); };
@@ -1091,6 +1133,7 @@ const EventScreenBody: React.FC = () => {
       data-event-id={event.event_id}
       data-outcome-presentation={outcomeKind ?? undefined}
       data-single-path-auto={singlePathChoice ? "true" : undefined}
+      data-reveal-progress={`${revealCompleted}/${revealUnitCount}`}
       style={{ backgroundImage: bgImage ? `linear-gradient(rgba(5,7,8,0.38), rgba(5,7,8,0.78)), url('${bgImage}')` : undefined }}
     >
       <div className="scanline-overlay" />
@@ -1107,7 +1150,7 @@ const EventScreenBody: React.FC = () => {
               {failChip ? <div className="status-tag tactical-frame event-fail-chip" data-event-fail-chip={failChip.kind} title={failChip.title}>{failChip.text}</div> : null}
             </div>
             <h1 className={`event-title${outcomeSceneTitle ? " is-scene-result" : ""}`}>
-              <Typewriter key={`${event.event_id}-title`} text={outcomeSceneTitle ?? event.title} speed={50} onComplete={markRevealComplete} instant={revealSkipped || isCompactOutcome} />
+              <Typewriter key={`${event.event_id}-title`} text={outcomeSceneTitle ?? event.title} speed={50 * typingPlan.scale} onComplete={markRevealComplete} instant={revealSkipped || isCompactOutcome} />
             </h1>
             {/* r125 review 8 (2026-10-03): the first scene is a single path and the first real fork waited a screen later.
                 A single-path scene now names the fork it leads into, under its title — on the first screen at every width. */}
@@ -1189,7 +1232,7 @@ const EventScreenBody: React.FC = () => {
                     ) : null}
                     {block.lines.map((line, lIdx) => (
                       <p key={`${block.block_id}-${lIdx}`}>
-                        <Typewriter text={line} speed={25} delay={bIdx * 420 + lIdx * 160} onComplete={markRevealComplete} instant={revealSkipped || voiceRevealThrough >= (sceneLineOrder.get(`${block.block_id}::${lIdx}`) ?? Number.POSITIVE_INFINITY)} />
+                        <Typewriter text={line} speed={25 * typingPlan.scale} delay={TYPING_PARAGRAPH_GAP_MS} hold={revealCompleted < (coreLineOrdinal.get(`${block.block_id}::${lIdx}`) ?? 0)} onComplete={markRevealComplete} instant={revealSkipped || voiceRevealThrough >= (sceneLineOrder.get(`${block.block_id}::${lIdx}`) ?? Number.POSITIVE_INFINITY)} />
                       </p>
                     ))}
                     {/* r208 (C3): the yellow emphasis line shows once the lines above it are typed (instant when typing is off or skipped); it keeps its room so nothing moves. */}
@@ -1202,14 +1245,14 @@ const EventScreenBody: React.FC = () => {
                   {outcomeSceneLead ? (
                     <section key={`${event.event_id}-lead`} className="scene-block fx-scene-block narration outcome-scene-lead" data-outcome-scene-lead="true">
                       <p>
-                        <Typewriter text={outcomeSceneLead} speed={20} delay={0} onComplete={markRevealComplete} instant={revealSkipped} />
+                        <Typewriter text={outcomeSceneLead} speed={20 * typingPlan.scale} delay={TYPING_PARAGRAPH_GAP_MS} hold={revealCompleted < 1} onComplete={markRevealComplete} instant={revealSkipped} />
                       </p>
                     </section>
                   ) : null}
                   {bodyLines.map((line, index) => (
                     <section key={`${event.event_id}-body-${index}`} className="scene-block fx-scene-block narration">
                       <p>
-                        <Typewriter text={line} speed={20} delay={(index + (outcomeSceneLead ? 1 : 0)) * 240} onComplete={markRevealComplete} instant={revealSkipped} />
+                        <Typewriter text={line} speed={20 * typingPlan.scale} delay={TYPING_PARAGRAPH_GAP_MS} hold={revealCompleted < index + (outcomeSceneLead ? 1 : 0) + 1} onComplete={markRevealComplete} instant={revealSkipped} />
                       </p>
                     </section>
                   ))}
@@ -1428,6 +1471,8 @@ const EventScreenBody: React.FC = () => {
           className="event-choice-band tactical-frame"
           data-event-choice-band={choiceBandShown ? "shown" : "hidden"}
           data-event-choice-band-count={choiceBandCount}
+          data-event-choice-band-lift={choiceBandLift > 0 ? choiceBandLift : undefined}
+          style={choiceBandLift > 0 ? ({ "--event-choice-band-lift": `${choiceBandLift}px` } as React.CSSProperties) : undefined}
           aria-hidden={choiceBandShown ? undefined : true}
         >
           <button type="button" className="event-choice-band-go" tabIndex={choiceBandShown ? 0 : -1} onClick={goToChoices}>

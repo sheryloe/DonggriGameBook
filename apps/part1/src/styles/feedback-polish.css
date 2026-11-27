@@ -152,6 +152,13 @@
 @media (max-width: 720px) {
   .hud-deadline-full { display: none; }
   .hud-deadline-short { display: inline; }
+  /* r219 (rubric 2/15): the short chip names the place under the hours (data: the node that holds the quest's completion event); a long name ends in an ellipsis, the whole line is the tooltip. */
+  .hud-deadline-short:has(.hud-deadline-place) { display: inline-grid; justify-items: start; }
+  .hud-deadline-place { display: block; max-width: 8em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: max(0.75rem, 12px); font-weight: 600; line-height: 1.1; opacity: 0.9; }
+  /* 320: the row has no room for a second line of text beside 보관함·내 정보·설정·오디오 (a 6-letter place pushed 「오디오」 4px past the edge); the place stays in the tooltip and aria-label. */
+  @media (max-width: 340px) { .hud-deadline-place { display: none; } }
+  .hud-container .hud-actions .status-chip[data-hud-deadline]:has(.hud-deadline-place),
+  .hud-container .hud-actions .status-chip.flicker-anim:has(.hud-deadline-place) { line-height: 1.15; padding-block: 3px; min-height: 38px; }
 }
 /* codex review 2026-10-12: reduced motion — the route line appears and goes without a fade. */
 @media (prefers-reduced-motion: reduce) { .part1-app .axis-shift-toast, .part1-app[data-screen-id] .axis-shift-toast { animation: none !important; } }

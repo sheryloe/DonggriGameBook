@@ -4,7 +4,7 @@ import { resolvePart1RuntimeAssetUrl } from "@donggrol/app-runtime/part1-assets"
 import { useGameStore } from "../store/gameStore";
 import type { MapNode } from "../types/game";
 import { contentLoader } from "../loaders/contentLoader";
-import { chapterLabel, strainThresholdFromEndingTable, withTopicParticle } from "../utils/koreanLabels";
+import { chapterLabel, routeValueLabel, strainThresholdFromEndingTable, withTopicParticle } from "../utils/koreanLabels";
 import { eventRunner } from "../engine/eventRunner";
 import { playChoiceSelect, playMapLocked, playMapTravel, unlockAudio } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
@@ -624,7 +624,7 @@ export const ChapterMapScreen: React.FC = () => {
     ? travelCostText(suggestedCost) + (suggestedInfectionWarning ? ` · ${suggestedInfectionWarning}` : "")
     : null;
   const suggestedDeadlineNote = suggestedHoursLeft === null ? null
-    : suggestedHoursLeft <= 0 ? `이 이동이면 ${nearestDeadline!.deadline.label} 기한 초과`
+    : suggestedHoursLeft <= 0 ? `이 이동이면 ${nearestDeadline!.deadline.label} 기한 실패`
     : `도착 뒤 「${nearestDeadline!.deadline.label}」 기한까지 ${hoursText(suggestedHoursLeft)}`;
   // UI polish 2026-10-03 (gamer review 47): on a held exit with no road out, 「다음 행동」 said 「밝은 구역을 선택 · 0개 경로가
   // 열려 있습니다」 — there was nothing bright to pick. Name the real choice instead.
@@ -671,7 +671,16 @@ export const ChapterMapScreen: React.FC = () => {
   const barRecoveryLine = recoveryWarning ? `회복 먼저 · ${recoveryWarning.split(" — ")[0]}` : null;
   const barStrainLine = strainLine && strainThreshold !== null ? `누적 부담 ${strainNow} / ${strainThreshold}${strainNow >= strainThreshold ? " · 결말 조건 하나 충족" : ` · 기준까지 ${strainThreshold - strainNow}`}` : null;
   const barAlertCount = (barRecoveryLine ? 1 : 0) + (barStrainLine ? 1 : 0);
+  // r219 (rubric 2/15): at 320 the bar is two lines (the action, then one alert line), so the two alert lines read as one there; the wider bars keep both.
+  const barAlertMergedLine = barRecoveryLine && strainThreshold !== null && strainLine ? `${barRecoveryLine} · 누적 부담 ${strainNow}/${strainThreshold}` : null;
+  // r219 (rubric 2/15): the game's own next move may close required goals that can only be finished from here; that is said in the bar's first line, before the move itself.
+  const leaveClosedCount = suggestedNode && suggestedNode.node_id !== currentNodeId && !requiredHere ? requiredObjectivesClosedByMove(chapter, currentNodeId, suggestedNode.node_id, store) : 0;
+  // r219 (rubric 10): the four ending route axes as they stand (the ending table reads these values; the 성향 점수 are not read by it — see the 용어 풀이).
+  const routeAxes = [["진실 경로", "route.truth"], ["통제 경로", "route.control"], ["구조 경로", "route.compassion"], ["거래 경로", "route.underworld"]] as const;
+  const routeAxesText = routeAxes.map(([label, key]) => `${label} ${routeValueLabel(typeof store.stats[key] === "string" ? store.stats[key] : null)}`).join(" · ");
+  const routeAxesAnySet = routeAxes.some(([, key]) => typeof store.stats[key] === "string" && String(store.stats[key]) !== "");
   const nextActionTitle = requiredHere ? "이곳에 필수 사건이 남음 · 「이곳 사건 열기」"
+    : leaveClosedCount > 0 && suggestedNode ? `가면 필수 목표 ${leaveClosedCount}개를 못 챙김 · ${suggestedNode.name}`
     : travelTarget
     ? suggestedNode ? `다음 이동 · ${suggestedNode.name}` : targetIsHere ? `도착 · ${travelTarget.name}` : "목표 경로를 확인하세요"
     : openableHere ? "이곳에 남은 사건 · 「이곳 사건 열기」"
@@ -771,12 +780,12 @@ export const ChapterMapScreen: React.FC = () => {
               <div key={row.deadline.questId} className={`status-chip tactical-frame map-deadline-row${row.urgent ? " is-urgent flicker-anim" : ""}`} data-map-deadline={row.deadline.questId} style={{ width: "100%", justifyContent: "start" }}>
                 <span className="map-deadline-row-label">{row.urgent ? "기한 임박" : "기한"} · {row.deadline.label}</span>
                 <span className="map-deadline-row-meta">{row.placeName ? `${row.placeName}에서 · ` : ""}<strong>{hoursText(row.hoursLeft)} 남음</strong></span>
-                {row.placeName && row.routeHours !== null && row.routeHours > 0 ? <span className={`map-deadline-row-route${row.routeHours >= row.hoursLeft ? " is-over" : ""}`} data-map-deadline-route={row.deadline.questId} data-map-deadline-route-hours={row.routeHours} title="지금 열린 길만 센 이동 시간. 사건에 드는 시간은 따로 더해진다.">{row.placeName}까지 최단 {row.routeHours}시간{row.routeHours >= row.hoursLeft ? " · 길만으로 기한 초과" : ""}</span> : null}
+                {row.placeName && row.routeHours !== null && row.routeHours > 0 ? <span className={`map-deadline-row-route${row.routeHours >= row.hoursLeft ? " is-over" : ""}`} data-map-deadline-route={row.deadline.questId} data-map-deadline-route-hours={row.routeHours} title="지금 열린 길만 센 이동 시간. 사건에 드는 시간은 따로 더해진다.">{row.placeName}까지 최단 {row.routeHours}시간{row.routeHours >= row.hoursLeft ? " · 길만으로 기한 실패" : ""}</span> : null}
               </div>
             ))}
             {missedDeadlines.map((entry) => (
               <div key={entry.questId} className="status-chip tactical-frame map-deadline-row map-deadline-row--missed" data-map-deadline-missed={entry.questId} style={{ width: "100%", justifyContent: "start" }}>
-                <span className="map-deadline-row-label">놓친 기한 · {entry.label}</span>
+                <span className="map-deadline-row-label">기한 실패 · {entry.label}</span>
                 <span className="map-deadline-row-meta">들어온 뒤 {entry.hoursAfterChapterEntry}시간 안에 닿지 못했다</span>
               </div>
             ))}
@@ -832,6 +841,7 @@ export const ChapterMapScreen: React.FC = () => {
             {recoveryWarning ? <p className="map-recovery-warning tactical-frame" data-map-recovery-warning="true" role="note" style={{ color: "var(--primary-color)" }}>{recoveryWarning}</p> : null}
             {interruptedFightNote ? <p className="map-recovery-warning tactical-frame" data-map-battle-resume-note="true" data-part1-battle-resume-note="true" role="note">{interruptedFightNote}</p> : null}
             {strainLine ? <p className="map-recovery-warning map-strain-line tactical-frame" data-map-strain-line="true" role="note" style={{ color: "var(--gold-color)" }}>{strainLine}</p> : null}
+            {routeAxesAnySet || chapter.chapter_id !== "CH01" ? <p className="map-route-axes tactical-frame" data-map-route-axes="true" role="note" title="결말 조건표는 이 네 경로 값을 읽습니다. 「…성향」 점수는 읽지 않습니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다." aria-label={`결말이 읽는 경로 값. ${routeAxesText}. 성향 점수는 결말 조건에 쓰이지 않습니다.`}>{routeAxesText}</p> : null}
             {mapNotice ? <p className="map-action-notice status-chip tactical-frame" role="status" aria-live="polite" data-map-action-notice="true">{mapNotice}</p> : null}
             <div className="map-board-tools">
               <button type="button" className="secondary-action tactical-frame" data-map-focus="current" onClick={() => focusMapNode(currentNodeId ?? chapter.entry_node_id)}>{currentNodeId ? "내 위치 보기" : "시작 위치 보기"}</button>
@@ -959,7 +969,7 @@ export const ChapterMapScreen: React.FC = () => {
             const hoursLeftAfterMove = moveCost && nearestDeadline ? Number((nearestDeadline.hoursLeft - moveCost.time).toFixed(2)) : null;
             const deadlineWarning = hoursLeftAfterMove === null ? null
               // A deadline expires when the clock reaches it (survival.ts), so arriving with 0 hours left is already a miss.
-              : hoursLeftAfterMove <= 0 ? { kind: "over", text: `이 이동이면 ${nearestDeadline!.deadline.label} 기한 초과` }
+              : hoursLeftAfterMove <= 0 ? { kind: "over", text: `이 이동이면 ${nearestDeadline!.deadline.label} 기한 실패` }
               : hoursLeftAfterMove <= 2 ? { kind: "tight", text: `도착 뒤 기한까지 ${hoursText(hoursLeftAfterMove)}` }
               // UI polish 2026-10-03 (gamer review 44): the warning used to appear only inside the last two hours.
               : hoursLeftAfterMove <= 8 ? { kind: "soon", text: `도착 뒤 기한까지 ${hoursText(hoursLeftAfterMove)}` }
@@ -1007,7 +1017,8 @@ export const ChapterMapScreen: React.FC = () => {
                 <strong>{nextActionTitle}</strong>
                 {barRecoveryLine ? <small className="map-mobile-next-alert" data-map-bar-recovery="true" style={{ color: "var(--primary-color)", fontWeight: 700 }}>{barRecoveryLine}</small> : null}
                 {barStrainLine ? <small className="map-mobile-next-alert" data-map-bar-strain="true" style={{ color: "var(--gold-color)" }}>{barStrainLine}</small> : null}
-                {suggestedCost ? <small>이동 {suggestedCost.time}시간{suggestedDeadlineNote ? ` · ${suggestedHoursLeft !== null && suggestedHoursLeft <= 0 ? "기한 초과" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft!)} 남음`}` : ""}</small> : null}
+                {barAlertMergedLine ? <small className="map-mobile-next-merged" data-map-bar-merged="true" style={{ color: "var(--primary-color)", fontWeight: 700 }}>{barAlertMergedLine}</small> : null}
+                {suggestedCost ? <small>이동 {suggestedCost.time}시간{suggestedDeadlineNote ? ` · ${suggestedHoursLeft !== null && suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft!)} 남음`}` : ""}</small> : null}
               </button>
               <button type="button" className="secondary-action map-mobile-next-locate" tabIndex={summaryOutOfView ? 0 : -1} onClick={() => focusMapNode(suggestedNode && suggestedNode.node_id !== currentNodeId ? suggestedNode.node_id : currentNodeId ?? chapter.entry_node_id)}>{suggestedNode && suggestedNode.node_id !== currentNodeId ? "위치 보기" : "현재 위치"}</button>
             </div>,

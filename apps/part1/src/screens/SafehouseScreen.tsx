@@ -127,13 +127,13 @@ export const SafehouseScreen: React.FC = () => {
   const pendingTargetEventId = pendingHereId;
   // E2: the rest cards are a time decision; say what each one does to the nearest clock.
   const nearestDeadline = getActiveDeadlines(useGameStore.getState(), currentChapterId)[0] ?? null;
-  const restLeft = (hours: number) => { const left = (nearestDeadline?.hoursLeft ?? 0) - hours; return left > 0 ? `${left}시간` : "기한 초과"; };
+  const restLeft = (hours: number) => { const left = (nearestDeadline?.hoursLeft ?? 0) - hours; return left > 0 ? `${left}시간` : "기한 실패"; };
   // r150 (row 46): every rest card says what it does to the running deadlines — the nearest clock's hours after the rest, or which clock it passes.
   const runningDeadlines = getActiveDeadlines(useGameStore.getState(), currentChapterId);
   const restDeadlineNote = (hours: number): { text: string; over: boolean } | null => {
     if (runningDeadlines.length === 0) return null;
     const passed = runningDeadlines.find((row) => row.hoursLeft - hours <= 0);
-    return passed ? { text: `휴식하면 기한 초과 · ${passed.deadline.label}`, over: true } : { text: `휴식하면 기한 ${Number((runningDeadlines[0].hoursLeft - hours).toFixed(1))}시간 남음`, over: false };
+    return passed ? { text: `휴식하면 기한 실패 · ${passed.deadline.label}`, over: true } : { text: `휴식하면 기한 ${Number((runningDeadlines[0].hoursLeft - hours).toFixed(1))}시간 남음`, over: false };
   };
   // r150: an event of a running deadline quest (its entry or completion event) is listed above the rest cards, not under them (CH04 hub: the vendor meeting sat under three rest cards).
   const deadlineOfEvent = (eventId: string) => runningDeadlines.find((row) => (chapter?.quest_tracks ?? []).some((quest) => quest.quest_track_id === row.deadline.questId && (quest.entry_event_id === eventId || quest.completion_event_id === eventId))) ?? null;

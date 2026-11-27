@@ -82,6 +82,8 @@ declare global {
     bgmDuckReasons?: string[];
     bgmDuckEvents?: number;
     bgmTransitions?: number;
+    /** r219: how many times a BGM play() that WebKit aborted (AbortError) was started again. */
+    bgmAbortRetries?: number;
     activeVoiceGeneration?: number;
   };
   }
@@ -588,6 +590,29 @@ export function clearPlayerSilence(): void {
   playerChoseSilence = false;
 }
 
+/**
+ * r219 (rubric 47): WebKit (iPhone Safari) rejects a BGM play() with AbortError when the element's own load restarts (volume, currentTime or preload settled right after play()); the music then stayed
+ * silent until the next screen change. The same element is asked to play again while its start request is still the current one (same generation, page visible, element still owned): no second
+ * element, so nothing can overlap. A rejection of any other kind goes to recordAudioFailure as before; an AbortError that ends the retries is still not counted as a failure (see recordAudioFailure).
+ */
+const BGM_ABORT_RETRIES = 3;
+async function playBgmElement(element: HTMLAudioElement, src: string, generation: number): Promise<void> {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      await element.play();
+      return;
+    } catch (error) {
+      const aborted = error instanceof DOMException && error.name === "AbortError";
+      const stillWanted = generation === bgmStartGeneration && !document.hidden && ownedBgmElements.has(element) && element.paused;
+      if (!aborted || !stillWanted || attempt >= BGM_ABORT_RETRIES) { recordAudioFailure(error, src); return; }
+      const debug = ensureAudioDebug();
+      if (debug) debug.bgmAbortRetries = (debug.bgmAbortRetries ?? 0) + 1;
+      await new Promise<void>((resolve) => window.setTimeout(resolve, 120 * (attempt + 1)));
+      if (generation !== bgmStartGeneration || document.hidden || !ownedBgmElements.has(element) || !element.paused) return;
+    }
+  }
+}
+
 export async function startStoryBgm(src = "/audio/story1.mp3", volume = 0.22): Promise<void> {
   if (typeof window === "undefined" || playerChoseSilence) return;
   src = resolveLoopSrc(src);
@@ -623,7 +648,7 @@ export async function startStoryBgm(src = "/audio/story1.mp3", volume = 0.22): P
   activeBgmElement.volume = trackChanged ? 0 : currentBgmVolume();
   const shouldPlay = activeBgmElement.paused || activeBgmElement.ended;
   if (shouldPlay) {
-    await activeBgmElement.play().catch((error) => recordAudioFailure(error, src));
+    await playBgmElement(activeBgmElement, src, requestGeneration);
   }
   if (requestGeneration !== bgmStartGeneration || document.hidden) {
     if (trackChanged) retireBgmElement(activeBgmElement);

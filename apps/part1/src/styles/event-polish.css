@@ -333,6 +333,17 @@
   .part1-app:has(.event-screen) .part1-atmosphere-readout { margin-block: 6px 4px; }
 }
 
+/* r219 (rubric 26): on a phone's event screen the 「현장 감각」 strip and the 「방금 선택」 strip were two rows (32 + 60px, plus gaps) above the title.
+   The 현장 감각 line now lives inside the 「방금 선택」 panel (shown when it is opened with 「자세히」); with no receipt (the first scene) it stays as its one row. */
+.receipt-scene-sense-wrap { display: none; }
+@media (max-width: 560px) {
+  .part1-app:has(.event-screen):has(.part1-receipt-strip .last-choice-receipt) .screen-dock-row:not(:has(.screen-dock-slot:not(:empty))) { display: none; }
+  .part1-app:has(.event-screen) .receipt-scene-sense-wrap:not([hidden]) { display: block; margin: 6px 0 0; padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--line-strong) 25%, transparent); }
+  .receipt-scene-sense { margin: 0; font-size: max(0.8rem, 12.5px); line-height: 1.45; color: var(--text-muted); }
+  .receipt-scene-sense b { color: var(--accent-color); font-weight: 700; }
+  .receipt-scene-sense span { color: var(--text-main); font-weight: 700; }
+}
+
 /* r189: EV_CH03_ENTRY ran 2,534-2,552px at 375 (limit 2,500) after the r187 reorder; a few more px of line height and gaps, no text or chip change. */
 @media (max-width: 560px) {
   .event-screen .scene-block p { line-height: 1.55; }
@@ -399,7 +410,7 @@
     position: fixed;
     left: 12px;
     right: 12px;
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px) + var(--event-choice-band-lift, 0px));
     z-index: 850;
     display: block;
     padding: 7px 8px 7px 12px;

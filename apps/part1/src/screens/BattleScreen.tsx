@@ -1,4 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+
+// r219 (rubric 18): the one-time 「자동 진행」 offer after the first hand-played fight is remembered in the term-notes list EventScreen already keeps in localStorage (no new storage item).
+const AUTO_RUN_TIP_STORAGE = "donggri-part1-term-notes-v1";
+const AUTO_RUN_TIP_KEY = "auto-run-tip";
+function hasSeenAutoRunTip(): boolean {
+  try { const parsed = JSON.parse(localStorage.getItem(AUTO_RUN_TIP_STORAGE) ?? "[]"); return Array.isArray(parsed) && parsed.map(String).includes(AUTO_RUN_TIP_KEY); } catch { return true; }
+}
+function markAutoRunTipSeen(): void {
+  try { const parsed = JSON.parse(localStorage.getItem(AUTO_RUN_TIP_STORAGE) ?? "[]"); const list = Array.isArray(parsed) ? parsed.map(String) : []; if (!list.includes(AUTO_RUN_TIP_KEY)) localStorage.setItem(AUTO_RUN_TIP_STORAGE, JSON.stringify([...list, AUTO_RUN_TIP_KEY])); } catch { /* storage unavailable */ }
+}
 import { useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
@@ -11,7 +21,7 @@ import { applyFrameTone, frameToneLabel, part1FrameTone, runFrameCue } from "../
 import { markInteraction } from "../utils/telemetry";
 import type { EncounterPattern, PatternTag } from "../utils/encounterPatterns";
 import {
-  EXHAUSTION_NOTE, PRESSURE_OVERFLOW_RATIO, isExhausted, boundedRecoveryGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, chapterEncounterHint, ensureAffordableEncounterPatterns, pickEncounterPatterns, previewEncounterPattern, resolveEncounterPattern, survivalLoadoutBonus, type EncounterPatternPreview, type EncounterResolution } from "../utils/encounterResolver";
+  EXHAUSTION_NOTE, PRESSURE_OVERFLOW_RATIO, isExhausted, boundedRecoveryGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, partialChancePercent, chapterEncounterHint, ensureAffordableEncounterPatterns, pickEncounterPatterns, previewEncounterPattern, resolveEncounterPattern, survivalLoadoutBonus, type EncounterPatternPreview, type EncounterResolution } from "../utils/encounterResolver";
 
 import "../styles/battle-polish.css";
 
@@ -377,7 +387,7 @@ const BattleEncounter: React.FC = () => {
   // D6: pressure history + stat deltas since the encounter began, shown on the settlement panel.
   const historyRef = useRef<number[]>([]);
   const startStatsRef = useRef<{ injury: number; infection: number; noise: number; stamina: number } | null>(null);
-  const [settlement, setSettlement] = useState<{ success: boolean; history: number[]; rows: Array<{ label: string; value: number }>; tally: { success: number; partial: number; failure: number }; gain: string } | null>(null);
+  const [settlement, setSettlement] = useState<{ success: boolean; history: number[]; rows: Array<{ label: string; value: number }>; tally: { success: number; partial: number; failure: number }; gain: string; autoTip?: boolean } | null>(null);
   // Gamer review 39: the settlement said what the encounter cost but not how it went — count each response's result.
   const tallyRef = useRef({ success: 0, partial: 0, failure: 0 });
   const settlementShownRef = useRef(false);
@@ -670,12 +680,15 @@ const BattleEncounter: React.FC = () => {
     ].filter((row) => row.value !== 0);
     // The curve ends where the encounter ended: at zero only when the player actually got away.
     const lastPressure = Math.max(0, Math.min(100, (Number(useGameStore.getState().battleState?.threatPressure ?? 0) / maxThreatPressure) * 100));
-    setSettlement({ success, history: [...historyRef.current, success ? 0 : lastPressure], rows, tally: { ...tallyRef.current }, gain: encounterGainLine(success, currentChapterId, battleState?.sourceEventId ?? currentEventId ?? undefined, battleState?.primaryEnemyId, useGameStore.getState().inventory) });
+    // r219 (rubric 18): after the first fight a player has played by hand, one line offers 「이 교전 자동 진행」; it is remembered in the term-notes list that already lives in this browser's storage, so it never shows twice.
+    const autoTip = autoRoundsRef.current === 0 && !hasSeenAutoRunTip();
+    if (autoRoundsRef.current > 0 || autoTip) markAutoRunTipSeen();
+    setSettlement({ autoTip, success, history: [...historyRef.current, success ? 0 : lastPressure], rows, tally: { ...tallyRef.current }, gain: encounterGainLine(success, currentChapterId, battleState?.sourceEventId ?? currentEventId ?? undefined, battleState?.primaryEnemyId, useGameStore.getState().inventory) });
     settlementShownRef.current = true;
     // r214 (N2): the settlement is the end of the run; its 「자동 진행 중」 panel and 「건너뛰기」 button come down with it.
     if (autoRunRef.current) stopAutoRun(null);
     playResultReveal();
-    scheduleCompletion(success, Math.max(delay, 3200));
+    scheduleCompletion(success, Math.max(delay, autoTip ? 5200 : 3200));
   };
 
   const rerollPatterns = () => {
@@ -1000,6 +1013,7 @@ const BattleEncounter: React.FC = () => {
               <ul>
                 {settlement.rows.length ? settlement.rows.map((row) => <li key={row.label} data-sign={(row.label === "기력" ? row.value < 0 : row.value > 0) ? "up" : "down"}>{row.label} {row.value > 0 ? "+" : ""}{row.value}</li>) : <li>수치 변화 없음</li>}
               </ul>
+              {settlement.autoTip ? <p className="encounter-settlement-tip" data-part1-auto-tip="true">다음 교전부터 「이 교전 자동 진행」으로 카드 고르기를 맡길 수 있다. 라운드마다 손패에서 성공률이 가장 높은 카드를 대신 고른다.</p> : null}
               <small className="encounter-settlement-skip">{settlementAutoAdvance ? "잠시 뒤 다음 장면 · 누르면 바로" : "누르면 다음 장면"}</small>
               {/* UI polish (gamer review 39): with auto-advance on, the panel left after 3.2 s with no warning. */}
               {settlementAutoAdvance ? <span className="single-path-timer bp-settlement-timer" aria-hidden="true" /> : null}
@@ -1106,7 +1120,7 @@ const BattleEncounter: React.FC = () => {
               const recoveryAfter = affordable ? recoveryAfterLine(preview.success, injuryPercent, infectionPercent) : null;
               return (
                 <button key={`${pattern.id}-${patternRoll}-${index}`} type="button" className="tactical-frame encounter-action-card bp-card" data-affordable={affordable} data-encounter-slip={isSlipPast ? "true" : undefined} data-bp-chance={chancePct >= 55 ? "high" : chancePct >= 40 ? "mid" : "low"} onClick={() => handlePattern(pattern)} disabled={isProcessing || !affordable} aria-describedby={`bp-cost-${index}`} title={`실패 시 전체: ${outcomeCostLabel(preview.failure, maxThreatPressure, threatPressure)}\n부분 성공: ${outcomeCostLabel(preview.partial, maxThreatPressure, threatPressure)}`}>
-                  <span className="bp-card-title"><em className="encounter-action-icon" aria-hidden="true">{patternGlyph(pattern.label, pattern.tags)}</em>{pattern.label}<small className="bp-card-num" aria-hidden="true">[{index + 1}]</small></span>
+                  <span className="bp-card-title"><em className="encounter-action-icon" aria-hidden="true">{patternGlyph(pattern.label, pattern.tags)}</em>{pattern.label}{affordable ? <span className="bp-card-partial" data-bp-partial={partialChancePercent(preview.chance)} title="성공하지 못해도 이 확률로 부분 성공이 됩니다. 대가는 수치 펼치기에서 봅니다.">부분 {partialChancePercent(preview.chance)}%</span> : null}<small className="bp-card-num" aria-hidden="true">[{index + 1}]</small></span>
                   {isSlipPast || bossWeakness || opensWeakness || escapeReach ? (
                     <span className="bp-card-tags">
                       {escapeReach ? <small className="encounter-slip-tag bp-tag-escape">{escapeReach}</small> : null}

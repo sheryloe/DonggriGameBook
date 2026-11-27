@@ -161,13 +161,13 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const declinedQuests = questStates.filter((entry) => entry.status === "declined");
   // r174 (rescore r167 row 26, user decision 2026-10-28, wording A): one line that counts what this chapter closed — requests declined, missed or lost to a deadline.
   const closedCount = declinedQuests.length + missedQuests.length + failedQuests.length;
-  // r215 (gap #13): a lost request is 「기한 초과」 only when its recorded reason is the deadline; a mission failure is named as one.
+  // r215 (gap #13): a lost request is 「기한 실패」 only when its recorded reason is the deadline; a mission failure is named as one.
   const failedByMission = failedQuests.filter((entry) => entry.terminalReason === "mission_failure").length;
   const failedByDeadline = failedQuests.length - failedByMission;
   const closedSummary = closedCount > 0
-    ? `이 장에서 닫은 것 ${closedCount}${[declinedQuests.length ? ` · 거절 ${declinedQuests.length}` : "", missedQuests.length ? ` · 놓침 ${missedQuests.length}` : "", failedByDeadline ? ` · 기한 초과 ${failedByDeadline}` : "", failedByMission ? ` · 작전 실패 ${failedByMission}` : ""].join("")}`
+    ? `이 장에서 닫은 것 ${closedCount}${[declinedQuests.length ? ` · 거절 ${declinedQuests.length}` : "", missedQuests.length ? ` · 놓침 ${missedQuests.length}` : "", failedByDeadline ? ` · 기한 실패 ${failedByDeadline}` : "", failedByMission ? ` · 작전 실패 ${failedByMission}` : ""].join("")}`
     : "";
-  const closedNames = [declinedQuests.length ? `거절한 의뢰 ${declinedQuests.length}건` : "", missedQuests.length ? `놓친 의뢰 ${missedQuests.length}건` : "", failedByDeadline ? `기한이 지난 의뢰 ${failedByDeadline}건` : "", failedByMission ? `작전 실패로 끝난 의뢰 ${failedByMission}건` : ""].filter(Boolean).join(", ");
+  const closedNames = [declinedQuests.length ? `거절한 의뢰 ${declinedQuests.length}건` : "", missedQuests.length ? `놓친 의뢰 ${missedQuests.length}건` : "", failedByDeadline ? `기한 실패한 의뢰 ${failedByDeadline}건` : "", failedByMission ? `작전 실패로 끝난 의뢰 ${failedByMission}건` : ""].filter(Boolean).join(", ");
   const questCount = (status: string) => questStates.filter((entry) => entry.status === status).length;
   const relationships = getRelationshipEntries(stats, currentChapterId);
   const carryRows = getCarryLedgerEntries(flags, currentChapterId);

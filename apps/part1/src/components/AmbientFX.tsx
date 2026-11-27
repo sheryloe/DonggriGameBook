@@ -328,6 +328,25 @@ function describePart1ReadoutProse(
     .join(" ");
 }
 
+/** r219 (rubric 26): on a phone's event screen the 「현장 감각」 strip folds into the 「방금 선택」 panel; this is the same line, shown when that panel is opened. */
+export const Part1AtmosphereFoldLine: React.FC = () => {
+  const atmosphere = usePart1Atmosphere();
+  const { currentScreenId, currentChapterId, currentNodeId, currentEventId, stats } = useGameStore();
+  const chapter = contentLoader.getChapter(currentChapterId ?? "");
+  const node = chapter?.nodes.find((entry) => entry.node_id === currentNodeId) ?? null;
+  const atPlace = Boolean(node) && ["EVENT", "CHAPTER_MAP", "BATTLE", "SAFEHOUSE", "DEADLINE_CONSEQUENCE"].includes(String(currentScreenId));
+  const sceneKey = `${currentChapterId ?? "none"}|${atPlace ? node?.node_id : "none"}|${currentEventId ?? currentScreenId ?? "none"}`;
+  if (!atmosphere || currentScreenId === "PROLOGUE") return null;
+  const sensoryLine = sceneSensoryLine(atmosphere.chapterId, atmosphere.sensoryLine, sceneKey, atPlace ? placeKind(node) : null);
+  const placeLine = atPlace && currentScreenId !== "CHAPTER_MAP" ? placeSentence(node?.description) : null;
+  const prose = describePart1ReadoutProse(atmosphere, stats, { placeLine, sensoryLine });
+  const placeName = atPlace && node ? node.name : atmosphere.place;
+  const stageLabel = atmosphere.stage === "payoff" ? "후폭풍" : atmosphere.stage === "pressure" ? "고조" : "진입";
+  return (
+    <p className="receipt-scene-sense" data-receipt-scene-sense="true"><b>현장 감각 · {stageLabel}</b> <span>{placeName}</span> {prose}</p>
+  );
+};
+
 export const Part1AtmosphereReadout: React.FC = () => {
   const atmosphere = usePart1Atmosphere();
   const { currentScreenId, currentChapterId, currentNodeId, currentEventId, stats } = useGameStore();
@@ -349,7 +368,7 @@ export const Part1AtmosphereReadout: React.FC = () => {
     atmosphere.stage === "payoff"
       ? "후폭풍"
       : atmosphere.stage === "pressure"
-        ? "압박"
+        ? "고조"
         : "진입";
 
   return (

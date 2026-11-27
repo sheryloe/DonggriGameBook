@@ -5,6 +5,7 @@ import { describeConditions } from "../engine/conditions";
 import { buildLastChoiceSelectorModel, type LastChoiceSelectorRow } from "../utils/lastChoiceSelector";
 import { resolveChoiceTargetLabel } from "../utils/choiceEconomy";
 import { routeAxisLabel, routeValueLabel } from "../utils/koreanLabels";
+import { Part1AtmosphereFoldLine } from "./AmbientFX";
 import "../styles/receipt-polish.css";
 
 function signed(value: number | undefined): string {
@@ -115,6 +116,8 @@ export const LastChoiceReceiptPanel: React.FC = () => {
         <div><p className="eyebrow">방금 선택</p><strong>{model.receipt.choiceLabel}</strong>{!open && (axisSummary || statSummary || survivalSummary) ? <small className="receipt-axis-summary" data-receipt-axis-summary="true">{[survivalSummary, statSummary, axisSummary].filter(Boolean).join(" · ")}</small> : null}</div>
         <button type="button" className="receipt-toggle" aria-expanded={open} onClick={() => setCollapsed((value) => !value)}>{open ? "접기" : model.allRows.length > 1 ? `자세히 ${model.allRows.length}줄` : "자세히"}</button>
       </header>
+      {/* r219 (rubric 26): on a phone's event screen the 「현장 감각」 strip is folded away (CSS) and shows here, in the opened panel. */}
+      {state.currentScreenId === "EVENT" ? <div className="receipt-scene-sense-wrap" hidden={!open}><Part1AtmosphereFoldLine /></div> : null}
       <ol hidden={!open}>{rows.map((row) => <ReceiptRow key={row.id} row={row} />)}</ol>
       {open && (model.hiddenCount > 0 || expanded) ? <button type="button" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>{expanded ? "핵심만 보기" : `${model.hiddenCount}개 더 있음`}</button> : null}
     </aside>

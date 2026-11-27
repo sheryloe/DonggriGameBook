@@ -18,12 +18,16 @@ const ROWS: Array<{ label: string; body: string }> = [
   { label: "기한", body: "이동·선택 1~4시간, 교전은 이기든 지든 1시간, 휴식 2~10시간. 기한을 넘기면 그 신호는 끊긴다." },
 ];
 
+// r219 (rubric 1/24): the window filled one whole screen; it is now two steps (premise + the two numbers that end a record, then the other two numbers + where to look things up). Same text, nothing removed.
+const STEP_ROWS: ReadonlyArray<ReadonlyArray<number>> = [[0, 1], [2, 3]];
+
 export const OnboardingOverlay: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const [remember, setRemember] = useState(true);
+  const [step, setStep] = useState(0);
   // Gamer review 97: the overlay opens over the briefing, so keyboard focus has to move into it, not stay on the body.
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { closeRef.current?.focus({ preventScroll: true }); }, []);
+  useEffect(() => { closeRef.current?.focus({ preventScroll: true }); }, [step]);
   const close = () => {
     if (remember) {
       try { localStorage.setItem(ONBOARDING_KEY, "seen"); } catch { /* storage unavailable */ }
@@ -49,24 +53,30 @@ export const OnboardingOverlay: React.FC<{ onClose: () => void }> = ({ onClose }
   return (
     <div ref={dialogRef} className="onboarding-overlay" role="dialog" aria-modal="true" aria-labelledby="part1-onboarding-title" data-part1-onboarding="true" onKeyDown={handleKeyDown}>
       <section className="onboarding-card tactical-frame">
-        <p className="eyebrow">처음 5분에 알아둘 것</p>
+        <p className="eyebrow">처음 5분에 알아둘 것 · {step + 1}/2</p>
         <h2 id="part1-onboarding-title">아래 네 가지 수치가 차거나 바닥나면 기록이 끊긴다</h2>
         {/* Gamer review 31: the game is built around getting out, not clearing a room — measured in the encounter table,
             where slipping past averages 0.62 success / 8 injury against 0.54 / 12 for everything else. Say it once. */}
-        <p className="onboarding-premise" data-part1-onboarding-premise="true">
-          감염체를 다 쓰러뜨릴 필요는 없다. 목표는 <strong>기록을 안고 빠져나오는</strong> 것이다. 조우에서도 몰래 지나가거나 우회하는 쪽이 대체로 성공률이 높고 부상이 적다.
-        </p>
-        <ul className="onboarding-rows">
-          {ROWS.map((row) => (
-            <li key={row.label}><strong>{row.label}</strong><span>{row.body}</span></li>
+        {step === 0 ? (
+          <p className="onboarding-premise" data-part1-onboarding-premise="true">
+            감염체를 다 쓰러뜨릴 필요는 없다. 목표는 <strong>기록을 안고 빠져나오는</strong> 것이다. 조우에서도 몰래 지나가거나 우회하는 쪽이 대체로 성공률이 높고 부상이 적다.
+          </p>
+        ) : null}
+        <ul className="onboarding-rows" data-part1-onboarding-step={step + 1}>
+          {STEP_ROWS[step].map((index) => (
+            <li key={ROWS[index].label}><strong>{ROWS[index].label}</strong><span>{ROWS[index].body}</span></li>
           ))}
         </ul>
         {/* r124 review 5 (2026-10-03): 「설정」 moved from the bottom-right corner into the top row at every width — the HUD's
             button row on the map and in scenes, the scene-sense row on screens without a HUD (this briefing included). */}
-        <p className="onboarding-note">지도와 장면 화면 위쪽의 수치를 누르면 뜻을 볼 수 있다. 글자 속도와 크기는 화면 위쪽 오른쪽 「설정」에서 바꾼다. 누적 부담·경로 축·접근 압박·오염·기력의 뜻은 「내 정보」의 「용어 풀이」에 있고, 이 안내는 「설정」에서 다시 열 수 있다.</p>
+        {step === 1 ? <p className="onboarding-note">지도와 장면 화면 위쪽의 수치를 누르면 뜻을 볼 수 있다. 글자 속도와 크기는 화면 위쪽 오른쪽 「설정」에서 바꾼다. 누적 부담·경로 축·접근 압박·오염·기력의 뜻은 「내 정보」의 「용어 풀이」에 있고, 이 안내는 「설정」에서 다시 열 수 있다.</p> : null}
         <div className="onboarding-actions">
-          <label><input id="part1-onboarding-remember" type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} /> 다시 보지 않기</label>
-          <button ref={closeRef} type="button" className="primary-action tactical-frame" data-part1-onboarding-close="true" onClick={close}>알겠어요</button>
+          {step === 1 ? <label><input id="part1-onboarding-remember" type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} /> 다시 보지 않기</label> : null}
+          {/* The primary button comes first in the DOM (and the Tab order); 「앞으로」 follows it and is drawn to its left (CSS order), so a tool or reader that takes the first button always moves on. */}
+          {step === 0
+            ? <button ref={closeRef} type="button" className="primary-action tactical-frame" data-part1-onboarding-next="true" onClick={() => setStep(1)}>다음</button>
+            : <button ref={closeRef} type="button" className="primary-action tactical-frame" data-part1-onboarding-close="true" onClick={close}>알겠어요</button>}
+          {step === 1 ? <button type="button" className="secondary-action tactical-frame onboarding-back" data-part1-onboarding-back="true" onClick={() => setStep(0)}>앞으로</button> : null}
         </div>
       </section>
     </div>

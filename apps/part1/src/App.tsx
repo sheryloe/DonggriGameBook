@@ -9,7 +9,7 @@ import { SfxDirector } from "./components/SfxDirector";
 import { hardResetPart1Run, PART1_SAVE_KEY, useGameStore } from "./store/gameStore";
 import { chapterLabel } from "./utils/koreanLabels";
 import { markRunStarted, startActiveClock } from "./utils/runClock";
-import { getPart1LastSaveFailed, getPart1SaveState, markPart1SaveOwnedByOtherTab, type Part1SaveStateDetail } from "./store/part1SafeStorage";
+import { exportPart1SaveText, getPart1LastSaveFailed, getPart1SaveState, importPart1SaveFile, markPart1SaveOwnedByOtherTab, part1SaveFileProblem, type Part1SaveStateDetail } from "./store/part1SafeStorage";
 import { contentLoader, isPart1StaleReleaseDetail, type GameContentBundle } from "./loaders/contentLoader";
 import { part1RuntimeClosureRecoveryMessage } from "./loaders/runtimeClosure";
 import runtimeClosure from "./content/runtimeClosure.json";
@@ -260,7 +260,7 @@ const RESUME_SCREEN_LABELS: Record<string, string> = { PROLOGUE: "프롤로그",
 
 // r216 (gap #25): the settings panel's 「만든 것 · 버전」. The release number is the one hand-kept value here; the content and media ids come from the build's own runtimeClosure.json,
 // and the credit sentences are read from the same public/media-rights.json the footer notice and /service-info.html are built from (nothing is retyped, so it cannot drift from it).
-const PART1_RELEASE_LABEL = "r218";
+const PART1_RELEASE_LABEL = "r219";
 interface MediaRightsFile { declarations?: { art?: string; tts?: string; bgm_sfx?: string }; counts?: Record<string, number>; release_boundary?: string }
 function shortClosureId(value: string): string {
   const parts = String(value ?? "").split("-");
@@ -293,6 +293,65 @@ const SettingsCredits: React.FC = () => {
         <p className="settings-credits__links"><a href="/service-info.html" target="_blank" rel="noopener">서비스 정보</a> · <a href="/media-rights.json" target="_blank" rel="noopener">미디어 권리 선언</a> · <a href="/third-party-notices.json" target="_blank" rel="noopener">제3자 소프트웨어</a></p>
       </div>
     </details>
+  );
+};
+
+// r219 (rubric 40): the saved record as a file, and back. The export is the stored text unchanged; the import goes through the save's own checks and keeps the record in use as the recovery copy.
+const SettingsSaveTransfer: React.FC = () => {
+  const [notice, setNotice] = useState<string | null>(null);
+  const [pending, setPending] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const exportSave = () => {
+    const raw = exportPart1SaveText(window.localStorage, PART1_SAVE_KEY);
+    if (!raw) { setNotice("내보낼 저장 기록이 아직 없습니다."); return; }
+    const url = URL.createObjectURL(new Blob([raw], { type: "application/json" }));
+    const link = document.createElement("a");
+    const stamp = new Date().toISOString().slice(0, 10).replace(/-/gu, "");
+    link.href = url;
+    link.download = `donggrol-p1-save-${stamp}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+    setNotice("저장 파일을 내려받았습니다. 다른 기기나 브라우저에서 「저장 가져오기」로 이어 할 수 있습니다.");
+  };
+  const pickFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    setPending(null);
+    if (!file) return;
+    try {
+      const raw = await file.text();
+      const problem = part1SaveFileProblem(raw);
+      if (problem) { setNotice(problem); return; }
+      setPending(raw);
+      setNotice("이 파일로 지금 기록을 바꿀까요? 지금 기록은 복구용 사본으로 남습니다.");
+    } catch {
+      setNotice("파일을 읽지 못했습니다.");
+    }
+  };
+  const applyImport = () => {
+    if (!pending) return;
+    const result = importPart1SaveFile(window.localStorage, PART1_SAVE_KEY, pending);
+    if (result.ok) { window.location.reload(); return; }
+    setPending(null);
+    setNotice(result.reason);
+  };
+  return (
+    <div className="settings-save-transfer" data-part1-save-transfer="true">
+      <div className="settings-save-transfer__row">
+        <button type="button" className="secondary-action tactical-frame" data-part1-save-export="true" onClick={exportSave}>저장 내보내기</button>
+        <button type="button" className="secondary-action tactical-frame" data-part1-save-import="true" onClick={() => fileRef.current?.click()}>저장 가져오기</button>
+        <input ref={fileRef} type="file" accept="application/json,.json" hidden data-part1-save-import-file="true" onChange={(event) => { void pickFile(event); }} />
+      </div>
+      {notice ? <p role="status" className="settings-save-transfer__note">{notice}</p> : null}
+      {pending ? (
+        <div className="settings-save-transfer__row">
+          <button type="button" className="primary-action tactical-frame" data-part1-save-import-apply="true" onClick={applyImport}>이 기록으로 바꾸기</button>
+          <button type="button" className="secondary-action tactical-frame" onClick={() => { setPending(null); setNotice(null); }}>취소</button>
+        </div>
+      ) : null}
+    </div>
   );
 };
 
@@ -799,6 +858,7 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
             <output>{playerSettings.highContrast ? "켬 (흐린 글자·테두리를 밝게)" : "끔"}</output>
           </label>
           <button type="button" className="secondary-action tactical-frame settings-reopen-guide" data-part1-onboarding-reopen="true" onClick={() => { setSettingsOpen(false); setOnboardingReopened(true); }}>처음 안내 다시 보기</button>
+          <SettingsSaveTransfer />
           <SettingsCredits />
         </section>
       ) : null}

@@ -80,6 +80,10 @@
 .encounter-screen .encounter-buttons .bp-card[data-bp-chance="mid"] .bp-chance { color: var(--gold-color); }
 .encounter-screen .encounter-buttons .bp-card[data-bp-chance="low"] .bp-chance { color: #ff9c92; }
 .encounter-screen .encounter-buttons .bp-chance-gain { color: #9ee0c8; }
+/* r219 (rubric 23): the partial-result chance sits right after the success chance (same function as the roll, encounterResolver.partialChancePercent). */
+.encounter-screen .encounter-buttons .bp-card-partial { color: var(--text-muted); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: auto; padding-left: 8px; font-size: 0.8rem; }
+.encounter-screen .encounter-buttons .bp-card-partial + .bp-card-num { margin-left: 6px !important; padding-left: 0; }
+.encounter-screen .encounter-settlement-tip { margin: 6px 0 0; font-size: max(0.8rem, 12.5px); line-height: 1.45; color: var(--gold-color); }
 .encounter-screen .encounter-buttons .bp-card-stamina { color: var(--gold-color); white-space: nowrap; }
 .encounter-screen .encounter-buttons .bp-card-costs { color: var(--text-muted); font-weight: 600; }
 .encounter-screen .encounter-buttons .bp-card-costs.encounter-locked-need { color: #ffb3ab; }
