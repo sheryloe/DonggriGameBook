@@ -161,7 +161,8 @@ assert.equal(sha(noncombatPreview), "43afbfd1c8c70a22b59b43e62349b417667d2ceea03
 // 2026-10-13 r133: 3 emphasis replacements and 10 emphasis removals (lines that only repeated the dialogue above); re-pinned from the measured value.
 // 2026-11-10 r202: the CH01 briefing carry line now names the player (기록국 현장 회수대원 서지훈); re-pinned from the measured value.
 // 2026-11-15 r208 (P1 closeout A8/A11): CH02 sluice-bypass result and 5 AI-sounding carry/body lines outside the voice lock rewritten; re-pinned from the measured value.
-assert.equal(sha(dialogue), "23e391f4d40e806062734cd9fb43e121dd367843a46546b7aff54a9c83f13ae0","approved dialogue changed outside the exact P0 text ledger");
+// 2026-11-27 r220 (USER-20261127-P1-R220-UNLOCK-TEXT-RUNNER): 긴장→누적 부담 in summaries and two outcome lines, one typo (방수포), CH03 boss summary, route-summary carry lines in CH04/CH05 entries; re-pinned from the measured value (previous 23e391f4…).
+assert.equal(sha(dialogue), "00d9b73e586d31d6bb30d7024a5a08b8e3c36a4f071302362c6bb24c2c06c8c1","approved dialogue changed outside the exact P0 text ledger");
 assert.equal(approvedP0TextObserved.size, APPROVED_P0_TEXT.size, "approved P0 text block count changed");
 assert.equal(approvedMovementTextObserved.size, APPROVED_MOVEMENT_TEXT.size, "approved movement text count changed");
 assert.equal(approvedQuestResolutionObserved.size, APPROVED_QUEST_RESOLUTION_EFFECTS.size, "approved quest-resolution choice count changed");

@@ -17,6 +17,10 @@ import { createPart1SafeStateStorage, removePart1PersistedState } from "./part1S
 import { buildTerminalFailureReceipt } from "../utils/terminalFailure";
 import { withDirectionParticle } from "../utils/koreanLabels";
 import { initialEncounterPressure, PRESSURE_OVERFLOW_RATIO } from "../utils/encounterResolver";
+import runtimeClosure from "../content/runtimeClosure.json";
+
+/** r220: the content id of this build, written into every save so a later build can tell whether the save predates a content revision. */
+export const PART1_CONTENT_REVISION: string = String((runtimeClosure as { content_version?: unknown }).content_version ?? "");
 
 interface GameStore extends GameState {
   setChapter: (chapterId: string) => void;
@@ -123,6 +127,8 @@ const initialState: GameState = {
   deadlineReturnScreen: null,
   deadlineReturnEventId: null,
   pendingTravel: null,
+  contentRevision: PART1_CONTENT_REVISION || null,
+  interruptedFightEventId: null,
   visitedNodes: [],
   completedEvents: [],
   chapterProgress: 0,
@@ -260,6 +266,14 @@ function normalizeChapterPeakStats(saved: unknown, stats: GameState["stats"]): G
   return {
     injury: Math.max(injury, Number.isFinite(Number(raw.injury)) ? Number(raw.injury) : 0),
     infection: Math.max(infection, Number.isFinite(Number(raw.infection)) ? Number(raw.infection) : 0),
+  };
+}
+
+function withRevisionFields(saved: Partial<GameState>): Partial<GameState> {
+  return {
+    ...saved,
+    contentRevision: typeof saved.contentRevision === "string" ? saved.contentRevision : null,
+    interruptedFightEventId: typeof saved.interruptedFightEventId === "string" ? saved.interruptedFightEventId : null,
   };
 }
 
@@ -611,9 +625,10 @@ export const useGameStore = create<GameStore>()(
       // Equipment validation needs the item catalog; App hydrates after content bootstrap.
       skipHydration: true,
       storage: createJSONStorage(() => createPart1SafeStateStorage(localStorage)),
-      partialize: (state) => ({ currentChapterId: state.currentChapterId, currentNodeId: state.currentNodeId, currentEventId: state.currentEventId, currentScreenId: normalizeHydratedScreen(state.currentScreenId), prologueSeen: state.prologueSeen, stats: state.stats, flags: state.flags, inventory: state.inventory, equippedItems: state.equippedItems, inventoryQuarantineDiagnostics: state.inventoryQuarantineDiagnostics, itemRuntimeReceipts: state.itemRuntimeReceipts, evidenceArchive: state.evidenceArchive, day: state.day, timeBlock: state.timeBlock, elapsedHours: state.elapsedHours, chapterEnteredAt: state.chapterEnteredAt, deadlineFlags: state.deadlineFlags, failedQuestIds: state.failedQuestIds, missedQuestIds: state.missedQuestIds, questTerminalStates: state.questTerminalStates, questResolutionReceipts: state.questResolutionReceipts, questReceiptSchemaVersion: state.questReceiptSchemaVersion, lastChoiceReceipt: state.lastChoiceReceipt, lastChoiceSequence: state.lastChoiceSequence, lastCombatRewardReceipt: state.lastCombatRewardReceipt, combatRewardSequence: state.combatRewardSequence, restCount: state.restCount, survivalLog: state.survivalLog, pendingDeadlineEvent: state.pendingDeadlineEvent, deadlineReturnScreen: state.deadlineReturnScreen, deadlineReturnEventId: state.deadlineReturnEventId, pendingTravel: state.pendingTravel, visitedNodes: state.visitedNodes, completedEvents: state.completedEvents, chapterProgress: state.chapterProgress, fieldActionBudget: state.fieldActionBudget, safehouseRestBudgets: state.safehouseRestBudgets, chapterPeakStats: state.chapterPeakStats, failureState: state.failureState, saveSlots: state.saveSlots, chapterCheckpoint: state.chapterCheckpoint, battleState: null, isInventoryOpen: false, isStatsOpen: false }),
+      partialize: (state) => ({ currentChapterId: state.currentChapterId, currentNodeId: state.currentNodeId, currentEventId: state.currentEventId, currentScreenId: normalizeHydratedScreen(state.currentScreenId), prologueSeen: state.prologueSeen, stats: state.stats, flags: state.flags, inventory: state.inventory, equippedItems: state.equippedItems, inventoryQuarantineDiagnostics: state.inventoryQuarantineDiagnostics, itemRuntimeReceipts: state.itemRuntimeReceipts, evidenceArchive: state.evidenceArchive, day: state.day, timeBlock: state.timeBlock, elapsedHours: state.elapsedHours, chapterEnteredAt: state.chapterEnteredAt, deadlineFlags: state.deadlineFlags, failedQuestIds: state.failedQuestIds, missedQuestIds: state.missedQuestIds, questTerminalStates: state.questTerminalStates, questResolutionReceipts: state.questResolutionReceipts, questReceiptSchemaVersion: state.questReceiptSchemaVersion, lastChoiceReceipt: state.lastChoiceReceipt, lastChoiceSequence: state.lastChoiceSequence, lastCombatRewardReceipt: state.lastCombatRewardReceipt, combatRewardSequence: state.combatRewardSequence, restCount: state.restCount, survivalLog: state.survivalLog, pendingDeadlineEvent: state.pendingDeadlineEvent, deadlineReturnScreen: state.deadlineReturnScreen, deadlineReturnEventId: state.deadlineReturnEventId, pendingTravel: state.pendingTravel, contentRevision: state.contentRevision, interruptedFightEventId: state.currentScreenId === "BATTLE" ? (state.battleState?.sourceEventId ?? state.currentEventId ?? null) : state.interruptedFightEventId, visitedNodes: state.visitedNodes, completedEvents: state.completedEvents, chapterProgress: state.chapterProgress, fieldActionBudget: state.fieldActionBudget, safehouseRestBudgets: state.safehouseRestBudgets, chapterPeakStats: state.chapterPeakStats, failureState: state.failureState, saveSlots: state.saveSlots, chapterCheckpoint: state.chapterCheckpoint, battleState: null, isInventoryOpen: false, isStatsOpen: false }),
       migrate: (persisted, version) => {
-        const saved = persisted as Partial<GameState>;
+        // r220: a save written before contentRevision existed gets null ("unknown"); the first load checks it against this build's content. The layers below carry the fields along.
+        const saved = withRevisionFields(persisted as Partial<GameState>);
         const currentChapterId = saved.currentChapterId ?? null;
         const elapsedHours = Number(saved.elapsedHours ?? 0);
         const failedQuestIds = [...(saved.failedQuestIds ?? [])];
@@ -641,7 +656,7 @@ export const useGameStore = create<GameStore>()(
         const pendingTravel = saved.pendingTravel && saved.pendingTravel.chapterId === saved.currentChapterId && typeof saved.pendingTravel.eventId === "string" && typeof saved.pendingTravel.targetNodeId === "string"
           ? { ...saved.pendingTravel, sourceEventId: typeof saved.pendingTravel.sourceEventId === "string" ? saved.pendingTravel.sourceEventId : null }
           : null;
-        return { ...current, ...saved, inventory: normalizedInventory.inventory, equippedItems: normalizeEquippedItems(saved.equippedItems, normalizedInventory.inventory, (itemId) => contentLoader.getItem(itemId)), inventoryQuarantineDiagnostics: [...(saved.inventoryQuarantineDiagnostics ?? []), ...normalizedInventory.quarantine].slice(-100), itemRuntimeReceipts: saved.itemRuntimeReceipts ?? [], evidenceArchive: normalizeEvidenceArchive(saved.evidenceArchive), chapterEnteredAt: saved.chapterEnteredAt ?? current.chapterEnteredAt, missedQuestIds: saved.missedQuestIds ?? [], questTerminalStates: saved.questTerminalStates ?? {}, questResolutionReceipts: saved.questResolutionReceipts ?? {}, questReceiptSchemaVersion: saved.questReceiptSchemaVersion ?? 0, lastChoiceReceipt: normalizeLastChoiceReceipt(saved.lastChoiceReceipt), lastChoiceSequence: Math.max(0, Math.floor(Number(saved.lastChoiceSequence) || 0)), lastCombatRewardReceipt: normalizeCombatRewardReceipt(saved.lastCombatRewardReceipt), combatRewardSequence: Math.max(0, Math.floor(Number(saved.combatRewardSequence) || 0)), safehouseRestBudgets: normalizeSafehouseRestBudgets(saved.safehouseRestBudgets), chapterPeakStats: normalizeChapterPeakStats(saved.chapterPeakStats, saved.stats ?? current.stats), pendingTravel, stats: normalizeRelationshipStats(saved.stats ?? current.stats), prologueSeen, currentScreenId: prologueSeen ? normalizeHydratedScreen(saved.currentScreenId ?? current.currentScreenId) : "PROLOGUE", battleState: null, isInventoryOpen: false, isStatsOpen: false };
+        return { ...current, ...saved, inventory: normalizedInventory.inventory, equippedItems: normalizeEquippedItems(saved.equippedItems, normalizedInventory.inventory, (itemId) => contentLoader.getItem(itemId)), inventoryQuarantineDiagnostics: [...(saved.inventoryQuarantineDiagnostics ?? []), ...normalizedInventory.quarantine].slice(-100), itemRuntimeReceipts: saved.itemRuntimeReceipts ?? [], evidenceArchive: normalizeEvidenceArchive(saved.evidenceArchive), chapterEnteredAt: saved.chapterEnteredAt ?? current.chapterEnteredAt, missedQuestIds: saved.missedQuestIds ?? [], questTerminalStates: saved.questTerminalStates ?? {}, questResolutionReceipts: saved.questResolutionReceipts ?? {}, questReceiptSchemaVersion: saved.questReceiptSchemaVersion ?? 0, lastChoiceReceipt: normalizeLastChoiceReceipt(saved.lastChoiceReceipt), lastChoiceSequence: Math.max(0, Math.floor(Number(saved.lastChoiceSequence) || 0)), lastCombatRewardReceipt: normalizeCombatRewardReceipt(saved.lastCombatRewardReceipt), combatRewardSequence: Math.max(0, Math.floor(Number(saved.combatRewardSequence) || 0)), safehouseRestBudgets: normalizeSafehouseRestBudgets(saved.safehouseRestBudgets), chapterPeakStats: normalizeChapterPeakStats(saved.chapterPeakStats, saved.stats ?? current.stats), pendingTravel, contentRevision: typeof saved.contentRevision === "string" ? saved.contentRevision : null, interruptedFightEventId: typeof saved.interruptedFightEventId === "string" ? saved.interruptedFightEventId : null, stats: normalizeRelationshipStats(saved.stats ?? current.stats), prologueSeen, currentScreenId: prologueSeen ? normalizeHydratedScreen(saved.currentScreenId ?? current.currentScreenId) : "PROLOGUE", battleState: null, isInventoryOpen: false, isStatsOpen: false };
       },
     },
   ),

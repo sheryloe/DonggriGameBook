@@ -535,6 +535,10 @@ export interface GameState {
   deadlineReturnScreen: string | null;
   deadlineReturnEventId: string | null;
   pendingTravel: PendingTravel | null;
+  /** r220: the content id (runtimeClosure.content_version) of the build that last wrote this save; null for saves older than the field. */
+  contentRevision: string | null;
+  /** r220: the fight a reload cut short (set while the BATTLE screen is up, kept through the reload until the resume gate reopens it). */
+  interruptedFightEventId: string | null;
   
   // Chapter Specific
   visitedNodes: string[];

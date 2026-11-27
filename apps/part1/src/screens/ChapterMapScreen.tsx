@@ -526,12 +526,13 @@ export const ChapterMapScreen: React.FC = () => {
     && (currentNode.event_ids ?? []).every((eventId) => store.completedEvents.includes(eventId) || !eventRunner.canOpenEvent(eventId)));
   // What 「이곳 사건 열기」 will actually do on a held exit: open what is left here first, or take the loss exit.
   const openableHere = (currentNode?.event_ids ?? []).some((eventId) => !store.completedEvents.includes(eventId) && eventRunner.canOpenEvent(eventId));
+  // r220: a fight cut short by a reload is reopened by the resume gate (eventRunner.resumeInterruptedFight), so this note now covers a boss fight that was lost and is retried from the map.
   // r215 (gap #3): the fight itself is not saved. A resume in the middle of one lands here with the event still named and not completed; opening it again starts the fight from its first state
   // (stamina, injury, spent supplies stay as they were), and the cost of entering the scene is charged again (measured: noise +1 on the patrol ambush). Said only when the map can reopen that event.
   const interruptedFight = store.currentEventId ? chapter.events.find((entry) => entry.event_id === store.currentEventId && entry.combat && !store.completedEvents.includes(entry.event_id) && (currentNode?.event_ids ?? []).includes(entry.event_id) && eventRunner.canOpenEvent(entry.event_id)) : undefined;
   const interruptedCostLabels: Record<string, string> = { noise: "소음", contamination: "오염", injury: "부상", infection: "감염" };
   const interruptedCosts = (interruptedFight?.on_enter_effects ?? []).filter((effect) => effect.op === "add_stat" && interruptedCostLabels[effect.target] && Number(effect.value ?? 0) > 0).map((effect) => `${interruptedCostLabels[effect.target]} +${Number(effect.value)}`).join(", ");
-  const interruptedFightNote = interruptedFight ? `교전 중에 멈춘 기록입니다. 이곳 사건을 열면 교전은 처음 상태로 다시 열립니다. 쓴 물자·부상은 그대로${interruptedCosts ? `이고, 사건에 들어설 때 드는 ${withTopicParticle(interruptedCosts)} 다시 더해집니다` : "입니다"}.` : null;
+  const interruptedFightNote = interruptedFight ? `끝내지 못한 교전이 이곳에 남아 있습니다. 이곳 사건을 열면 교전은 처음 상태로 다시 열립니다. 쓴 물자·부상은 그대로${interruptedCosts ? `이고, 사건에 들어설 때 드는 ${withTopicParticle(interruptedCosts)} 다시 더해집니다` : "입니다"}.` : null;
   const canReturnToResult = exitNodeSettled || chapter.events.some((event) => store.completedEvents.includes(event.event_id)
     && (event.next_event_id?.startsWith("END_")
       || Boolean(event.choices?.length && event.choices.every((choice) => choice.next_event_id?.startsWith("END_")))));

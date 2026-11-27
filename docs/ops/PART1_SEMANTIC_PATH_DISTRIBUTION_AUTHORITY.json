@@ -1,38 +1,38 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-11-18T14:32:49.615Z",
+  "frozen_at_utc": "2026-11-27T08:27:42.131Z",
   "approval": "USER-20261118-P1-R213-ENDING-PRIORITY-55",
   "status": "decision-h7-frozen",
   "source_files": [
     {
       "relative": "private/content/data/chapters/ch01.json",
-      "bytes": 300333,
-      "sha256": "cca6b2f9125921a5639d44965855fa02b8510ddb75e210dcc1a1c7fef0162dfd"
+      "bytes": 300340,
+      "sha256": "1159eeb857571d1e2bea6a6e914747887b00e8e84765721fddb269ebba4403d3"
     },
     {
       "relative": "private/content/data/chapters/ch02.json",
       "bytes": 272144,
-      "sha256": "90e4d3cb2329f46fc9693e5e526734ad30420f29ab4db7e5674df8c78a00ccea"
+      "sha256": "c553ee49a3c023ce69049b2a9c40f8526062842c67b30554be7ed6e4d85e0465"
     },
     {
       "relative": "private/content/data/chapters/ch03.json",
-      "bytes": 258397,
-      "sha256": "687d423fe8f7225ef58dc1bd47255d3a4b1af9f9206bc5e521157e482d93955d"
+      "bytes": 258439,
+      "sha256": "70de842ac84c666f297c019f33c29b70ed5bcdd1604bf65a45c7e99da4ae71ca"
     },
     {
       "relative": "private/content/data/chapters/ch04.json",
-      "bytes": 249164,
-      "sha256": "9335c1adbb4ee1c58e92cff4a0ea1a0bc138a6d31e6f7fdda85e999884ce906e"
+      "bytes": 250110,
+      "sha256": "f08b49c8020cd198a7df83af72febf8d6f6a62b3b809f549f7d1948592b2cd1c"
     },
     {
       "relative": "private/content/data/chapters/ch05.json",
-      "bytes": 283269,
-      "sha256": "083a2b4b5c9d3dc899f1822ceb1b3efd43f41b04aee01d9e929ddb9d4aa521cd"
+      "bytes": 284534,
+      "sha256": "ffeb5bcceab1a567ec25c28b6f866f0fd420d7b4be3ae0f39c42e86bf76e2c33"
     },
     {
       "relative": "apps/part1/src/engine/eventRunner.ts",
-      "bytes": 41878,
-      "sha256": "24364b74f3b1c0687a24ef82a0f63f2cb3c80def47453f1dfb842efad14108ba"
+      "bytes": 43405,
+      "sha256": "f3ae9939175f4a8fc5bd5ab83cd5ecc746cb89ef7107df10bd9afdc132227541"
     },
     {
       "relative": "apps/part1/src/engine/conditions.ts",
@@ -56,16 +56,16 @@
     },
     {
       "relative": "apps/part1/src/utils/survival.ts",
-      "bytes": 16476,
-      "sha256": "3559ec7e3f782f90e5f4901d8d0ec0ebb5728ab368d5ba2f843cb7e8aae8d958"
+      "bytes": 18798,
+      "sha256": "73f7a0647e08da3c4f4f2461369f1e20b8cf1d7cef53e49c1fb9b5a924b37adc"
     },
     {
       "relative": "apps/part1/src/store/gameStore.ts",
-      "bytes": 46288,
-      "sha256": "65cf9d21379afeed732f021a07eb13cf3836c8c87b5914470ef789552679672a"
+      "bytes": 47634,
+      "sha256": "d22859a2314b22373a031afb297816fb53ee90ac8c94a2fc180bd27d4fdf4886"
     }
   ],
-  "source_fingerprint_sha256": "8624f462e5ab56e5b4e2bc2b8bbe184345c4f6166da541497fdc206d90b484cf",
+  "source_fingerprint_sha256": "e5f954b98fdce3312d3f5a2e1a96dce5af271b4c64ff6e312098c6c2111639d7",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -391,7 +391,7 @@
     "reason": "with priority 55 the smuggler tide, controlled passage and ashen escape counts move to [64, 128, 232] of 512; the old ranges no longer contain them."
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v52 ending priority change (user decision 2026-11-18, approval phrase USER-20261118-P1-R213-ENDING-PRIORITY-55): ch05.json ending_matrix P1_END_ASHEN_ESCAPE priority 110 -> 55, every condition string, ending id and the fallback unchanged. With 55 any other ending whose own conditions hold wins over the ashen escape. Measured 512-population with the real evaluator and resolver: [24,64,48,96,280] -> [24,64,64,128,232]. Intended ranges re-declared as variant H7 for smuggler 1100-1400, controlled 2300-2700, ashen 4300-4800 bp (mirror and signal unchanged); previous ranges and counts are kept in range_redeclaration. No other chapter JSON, engine file, choice effect, flag, reward or deadline changed.",
-  "supersedes_authority_sha256": "551e86e771e043a5e3467be663c763824db8adb62d27ebc615ef53c64d93f6e9",
-  "authority_sha256": "93e31a392a5b7f55254d9fa6e32107d586805969e5abe7d669eeba4299ed6afc"
+  "refresh_reason": "P1 v53 source refresh after the 2026-11-27 r220 lane (approval USER-20261127-P1-R220-UNLOCK-TEXT-RUNNER): chapter JSON text (긴장 to 누적 부담 in summaries, one typo, ending hints, ending summary and closing line for the default ending read the run record, chapter-entry route summaries carry one earlier choice each, estimated minutes), survival.ts adds the record-aware ashen text, gameStore.ts adds contentRevision and interruptedFightEventId, eventRunner.ts adds resumeInterruptedFight (a reload in a fight reopens it without charging the entry cost again). No ending condition, priority, id, default, choice or event count, effect value, probability, reward or random-number order changed. Endings stay [24,64,64,128,232].",
+  "supersedes_authority_sha256": "93e31a392a5b7f55254d9fa6e32107d586805969e5abe7d669eeba4299ed6afc",
+  "authority_sha256": "ad4a7774c1f1007b0b6c88dd0b14c1147a18eaadb0b6c7985481a1d0318f11b1"
 }

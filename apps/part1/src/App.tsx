@@ -6,7 +6,7 @@ import { AutosaveBadge } from "./components/AutosaveBadge";
 import { createPortal } from "react-dom";
 import { useHudDockSlot } from "./components/AutosaveBadge";
 import { SfxDirector } from "./components/SfxDirector";
-import { hardResetPart1Run, PART1_SAVE_KEY, useGameStore } from "./store/gameStore";
+import { hardResetPart1Run, PART1_CONTENT_REVISION, PART1_SAVE_KEY, useGameStore } from "./store/gameStore";
 import { chapterLabel } from "./utils/koreanLabels";
 import { markRunStarted, startActiveClock } from "./utils/runClock";
 import { exportPart1SaveText, getPart1LastSaveFailed, getPart1SaveState, importPart1SaveFile, markPart1SaveOwnedByOtherTab, part1SaveFileProblem, type Part1SaveStateDetail } from "./store/part1SafeStorage";
@@ -260,7 +260,7 @@ const RESUME_SCREEN_LABELS: Record<string, string> = { PROLOGUE: "프롤로그",
 
 // r216 (gap #25): the settings panel's 「만든 것 · 버전」. The release number is the one hand-kept value here; the content and media ids come from the build's own runtimeClosure.json,
 // and the credit sentences are read from the same public/media-rights.json the footer notice and /service-info.html are built from (nothing is retyped, so it cannot drift from it).
-const PART1_RELEASE_LABEL = "r219";
+const PART1_RELEASE_LABEL = "r220";
 interface MediaRightsFile { declarations?: { art?: string; tts?: string; bgm_sfx?: string }; counts?: Record<string, number>; release_boundary?: string }
 function shortClosureId(value: string): string {
   const parts = String(value ?? "").split("-");
@@ -369,6 +369,8 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [audioWarning, setAudioWarning] = useState<string | null>(null);
+  // r220: one line when a save from an older content revision named events this build no longer has.
+  const [revisionNotice, setRevisionNotice] = useState<string | null>(null);
   const [resourceNotices, setResourceNotices] = useState<Partial<Record<Part1ResourceKind, Part1ResourceStateDetail>>>({});
   const [saveNotice, setSaveNotice] = useState<Part1SaveStateDetail>(() => getPart1SaveState());
   /** r210 (N2): when the last save failed, the first press of 「새로 열기」 only warns (same two-step as the error screen's reload). */
@@ -455,6 +457,30 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
         useGameStore.getState().reconcileQuestReceipts(contentLoader.getQuestReconciliationChapters());
         useGameStore.getState().reconcileLastChoiceReceipt(loadedCurrentChapter ? [loadedCurrentChapter] : []);
         useGameStore.getState().reconcileCombatRewardReceipt(loadedCurrentChapter ? [loadedCurrentChapter] : []);
+        // r220 (gap #42): a save from another content revision (or from before the field existed) is checked once against what this build knows. Event ids of a loaded chapter
+        // that the chapter no longer has are dropped; chapters not loaded yet cannot be judged and are left alone. Then the save carries this build's revision.
+        if (!qaReset) {
+          const before = useGameStore.getState();
+          if (before.contentRevision !== PART1_CONTENT_REVISION) {
+            const unknownEvent = (eventId: string) => {
+              const owner = /^EV_(CH\d{2})_/.exec(eventId)?.[1];
+              const owned = owner ? contentLoader.getChapter(owner) : undefined;
+              return Boolean(owned) && !owned!.events.some((entry) => entry.event_id === eventId);
+            };
+            const staleEvents = before.completedEvents.filter(unknownEvent);
+            const pendingStale = before.pendingTravel && unknownEvent(before.pendingTravel.eventId);
+            useGameStore.setState({
+              contentRevision: PART1_CONTENT_REVISION,
+              ...(staleEvents.length ? { completedEvents: before.completedEvents.filter((eventId) => !staleEvents.includes(eventId)) } : {}),
+              ...(pendingStale ? { pendingTravel: null } : {}),
+            });
+            if (staleEvents.length || pendingStale) {
+              const line = `새 버전으로 열면서 지금 기록에 없는 사건 ${staleEvents.length + (pendingStale ? 1 : 0)}건의 표시를 정리했습니다.`;
+              useGameStore.getState().appendSurvivalLog(line);
+              setRevisionNotice(line);
+            }
+          }
+        }
         if (!cancelled && !useGameStore.getState().currentChapterId) {
           await eventRunner.enterChapter("CH01");
         }
@@ -701,6 +727,8 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
   };
 
   const handleResumeOperation = () => {
+    // r220: a fight the reload cut short is reopened here, once, and its entry cost is not charged again.
+    eventRunner.resumeInterruptedFight();
     void resumeAudioAfterUserGesture().finally(() => {
       setAudioWarning(null);
       setResumeGateOpen(false);
@@ -1017,6 +1045,12 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
           >
             다시 시도
           </button>
+        </div>
+      ) : null}
+      {!showResumeGate && !isCinematicPrologue && revisionNotice ? (
+        <div className="audio-status-banner tactical-frame" role="status" data-part1-revision-notice="true">
+          <span>{revisionNotice}</span>
+          <button type="button" onClick={() => setRevisionNotice(null)} aria-label="알림 닫기">닫기</button>
         </div>
       ) : null}
       <ErrorBoundary>

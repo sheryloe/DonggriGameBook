@@ -1,16 +1,16 @@
 {
   "schema": "donggrol.p1_runtime_closure.v1",
-  "content_version": "p1-7595d9f66b76450f-c8dcc74e648baa20",
+  "content_version": "p1-df370521eb40d2a1-c8dcc74e648baa20",
   "content_schema": "donggrol.p1_runtime_content.v1",
   "content_index": {
     "url": "/runtime-content/part1/content-index.json",
     "bytes": 1395,
-    "sha256": "3048a46512bec1269b16350490eed5aa5f0dcc19a90cc3660779ce8adac7fbf4"
+    "sha256": "a918c0e7a9078ec8585fd0e62a9adad1193029860203ad48c4242e272f957f36"
   },
-  "source_full_pack_sha256": "7595d9f66b76450fcfb33ad370a1678035e6eb11e20537a17c6291f7c9ec7795",
+  "source_full_pack_sha256": "df370521eb40d2a1d3e1d2903b2182deb25a6db61feba8aa892f6efcad6cb6ef",
   "media": {
     "schema": "donggrol.p1_immutable_media_index.v1",
-    "source_manifest_sha256": "b4091becbdd64dcf7528cc52510b24df6ea7b3382f863325b185cf09c51a3d37",
+    "source_manifest_sha256": "384c9b80e2fd592fcbea7c810af3b45e867940d0114d844aa81bbed37fa8a85a",
     "object_prefix": "p1/c8dcc74e648baa20",
     "closure_sha256": "c8dcc74e648baa2003d6720677cc59e6ecf5b14b05d8ecf71e63935347829680",
     "files": 974,

@@ -11,7 +11,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { resolvePart1EndingRule, type EndingMatrixRule } from "../packages/app-runtime/src/content/part1EndingResolver";
-import { selectPart1Ending } from "../apps/part1/src/utils/survival";
+import { ashenRecordText, selectPart1Ending } from "../apps/part1/src/utils/survival";
 import { checkConditions } from "../apps/part1/src/engine/conditions";
 import type { GameState } from "../apps/part1/src/types/game";
 
@@ -109,7 +109,26 @@ for (const [expected, fixture] of REACH) {
   const verdict = selectPart1Ending(state(fixture), endingMatrix);
   check(`${expected} 저자 조건으로 도달`, verdict.endingId === expected, `실제로는 ${verdict.endingId}`);
   const authored = endingMatrix.find((rule) => rule.ending_id === expected);
-  check(`${expected} 제목·요약도 matrix 권위`, verdict.title === authored?.title && verdict.summary === authored?.summary && verdict.closingScene.join("\n") === [authored?.closing_scene.human_cost, ...(authored?.closing_scene.surviving_relationship ?? []), authored?.closing_scene.carry_question].join("\n"));
+  // r220: 잿빛 탈출 reads the record (Kim Ara saved / evidence kept); every other ending, and the ashen record that matches the authored text, reads the matrix exactly.
+  const ashenRecord = expected === "P1_END_ASHEN_ESCAPE" ? ashenRecordText(state(fixture).flags as Record<string, boolean>) : null;
+  check(`${expected} 제목·요약도 matrix 권위`, verdict.title === authored?.title && verdict.summary === (ashenRecord?.summary ?? authored?.summary) && verdict.closingScene.join("\n") === [ashenRecord?.humanCost ?? authored?.closing_scene.human_cost, ...(authored?.closing_scene.surviving_relationship ?? []), authored?.closing_scene.carry_question].join("\n"));
+}
+// r220: the four records of the default ending each read their own summary; the authored text is the record with Kim Ara lost and no evidence.
+{
+  const ashenBase = endingMatrix.find((rule) => rule.ending_id === "P1_END_ASHEN_ESCAPE");
+  const ruined = { "route.truth": "silence", "route.compassion": "pragmatic", "route.control": "bypass", "route.underworld": "clean", "route.strain": 9 };
+  const readSummary = (flags: Record<string, boolean>) => selectPart1Ending(state({ stats: ruined, flags }), endingMatrix);
+  const lostNone = readSummary({});
+  const lostEvidence = readSummary({ ...COMPLETE_EVIDENCE });
+  const savedNone = readSummary({ ch05_kim_ara_alive: true });
+  const savedEvidence = readSummary({ ...COMPLETE_EVIDENCE, ch05_kim_ara_alive: true });
+  check("잿빛 탈출 기록 A: 김아라를 잃고 증거도 없으면 저자 문안 그대로", lostNone.endingId === "P1_END_ASHEN_ESCAPE" && lostNone.summary === ashenBase?.summary && lostNone.closingScene[0] === ashenBase?.closing_scene?.human_cost);
+  const four = [lostNone.summary, lostEvidence.summary, savedNone.summary, savedEvidence.summary];
+  check("잿빛 탈출 기록 4종 요약이 서로 다르다", new Set(four).size === 4, four.join(" | "));
+  check("김아라를 살린 기록의 요약·첫 줄은 구하지 못했다고 하지 않는다", ![savedNone, savedEvidence].some((verdict) => /구조도 .*흩어|구하지 못했다|구조를 둘 다/u.test([verdict.summary, verdict.closingScene[0]].join(" "))));
+  check("증거를 챙긴 기록의 요약·첫 줄은 증거가 흩어졌다고 하지 않는다", ![lostEvidence, savedEvidence].some((verdict) => /증거도 재 속에|증거는 .*흩어|기록과 구조를 둘 다/u.test([verdict.summary, verdict.closingScene[0]].join(" "))));
+  check("김아라를 잃은 기록의 요약은 김아라를 구했다고 하지 않는다", ![lostNone, lostEvidence].some((verdict) => /김아라도 데리고|김아라를 구했지만|김아라도 증거도/u.test([verdict.summary, verdict.closingScene[0]].join(" "))));
+  check("잿빛 탈출 기록 4종 모두 나머지 줄은 저자 문안", [lostNone, lostEvidence, savedNone, savedEvidence].every((verdict) => verdict.closingScene.slice(1).join("\n") === [...(ashenBase?.closing_scene?.surviving_relationship ?? []), ashenBase?.closing_scene?.carry_question].join("\n")));
 }
 
 const priorityState = state({

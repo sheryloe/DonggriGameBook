@@ -250,6 +250,31 @@ class EventRunner {
     store.setScreen("EVENT");
   }
 
+  /**
+   * r220: a reload in the middle of a fight leaves the record on the map with the event named and not completed. The resume gate reopens that fight here,
+   * without charging the cost of entering the scene again (it was charged when the fight first opened), and a fight that only a chain opens
+   * (no node lists it, so the map has no door to it) is no longer skipped. The fight itself restarts from its first state.
+   */
+  resumeInterruptedFight(): boolean {
+    const store = useGameStore.getState();
+    const eventId = store.interruptedFightEventId;
+    if (!eventId) return false;
+    useGameStore.setState({ interruptedFightEventId: null });
+    if (store.currentScreenId !== "CHAPTER_MAP" || store.battleState?.active) return false;
+    const chapter = contentLoader.getChapter(store.currentChapterId ?? "");
+    const event = chapter?.events.find((entry) => entry.event_id === eventId);
+    if (!chapter || !event || !this.isCombatEvent(event)) return false;
+    if (store.completedEvents.includes(event.event_id) && !event.repeatable) return false;
+    store.setEvent(event.event_id);
+    store.appendSurvivalLog(`교전 재개: ${event.title} — 멈춘 자리에서 교전을 처음 상태로 다시 연다. 사건에 들어설 때의 비용은 다시 붙지 않는다.`);
+    if ((event.choices?.length ?? 0) > 0) {
+      store.setScreen("EVENT");
+      return true;
+    }
+    this.startBattle(event.combat?.encounter_table_id ?? "default_enemy", { sourceEventId: event.event_id });
+    return true;
+  }
+
   startBattle(
     enemyGroupId: string,
     context: Partial<Pick<BattleState, "sourceEventId" | "pendingChoiceId" | "pendingChoiceEffects" | "pendingNextEventId">> = {},

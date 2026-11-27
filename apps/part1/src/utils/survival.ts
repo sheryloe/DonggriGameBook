@@ -307,6 +307,34 @@ const ENDING_LANES = [
   },
 ] as const;
 
+/**
+ * r220 (gamer review 7): 잿빛 탈출 is both the true outcome of a ruined run and the fallback for every record that fills no other ending, so its authored text
+ * (Kim Ara lost, the evidence scattered) was shown over runs that saved Kim Ara or kept the evidence. The authored matrix text stays the base for the
+ * record it describes; the three other records read their own summary and first closing line. The other lines of the closing scene hold for all four.
+ */
+const ASHEN_RECORD_TEXT = {
+  lostAraKeptEvidence: {
+    summary: "목숨만 겨우 건졌다. 증거는 챙겼지만 김아라는 구하지 못했다. 다음 길은 소문과 후회를 안고 시작한다.",
+    humanCost: "증거는 가방에 있었지만 김아라는 끝내 돌아오지 않았다. 누가 더 남았는지 확인할 시간조차 없었다. 명단에는 빈칸만 늘었다.",
+  },
+  savedAraLostEvidence: {
+    summary: "목숨은 건졌고 김아라도 데리고 나왔다. 하지만 증거는 재 속에 흩어졌다. 다음 길은 소문과 후회를 안고 시작한다.",
+    humanCost: "김아라를 구했지만 증거는 다 챙기지 못했다. 무엇을 놓쳤는지 확인할 시간조차 없었다. 명단에는 빈칸이 남았다.",
+  },
+  savedAraKeptEvidence: {
+    summary: "김아라도 증거도 지켰다. 하지만 어느 노선도 끝까지 세우지 못해 정해진 결말 없이 빠져나왔다. 다음 길은 소문과 후회를 안고 시작한다.",
+    humanCost: "김아라와 증거 묶음은 지켰다. 하지만 어느 쪽 길로 갈지 정하지 못한 채 급히 빠져나왔다. 누구에게 먼저 보일지도 정해 두지 못했다.",
+  },
+} as const;
+
+export function ashenRecordText(flags: Record<string, boolean>): { summary: string; humanCost: string } | null {
+  const alive = flags.ch05_kim_ara_alive === true;
+  const evidenceKept = hasCompletePart1Evidence(flags) || flags.part1_hidden_evidence_ch05 === true;
+  if (!alive && !evidenceKept) return null;
+  if (!alive) return ASHEN_RECORD_TEXT.lostAraKeptEvidence;
+  return evidenceKept ? ASHEN_RECORD_TEXT.savedAraKeptEvidence : ASHEN_RECORD_TEXT.savedAraLostEvidence;
+}
+
 export function selectPart1Ending(
   state: GameState,
   endingMatrix: readonly EndingMatrixRule[]
@@ -343,12 +371,13 @@ export function selectPart1Ending(
     ? `${withAndParticle(`${lane.backing}의 지지 ${lane.factions.reduce((sum, key) => sum + stat(key), 0)}`)} ${withSubjectParticle(`노선 점수 ${stat(lane.route)}`)} 이후 실행력을 설명한다.`
     : "잃은 증거와 생존 부담이 다음 지역에서 치러야 할 대가를 설명한다.";
 
+  const ashenRecord = rule.ending_id === "P1_END_ASHEN_ESCAPE" ? ashenRecordText(endingState.flags) : null;
   return {
     endingId: rule.ending_id,
     title: rule.title,
-    summary: rule.summary,
+    summary: ashenRecord?.summary ?? rule.summary,
     closingScene: rule.closing_scene
-      ? [rule.closing_scene.human_cost, ...rule.closing_scene.surviving_relationship, rule.closing_scene.carry_question]
+      ? [ashenRecord?.humanCost ?? rule.closing_scene.human_cost, ...rule.closing_scene.surviving_relationship, rule.closing_scene.carry_question]
       : [],
     reasons: [
       ...commonReasons,
