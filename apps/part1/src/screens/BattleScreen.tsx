@@ -21,7 +21,7 @@ import { applyFrameTone, frameToneLabel, part1FrameTone, runFrameCue } from "../
 import { markInteraction } from "../utils/telemetry";
 import type { EncounterPattern, PatternTag } from "../utils/encounterPatterns";
 import {
-  EXHAUSTION_NOTE, PRESSURE_OVERFLOW_RATIO, isExhausted, boundedRecoveryGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, partialChancePercent, chapterEncounterHint, ensureAffordableEncounterPatterns, pickEncounterPatterns, previewEncounterPattern, resolveEncounterPattern, survivalLoadoutBonus, type EncounterPatternPreview, type EncounterResolution } from "../utils/encounterResolver";
+  EXHAUSTION_NOTE, PRESSURE_OVERFLOW_RATIO, isExhausted, boundedRecoveryGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, partialChancePercent, chapterEncounterHint, encounterReadByRounds, ensureAffordableEncounterPatterns, orderOfferedPatterns, pickEncounterPatterns, previewEncounterPattern, repeatNote, resolveEncounterPattern, survivalLoadoutBonus, OBSERVED_CHANCE_BONUS, type EncounterPatternPreview, type EncounterResolution } from "../utils/encounterResolver";
 
 import "../styles/battle-polish.css";
 
@@ -285,7 +285,7 @@ function encounterGainLine(success: boolean, chapterId: string | null, eventId: 
   return parts.length ? parts.join(" · ") : "없음";
 }
 
-function patternChips(pattern: EncounterPattern, preview: EncounterPatternPreview, stamina: number, sacrificeItemLabel?: string, gaugeMax = 100, spend: { medicalLabel?: string; ammoLabel?: string; observed?: boolean } = {}, pressureNow?: number): Array<{ label: string; value: string }> {
+function patternChips(pattern: EncounterPattern, preview: EncounterPatternPreview, stamina: number, sacrificeItemLabel?: string, gaugeMax = 100, spend: { medicalLabel?: string; ammoLabel?: string; observed?: boolean; used?: Record<string, number>; exhausted?: boolean } = {}, pressureNow?: number): Array<{ label: string; value: string }> {
   const chips = [
     { label: "성공", value: `${chancePercent(preview.chance)}% · ${reliefLabel(preview.success.pressureRelief, gaugeMax, pressureNow)}` },
     // The folded card already carries the two deciding costs; the unfolded one now spells out every cost of a partial
@@ -299,7 +299,10 @@ function patternChips(pattern: EncounterPattern, preview: EncounterPatternPrevie
   ];
   if (pattern.id === "wrap_wound" && spend.medicalLabel) chips.push({ label: "물자", value: `성공·부분 ${spend.medicalLabel} 1` });
   if (pattern.tags.includes("weapon") && spend.ammoLabel) chips.push({ label: "탄약", value: `성공·부분 ${spend.ammoLabel} 1` });
-  if (spend.observed && pattern.observedAfterUse) chips.push({ label: "관찰", value: "이미 관찰함 · 추가 이점 없음" });
+  if (spend.observed && pattern.observedAfterUse && !(spend.used && spend.used[pattern.id])) chips.push({ label: "관찰", value: "이미 관찰함 · 추가 이점 없음" });
+  const again = spend.used ? repeatNote(pattern, spend.used[pattern.id] ?? 0, spend.exhausted === true) : null;
+  if (again) chips.push({ label: "되풀이", value: again });
+  else if (pattern.observedAfterUse && !spend.observed) chips.push({ label: "관찰", value: "처음 읽을 때 거리를 크게 줄이고, 이후 모든 카드 성공률이 오른다" });
   const successBenefit = stateBenefitLabel(preview.success);
   const partialBenefit = stateBenefitLabel(preview.partial);
   if (successBenefit || partialBenefit) chips.splice(4, 0, { label: "회복", value: `성공 ${successBenefit ?? "없음"} / 부분 ${partialBenefit ?? "없음"}` });
@@ -357,7 +360,12 @@ const BattleEncounter: React.FC = () => {
   const [isProcessing, setIsProcessing] = useState(false);
   const battleNote = useFirstVisitsNote("donggri-part1-battle-note-v1", 1);
   const [recoveryUsed, setRecoveryUsed] = useState(false);
-  const [isObserved, setIsObserved] = useState(false);
+  const [readLanded, setIsObserved] = useState(false);
+  // r221: how often each card has been resolved in this encounter (the odds and the distance of a repeated card are lower; used cards sit last on the hand).
+  const [usedPatterns, setUsedPatterns] = useState<Record<string, number>>({});
+  const usedPatternsRef = useRef<Record<string, number>>({});
+  // r221: a read card that landed, or three cards played: the threat counts as read (weak point open, read bonus on every card).
+  const isObserved = readLanded || encounterReadByRounds(usedPatterns);
   const [patternRoll, setPatternRoll] = useState(0);
   // r212: 「이 교전 자동 진행」: whether it is running, the short record of what it chose and how each round went, the line that says why it stopped, and 「건너뛰기」 (no wait between rounds).
   const [autoRun, setAutoRun] = useState(false);
@@ -541,7 +549,7 @@ const BattleEncounter: React.FC = () => {
   const recentLogs = battleState?.log.slice(-5) ?? [];
   const isBoss = enemyInfo?.encounter?.threat_level === "boss";
   const isHumanThreat = battleState?.encounterKind === "human";
-  const observedBonus = isObserved ? 0.12 : 0;
+  const observedBonus = isObserved ? OBSERVED_CHANCE_BONUS : 0;
   const stamina = Math.max(0, Number(stats.stamina ?? 0));
   const maxStamina = Math.max(stamina, Number(stats.maxStamina ?? 100));
   const recoveryGain = boundedRecoveryGain(stamina, maxStamina, recoveryUsed);
@@ -558,7 +566,8 @@ const BattleEncounter: React.FC = () => {
     infection,
     loadout,
     stamina,
-  }), [battleState?.enemyGroupId, currentChapterId, infection, injury, isBoss, isHumanThreat, loadout, noise, observedBonus, pressurePercent, stamina]);
+    usedPatterns,
+  }), [battleState?.enemyGroupId, currentChapterId, infection, injury, isBoss, isHumanThreat, loadout, noise, observedBonus, pressurePercent, stamina, usedPatterns]);
   /* r197 (row 47): same test as eventRunner isKeyEvent (boss / extraction / priority >= 70); a lost key fight does not close its event (WI-175). */ const keyEvt = contentLoader.getChapter(currentChapterId ?? "")?.events.find((event) => event.event_id === currentEventId); const keyFight = Boolean(keyEvt && (["boss", "extraction"].includes(String(keyEvt.event_type ?? "").toLowerCase()) || Number(keyEvt.priority ?? 0) >= 70));
   const bossRule = isBoss ? bossRuleLabel(currentChapterId, battleState?.enemyGroupId ?? "") : null; /* r196 (row 31): an ordinary fight shows its enemy's own registry line (behavior + weak points) as the one-line rule. */ const kindEnemy = enemyInfo?.enemy as { behavior?: string; weak_points?: string[] } | undefined; const kindRule = !isBoss && !isHumanThreat && kindEnemy?.behavior ? `${kindEnemy.behavior}${kindEnemy.weak_points?.length ? ` · 약점 ${kindEnemy.weak_points.join("·")}` : ""}` : null;
   useEffect(() => {
@@ -582,7 +591,7 @@ const BattleEncounter: React.FC = () => {
   drawInputsRef.current = { loadout, injury, infection, stamina };
   const offeredPatterns = useMemo(() => {
     const draw = drawInputsRef.current;
-    return ensureAffordableEncounterPatterns(pickEncounterPatterns(currentChapterId, frameTone, isObserved, draw.loadout, contextKey, draw.injury, draw.infection), draw.stamina);
+    return orderOfferedPatterns(ensureAffordableEncounterPatterns(pickEncounterPatterns(currentChapterId, frameTone, isObserved, draw.loadout, contextKey, draw.injury, draw.infection), draw.stamina), usedPatternsRef.current);
   }, [contextKey, currentChapterId, frameTone, isObserved, patternRoll]);
   const minPatternCost = Math.min(...offeredPatterns.map((pattern) => pattern.staminaCost), 999);
   const anyPatternLocked = offeredPatterns.some((pattern) => !canAffordEncounterPattern(pattern, stamina));
@@ -590,6 +599,8 @@ const BattleEncounter: React.FC = () => {
     medicalLabel: loadout.medicalItemId ? loadout.medicalItemLabel ?? contentLoader.getItem(loadout.medicalItemId)?.name_ko ?? undefined : undefined,
     ammoLabel: loadout.mainHandAmmoItemId ? contentLoader.getItem(loadout.mainHandAmmoItemId)?.name_ko ?? "탄약" : undefined,
     observed: isObserved,
+    used: usedPatterns,
+    exhausted: isExhausted(stamina),
   };
   const offeredPreviews = useMemo(() => new Map(offeredPatterns.map((pattern) => [pattern.id, previewEncounterPattern(pattern, resolutionContext)])), [offeredPatterns, resolutionContext]);
 
@@ -765,6 +776,9 @@ const BattleEncounter: React.FC = () => {
     });
     tallyRef.current[resolution.outcome] += 1;
     roundsPlayedRef.current += 1;
+    // r221: counted after the card was resolved with the earlier counts; the next hand and the next previews use the new count.
+    usedPatternsRef.current = { ...usedPatternsRef.current, [pattern.id]: (usedPatternsRef.current[pattern.id] ?? 0) + 1 };
+    setUsedPatterns(usedPatternsRef.current);
     const repeatObserve = isObserved && pattern.observedAfterUse && resolution.outcome !== "failure";
     const outcomeLog = repeatObserve
       ? `${resolution.outcome === "success" ? "[관찰]" : "[부분 성공]"} 이미 읽은 박자를 다시 확인했다 — 관찰 이점은 한 번뿐이라 더 오르지 않는다.`

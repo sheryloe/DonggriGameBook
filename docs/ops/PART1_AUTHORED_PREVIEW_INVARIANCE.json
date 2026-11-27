@@ -5,7 +5,7 @@
   "unchanged_count": 19,
   "accepted_truth_repair_exception_count": 9,
   "historical_string_projection_sha256": "b671f4f629525c2167e6205f9a79ba24cefa6bae4718f639b6fb032a7c577178",
-  "accepted_string_projection_sha256": "3c2d65dc8a545b33059579655a91ecca6b64dd3dbc82f1f8abaca574a849c84c",
+  "accepted_string_projection_sha256": "4b6b4dc21573b6e8b1b7ceaa42f7a7034859cec72138295bb89c883661b8d13e",
   "id_projection_sha256": "0bb4f49ee3f7ced9979ae786bdb6eb40e33b3e7fd97cd70221dc646f7d1ce9b8",
   "authority_sources": [
     {
@@ -327,7 +327,7 @@
       "event_id": "EV_CH04_LINE_DECISION",
       "choice_id": "ch04_line_on",
       "historical_preview_sha256": "ed1d3abdfbb33034ca84ca0f20736d887cea12509cf3ab5a9a85414c41cca9fd",
-      "accepted_preview_sha256": "98a818b011c7b3abb78db515705695138b39e58066714184b160b780462dccc1",
+      "accepted_preview_sha256": "d7ca0e278241950d4b8a31c15ebb2e948e462c4258c32d6fed5a5681dc43fe25",
       "status": "accepted_step02_quality_remediation"
     },
     {
@@ -335,7 +335,7 @@
       "event_id": "EV_CH04_LINE_DECISION",
       "choice_id": "ch04_line_off",
       "historical_preview_sha256": "72c352e75ff70132c5aafaad2802641f7b732fcce6e90c09a82b9e95c77db221",
-      "accepted_preview_sha256": "d569bf1c07d8000b551de9e088e5bc831dfa995a1773af773ffa11ace782467e",
+      "accepted_preview_sha256": "3a064186b3b1b0e8eb64f1ad567baa4096938895915172f418f87174dbbe277f",
       "status": "accepted_step02_quality_remediation"
     },
     {
@@ -351,7 +351,7 @@
       "event_id": "EV_CH04_EXTRACTION_PREP",
       "choice_id": "ch04_extract_run",
       "historical_preview_sha256": "cef976e5f9810ec669a9280726b08bca6dc90e45b758cd77dd41068bb4fcdd4b",
-      "accepted_preview_sha256": "cb3f66f5764491c1db4539721e9e16a3c66b1e9d7597b40c13bbd5abb565d066",
+      "accepted_preview_sha256": "05654eea20cde500b3706877219c026a8f3269555c48f43e6981721c0275fe0d",
       "status": "accepted_step02_quality_remediation"
     },
     {
@@ -391,7 +391,7 @@
       "event_id": "EV_CH05_KIM_ARA",
       "choice_id": "ch05_ara_first",
       "historical_preview_sha256": "0426e7d6738e5365d14f6f3575a6c648ca9c378def38c71b236a55d8ace9a2b6",
-      "accepted_preview_sha256": "d9a62eb19bd9cbf0d52ca4b6f0c28c98dd09c14b70c4bc9ca44a0d0446d433e0",
+      "accepted_preview_sha256": "8f1dce2cd9b6159c639f8d0080b2f47a757e84e82ebc3fdefc7f0460dc840647",
       "status": "accepted_truth_repair_exception"
     },
     {
@@ -451,5 +451,47 @@
       "status": "accepted_step02_quality_remediation"
     }
   ],
-  "accepted_step02_quality_remediation_count": 20
+  "accepted_step02_quality_remediation_count": 20,
+  "redeclarations": [
+    {
+      "approval": "USER-20261127-P1-R221-UNLOCK-BATTLE-ENDING",
+      "declared_on": "2026-11-27",
+      "decision": "user approved re-declaring the four frozen previews that carried a system-voice, raid or lower-floor wording (11-24 battle design + ending verdict, 11-27 go ahead); the audit keeps its strict hash check against the new accepted hashes",
+      "previous_accepted_string_projection_sha256": "3c2d65dc8a545b33059579655a91ecca6b64dd3dbc82f1f8abaca574a849c84c",
+      "rows": [
+        {
+          "choice_id": "ch04_line_on",
+          "status": "accepted_step02_quality_remediation",
+          "previous_accepted_preview_sha256": "98a818b011c7b3abb78db515705695138b39e58066714184b160b780462dccc1",
+          "new_accepted_preview_sha256": "d7ca0e278241950d4b8a31c15ebb2e948e462c4258c32d6fed5a5681dc43fe25",
+          "historical_preview_sha256": "ed1d3abdfbb33034ca84ca0f20736d887cea12509cf3ab5a9a85414c41cca9fd",
+          "reason": "「잠실 하층」 표기를 앱·다른 미리보기와 같은 「잠실 아래층」으로, 「긴장 1」을 「누적 부담 1」로 맞춤(효과 수치는 그대로)"
+        },
+        {
+          "choice_id": "ch04_line_off",
+          "status": "accepted_step02_quality_remediation",
+          "previous_accepted_preview_sha256": "d569bf1c07d8000b551de9e088e5bc831dfa995a1773af773ffa11ace782467e",
+          "new_accepted_preview_sha256": "3a064186b3b1b0e8eb64f1ad567baa4096938895915172f418f87174dbbe277f",
+          "historical_preview_sha256": "72c352e75ff70132c5aafaad2802641f7b732fcce6e90c09a82b9e95c77db221",
+          "reason": "「잠실 하층」 표기를 앱·다른 미리보기와 같은 「잠실 아래층」으로 맞춤(효과 수치는 그대로)"
+        },
+        {
+          "choice_id": "ch04_extract_run",
+          "status": "accepted_step02_quality_remediation",
+          "previous_accepted_preview_sha256": "cb3f66f5764491c1db4539721e9e16a3c66b1e9d7597b40c13bbd5abb565d066",
+          "new_accepted_preview_sha256": "05654eea20cde500b3706877219c026a8f3269555c48f43e6981721c0275fe0d",
+          "historical_preview_sha256": "cef976e5f9810ec669a9280726b08bca6dc90e45b758cd77dd41068bb4fcdd4b",
+          "reason": "게임에 없는 말 「다음 레이드」를 게임이 쓰는 「다음 교전」으로 맞춤(효과 수치는 그대로)"
+        },
+        {
+          "choice_id": "ch05_ara_first",
+          "status": "accepted_truth_repair_exception",
+          "previous_accepted_preview_sha256": "d9a62eb19bd9cbf0d52ca4b6f0c28c98dd09c14b70c4bc9ca44a0d0446d433e0",
+          "new_accepted_preview_sha256": "8f1dce2cd9b6159c639f8d0080b2f47a757e84e82ebc3fdefc7f0460dc840647",
+          "historical_preview_sha256": "0426e7d6738e5365d14f6f3575a6c648ca9c378def38c71b236a55d8ace9a2b6",
+          "reason": "시스템 말투 「연민 점수 3, 생존 상태를 기록한다」를 사람 말 「연민 점수가 3 오른다. 김아라는 살아남는다」로, 「잠실 하층」을 「잠실 아래층」으로 맞춤(효과 수치는 그대로)"
+        }
+      ]
+    }
+  ]
 }

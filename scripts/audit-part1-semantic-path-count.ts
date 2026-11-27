@@ -35,6 +35,8 @@ if (JSON.stringify(axes.map((axis) => axis.key)) !== JSON.stringify(expectedAxis
 const signaturesByEnding = new Map<string, string[]>();
 for (const rule of ch05.ending_matrix) signaturesByEnding.set(rule.ending_id, []);
 const rows: Array<{ signature: string; ending_id: string; fallback: boolean }> = [];
+let closestPaths = 0;
+let defaultPaths = 0;
 
 function count(index: number, values: Record<string, string | boolean>): void {
   if (index < axes.length) {
@@ -66,6 +68,8 @@ function count(index: number, values: Record<string, string | boolean>): void {
   const signature = axes.map((axis) => `${axis.key}=${String(values[axis.key])}`).join("|");
   signaturesByEnding.get(resolved.rule.ending_id)?.push(signature);
   rows.push({ signature, ending_id: resolved.rule.ending_id, fallback: resolved.usedFallback });
+  if (resolved.basis === "closest") closestPaths += 1;
+  if (resolved.basis === "default") defaultPaths += 1;
 }
 count(0, {});
 
@@ -93,11 +97,18 @@ const failures = [] as string[];
 type RangeMap = Record<string, { min_basis_points: number; max_basis_points: number }>;
 const rangeMap = (ranges: Record<string, [number, number]>): RangeMap => Object.fromEntries(Object.entries(ranges).map(([id, [min, max]]) => [id, { min_basis_points: min, max_basis_points: max }]));
 const rangeKey = (ranges: unknown) => JSON.stringify(Object.entries((ranges ?? {}) as RangeMap).sort(([a], [b]) => a.localeCompare(b)).map(([id, r]) => [id, r?.min_basis_points, r?.max_basis_points]));
+const H7_RANGES = rangeMap({ P1_END_MIRROR_WITNESS: [400, 560], P1_END_SIGNAL_KEEPERS: [1100, 1400], P1_END_SMUGGLER_TIDE: [1100, 1400], P1_END_CONTROLLED_PASSAGE: [2300, 2700], P1_END_ASHEN_ESCAPE: [4300, 4800] });
 const H6_RANGES = rangeMap({ P1_END_MIRROR_WITNESS: [400, 560], P1_END_SIGNAL_KEEPERS: [1100, 1400], P1_END_SMUGGLER_TIDE: [800, 1100], P1_END_CONTROLLED_PASSAGE: [1700, 2100], P1_END_ASHEN_ESCAPE: [5200, 5800] });
 const APPROVED_RANGE_REDECLARATIONS: Record<string, { from: RangeMap; to: RangeMap; ashenPriority: number }> = {
   "USER-20261118-P1-R213-ENDING-PRIORITY-55": {
     from: H6_RANGES,
     to: rangeMap({ P1_END_MIRROR_WITNESS: [400, 560], P1_END_SIGNAL_KEEPERS: [1100, 1400], P1_END_SMUGGLER_TIDE: [1100, 1400], P1_END_CONTROLLED_PASSAGE: [2300, 2700], P1_END_ASHEN_ESCAPE: [4300, 4800] }),
+    ashenPriority: 55,
+  },
+  // r221: the fallback rule of the resolver picks the closest ending; every ending holds 5-40 % of the paths and at most 40 paths land on the default ending.
+  "USER-20261127-P1-R221-UNLOCK-BATTLE-ENDING": {
+    from: H7_RANGES,
+    to: rangeMap({ P1_END_MIRROR_WITNESS: [1500, 2100], P1_END_SIGNAL_KEEPERS: [1100, 1400], P1_END_SMUGGLER_TIDE: [1400, 1900], P1_END_CONTROLLED_PASSAGE: [2800, 3400], P1_END_ASHEN_ESCAPE: [1900, 2500] }),
     ashenPriority: 55,
   },
 };
@@ -116,6 +127,12 @@ if (rangeKey(authority.intended_distribution_ranges_basis_points) === rangeKey(H
   }
 }
 if (total !== 512) failures.push(`population:${total}`);
+// r221: the default ending is the end of a path only when no ending is near; the declared limit (authority.calibration.default_ending_path_limit) holds, and no ending is below 5 % or above 40 %.
+const defaultLimit = Number(authority.calibration?.default_ending_path_limit ?? 152);
+if (defaultPaths > defaultLimit) failures.push(`default_ending_paths_over_limit:${defaultPaths}>${defaultLimit}`);
+if (authority.range_redeclaration?.approval === "USER-20261127-P1-R221-UNLOCK-BATTLE-ENDING") {
+  for (const [endingId, row] of Object.entries(endings) as Array<[string, { share_basis_points: number }]>) if (row.share_basis_points < 500 || row.share_basis_points > 4000) failures.push(`share_outside_5_40_percent:${endingId}`);
+}
 for (const [endingId, row] of Object.entries(endings) as Array<[string, { count: number; in_predeclared_range: boolean }]>) {
   if (row.count < 1) failures.push(`zero:${endingId}`);
   if (!row.in_predeclared_range) failures.push(`range:${endingId}`);
@@ -131,6 +148,8 @@ const report = {
   progress_normalized_semantic_paths: total,
   excluded_terminal_failure_population: "D-17",
   fallback_paths: rows.filter((row) => row.fallback).length,
+  closest_ending_paths: closestPaths,
+  default_ending_paths: defaultPaths,
   endings,
   semantic_population_sha256: sha256(JSON.stringify(rows.sort((left, right) => left.signature.localeCompare(right.signature)))),
   failures,

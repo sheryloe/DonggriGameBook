@@ -1,6 +1,6 @@
 import type { DeadlineConsequenceEvent, GameState, Item, MapNode, TimeBlock } from "../types/game";
 import { hasCompletePart1Evidence } from "@donggrol/app-runtime/campaign-handoff";
-import { withAndParticle, withSubjectParticle } from "./koreanLabels";
+import { withAndParticle, withDirectionParticle, withSubjectParticle } from "./koreanLabels";
 import { resolvePart1EndingRule, type EndingMatrixRule } from "@donggrol/app-runtime/ending-resolver";
 import { checkConditions } from "../engine/conditions";
 import { effectiveQuestReceipt } from "./questReceipt";
@@ -45,6 +45,28 @@ export interface EndingVerdict {
   summary: string;
   closingScene: string[];
   reasons: string[];
+  /** r221: "conditions" = the ending's own conditions held; "closest" = none held and this is the nearest ending; "default" = no ending was near, the default ending applies. */
+  basis: "conditions" | "closest" | "default";
+  /** r221: one line for the result screen when no ending's conditions were all met (null otherwise): which ending it is and what the record lacked. */
+  closestNote: string | null;
+}
+
+/** r221: one unmet ending condition as a player reads it (what the record lacked). */
+export function unmetEndingConditionText(condition: string): string {
+  const text = String(condition);
+  if (/part1_evidence_bundle_complete|part1_hidden_evidence_ch05/u.test(text)) return "증거 묶음이나 숨은 증거";
+  const table: Record<string, string> = {
+    "route.truth=truth": "진실을 공개하는 길",
+    "route.truth=silence": "진실을 공개하지 않는 길",
+    "route.compassion=rescue": "구조를 먼저 하는 길",
+    "route.control=lock": "회선을 잠그는 길",
+    "route.control=bypass": "회선을 우회로 여는 길",
+    "route.underworld=forge": "위조 통행권",
+    "flag:ch05_kim_ara_alive": "김아라 생존",
+    "!flag:ch05_kim_ara_alive": "김아라를 잃음",
+    "route.strain>=7": "누적 부담 7 이상",
+  };
+  return table[text] ?? "숨은 조건";
 }
 
 export const TIME_BLOCKS: TimeBlock[] = ["새벽", "오전", "오후", "밤"];
@@ -312,6 +334,12 @@ const ENDING_LANES = [
  * (Kim Ara lost, the evidence scattered) was shown over runs that saved Kim Ara or kept the evidence. The authored matrix text stays the base for the
  * record it describes; the three other records read their own summary and first closing line. The other lines of the closing scene hold for all four.
  */
+/** r221: the mirror ending reached as the closest ending without the evidence its authored text says the party carries out. */
+const MIRROR_WITHOUT_EVIDENCE_TEXT = {
+  summary: "김아라와 함께 빠져나왔다. 하지만 증거는 다 챙기지 못했고, 우회 회선에 흔적이 남았다. 쫓기는 일은 피할 수 없다.",
+  humanCost: "증거는 끝까지 챙기지 못했다. 그 대가로 우회 회선에 흔적이 남았다. 그 흔적을 따라가면 일행이 어디 있는지, 증언해 줄 사람이 누구인지 드러난다. 누가 따라올지는 아직 아무도 모른다.",
+} as const;
+
 const ASHEN_RECORD_TEXT = {
   lostAraKeptEvidence: {
     summary: "목숨만 겨우 건졌다. 증거는 챙겼지만 김아라는 구하지 못했다. 다음 길은 소문과 후회를 안고 시작한다.",
@@ -372,18 +400,27 @@ export function selectPart1Ending(
     : "잃은 증거와 생존 부담이 다음 지역에서 치러야 할 대가를 설명한다.";
 
   const ashenRecord = rule.ending_id === "P1_END_ASHEN_ESCAPE" ? ashenRecordText(endingState.flags) : null;
+  const mirrorLacksEvidence = rule.ending_id === "P1_END_MIRROR_WITNESS" && resolution.basis === "closest" && resolution.unmetConditions.some((condition) => /part1_evidence_bundle_complete|part1_hidden_evidence_ch05/u.test(condition));
+  const unmetText = resolution.unmetConditions.map(unmetEndingConditionText).join(" · ");
+  // r221: when no ending's conditions were all met, say so once and name what the record lacked. The closest ending is chosen by the shared resolver (fewest unmet conditions, a person/relay/forgery
+  // condition never unmet, ties by priority); the default ending is only taken when none is near.
+  const closestNote = resolution.basis === "closest"
+    ? `어느 결말의 조건도 다 채우지 못해 가장 가까운 ${withDirectionParticle(`「${rule.title}」`)} 정해졌다. 못 채운 조건: ${unmetText}.`
+    : resolution.basis === "default"
+      ? `어느 결말의 조건도 다 채우지 못했고 가까운 결말도 없어 기본 결말로 정해졌다. 못 채운 조건: ${unmetText}.`
+      : null;
   return {
     endingId: rule.ending_id,
     title: rule.title,
-    summary: ashenRecord?.summary ?? rule.summary,
+    basis: resolution.basis,
+    closestNote,
+    summary: ashenRecord?.summary ?? (mirrorLacksEvidence ? MIRROR_WITHOUT_EVIDENCE_TEXT.summary : rule.summary),
     closingScene: rule.closing_scene
-      ? [ashenRecord?.humanCost ?? rule.closing_scene.human_cost, ...rule.closing_scene.surviving_relationship, rule.closing_scene.carry_question]
+      ? [ashenRecord?.humanCost ?? (mirrorLacksEvidence ? MIRROR_WITHOUT_EVIDENCE_TEXT.humanCost : rule.closing_scene.human_cost), ...rule.closing_scene.surviving_relationship, rule.closing_scene.carry_question]
       : [],
     reasons: [
       ...commonReasons,
-      resolution.usedFallback
-        ? "어느 결말의 조건도 다 채우지 못해 기본 결말인 잿빛 탈출이 됐다."
-        : "이 결말의 조건을 채웠다.",
+      closestNote ?? "이 결말의 조건을 채웠다.",
       backingReason,
       lane?.claim ?? "P1의 손실은 끝났지만, 선별 체계를 추적할 이유는 남는다.",
     ],

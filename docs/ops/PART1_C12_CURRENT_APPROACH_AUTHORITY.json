@@ -22,23 +22,23 @@
       {
         "chapter_id": "CH03",
         "relative": "private/content/data/chapters/ch03.json",
-        "bytes": 258439,
-        "sha256": "70de842ac84c666f297c019f33c29b70ed5bcdd1604bf65a45c7e99da4ae71ca"
+        "bytes": 258442,
+        "sha256": "731472ef91ad70ed2eaaa105763c6921735b4ee173a3d5e38f223c50392650ab"
       },
       {
         "chapter_id": "CH04",
         "relative": "private/content/data/chapters/ch04.json",
-        "bytes": 250110,
-        "sha256": "f08b49c8020cd198a7df83af72febf8d6f6a62b3b809f549f7d1948592b2cd1c"
+        "bytes": 250120,
+        "sha256": "cfbe406db07f2f42d4b6d45f39f3dae8ce2803b49aa076e599b3f09bc931a4b8"
       },
       {
         "chapter_id": "CH05",
         "relative": "private/content/data/chapters/ch05.json",
-        "bytes": 284534,
-        "sha256": "ffeb5bcceab1a567ec25c28b6f866f0fd420d7b4be3ae0f39c42e86bf76e2c33"
+        "bytes": 284563,
+        "sha256": "bbb1e7c2a42f4b426becd6d580f6326d100f3924cadaa3d00f70bfed94a1bb53"
       }
     ],
-    "current_semantic_projection_sha256": "0f7d808eca6c068727c733ba413f0c16cd78f7e678d4c303b6ba341b64b97679",
+    "current_semantic_projection_sha256": "58490936c48f265a0156675464ba302553e06253b1861874bfaa426012e7aa6b",
     "current_choice_resource_projection_sha256": "0ebd9486251e3ffea75523582f6d95a710a6da677d502f7bd7dba1ea69795f03",
     "p2_p4_runtime_fingerprint_sha256": "0a92f6c6572f5c7cda9f306a514ea105bb911708fc215ff7efe1fc201e293061"
   },
@@ -9780,7 +9780,7 @@
       "choice_id": "ch04_line_on",
       "evidence": {
         "label": "물류선을 켜 의료품을 먼저 보낸다",
-        "preview": "의료 우선을 기록하고 소음 8, 긴장 1이 오르며 한소명 신뢰는 1 내려간다. [통제 점수 +2 · 잠실 하층 +2]",
+        "preview": "의료 우선을 기록하고 소음 8, 누적 부담 1이 오르며 한소명 신뢰는 1 내려간다. [통제 점수 +2 · 잠실 아래층 +2]",
         "conditions": [],
         "effects": [
           {
@@ -9845,7 +9845,7 @@
       "choice_id": "ch04_line_off",
       "evidence": {
         "label": "물류선을 끄고 생존자를 먼저 보낸다",
-        "preview": "생존자 우선을 기록하고 소음을 1 낮추며 한소명 신뢰를 1 얻는다. [통제 점수 -2 · 잠실 하층 +2]",
+        "preview": "생존자 우선을 기록하고 소음을 1 낮추며 한소명 신뢰를 1 얻는다. [통제 점수 -2 · 잠실 아래층 +2]",
         "conditions": [
           "injury<98"
         ],
@@ -10565,7 +10565,7 @@
       "choice_id": "ch04_extract_run",
       "evidence": {
         "label": "생존자 명단을 먼저 태운다",
-        "preview": "생존자 팔찌와 명단을 먼저 보내 대피 인원을 확보한다. 대신 의료 상자 일부가 깨지고 다음 레이드 회복 수단이 줄어든다. [소음 +1 · 연민 점수 +2 · 예비선 -1 · 신뢰 +1]",
+        "preview": "생존자 팔찌와 명단을 먼저 보내 대피 인원을 확보한다. 대신 의료 상자 일부가 깨지고 다음 교전 회복 수단이 줄어든다. [소음 +1 · 연민 점수 +2 · 예비선 -1 · 신뢰 +1]",
         "conditions": [
           "injury<98",
           "trust.npc_han_somyeong>=2"
@@ -12157,7 +12157,7 @@
       "choice_id": "ch05_ara_first",
       "evidence": {
         "label": "격리문을 열고 김아라부터 구한다",
-        "preview": "김아라 신뢰 2와 접근 키 1개를 얻고 연민 점수 3, 생존 상태를 기록한다. [잠실 하층 +3]",
+        "preview": "김아라 신뢰 2와 접근 키 1개를 얻고 연민 점수가 3 오른다. 김아라는 살아남는다. [잠실 아래층 +3]",
         "conditions": [
           "injury<98"
         ],

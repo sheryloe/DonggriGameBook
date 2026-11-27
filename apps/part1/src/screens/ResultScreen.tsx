@@ -517,6 +517,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
             {title}
           </h1>
           {ending ? <h2 style={{ opacity: 0.8, marginTop: "8px" }}>{ending.summary}</h2> : null}
+          {ending?.closestNote ? <p className="result-ending-basis" data-part1-ending-basis={ending.basis} style={{ margin: "6px 0 0", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)" }}>{ending.closestNote}</p> : null}
           {/* Gamer review 75: the coda track is named under the ending title, with a way to hear it again from the top. */}
           {ending && endingCodaTrack ? (
             <p className="result-ending-coda-line" data-part1-ending-coda-title={endingCodaTrack.trackId}>

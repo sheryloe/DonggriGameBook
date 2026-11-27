@@ -17,7 +17,7 @@
     "qa:part1:choice-resource-repeat-safety",
     "qa:part1:c04-choice-truth-authority"
   ],
-  "source_semantic_projection_sha256": "0f7d808eca6c068727c733ba413f0c16cd78f7e678d4c303b6ba341b64b97679",
+  "source_semantic_projection_sha256": "58490936c48f265a0156675464ba302553e06253b1861874bfaa426012e7aa6b",
   "p2_p4_runtime_fingerprint_sha256": "0a92f6c6572f5c7cda9f306a514ea105bb911708fc215ff7efe1fc201e293061",
   "review_status_counts": {
     "candidate027-current-add": 8,
@@ -1164,12 +1164,12 @@
     {
       "row_key": "CH04::EV_CH04_LINE_DECISION::ch04_line_on",
       "review_status": "historical-evidence-unchanged",
-      "evidence_sha256": "21c5d2f69d23f42af140eb3082571eddf6fb9af391d46ba317039c33513c8644"
+      "evidence_sha256": "c297dfb300c875d1ab360135298c40f6dd3232d94b303fe9bcfe3bab2f268c92"
     },
     {
       "row_key": "CH04::EV_CH04_LINE_DECISION::ch04_line_off",
       "review_status": "historical-evidence-unchanged",
-      "evidence_sha256": "83361d46498e15107e42b92f597f204ad3923c2c63907217f5d87b6a588a1121"
+      "evidence_sha256": "5ac0e074ba4ec52eb45a659aba8610b092ad06168b6737f6bbcdfb49428fa78e"
     },
     {
       "row_key": "CH04::EV_CH04_LINE_DECISION::ch04_skip_tunnel_cache",
@@ -1249,7 +1249,7 @@
     {
       "row_key": "CH04::EV_CH04_EXTRACTION_PREP::ch04_extract_run",
       "review_status": "historical-evidence-unchanged",
-      "evidence_sha256": "5e39bca8d953ed51f2a2a593c105cde7f87527f64e694f624c12b06d80a4b5ac"
+      "evidence_sha256": "8d7b4baf8abc287526d736fd66f7ea9b32b0c501de4f2e8d817783bee1fb4b04"
     },
     {
       "row_key": "CH04::EV_CH04_LOADING_AMBUSH::ch04_loading_clear",
@@ -1444,7 +1444,7 @@
     {
       "row_key": "CH05::EV_CH05_KIM_ARA::ch05_ara_first",
       "review_status": "current-three-reviewer-majority",
-      "evidence_sha256": "7da1f332531d95a6cb7b329fc1146476500a1fa3573d760d8573bdb3226c6dc6"
+      "evidence_sha256": "2aa4274283edf64777a84273a1fc726a3e613a2f7297f6cc7ca40050d2a7fdf9"
     },
     {
       "row_key": "CH05::EV_CH05_KIM_ARA::ch05_ara_wait",
@@ -1722,5 +1722,5 @@
       "evidence_sha256": "a489d2f8b9aa0b70fba380c546b0906a09b68f401aced619dd01fc6ce547baff"
     }
   ],
-  "rows_projection_sha256": "29241a6d949a4f44b47debf7a2db0a1434a9b6e93daff3ee8a411d7aa7b26e8a"
+  "rows_projection_sha256": "ab6d3a31969e5dc2e17a010157adba9e27b0ef4d9c30fd981b80244b9de6b1e2"
 }

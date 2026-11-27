@@ -2,6 +2,8 @@ import type { GameState, Item, RestKind } from "../types/game";
 import { isMedicalSupply } from "./itemSemantics";
 
 export const SAFEHOUSE_REST_BUDGET_MAX = 2;
+/** r221 (rubric 20): the stamina a run gets back when it enters chapter 2-5 (a night between chapters). Before r221 runs reached chapter 4 and 5 at stamina 0. */
+export const CHAPTER_ENTRY_STAMINA_GAIN = 35;
 export type SafehouseRestAvailability = { allowed: boolean; reason: string; remaining: number };
 
 export function ensureChapterSafehouseRestBudget(value: unknown, chapterId: string): Record<string, number> {

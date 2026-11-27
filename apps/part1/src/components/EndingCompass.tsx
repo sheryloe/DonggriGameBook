@@ -142,7 +142,8 @@ function buildEndingRows(matrix: readonly EndingMatrixRule[], stats: Record<stri
     const reached = rule.ending_id === retrospectiveEndingId;
     // Conditions only chapter 5 can settle: named for the briefing line, never counted as misses.
     const pendingNeeds = conditions.filter((condition: string) => !decidable.includes(condition) && !checkConditions([condition], state)).map((condition: string) => conditionHint(condition, stats, "지금"));
-    return { id: rule.ending_id, title: seen.includes(rule.ending_id) || reached ? rule.title : "미발견 결말", met, total: decidable.length, pending: conditions.length - decidable.length, needs: reached ? [] : needs, pendingNeeds, reached };
+    // r221: the reached ending keeps its list when its own conditions were not all met (it was the closest ending, not a match).
+    return { id: rule.ending_id, title: seen.includes(rule.ending_id) || reached ? rule.title : "미발견 결말", met, total: decidable.length, pending: conditions.length - decidable.length, needs: reached && unmet.length === 0 ? [] : needs, pendingNeeds, reached };
   });
 }
 
@@ -282,7 +283,8 @@ export function endingIfEndedNowLine(matrix: readonly EndingMatrixRule[] | null 
   const known = rule.ending_id === PART1_FALLBACK_ENDING_ID || seenEndings().includes(rule.ending_id);
   const lean = known ? null : endingLean(matrix, rule.ending_id);
   const name = known ? `「${rule.title}」` : lean ? `${lean} 결말` : "아직 못 본 결말";
-  return `지금 이대로 끝나면: ${name}${resolution.usedFallback ? " · 어느 결말의 조건도 채우지 못해 기본값이 됨" : ""}`;
+  // r221: the same resolver says which of the three ways the ending was chosen; the line names it.
+  return `지금 이대로 끝나면: ${name}${resolution.basis === "closest" ? " · 조건을 다 채운 결말이 없어 가장 가까운 결말로 정해짐" : resolution.basis === "default" ? " · 가까운 결말이 없어 기본 결말이 됨" : ""}`;
 }
 
 /** Phone width (<= 480px); the forecast compass between chapters folds there (about 280px saved). */
@@ -372,13 +374,13 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: 
             <small>
               {!retrospectiveEndingId && row.title === "미발견 결말" && leanOf(row.id) ? <span className="ending-compass-lean">{leanOf(row.id)}</span> : null}
               {row.reached
-                ? "이번 결말"
+                ? (row.needs.length > 0 ? `이번 결말 · 조건 ${row.met}/${row.total} · 조건을 다 채우지 못해 가장 가까운 결말로 정해짐` : "이번 결말")
                 : row.total > 0
                   ? `${row.met}/${row.total + row.pending}${row.pending ? ` · 마지막 장에서 ${row.pending}개 결정` : ""}`
                   : `마지막 장에서 ${row.pending}개 결정`}
             </small>
             {row.title === "미발견 결말" && ENDING_SCENE_HINT[row.id] ? <small className="ending-compass-scene" data-ending-scene-hint={row.id}>{ENDING_SCENE_HINT[row.id]}</small> : null}
-            {row.needs.length && (retrospectiveEndingId || showAllNeeds || row.id === best.id) ? <small className="ending-compass-need" data-need-count={row.needs.length}>필요 · {row.needs.join(" · ")}</small> : null}
+            {row.needs.length && (retrospectiveEndingId || showAllNeeds || row.id === best.id) ? <small className="ending-compass-need" data-need-count={row.needs.length}>{row.reached ? "못 채운 조건" : "필요"} · {row.needs.join(" · ")}</small> : null}
             {retrospectiveEndingId && !row.reached && row.needs.length === 0 && row.total > 0 ? <small className="ending-compass-need" data-need-count="0">{overrideLine(row.id)}</small> : null}
           </li>
         ))}

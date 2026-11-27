@@ -2,6 +2,7 @@ import { killedFailureBody, turnedFailureBody, useGameStore } from "../store/gam
 import { BattleState, Chapter, Choice, CriticalFailureSource, Effect, EvidenceArchiveSource, GameEvent, LastChoiceMutationSource, LastChoiceReceipt, LootTable, MapNode } from "../types/game";
 import { contentLoader } from "../loaders/contentLoader";
 import { isRestEligibleNode } from "../utils/survival";
+import { CHAPTER_ENTRY_STAMINA_GAIN } from "../utils/safehouseRest";
 import { expiredDeadlineEventRoute } from "../utils/deadlineEventPolicy";
 import { isRelationshipEffectOp } from "../utils/relationshipLedger";
 import { checkConditions as conditionsMet, describeConditions, stripConditionPrefix } from "./conditions";
@@ -36,6 +37,13 @@ class EventRunner {
     const store = useGameStore.getState();
     store.resetChapterState(chapter.field_action_budget);
     store.setChapter(chapterId);
+    // r221 (rubric 20): chapters 2-5 open after a night's rest, so a run that spent everything in the last chapter does not enter the next one at stamina 0 (the checkpoint below keeps it).
+    if (chapterId !== "CH01") {
+      const before = Number(useGameStore.getState().stats.stamina ?? 0);
+      useGameStore.getState().updateStat("stamina", CHAPTER_ENTRY_STAMINA_GAIN);
+      const gained = Math.round(Number(useGameStore.getState().stats.stamina ?? 0) - before);
+      if (gained > 0) useGameStore.getState().appendSurvivalLog(`장 사이에 하룻밤 쉬었다: 기력 +${gained}`);
+    }
     store.setScreen("BRIEFING");
     // Gamer review J1: death can resume from here instead of wiping the run.
     useGameStore.getState().saveChapterCheckpoint();

@@ -24,6 +24,50 @@ export interface EncounterResolutionContext {
   loadout: LoadoutBonus;
   /** WI-187: current stamina; when it is 0 the exhaustion rule applies. Optional so contract fixtures stay valid. */
   stamina?: number;
+  /** r221: how many times each card has already been resolved in this encounter (card id -> count). Optional so contract fixtures stay valid. */
+  usedPatterns?: Readonly<Record<string, number>>;
+}
+
+/**
+ * r221 (rubric 17/18): a threat gets used to a response. Using the same card again in one encounter costs odds
+ * (REPEAT_CHANCE_STEP per earlier use, at most REPEAT_CHANCE_CAP) and shortens the distance it wins
+ * (relief factor below). A card that only reads the enemy (observedAfterUse) gives its benefit once: used again it
+ * barely moves the distance. At stamina 0 nothing is reduced, so the zero-cost fallback card can still end a fight.
+ * The chance, the preview and the applied result all come from these functions, so the card face is the rule.
+ */
+/** r221: the odds fall with the pressure by pressurePercent / this (650 before r221: -15 points at the start of every fight, -12 now). */
+export const PRESSURE_CHANCE_DIVISOR = 850;
+/** r221: every card's odds start this much higher (8 points). With the shorter fights it keeps a run in the high-noise chapters from stalling on cards below 30%. */
+export const ENCOUNTER_BASE_BONUS = 0.08;
+export const REPEAT_CHANCE_STEP = 0.08;
+export const REPEAT_CHANCE_CAP = 0.16;
+export const REPEAT_RELIEF_STEP = 0.25;
+export const REPEAT_RELIEF_FLOOR = 0.5;
+export const READ_REPEAT_RELIEF = 0.4;
+/** r221: after this many cards in one encounter the threat's rhythm is read whether or not a read card landed (its weak point opens and every card gets the read bonus), so a failed read cannot stall a fight. */
+export const READ_BY_ROUNDS = 3;
+export function encounterReadByRounds(usedPatterns: Readonly<Record<string, number>> | undefined): boolean {
+  return Object.values(usedPatterns ?? {}).reduce((sum, count) => sum + Number(count || 0), 0) >= READ_BY_ROUNDS;
+}
+/** The first time one of the two base observation cards lands it shows the threat's rhythm and closes the distance by this factor more (a boss weakness card keeps its own relief on its first use). */
+export const READ_FIRST_RELIEF = 2;
+export function patternRepeatUses(pattern: EncounterPattern, context: { usedPatterns?: Readonly<Record<string, number>>; stamina?: number }): number {
+  if (isExhausted(context.stamina)) return 0;
+  return Math.max(0, Math.floor(Number(context.usedPatterns?.[pattern.id] ?? 0)) || 0);
+}
+/** The chance bonus every card gets once a read card has landed (BattleScreen used the literal 0.12 before r221). */
+export const OBSERVED_CHANCE_BONUS = 0.12;
+/** r221: the card-face line for a card that has already been used in this encounter (null when nothing is reduced). Same constants as the odds and the distance. */
+export function repeatNote(pattern: EncounterPattern, uses: number, exhausted = false): string | null {
+  if (uses <= 0 || exhausted) return null;
+  const drop = Math.round(Math.min(REPEAT_CHANCE_CAP, uses * REPEAT_CHANCE_STEP) * 100);
+  const factor = Math.round(repeatReliefFactor(pattern, uses) * 100);
+  return `이번 교전에서 ${uses}번 썼다 · 성공률 -${drop}%p · 거리는 ${factor}%만 준다`;
+}
+export function repeatReliefFactor(pattern: EncounterPattern, uses: number): number {
+  if (uses <= 0) return BASE_OBSERVATION_PATTERN_SET.has(pattern.id) ? READ_FIRST_RELIEF : 1;
+  if (pattern.observedAfterUse) return READ_REPEAT_RELIEF;
+  return Math.max(REPEAT_RELIEF_FLOOR, 1 - REPEAT_RELIEF_STEP * uses);
 }
 
 /** WI-187 (C-20): stamina 0 is a real cost — worse odds and heavier exposure — while listen_direction stays the zero-cost fallback. */
@@ -247,6 +291,14 @@ export function pickEncounterPatterns(chapterId: string | null, frameTone: strin
   return selected;
 }
 
+/** r221: cards already used in this encounter go to the end of the hand (stable otherwise), so the first card on the screen is never the one that has just been used.
+ */
+export function orderOfferedPatterns<T extends { id: string }>(patterns: T[], usedPatterns: Readonly<Record<string, number>> | undefined): T[] {
+  if (!usedPatterns) return patterns;
+  const rank = (pattern: T) => (Number(usedPatterns[pattern.id] ?? 0) > 0 ? 1 : 0);
+  return patterns.map((pattern, index) => ({ pattern, index })).sort((left, right) => rank(left.pattern) - rank(right.pattern) || left.index - right.index).map((row) => row.pattern);
+}
+
 export function canAffordEncounterPattern(pattern: EncounterPattern, stamina: number): boolean {
   return Math.max(0, Number(stamina) || 0) >= Math.max(0, pattern.staminaCost);
 }
@@ -266,9 +318,10 @@ export function boundedRecoveryGain(stamina: number, maxStamina: number, already
   return Math.max(0, Math.min(BOUNDED_RECOVERY_STAMINA, maximum - current));
 }
 
-export function resolvePatternChance(pattern: EncounterPattern, input: { observedBonus: number; noise: number; pressurePercent: number; loadout: LoadoutBonus; chapterId: string | null; stamina?: number }): number {
-  let chance = pattern.baseChance + input.observedBonus - Math.min(0.16, input.noise / 600) - input.pressurePercent / 650;
+export function resolvePatternChance(pattern: EncounterPattern, input: { observedBonus: number; noise: number; pressurePercent: number; loadout: LoadoutBonus; chapterId: string | null; stamina?: number; usedPatterns?: Readonly<Record<string, number>> }): number {
+  let chance = pattern.baseChance + ENCOUNTER_BASE_BONUS + input.observedBonus - Math.min(0.16, input.noise / 600) - input.pressurePercent / PRESSURE_CHANCE_DIVISOR;
   if (isExhausted(input.stamina)) chance -= EXHAUSTION_CHANCE_PENALTY;
+  chance -= Math.min(REPEAT_CHANCE_CAP, patternRepeatUses(pattern, input) * REPEAT_CHANCE_STEP);
   if (pattern.tags.includes("stealth")) chance += input.loadout.utilityChance * 0.6;
   if (pattern.tags.includes("utility")) chance += input.loadout.utilityChance;
   if (pattern.tags.includes("weapon")) chance += input.loadout.weaponChance;
@@ -320,9 +373,9 @@ function outcomeForRoll(chance: number, roll: number): PatternOutcome {
 export const FAILURE_PRESSURE_RISE_BASE = 10;
 export const FAILURE_PRESSURE_RISE_SCALE = 0.12;
 
-function pressureReliefForOutcome(pattern: EncounterPattern, outcome: PatternOutcome, reliefRoll: number): number {
-  if (outcome === "success") return rangedValue(pattern.relief, reliefRoll);
-  if (outcome === "partial") return Math.max(6, Math.floor(rangedValue(pattern.relief, reliefRoll) * 0.48));
+function pressureReliefForOutcome(pattern: EncounterPattern, outcome: PatternOutcome, reliefRoll: number, repeatFactor = 1): number {
+  if (outcome === "success") return repeatFactor === 1 ? rangedValue(pattern.relief, reliefRoll) : Math.max(4, Math.floor(rangedValue(pattern.relief, reliefRoll) * repeatFactor));
+  if (outcome === "partial") return repeatFactor === 1 ? Math.max(6, Math.floor(rangedValue(pattern.relief, reliefRoll) * 0.48)) : Math.max(repeatFactor < 1 ? 3 : 6, Math.floor(rangedValue(pattern.relief, reliefRoll) * 0.48 * repeatFactor));
   return -(FAILURE_PRESSURE_RISE_BASE + Math.floor(pattern.relief[0] * FAILURE_PRESSURE_RISE_SCALE));
 }
 
@@ -440,7 +493,7 @@ export function resolveEncounterPattern(
     patternId: pattern.id,
     outcome,
     chance,
-    pressureRelief: pressureReliefForOutcome(pattern, outcome, rolls.relief),
+    pressureRelief: pressureReliefForOutcome(pattern, outcome, rolls.relief, repeatReliefFactor(pattern, patternRepeatUses(pattern, context))),
     baseStaminaCost: pattern.staminaCost,
     exposure: adjusted.exposure,
     exposureStatDeltas,
@@ -488,8 +541,8 @@ export function previewEncounterPattern(pattern: EncounterPattern, context: Enco
  * stay long. Human threats use the ordinary formula. The internal value may rise above the start (failure) up to
  * PRESSURE_OVERFLOW_RATIO × start; the meter shows at most 100%.
  */
-export const ORDINARY_PRESSURE = { base: 34, min: 36, max: 48 } as const;
-export const BOSS_PRESSURE = { base: 80, min: 85, max: 95 } as const;
+export const ORDINARY_PRESSURE = { base: 18, min: 22, max: 30 } as const;
+export const BOSS_PRESSURE = { base: 62, min: 66, max: 78 } as const;
 export const PRESSURE_OVERFLOW_RATIO = 1.0; // 2026-10-12: 1.25 let unlucky boss fights run past 20 turns; failures may undo progress but not exceed the start.
 
 export function initialEncounterPressure(noiseResponse: number, isBoss: boolean): number {

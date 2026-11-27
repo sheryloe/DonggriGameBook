@@ -348,8 +348,13 @@ function carryRow(input: EndingReceiptInput, rule: EndingReceiptRule): EndingRec
   // A-14: the carry question names what was actually chosen at the core/data decision, not a fixed premise.
   const corePreserved = input.completedEvents.includes(EVENT.corePreserve);
   const dataRecorded = input.completedEvents.includes(EVENT.dataRecord);
-  if (rule.carry === "mirror" && corePreserved) {
-    text = "공개한 증언과 보존한 코어를 하항에서 누구에게 맡겨야 다시 선별 명단이 되지 않을까?";
+  if (rule.carry === "mirror" && !relayFailure) {
+    // r221: the mirror ending can now be the closest ending (truth not opened, or no evidence), so the question names only what this record holds.
+    const opened = input.stats["route.truth"] === "truth";
+    const evidenceHeld = hasCompletePart1Evidence(input.flags) || input.flags.part1_hidden_evidence_ch05 === true;
+    const second = corePreserved ? "보존한 코어" : evidenceHeld ? "코어에서 꺼낸 숨은 증거" : null;
+    const first = opened ? "공개한 증언" : "아직 공개하지 않은 증언";
+    text = `${withObjectParticle(second ? `${withAndParticle(first)} ${second}` : first)} 하항에서 누구에게 맡겨야 다시 선별 명단이 되지 않을까?`;
   }
   if (rule.carry === "controlled" && !corePreserved) {
     text = "잠근 회선과 비공개 기록을 하항에서도 유지한다면, 누가 명단 밖의 이름과 부서진 코어의 책임을 질까?";

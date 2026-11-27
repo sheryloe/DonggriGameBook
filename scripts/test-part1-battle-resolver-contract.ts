@@ -129,7 +129,7 @@ assert.match(battleSource, /resolveEncounterPattern\(pattern, resolutionContext/
 assert.doesNotMatch(battleSource, /function\s+(?:bossAdjustedExposure|exposureLabel|applyExposure|rollFatalOutcome)\b/u);
 // r70 folded the partial-outcome chip into the card's hover title; the partial cost must still reach the player, and
 // since r83 it is also read out to screen readers inside the card.
-assert.match(battleSource, /부분 성공: \$\{outcomeCostLabel\(preview\.partial(?:, maxThreatPressure)?\)\}/u);
+assert.match(battleSource, /부분 성공: \$\{outcomeCostLabel\(preview\.partial(?:, maxThreatPressure(?:, threatPressure)?)?\)\}/u); // r221: r219 added the pressure-now argument to the card title
 assert.match(battleSource, /className="sr-only">\{`실패 시 전체: /u);
 assert.match(battleSource, /보스 반영/u);
 assert.deepEqual(dominanceFindings, [], `dominated encounter options: ${dominanceFindings.join(", ")}`);
