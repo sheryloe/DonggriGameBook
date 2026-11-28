@@ -839,10 +839,11 @@ export const ChapterMapScreen: React.FC = () => {
                   : nearestDeadline ? <span className="status-chip tactical-frame map-primary-deadline-calm">기한 {describeDeadline(nearestDeadline.deadline, elapsedHours, store.chapterEnteredAt)}</span> : null}
               </div>
             </section>
+            {/* r223 (rubric 10): the four route axes sit right under the 「다음 행동」 summary, above the warnings, so they are on the first screen with it. */}
+            {routeAxesAnySet || chapter.chapter_id !== "CH01" ? <p className="map-route-axes tactical-frame" data-map-route-axes="true" role="note" title="결말 조건표는 이 네 경로 값을 읽습니다. 「…성향」 점수는 읽지 않습니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다." aria-label={`결말이 읽는 경로 값. ${routeAxesText}. 성향 점수는 결말 조건에 쓰이지 않습니다.`}>{routeAxesText}</p> : null}
             {recoveryWarning ? <p className="map-recovery-warning tactical-frame" data-map-recovery-warning="true" role="note" style={{ color: "var(--primary-color)" }}>{recoveryWarning}</p> : null}
             {interruptedFightNote ? <p className="map-recovery-warning tactical-frame" data-map-battle-resume-note="true" data-part1-battle-resume-note="true" role="note">{interruptedFightNote}</p> : null}
             {strainLine ? <p className="map-recovery-warning map-strain-line tactical-frame" data-map-strain-line="true" role="note" style={{ color: "var(--gold-color)" }}>{strainLine}</p> : null}
-            {routeAxesAnySet || chapter.chapter_id !== "CH01" ? <p className="map-route-axes tactical-frame" data-map-route-axes="true" role="note" title="결말 조건표는 이 네 경로 값을 읽습니다. 「…성향」 점수는 읽지 않습니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다." aria-label={`결말이 읽는 경로 값. ${routeAxesText}. 성향 점수는 결말 조건에 쓰이지 않습니다.`}>{routeAxesText}</p> : null}
             {mapNotice ? <p className="map-action-notice status-chip tactical-frame" role="status" aria-live="polite" data-map-action-notice="true">{mapNotice}</p> : null}
             <div className="map-board-tools">
               <button type="button" className="secondary-action tactical-frame" data-map-focus="current" onClick={() => focusMapNode(currentNodeId ?? chapter.entry_node_id)}>{currentNodeId ? "내 위치 보기" : "시작 위치 보기"}</button>

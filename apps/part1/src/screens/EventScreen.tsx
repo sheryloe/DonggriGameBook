@@ -983,7 +983,8 @@ const EventScreenBody: React.FC = () => {
       let lift = 0;
       if (target) {
         const viewport = window.innerHeight;
-        show = target.getBoundingClientRect().top >= viewport - 1;
+        // r223: held cards (display none while the text types) have no top to read; the bar is the way to them.
+        show = !revealDone || target.getBoundingClientRect().top >= viewport - 1;
         if (show) {
           const bandHeight = choiceBandRef.current?.offsetHeight || 60;
           const rects: DOMRect[] = [];
@@ -993,7 +994,7 @@ const EventScreenBody: React.FC = () => {
             if (rect.right > 0 && rect.left < window.innerWidth && getComputedStyle(control).visibility !== "hidden") rects.push(rect);
           }
           const hits = (zoneTop: number, zoneBottom: number) => rects.filter((rect) => rect.bottom > zoneTop && rect.top < zoneBottom);
-          const baseBottom = viewport - 10;
+          const baseBottom = viewport - 8;
           const blockers = hits(baseBottom - bandHeight - 2, viewport);
           if (blockers.length > 0) {
             const hud = document.querySelector<HTMLElement>(".hud-container");
@@ -1016,7 +1017,10 @@ const EventScreenBody: React.FC = () => {
     // The page keeps growing while lines type and fonts settle; a control that moves under the bar afterwards must hide it too.
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
     observer?.observe(document.body);
-    return () => { observer?.disconnect(); window.cancelAnimationFrame(frame); window.clearTimeout(settle); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); };
+    // r223 (rubric 36): the body's size does not always change when a control moves (typing inside a page that is already taller than the screen, a fold opening), so neither the observer nor a scroll event ran
+    // and the bar stayed over the 「이 선택이 남기는 것 펴기」 toggle (35-44px, measured in the completion runs). A light re-check twice a second keeps the placement current.
+    const recheck = window.setInterval(schedule, 400);
+    return () => { observer?.disconnect(); window.cancelAnimationFrame(frame); window.clearTimeout(settle); window.clearInterval(recheck); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); };
   }, [choiceBandCount, choiceBandTarget, choicesRevealed, event?.event_id, modalOpen, revealDone]);
   const goToChoices = React.useCallback(() => {
     // Same as 「건너뛰기」: finish the typewriter first (the card tops do not move: the lines keep their height), then bring the first card under the HUD.
@@ -1298,7 +1302,9 @@ const EventScreenBody: React.FC = () => {
           ) : null}
         </article>
 
-        <aside className="event-side novel-choice-rail">
+        {/* r223 (rubric 26): while the scene types the choice rail is not drawn on the stacked (<= 900px) layout: the cards sat on the first screen and the growing text pushed them down by up to 800px.
+            The fixed 「선택 N개」 bar stands in for them (a tap finishes the text and scrolls to the cards); when the text is done the rail appears in its final place and nothing under it moves. */}
+        <aside className="event-side novel-choice-rail" data-reveal-hold={!revealDone && !isOutcome ? "true" : undefined}>
           {isCh01VerticalSlice ? (
             <details className="ch01-full-record tactical-frame">
               <summary>현장 기록 전체 보기</summary>

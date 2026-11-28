@@ -416,9 +416,10 @@
 .onboarding-actions .onboarding-back { order: 2; min-height: 44px; }
 /* r219 (rubric 27): the noise chip's 「−N%p」 line (what the noise costs a fight now) gives way on the narrowest phones, where the four cards only just fit one row; the label still says 「·최대」 at the limit and the tooltip / aria-label carry the number. */
 /* r222 (rubric 27): the infection chip no longer carries a second number (the 오염 value is the gauge), so the four cards fit one row at 360 with 「−N%p」 shown: the rule that hid it is removed; 「·최대」 stays hidden only at 320. */
+/* r223 (rubric 27): one rule at every phone width: a chip is its name, its number and, for noise, what it costs a fight now (「−16%p」). At 320 the cost line sits under the number (beside it the chip made the bar wrap, 119 -> 172px) and only the 「·최대」 suffix is dropped (「−16%p」 already is the limit). */
 @media (max-width: 330px) {
-  .hud-container .hud-mini-stats > button.hud-mini-card[data-hud-explain="noise"] .hud-mini-sub,
   .hud-container .hud-mini-stats > button.hud-mini-card[data-hud-explain="noise"] .hud-mini-limit { display: none; }
+  .hud-container .hud-mini-stats > button.hud-mini-card[data-hud-explain="noise"]:has(.hud-mini-sub) { grid-template-columns: auto; row-gap: 0; }
 }
 /* r219 (rubric 40): 저장 내보내기 / 가져오기 — two 44px buttons side by side, the note and the confirm row under them. */
 .settings-save-transfer { margin-top: 8px; display: grid; gap: 6px; }

@@ -93,7 +93,7 @@ export function tiredChancePenalty(pattern: EncounterPattern, stamina: number | 
 /** r221: the odds fall with the pressure by pressurePercent / this (650 before r221: -15 points at the start of every fight, -12 now). */
 export const PRESSURE_CHANCE_DIVISOR = 850;
 /** r221: every card's odds start this much higher (8 points). With the shorter fights it keeps a run in the high-noise chapters from stalling on cards below 30%. */
-export const ENCOUNTER_BASE_BONUS = 0.08;
+export const ENCOUNTER_BASE_BONUS = 0.1;
 export const REPEAT_CHANCE_STEP = 0.08;
 export const REPEAT_CHANCE_CAP = 0.16;
 export const REPEAT_RELIEF_STEP = 0.25;
@@ -448,7 +448,7 @@ function outcomeForRoll(chance: number, roll: number): PatternOutcome {
  * player out. A failure now closes the distance — a negative relief (pressure rises) — so bad picks make the encounter
  * longer while good ones end an ordinary fight in one or two moves.
  */
-export const FAILURE_PRESSURE_RISE_BASE = 10;
+export const FAILURE_PRESSURE_RISE_BASE = 7;
 export const FAILURE_PRESSURE_RISE_SCALE = 0.12;
 
 function pressureReliefForOutcome(pattern: EncounterPattern, outcome: PatternOutcome, reliefRoll: number, repeatFactor = 1): number {
@@ -619,8 +619,9 @@ export function previewEncounterPattern(pattern: EncounterPattern, context: Enco
  * stay long. Human threats use the ordinary formula. The internal value may rise above the start (failure) up to
  * PRESSURE_OVERFLOW_RATIO × start; the meter shows at most 100%.
  */
-export const ORDINARY_PRESSURE = { base: 24, min: 28, max: 38 } as const;
-export const BOSS_PRESSURE = { base: 100, min: 104, max: 120 } as const;
+// r223 (USER-20261128-P1-R223-AUTO-BOSS-READING, rubric 18): hand runs took 37-47 presses. Ordinary start {24,28,38} -> {22,26,30}, boss start {100,104,120} -> {92,96,104}, base odds +8 -> +10 points, a failed card adds 7 instead of 10 pressure: simulator hand run (FIRST) 44.7 -> 40.3 presses, ordinary one-press 26% -> 34%, boss mean 4.47 -> 4.03, last boss 5.14 -> 4.54 (F:/temp/r223/sim_w1.txt).
+export const ORDINARY_PRESSURE = { base: 22, min: 26, max: 30 } as const;
+export const BOSS_PRESSURE = { base: 92, min: 96, max: 104 } as const;
 export const PRESSURE_OVERFLOW_RATIO = 1.0; // 2026-10-12: 1.25 let unlucky boss fights run past 20 turns; failures may undo progress but not exceed the start.
 
 export function initialEncounterPressure(noiseResponse: number, isBoss: boolean): number {

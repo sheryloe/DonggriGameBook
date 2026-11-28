@@ -347,6 +347,9 @@ function useFirstVisitsNote(key: string, times: number): boolean {
 // It hands the screen back to the player at one of these. (It replaces r211's 「같은 카드로 계속」, which only swapped one press for one press.)
 const AUTO_RUN_WARN_VITALS = 80; // the line the map's recovery warning uses (부상 80% or more); r213: the run goes on past it and says so above the log
 const AUTO_RUN_FATAL_CHANCE = 0.05; // the card line already names a fatal roll from 5%
+// r223 (USER-20261128-P1-R223-AUTO-BOSS-READING, rubric 19): a boss's failed card carries a fatal chance of 6-14% (x2.5), so every card sat above 5% and the run stopped every round (9-13 times a run).
+// Cards under 5% still go first; when none is left the run takes the highest-odds card under this limit (an injury or infection bar near its end pushes a card past it) and stops only above it.
+const AUTO_RUN_HARD_FATAL_CHANCE = 0.2;
 const AUTO_RUN_MAX_ROUNDS = 30;
 const AUTO_RUN_DELAY_MS = 1100;
 const AUTO_RUN_FAST_DELAY_MS = 60;
@@ -866,27 +869,35 @@ const BattleEncounter: React.FC = () => {
     const failureCost = preview.failure.fatalChance * 100 + Math.max(0, failure.injury ?? 0) + Math.max(0, failure.infection ?? 0) + Math.max(0, failure.noise ?? 0);
     return { pattern, order, chance: chancePercent(preview.chance), failureCost, fatal: preview.failure.fatalChance, affordable: canAffordEncounterPattern(pattern, context.stamina), read: isObserved && pattern.tags.includes("observe"), spends: forced.consumeAmmo || forced.consumeMedical || forced.consumeSacrifice };
   });
-  const autoPlayable = (list: ReturnType<typeof rateHand>) => list.filter((entry) => !entry.spends && entry.fatal < AUTO_RUN_FATAL_CHANCE);
+  const autoPlayable = (list: ReturnType<typeof rateHand>, limit = AUTO_RUN_FATAL_CHANCE) => list.filter((entry) => !entry.spends && entry.fatal < limit);
+  // r223: the cards the run may press, tried at the 5% limit first and then at AUTO_RUN_HARD_FATAL_CHANCE (the unread cards first inside each).
+  const autoPools = (open: ReturnType<typeof rateHand>) => {
+    for (const limit of [AUTO_RUN_FATAL_CHANCE, AUTO_RUN_HARD_FATAL_CHANCE]) {
+      const fresh = autoPlayable(open.filter((entry) => !entry.read), limit);
+      const pool = fresh.length > 0 ? fresh : autoPlayable(open, limit);
+      if (pool.length > 0) return { fresh, pool, limit };
+    }
+    return { fresh: [] as ReturnType<typeof rateHand>, pool: [] as ReturnType<typeof rateHand>, limit: AUTO_RUN_HARD_FATAL_CHANCE };
+  };
   // The stop sentence names the cards it left out (the folded card face does not say which one spends supplies), only the kinds that are in this hand.
-  const leftOutSentence = (rated: ReturnType<typeof rateHand>): string => {
+  const leftOutSentence = (rated: ReturnType<typeof rateHand>, limit = AUTO_RUN_HARD_FATAL_CHANCE): string => {
     const names = (list: ReturnType<typeof rateHand>) => list.slice(0, 2).map((entry) => `「${entry.pattern.label}」`).join("·");
     const parts = [
       ["기력이 모자란", rated.filter((entry) => !entry.affordable)],
       ["물자를 쓰는", rated.filter((entry) => entry.affordable && entry.spends)],
-      ["실패하면 치명 5% 이상인", rated.filter((entry) => entry.affordable && !entry.spends && entry.fatal >= AUTO_RUN_FATAL_CHANCE)],
+      [`실패하면 치명 ${Math.round(limit * 100)}% 이상인`, rated.filter((entry) => entry.affordable && !entry.spends && entry.fatal >= limit)],
     ] as const;
     return parts.filter(([, list]) => list.length > 0).map(([kind, list]) => `${kind} ${names(list)}`).join(", ");
   };
-  const chooseAutoCard = (): { pattern: EncounterPattern; chance: number; skippedSupply: boolean; skippedFatal: boolean; reusedRead: boolean } | { breath: true } | { stop: string } => {
+  const chooseAutoCard = (): { pattern: EncounterPattern; chance: number; skippedSupply: boolean; skippedFatal: boolean; reusedRead: boolean; riskyPick: boolean } | { breath: true } | { stop: string } => {
     const rated = rateHand(resolutionContext, true);
     const open = rated.filter((entry) => entry.affordable);
-    const fresh = autoPlayable(open.filter((entry) => !entry.read));
-    const pool = fresh.length > 0 ? fresh : autoPlayable(open);
+    const { fresh, pool, limit } = autoPools(open);
     if (recoveryGain > 0 && !isProcessing && (isExhausted(stamina) || (fresh.length === 0 && rated.some((entry) => !entry.affordable)))) {
       // r215 (F6): the breath is taken only when the hand after it has a card the run may press. Otherwise the run stops before it, so the player can use the breath themselves.
       const afterContext = { ...resolutionContext, stamina: Math.min(maxStamina, stamina + recoveryGain), pressurePercent: Math.max(0, Math.min(100, ((threatPressure + recoveryPressureRise) / maxThreatPressure) * 100)) };
       const ratedAfter = rateHand(afterContext, false);
-      if (autoPlayable(ratedAfter.filter((entry) => entry.affordable)).length > 0) return { breath: true };
+      if (autoPools(ratedAfter.filter((entry) => entry.affordable)).pool.length > 0) return { breath: true };
       if (pool.length === 0) return { stop: `숨 고르기를 써도 남은 것은 ${leftOutSentence(ratedAfter)}뿐이라 자동으로 고르지 않습니다` };
     }
     if (pool.length === 0) {
@@ -898,8 +909,9 @@ const BattleEncounter: React.FC = () => {
       pattern: best.pattern,
       chance: best.chance,
       skippedSupply: open.some((entry) => entry.spends && entry.chance > best.chance),
-      skippedFatal: open.some((entry) => !entry.spends && entry.fatal >= AUTO_RUN_FATAL_CHANCE && entry.chance > best.chance),
+      skippedFatal: open.some((entry) => !entry.spends && entry.fatal >= limit && entry.chance > best.chance),
       reusedRead: fresh.length === 0,
+      riskyPick: limit > AUTO_RUN_FATAL_CHANCE,
     };
   };
   const autoBlockedBy = (): string | null => {
@@ -934,7 +946,7 @@ const BattleEncounter: React.FC = () => {
       return;
     }
     autoRoundsRef.current += 1;
-    setAutoNote([choice.reusedRead ? "다른 카드가 없어 이미 읽은 관찰 카드를 다시 고름" : null, choice.skippedSupply ? "성공률이 더 높은 물자 카드는 건너뜀" : null, choice.skippedFatal ? "성공률이 더 높은 치명 위험 카드는 건너뜀" : null].filter(Boolean).join(" · ") || null);
+    setAutoNote([choice.riskyPick ? "남은 카드가 모두 실패하면 치명 5% 이상이라 그중 성공률이 가장 높은 카드를 고름" : null, choice.reusedRead ? "다른 카드가 없어 이미 읽은 관찰 카드를 다시 고름" : null, choice.skippedSupply ? "성공률이 더 높은 물자 카드는 건너뜀" : null, choice.skippedFatal ? "성공률이 더 높은 치명 위험 카드는 건너뜀" : null].filter(Boolean).join(" · ") || null);
     autoStepLockRef.current = true;
     handlePattern(choice.pattern, true);
   };
@@ -1100,7 +1112,7 @@ const BattleEncounter: React.FC = () => {
             <p className="panel-label">대응</p>
             {/* UI polish: one toggle folds every card; the label says what it will do, aria-expanded says the state. */}
             <span className="encounter-head-actions">
-              <button type="button" className="encounter-detail-toggle encounter-auto-toggle" data-part1-auto-run={autoRun ? "on" : "off"} aria-pressed={autoRun} disabled={!autoRun && Boolean(autoStartBlockedBy())} title={autoRun ? "자동 진행을 멈추고 직접 고른다" : (autoStartBlockedBy() ?? "라운드마다 지금 손패에서 성공률이 가장 높은 카드를 대신 고른다(같으면 실패했을 때 잃는 게 작은 쪽). 기력 0이면 먼저 「숨 고르기」를 한 번 쓴다(접근 압박이 늘 수 있다). 그 뒤에도 고를 카드가 없으면 숨 고르기 전에 멈춘다. 다른 카드가 없으면 이미 읽은 관찰 카드를 다시 고른다. 실패 시 치명 5% 이상인 카드나 물자를 쓰는 카드만 남으면 멈추고 직접 고르게 한다. 30라운드에서도 멈춘다.")} onClick={toggleAutoRun}>{autoRun ? "자동 진행 멈추기" : "이 교전 자동 진행"}</button>
+              <button type="button" className="encounter-detail-toggle encounter-auto-toggle" data-part1-auto-run={autoRun ? "on" : "off"} aria-pressed={autoRun} disabled={!autoRun && Boolean(autoStartBlockedBy())} title={autoRun ? "자동 진행을 멈추고 직접 고른다" : (autoStartBlockedBy() ?? "라운드마다 지금 손패에서 성공률이 가장 높은 카드를 대신 고른다(같으면 실패했을 때 잃는 게 작은 쪽). 기력 0이면 먼저 「숨 고르기」를 한 번 쓴다(접근 압박이 늘 수 있다). 그 뒤에도 고를 카드가 없으면 숨 고르기 전에 멈춘다. 다른 카드가 없으면 이미 읽은 관찰 카드를 다시 고른다. 실패 시 치명 5% 이상인 카드는 뒤로 미루고, 그런 카드뿐이면 그중 성공률이 가장 높은 카드를 고른다(보스 카드는 대개 여기에 든다). 치명 20% 이상인 카드나 물자를 쓰는 카드만 남으면 멈추고 직접 고르게 한다. 30라운드에서도 멈춘다.")} onClick={toggleAutoRun}>{autoRun ? "자동 진행 멈추기" : "이 교전 자동 진행"}</button>
               <button type="button" className="encounter-detail-toggle" data-part1-encounter-detail={detailMode} aria-expanded={detailMode === "full"} onClick={() => setDetailMode((mode) => (mode === "full" ? "compact" : "full"))}>{detailMode === "full" ? "수치 접기" : "수치 펼치기"}</button>
             </span>
           </div>
