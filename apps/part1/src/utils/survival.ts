@@ -445,7 +445,7 @@ export function selectPart1Ending(
   // r221: when no ending's conditions were all met, say so once and name what the record lacked. The closest ending is chosen by the shared resolver (fewest unmet conditions, a person/relay/forgery
   // condition never unmet, ties by priority); the default ending is only taken when none is near.
   const closestNote = resolution.basis === "closest"
-    ? `어느 결말의 조건도 다 채우지 못해 가장 가까운 ${withDirectionParticle(`「${rule.title}」`)} 정해졌다. 못 채운 조건: ${unmetText}.`
+    ? `어느 결말의 조건도 다 채우지 못해 가장 가까운 ${withDirectionParticle(`「${rule.title}」`)} 정해졌다. 못 채운 조건: ${unmetText}.${resolution.unmetConditions.length >= 3 ? ` 조건 ${resolution.unmetConditions.length}개가 모두 비어 있어, 이 이름은 가장 덜 어긋난 결말이라는 뜻이다.` : ""}`
     : resolution.basis === "default"
       ? `어느 결말의 조건도 다 채우지 못했고 가까운 결말도 없어 기본 결말로 정해졌다. 못 채운 조건: ${unmetText}.`
       : null;

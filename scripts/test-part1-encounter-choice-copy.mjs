@@ -146,16 +146,18 @@ for (const chapterId of CHAPTERS) {
 
 assert.equal(combatChoiceCount, 54);
 assert.equal(EXACT_IDS.size, 19);
-assert.equal(sha(nonTargetCombatCopy), "0b2a4dc8faa50d845dee1b9d21dec3f8a2ec990f9fa9e513a78f99477b0c7950", "non-target combat copy changed");
+// r226 (USER-20261202-P1-R226-CHAPTER-TEXT-ENDINGS): measured re-pin after deliberate chapter-text edits (unrecorded copy only; 군락체 -> 유리정원 in one boss label, 지하층 -> 아래층 (the protected previews of ch03_basement_support and ch03_power_lower stay as authored), 소리/경로 부담 -> 소음/누적 부담 in labels and previews). Was 0b2a4dc8faa5.
+assert.equal(sha(nonTargetCombatCopy), "a6b0f3d6e22468323b769179ea6861bfc4284ad3f6eb5e5791cb94a0ccc29646", "non-target combat copy changed");
 if (process.argv.includes("--self-test-noncombat-preview-drift")) {
   const drifted = structuredClone(noncombatPreview);
   drifted[0][3] = `${String(drifted[0][3] ?? "")}x`;
-  assert.notEqual(sha(drifted), "a97cb24163804f600fdf29a621b9aa8c2cc26b4c3c1b91f2a17aec115449e0bf", "one-byte non-combat preview drift was accepted");
+  assert.notEqual(sha(drifted), "2d5b795e8f51790bd60a5f87225bc14dd02b030e058fbd96e8e319635ec962bc", "one-byte non-combat preview drift was accepted");
   console.log("[part1-encounter-choice-copy] PASS negative=noncombat-preview-drift");
   process.exit(0);
 }
 // r221 (USER-20261127-P1-R221-UNLOCK-BATTLE-ENDING): ch04_line_on/off, ch04_extract_run and ch05_ara_first previews re-worded (system voice / raid / lower-floor words), effects untouched; digest re-pinned from the measured value (was 43afbfd1...).
-assert.equal(sha(noncombatPreview), "a97cb24163804f600fdf29a621b9aa8c2cc26b4c3c1b91f2a17aec115449e0bf", "non-combat previews changed");
+// r226 (USER-20261202-P1-R226-CHAPTER-TEXT-ENDINGS): measured re-pin after deliberate chapter-text edits (copy outside the voice lock: 군락체 -> 유리정원, 지하층 -> 아래층 (the protected previews of ch03_basement_support and ch03_power_lower stay as authored), 소리/경로 부담 -> 소음/누적 부담 in labels and previews); effects, conditions and next events untouched. Was a97cb2416380.
+assert.equal(sha(noncombatPreview), "2d5b795e8f51790bd60a5f87225bc14dd02b030e058fbd96e8e319635ec962bc", "non-combat previews changed");
 // 2026-09-15 (APR-DGB-QUEST-018 lane 5, FULL-REVIEW-260915): narration/system/outcome copy re-authored per reviewer A/B findings; digest re-pinned from the measured value.
 // 2026-10-03 (spoken-text-v1 + display-text-v1): 401 read-aloud scene-line rewrites and 711 on-screen title/summary/body/carry/ending rewrites across CH01-CH05; re-pinned from the measured value.
 // 2026-10-12 (L3, user rule: no AI-sounding text): 71 block emphasis strings rewritten as concrete observations; re-pinned from the measured value.
@@ -163,7 +165,8 @@ assert.equal(sha(noncombatPreview), "a97cb24163804f600fdf29a621b9aa8c2cc26b4c3c1
 // 2026-11-10 r202: the CH01 briefing carry line now names the player (기록국 현장 회수대원 서지훈); re-pinned from the measured value.
 // 2026-11-15 r208 (P1 closeout A8/A11): CH02 sluice-bypass result and 5 AI-sounding carry/body lines outside the voice lock rewritten; re-pinned from the measured value.
 // 2026-11-27 r220 (USER-20261127-P1-R220-UNLOCK-TEXT-RUNNER): 긴장→누적 부담 in summaries and two outcome lines, one typo (방수포), CH03 boss summary, route-summary carry lines in CH04/CH05 entries; re-pinned from the measured value (previous 23e391f4…).
-assert.equal(sha(dialogue), "00d9b73e586d31d6bb30d7024a5a08b8e3c36a4f071302362c6bb24c2c06c8c1","approved dialogue changed outside the exact P0 text ledger");
+// r226 (USER-20261202-P1-R226-CHAPTER-TEXT-ENDINGS): measured re-pin after deliberate chapter-text edits (copy outside the voice lock: 군락체 -> 유리정원, 지하층 -> 아래층 (the protected previews of ch03_basement_support and ch03_power_lower stay as authored), 소리/경로 부담 -> 소음/누적 부담 in labels and previews); effects, conditions and next events untouched. Was 00d9b73e586d.
+assert.equal(sha(dialogue), "d30b6d29f10a5f7ff13f3e64a8941b7b848214d2ca10e71a6b80a6be520c4691","approved dialogue changed outside the exact P0 text ledger");
 assert.equal(approvedP0TextObserved.size, APPROVED_P0_TEXT.size, "approved P0 text block count changed");
 assert.equal(approvedMovementTextObserved.size, APPROVED_MOVEMENT_TEXT.size, "approved movement text count changed");
 assert.equal(approvedQuestResolutionObserved.size, APPROVED_QUEST_RESOLUTION_EFFECTS.size, "approved quest-resolution choice count changed");

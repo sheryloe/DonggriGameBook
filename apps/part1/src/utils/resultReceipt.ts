@@ -120,7 +120,7 @@ function bossCallback(input: ReceiptInput): string {
   }
   if (chapterId === "CH03") {
     if (flags.ch03_boss_route_people) return "유리정원에서 사람을 먼저 끌어낸 뒤 렌즈와 키 파편을 회수했습니다.";
-    if (flags.ch03_boss_route_lens) return "유리정원 군락체를 밀어내고 렌즈와 키 파편을 바로 회수했습니다.";
+    if (flags.ch03_boss_route_lens) return "유리정원을 밀어내고 렌즈와 키 파편을 바로 회수했습니다.";
   }
   if (chapterId === "CH04") {
     if (flags.ch04_boss_route_keep_line) return "피커의 분류 라인을 살려, 물류 우선으로 일을 매듭지었습니다.";

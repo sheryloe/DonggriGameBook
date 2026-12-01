@@ -1,33 +1,33 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-12-01T14:33:10.916Z",
+  "frozen_at_utc": "2026-12-01T20:44:58.282Z",
   "approval": "USER-20261127-P1-R221-UNLOCK-BATTLE-ENDING",
   "status": "decision-h8-frozen",
   "source_files": [
     {
       "relative": "private/content/data/chapters/ch01.json",
-      "bytes": 300340,
-      "sha256": "1159eeb857571d1e2bea6a6e914747887b00e8e84765721fddb269ebba4403d3"
+      "bytes": 300804,
+      "sha256": "de5768666344390358b65ccc453b982f5be477d4d82a310eb83c81977b4cbaa1"
     },
     {
       "relative": "private/content/data/chapters/ch02.json",
-      "bytes": 272144,
-      "sha256": "c553ee49a3c023ce69049b2a9c40f8526062842c67b30554be7ed6e4d85e0465"
+      "bytes": 272219,
+      "sha256": "b6b00b0baacd2386b62cea976383b826ee589bbb393da7cc971e1a11d7a0d7d0"
     },
     {
       "relative": "private/content/data/chapters/ch03.json",
-      "bytes": 258442,
-      "sha256": "731472ef91ad70ed2eaaa105763c6921735b4ee173a3d5e38f223c50392650ab"
+      "bytes": 261268,
+      "sha256": "055ada2b1005cf2b6c1e4260eab7e2f590e37ab945557fc1cfee41ab55d3dc57"
     },
     {
       "relative": "private/content/data/chapters/ch04.json",
-      "bytes": 250120,
-      "sha256": "cfbe406db07f2f42d4b6d45f39f3dae8ce2803b49aa076e599b3f09bc931a4b8"
+      "bytes": 252686,
+      "sha256": "b2409c528e0bc4e1d6c620279f74a11d12b39d79504e17261e35bb1ca59c9b25"
     },
     {
       "relative": "private/content/data/chapters/ch05.json",
-      "bytes": 284563,
-      "sha256": "bbb1e7c2a42f4b426becd6d580f6326d100f3924cadaa3d00f70bfed94a1bb53"
+      "bytes": 287218,
+      "sha256": "c1b702e8c12ad5d6ff6d5d987f6aa0c39a70e1921984e06523fa0b37274a0c60"
     },
     {
       "relative": "apps/part1/src/engine/eventRunner.ts",
@@ -56,8 +56,8 @@
     },
     {
       "relative": "apps/part1/src/utils/survival.ts",
-      "bytes": 26811,
-      "sha256": "03cedac65a931eb435597c33446c51ca2dc4c419f479ee237f4186318c2a6192"
+      "bytes": 26996,
+      "sha256": "ed0251ce0665bde6fe670c511eeebc208ded2bc37960376ce812e9f52655f5bf"
     },
     {
       "relative": "apps/part1/src/store/gameStore.ts",
@@ -65,7 +65,7 @@
       "sha256": "8745131626f2aa7b593b40d53dc87cf992b84a2732f555dd64dadc3a6e0d3baf"
     }
   ],
-  "source_fingerprint_sha256": "b3c6945d3ced6e434932b7d5dc4bc01da69cc62d0dcbc97dd33d1c4ba4d55a39",
+  "source_fingerprint_sha256": "d954abdc9dbfa4b935a108f5dedae42c931d19d4da14a99268f4ec9efe223f13",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -422,7 +422,7 @@
     "reason": "with the closest-ending fallback the counts move from [24, 64, 64, 128, 232] (152 default-ending paths) to the declared distribution; the default ending is reached by at most 40 of 512 paths and every ending holds at least 5 % and at most 40 %."
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v54 source refresh after the 2026-12-01 r224 lane (approval USER-20261201-P1-R224-APP-SCREENS-STABILITY): gameStore.ts adds interruptedFightProgress (the round state of a fight a reload cut short: pressure, cards used, read, rounds, tally; sanitised on load; saves without it reopen the fight from its first state as r220 did), setBattleProgress and restoreBattle; eventRunner.ts resumeInterruptedFight reopens the fight at that round (the starting choice is looked up again in the authored event, no effect is applied twice; a fight already lost is settled as lost). No ending condition, priority, id, default, choice or event count, effect value, probability, reward or random-number order changed. Endings stay [24,64,64,128,232].",
-  "supersedes_authority_sha256": "d6e4cf7d9cfd939fcc758d0e12fb49ce2ad93ec15b72cbaf1a1123c8276800af",
-  "authority_sha256": "eda84a1d6866c1fe44691943a4ebfdea97f470653ca9bdd6d6b4019e8b270192"
+  "refresh_reason": "P1 v57 source refresh after the 2026-12-02 r226 lane (approval USER-20261202-P1-R226-CHAPTER-TEXT-ENDINGS): chapter JSON text only (third pass after the protected authored previews and the CH05 contingency choice text were restored; unrecorded outcome summary/body lines, choice labels and previews, ch01 node descriptions, entry route_summary carry-over variants for chapters 3-5 keyed on existing flags); survival.ts adds one sentence to the closest-ending note when three conditions are unmet. No ending condition, priority, id, default, choice or event count, effect value, probability, reward or random-number order changed. Endings stay [24,64,64,128,232].",
+  "supersedes_authority_sha256": "c596248a8045d246c1f115b1f82d15e74e9601436c0ec13268b98ea9f7069693",
+  "authority_sha256": "a007de6f755cc8fe941cc0e8f51adfb1482653181b5ef041b67bc721d8d4ad22"
 }

@@ -10,42 +10,42 @@
       {
         "chapter_id": "CH01",
         "relative": "private/content/data/chapters/ch01.json",
-        "bytes": 300340,
-        "sha256": "1159eeb857571d1e2bea6a6e914747887b00e8e84765721fddb269ebba4403d3"
+        "bytes": 300804,
+        "sha256": "de5768666344390358b65ccc453b982f5be477d4d82a310eb83c81977b4cbaa1"
       },
       {
         "chapter_id": "CH02",
         "relative": "private/content/data/chapters/ch02.json",
-        "bytes": 272144,
-        "sha256": "c553ee49a3c023ce69049b2a9c40f8526062842c67b30554be7ed6e4d85e0465"
+        "bytes": 272219,
+        "sha256": "b6b00b0baacd2386b62cea976383b826ee589bbb393da7cc971e1a11d7a0d7d0"
       },
       {
         "chapter_id": "CH03",
         "relative": "private/content/data/chapters/ch03.json",
-        "bytes": 258442,
-        "sha256": "731472ef91ad70ed2eaaa105763c6921735b4ee173a3d5e38f223c50392650ab"
+        "bytes": 261268,
+        "sha256": "055ada2b1005cf2b6c1e4260eab7e2f590e37ab945557fc1cfee41ab55d3dc57"
       },
       {
         "chapter_id": "CH04",
         "relative": "private/content/data/chapters/ch04.json",
-        "bytes": 250120,
-        "sha256": "cfbe406db07f2f42d4b6d45f39f3dae8ce2803b49aa076e599b3f09bc931a4b8"
+        "bytes": 252686,
+        "sha256": "b2409c528e0bc4e1d6c620279f74a11d12b39d79504e17261e35bb1ca59c9b25"
       },
       {
         "chapter_id": "CH05",
         "relative": "private/content/data/chapters/ch05.json",
-        "bytes": 284563,
-        "sha256": "bbb1e7c2a42f4b426becd6d580f6326d100f3924cadaa3d00f70bfed94a1bb53"
+        "bytes": 287218,
+        "sha256": "c1b702e8c12ad5d6ff6d5d987f6aa0c39a70e1921984e06523fa0b37274a0c60"
       }
     ],
-    "current_semantic_projection_sha256": "58490936c48f265a0156675464ba302553e06253b1861874bfaa426012e7aa6b",
+    "current_semantic_projection_sha256": "c789eedb929ee192ef5524f007a5c2a0339a443e50977e1a05f47c85ba490180",
     "current_choice_resource_projection_sha256": "0ebd9486251e3ffea75523582f6d95a710a6da677d502f7bd7dba1ea69795f03",
     "p2_p4_runtime_fingerprint_sha256": "0a92f6c6572f5c7cda9f306a514ea105bb911708fc215ff7efe1fc201e293061"
   },
   "method": {
     "denominator": 339,
     "excluded_outcome_choices": 304,
-    "excluded_outcome_digest_sha256": "69a1da07905f21dfde6f6f97c00daf1d636a92051e058289735081761e4aa50d",
+    "excluded_outcome_digest_sha256": "2e78560d59cf997bdd56a5537881e470cb890ea858cf65635c891b3cf58a8587",
     "primary_contract": "exactly one of information|social|stealth|resource|force",
     "secondary_contract": "zero to three evidence-backed approaches",
     "decision_event_denominator": 148,
@@ -6530,7 +6530,7 @@
       "node_id": "JS-02",
       "choice_id": "ch03_basement_support",
       "evidence": {
-        "label": "지하층 배분안을 공개 지지한다",
+        "label": "아래층 배분안을 공개 지지한다",
         "preview": "안보경 신뢰 2와 지하층 평판 2를 얻고 지하층 지지 입장을 기록한다.",
         "conditions": [],
         "effects": [
@@ -7230,7 +7230,7 @@
       "node_id": "JS-08",
       "choice_id": "ch03_boss_clear",
       "evidence": {
-        "label": "군락체를 밀어내고 중계 렌즈를 회수한다",
+        "label": "유리정원을 밀어내고 중계 렌즈를 회수한다",
         "preview": "온실 출구를 열고 중계 렌즈 1개와 데이터 키 조각 1개를 지킨다.",
         "conditions": [],
         "effects": [

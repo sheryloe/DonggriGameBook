@@ -17,7 +17,7 @@
     "qa:part1:choice-resource-repeat-safety",
     "qa:part1:c04-choice-truth-authority"
   ],
-  "source_semantic_projection_sha256": "58490936c48f265a0156675464ba302553e06253b1861874bfaa426012e7aa6b",
+  "source_semantic_projection_sha256": "c789eedb929ee192ef5524f007a5c2a0339a443e50977e1a05f47c85ba490180",
   "p2_p4_runtime_fingerprint_sha256": "0a92f6c6572f5c7cda9f306a514ea105bb911708fc215ff7efe1fc201e293061",
   "review_status_counts": {
     "candidate027-current-add": 8,
@@ -774,7 +774,7 @@
     {
       "row_key": "CH03::EV_CH03_BASEMENT_MEET::ch03_basement_support",
       "review_status": "historical-evidence-unchanged",
-      "evidence_sha256": "8b4e0f5690faf9f90b4c3497acbf4b7fff87b3f4e75a60d87efe9f67d69b1ef2"
+      "evidence_sha256": "3d61e5ccedc36c9955254576bc54137824f6cc6b16f5a110f2e50da8627f8976"
     },
     {
       "row_key": "CH03::EV_CH03_BASEMENT_MEET::ch03_basement_neutral",
@@ -859,7 +859,7 @@
     {
       "row_key": "CH03::EV_CH03_BOSS_GARDEN::ch03_boss_clear",
       "review_status": "historical-evidence-unchanged",
-      "evidence_sha256": "10bbce2844f8f033c75ef3441b9f44882868185cf2bc1e6e49ba19bc4307cd4e"
+      "evidence_sha256": "9bd5669ee33411076fd85188e064b7c218ad0da2f24ee059ce05ad8ae0993267"
     },
     {
       "row_key": "CH03::EV_CH03_BOSS_GARDEN::ch03_boss_garden_people",
@@ -1722,5 +1722,5 @@
       "evidence_sha256": "a489d2f8b9aa0b70fba380c546b0906a09b68f401aced619dd01fc6ce547baff"
     }
   ],
-  "rows_projection_sha256": "ab6d3a31969e5dc2e17a010157adba9e27b0ef4d9c30fd981b80244b9de6b1e2"
+  "rows_projection_sha256": "9cba1ec32b656de46f518f2ef9526daef6b4fdfd2d9e133e66057bf9a2063f96"
 }
