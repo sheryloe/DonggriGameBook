@@ -92,8 +92,8 @@ export function tiredChancePenalty(pattern: EncounterPattern, stamina: number | 
  */
 /** r221: the odds fall with the pressure by pressurePercent / this (650 before r221: -15 points at the start of every fight, -12 now). */
 export const PRESSURE_CHANCE_DIVISOR = 850;
-/** r221: every card's odds start this much higher (8 points). With the shorter fights it keeps a run in the high-noise chapters from stalling on cards below 30%. */
-export const ENCOUNTER_BASE_BONUS = 0.1;
+/** r221: every card's odds start this much higher (8 points). r223 raised it to 10; r225 gives 6 of them back because the card that answers the threat's move now gets THREAT_MOVE_CHANCE_BONUS (the hand's mean odds stay close, the spread between cards grows). */
+export const ENCOUNTER_BASE_BONUS = 0.06;
 export const REPEAT_CHANCE_STEP = 0.08;
 export const REPEAT_CHANCE_CAP = 0.16;
 export const REPEAT_RELIEF_STEP = 0.25;
@@ -130,6 +130,55 @@ export function repeatReliefFactor(pattern: EncounterPattern, uses: number): num
   if (uses <= 0) return BASE_OBSERVATION_PATTERN_SET.has(pattern.id) ? READ_FIRST_RELIEF : 1;
   if (pattern.observedAfterUse) return READ_REPEAT_RELIEF;
   return Math.max(REPEAT_RELIEF_FLOOR, 1 - REPEAT_RELIEF_STEP * uses);
+}
+
+/**
+ * r225 (USER-20261202-P1-R225-BATTLE-CHOICE, rubric 16/17/20): a reason to pick a different card every round. The threat makes one move per card the player has pressed
+ * (rush / search / lure, in that order from a start that depends on the fight) and the move is announced before the card is chosen, together with the next one.
+ * Cards that answer the move get THREAT_MOVE_CHANCE_BONUS more odds. Nothing is rolled: the move comes from the fight's own name and the number of cards already pressed
+ * (usedPatterns, which the save carries), so the odds, the card face, the auto run and a reload all see the same move.
+ */
+export type ThreatMove = "rush" | "search" | "lure";
+export const THREAT_MOVE_CHANCE_BONUS = 0.18;
+export const THREAT_MOVE_ORDER: readonly ThreatMove[] = ["rush", "search", "lure"];
+export const THREAT_MOVES: Readonly<Record<ThreatMove, { label: string; answers: string; tags: readonly PatternTag[] }>> = {
+  rush: { label: "돌진", answers: "막거나 물러나는 카드", tags: ["barrier", "armor", "weapon", "retreat"] },
+  search: { label: "수색", answers: "숨거나 읽는 카드", tags: ["stealth", "observe"] },
+  lure: { label: "유인", answers: "미끼·빛·물소리 카드", tags: ["utility", "decoy", "light", "water"] },
+};
+export function encounterCardsPressed(usedPatterns: Readonly<Record<string, number>> | undefined): number {
+  return Object.values(usedPatterns ?? {}).reduce((sum, count) => sum + Math.max(0, Math.floor(Number(count) || 0)), 0);
+}
+/** The threat's move for the card about to be pressed (ahead = 1: the move after it). */
+export function threatMoveFor(context: { chapterId: string | null; enemyGroupId?: string; usedPatterns?: Readonly<Record<string, number>> }, ahead = 0): ThreatMove {
+  const seed = [...`${context.chapterId ?? ""}:${context.enemyGroupId ?? ""}`].reduce((sum, character) => sum + (character.codePointAt(0) ?? 0), 0);
+  return THREAT_MOVE_ORDER[(seed + encounterCardsPressed(context.usedPatterns) + ahead) % THREAT_MOVE_ORDER.length];
+}
+export function threatMoveAnswered(pattern: EncounterPattern, move: ThreatMove): boolean {
+  return pattern.tags.some((tag) => THREAT_MOVES[move].tags.includes(tag));
+}
+/** The one line above the hand: this move and the one after the next card (kept short: it sits on the first screen). */
+export function threatMoveLine(context: { chapterId: string | null; enemyGroupId?: string; usedPatterns?: Readonly<Record<string, number>> }): string {
+  return `위협 움직임: ${THREAT_MOVES[threatMoveFor(context)].label} → 다음 ${THREAT_MOVES[threatMoveFor(context, 1)].label}`;
+}
+/** What the line's hover title and the screen reader say: which cards answer this move and what that is worth. */
+export function threatMoveExplain(context: { chapterId: string | null; enemyGroupId?: string; usedPatterns?: Readonly<Record<string, number>> }): string {
+  const now = THREAT_MOVES[threatMoveFor(context)];
+  return `위협의 움직임은 카드를 한 장 낼 때마다 돌진 → 수색 → 유인 순으로 돈다. 지금은 ${now.label}: ${now.answers}의 성공률이 +${Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p. 손패 카드에 그 움직임 이름이 붙어 있다.`;
+}
+/** The chip on a card that answers this round's move (null when it does not). */
+export function threatMoveCardNote(pattern: EncounterPattern, context: { chapterId: string | null; enemyGroupId?: string; usedPatterns?: Readonly<Record<string, number>> }): string | null {
+  const move = threatMoveFor(context);
+  return threatMoveAnswered(pattern, move) ? `${THREAT_MOVES[move].label}에 맞는 카드 · 성공률 +${Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p` : null;
+}
+
+/**
+ * r225 (rubric 17): an ordinary fight is not closed by its first card. Before any card has been pressed the threat has not been read, so the first card moves the distance by
+ * FIRST_CARD_RELIEF_CAP at most (the ordinary start is 26-30). The card faces, the preview and the applied result all use this function, and a card only shows 「성공하면 이탈」 once the cap leaves it a distance to close.
+ */
+export const FIRST_CARD_RELIEF_CAP = 22;
+export function firstCardReliefCap(context: { isBoss?: boolean; usedPatterns?: Readonly<Record<string, number>> }): number {
+  return !context.isBoss && encounterCardsPressed(context.usedPatterns) === 0 ? FIRST_CARD_RELIEF_CAP : Number.POSITIVE_INFINITY;
 }
 
 /** WI-187 (C-20): stamina 0 is a real cost — worse odds and heavier exposure — while listen_direction stays the zero-cost fallback. */
@@ -395,6 +444,7 @@ export function resolvePatternChance(pattern: EncounterPattern, input: { observe
   if (isExhausted(input.stamina)) chance -= EXHAUSTION_CHANCE_PENALTY;
   chance -= Math.min(REPEAT_CHANCE_CAP, patternRepeatUses(pattern, input) * REPEAT_CHANCE_STEP);
   chance -= tiredChancePenalty(pattern, input.stamina);
+  if (threatMoveAnswered(pattern, threatMoveFor(input))) chance += THREAT_MOVE_CHANCE_BONUS;
   const secondProfile = encounterBossProfile(input);
   if (secondProfile && inBossSecondPhase(input)) {
     if (pattern.bossProfile === secondProfile) chance -= SECOND_PHASE_WEAKNESS_CHANCE_PENALTY;
@@ -455,6 +505,10 @@ function pressureReliefForOutcome(pattern: EncounterPattern, outcome: PatternOut
   if (outcome === "success") return repeatFactor === 1 ? rangedValue(pattern.relief, reliefRoll) : Math.max(4, Math.floor(rangedValue(pattern.relief, reliefRoll) * repeatFactor));
   if (outcome === "partial") return repeatFactor === 1 ? Math.max(6, Math.floor(rangedValue(pattern.relief, reliefRoll) * 0.48)) : Math.max(repeatFactor < 1 ? 3 : 6, Math.floor(rangedValue(pattern.relief, reliefRoll) * 0.48 * repeatFactor));
   return -(FAILURE_PRESSURE_RISE_BASE + Math.floor(pattern.relief[0] * FAILURE_PRESSURE_RISE_SCALE));
+}
+
+function cappedFirstCardRelief(relief: number, context: { isBoss?: boolean; usedPatterns?: Readonly<Record<string, number>> }): number {
+  return relief > 0 ? Math.min(relief, firstCardReliefCap(context)) : relief;
 }
 
 function scaledExposure(pattern: EncounterPattern, outcome: PatternOutcome): EncounterPattern["failExposure"] | null {
@@ -571,7 +625,7 @@ export function resolveEncounterPattern(
     patternId: pattern.id,
     outcome,
     chance,
-    pressureRelief: pressureReliefForOutcome(pattern, outcome, rolls.relief, repeatReliefFactor(pattern, patternRepeatUses(pattern, context)) * (encounterBossProfile(context) && inBossSecondPhase(context) && pattern.bossProfile === encounterBossProfile(context) ? SECOND_PHASE_WEAKNESS_RELIEF : 1)),
+    pressureRelief: cappedFirstCardRelief(pressureReliefForOutcome(pattern, outcome, rolls.relief, repeatReliefFactor(pattern, patternRepeatUses(pattern, context)) * (encounterBossProfile(context) && inBossSecondPhase(context) && pattern.bossProfile === encounterBossProfile(context) ? SECOND_PHASE_WEAKNESS_RELIEF : 1)), context),
     baseStaminaCost: pattern.staminaCost,
     exposure: adjusted.exposure,
     exposureStatDeltas,
@@ -619,9 +673,10 @@ export function previewEncounterPattern(pattern: EncounterPattern, context: Enco
  * stay long. Human threats use the ordinary formula. The internal value may rise above the start (failure) up to
  * PRESSURE_OVERFLOW_RATIO × start; the meter shows at most 100%.
  */
+// r225 (USER-20261202-P1-R225-BATTLE-CHOICE, rubric 16/17/18/20): the ordinary start stays {22,26,30}; the first card of an ordinary fight can no longer close it (FIRST_CARD_RELIEF_CAP), the threat's move gives each round its own best card (THREAT_MOVE_CHANCE_BONUS), and the boss start goes up to {108,112,128} because the move's odds shorten boss fights (a first build with {100,104,120} measured a boss mean of 3.83 presses over 12 real fights): simulator FIRST hand run, ordinary one-press 33.8% -> 0%, ordinary mean 2.02 -> 2.33 presses, boss mean 4.03 -> 4.31, total 40.2 -> 44.8, fatal 2.79% -> 2.50% per fight (F:/temp/r225/sim_final2.txt).
 // r223 (USER-20261128-P1-R223-AUTO-BOSS-READING, rubric 18): hand runs took 37-47 presses. Ordinary start {24,28,38} -> {22,26,30}, boss start {100,104,120} -> {92,96,104}, base odds +8 -> +10 points, a failed card adds 7 instead of 10 pressure: simulator hand run (FIRST) 44.7 -> 40.3 presses, ordinary one-press 26% -> 34%, boss mean 4.47 -> 4.03, last boss 5.14 -> 4.54 (F:/temp/r223/sim_w1.txt).
 export const ORDINARY_PRESSURE = { base: 22, min: 26, max: 30 } as const;
-export const BOSS_PRESSURE = { base: 92, min: 96, max: 104 } as const;
+export const BOSS_PRESSURE = { base: 108, min: 112, max: 128 } as const;
 export const PRESSURE_OVERFLOW_RATIO = 1.0; // 2026-10-12: 1.25 let unlucky boss fights run past 20 turns; failures may undo progress but not exceed the start.
 
 export function initialEncounterPressure(noiseResponse: number, isBoss: boolean): number {
