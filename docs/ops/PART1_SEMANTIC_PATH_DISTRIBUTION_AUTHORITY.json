@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-11-27T17:17:14.793Z",
+  "frozen_at_utc": "2026-12-01T14:33:10.916Z",
   "approval": "USER-20261127-P1-R221-UNLOCK-BATTLE-ENDING",
   "status": "decision-h8-frozen",
   "source_files": [
@@ -31,8 +31,8 @@
     },
     {
       "relative": "apps/part1/src/engine/eventRunner.ts",
-      "bytes": 44071,
-      "sha256": "fc80c192ef93e42a82f667bb0e819a47cb499ffe237c10f2659a2f533ef2656f"
+      "bytes": 45853,
+      "sha256": "15d2d7b3226b0e733166a54ca32713a04c9f246ef4a3f1f03f5b849a1b343d62"
     },
     {
       "relative": "apps/part1/src/engine/conditions.ts",
@@ -61,11 +61,11 @@
     },
     {
       "relative": "apps/part1/src/store/gameStore.ts",
-      "bytes": 47634,
-      "sha256": "d22859a2314b22373a031afb297816fb53ee90ac8c94a2fc180bd27d4fdf4886"
+      "bytes": 53479,
+      "sha256": "8745131626f2aa7b593b40d53dc87cf992b84a2732f555dd64dadc3a6e0d3baf"
     }
   ],
-  "source_fingerprint_sha256": "a05eb695a719814e51a55eec32a9abd04aa1036eba7efbbaf841522791f7bbd8",
+  "source_fingerprint_sha256": "b3c6945d3ced6e434932b7d5dc4bc01da69cc62d0dcbc97dd33d1c4ba4d55a39",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -422,7 +422,7 @@
     "reason": "with the closest-ending fallback the counts move from [24, 64, 64, 128, 232] (152 default-ending paths) to the declared distribution; the default ending is reached by at most 40 of 512 paths and every ending holds at least 5 % and at most 40 %."
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "r222 source refresh (USER-20261128-P1-R222-EVAL-GAPS): survival.ts reads the closest-ending text variants (a mirror ending reached without the truth, a controlled passage or smuggler tide reached with it) and the verdict carries its unmet conditions; no ending condition, priority, range, count or distribution changed (512 paths: 92/64/84/160/112, default 32).",
-  "supersedes_authority_sha256": "c326661aa39e548cba9bdda621d974c532954c8061a78af3bb03b3d915847de4",
-  "authority_sha256": "d6e4cf7d9cfd939fcc758d0e12fb49ce2ad93ec15b72cbaf1a1123c8276800af"
+  "refresh_reason": "P1 v54 source refresh after the 2026-12-01 r224 lane (approval USER-20261201-P1-R224-APP-SCREENS-STABILITY): gameStore.ts adds interruptedFightProgress (the round state of a fight a reload cut short: pressure, cards used, read, rounds, tally; sanitised on load; saves without it reopen the fight from its first state as r220 did), setBattleProgress and restoreBattle; eventRunner.ts resumeInterruptedFight reopens the fight at that round (the starting choice is looked up again in the authored event, no effect is applied twice; a fight already lost is settled as lost). No ending condition, priority, id, default, choice or event count, effect value, probability, reward or random-number order changed. Endings stay [24,64,64,128,232].",
+  "supersedes_authority_sha256": "d6e4cf7d9cfd939fcc758d0e12fb49ce2ad93ec15b72cbaf1a1123c8276800af",
+  "authority_sha256": "eda84a1d6866c1fe44691943a4ebfdea97f470653ca9bdd6d6b4019e8b270192"
 }

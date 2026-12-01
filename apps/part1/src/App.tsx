@@ -260,7 +260,7 @@ const RESUME_SCREEN_LABELS: Record<string, string> = { PROLOGUE: "프롤로그",
 
 // r216 (gap #25): the settings panel's 「만든 것 · 버전」. The release number is the one hand-kept value here; the content and media ids come from the build's own runtimeClosure.json,
 // and the credit sentences are read from the same public/media-rights.json the footer notice and /service-info.html are built from (nothing is retyped, so it cannot drift from it).
-const PART1_RELEASE_LABEL = "r223";
+const PART1_RELEASE_LABEL = "r224";
 interface MediaRightsFile { declarations?: { art?: string; tts?: string; bgm_sfx?: string }; counts?: Record<string, number>; release_boundary?: string }
 function shortClosureId(value: string): string {
   const parts = String(value ?? "").split("-");
@@ -668,11 +668,21 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
       }
     };
     const cancelOnPageHide = () => contentLoader.cancelPending("pagehide");
+    // r224 (rubric 39): when the connection comes back, an image or sound notice that says 「오프라인」 asks the loader for what failed once more and goes away (it used to stay on screen until the player pressed 「다시 받기」 or 「닫기」 on a page that was online again).
+    const retryMediaWhenOnline = () => {
+      for (const kind of ["image", "audio"] as const) {
+        void contentLoader.retryLastFailure(kind).catch(() => undefined).then(() => {
+          setResourceNotices((current) => (current[kind]?.status === "offline" ? { ...current, [kind]: undefined } : current));
+        });
+      }
+    };
     window.addEventListener("part1-resource-state", handleResourceState);
     window.addEventListener("pagehide", cancelOnPageHide);
+    window.addEventListener("online", retryMediaWhenOnline);
     return () => {
       window.removeEventListener("part1-resource-state", handleResourceState);
       window.removeEventListener("pagehide", cancelOnPageHide);
+      window.removeEventListener("online", retryMediaWhenOnline);
     };
   }, []);
 

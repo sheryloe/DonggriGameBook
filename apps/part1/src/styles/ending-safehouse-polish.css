@@ -321,3 +321,10 @@
 .result-screen--ending [data-result-audit-fold="merged"] .result-audit-part { margin: 14px 0 0 !important; padding: 0 !important; }
 .result-screen--ending [data-result-audit-fold="merged"] .result-audit-part + .result-audit-part { padding-top: 12px !important; border-top: 1px solid var(--line-soft); }
 .result-audit-part__title { margin: 0; color: var(--gold-color); font-family: inherit; font-size: 0.9rem; font-weight: 700; line-height: 1.4; letter-spacing: 0; text-transform: none; }
+
+/* r224 (rubric 29): on a phone the block before 「다른 선택으로 새 게임」 gives back about 24px (air around the coda panel and inside the next-step panel; no text, size or order changes), so the button stays inside two screens at 360 with the coda fold open. */
+@media (max-width: 480px) {
+  .result-screen--ending [data-testid="part1-ending-coda"] { margin-bottom: 12px !important; }
+  .result-screen--ending .ending-next { gap: 6px; padding: 12px 14px; }
+  .result-screen--ending .ending-next p { line-height: 1.45; }
+}

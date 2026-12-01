@@ -539,6 +539,8 @@ export interface GameState {
   contentRevision: string | null;
   /** r220: the fight a reload cut short (set while the BATTLE screen is up, kept through the reload until the resume gate reopens it). */
   interruptedFightEventId: string | null;
+  /** r224: the round state of that fight (pressure, cards used, read, rounds); null for saves from before it, which reopen the fight from its first state as r220 did. */
+  interruptedFightProgress: BattleResumeSnapshot | null;
   
   // Chapter Specific
   visitedNodes: string[];
@@ -620,4 +622,32 @@ export interface BattleState {
   pendingChoiceId?: string;
   pendingChoiceEffects?: Effect[];
   pendingNextEventId?: string | null;
+  /** r224: what the fight has used so far (cards pressed and how often, whether a read landed, the breath, rounds, the tally and the stats it began with); the screen writes it after every card and the save carries it. */
+  progress?: BattleProgress;
+}
+
+/** r224 (USER-20261201-P1-R224-APP-SCREENS-STABILITY, rubric 43): the part of a fight that the screen holds in its own state and that a reload used to lose. */
+export interface BattleProgress {
+  used: Record<string, number>;
+  read: boolean;
+  recovery: boolean;
+  rounds: number;
+  tally: { success: number; partial: number; failure: number };
+  start: { injury: number; infection: number; noise: number; stamina: number } | null;
+  /** The fatal roll landed and the settlement is on screen: a reload settles the fight as lost instead of playing it again. */
+  lost?: boolean;
+}
+
+/** r224: the fight as a save carries it. The choice that started it is named by id only (its effects and next event come from the authored event when the fight is reopened). */
+export interface BattleResumeSnapshot {
+  sourceEventId: string;
+  enemyGroupId: string;
+  primaryEnemyId?: string;
+  turn: number;
+  threatPressure: number;
+  maxThreatPressure: number;
+  encounterKind: BattleState["encounterKind"];
+  pendingChoiceId?: string;
+  log: string[];
+  progress: BattleProgress;
 }

@@ -12,7 +12,7 @@ function markAutoRunTipSeen(): void {
 import { useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
-import { chapterLabel, withObjectParticle } from "../utils/koreanLabels";
+import { chapterLabel, withObjectParticle, withTopicParticle } from "../utils/koreanLabels";
 import { getPlayerSettings } from "../utils/playerSettings";
 import { playBattleAction, playBossReveal, playCombatJudgement, playFrameCue, playPressureRise, playSignalBurst, playResultReveal } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
@@ -364,11 +364,13 @@ const BattleEncounter: React.FC = () => {
   const { battleState, stats, inventory, equippedItems, currentChapterId, currentNodeId, currentEventId, updateStat, addBattleLog, updateThreatPressure, removeInventoryItem, consumeEncounterResource } = useGameStore();
   const [isProcessing, setIsProcessing] = useState(false);
   const battleNote = useFirstVisitsNote("donggri-part1-battle-note-v1", 1);
-  const [recoveryUsed, setRecoveryUsed] = useState(false);
-  const [readLanded, setIsObserved] = useState(false);
+  // r224 (rubric 43): a fight reopened after a reload carries its round state in the battle record (`progress`): cards used and how often, the read, the breath, rounds, the tally and the stats it began with.
+  const resumed = battleState?.progress;
+  const [recoveryUsed, setRecoveryUsed] = useState(() => resumed?.recovery === true);
+  const [readLanded, setIsObserved] = useState(() => resumed?.read === true);
   // r221: how often each card has been resolved in this encounter (the odds and the distance of a repeated card are lower; used cards sit last on the hand).
-  const [usedPatterns, setUsedPatterns] = useState<Record<string, number>>({});
-  const usedPatternsRef = useRef<Record<string, number>>({});
+  const [usedPatterns, setUsedPatterns] = useState<Record<string, number>>(() => ({ ...(resumed?.used ?? {}) }));
+  const usedPatternsRef = useRef<Record<string, number>>({ ...(resumed?.used ?? {}) });
   // r221: a read card that landed, or three cards played: the threat counts as read (weak point open, read bonus on every card).
   const isObserved = readLanded || encounterReadByRounds(usedPatterns);
   const [patternRoll, setPatternRoll] = useState(0);
@@ -380,8 +382,9 @@ const BattleEncounter: React.FC = () => {
   const autoFastRef = useRef(false);
   const autoRoundsRef = useRef(0);
   const autoStepLockRef = useRef(false);
+  const autoSkipExplainedRef = useRef(false);
   const autoTimerRef = useRef<number | null>(null);
-  const roundsPlayedRef = useRef(0);
+  const roundsPlayedRef = useRef(resumed?.rounds ?? 0);
   const [lastOdds, setLastOdds] = useState<string | null>(null);
   const [stamp, setStamp] = useState<{ outcome: "success" | "partial" | "failure"; text: string; key: number } | null>(null);
   const [shake, setShake] = useState(false);
@@ -396,13 +399,13 @@ const BattleEncounter: React.FC = () => {
     return next;
   });
   // D5: a boss encounter opens on a card that names the rule before the first choice.
-  const [bossCardSeen, setBossCardSeen] = useState(false);
+  const [bossCardSeen, setBossCardSeen] = useState(() => (resumed?.rounds ?? 0) > 0);
   // D6: pressure history + stat deltas since the encounter began, shown on the settlement panel.
   const historyRef = useRef<number[]>([]);
-  const startStatsRef = useRef<{ injury: number; infection: number; noise: number; stamina: number } | null>(null);
+  const startStatsRef = useRef<{ injury: number; infection: number; noise: number; stamina: number } | null>(resumed?.start ?? null);
   const [settlement, setSettlement] = useState<{ success: boolean; history: number[]; rows: Array<{ label: string; value: number }>; tally: { success: number; partial: number; failure: number }; gain: string; autoTip?: boolean } | null>(null);
   // Gamer review 39: the settlement said what the encounter cost but not how it went — count each response's result.
-  const tallyRef = useRef({ success: 0, partial: 0, failure: 0 });
+  const tallyRef = useRef({ success: resumed?.tally.success ?? 0, partial: resumed?.tally.partial ?? 0, failure: resumed?.tally.failure ?? 0 });
   const settlementShownRef = useRef(false);
   const [popups, setPopups] = useState<SignalPopup[]>([]);
   const popupSequenceRef = useRef(0);
@@ -582,6 +585,12 @@ const BattleEncounter: React.FC = () => {
     // The approach pressure rose by 8 points or more since the last reading (a failed or partial answer): its own cue.
     if (last !== undefined && pressurePercent >= last + 8) playPressureRise(pressurePercent >= 75);
   }, [pressurePercent, injuryPercent, infectionPercent, noise, stamina]);
+  // r224 (rubric 43): after every card (and the read, the breath) the round state goes into the battle record, which the save carries; a reload then reopens the fight at this round (eventRunner.resumeInterruptedFight).
+  useEffect(() => {
+    if (!battleState?.active) return;
+    useGameStore.getState().setBattleProgress({ used: usedPatterns, read: readLanded, recovery: recoveryUsed, rounds: roundsPlayedRef.current, tally: { ...tallyRef.current }, start: startStatsRef.current });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [usedPatterns, readLanded, recoveryUsed, instanceId]);
   useEffect(() => {
     if (!isBoss || bossCardSeen) return;
     playBossReveal();
@@ -688,6 +697,8 @@ const BattleEncounter: React.FC = () => {
 
   const settlementAutoAdvance = getPlayerSettings().autoAdvance;
   const finishEncounter = (success: boolean, delay = 900) => {
+    // r224: a lost fight is recorded in the fight's progress at once, so a reload during the settlement settles it as lost (eventRunner.resumeInterruptedFight) instead of reopening a fight whose fatal roll already landed.
+    if (!success) { const current = useGameStore.getState().battleState?.progress; if (current) useGameStore.getState().setBattleProgress({ ...current, lost: true }); }
     // D6: settle the encounter on screen (pressure curve + what it cost) before the runner moves on.
     const now = useGameStore.getState().stats;
     const start = startStatsRef.current ?? { injury: injuryPercent, infection: infectionPercent, noise, stamina };
@@ -889,7 +900,7 @@ const BattleEncounter: React.FC = () => {
     ] as const;
     return parts.filter(([, list]) => list.length > 0).map(([kind, list]) => `${kind} ${names(list)}`).join(", ");
   };
-  const chooseAutoCard = (): { pattern: EncounterPattern; chance: number; skippedSupply: boolean; skippedFatal: boolean; reusedRead: boolean; riskyPick: boolean } | { breath: true } | { stop: string } => {
+  const chooseAutoCard = (): { pattern: EncounterPattern; chance: number; skippedSupply: boolean; skippedFatal: boolean; skippedFatalCard: { label: string; fatalPercent: number; weakness: boolean } | null; reusedRead: boolean; riskyPick: boolean } | { breath: true } | { stop: string } => {
     const rated = rateHand(resolutionContext, true);
     const open = rated.filter((entry) => entry.affordable);
     const { fresh, pool, limit } = autoPools(open);
@@ -905,7 +916,10 @@ const BattleEncounter: React.FC = () => {
     }
     pool.sort((left, right) => right.chance - left.chance || left.failureCost - right.failureCost || left.order - right.order);
     const best = pool[0];
+    // r224: the stronger card the run passes over, named with the fatal chance that put it behind (a boss-weakness card carries 6-14%, the run takes under 5% first).
+    const passedOver = open.filter((entry) => !entry.spends && entry.fatal >= limit && entry.chance > best.chance).sort((left, right) => right.chance - left.chance)[0];
     return {
+      skippedFatalCard: passedOver ? { label: passedOver.pattern.label, fatalPercent: Math.round(passedOver.fatal * 100), weakness: isBoss && bossWeaknessLabel(passedOver.pattern) !== null } : null,
       pattern: best.pattern,
       chance: best.chance,
       skippedSupply: open.some((entry) => entry.spends && entry.chance > best.chance),
@@ -931,9 +945,18 @@ const BattleEncounter: React.FC = () => {
     if (!isCurrentEncounter() || completionRef.current || threatPressure <= 0) { stopAutoRun(null); return; }
     if (isProcessing) { scheduleEncounterTimer(() => keyActionsRef.current?.auto(), 200); return; }
     const blocked = autoBlockedBy();
-    if (blocked) { stopAutoRun(`자동 진행 멈춤 · ${blocked} — 여기서부터 직접 고르세요`); return; }
+    if (blocked) {
+      stopAutoRun(`자동 진행 멈춤 · ${blocked} — 여기서부터 직접 고르세요`);
+      scheduleEncounterTimer(() => document.querySelector<HTMLElement>(".encounter-buttons .bp-card:not([disabled])")?.focus({ preventScroll: true }), 150);
+      return;
+    }
     const choice = chooseAutoCard();
-    if ("stop" in choice) { stopAutoRun(`자동 진행 멈춤 · ${choice.stop} — 직접 고르세요`); return; }
+    if ("stop" in choice) {
+      stopAutoRun(`자동 진행 멈춤 · ${choice.stop} — 직접 고르세요`);
+      // r224 (rubric 48): the run handed the screen back; the focus goes to the first open card so a keyboard or screen reader continues from the hand (the stop line above is a polite live region).
+      scheduleEncounterTimer(() => document.querySelector<HTMLElement>(".encounter-buttons .bp-card:not([disabled])")?.focus({ preventScroll: true }), 150);
+      return;
+    }
     if ("breath" in choice) {
       // 「숨 고르기」 re-draws nothing, so the next step is scheduled here (a 「건너뛰기」 clears this wait and takes it at once).
       autoRoundsRef.current += 1;
@@ -946,7 +969,15 @@ const BattleEncounter: React.FC = () => {
       return;
     }
     autoRoundsRef.current += 1;
-    setAutoNote([choice.riskyPick ? "남은 카드가 모두 실패하면 치명 5% 이상이라 그중 성공률이 가장 높은 카드를 고름" : null, choice.reusedRead ? "다른 카드가 없어 이미 읽은 관찰 카드를 다시 고름" : null, choice.skippedSupply ? "성공률이 더 높은 물자 카드는 건너뜀" : null, choice.skippedFatal ? "성공률이 더 높은 치명 위험 카드는 건너뜀" : null].filter(Boolean).join(" · ") || null);
+    // r224 (rubric 19): the first time a stronger card is passed over in a fight, the line names it and says why (「보스 약점」 cards fail with a fatal chance the run does not take while a card under 5% is left); later rounds keep the short form.
+    const explainSkip = choice.skippedFatal && choice.skippedFatalCard && !autoSkipExplainedRef.current;
+    if (explainSkip) autoSkipExplainedRef.current = true;
+    const skipLine = choice.skippedFatal
+      ? (explainSkip && choice.skippedFatalCard
+        ? `성공률이 더 높은 ${choice.skippedFatalCard.weakness ? "「보스 약점」 " : ""}카드 ${withTopicParticle(`「${choice.skippedFatalCard.label}」`)} 실패하면 치명 ${choice.skippedFatalCard.fatalPercent}%라 건너뜀 (자동은 치명 5% 미만 카드를 먼저 고름)`
+        : "성공률이 더 높은 치명 위험 카드는 건너뜀")
+      : null;
+    setAutoNote([choice.riskyPick ? "남은 카드가 모두 실패하면 치명 5% 이상이라 그중 성공률이 가장 높은 카드를 고름" : null, choice.reusedRead ? "다른 카드가 없어 이미 읽은 관찰 카드를 다시 고름" : null, choice.skippedSupply ? "성공률이 더 높은 물자 카드는 건너뜀" : null, skipLine].filter(Boolean).join(" · ") || null);
     autoStepLockRef.current = true;
     handlePattern(choice.pattern, true);
   };

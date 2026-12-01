@@ -711,7 +711,7 @@ const EventScreenBody: React.FC = () => {
     const unscaled = (titleLength * TYPING_MS_PER_LETTER_TITLE + textLines.reduce((sum, line) => sum + line.length * lineBase, 0)) * mult + textLines.length * TYPING_PARAGRAPH_GAP_MS;
     const scale = unscaled > TYPING_BUDGET_MS ? TYPING_BUDGET_MS / unscaled : 1;
     // Each hand-over (a paragraph finishing, React re-rendering, the next one starting) costs ~250 ms of its own.
-    return { scale, totalMs: Math.round(unscaled * scale) + (textLines.length + 1) * 250, lineBase };
+    return { scale, totalMs: Math.round(unscaled * scale) + (textLines.length + 1) * 250, lineBase, chars: textLines.reduce((sum, line) => sum + line.length, 0) };
   }, [bodyLines, coreSceneBlocks, event?.title, hasAuthoredSceneBlocks, outcomeSceneLead, outcomeSceneTitle]);
   // Gamer review 25: routine outcomes have nothing to type out beyond the title, so they are readable (and auto-advance) at once.
   const revealDone = isCompactOutcome || revealCompleted >= revealUnitCount;
@@ -959,6 +959,8 @@ const EventScreenBody: React.FC = () => {
   // r218: on a phone a long scene runs 500-900px before the first card, so the choices were never on the first screen. While the first choice card
   // (or the CH01 「선택지 열기」 button) is still below the screen, a fixed bar at the bottom says how many choices wait and scrolls to them.
   // It hides as soon as the card's top is on screen, and also while any button/summary of the page sits where the bar would be (nothing is ever covered).
+  // r224 (USER-20261201-P1-R224-APP-SCREENS-STABILITY, rubric 36/26): the fixed bar now stands only while the scene types (the cards are not drawn then). When the text is done the bar leaves the fixed place
+  // and becomes a line in the flow right under the last line of the scene (`event-inline-band`, above the cards), so it never lies over text again. A long scene also gets one line above its text (`event-long-note`).
   const choiceBandCount = !isOutcome ? event?.choices?.length ?? 0 : 0;
   const [choiceBandShown, setChoiceBandShown] = React.useState(false);
   // r219: when a control (a fold's summary, a button) sits where the bar goes, the bar rides up above it instead of disappearing (r218 ⑥: large-text 360
@@ -984,7 +986,8 @@ const EventScreenBody: React.FC = () => {
       if (target) {
         const viewport = window.innerHeight;
         // r223: held cards (display none while the text types) have no top to read; the bar is the way to them.
-        show = !revealDone || target.getBoundingClientRect().top >= viewport - 1;
+        // r224: once the text is done the in-flow line takes over, so the fixed bar is only for the typing time.
+        show = !revealDone;
         if (show) {
           const bandHeight = choiceBandRef.current?.offsetHeight || 60;
           const rects: DOMRect[] = [];
@@ -1006,6 +1009,13 @@ const EventScreenBody: React.FC = () => {
           }
         }
       }
+      // r224: the bar is also written directly, in the same task as the change that moved a control under it: React's own re-render comes a task later and a frame could be painted with the bar over the button.
+      const barElement = choiceBandRef.current;
+      if (barElement) {
+        barElement.dataset.eventChoiceBand = show ? "shown" : "hidden";
+        if (lift > 0) { barElement.dataset.eventChoiceBandLift = String(lift); barElement.style.setProperty("--event-choice-band-lift", `${lift}px`); }
+        else { delete barElement.dataset.eventChoiceBandLift; barElement.style.removeProperty("--event-choice-band-lift"); }
+      }
       setChoiceBandLift((current) => (current === lift ? current : lift));
       setChoiceBandShown((current) => (current === show ? current : show));
     };
@@ -1017,10 +1027,14 @@ const EventScreenBody: React.FC = () => {
     // The page keeps growing while lines type and fonts settle; a control that moves under the bar afterwards must hide it too.
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
     observer?.observe(document.body);
+    // r224: every letter that types, every fold that opens and every card that is drawn changes the page under the bar; the check runs in the mutation callback (before the next paint), not a frame later.
+    const articleElement = document.querySelector<HTMLElement>(".event-screen .event-copy");
+    const mutations = typeof MutationObserver !== "undefined" && articleElement ? new MutationObserver(() => { if (frame) { window.cancelAnimationFrame(frame); } update(); }) : null;
+    mutations?.observe(articleElement as HTMLElement, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["class", "style", "hidden", "open", "aria-expanded"] });
     // r223 (rubric 36): the body's size does not always change when a control moves (typing inside a page that is already taller than the screen, a fold opening), so neither the observer nor a scroll event ran
     // and the bar stayed over the 「이 선택이 남기는 것 펴기」 toggle (35-44px, measured in the completion runs). A light re-check twice a second keeps the placement current.
     const recheck = window.setInterval(schedule, 400);
-    return () => { observer?.disconnect(); window.cancelAnimationFrame(frame); window.clearTimeout(settle); window.clearInterval(recheck); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); };
+    return () => { observer?.disconnect(); mutations?.disconnect(); window.cancelAnimationFrame(frame); window.clearTimeout(settle); window.clearInterval(recheck); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); };
   }, [choiceBandCount, choiceBandTarget, choicesRevealed, event?.event_id, modalOpen, revealDone]);
   const goToChoices = React.useCallback(() => {
     // Same as 「건너뛰기」: finish the typewriter first (the card tops do not move: the lines keep their height), then bring the first card under the HUD.
@@ -1033,8 +1047,33 @@ const EventScreenBody: React.FC = () => {
       const hudBottom = hud && hudStyle && (hudStyle.position === "sticky" || hudStyle.position === "fixed") ? hud.getBoundingClientRect().bottom : 0;
       const top = target.getBoundingClientRect().top + window.scrollY - Math.max(0, hudBottom) - 10;
       window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      // r224 (rubric 48): the bar is a way to the cards; for a keyboard or a screen reader the focus goes there too (the scroll above is the one that moves the page).
+      const firstOpenCard = choiceListRef.current?.querySelector<HTMLElement>("button:not(:disabled)");
+      firstOpenCard?.focus({ preventScroll: true });
     }));
   }, [choiceBandTarget, skipReveal]);
+  const longSceneChars = Math.round(190 * Math.min(1, (typeof window === "undefined" ? 375 : window.innerWidth) / 375) * (getPlayerSettings().fontScale === "large" ? 0.8 : 1));
+  // The in-flow line is for the scenes whose first card lies below the first screen. When the text is done it is drawn once, measured before the paint (layout effect), and taken out again when the card
+  // would have been on the first screen without it (a short scene keeps the cards where they were; the line would only push them down by 54px).
+  const inlineBandRef = React.useRef<HTMLDivElement | null>(null);
+  const [inlineBandNeeded, setInlineBandNeeded] = React.useState(true);
+  React.useLayoutEffect(() => {
+    if (!revealDone || choiceBandCount === 0) { setInlineBandNeeded(true); return undefined; }
+    const measure = () => {
+      const card = choiceBandTarget();
+      const rect = card?.getBoundingClientRect();
+      if (!card || !rect || rect.width < 2 || rect.height < 2) return;
+      const band = inlineBandRef.current;
+      const bandSpace = band ? band.offsetHeight + (parseFloat(getComputedStyle(band).marginTop) || 0) : 0;
+      const need = rect.top + window.scrollY - bandSpace >= window.innerHeight - 1;
+      setInlineBandNeeded((current) => (current === need ? current : need));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [choiceBandCount, choiceBandTarget, event?.event_id, revealDone]);
+  const inlineBandShown = choiceBandCount > 0 && revealDone && inlineBandNeeded && !(isCh01VerticalSlice && !choicesRevealed);
+  const longSceneNote = choiceBandCount > 0 && !isCh01VerticalSlice && !isOutcome && typingPlan.chars >= longSceneChars;
 
   if (!event) {
     return (
@@ -1206,6 +1245,9 @@ const EventScreenBody: React.FC = () => {
             </section>
           ) : null}
 
+          {longSceneNote ? (
+            <p className="event-long-note" data-event-long-note="true">{singlePathChoice ? "본문 아래로 이어지는 길이 있다" : `본문 아래에 선택 ${choiceBandCount}개`}</p>
+          ) : null}
           {!isCh01VerticalSlice ? <div className="scene-stack scrollbar-hide novel-scene-stack">
             {isCompactOutcome ? (
               <OutcomeCopyReceipt summary={outcomeCopy.summary} bodyLines={outcomeCopy.bodyLines} />
@@ -1299,6 +1341,14 @@ const EventScreenBody: React.FC = () => {
                 {carryLine}
               </p>
             )
+          ) : null}
+          {inlineBandShown ? (
+            <div ref={inlineBandRef} className="event-inline-band" data-event-inline-band="true" data-event-inline-band-count={choiceBandCount} onClick={(clickEvent) => clickEvent.stopPropagation()}>
+              <button type="button" className="event-inline-band-go" onClick={goToChoices} aria-label={singlePathChoice ? "이어지는 길로 이동" : `선택 ${choiceBandCount}개, 아래 선택지로 이동`}>
+                <span className="eyebrow" aria-hidden="true">다음 행동</span>
+                <strong aria-hidden="true">{singlePathChoice ? "이어지는 길" : `선택 ${choiceBandCount}개`}<span> ↓</span></strong>
+              </button>
+            </div>
           ) : null}
         </article>
 

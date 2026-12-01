@@ -267,13 +267,30 @@ class EventRunner {
     const store = useGameStore.getState();
     const eventId = store.interruptedFightEventId;
     if (!eventId) return false;
-    useGameStore.setState({ interruptedFightEventId: null });
+    const snapshot = store.interruptedFightProgress;
+    useGameStore.setState({ interruptedFightEventId: null, interruptedFightProgress: null });
     if (store.currentScreenId !== "CHAPTER_MAP" || store.battleState?.active) return false;
     const chapter = contentLoader.getChapter(store.currentChapterId ?? "");
     const event = chapter?.events.find((entry) => entry.event_id === eventId);
     if (!chapter || !event || !this.isCombatEvent(event)) return false;
     if (store.completedEvents.includes(event.event_id) && !event.repeatable) return false;
     store.setEvent(event.event_id);
+    // r224 (rubric 43): a save that carries the round state (pressure, cards used, read, rounds) reopens the fight at that round. The choice that started it is looked up again in the authored event
+    // (nothing the save holds is applied as an effect). A save without it, or one that does not match the event, reopens the fight from its first state as r220 did.
+    const encounterId = event.combat?.encounter_table_id ?? "default_enemy";
+    const pendingChoice = snapshot?.pendingChoiceId ? event.choices?.find((choice) => choice.choice_id === snapshot.pendingChoiceId) : undefined;
+    if (snapshot && snapshot.sourceEventId === event.event_id && snapshot.enemyGroupId === encounterId && (!snapshot.pendingChoiceId || pendingChoice)) {
+      store.restoreBattle(snapshot, {
+        pendingChoiceId: pendingChoice?.choice_id,
+        pendingChoiceEffects: pendingChoice?.effects ?? [],
+        pendingNextEventId: pendingChoice ? pendingChoice.next_event_id ?? event.next_event_id ?? null : null,
+      });
+      store.appendSurvivalLog(`교전 재개: ${event.title} — 접근 압박 ${Math.ceil((snapshot.threatPressure / Math.max(1, snapshot.maxThreatPressure)) * 100)}%, ${snapshot.progress.rounds}라운드째에서 이어 간다. 쓴 카드와 되풀이 횟수가 그대로고, 사건에 들어설 때의 비용은 다시 붙지 않는다.`);
+      // A fight that was already lost when the page closed (the fatal roll had landed, the settlement was on screen) is settled as lost, not played again; one at 0 pressure is settled by the screen as won.
+      if (snapshot.progress.lost) { this.finishBattle(false); return true; }
+      store.setScreen("BATTLE");
+      return true;
+    }
     store.appendSurvivalLog(`교전 재개: ${event.title} — 멈춘 자리에서 교전을 처음 상태로 다시 연다. 사건에 들어설 때의 비용은 다시 붙지 않는다.`);
     if ((event.choices?.length ?? 0) > 0) {
       store.setScreen("EVENT");

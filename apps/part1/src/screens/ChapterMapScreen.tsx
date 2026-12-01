@@ -680,6 +680,14 @@ export const ChapterMapScreen: React.FC = () => {
   const routeAxes = [["진실 경로", "route.truth"], ["통제 경로", "route.control"], ["구조 경로", "route.compassion"], ["거래 경로", "route.underworld"]] as const;
   const routeAxesText = routeAxes.map(([label, key]) => `${label} ${routeValueLabel(typeof store.stats[key] === "string" ? store.stats[key] : null)}`).join(" · ");
   const routeAxesAnySet = routeAxes.some(([, key]) => typeof store.stats[key] === "string" && String(store.stats[key]) !== "");
+  // r224 (USER-20261201-P1-R224-APP-SCREENS-STABILITY, rubric 10): the map opens scrolled to the player's node, so the axes line above the board was off the first screen on arrival (5 of 5 in the r223 grading).
+  // The bar at the bottom (shown whenever the summary is out of view) carries the same four values in one short line: the axis name is dropped where the value already says it (「진실」, 「통제 유지」).
+  const routeAxesShort = routeAxes.map(([label, key]) => {
+    const axis = label.replace(/ 경로$/u, "");
+    const value = routeValueLabel(typeof store.stats[key] === "string" ? store.stats[key] : null);
+    return value.includes(axis) ? value : `${axis} ${value}`;
+  }).join(" · ");
+  const showRouteAxes = routeAxesAnySet || chapter.chapter_id !== "CH01";
   const nextActionTitle = requiredHere ? "이곳에 필수 사건이 남음 · 「이곳 사건 열기」"
     : leaveClosedCount > 0 && suggestedNode ? `가면 필수 목표 ${leaveClosedCount}개를 못 챙김 · ${suggestedNode.name}`
     : travelTarget
@@ -840,7 +848,7 @@ export const ChapterMapScreen: React.FC = () => {
               </div>
             </section>
             {/* r223 (rubric 10): the four route axes sit right under the 「다음 행동」 summary, above the warnings, so they are on the first screen with it. */}
-            {routeAxesAnySet || chapter.chapter_id !== "CH01" ? <p className="map-route-axes tactical-frame" data-map-route-axes="true" role="note" title="결말 조건표는 이 네 경로 값을 읽습니다. 「…성향」 점수는 읽지 않습니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다." aria-label={`결말이 읽는 경로 값. ${routeAxesText}. 성향 점수는 결말 조건에 쓰이지 않습니다.`}>{routeAxesText}</p> : null}
+            {showRouteAxes ? <p className="map-route-axes tactical-frame" data-map-route-axes="true" role="note" title="결말 조건표는 이 네 경로 값을 읽습니다. 「…성향」 점수는 읽지 않습니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다." aria-label={`결말이 읽는 경로 값. ${routeAxesText}. 성향 점수는 결말 조건에 쓰이지 않습니다.`}>{routeAxesText}</p> : null}
             {recoveryWarning ? <p className="map-recovery-warning tactical-frame" data-map-recovery-warning="true" role="note" style={{ color: "var(--primary-color)" }}>{recoveryWarning}</p> : null}
             {interruptedFightNote ? <p className="map-recovery-warning tactical-frame" data-map-battle-resume-note="true" data-part1-battle-resume-note="true" role="note">{interruptedFightNote}</p> : null}
             {strainLine ? <p className="map-recovery-warning map-strain-line tactical-frame" data-map-strain-line="true" role="note" style={{ color: "var(--gold-color)" }}>{strainLine}</p> : null}
@@ -1023,6 +1031,7 @@ export const ChapterMapScreen: React.FC = () => {
                 {suggestedCost ? <small>이동 {suggestedCost.time}시간{suggestedDeadlineNote ? ` · ${suggestedHoursLeft !== null && suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft!)} 남음`}` : ""}</small> : null}
               </button>
               <button type="button" className="secondary-action map-mobile-next-locate" tabIndex={summaryOutOfView ? 0 : -1} onClick={() => focusMapNode(suggestedNode && suggestedNode.node_id !== currentNodeId ? suggestedNode.node_id : currentNodeId ?? chapter.entry_node_id)}>{suggestedNode && suggestedNode.node_id !== currentNodeId ? "위치 보기" : "현재 위치"}</button>
+              {showRouteAxes ? <p className="map-mobile-next-axes" data-map-bar-axes="true" title={`결말이 읽는 경로 값. ${routeAxesText}`}><span className="map-mobile-next-axes__label">경로</span> {routeAxesShort}</p> : null}
             </div>,
         document.body,
       ) : null}

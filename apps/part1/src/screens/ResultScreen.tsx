@@ -585,15 +585,16 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                 <p className="ending-next__copy">{readinessCopy}</p>
               </>
             ) : null}
+            {savedPanel}
+            {failedPanel}
+            {newGameConfirm}
+            {bottomCtaRow}
+            {/* r224 (rubric 29): the count of endings seen sits under the buttons now; above them it pushed 「다른 선택으로 새 게임」 about 45px lower, past two screens at 360 once the coda fold is open. */}
             <p className="ending-next__replay" data-endings-seen={endingsSeen.length}>
               {endingsSeen.length >= endingMatrixSize
                 ? `결말 ${endingMatrixSize}곳을 모두 봤습니다.`
                 : `결말 ${endingMatrixSize}곳 중 ${endingsSeen.length}곳을 봤습니다. 나머지 ${endingMatrixSize - endingsSeen.length}곳은 다른 선택에서 열립니다.`}
             </p>
-            {savedPanel}
-            {failedPanel}
-            {newGameConfirm}
-            {bottomCtaRow}
           </section>
         ) : null}
 

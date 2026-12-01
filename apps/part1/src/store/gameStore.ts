@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { contentLoader } from "../loaders/contentLoader";
 import { playInventoryGain, playInventoryRemove, playPanelToggle } from "../utils/audio";
-import type { BattleState, Chapter, Choice, CombatRewardReceipt, CriticalFailureSource, EvidenceArchiveSource, GameEvent, GameState, LastChoiceReceipt, PendingTravel, RestKind } from "../types/game";
+import type { BattleProgress, BattleResumeSnapshot, BattleState, Chapter, Choice, CombatRewardReceipt, CriticalFailureSource, EvidenceArchiveSource, GameEvent, GameState, LastChoiceReceipt, PendingTravel, RestKind } from "../types/game";
 import { expireDeadlinesForState, getItemUseEffect, PART1_DEADLINES, survivalClockFromElapsedHours } from "../utils/survival";
 import { clampRelationshipValue, isRelationshipStatKey } from "../utils/relationshipLedger";
 import { closeChapterQuestLifecycle, failCurrentMainQuest } from "../utils/questLifecycle";
@@ -46,6 +46,8 @@ interface GameStore extends GameState {
   endBattle: () => void;
   failRun: (failure: { kind: "turned" | "killed" | "collapsed"; title: string; body: string }) => void;
   addBattleLog: (message: string) => void;
+  setBattleProgress: (progress: BattleProgress) => void;
+  restoreBattle: (snapshot: BattleResumeSnapshot, pending: Pick<BattleState, "pendingChoiceId" | "pendingChoiceEffects" | "pendingNextEventId">) => void;
   updateThreatPressure: (delta: number) => void;
   advanceTime: (hours: number, reason?: string) => void;
   restAtSafehouse: (kind: RestKind) => boolean;
@@ -129,6 +131,7 @@ const initialState: GameState = {
   pendingTravel: null,
   contentRevision: PART1_CONTENT_REVISION || null,
   interruptedFightEventId: null,
+  interruptedFightProgress: null,
   visitedNodes: [],
   completedEvents: [],
   chapterProgress: 0,
@@ -274,6 +277,70 @@ function withRevisionFields(saved: Partial<GameState>): Partial<GameState> {
     ...saved,
     contentRevision: typeof saved.contentRevision === "string" ? saved.contentRevision : null,
     interruptedFightEventId: typeof saved.interruptedFightEventId === "string" ? saved.interruptedFightEventId : null,
+    interruptedFightProgress: normalizeBattleResume(saved.interruptedFightProgress),
+  };
+}
+
+/** r224: a fight snapshot from a save, kept only when every number and name in it has the shape the screen writes (anything else is dropped and the fight reopens from its first state). */
+function normalizeBattleResume(value: unknown): BattleResumeSnapshot | null {
+  if (!value || typeof value !== "object") return null;
+  const raw = value as Partial<BattleResumeSnapshot> & { progress?: Partial<BattleProgress> };
+  const finite = (input: unknown, min: number, max: number): number | null => (typeof input === "number" && Number.isFinite(input) && input >= min && input <= max ? input : null);
+  const progress = raw.progress;
+  if (typeof raw.sourceEventId !== "string" || typeof raw.enemyGroupId !== "string" || !progress || typeof progress !== "object") return null;
+  const threatPressure = finite(raw.threatPressure, 0, 1000);
+  const maxThreatPressure = finite(raw.maxThreatPressure, 1, 1000);
+  const turn = finite(raw.turn, 0, 1000);
+  const rounds = finite(progress.rounds, 0, 1000);
+  if (threatPressure === null || maxThreatPressure === null || turn === null || rounds === null) return null;
+  if (raw.encounterKind !== "infected" && raw.encounterKind !== "human" && raw.encounterKind !== "environment") return null;
+  const used: Record<string, number> = {};
+  for (const [patternId, count] of Object.entries(progress.used && typeof progress.used === "object" ? progress.used : {})) {
+    const safe = finite(count, 0, 100);
+    if (safe !== null && /^[a-z0-9_]{1,60}$/iu.test(patternId)) used[patternId] = Math.floor(safe);
+  }
+  const tally = progress.tally && typeof progress.tally === "object" ? progress.tally : { success: 0, partial: 0, failure: 0 };
+  const start = progress.start && typeof progress.start === "object" ? progress.start : null;
+  const startValues = start ? [finite(start.injury, -1000, 1000), finite(start.infection, -1000, 1000), finite(start.noise, -1000, 1000), finite(start.stamina, -1000, 1000)] : null;
+  return {
+    sourceEventId: raw.sourceEventId,
+    enemyGroupId: raw.enemyGroupId,
+    primaryEnemyId: typeof raw.primaryEnemyId === "string" ? raw.primaryEnemyId : undefined,
+    turn,
+    threatPressure,
+    maxThreatPressure,
+    encounterKind: raw.encounterKind,
+    pendingChoiceId: typeof raw.pendingChoiceId === "string" ? raw.pendingChoiceId : undefined,
+    log: Array.isArray(raw.log) ? raw.log.filter((line): line is string => typeof line === "string").slice(-12) : [],
+    progress: {
+      used,
+      read: progress.read === true,
+      recovery: progress.recovery === true,
+      rounds: Math.floor(rounds),
+      tally: { success: Math.max(0, Math.floor(Number(tally.success) || 0)), partial: Math.max(0, Math.floor(Number(tally.partial) || 0)), failure: Math.max(0, Math.floor(Number(tally.failure) || 0)) },
+      lost: progress.lost === true ? true : undefined,
+      start: startValues && startValues.every((entry) => entry !== null) ? { injury: startValues[0] as number, infection: startValues[1] as number, noise: startValues[2] as number, stamina: startValues[3] as number } : null,
+    },
+  };
+}
+
+/** r224: the fight the BATTLE screen is showing, as the save carries it (null when there is none or the screen has not written its progress yet). */
+function battleResumeSnapshot(state: Pick<GameState, "battleState" | "currentScreenId" | "currentEventId">): BattleResumeSnapshot | null {
+  const battle = state.battleState;
+  if (state.currentScreenId !== "BATTLE" || !battle?.active || !battle.progress) return null;
+  const sourceEventId = battle.sourceEventId ?? state.currentEventId;
+  if (!sourceEventId) return null;
+  return {
+    sourceEventId,
+    enemyGroupId: battle.enemyGroupId,
+    primaryEnemyId: battle.primaryEnemyId,
+    turn: battle.turn,
+    threatPressure: battle.threatPressure,
+    maxThreatPressure: battle.maxThreatPressure,
+    encounterKind: battle.encounterKind,
+    pendingChoiceId: battle.pendingChoiceId,
+    log: battle.log.slice(-12),
+    progress: battle.progress,
   };
 }
 
@@ -437,6 +504,27 @@ export const useGameStore = create<GameStore>()(
         } });
       },
       endBattle: () => set({ battleState: null }),
+      // r224: the screen holds its round state in React; it goes into the battle record after every card so the save can carry it.
+      setBattleProgress: (progress) => set((state) => (state.battleState ? { battleState: { ...state.battleState, progress } } : {})),
+      // r224: reopens a fight a reload cut short at the round it stood at (pressure, the log, the cards used). The choice that started it comes in again from the authored event.
+      restoreBattle: (snapshot, pending) => {
+        set({ battleState: {
+          instanceId: ++battleInstanceSequence,
+          active: true,
+          enemyGroupId: snapshot.enemyGroupId,
+          primaryEnemyId: snapshot.primaryEnemyId,
+          turn: snapshot.turn,
+          log: [...snapshot.log, "[재개] 새로고침 전의 교전을 그 자리에서 이어 간다."],
+          threatPressure: snapshot.threatPressure,
+          maxThreatPressure: snapshot.maxThreatPressure,
+          encounterKind: snapshot.encounterKind,
+          sourceEventId: snapshot.sourceEventId,
+          pendingChoiceId: pending.pendingChoiceId,
+          pendingChoiceEffects: [...(pending.pendingChoiceEffects ?? [])],
+          pendingNextEventId: pending.pendingNextEventId ?? null,
+          progress: snapshot.progress,
+        } });
+      },
       failRun: (failure) => set((state) => ({ ...failCurrentMainQuest(contentLoader.getChapter(state.currentChapterId ?? ""), state), battleState: null, currentScreenId: "FAILURE", failureState: { ...failure, chapterId: state.currentChapterId, eventId: state.currentEventId, nodeId: state.currentNodeId } })),
       addBattleLog: (message) => set((state) => ({ battleState: state.battleState ? { ...state.battleState, log: [...state.battleState.log, message] } : null })),
       updateThreatPressure: (delta) => set((state) => {
@@ -625,7 +713,7 @@ export const useGameStore = create<GameStore>()(
       // Equipment validation needs the item catalog; App hydrates after content bootstrap.
       skipHydration: true,
       storage: createJSONStorage(() => createPart1SafeStateStorage(localStorage)),
-      partialize: (state) => ({ currentChapterId: state.currentChapterId, currentNodeId: state.currentNodeId, currentEventId: state.currentEventId, currentScreenId: normalizeHydratedScreen(state.currentScreenId), prologueSeen: state.prologueSeen, stats: state.stats, flags: state.flags, inventory: state.inventory, equippedItems: state.equippedItems, inventoryQuarantineDiagnostics: state.inventoryQuarantineDiagnostics, itemRuntimeReceipts: state.itemRuntimeReceipts, evidenceArchive: state.evidenceArchive, day: state.day, timeBlock: state.timeBlock, elapsedHours: state.elapsedHours, chapterEnteredAt: state.chapterEnteredAt, deadlineFlags: state.deadlineFlags, failedQuestIds: state.failedQuestIds, missedQuestIds: state.missedQuestIds, questTerminalStates: state.questTerminalStates, questResolutionReceipts: state.questResolutionReceipts, questReceiptSchemaVersion: state.questReceiptSchemaVersion, lastChoiceReceipt: state.lastChoiceReceipt, lastChoiceSequence: state.lastChoiceSequence, lastCombatRewardReceipt: state.lastCombatRewardReceipt, combatRewardSequence: state.combatRewardSequence, restCount: state.restCount, survivalLog: state.survivalLog, pendingDeadlineEvent: state.pendingDeadlineEvent, deadlineReturnScreen: state.deadlineReturnScreen, deadlineReturnEventId: state.deadlineReturnEventId, pendingTravel: state.pendingTravel, contentRevision: state.contentRevision, interruptedFightEventId: state.currentScreenId === "BATTLE" ? (state.battleState?.sourceEventId ?? state.currentEventId ?? null) : state.interruptedFightEventId, visitedNodes: state.visitedNodes, completedEvents: state.completedEvents, chapterProgress: state.chapterProgress, fieldActionBudget: state.fieldActionBudget, safehouseRestBudgets: state.safehouseRestBudgets, chapterPeakStats: state.chapterPeakStats, failureState: state.failureState, saveSlots: state.saveSlots, chapterCheckpoint: state.chapterCheckpoint, battleState: null, isInventoryOpen: false, isStatsOpen: false }),
+      partialize: (state) => ({ currentChapterId: state.currentChapterId, currentNodeId: state.currentNodeId, currentEventId: state.currentEventId, currentScreenId: normalizeHydratedScreen(state.currentScreenId), prologueSeen: state.prologueSeen, stats: state.stats, flags: state.flags, inventory: state.inventory, equippedItems: state.equippedItems, inventoryQuarantineDiagnostics: state.inventoryQuarantineDiagnostics, itemRuntimeReceipts: state.itemRuntimeReceipts, evidenceArchive: state.evidenceArchive, day: state.day, timeBlock: state.timeBlock, elapsedHours: state.elapsedHours, chapterEnteredAt: state.chapterEnteredAt, deadlineFlags: state.deadlineFlags, failedQuestIds: state.failedQuestIds, missedQuestIds: state.missedQuestIds, questTerminalStates: state.questTerminalStates, questResolutionReceipts: state.questResolutionReceipts, questReceiptSchemaVersion: state.questReceiptSchemaVersion, lastChoiceReceipt: state.lastChoiceReceipt, lastChoiceSequence: state.lastChoiceSequence, lastCombatRewardReceipt: state.lastCombatRewardReceipt, combatRewardSequence: state.combatRewardSequence, restCount: state.restCount, survivalLog: state.survivalLog, pendingDeadlineEvent: state.pendingDeadlineEvent, deadlineReturnScreen: state.deadlineReturnScreen, deadlineReturnEventId: state.deadlineReturnEventId, pendingTravel: state.pendingTravel, contentRevision: state.contentRevision, interruptedFightEventId: state.currentScreenId === "BATTLE" ? (state.battleState?.sourceEventId ?? state.currentEventId ?? null) : state.interruptedFightEventId, interruptedFightProgress: state.currentScreenId === "BATTLE" ? battleResumeSnapshot(state) : state.interruptedFightProgress, visitedNodes: state.visitedNodes, completedEvents: state.completedEvents, chapterProgress: state.chapterProgress, fieldActionBudget: state.fieldActionBudget, safehouseRestBudgets: state.safehouseRestBudgets, chapterPeakStats: state.chapterPeakStats, failureState: state.failureState, saveSlots: state.saveSlots, chapterCheckpoint: state.chapterCheckpoint, battleState: null, isInventoryOpen: false, isStatsOpen: false }),
       migrate: (persisted, version) => {
         // r220: a save written before contentRevision existed gets null ("unknown"); the first load checks it against this build's content. The layers below carry the fields along.
         const saved = withRevisionFields(persisted as Partial<GameState>);
@@ -656,7 +744,7 @@ export const useGameStore = create<GameStore>()(
         const pendingTravel = saved.pendingTravel && saved.pendingTravel.chapterId === saved.currentChapterId && typeof saved.pendingTravel.eventId === "string" && typeof saved.pendingTravel.targetNodeId === "string"
           ? { ...saved.pendingTravel, sourceEventId: typeof saved.pendingTravel.sourceEventId === "string" ? saved.pendingTravel.sourceEventId : null }
           : null;
-        return { ...current, ...saved, inventory: normalizedInventory.inventory, equippedItems: normalizeEquippedItems(saved.equippedItems, normalizedInventory.inventory, (itemId) => contentLoader.getItem(itemId)), inventoryQuarantineDiagnostics: [...(saved.inventoryQuarantineDiagnostics ?? []), ...normalizedInventory.quarantine].slice(-100), itemRuntimeReceipts: saved.itemRuntimeReceipts ?? [], evidenceArchive: normalizeEvidenceArchive(saved.evidenceArchive), chapterEnteredAt: saved.chapterEnteredAt ?? current.chapterEnteredAt, missedQuestIds: saved.missedQuestIds ?? [], questTerminalStates: saved.questTerminalStates ?? {}, questResolutionReceipts: saved.questResolutionReceipts ?? {}, questReceiptSchemaVersion: saved.questReceiptSchemaVersion ?? 0, lastChoiceReceipt: normalizeLastChoiceReceipt(saved.lastChoiceReceipt), lastChoiceSequence: Math.max(0, Math.floor(Number(saved.lastChoiceSequence) || 0)), lastCombatRewardReceipt: normalizeCombatRewardReceipt(saved.lastCombatRewardReceipt), combatRewardSequence: Math.max(0, Math.floor(Number(saved.combatRewardSequence) || 0)), safehouseRestBudgets: normalizeSafehouseRestBudgets(saved.safehouseRestBudgets), chapterPeakStats: normalizeChapterPeakStats(saved.chapterPeakStats, saved.stats ?? current.stats), pendingTravel, contentRevision: typeof saved.contentRevision === "string" ? saved.contentRevision : null, interruptedFightEventId: typeof saved.interruptedFightEventId === "string" ? saved.interruptedFightEventId : null, stats: normalizeRelationshipStats(saved.stats ?? current.stats), prologueSeen, currentScreenId: prologueSeen ? normalizeHydratedScreen(saved.currentScreenId ?? current.currentScreenId) : "PROLOGUE", battleState: null, isInventoryOpen: false, isStatsOpen: false };
+        return { ...current, ...saved, inventory: normalizedInventory.inventory, equippedItems: normalizeEquippedItems(saved.equippedItems, normalizedInventory.inventory, (itemId) => contentLoader.getItem(itemId)), inventoryQuarantineDiagnostics: [...(saved.inventoryQuarantineDiagnostics ?? []), ...normalizedInventory.quarantine].slice(-100), itemRuntimeReceipts: saved.itemRuntimeReceipts ?? [], evidenceArchive: normalizeEvidenceArchive(saved.evidenceArchive), chapterEnteredAt: saved.chapterEnteredAt ?? current.chapterEnteredAt, missedQuestIds: saved.missedQuestIds ?? [], questTerminalStates: saved.questTerminalStates ?? {}, questResolutionReceipts: saved.questResolutionReceipts ?? {}, questReceiptSchemaVersion: saved.questReceiptSchemaVersion ?? 0, lastChoiceReceipt: normalizeLastChoiceReceipt(saved.lastChoiceReceipt), lastChoiceSequence: Math.max(0, Math.floor(Number(saved.lastChoiceSequence) || 0)), lastCombatRewardReceipt: normalizeCombatRewardReceipt(saved.lastCombatRewardReceipt), combatRewardSequence: Math.max(0, Math.floor(Number(saved.combatRewardSequence) || 0)), safehouseRestBudgets: normalizeSafehouseRestBudgets(saved.safehouseRestBudgets), chapterPeakStats: normalizeChapterPeakStats(saved.chapterPeakStats, saved.stats ?? current.stats), pendingTravel, contentRevision: typeof saved.contentRevision === "string" ? saved.contentRevision : null, interruptedFightEventId: typeof saved.interruptedFightEventId === "string" ? saved.interruptedFightEventId : null, interruptedFightProgress: normalizeBattleResume(saved.interruptedFightProgress), stats: normalizeRelationshipStats(saved.stats ?? current.stats), prologueSeen, currentScreenId: prologueSeen ? normalizeHydratedScreen(saved.currentScreenId ?? current.currentScreenId) : "PROLOGUE", battleState: null, isInventoryOpen: false, isStatsOpen: false };
       },
     },
   ),
