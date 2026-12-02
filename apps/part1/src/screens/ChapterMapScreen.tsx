@@ -414,6 +414,10 @@ export const ChapterMapScreen: React.FC = () => {
     if (lastAutoFocusKey.current === focusKey) return;
     const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     const compactLandscape = window.matchMedia?.("(max-height: 600px) and (orientation: landscape)").matches;
+    // r229 (eval r228 rows 25/43): a map that opens at the top of the page (every arrival, 「이어하기」 included) used to start its arrival scroll 180 ms after the first measurement and animate it, so the place's own card and its
+    // description were out of the window for about a second (0/48 resumes inside the window 0.5 s after the press, 28/48 at 0.8 s). The first settle now runs sooner (90 ms: the panels above the board have finished growing by then, the bar
+    // under the window is measured) and jumps; because the panels can still grow a little, the settle is checked again 220 ms later (a jump of our own is not mistaken for the player's scroll) and corrects with a jump too.
+    const freshAtTop = window.scrollY < 4;
     let settleTimer = 0;
     let firstScrollY: number | null = null;
     const settle = (attempt: number) => {
@@ -466,9 +470,11 @@ export const ChapterMapScreen: React.FC = () => {
         : spanOk
           ? Math.max(0, window.scrollY + (spanBottom > visibleBottom ? spanBottom - visibleBottom : spanTop - visibleTop))
           : Math.max(0, window.scrollY + rect.top - Math.max(visibleTop, (window.innerHeight - rect.height) / 2));
-      window.scrollTo({ top, behavior: reduceMotion || compactLandscape ? "auto" : "smooth" });
+      const jump = reduceMotion || compactLandscape || (freshAtTop && attempt <= 1);
+      window.scrollTo({ top, behavior: jump ? "auto" : "smooth" });
+      if (jump && freshAtTop && attempt === 0) { firstScrollY = window.scrollY; settleTimer = window.setTimeout(() => settle(1), 220); }
     };
-    settleTimer = window.setTimeout(() => settle(0), compactLandscape ? 0 : 180);
+    settleTimer = window.setTimeout(() => settle(0), compactLandscape ? 0 : freshAtTop ? 90 : 180);
     return () => window.clearTimeout(settleTimer);
   }, [canvasSize.heights, canvasSize.width, currentChapterId, currentNodeId, pendingTravel?.chapterId, pendingTravel?.targetNodeId, nextTravelNodeId]);
 

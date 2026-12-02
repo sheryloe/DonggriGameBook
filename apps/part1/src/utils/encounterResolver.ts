@@ -692,3 +692,81 @@ export function fatalOutcomeChance(input: { nextInjury: number; nextInfection: n
     : Math.max(0, (input.nextInfection - 72) / 130) + Math.max(0, (input.nextInjury - 90) / 160) + input.severity / 220;
   return Math.max(0, Math.min(0.52, base));
 }
+
+/**
+ * r229 (rubric 22/23): a fight is settled twice. The settlement screen reads the stat change of the rounds, then eventRunner.finishBattle adds the event's own effects:
+ * `combat.defeat_effects` after a loss (CH05 boss: injury +23, contamination +15), the pending choice's effects, `combat.victory_effects` and `on_complete_effects` after an escape (noise +3, injury +2).
+ * The settlement used to show only the first part (injury +16 against a map HUD that showed +39). `encounterSettlement` is what the screen shows: the rows are the total the HUD will show once the screen moves on
+ * (same arithmetic as eventRunner.applyEffect: hp / injury / infection / contamination, contamination also moving infection by a quarter; same clamps as gameStore.clampStat), and the event's part is returned
+ * separately so the screen can name it in one line.
+ */
+export type SettlementStats = { injury: number; infection: number; noise: number; stamina: number };
+export type SettlementFullStats = SettlementStats & { contamination: number };
+export type SettlementEffectLike = { op: string; target?: string; value?: unknown; meta?: Record<string, unknown> };
+export type SettlementRow = { label: string; value: number };
+export type SettlementLimits = { maxInjury?: number; maxInfection?: number; maxNoise?: number; maxStamina?: number };
+
+/** The effects eventRunner.finishBattle applies after the settlement, in its order. */
+export function settlementAfterEffects(success: boolean, event: { combat?: { defeat_effects?: ReadonlyArray<SettlementEffectLike>; victory_effects?: ReadonlyArray<SettlementEffectLike> }; on_complete_effects?: ReadonlyArray<SettlementEffectLike> } | undefined, pendingChoiceEffects: ReadonlyArray<SettlementEffectLike> | undefined): SettlementEffectLike[] {
+  if (!event) return [];
+  if (!success) return [...(event.combat?.defeat_effects ?? [])];
+  return [...(pendingChoiceEffects ?? []), ...(event.combat?.victory_effects ?? []), ...(event.on_complete_effects ?? [])];
+}
+
+export function effectStatDeltas(
+  effects: ReadonlyArray<SettlementEffectLike>,
+  from: SettlementFullStats,
+  limits: SettlementLimits = {},
+  applies: (effect: SettlementEffectLike) => boolean = () => true,
+): SettlementFullStats {
+  const max = { injury: Number(limits.maxInjury ?? 100), infection: Number(limits.maxInfection ?? 100), noise: Number(limits.maxNoise ?? 200), stamina: Number(limits.maxStamina ?? 100) };
+  const now: SettlementFullStats = { ...from };
+  // gameStore.criticalFailurePatch: the run ends (turned / killed) the moment injury or infection reaches its maximum, and eventRunner.applyEffectsUntilFailure applies nothing after it.
+  let ended = false;
+  const bump = (key: keyof SettlementFullStats, delta: number) => {
+    const before = now[key];
+    const next = before + delta;
+    now[key] = key === "contamination" ? Math.max(0, next) : Math.max(0, Math.min(max[key], next));
+    if ((key === "injury" || key === "infection") && before < max[key] && now[key] >= max[key]) ended = true;
+  };
+  for (const effect of effects) {
+    if (ended) break;
+    if (effect.op !== "add_stat" && effect.op !== "sub_stat") continue;
+    if (!applies(effect)) continue;
+    const target = String(effect.target ?? "").replace(/^(flag|item|loot|stat):/u, "");
+    const amount = Number(effect.value ?? 1);
+    if (!Number.isFinite(amount)) continue;
+    const sign = effect.op === "add_stat" ? 1 : -1;
+    if (target === "hp") bump("injury", effect.op === "add_stat" ? -amount : Math.ceil(amount * 0.65));
+    else if (target === "contamination") { bump("contamination", sign * amount); bump("infection", sign * Math.ceil(amount * 0.25)); }
+    else if (target === "injury" || target === "infection" || target === "noise" || target === "stamina") bump(target, sign * amount);
+  }
+  return { injury: now.injury - from.injury, infection: now.infection - from.infection, noise: now.noise - from.noise, stamina: now.stamina - from.stamina, contamination: now.contamination - from.contamination };
+}
+
+export function encounterSettlement(input: {
+  success: boolean;
+  start: SettlementStats;
+  now: SettlementFullStats;
+  limits?: SettlementLimits;
+  afterEffects: ReadonlyArray<SettlementEffectLike>;
+  applies?: (effect: SettlementEffectLike) => boolean;
+}): { rows: SettlementRow[]; afterLabel: string; afterRows: SettlementRow[] } {
+  const { start, now } = input;
+  const after = effectStatDeltas(input.afterEffects, now, input.limits, input.applies);
+  // The rows are the four numbers the HUD chips carry (the 오염 gauge is not a chip); the 오염 part of the event's effects is named in `afterRows` only.
+  const rows = [
+    { label: "부상", value: Math.ceil(now.injury + after.injury - start.injury) },
+    { label: "감염 위험", value: Math.ceil(now.infection + after.infection - start.infection) }, // r124 review 6/39: same name as every other screen
+    { label: "소음", value: Math.ceil(now.noise + after.noise - start.noise) },
+    { label: "기력", value: Math.ceil(now.stamina + after.stamina - start.stamina) },
+  ].filter((row) => row.value !== 0);
+  const afterRows = [
+    { label: "부상", value: Math.ceil(after.injury) },
+    { label: "감염 위험", value: Math.ceil(after.infection) },
+    { label: "오염", value: Math.ceil(after.contamination) },
+    { label: "소음", value: Math.ceil(after.noise) },
+    { label: "기력", value: Math.ceil(after.stamina) },
+  ].filter((row) => row.value !== 0);
+  return { rows, afterLabel: input.success ? "이탈 뒤 효과" : "패배 효과", afterRows };
+}

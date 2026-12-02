@@ -483,3 +483,26 @@
   .part1-app .encounter-screen .encounter-buttons .bp-card-partial-title { display: none !important; }
   .part1-app .encounter-screen .encounter-buttons .bp-card-partial-key { display: inline; margin-left: auto; padding-left: 8px; }
 }
+
+/* r229 (rubric 22/23): a lost fight's settlement says what ended it (fatal roll) on its first line, and names the event's own defeat effects in one line under the numbers (the numbers are the total the HUD shows). */
+.encounter-screen .encounter-settlement .encounter-settlement-cause { margin: 0; font-size: max(0.84rem, 12.5px); line-height: 1.4; color: #ffb3ab; word-break: keep-all; }
+.encounter-screen .encounter-settlement .encounter-settlement-defeat { margin: 0; font-size: max(0.8rem, 12.5px); line-height: 1.4; color: var(--text-muted); word-break: keep-all; }
+
+/* r229: the settlement panel is taller than the 236px a phone stage keeps for it whenever it carries the cause line (a lost fight), the event-effects line, or the one-time auto-run tip (measured: lost 266-310px, escape with the effects line 224-235px,
+   with the tip 272-291px, lost with the tip 334-378px; large text +10..+30px), so the label on top was cut by the stage. The stage keeps room for the lines that are in it; more :has() terms = the more specific rule wins. */
+@media (max-width: 560px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-defeat) { min-height: 260px !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-tip) { min-height: 300px !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-cause) { min-height: 304px !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-tip):has(.encounter-settlement-defeat) { min-height: 328px !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-cause):has(.encounter-settlement-defeat) { min-height: 338px !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-cause):has(.encounter-settlement-tip) { min-height: 378px !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-cause):has(.encounter-settlement-defeat):has(.encounter-settlement-tip) { min-height: 416px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-defeat) { min-height: 276px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-tip) { min-height: 320px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-cause) { min-height: 326px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-tip):has(.encounter-settlement-defeat) { min-height: 352px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-cause):has(.encounter-settlement-defeat) { min-height: 360px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-cause):has(.encounter-settlement-tip) { min-height: 404px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-cause):has(.encounter-settlement-defeat):has(.encounter-settlement-tip) { min-height: 452px !important; }
+}

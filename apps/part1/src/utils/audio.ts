@@ -21,6 +21,10 @@ const bgmDuckReasons = new Map<string, { factor: number; sequence: number }>();
 const bgmFadeVersions = new WeakMap<HTMLAudioElement, number>();
 const fadingBgmElements = new Set<HTMLAudioElement>();
 const ownedBgmElements = new Set<HTMLAudioElement>();
+/** r229: the start (the play() call and its retries) of each BGM element that has not finished yet. Nothing pauses an element, and no second element is made for the same track, while its start is in here. */
+const bgmPlayInFlight = new WeakMap<HTMLAudioElement, Promise<void>>();
+/** r229: elements a newer start request of the same track took over (the older request must not retire them). */
+const bgmAdoptedElements = new WeakSet<HTMLAudioElement>();
 let choiceDuckTimer: number | null = null;
 let voiceDuckGeneration = 0;
 let bgmDuckSequence = 0;
@@ -238,9 +242,19 @@ function retireBgmElement(element: HTMLAudioElement): void {
   if (element.src && Number.isFinite(element.currentTime) && element.currentTime > 2) {
     bgmResumePositions.set(element.src, { time: element.currentTime, at: Date.now() });
   }
-  element.pause();
-  element.currentTime = 0;
   ownedBgmElements.delete(element);
+  const starting = bgmPlayInFlight.get(element);
+  const halt = () => {
+    element.pause();
+    try { element.currentTime = 0; } catch { /* not seekable */ }
+  };
+  if (starting) {
+    // r229 (rubric 42/47): pause() on an element whose play() has not settled rejects that promise with an AbortError (the media spec; WebKit shows it on a slow load). The element is made silent at once and stopped when its start settles.
+    element.volume = 0;
+    void starting.then(halt, halt);
+    return;
+  }
+  halt();
 }
 
 function fadeAudioElement(
@@ -598,7 +612,13 @@ export function clearPlayerSilence(): void {
  * element, so nothing can overlap. A rejection of any other kind goes to recordAudioFailure as before; an AbortError that ends the retries is still not counted as a failure (see recordAudioFailure).
  */
 const BGM_ABORT_RETRIES = 3;
-async function playBgmElement(element: HTMLAudioElement, src: string, generation: number): Promise<void> {
+function playBgmElement(element: HTMLAudioElement, src: string, generation: number): Promise<void> {
+  const run = playBgmElementOnce(element, src, generation);
+  bgmPlayInFlight.set(element, run);
+  void run.then(() => { if (bgmPlayInFlight.get(element) === run) bgmPlayInFlight.delete(element); });
+  return run;
+}
+async function playBgmElementOnce(element: HTMLAudioElement, src: string, generation: number): Promise<void> {
   for (let attempt = 0; ; attempt += 1) {
     try {
       await element.play();
@@ -663,9 +683,15 @@ export async function startStoryBgm(src = "/audio/story1.mp3", volume = 0.22): P
   if (requestGeneration !== bgmStartGeneration || document.hidden) return;
   const resolvedSrc = new URL(src, window.location.href).href;
   const trackChanged = !bgmElement || bgmElement.src !== resolvedSrc;
-  const activeBgmElement = trackChanged ? new Audio(src) : bgmElement;
+  // r229 (rubric 42/47): the same track asked again while its own start is still pending (a screen and the button on it both ask, the watchdog asks, 「다시 듣기」) took a second element; the first, superseded, was then
+  // paused with its play() unsettled (AbortError) and the music started twice. The newer request now takes over the element that is already starting and waits for the same start.
+  const adopted = trackChanged ? [...ownedBgmElements].find((element) => element.src === resolvedSrc && bgmPlayInFlight.has(element)) : undefined;
+  const activeBgmElement = adopted ?? (trackChanged ? new Audio(src) : bgmElement);
   if (!activeBgmElement) return;
-  if (trackChanged) {
+  if (adopted) {
+    bgmAdoptedElements.add(adopted);
+    await bgmPlayInFlight.get(adopted);
+  } else if (trackChanged) {
     activeBgmElement.loop = true;
     activeBgmElement.preload = "auto";
     ownedBgmElements.add(activeBgmElement);
@@ -675,13 +701,14 @@ export async function startStoryBgm(src = "/audio/story1.mp3", volume = 0.22): P
     }
   }
   bgmBaseVolume = volume;
-  activeBgmElement.volume = trackChanged ? 0 : currentBgmVolume();
+  if (!adopted) activeBgmElement.volume = trackChanged ? 0 : currentBgmVolume();
   const shouldPlay = activeBgmElement.paused || activeBgmElement.ended;
   if (shouldPlay) {
     await playBgmElement(activeBgmElement, src, requestGeneration);
   }
   if (requestGeneration !== bgmStartGeneration || document.hidden) {
-    if (trackChanged) retireBgmElement(activeBgmElement);
+    if (bgmAdoptedElements.has(activeBgmElement)) { /* a newer request of the same track took this element over and owns it */ }
+    else if (trackChanged) retireBgmElement(activeBgmElement);
     if (document.hidden && requestGeneration === bgmStartGeneration) pendingStoryBgm = { src, volume };
     return;
   }
@@ -762,6 +789,10 @@ export async function restartStoryBgm(src: string, volume?: number): Promise<voi
   bgmResumePositions.delete(resolvedSrc);
   if (bgmElement && bgmElement.src === resolvedSrc) {
     cancelBgmFade(bgmElement);
+    // r229: a seek while the element's own play() is still settling restarts its load in WebKit; the start is waited for first.
+    const starting = bgmPlayInFlight.get(bgmElement);
+    if (starting) await starting;
+    if (!bgmElement || bgmElement.src !== resolvedSrc) { await startStoryBgm(src, volume ?? bgmBaseVolume); return; }
     try { bgmElement.currentTime = 0; } catch { /* not seekable yet: the play() below starts from the top */ }
     bgmElement.volume = currentBgmVolume();
     if (bgmElement.paused || bgmElement.ended) await bgmElement.play().catch((error) => recordAudioFailure(error, src));
