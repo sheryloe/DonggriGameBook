@@ -1057,8 +1057,11 @@ const EventScreenBody: React.FC = () => {
   // would have been on the first screen without it (a short scene keeps the cards where they were; the line would only push them down by 54px).
   const inlineBandRef = React.useRef<HTMLDivElement | null>(null);
   const [inlineBandNeeded, setInlineBandNeeded] = React.useState(true);
+  // r227 (rubric 26): a scene of middle length (text under the long-scene threshold) can still leave its first card and the in-flow line under the first screen: the first screen then had no sign of a choice at all (23/96 scenes, 320: 13/29).
+  // When the line is needed and its bottom is not on the first screen, the top line of the long scenes is drawn for it too.
+  const [inlineBandBelowFold, setInlineBandBelowFold] = React.useState(false);
   React.useLayoutEffect(() => {
-    if (!revealDone || choiceBandCount === 0) { setInlineBandNeeded(true); return undefined; }
+    if (!revealDone || choiceBandCount === 0) { setInlineBandNeeded(true); setInlineBandBelowFold(false); return undefined; }
     const measure = () => {
       const card = choiceBandTarget();
       const rect = card?.getBoundingClientRect();
@@ -1067,13 +1070,16 @@ const EventScreenBody: React.FC = () => {
       const bandSpace = band ? band.offsetHeight + (parseFloat(getComputedStyle(band).marginTop) || 0) : 0;
       const need = rect.top + window.scrollY - bandSpace >= window.innerHeight - 1;
       setInlineBandNeeded((current) => (current === need ? current : need));
+      const bandBottom = band ? band.getBoundingClientRect().bottom + window.scrollY : Number.POSITIVE_INFINITY;
+      const below = need && bandBottom > window.innerHeight - 28;
+      setInlineBandBelowFold((current) => (current === below ? current : below));
     };
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
   }, [choiceBandCount, choiceBandTarget, event?.event_id, revealDone]);
   const inlineBandShown = choiceBandCount > 0 && revealDone && inlineBandNeeded && !(isCh01VerticalSlice && !choicesRevealed);
-  const longSceneNote = choiceBandCount > 0 && !isCh01VerticalSlice && !isOutcome && typingPlan.chars >= longSceneChars;
+  const longSceneNote = choiceBandCount > 0 && !isCh01VerticalSlice && !isOutcome && (typingPlan.chars >= longSceneChars || (inlineBandShown && inlineBandBelowFold));
 
   if (!event) {
     return (
@@ -1229,6 +1235,10 @@ const EventScreenBody: React.FC = () => {
             </div>
           ) : null}
 
+          {/* r227 (rubric 4/11): the carry-over box (「이전 선택의 후폭풍」) sat in the choice rail under the cards: on the entry scenes of chapters 3-5 its top was 1,500-2,300px down (first screen 0/18 scenes at 375/360/320).
+              It stands under the title now, before the text, so it is on the first screen while the scene types and when it is done. */}
+          <RouteSummaryReceipt event={event} stats={stats} />
+
           {isCh01VerticalSlice ? (
             <section className="ch01-scene-focus" aria-labelledby="ch01-scene-focus-title">
               <div className="ch01-active-speaker" data-speaker-visual={activeSpeakerVisual.kind}>
@@ -1365,8 +1375,6 @@ const EventScreenBody: React.FC = () => {
               </div>
             </details>
           ) : null}
-
-          <RouteSummaryReceipt event={event} stats={stats} />
 
           {ch01Cue && !isOutcome ? (
             <section className="first-run-cue tactical-frame" aria-label="제1장 첫 목표">

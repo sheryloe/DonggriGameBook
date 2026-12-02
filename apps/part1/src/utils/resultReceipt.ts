@@ -52,7 +52,7 @@ const receiptChoices: Record<string, { hook: ReceiptChoice[]; decision: ReceiptC
   },
   CH03: {
     hook: [
-      { outcomeEventId: "EV_CH03_BASEMENT_MEET_OUTCOME_CH03_BASEMENT_SUPPORT", text: "지하층 배분안을 사람들 앞에서 편들어, 아래층 사람들의 믿음을 얻었습니다." },
+      { outcomeEventId: "EV_CH03_BASEMENT_MEET_OUTCOME_CH03_BASEMENT_SUPPORT", text: "아래층 배분안을 사람들 앞에서 편들어, 아래층 사람들의 믿음을 얻었습니다." },
       { outcomeEventId: "EV_CH03_BASEMENT_MEET_OUTCOME_CH03_BASEMENT_NEUTRAL", text: "양쪽 말을 더 듣기로 하고, 어느 편도 바로 들지 않았습니다." },
     ],
     decision: [
@@ -185,7 +185,7 @@ function carryoverBase(input: ReceiptInput): string {
       const start = input.startStats ?? null;
       const fell = (key: string) => start !== null && Number(stats[key] ?? 0) < Number(start[key] ?? 0);
       return fell("reputation.jamsil_lower") || fell("trust.npc_ahn_bogyeong")
-        ? "상층 설비를 살린 대신 지하층 사람들의 믿음을 잃었습니다. 그 틈은 분류센터에서 물자를 나누는 자리까지 이어집니다."
+        ? "상층 설비를 살린 대신 아래층 사람들의 믿음을 잃었습니다. 그 틈은 분류센터에서 물자를 나누는 자리까지 이어집니다."
         : "상층 설비를 살린 대신 지하 급수는 돌리지 못했습니다. 이 전력 배분은 분류센터에서 물자를 나누는 자리까지 이어집니다.";
     }
     if (flags.ch03_elevator_powered) return `승강기 길은 열렸지만, ${withSubjectParticle(`소음 ${Number(stats.noise ?? 0)}`)} 뒤쫓을 흔적으로 남습니다.`;

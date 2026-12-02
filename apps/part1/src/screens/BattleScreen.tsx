@@ -1142,7 +1142,7 @@ const BattleEncounter: React.FC = () => {
               below the fold. It now leads only when the player actually needs breath; otherwise it closes the list. */}
           <div className="encounter-buttons-head">
             {/* r168: the first-two-fights note (r165) was a 100px box between this row and the cards and pushed the cards off a 375x812 first screen; it now sits in the free space of this row. */}
-            {/* r225 (rubric 16/17/20): the threat's move for the card about to be pressed (and the one after it) sits under the label, in the row the buttons already make 44px tall, so the first screen keeps its cards. The cards that answer the move carry a ▲ (and a gold edge); an ordinary fight's first card closes the distance only up to the cap (title and the first-fight note). */}
+            {/* r225 (rubric 16/17/20): the threat's move for the card about to be pressed (and the one after it) sits under the label, in the row the buttons already make 44px tall, so the first screen keeps its cards. The cards that answer the move carry a bordered 「맞는 대응」 tag beside the chance (r227: it was a second ▲, the same glyph as the weapon/barrier kind mark) and a gold edge; an ordinary fight's first card closes the distance only up to the cap (title and the first-fight note). */}
             <p className="panel-label" data-part1-threat-move={!settlement && threatPressure > 0 ? threatMoveFor(resolutionContext) : undefined} title={!settlement && threatPressure > 0 ? `${threatMoveExplain(resolutionContext)}${!isBoss && encounterCardsPressed(usedPatterns) === 0 ? ` 일반 교전의 첫 카드는 접근 거리를 ${gaugePercent(FIRST_CARD_RELIEF_CAP, maxThreatPressure)}%까지만 줄인다.` : ""}` : undefined}>대응{!settlement && threatPressure > 0 ? <small className="encounter-threat-move" data-part1-threat-move-line="true">{`${THREAT_MOVES[threatMoveFor(resolutionContext)].label} → ${THREAT_MOVES[threatMoveFor(resolutionContext, 1)].label}`}</small> : null}</p>
             {/* UI polish: one toggle folds every card; the label says what it will do, aria-expanded says the state. */}
             <span className="encounter-head-actions">
@@ -1151,7 +1151,7 @@ const BattleEncounter: React.FC = () => {
             </span>
           </div>
           {/* r214 (N1): the note shared the button row and was squeezed to 77-92px (6-8 lines). It is its own line under the buttons. */}
-          {battleNote ? <p className="encounter-head-note" data-part1-battle-note="true" role="note">「성공하면 이탈」은 성공하면 교전이 바로 끝나고, 「성공하면 이탈 가능」은 거리에 따라 끝난다. 「대응」 밑 글자는 위협의 움직임(돌진 → 수색 → 유인)이고, ▲ 카드가 그 움직임에 맞아 성공률 +{Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p다.</p> : null}
+          {battleNote ? <p className="encounter-head-note" data-part1-battle-note="true" role="note">「성공하면 이탈」은 성공하면 교전이 바로 끝나고, 「성공하면 이탈 가능」은 거리에 따라 끝난다. 「대응」 밑 글자는 위협의 움직임(돌진 → 수색 → 유인)이고, 성공률 옆 「맞는 대응」 카드가 그 움직임에 맞아 성공률 +{Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p다.</p> : null}
           {isBoss && !settlement && threatPressure > 0 && (!bossCardSeen || roundsPlayedRef.current === 0) ? <p className="encounter-head-note" data-part1-auto-why="true">보스전은 첫 라운드를 직접 고릅니다.</p> : null}
           {!settlement && (autoRun || autoLog.length > 0 || autoNote) ? (
             <div className="encounter-auto-panel" role="status" aria-live="polite" data-part1-auto-panel={autoRun ? "running" : "stopped"}>
@@ -1202,7 +1202,7 @@ const BattleEncounter: React.FC = () => {
                   <span className="bp-card-key">
                     {affordable ? (
                       <>
-                        <b className="bp-chance">성공 {chancePct}%{moveHit ? <i className="bp-card-move" aria-hidden="true"> ▲</i> : null}{moveHit ? <span className="sr-only">{`, ${THREAT_MOVES[threatMoveFor(resolutionContext)].label}에 맞는 카드 성공률 +${Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p`}</span> : null}</b>
+                        <b className="bp-chance">성공 {chancePct}%{moveHit ? <i className="bp-card-move" aria-hidden="true">맞는 대응</i> : null}{moveHit ? <span className="sr-only">{`, ${THREAT_MOVES[threatMoveFor(resolutionContext)].label}에 맞는 카드 성공률 +${Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p`}</span> : null}</b>
                         {recoveryAfter ? <b className="bp-chance bp-chance-gain" data-bp-recovery-after="true">{recoveryAfter}</b> : null}
                         {key.stamina ? <span className="bp-card-stamina">{key.stamina}</span> : null}
                         <span className="bp-card-costs">{key.failure.length ? `실패하면 ${key.failure.join(" · ")}` : "실패해도 대가 적음"}</span>

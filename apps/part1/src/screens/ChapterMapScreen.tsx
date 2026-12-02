@@ -434,8 +434,29 @@ export const ChapterMapScreen: React.FC = () => {
       const unionTop = Math.min(rect.top, currentRect?.top ?? rect.top);
       const unionBottom = Math.max(rect.bottom, currentRect?.bottom ?? rect.bottom);
       const unionFits = unionBottom - unionTop <= visibleBottom - visibleTop;
-      const spanTop = unionFits ? unionTop : rect.top;
-      const spanBottom = unionFits ? unionBottom : rect.bottom;
+      let spanTop = unionFits ? unionTop : rect.top;
+      let spanBottom = unionFits ? unionBottom : rect.bottom;
+      let spanOk = unionFits;
+      // r227 (eval r226 rows 1/2/25/36): where the info panel stacks under the board (phones), the current place's
+      // description (the CH01 required-goal sentence lives there) sat 87px under the 「다음 행동」 bar after the arrival
+      // scroll. The description is kept in view with the player's own place; the next stop joins when it still fits.
+      const infoHeader = document.querySelector<HTMLElement>(".map-screen .map-info > header");
+      const descElement = document.querySelector<HTMLElement>(".map-screen .map-current-description");
+      const boardElement = canvasRef.current?.closest(".map-board");
+      const descRect = descElement?.getBoundingClientRect();
+      if (descRect && descRect.height > 0 && boardElement && descRect.top >= boardElement.getBoundingClientRect().bottom - 4) {
+        const headerTop = infoHeader ? infoHeader.getBoundingClientRect().top : descRect.top;
+        const ownTop = currentRect?.top ?? rect.top;
+        const room = visibleBottom - visibleTop;
+        const tries: Array<[number, number]> = [
+          [Math.min(spanTop, headerTop), Math.max(spanBottom, descRect.bottom)],
+          [Math.min(spanTop, descRect.top), Math.max(spanBottom, descRect.bottom)],
+          [Math.min(ownTop, headerTop), descRect.bottom],
+          [ownTop, descRect.bottom],
+        ];
+        const fit = tries.find(([top, bottom]) => bottom - top <= room);
+        if (fit) { spanTop = fit[0]; spanBottom = fit[1]; spanOk = true; }
+      }
       if (spanTop >= visibleTop && spanBottom <= visibleBottom) {
         if (attempt < 2) settleTimer = window.setTimeout(() => settle(attempt + 1), 420);
         return;
@@ -443,7 +464,7 @@ export const ChapterMapScreen: React.FC = () => {
       const boardTop = canvasRef.current?.closest(".map-board")?.getBoundingClientRect().top;
       const top = boardTop !== undefined && spanBottom - boardTop <= visibleBottom - visibleTop
         ? Math.max(0, window.scrollY + boardTop - visibleTop)
-        : unionFits
+        : spanOk
           ? Math.max(0, window.scrollY + (spanBottom > visibleBottom ? spanBottom - visibleBottom : spanTop - visibleTop))
           : Math.max(0, window.scrollY + rect.top - Math.max(visibleTop, (window.innerHeight - rect.height) / 2));
       window.scrollTo({ top, behavior: reduceMotion || compactLandscape ? "auto" : "smooth" });
