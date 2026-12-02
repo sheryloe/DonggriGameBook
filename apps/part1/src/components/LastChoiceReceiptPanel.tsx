@@ -113,7 +113,7 @@ export const LastChoiceReceiptPanel: React.FC = () => {
   return (
     <aside className="last-choice-receipt receipt-panel tactical-frame" data-testid="part1-last-choice-receipt" data-selector-input-hash={model.inputHash} data-collapsed={open ? undefined : "true"} aria-label="방금 선택 결과">
       <header>
-        <div><p className="eyebrow">방금 선택</p><strong>{model.receipt.choiceLabel}</strong>{!open && (axisSummary || statSummary || survivalSummary) ? <small className="receipt-axis-summary" data-receipt-axis-summary="true">{[survivalSummary, statSummary, axisSummary].filter(Boolean).join(" · ")}</small> : null}</div>
+        <div><p className="eyebrow">방금 선택</p><strong title={model.receipt.choiceLabel}>{model.receipt.choiceLabel}</strong>{!open && (axisSummary || statSummary || survivalSummary) ? <small className="receipt-axis-summary" data-receipt-axis-summary="true"><span className="receipt-summary-survival">{survivalSummary}</span>{statSummary ? <span className="receipt-summary-items">{survivalSummary ? " · " : ""}{statSummary}</span> : null}{axisSummary ? <span className="receipt-summary-route">{survivalSummary || statSummary ? " · " : ""}{axisSummary}</span> : null}</small> : null}</div>
         <button type="button" className="receipt-toggle" aria-expanded={open} onClick={() => setCollapsed((value) => !value)}>{open ? "접기" : model.allRows.length > 1 ? `자세히 ${model.allRows.length}줄` : "자세히"}</button>
       </header>
       {/* r219 (rubric 26): on a phone's event screen the 「현장 감각」 strip is folded away (CSS) and shows here, in the opened panel. */}

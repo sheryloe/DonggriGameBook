@@ -506,3 +506,15 @@
   :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-cause):has(.encounter-settlement-tip) { min-height: 404px !important; }
   :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-cause):has(.encounter-settlement-defeat):has(.encounter-settlement-tip) { min-height: 452px !important; }
 }
+
+/* r230 (rubric 16/33): the first-fight note is one 44px line (it was a paragraph of 79px at 320, 58-68px at 375) that opens the full text under it. The line names the note's one number (the 「맞는 대응」 bonus);
+   the whole explanation is one tap away and is still the same <p> (data-part1-battle-note on the wrapper). */
+.encounter-screen .encounter-head-note-fold { display: grid; gap: 4px; margin: 0; }
+.encounter-screen .encounter-head-note-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 4px 10px; margin: 0;
+  border: 1px solid var(--line-soft); border-radius: 4px; background: rgba(156, 207, 214, 0.06); color: var(--text-muted);
+  font: inherit; font-size: max(0.75rem, 12px); font-weight: 700; line-height: 1.25; text-align: left; cursor: pointer;
+}
+.encounter-screen .encounter-head-note-toggle > span:first-child { min-width: 0; flex: 1 1 auto; word-break: keep-all; }
+.encounter-screen .encounter-head-note-toggle > span:last-child { flex: 0 0 auto; color: var(--accent-color); white-space: nowrap; }
+.encounter-screen .encounter-head-note-toggle[aria-expanded="true"] { background: rgba(156, 207, 214, 0.12); }

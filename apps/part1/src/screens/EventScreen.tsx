@@ -998,13 +998,18 @@ const EventScreenBody: React.FC = () => {
           }
           const hits = (zoneTop: number, zoneBottom: number) => rects.filter((rect) => rect.bottom > zoneTop && rect.top < zoneBottom);
           const baseBottom = viewport - 8;
-          const blockers = hits(baseBottom - bandHeight - 2, viewport);
+          // r230 (rubric 26): a line that is being typed is text too: when it sits where the bar is (measured up to 49px of overlap in the 320 runs), the bar steps aside until the text has moved on
+          // (a control under the bar lifts it, text cannot be lifted over, so the bar is hidden; 건너뛰기 stays at the top of the text).
+          const textRects = Array.from(document.querySelectorAll<HTMLElement>(".event-screen .scene-block .typing-container, .event-screen .event-title")).map((node) => node.getBoundingClientRect()).filter((rect) => rect.width >= 2 && rect.height >= 2);
+          const textHits = (zoneTop: number, zoneBottom: number) => textRects.some((rect) => rect.bottom > zoneTop && rect.top < zoneBottom);
+          if (textHits(baseBottom - bandHeight, baseBottom)) show = false;
+          const blockers = show ? hits(baseBottom - bandHeight - 2, viewport) : [];
           if (blockers.length > 0) {
             const hud = document.querySelector<HTMLElement>(".hud-container");
             const hudBottom = hud && ["sticky", "fixed"].includes(getComputedStyle(hud).position) ? hud.getBoundingClientRect().bottom : 0;
             const liftedBottom = Math.min(...blockers.map((rect) => rect.top)) - 8;
             const liftedTop = liftedBottom - bandHeight;
-            if (liftedTop >= hudBottom + 8 && hits(liftedTop - 2, liftedBottom + 2).length === 0) lift = Math.round(baseBottom - liftedBottom);
+            if (liftedTop >= hudBottom + 8 && hits(liftedTop - 2, liftedBottom + 2).length === 0 && !textHits(liftedTop, liftedBottom)) lift = Math.round(baseBottom - liftedBottom);
             else show = false;
           }
         }
@@ -1119,7 +1124,7 @@ const EventScreenBody: React.FC = () => {
             {speakerId && hasTrackedTrust(speakerId) ? (
               <div className="trust-indicator" title={`${speakerLabel} 상호 신뢰: ${trustBand}`}>
                 <span className="eyebrow">상호 신뢰 · {trustBand}</span>
-                <div className="trust-meter" aria-label={`${speakerLabel} 신뢰도 ${trustValue}%`}><div style={{ width: `${trustValue}%` }} /></div>
+                <div className="trust-meter" role="img" aria-label={`${speakerLabel} 신뢰도 ${trustValue}%`}><div style={{ width: `${trustValue}%` }} /></div>
               </div>
             ) : null}
           </header>
@@ -1194,7 +1199,7 @@ const EventScreenBody: React.FC = () => {
       <div className="scanline-overlay" />
       <section className="event-layout novel-event-layout" data-vertical-slice={isCh01VerticalSlice ? "ch01" : undefined}>
         <article className={`event-copy glass-panel tactical-frame event-pressure-${event.event_type}${isOutcome && outcomeKind !== "unique-emotional-beat" ? " is-outcome-compact" : ""}`} onClick={skipReveal} onKeyDown={(keyEvent) => { if (!revealDone && (keyEvent.key === "Enter" || keyEvent.key === " ")) { keyEvent.preventDefault(); skipReveal(); } }}>
-          {!revealDone ? <button type="button" className="event-reveal-skip" data-reveal-skip="true" aria-label="본문 표시를 건너뛰고 선택지를 바로 연다" onClick={(clickEvent) => { clickEvent.stopPropagation(); skipReveal(); }}>건너뛰기</button> : null}
+          {!revealDone ? <button type="button" className="event-reveal-skip" data-reveal-skip="true" aria-label="건너뛰기 — 본문 표시를 건너뛰고 선택지를 바로 연다" onClick={(clickEvent) => { clickEvent.stopPropagation(); skipReveal(); }}>건너뛰기</button> : null}
           <header className="novel-event-header">
             <div className="novel-event-meta">
               {/* Gamer review 22: two framed tags 「현장 기록 // 제1장」「시점 // 기록국 회수대원 서지훈」 on every scene read as
@@ -1286,7 +1291,7 @@ const EventScreenBody: React.FC = () => {
                         {speakerId && hasTrackedTrust(speakerId) ? (
                           <div className="trust-indicator" title={`${speakerLabel} 상호 신뢰: ${trustBand}`}>
                             <span className="eyebrow">상호 신뢰 · {trustBand}</span>
-                            <div className="trust-meter" aria-label={`${speakerLabel} 신뢰도 ${trustValue}%`}>
+                            <div className="trust-meter" role="img" aria-label={`${speakerLabel} 신뢰도 ${trustValue}%`}>
                               <div style={{ width: `${trustValue}%` }} />
                             </div>
                           </div>

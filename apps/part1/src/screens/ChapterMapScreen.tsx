@@ -17,6 +17,7 @@ import { checkConditions, describeConditions } from "../engine/conditions";
 import { fastestMapRouteHours, findReachableMapPath, layoutChapterMap } from "../utils/chapterMapLayout";
 import { isItemEligibleForChapter } from "../utils/itemSemantics";
 import { requiredObjectiveEventIdsAt, requiredObjectivesClosedByMove } from "../utils/deadlineEventPolicy";
+import { buildLastChoiceSelectorModel } from "../utils/lastChoiceSelector";
 import "../styles/map-polish.css";
 
 // UI polish 2026-10-03 (gamer review 41/49): from this canvas width up, the map is laid out in two dimensions on the
@@ -714,6 +715,16 @@ export const ChapterMapScreen: React.FC = () => {
     return value.includes(axis) ? value : `${axis} ${value}`;
   }).join(" · ");
   const showRouteAxes = routeAxesAnySet || chapter.chapter_id !== "CH01";
+  // r230 (rubric 10): which of the four axes the choice just made moved, read from the same receipt as the 「방금 선택」 band (before → after of the route values; nothing is guessed). No receipt: no line.
+  const lastChoiceReceipt = buildLastChoiceSelectorModel(chapter, store, 7, contentLoader).receipt;
+  const lastAxisMoves = lastChoiceReceipt
+    ? lastChoiceReceipt.axisMutations.filter((mutation) => routeAxes.some(([, key]) => key === mutation.key) && mutation.before !== mutation.after && typeof mutation.after === "string")
+    : [];
+  const lastAxisText = lastChoiceReceipt
+    ? lastAxisMoves.length > 0
+      ? `방금: ${lastAxisMoves.map((mutation) => { const axis = String(routeAxes.find(([, key]) => key === mutation.key)?.[0] ?? "").replace(/ 경로$/u, ""); return `${axis} ${routeValueLabel(mutation.before)}→${routeValueLabel(mutation.after)}`; }).join(" · ")}`
+      : "방금: 경로 값 그대로"
+    : null;
   const nextActionTitle = requiredHere ? "이곳에 필수 사건이 남음 · 「이곳 사건 열기」"
     : leaveClosedCount > 0 && suggestedNode ? `가면 필수 목표 ${leaveClosedCount}개를 못 챙김 · ${suggestedNode.name}`
     : travelTarget
@@ -876,7 +887,7 @@ export const ChapterMapScreen: React.FC = () => {
               </div>
             </section>
             {/* r223 (rubric 10): the four route axes sit right under the 「다음 행동」 summary, above the warnings, so they are on the first screen with it. */}
-            {showRouteAxes ? <p className="map-route-axes tactical-frame" data-map-route-axes="true" role="note" title="결말 조건표는 이 네 경로 값을 읽습니다. 「…성향」 점수는 읽지 않습니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다." aria-label={`결말이 읽는 경로 값. ${routeAxesText}. 성향 점수는 결말 조건에 쓰이지 않습니다.`}>{routeAxesText}</p> : null}
+            {showRouteAxes ? <p className="map-route-axes tactical-frame" data-map-route-axes="true" role="note" title="결말 조건표는 이 네 경로 값을 읽습니다. 「…성향」 점수는 읽지 않습니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다." aria-label={`결말이 읽는 경로 값. ${routeAxesText}.${lastAxisText ? ` ${lastAxisText}.` : ""} 성향 점수는 결말 조건에 쓰이지 않습니다.`}>{routeAxesText}{lastAxisText ? <span className="map-route-axes__last" data-map-axis-last="true">{` · ${lastAxisText}`}</span> : null}</p> : null}
             {recoveryWarning ? <p className="map-recovery-warning tactical-frame" data-map-recovery-warning="true" role="note" style={{ color: "var(--primary-color)" }}>{recoveryWarning}</p> : null}
             {interruptedFightNote ? <p className="map-recovery-warning tactical-frame" data-map-battle-resume-note="true" data-part1-battle-resume-note="true" role="note">{interruptedFightNote}</p> : null}
             {strainLine ? <p className="map-recovery-warning map-strain-line tactical-frame" data-map-strain-line="true" role="note" style={{ color: "var(--gold-color)" }}>{strainLine}</p> : null}
@@ -1023,10 +1034,12 @@ export const ChapterMapScreen: React.FC = () => {
             const moveRisk = moveCost ? travelCostText(moveCost) : null;
             const moveInfectionWarning = isReachable ? travelInfectionWarning(moveCost, infectionNow) : null;
             return (
-              <button key={node.node_id} type="button" data-map-node-id={node.node_id} aria-current={isCurrent ? "location" : undefined} data-travel-target={isTravelTarget ? "true" : undefined} className={`map-node tactical-frame ${isCurrent ? "current" : ""} ${isVisited ? "visited" : ""} ${isEnabled ? "reachable" : ""} ${isTravelTarget ? "travel-target" : ""} ${nodeType}`} title={[blockedReason ? `필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : node.name, keyLockLineFull].filter(Boolean).join(" — ")} aria-label={[blockedReason ? `${node.name}, 잠긴 경로, 필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : moveRisk ? `${node.name}, ${moveRisk}` : node.name, moveInfectionWarning, deadlineWarning?.text, ...deadlinesHere.map((row) => `${row.deadline.label} 기한 장소, ${hoursText(row.hoursLeft)} 남음`), keyLockWhy ? (keyEventState === "partial" ? `${reachLine ? "도착하면 열 사건 있음" : "열 수 있는 사건 있음"}, ${keyLockLineFull}` : `핵심 사건 잠김, 열리려면 ${keyLockWhyFull}`) : null, blockedReason ? reachLine : null, strandsTarget || leavesObjectives ? strandsTextFull : null, isRestEligibleNode(currentChapterId, node) ? "은신처" : null, nothingLeft ? "남은 일 없음" : null].filter(Boolean).join(", ")} style={{ left: mapLayout.points[node.node_id].x, top: mapLayout.points[node.node_id].y, background: isCurrent ? "var(--accent-color)" : isTravelTarget ? "linear-gradient(rgba(219,176,92,0.24), rgba(219,176,92,0.24)), rgba(8, 10, 11, 0.86)" : isEnabled ? "linear-gradient(rgba(156, 207, 214, 0.2), rgba(156, 207, 214, 0.2)), rgba(8, 10, 11, 0.84)" : "rgba(5, 7, 8, 0.85)", borderColor: isCurrent ? "var(--accent-color)" : isTravelTarget ? "var(--gold-color)" : isEnabled ? "rgba(156, 207, 214, 0.5)" : "rgba(255, 255, 255, 0.15)", color: isCurrent ? "#08262a" : "inherit", boxShadow: isCurrent ? "0 0 20px var(--accent-glow)" : isTravelTarget ? "0 0 18px rgba(219,176,92,0.28)" : isEnabled ? "0 0 10px rgba(156, 207, 214, 0.1)" : "none", width: mapLayout.nodeWidth }} onClick={() => { if (isEnabled) selectMapNode(node); }} disabled={!isEnabled}>
+              <button key={node.node_id} type="button" data-map-node-id={node.node_id} aria-current={isCurrent ? "location" : undefined} data-travel-target={isTravelTarget ? "true" : undefined} className={`map-node tactical-frame ${isCurrent ? "current" : ""} ${isVisited ? "visited" : ""} ${isEnabled ? "reachable" : ""} ${isTravelTarget ? "travel-target" : ""} ${nodeType}`} title={[blockedReason ? `필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : node.name, keyLockLineFull].filter(Boolean).join(" — ")} style={{ left: mapLayout.points[node.node_id].x, top: mapLayout.points[node.node_id].y, background: isCurrent ? "var(--accent-color)" : isTravelTarget ? "linear-gradient(rgba(219,176,92,0.24), rgba(219,176,92,0.24)), rgba(8, 10, 11, 0.86)" : isEnabled ? "linear-gradient(rgba(156, 207, 214, 0.2), rgba(156, 207, 214, 0.2)), rgba(8, 10, 11, 0.84)" : "rgba(5, 7, 8, 0.85)", borderColor: isCurrent ? "var(--accent-color)" : isTravelTarget ? "var(--gold-color)" : isEnabled ? "rgba(156, 207, 214, 0.5)" : "rgba(255, 255, 255, 0.15)", color: isCurrent ? "#08262a" : "inherit", boxShadow: isCurrent ? "0 0 20px var(--accent-glow)" : isTravelTarget ? "0 0 18px rgba(219,176,92,0.28)" : isEnabled ? "0 0 10px rgba(156, 207, 214, 0.1)" : "none", width: mapLayout.nodeWidth }} onClick={() => { if (isEnabled) selectMapNode(node); }} disabled={!isEnabled}>
                 {nodeThumb ? <span className="map-node-thumb-frame" aria-hidden="true"><img className="map-node-thumb" src={nodeThumb} alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ transformOrigin: `${thumbFocus(node.node_id).x}% ${thumbFocus(node.node_id).y}%` }} /></span> : null}
                 <div className="map-node-icon" aria-hidden="true" />
                 <span className="map-node-name">{node.name}</span>
+                {/* r230 (rubric 48): the button's name is its visible text plus this line (a replaced aria-label made axe report label-content-name-mismatch: the visible state/description was not in the name). */}
+                <span className="sr-only">{" — "}{[blockedReason ? `${node.name}, 잠긴 경로, 필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : moveRisk ? `${node.name}, ${moveRisk}` : node.name, moveInfectionWarning, deadlineWarning?.text, ...deadlinesHere.map((row) => `${row.deadline.label} 기한 장소, ${hoursText(row.hoursLeft)} 남음`), keyLockWhy ? (keyEventState === "partial" ? `${reachLine ? "도착하면 열 사건 있음" : "열 수 있는 사건 있음"}, ${keyLockLineFull}` : `핵심 사건 잠김, 열리려면 ${keyLockWhyFull}`) : null, blockedReason ? reachLine : null, strandsTarget || leavesObjectives ? strandsTextFull : null, isRestEligibleNode(currentChapterId, node) ? "은신처" : null, nothingLeft ? "남은 일 없음" : null].filter(Boolean).join(", ")}</span>
                 {isCurrent ? <small className="map-node-state">현재 위치</small> : isTravelTarget ? <small className="map-node-state">이동 목표</small> : null}
                 {isCurrent && compactMap && node.description ? <small className="map-current-description" data-map-current-description="node">{node.description}</small> : null}
                 {nodeType === "safehouse" ? <small className="map-node-safehouse-label">은신처</small> : null}
@@ -1050,7 +1063,7 @@ export const ChapterMapScreen: React.FC = () => {
       </section>
       {/* Portalled to <body>: the board's backdrop-filter and the screen's entrance transform would pin a fixed bar to the board. */}
       {typeof document !== "undefined" ? createPortal(
-            <div ref={setMapBarElement} className="map-mobile-next tactical-frame map-screen-mobile-next" data-map-mobile-next={summaryOutOfView ? "shown" : "hidden"} data-map-bar-alerts={barAlertCount} aria-hidden={summaryOutOfView ? undefined : true}>
+            <div ref={setMapBarElement} role="region" aria-label="다음 행동 안내" className="map-mobile-next tactical-frame map-screen-mobile-next" data-map-mobile-next={summaryOutOfView ? "shown" : "hidden"} data-map-bar-alerts={barAlertCount} aria-hidden={summaryOutOfView ? undefined : true}>
               <button type="button" className="map-mobile-next-summary" tabIndex={summaryOutOfView ? 0 : -1} onClick={() => primaryActionRef.current?.scrollIntoView({ block: "center", behavior: "smooth" })}>
                 <span className="eyebrow">다음 행동</span>
                 <strong>{nextActionTitle}</strong>
@@ -1060,7 +1073,7 @@ export const ChapterMapScreen: React.FC = () => {
                 {suggestedCost ? <small>이동 {suggestedCost.time}시간{suggestedDeadlineNote ? ` · ${suggestedHoursLeft !== null && suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft!)} 남음`}` : ""}</small> : null}
               </button>
               <button type="button" className="secondary-action map-mobile-next-locate" tabIndex={summaryOutOfView ? 0 : -1} onClick={() => focusMapNode(suggestedNode && suggestedNode.node_id !== currentNodeId ? suggestedNode.node_id : currentNodeId ?? chapter.entry_node_id)}>{suggestedNode && suggestedNode.node_id !== currentNodeId ? "위치 보기" : "현재 위치"}</button>
-              {showRouteAxes ? <p className="map-mobile-next-axes" data-map-bar-axes="true" title={`결말이 읽는 경로 값. ${routeAxesText}`}><span className="map-mobile-next-axes__label">경로</span> {routeAxesShort}</p> : null}
+              {showRouteAxes ? <p className="map-mobile-next-axes" data-map-bar-axes="true" title={`결말이 읽는 경로 값. ${routeAxesText}${lastAxisText ? `. ${lastAxisText}` : ""}`}><span className="map-mobile-next-axes__label">경로</span> {routeAxesShort}{lastAxisText ? <span className="map-mobile-next-axes__last" data-map-bar-axis-last="true">{` · ${lastAxisText}`}</span> : null}</p> : null}
             </div>,
         document.body,
       ) : null}

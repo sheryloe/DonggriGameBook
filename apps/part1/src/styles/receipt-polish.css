@@ -72,3 +72,19 @@
     word-break: keep-all;
   }
 }
+
+/* r230 (rubric 26): below 400px the collapsed 「방금 선택」 band is a two-row grid next to the 자세히 button instead of a two- to four-line block (60/80/97px before; with the top bar it pushed the first choice card out of a 640px window):
+   row 1 = 「방금 선택」 + the price of the choice that hurts (부상·소음; wraps if it must), row 2 = the choice's name (wraps, never cut). The 44px button sets the row height, so a one- or two-line name costs nothing extra.
+   The picked-up items and the route-axis part of the summary are in the opened panel (물자 변화 / 즉시 변화 rows). The combat-reward receipt below it keeps its name on one row with its label. */
+@media (max-width: 399px) {
+  .part1-app .receipt-panel[data-collapsed="true"] { padding-block: 2px; }
+  .part1-app .receipt-panel[data-collapsed="true"] > header { align-items: center; gap: 6px; }
+  .part1-app .receipt-panel.last-choice-receipt[data-collapsed="true"] > header > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 6px; row-gap: 0; align-items: baseline; min-width: 0; }
+  .part1-app .receipt-panel.last-choice-receipt[data-collapsed="true"] > header > div > .eyebrow { grid-column: 1; grid-row: 1; margin: 0; }
+  .part1-app .receipt-panel.last-choice-receipt[data-collapsed="true"] > header > div > small.receipt-axis-summary { grid-column: 2; grid-row: 1; display: block; margin: 0; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; -webkit-line-clamp: unset; line-clamp: unset; }
+  .part1-app .receipt-panel.last-choice-receipt[data-collapsed="true"] > header > div > strong { grid-column: 1 / -1; grid-row: 2; display: block; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; -webkit-line-clamp: unset; line-clamp: unset; overflow-wrap: anywhere; word-break: keep-all; }
+  .part1-app .receipt-panel.last-choice-receipt[data-collapsed="true"] .receipt-summary-items,
+  .part1-app .receipt-panel.last-choice-receipt[data-collapsed="true"] .receipt-summary-route { display: none; }
+  .part1-app .receipt-panel.combat-reward-receipt[data-collapsed="true"] > header > div { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; row-gap: 0; min-width: 0; }
+  .part1-app .receipt-panel.combat-reward-receipt[data-collapsed="true"] > header > div > .eyebrow { margin: 0; }
+}

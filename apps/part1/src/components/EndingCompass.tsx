@@ -377,7 +377,7 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: 
         {listed.map((row) => (
           <li key={row.id} data-leading={row.id === best.id ? "true" : "false"}>
             <strong>{row.title}</strong>
-            <span className="ending-compass-dots" aria-label={row.total > 0 ? `조건 ${row.met}/${row.total + row.pending}` : `마지막 장에서 ${row.pending}개 결정`}>
+            <span className="ending-compass-dots" role="img" aria-label={row.total > 0 ? `조건 ${row.met}/${row.total + row.pending}` : `마지막 장에서 ${row.pending}개 결정`}>
               {/* r210 (final review N7): the dots match the written count (met/total+pending); conditions chapter 5 settles are empty outlines. */}
               {Array.from({ length: row.total + row.pending }, (_, index) => <i key={index} data-met={index < row.met ? "true" : "false"} data-pending={index >= row.total ? "true" : undefined} />)}
             </span>

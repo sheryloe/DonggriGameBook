@@ -225,7 +225,9 @@ function keyCostLine(pattern: EncounterPattern, preview: EncounterPatternPreview
     .filter(([, value]) => value > 0)
     .map(([label, value]) => ({ text: `${label} +${value}`, rank: value }));
   // r229 (rubric 23): a boss card rolls the fatal check on a partial result too (severity x0.5, then x2.5 in a boss fight); the face said 「실패하면 치명 6%」 and the partial result carried its own 3%. The partial odds ride on the same token.
+  // r230 (rubric 16/23): a failure under 5% used to print nothing, although the partial result rolls its own (smaller) fatal check; any partial fatal chance above 0 is written ("<1%" under one percent).
   if (preview.failure.fatalChance >= 0.05) ranked.push({ text: `치명 ${fatalPercent(preview.failure.fatalChance)}%${preview.partial.fatalChance >= 0.005 ? ` (부분도 ${fatalPercent(preview.partial.fatalChance)}%)` : ""}`, rank: 1000 });
+  else if (preview.partial.fatalChance > 0) ranked.push({ text: `치명 ${fatalPercent(Math.max(preview.failure.fatalChance, preview.partial.fatalChance))}% (부분도 ${fatalPercent(preview.partial.fatalChance)}%)`, rank: 1000 });
   ranked.sort((a, b) => b.rank - a.rank);
   // r229: with the partial odds on the fatal token the line keeps that one item (a second item made the cost line a second row on a 272px card).
   return { stamina: staminaPart, failure: ranked.slice(0, staminaPart || ranked.some((entry) => entry.text.includes("(부분도")) ? 1 : 2).map((entry) => entry.text) };
@@ -370,6 +372,7 @@ const BattleEncounter: React.FC = () => {
   const { battleState, stats, inventory, equippedItems, currentChapterId, currentNodeId, currentEventId, updateStat, addBattleLog, updateThreatPressure, removeInventoryItem, consumeEncounterResource } = useGameStore();
   const [isProcessing, setIsProcessing] = useState(false);
   const battleNote = useFirstVisitsNote("donggri-part1-battle-note-v1", 1);
+  const [battleNoteOpen, setBattleNoteOpen] = useState(false);
   // r224 (rubric 43): a fight reopened after a reload carries its round state in the battle record (`progress`): cards used and how often, the read, the breath, rounds, the tally and the stats it began with.
   const resumed = battleState?.progress;
   const [recoveryUsed, setRecoveryUsed] = useState(() => resumed?.recovery === true);
@@ -1168,7 +1171,15 @@ const BattleEncounter: React.FC = () => {
             </span>
           </div>
           {/* r214 (N1): the note shared the button row and was squeezed to 77-92px (6-8 lines). It is its own line under the buttons. */}
-          {battleNote ? <p className="encounter-head-note" data-part1-battle-note="true" role="note">「성공하면 이탈」은 성공하면 교전이 바로 끝나고, 「성공하면 이탈 가능」은 거리에 따라 끝난다. 「대응」 밑 글자는 위협의 움직임(돌진 → 수색 → 유인)이고, 성공률 옆 「맞는 대응」 카드가 그 움직임에 맞아 성공률 +{Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p다.</p> : null}
+          {/* r230 (rubric 16/33): the first-fight note was a 79px paragraph (320 phone) above the first cards. It is one 44px line that opens the whole text with a tap; the line itself says what the note is for (the card tag worth +N%p). */}
+          {battleNote ? (
+            <div className="encounter-head-note-fold" data-part1-battle-note="true" role="note">
+              <button type="button" className="encounter-head-note-toggle" aria-expanded={battleNoteOpen} onClick={() => setBattleNoteOpen((value) => !value)}>
+                <span>첫 교전 안내 · 「맞는 대응」 카드 +{Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p</span><span aria-hidden="true">{battleNoteOpen ? "접기 ▴" : "펼치기 ▾"}</span>
+              </button>
+              {battleNoteOpen ? <p className="encounter-head-note">「성공하면 이탈」은 성공하면 교전이 바로 끝나고, 「성공하면 이탈 가능」은 거리에 따라 끝난다. 「대응」 밑 글자는 위협의 움직임(돌진 → 수색 → 유인)이고, 성공률 옆 「맞는 대응」 카드가 그 움직임에 맞아 성공률 +{Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p다.</p> : null}
+            </div>
+          ) : null}
           {isBoss && !settlement && threatPressure > 0 && (!bossCardSeen || roundsPlayedRef.current === 0) ? <p className="encounter-head-note" data-part1-auto-why="true">보스전은 첫 라운드를 직접 고릅니다.</p> : null}
           {!settlement && (autoRun || autoLog.length > 0 || autoNote) ? (
             <div className="encounter-auto-panel" role="status" aria-live="polite" data-part1-auto-panel={autoRun ? "running" : "stopped"}>
