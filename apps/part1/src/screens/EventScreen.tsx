@@ -1359,9 +1359,9 @@ const EventScreenBody: React.FC = () => {
           ) : null}
           {inlineBandShown ? (
             <div ref={inlineBandRef} className="event-inline-band" data-event-inline-band="true" data-event-inline-band-count={choiceBandCount} onClick={(clickEvent) => clickEvent.stopPropagation()}>
-              <button type="button" className="event-inline-band-go" onClick={goToChoices} aria-label={singlePathChoice ? "이어지는 길로 이동" : `선택 ${choiceBandCount}개, 아래 선택지로 이동`}>
-                <span className="eyebrow" aria-hidden="true">다음 행동</span>
-                <strong aria-hidden="true">{singlePathChoice ? "이어지는 길" : `선택 ${choiceBandCount}개`}<span> ↓</span></strong>
+              <button type="button" className="event-inline-band-go" onClick={goToChoices}>
+                <span className="eyebrow">다음 행동</span>
+                <strong>{singlePathChoice ? "이어지는 길" : `선택 ${choiceBandCount}개`}<span aria-hidden="true"> ↓</span></strong>
               </button>
             </div>
           ) : null}

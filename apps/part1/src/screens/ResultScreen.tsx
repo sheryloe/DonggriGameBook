@@ -528,13 +528,27 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           {/* r216 (UI: panels stacked before the next action): the goal line and 「다른 선택으로 새 게임」 sit after the coda and the closing scene (about the third screen at 375). This one line, in the first screen, takes the reader to them;
               nothing is folded or removed, and the order of the ending text, the coda and the actions is the same. */}
           {ending && phase >= 3 ? (
-            <button type="button" className="result-jump-next tactical-frame" data-part1-jump-next="true" onClick={() => {
-              const target = document.getElementById("part1-ending-next");
-              if (!target) return;
-              target.scrollIntoView({ block: "start", behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-              if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
-              target.focus({ preventScroll: true });
-            }}>목표 확인 · 다른 선택으로 새 게임 ↓</button>
+            <div className="result-jump-row">
+              <button type="button" className="result-jump-next tactical-frame" data-part1-jump-next="true" onClick={() => {
+                const target = document.getElementById("part1-ending-next");
+                if (!target) return;
+                target.scrollIntoView({ block: "start", behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+                if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+                target.focus({ preventScroll: true });
+              }}>목표 확인 ↓</button>
+              {/* r231 (rubric 29): the way to a new game is a button in the first window too, not only a line that scrolls: it opens the same confirmation (「기록 보관하고 새 게임」 / 「취소」) and brings it into view with focus on its first button. Nothing starts or is deleted until that second press. */}
+              {handoffStatus !== "failed" ? (
+                <button type="button" className="result-jump-next result-jump-new-game tactical-frame" data-part1-jump-new-game="true" onClick={() => {
+                  playChoiceSelect(); setNewGameSaveFailed(false); setNewGameArmed(true);
+                  window.setTimeout(() => {
+                    const target = document.getElementById("result-new-game-confirm");
+                    if (!target) return;
+                    target.scrollIntoView({ block: "center", behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+                    target.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
+                  }, 80);
+                }}>다른 선택으로 새 게임</button>
+              ) : null}
+            </div>
           ) : null}
           {/* Gamer review 100: a finished record says how long it took and how much of the ending set it leaves open. */}
           {isLastChapter && ending && playedMinutes !== null ? (

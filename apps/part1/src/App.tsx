@@ -260,7 +260,7 @@ const RESUME_SCREEN_LABELS: Record<string, string> = { PROLOGUE: "프롤로그",
 
 // r216 (gap #25): the settings panel's 「만든 것 · 버전」. The release number is the one hand-kept value here; the content and media ids come from the build's own runtimeClosure.json,
 // and the credit sentences are read from the same public/media-rights.json the footer notice and /service-info.html are built from (nothing is retyped, so it cannot drift from it).
-const PART1_RELEASE_LABEL = "r230";
+const PART1_RELEASE_LABEL = "r231";
 interface MediaRightsFile { declarations?: { art?: string; tts?: string; bgm_sfx?: string }; counts?: Record<string, number>; release_boundary?: string }
 function shortClosureId(value: string): string {
   const parts = String(value ?? "").split("-");
@@ -823,8 +823,8 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
 
   if (error) {
     return (
-      <main className="resource-boot-failure" data-part1-resource-kind="content" role="alert">
-        <section className="resource-recovery-card tactical-frame">
+      <main className="resource-boot-failure" data-part1-resource-kind="content">
+        <section className="resource-recovery-card tactical-frame" role="alert">
           <p className="eyebrow">작전 기록 연결 실패</p>
           <h1>{error}</h1>
           <p>저장 데이터는 그대로 보존했습니다. 네트워크를 확인한 뒤 같은 기록을 다시 요청할 수 있습니다.</p>

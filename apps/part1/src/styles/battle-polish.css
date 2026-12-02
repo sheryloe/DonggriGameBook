@@ -518,3 +518,26 @@
 .encounter-screen .encounter-head-note-toggle > span:first-child { min-width: 0; flex: 1 1 auto; word-break: keep-all; }
 .encounter-screen .encounter-head-note-toggle > span:last-child { flex: 0 0 auto; color: var(--accent-color); white-space: nowrap; }
 .encounter-screen .encounter-head-note-toggle[aria-expanded="true"] { background: rgba(156, 207, 214, 0.12); }
+/* r231 (rubric 36): the settlement panel sat absolutely at the bottom of a stage whose height was a guess per line combination (min-height above), so a long 「획득」 list (3 named items wrapping to 3 lines at 320) or large text made the panel taller than the stage and the stage cut its top 6-8px (4 of 84 real panels). While a panel shows, a phone stage is a one-cell grid and the panel is an ordinary item at its bottom: the stage is always as tall as the panel (the guessed min-heights stay as the floor). Measured by probe_settlement_fit_r231.mjs with the longest real wording: top clip +19..+66px -> -1 (320, large text). */
+@media (max-width: 720px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement) { display: grid !important; align-items: end; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement) > :not(.encounter-scanner):not(.encounter-stamp):not(.bp-popup-stack) { grid-area: 1 / 1; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage .encounter-settlement { position: relative !important; inset: auto !important; margin: 0 8px 2px; }
+}
+/* r231 (rubric 33): the 320 first fight showed the second card inside a 640px window in 7-11 of 16 real hands (r230 preview runs; the hand decides, a card is 68-96px). Below 375px the remaining padding and gaps give back 22-28px without touching any text, size or 44px target:
+   card block padding 4 -> 3px and card gap 4 -> 2px, the threat-kind and key-rule boxes lose their 1px padding, the place line keeps 2px (was 6px) before the kind rule, the pressure panel's top padding 10 -> 6px, the chip row's padding 2 -> 1px,
+   the collapsed 「방금 선택」 band has no block padding (its 44px button sets the height) and the response panel's top padding is 2px. Measured per rule on the same real hands (EXPERIMENTS, preview r230 320x640 first): hint margin -4, panel padding -2 (the rest on the DEV hand). */
+@media (max-width: 374px) {
+  .part1-app .encounter-screen .encounter-buttons .encounter-action-card.bp-card { padding-block: 3px !important; }
+  .part1-app .encounter-screen .encounter-buttons { gap: 2px !important; }
+  .part1-app .encounter-screen .encounter-header .encounter-kind-rule,
+  .part1-app .encounter-screen .encounter-header .encounter-key-rule { padding-block: 0 !important; }
+  .part1-app .encounter-screen .encounter-header .encounter-hint { margin-bottom: 2px !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage .encounter-pressure { padding-top: 6px !important; }
+  .part1-app .encounter-screen .encounter-tags .status-chip { padding-block: 1px !important; }
+  .part1-app[data-screen-id="BATTLE"] .last-choice-receipt { padding-block: 0 !important; }
+  .part1-app .encounter-screen .encounter-actions { padding-top: 2px !important; }
+}
+/* r231 (rubric 48): the battle log scrolls (max-height) so it is a keyboard stop (tabindex 0, axe scrollable-region-focusable); it shows where the focus is. */
+.encounter-screen .battle-log-list:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+

@@ -1074,7 +1074,7 @@ const BattleEncounter: React.FC = () => {
           {stamp ? <div key={stamp.key} className="encounter-stamp" data-outcome={stamp.outcome} role="status" aria-live="polite">{stamp.text}</div> : null}
           {popups.length ? <div className="bp-popup-stack" aria-hidden="true">{popups.map((p) => <div key={p.id} className={`damage-number ${p.type}`}>{p.label}</div>)}</div> : null}
           {isBoss && !bossCardSeen ? (
-            <div className="encounter-boss-card tactical-frame" role="button" tabIndex={0} aria-label={`중대 감염체 진입: ${enemyName}. ${bossRule ?? ""} 누르면 시작`} ref={(node) => node?.focus({ preventScroll: true })} data-part1-boss-card="true" onClick={() => setBossCardSeen(true)} onKeyDown={(keyEvent) => { if (keyEvent.key === "Enter" || keyEvent.key === " ") { keyEvent.preventDefault(); setBossCardSeen(true); } }}>
+            <div className="encounter-boss-card tactical-frame" role="button" tabIndex={0} ref={(node) => node?.focus({ preventScroll: true })} data-part1-boss-card="true" onClick={() => setBossCardSeen(true)} onKeyDown={(keyEvent) => { if (keyEvent.key === "Enter" || keyEvent.key === " ") { keyEvent.preventDefault(); setBossCardSeen(true); } }}>
               <p className="eyebrow">중대 감염체 · {chapterLabel(currentChapterId)}</p>
               <strong>{enemyName}</strong>
               <span>{bossRule ?? "다 쓰러뜨리지 않아도 된다. 길이 열리면 빠져나간다."}</span>
@@ -1082,7 +1082,7 @@ const BattleEncounter: React.FC = () => {
             </div>
           ) : null}
           {settlement ? (
-            <div className="encounter-settlement tactical-frame" role="button" tabIndex={0} aria-label={`${settlement.success ? "이탈 정산" : "조우 손실"} — 누르면 다음 장면`} ref={(node) => node?.focus({ preventScroll: true })} data-part1-encounter-settlement={settlement.success ? "escaped" : "lost"} onClick={skipSettlement} onKeyDown={(keyEvent) => { if (keyEvent.key === "Enter" || keyEvent.key === " ") { keyEvent.preventDefault(); skipSettlement(); } }}>
+            <div className="encounter-settlement tactical-frame" role="button" tabIndex={0} ref={(node) => node?.focus({ preventScroll: true })} data-part1-encounter-settlement={settlement.success ? "escaped" : "lost"} onClick={skipSettlement} onKeyDown={(keyEvent) => { if (keyEvent.key === "Enter" || keyEvent.key === " ") { keyEvent.preventDefault(); skipSettlement(); } }}>
               <p className="eyebrow">{settlement.success ? "이탈 정산" : "조우 손실"}</p>
               {settlement.cause ? <p className="encounter-settlement-cause" data-part1-settlement-cause="true">{settlement.cause}</p> : null}
               {settlement.tally.success + settlement.tally.partial + settlement.tally.failure > 0 ? (
@@ -1264,7 +1264,7 @@ const BattleEncounter: React.FC = () => {
 
           <div className="battle-log encounter-log">
             <p className="panel-label">최근 흔적</p>
-            <div className="battle-log-list scrollbar-hide" role="log" aria-live="polite" aria-relevant="additions" aria-label="전투 기록">
+            <div className="battle-log-list scrollbar-hide" role="log" aria-live="polite" aria-relevant="additions" aria-label="전투 기록" tabIndex={0}>
               {recentLogs.map((log, index) => {
                 const isWarning = /노출|실패|부상|오염|치명|전환|걸림/u.test(log);
                 const isSuccess = /생존|통과|차단|우회|제압|거리 확보|응급|시선 유도/u.test(log);

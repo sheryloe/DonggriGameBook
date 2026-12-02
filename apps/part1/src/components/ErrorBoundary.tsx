@@ -70,8 +70,8 @@ export class ErrorBoundary extends Component<Props, State> {
       // r207 (closeout A1): offline, the old 「작전 오류」 screen offered a page reload (which leaves the game for the browser's no-connection page) and a one-tap wipe.
       // A chunk failure is a connection problem: say so, keep the record, and ask for that chunk again without leaving the page.
       return (
-        <main id="part1-main" className="resource-boot-failure" data-part1-screen-chunk-failure={chunkError.needsReload ? "reload" : "retry"} role="alert">
-          <section className="resource-recovery-card tactical-frame">
+        <main id="part1-main" className="resource-boot-failure" data-part1-screen-chunk-failure={chunkError.needsReload ? "reload" : "retry"}>
+          <section className="resource-recovery-card tactical-frame" role="alert">
             <p className="eyebrow">화면 연결 실패</p>
             <h1>{chunkError.needsReload ? "다음 화면을 받지 못했습니다." : "연결이 끊겨 다음 화면을 받지 못했습니다."}</h1>
             <p data-part1-save-failed={saveFailed ? "true" : undefined}>

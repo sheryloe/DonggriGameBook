@@ -323,3 +323,10 @@
 @media (min-width: 900px) {
   .result-screen .result-jump-next { display: none; }
 }
+/* r231 (rubric 29): the first-window row under the ending title is two buttons side by side (「목표 확인 ↓」 scrolls to the goal line, 「다른 선택으로 새 게임」 opens the confirmation and scrolls to it); each is 44px+ and wraps its label instead of cutting it. */
+.result-screen .result-jump-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.result-screen .result-jump-row .result-jump-next { flex: 1 1 108px; margin-top: 0; padding: 6px 8px; line-height: 1.25; word-break: keep-all; }
+@media (min-width: 900px) {
+  .result-screen .result-jump-row { display: none; }
+}
+
