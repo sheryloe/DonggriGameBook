@@ -51,10 +51,9 @@
   opacity: 0.7;
   white-space: nowrap;
 }
+/* r228: the tags sit inside the chance line (BattleScreen cardTags); the wrapper is transparent so each tag is its own item of that flex-wrap row. */
 .encounter-screen .encounter-buttons .bp-card-tags {
-  display: flex !important;
-  flex-wrap: wrap;
-  gap: 4px;
+  display: contents !important;
 }
 .encounter-screen .encounter-buttons .bp-card-tags .encounter-slip-tag {
   display: inline-block !important;
@@ -424,4 +423,63 @@
 /* r227: the same compact pressure panel (14px above, 4px below, 4px gap; the bar still rides the bottom edge of the picture) for the large text size on a 360px phone, where the boss hand's second card ended up to 25px under the fold. */
 @media (max-width: 374px) {
   :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage .encounter-pressure { padding-top: 14px !important; padding-bottom: 4px !important; gap: 4px !important; }
+}
+
+/* r228 (rubric 33): at 320 the exposure panel / 「대응」 row (label + 「이 교전 자동 진행」 + 「수치 펼치기」) needed 305px but the card is 272px wide, so the grid track grew to 305px and the whole response column (the first-round note, the cards,
+   「수치 펼치기」) ran 10px past the window edge (the r227 check measured the document width, which a clipped column does not change). The column is now exactly the card width (a track that may shrink to 0), and the auto button's text may take two lines
+   (the row stays 44px) so the row fits 272px. */
+@media (max-width: 640px) {
+  .part1-app .encounter-screen .encounter-actions { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 340px) {
+  .part1-app .encounter-screen .encounter-buttons-head .encounter-auto-toggle { flex: 0 1 auto; max-width: 88px; white-space: normal; line-height: 1.2; padding: 4px 8px; text-align: center; }
+}
+
+/* r228 (rubric 33/34): the overflow fix above gives the response column its true 272px (320) / 312px (360); the cards wrapped their title and chance line more and the second card fell back under the fold (320 ordinary 10/16 -> 6/16, large 360 boss 13/16 -> 5/16 on the layout probe).
+   Below 375px the screen and the response panel give back side padding (12 -> 8px each side, the cards' own 13 -> 9px), the card title is 0.95rem (15.2px, text floor 12px untouched), and the gaps between the stacked blocks are 6px / 4px.
+   Only paddings, gaps and the title size: every line of text, the 44px targets and the 12px floor stay. */
+@media (max-width: 374px) {
+  .part1-app .encounter-screen { padding-inline: 8px !important; gap: 6px !important; }
+  .part1-app .encounter-screen .encounter-actions { padding: 8px 8px !important; }
+  .part1-app .encounter-screen .encounter-layout { gap: 4px !important; }
+  .part1-app .encounter-screen .encounter-buttons .encounter-action-card.bp-card { padding-inline: 9px !important; }
+  .part1-app .encounter-screen .encounter-buttons .bp-card-title { font-size: 0.95rem !important; }
+}
+
+/* r228: the real first screen of a fight carries more than the layout probe's (the 「방금 선택」 strip, a two-line boss/ambush box, five exposure chips that wrap, a two-line read line in the pressure panel). Below 375px the exposure chips,
+   the header lines, the receipt strip and the pressure panel give back padding and line spacing (measured on the same real hands: -20 to -49px, mean -27, at 320; no text, size or target change). */
+@media (max-width: 374px) {
+  .part1-app .encounter-screen .encounter-tags { gap: 3px !important; }
+  .part1-app .encounter-screen .encounter-tags .status-chip { padding: 2px 3px !important; }
+  .part1-app .encounter-screen .survivor-panel { gap: 2px 8px !important; }
+  .part1-app .encounter-screen .encounter-boss-rule { margin-top: 2px !important; line-height: 1.3 !important; }
+  .part1-app .encounter-screen .encounter-header .encounter-hint,
+  .part1-app .encounter-screen .encounter-ambush-line { line-height: 1.3 !important; margin-top: 0 !important; }
+  .part1-app .encounter-screen .encounter-header h1 { font-size: 1.3rem !important; }
+  .part1-app[data-screen-id="BATTLE"] .last-choice-receipt { padding: 2px 8px !important; }
+  .part1-app[data-screen-id="BATTLE"] .part1-receipt-strip { margin-block: 0 !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage .encounter-pressure { padding-top: 10px !important; padding-bottom: 2px !important; gap: 2px !important; }
+}
+
+/* r228 (second pass, same real hands: second card bottom -29 to -37px, 1/10 -> 6/10 at 320): below 375px the cards give back vertical padding (6 -> 4px), row gap (3 -> 1px), line heights (chance line 1.45 -> 1.3, title 1.35 -> 1.25) and the gap between cards (5 -> 4px);
+   the response panel's top padding is 4px and its row gap 2px, the 「대응」 row has no top margin, the screen gap is 4px, the title line is 1.1. Same text, sizes (title 15.2px, 12px floor) and 44px targets. */
+@media (max-width: 374px) {
+  .part1-app .encounter-screen .encounter-buttons .encounter-action-card.bp-card { padding-block: 4px !important; gap: 1px !important; }
+  .part1-app .encounter-screen .encounter-buttons .bp-card-key { line-height: 1.3 !important; }
+  .part1-app .encounter-screen .encounter-buttons .bp-card-title { line-height: 1.25 !important; }
+  .part1-app .encounter-screen .encounter-buttons { gap: 4px !important; }
+  .part1-app .encounter-screen .encounter-actions { padding: 4px 8px 8px !important; gap: 2px !important; }
+  .part1-app .encounter-screen .encounter-buttons-head { margin-top: 0 !important; }
+  .part1-app .encounter-screen .survivor-panel { row-gap: 1px !important; }
+  .part1-app .encounter-screen { gap: 4px !important; }
+  .part1-app .encounter-screen .encounter-header h1 { line-height: 1.1 !important; }
+  .part1-app .encounter-screen .encounter-header .eyebrow { margin-bottom: 0 !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage .encounter-pressure { line-height: 1.25 !important; }
+}
+
+/* r228: the partial chance sits at the end of the cost line below 375px (BattleScreen bp-card-partial-key) so the card name gets the whole title row; from 375px up it stays in the title row. */
+.encounter-screen .encounter-buttons .bp-card-partial-key { display: none; }
+@media (max-width: 374px) {
+  .part1-app .encounter-screen .encounter-buttons .bp-card-partial-title { display: none !important; }
+  .part1-app .encounter-screen .encounter-buttons .bp-card-partial-key { display: inline; margin-left: auto; padding-left: 8px; }
 }

@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.part1_chapter_quality.v1",
-  "generated_at": "2026-12-01T23:41:36.305Z",
+  "generated_at": "2026-12-02T03:40:13.859Z",
   "method": "agent playthrough on 2026-08-08 plus static measurement; each lens is 10 points, 50 per chapter",
   "lenses": {
     "prose": "제목 메아리와 3회를 넘는 문장 반복",
@@ -77,7 +77,7 @@
         "third_person_in_dialogue": 0,
         "foreign_speaker": 2,
         "outcome_repeats_action": 14,
-        "duplicate_line_types": 13,
+        "duplicate_line_types": 12,
         "worst_line_repeat": 2,
         "excess_repeats_over_3": 0,
         "choiceless_events": 0

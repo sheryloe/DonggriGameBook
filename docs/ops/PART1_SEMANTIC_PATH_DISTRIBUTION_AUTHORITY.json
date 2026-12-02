@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-12-01T23:36:45.696Z",
+  "frozen_at_utc": "2026-12-02T03:35:51.252Z",
   "approval": "USER-20261127-P1-R221-UNLOCK-BATTLE-ENDING",
   "status": "decision-h8-frozen",
   "source_files": [
@@ -16,8 +16,8 @@
     },
     {
       "relative": "private/content/data/chapters/ch03.json",
-      "bytes": 261271,
-      "sha256": "12ba711be84f2aff1bbbee2a1b1e308e04aaccf2c58c4d629e2209ffaf31596e"
+      "bytes": 261277,
+      "sha256": "8c447f2ae06c88d68540dc7fb255b490e514e97f43c66e8ac36d47e4f6d23d18"
     },
     {
       "relative": "private/content/data/chapters/ch04.json",
@@ -65,7 +65,7 @@
       "sha256": "8745131626f2aa7b593b40d53dc87cf992b84a2732f555dd64dadc3a6e0d3baf"
     }
   ],
-  "source_fingerprint_sha256": "d6ed5ffb823f40b080b7436edd6bf934fd9541bba5f46d8aeda9daa447ca827c",
+  "source_fingerprint_sha256": "834410c90c3aea1da5ae228bae1bda2e0c81a7cad4e8d15da54a9c29d66b5f4f",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -422,7 +422,7 @@
     "reason": "with the closest-ending fallback the counts move from [24, 64, 64, 128, 232] (152 default-ending paths) to the declared distribution; the default ending is reached by at most 40 of 512 paths and every ending holds at least 5 % and at most 40 %."
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v58 source refresh after the 2026-12-02 r227 lane (approval USER-20261202-P1-R227-EVAL-GAPS-APP): one unrecorded chapter 3 outcome-event title (군락체 -> 유리정원) and one chapter 3 beat summary (지하층 -> 아래층); the rest of the lane is app UI/CSS/copy. No ending condition, priority, id, default, choice or event count, effect value, probability, reward or random-number order changed. Endings stay [92,64,84,160,112].",
-  "supersedes_authority_sha256": "a007de6f755cc8fe941cc0e8f51adfb1482653181b5ef041b67bc721d8d4ad22",
-  "authority_sha256": "11036bd6fef8260f06be21b372fd93f5ace51a691b261259996b9156caf977f9"
+  "refresh_reason": "P1 v59 source refresh after the 2026-12-02 r228 lane (approval USER-20261202-P1-R228-NARROW-BATTLE-MAP): the summary and first body line of one unrecorded chapter 3 outcome event (군락체 -> 유리정원, the scene-block lines are untouched); the rest of the lane is app UI/CSS/copy. No ending condition, priority, id, default, choice or event count, effect value, probability, reward or random-number order changed. Endings stay [92,64,84,160,112].",
+  "supersedes_authority_sha256": "11036bd6fef8260f06be21b372fd93f5ace51a691b261259996b9156caf977f9",
+  "authority_sha256": "79b3d7264997bcb50250bc994dd35a8fb43731749c57f64d75bdb52d7289f607"
 }

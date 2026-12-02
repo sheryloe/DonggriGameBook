@@ -1187,29 +1187,33 @@ const BattleEncounter: React.FC = () => {
               const foldedRepeat = repeatShortNote(pattern, usedCount, isObserved, isExhausted(stamina));
               const moveHit = affordable && threatMoveAnswered(pattern, threatMoveFor(resolutionContext));
               const foldedPhase = bossSecondPhaseNote(pattern, { chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss, pressurePercent });
+              // r228 (rubric 33/34): the tag row (성공하면 이탈, 빠져나가기, boss weakness) was its own 28px line between the title and the chance line; it now rides in the chance line (same flex-wrap row), so a card with a tag is one row shorter wherever the line has room.
+              const cardTags = isSlipPast || bossWeakness || opensWeakness || escapeReach ? (
+                <span className="bp-card-tags">
+                  {escapeReach ? <small className="encounter-slip-tag bp-tag-escape">{escapeReach}</small> : null}
+                  {bossWeakness ? <small className="encounter-slip-tag encounter-boss-weakness" data-boss-weakness={pattern.bossProfile}>{bossWeakness}</small> : null}
+                  {opensWeakness ? <small className="encounter-slip-tag encounter-boss-weakness bp-tag-observe">먼저 살피기 · 약점이 열린다</small> : null}
+                  {isSlipPast ? <small className="encounter-slip-tag">빠져나가기</small> : null}
+                </span>
+              ) : null;
               return (
                 <button key={`${pattern.id}-${patternRoll}-${index}`} type="button" className="tactical-frame encounter-action-card bp-card" data-affordable={affordable} data-bp-move={moveHit ? threatMoveFor(resolutionContext) : undefined} data-encounter-slip={isSlipPast ? "true" : undefined} data-bp-chance={chancePct >= 55 ? "high" : chancePct >= 40 ? "mid" : "low"} onClick={() => handlePattern(pattern)} disabled={isProcessing || !affordable} aria-describedby={`bp-cost-${index}`} title={`실패 시 전체: ${outcomeCostLabel(preview.failure, maxThreatPressure, threatPressure)}\n부분 성공: ${outcomeCostLabel(preview.partial, maxThreatPressure, threatPressure)}`}>
-                  <span className="bp-card-title"><em className="encounter-action-icon" aria-hidden="true">{patternGlyph(pattern.label, pattern.tags)}</em>{pattern.label}{affordable ? <span className="bp-card-partial" data-bp-partial={partialChancePercent(preview.chance)} title="성공하지 못해도 이 확률로 부분 성공이 됩니다. 대가는 수치 펼치기에서 봅니다.">부분 {partialChancePercent(preview.chance)}%</span> : null}<small className="bp-card-num" aria-hidden="true">[{index + 1}]</small></span>
-                  {isSlipPast || bossWeakness || opensWeakness || escapeReach ? (
-                    <span className="bp-card-tags">
-                      {escapeReach ? <small className="encounter-slip-tag bp-tag-escape">{escapeReach}</small> : null}
-                      {bossWeakness ? <small className="encounter-slip-tag encounter-boss-weakness" data-boss-weakness={pattern.bossProfile}>{bossWeakness}</small> : null}
-                      {opensWeakness ? <small className="encounter-slip-tag encounter-boss-weakness bp-tag-observe">먼저 살피기 · 약점이 열린다</small> : null}
-                      {isSlipPast ? <small className="encounter-slip-tag">빠져나가기</small> : null}
-                    </span>
-                  ) : null}
+                  <span className="bp-card-title"><em className="encounter-action-icon" aria-hidden="true">{patternGlyph(pattern.label, pattern.tags)}</em>{pattern.label}{affordable ? <span className="bp-card-partial bp-card-partial-title" data-bp-partial={partialChancePercent(preview.chance)} title="성공하지 못해도 이 확률로 부분 성공이 됩니다. 대가는 수치 펼치기에서 봅니다.">부분 {partialChancePercent(preview.chance)}%</span> : null}<small className="bp-card-num" aria-hidden="true">[{index + 1}]</small></span>
                   {/* UI polish (gamer review 32/40): folded, a card is the chance and the two costs that decide it. */}
                   <span className="bp-card-key">
                     {affordable ? (
                       <>
                         <b className="bp-chance">성공 {chancePct}%{moveHit ? <i className="bp-card-move" aria-hidden="true">맞는 대응</i> : null}{moveHit ? <span className="sr-only">{`, ${THREAT_MOVES[threatMoveFor(resolutionContext)].label}에 맞는 카드 성공률 +${Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p`}</span> : null}</b>
+                        {cardTags}
                         {recoveryAfter ? <b className="bp-chance bp-chance-gain" data-bp-recovery-after="true">{recoveryAfter}</b> : null}
                         {key.stamina ? <span className="bp-card-stamina">{key.stamina}</span> : null}
                         <span className="bp-card-costs">{key.failure.length ? `실패하면 ${key.failure.join(" · ")}` : "실패해도 대가 적음"}</span>
+                        {/* r228 (rubric 33/34): below 375px the partial chance moves from the title row (where it made a 12-character card name wrap to two lines) to the end of the cost line; one of the two is shown (CSS), the other is display:none. */}
+                        <span className="bp-card-partial bp-card-partial-key" data-bp-partial-key={partialChancePercent(preview.chance)} title="성공하지 못해도 이 확률로 부분 성공이 됩니다. 대가는 수치 펼치기에서 봅니다.">부분 {partialChancePercent(preview.chance)}%</span>
                         {foldedRepeat ? <small className="bp-card-repeat" data-bp-repeat={usedCount} style={{ display: "block", flexBasis: "100%", color: "var(--gold-color)", fontSize: "0.8rem" }}>{foldedRepeat}</small> : null}
                         {foldedPhase ? <small className="bp-card-repeat bp-card-phase" data-bp-phase="true" style={{ display: "block", flexBasis: "100%", color: "var(--gold-color)", fontSize: "0.8rem" }}>{foldedPhase}</small> : null}
                       </>
-                    ) : <span className="bp-card-costs encounter-locked-need">{`기력 ${pattern.staminaCost} 필요 · 지금 ${Math.floor(stamina)}`}</span>}
+                    ) : <><span className="bp-card-costs encounter-locked-need">{`기력 ${pattern.staminaCost} 필요 · 지금 ${Math.floor(stamina)}`}</span>{cardTags}</>}
                   </span>
                   <small className="encounter-preview-full bp-card-flavor">{pattern.preview}</small>
                   {/* r70 folded the card to its two run-ending costs; the full failure and partial costs stayed only in the

@@ -2,7 +2,7 @@
   "schema": "donggrol.p1_immutable_media_index.v1",
   "status": "provisional-local-not-uploaded",
   "generated_from": "../../storage/codex-control/reports/DonggrolGameBook/2026-12-02/p1-cloudflare-staging-handoff/upload-manifest.json",
-  "source_manifest_sha256": "1d170c8e5f25588398596052e68c3db3ac6b5722406e29d21456cdfd2d0c199e",
+  "source_manifest_sha256": "b290ddb93b407330a22525f3f0307002185916d06faca0e12fd61fdccfd91a0f",
   "source_manifest_schema": "donggrol.p1_cloudflare_upload_manifest.v1",
   "source_deploy_status": "not_uploaded",
   "object_prefix": "p1/c8dcc74e648baa20",

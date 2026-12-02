@@ -388,6 +388,19 @@ export const ChapterMapScreen: React.FC = () => {
     measureCanvasRef.current?.();
   });
 
+  // r228 (eval r227 rows 25/36): below 1200px the info panel (place name + description) stacks under the whole board, so a mid-chapter arrival (the player's own place somewhere in the middle of the board) showed the place's description
+  // hundreds of px under the window (5 of 13 arrivals had it in view). On those widths the current place's description is drawn inside its own node card (the same .map-current-description element, drawn once), so wherever the card is on screen its
+  // description is too; the info panel keeps the name and the status lines. The wide layout (info panel beside the board) is unchanged.
+  const [compactMap, setCompactMap] = useState(() => (typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(max-width: 1199px)").matches : false));
+  useEffect(() => {
+    const query = window.matchMedia?.("(max-width: 1199px)");
+    if (!query) return undefined;
+    const update = () => setCompactMap(query.matches);
+    update();
+    query.addEventListener?.("change", update);
+    return () => query.removeEventListener?.("change", update);
+  }, []);
+
   useLayoutEffect(() => {
     const autoFocusNodeId = pendingTravel?.chapterId === currentChapterId
       ? nextTravelNodeId ?? currentNodeId
@@ -437,25 +450,11 @@ export const ChapterMapScreen: React.FC = () => {
       let spanTop = unionFits ? unionTop : rect.top;
       let spanBottom = unionFits ? unionBottom : rect.bottom;
       let spanOk = unionFits;
-      // r227 (eval r226 rows 1/2/25/36): where the info panel stacks under the board (phones), the current place's
-      // description (the CH01 required-goal sentence lives there) sat 87px under the 「다음 행동」 bar after the arrival
-      // scroll. The description is kept in view with the player's own place; the next stop joins when it still fits.
-      const infoHeader = document.querySelector<HTMLElement>(".map-screen .map-info > header");
-      const descElement = document.querySelector<HTMLElement>(".map-screen .map-current-description");
-      const boardElement = canvasRef.current?.closest(".map-board");
-      const descRect = descElement?.getBoundingClientRect();
-      if (descRect && descRect.height > 0 && boardElement && descRect.top >= boardElement.getBoundingClientRect().bottom - 4) {
-        const headerTop = infoHeader ? infoHeader.getBoundingClientRect().top : descRect.top;
-        const ownTop = currentRect?.top ?? rect.top;
-        const room = visibleBottom - visibleTop;
-        const tries: Array<[number, number]> = [
-          [Math.min(spanTop, headerTop), Math.max(spanBottom, descRect.bottom)],
-          [Math.min(spanTop, descRect.top), Math.max(spanBottom, descRect.bottom)],
-          [Math.min(ownTop, headerTop), descRect.bottom],
-          [ownTop, descRect.bottom],
-        ];
-        const fit = tries.find(([top, bottom]) => bottom - top <= room);
-        if (fit) { spanTop = fit[0]; spanBottom = fit[1]; spanOk = true; }
+      // r228 (eval r227 rows 25/36): the player's own card carries the place's description (compact layouts), so it is always kept on screen: when the next stop and the own card do not fit together, the own card wins (the 「다음 행동」 bar names the next move).
+      if (!unionFits && currentRect && currentRect.height > 0 && currentRect.height <= visibleBottom - visibleTop) {
+        spanTop = currentRect.top;
+        spanBottom = currentRect.bottom;
+        spanOk = true;
       }
       if (spanTop >= visibleTop && spanBottom <= visibleBottom) {
         if (attempt < 2) settleTimer = window.setTimeout(() => settle(attempt + 1), 420);
@@ -799,9 +798,11 @@ export const ChapterMapScreen: React.FC = () => {
             <p className="eyebrow" data-text="현장 시야">현장 시야</p>
             <h1 style={{ fontFamily: "var(--heading-font)", textTransform: "none" }}>{currentNode?.name ?? "작전 시작 지점"}</h1>
           </header>
-          <div className="map-current-description">
-            <p style={{ fontSize: "0.95rem", lineHeight: "1.6", color: "var(--text-main)" }}>{currentNode?.description ?? "진입 가능한 구역을 선택해 다음 작전 목표로 이동합니다."}</p>
-          </div>
+          {compactMap && currentNode?.description ? null : (
+            <div className="map-current-description">
+              <p style={{ fontSize: "0.95rem", lineHeight: "1.6", color: "var(--text-main)" }}>{currentNode?.description ?? "진입 가능한 구역을 선택해 다음 작전 목표로 이동합니다."}</p>
+            </div>
+          )}
 
           <div className="map-meta">
             <div className="status-chip tactical-frame" style={{ width: "100%", background: "rgba(156, 207, 214, 0.05)", justifyContent: "start" }}><span style={{ opacity: 0.6 }}>현재 시간:&nbsp;</span>Day {day} · {timeBlock} · {elapsedHours}시간 경과</div>
@@ -1021,6 +1022,7 @@ export const ChapterMapScreen: React.FC = () => {
                 <div className="map-node-icon" aria-hidden="true" />
                 <span className="map-node-name">{node.name}</span>
                 {isCurrent ? <small className="map-node-state">현재 위치</small> : isTravelTarget ? <small className="map-node-state">이동 목표</small> : null}
+                {isCurrent && compactMap && node.description ? <small className="map-current-description" data-map-current-description="node">{node.description}</small> : null}
                 {nodeType === "safehouse" ? <small className="map-node-safehouse-label">은신처</small> : null}
                 {canResearch ? <small className="map-node-research" data-map-node-research="true">재수색 가능</small> : null}
                 {canResearch ? <small className="map-node-research-preview" data-map-node-research-preview={researchPreview ? "items" : "count"}>{researchPreview ? `남은 것 · ${researchPreview}` : `추가 탐색 ${repeatActionsRemaining}회 남음`}</small> : null}
