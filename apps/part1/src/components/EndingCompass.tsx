@@ -357,7 +357,7 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: 
     : `다른 결말 ${rows.length - 1}곳`;
   const overrideLine = (id: string): string => {
     const reason = retrospectiveEndingId ? overriddenBy(matrix, id, retrospectiveEndingId, stats) : null;
-    return reason ? `조건은 모두 채웠지만, 우선순위가 앞선 「${reason.title}」 조건${reason.facts ? `(${reason.facts})` : ""}이 먼저 적용됐습니다` : "조건은 모두 채웠지만 이번 기록의 다른 흐름이 더 강했다";
+    return reason ? `조건은 모두 채웠지만, 우선순위가 앞선 「${reason.title}」 조건${reason.facts ? `(${reason.facts})` : ""}이 먼저 적용됐습니다` : "조건은 모두 채웠지만 이번 기록의 다른 흐름이 더 강했습니다";
   };
   const label = <p className="panel-label">{retrospectiveEndingId ? "다른 결말까지 이번 기록에 모자랐던 것" : "기록이 기울어 가는 쪽"}</p>;
   const asFold = Boolean(retrospectiveEndingId && folded) || Boolean(phoneFold && isPhone && !retrospectiveEndingId);

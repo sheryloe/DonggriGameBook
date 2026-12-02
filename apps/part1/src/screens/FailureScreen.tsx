@@ -179,8 +179,8 @@ export const FailureScreen: React.FC = () => {
               <section className="failure-block failure-block--advice" aria-label="다음엔">
                 <p className="failure-block__label">다음엔</p>
                 <p data-failure-advice={receipt.exactCause.axis}>{receipt.exactCause.axis === "injury"
-                  ? "부상이 60%를 넘으면 은신처의 응급 처치나 조우 중 「상처를 묶고 버틴다」를 먼저 쓴다. 기력이 0이면 실패 시 부상이 1.5배로 붙는다."
-                  : "감염 위험이 60%를 넘으면 오염 +가 붙은 이동·강행을 피하고, 해독·의료 물자를 아껴 두었다가 쓴다. 지도 이동 비용의 「오염」 숫자를 먼저 본다."}</p>
+                  ? "부상이 60%를 넘으면 은신처의 응급 처치나 조우 중 「상처를 묶고 버틴다」를 먼저 쓰세요. 기력이 0이면 실패 시 부상이 1.5배로 붙습니다."
+                  : "감염 위험이 60%를 넘으면 오염 +가 붙은 이동·강행을 피하고, 해독·의료 물자를 아껴 두었다가 쓰세요. 지도 이동 비용의 「오염」 숫자를 먼저 보세요."}</p>
               </section>
               {/* Gamer review 10/93: the chapter restart keeps everything before the chapter; only the fresh run loses it all. */}
               <div className="failure-restart-grid">

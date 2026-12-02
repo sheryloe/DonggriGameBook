@@ -119,7 +119,7 @@ export const InventoryModal: React.FC = () => {
           <div>
             <p className="eyebrow" data-text="보관함">보관함</p>
             <h2 id="inventory-title" style={{ fontFamily: "var(--heading-font)", textTransform: "none" }}>{view === "inventory" ? "회수 물자" : "회수 기록"}</h2>
-            {view === "inventory" ? <p style={{ marginTop: "6px", color: "var(--text-muted)", lineHeight: 1.5 }}>탈출에 성공하면 이 물자를 들고 다음 구역으로 간다. 무게와 회복 수단, 거래할 수 있는 값이 다음 판단을 바꾼다.</p> : null}
+            {view === "inventory" ? <p style={{ marginTop: "6px", color: "var(--text-muted)", lineHeight: 1.5 }}>탈출에 성공하면 이 물자를 들고 다음 구역으로 갑니다. 무게와 회복 수단, 거래할 수 있는 값이 다음 판단을 바꿉니다.</p> : null}
           </div>
           <button className="close-btn tactical-frame" type="button" onClick={toggleInventory} style={{ border: "none", background: "rgba(227, 75, 75, 0.15)", color: "#ffb0a8" }}>닫기</button>
         </header>
@@ -173,7 +173,7 @@ export const InventoryModal: React.FC = () => {
             // r124 review 59: the glitch layers repeated 「보관 중인 물자가 없다.」 over the sentence, so it read twice; an
             // information line is shown once, plainly.
             <div className="empty-msg" data-inventory-empty="true" style={{ textAlign: "center", padding: "40px", opacity: 0.6 }}>
-              {inventory.length > 0 ? "이 분류에 든 물자가 없다." : "보관 중인 물자가 없다. 수색과 조우 보상으로 모은다."}
+              {inventory.length > 0 ? "이 분류에 든 물자가 없습니다." : "보관 중인 물자가 없습니다. 수색과 조우 보상으로 모읍니다."}
             </div>
           ) : (
             filteredItems.map((item) => {
@@ -219,7 +219,7 @@ export const InventoryModal: React.FC = () => {
                         {useIsNoop ? "지금은 변화 없음" : `사용 · ${item.item_id === "itm_portable_charger" ? "배터리 +25" : useEffect?.label ?? ""}`}
                       </button>
                     ) : null}
-                    {equipmentSlot === "backpack" ? <p className="item-desc" data-inventory-carry-note="true" style={{ marginTop: "8px", fontSize: "0.8rem", color: "var(--text-muted)" }}>가지고만 있어도 보관 칸에 적용된다.</p> : null}
+                    {equipmentSlot === "backpack" ? <p className="item-desc" data-inventory-carry-note="true" style={{ marginTop: "8px", fontSize: "0.8rem", color: "var(--text-muted)" }}>가지고만 있어도 보관 칸에 적용됩니다.</p> : null}
                     {equipmentSlot && (equipMatters || isEquipped) ? (
                       <button
                         className="secondary-action tactical-frame"

@@ -128,7 +128,7 @@ function lockReasonWithPlace(
     });
     if (labelled.length === 0) {
       if (named.length === 0) return _whole;
-      return kind === "지난 기회" ? "이미 지나간 기회가 필요하다" : "이 장의 앞선 일을 먼저 마쳐야 한다";
+      return kind === "지난 기회" ? "이미 지나간 기회가 필요합니다" : "이 장의 앞선 일을 먼저 마쳐야 합니다";
     }
     // Independent rescore r142 (2026-10-21): on a node card the 「또는」 list ran to five lines and its tail was cut mid-name at 375
     // (4 of 9 cards). A card now names at most `maxNames` and counts the rest (「… 외 3가지」), so the sentence is whole and short;
@@ -153,8 +153,8 @@ function compactLockReason(reason: string, lockedTitles: readonly string[]): str
       // 「판교 진입권 1개 필요」 next to a locked 「판교 진입권」 says the same thing twice; the generic 「앞선 일」 sentence is the tail of the count below.
       const needItem = /^(.+?) \d+개 필요$/u.exec(part)?.[1];
       if (needItem && lockedTitles.some((title) => title.includes(needItem))) continue;
-      if (part === "이 장의 앞선 일을 먼저 마쳐야 한다") { genericEarlier += 1; continue; }
-      others.push(part.replace("이미 지나간 기회가 필요하다", "지난 기회 필요"));
+      if (part === "이 장의 앞선 일을 먼저 마쳐야 합니다") { genericEarlier += 1; continue; }
+      others.push(part.replace("이미 지나간 기회가 필요합니다", "지난 기회 필요"));
       continue;
     }
     const body = part.slice(prefix.length + 1);
@@ -249,13 +249,13 @@ function travelCostText(cost: { time: number; noise: number; contamination: numb
   ].filter(Boolean).join(" · ") + travelInfectionNote(cost.contamination);
 }
 
-/** 「감염 위험 62% → 63% · 100%면 기록이 끝난다」 when a contaminating move lands the gauge at 60% or more. */
+/** 「감염 위험 62% → 63% · 100%면 기록이 끝납니다」 when a contaminating move lands the gauge at 60% or more. */
 function travelInfectionWarning(cost: { contamination: number } | undefined, infectionNow: number): string | null {
   const contamination = Number(cost?.contamination) || 0;
   if (contamination <= 0) return null;
   const after = Math.min(100, Math.ceil(infectionNow + Math.ceil(contamination * 0.25)));
   if (after < INFECTION_WARN_AT) return null;
-  return after >= 100 ? `감염 위험 ${Math.ceil(infectionNow)}% → 100% · 이 이동으로 기록이 끝난다` : `감염 위험 ${Math.ceil(infectionNow)}% → ${after}% · 100%면 기록이 끝난다`;
+  return after >= 100 ? `감염 위험 ${Math.ceil(infectionNow)}% → 100% · 이 이동으로 기록이 끝납니다` : `감염 위험 ${Math.ceil(infectionNow)}% → ${after}% · 100%면 기록이 끝납니다`;
 }
 
 // UI polish 2026-10-03 (gamer review 43): the same cost as short chips — the hours first and largest, so a 150px card
@@ -730,12 +730,12 @@ export const ChapterMapScreen: React.FC = () => {
     : [];
   const lastAxisText = lastChoiceReceipt
     ? lastAxisMoves.length > 0
-      ? `방금: ${lastAxisMoves.map((mutation) => { const axis = String(routeAxes.find(([, key]) => key === mutation.key)?.[0] ?? "").replace(/ 경로$/u, ""); return `${axis} ${routeValueLabel(mutation.before)}→${routeValueLabel(mutation.after)}`; }).join(" · ")}${axisExplainedBefore ? " · 결말이 읽는 값" : ""}`
+      ? `방금: ${lastAxisMoves.map((mutation) => { const axis = String(routeAxes.find(([, key]) => key === mutation.key)?.[0] ?? "").replace(/ 경로$/u, ""); return `${axis} 경로 (${routeValueLabel(mutation.before)}→${routeValueLabel(mutation.after)})`; }).join(" · ")}${axisExplainedBefore ? " · 결말이 읽는 값" : ""}`
       : "방금: 경로 값 그대로"
     : null;
   // r231: the one-sentence meaning of the axes that just moved (the facts are the 용어 풀이 「경로 축과 성향 점수」: the ending table reads route values, a later choice overwrites them). Only at the first move in this browser.
   const lastAxisWhat = lastAxisMoves.length > 0 && !axisExplainedBefore
-    ? `${lastAxisMoves.map((mutation) => String(routeAxes.find(([, key]) => key === mutation.key)?.[0] ?? "").replace(/ 경로$/u, "")).join("·")} 경로는 결말 조건표가 읽는 값이고, 뒤의 선택이 덮어쓴다.`
+    ? `${lastAxisMoves.map((mutation) => String(routeAxes.find(([, key]) => key === mutation.key)?.[0] ?? "").replace(/ 경로$/u, "")).join("·")} 경로는 결말 조건이 읽는 값이며, 뒤의 선택이 덮어씁니다.`
     : null;
   const nextActionTitle = requiredHere ? "이곳에 필수 사건이 남음 · 「이곳 사건 열기」"
     : leaveClosedCount > 0 && suggestedNode ? `가면 필수 목표 ${leaveClosedCount}개를 못 챙김 · ${suggestedNode.name}`
@@ -840,7 +840,7 @@ export const ChapterMapScreen: React.FC = () => {
               <div key={row.deadline.questId} className={`status-chip tactical-frame map-deadline-row${row.urgent ? " is-urgent flicker-anim" : ""}`} data-map-deadline={row.deadline.questId} style={{ width: "100%", justifyContent: "start" }}>
                 <span className="map-deadline-row-label">{row.urgent ? "기한 임박" : "기한"} · {row.deadline.label}</span>
                 <span className="map-deadline-row-meta">{row.placeName ? `${row.placeName}에서 · ` : ""}<strong>{hoursText(row.hoursLeft)} 남음</strong></span>
-                {row.placeName && row.routeHours !== null && row.routeHours > 0 ? <span className={`map-deadline-row-route${row.routeHours >= row.hoursLeft ? " is-over" : ""}`} data-map-deadline-route={row.deadline.questId} data-map-deadline-route-hours={row.routeHours} title="지금 열린 길만 센 이동 시간. 사건에 드는 시간은 따로 더해진다.">{row.placeName}까지 최단 {row.routeHours}시간{row.routeHours >= row.hoursLeft ? " · 길만으로 기한 실패" : ""}</span> : null}
+                {row.placeName && row.routeHours !== null && row.routeHours > 0 ? <span className={`map-deadline-row-route${row.routeHours >= row.hoursLeft ? " is-over" : ""}`} data-map-deadline-route={row.deadline.questId} data-map-deadline-route-hours={row.routeHours} title="지금 열린 길만 센 이동 시간. 사건에 드는 시간은 따로 더해집니다.">{row.placeName}까지 최단 {row.routeHours}시간{row.routeHours >= row.hoursLeft ? " · 길만으로 기한 실패" : ""}</span> : null}
               </div>
             ))}
             {missedDeadlines.map((entry) => (
@@ -864,7 +864,7 @@ export const ChapterMapScreen: React.FC = () => {
             }}>정산으로 돌아가기</button> : null}
             {chapter.exit_node_ids?.includes(currentNodeId ?? "") ? (lockedKeyEvents.length === 0
               ? <div className="status-chip tactical-frame flicker-anim" data-exit-state="ready" style={{ width: "100%", background: "var(--gold-color)", color: "#000", fontWeight: 900 }}>탈출 경로 준비 완료</div>
-              : <div className="status-chip tactical-frame" data-exit-state="held" style={{ width: "100%", background: "rgba(227,75,75,0.14)", color: "#ffb0a8", justifyContent: "start", whiteSpace: "normal" }}>{openableHere ? "탈출 보류 · 핵심 사건이 남았다. 「이곳 사건 열기」는 이곳에 남은 사건부터 연다 — 그 뒤 다시 누르면 손실을 안고 탈출한다." : "탈출 보류 · 핵심 사건이 남았다. 「손실을 안고 탈출」을 누르면 남은 핵심 사건을 포기하고 이 장을 마친다."}</div>) : null}
+              : <div className="status-chip tactical-frame" data-exit-state="held" style={{ width: "100%", background: "rgba(227,75,75,0.14)", color: "#ffb0a8", justifyContent: "start", whiteSpace: "normal" }}>{openableHere ? "탈출 보류 · 핵심 사건이 남았습니다. 「이곳 사건 열기」는 이곳에 남은 사건부터 엽니다 — 그 뒤 다시 누르면 손실을 안고 탈출합니다." : "탈출 보류 · 핵심 사건이 남았습니다. 「손실을 안고 탈출」을 누르면 남은 핵심 사건을 포기하고 이 장을 마칩니다."}</div>) : null}
           </div>
 
 
@@ -873,7 +873,7 @@ export const ChapterMapScreen: React.FC = () => {
         <div className="map-board glass-panel tactical-frame" style={{ border: "none", background: "rgba(0, 0, 0, 0.3)" }}>
           <header className="map-board-heading">
             <h2>{chapterLabel(chapter.chapter_id)} 지역 지도</h2>
-            {mapNote ? <p className="choice-coach tactical-frame" data-part1-map-note="true" role="note">밝게 켜진 구역을 누르면 바로 이동한다. 카드에 적힌 시간·소음·오염이 그 이동으로 치르는 값이다.</p> : null}
+            {mapNote ? <p className="choice-coach tactical-frame" data-part1-map-note="true" role="note">밝게 켜진 구역을 누르면 바로 이동합니다. 카드에 적힌 시간·소음·오염이 그 이동으로 치르는 값입니다.</p> : null}
             {/* r205: the help under the title was five paragraphs on a 375 phone. The one line that names the two buttons stays (it is the aria-describedby text of the map); the exit, travel and
                 hour rules (same sentences as before, r197 / StatsModal data-stat-rule) fold behind 「이동 규칙 더 보기」. */}
             <p id="map-route-help">밝은 구역 = 이동 · 「이곳 사건 열기」 = 이곳의 사건·휴식·추가 탐색</p>
@@ -882,7 +882,7 @@ export const ChapterMapScreen: React.FC = () => {
               <p className="map-route-rule" data-map-rule="exit-hold">출구에서 「탈출 보류」일 때 누르면 남은 일을 버리고 탈출합니다.</p>
               <p className="map-route-rule" data-map-rule="travel-detour">이동 목표가 걸려 있으면 처음 들른 경유 노드는 이동만 하고 사건이 열리지 않습니다. 그 노드를 다시 누르면 엽니다.</p>
               <p className="map-route-rule" data-map-rule="optional-travel-defer">선택 탐색 목표가 걸린 채 다른 길을 누르면 그 목표는 자동으로 보류됩니다.</p>
-              {combatAhead ? <p className="map-combat-hour-note" data-map-combat-hour="true">이동 시간은 카드마다 적혀 있다. 교전은 이기든 지든 1시간이 더 흐른다.</p> : null}
+              {combatAhead ? <p className="map-combat-hour-note" data-map-combat-hour="true">이동 시간은 카드마다 적혀 있습니다. 교전은 이기든 지든 1시간이 더 흐릅니다.</p> : null}
             </details>
             <section ref={primaryActionRef} className="map-primary-action tactical-frame" aria-label="다음 이동 요약">
               <div>
@@ -893,13 +893,13 @@ export const ChapterMapScreen: React.FC = () => {
               </div>
               <div className="map-primary-action-chips">
                 <span className="status-chip tactical-frame">열린 경로 {reachableIds.size}개</span>
-                <span className="status-chip tactical-frame" title="이미 뒤진 수색 구역을 장마다 정해진 횟수만큼 다시 뒤질 수 있다. 표시된 구역에서 현재 위치를 다시 누르면 쓴다.">{repeatActionsRemaining > 0 ? `추가 탐색 ${repeatActionsRemaining}회 남음` : "추가 탐색 모두 씀"}</span>
+                <span className="status-chip tactical-frame" title="이미 뒤진 수색 구역을 장마다 정해진 횟수만큼 다시 뒤질 수 있습니다. 표시된 구역에서 현재 위치를 다시 누르면 씁니다.">{repeatActionsRemaining > 0 ? `추가 탐색 ${repeatActionsRemaining}회 남음` : "추가 탐색 모두 씀"}</span>
                 {deadline ? <span className="status-chip tactical-frame map-primary-deadline">기한 {describeDeadline(deadline, elapsedHours, store.chapterEnteredAt)}</span>
                   : nearestDeadline ? <span className="status-chip tactical-frame map-primary-deadline-calm">기한 {describeDeadline(nearestDeadline.deadline, elapsedHours, store.chapterEnteredAt)}</span> : null}
               </div>
             </section>
             {/* r223 (rubric 10): the four route axes sit right under the 「다음 행동」 summary, above the warnings, so they are on the first screen with it. */}
-            {showRouteAxes ? <p className="map-route-axes tactical-frame" data-map-route-axes="true" role="note" title="결말 조건표는 이 네 경로 값을 읽습니다. 「…성향」 점수는 읽지 않습니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다." aria-label={`결말이 읽는 경로 값. ${routeAxesText}.${lastAxisText ? ` ${lastAxisText}.` : ""}${lastAxisWhat ? ` ${lastAxisWhat}` : ""} 성향 점수는 결말 조건에 쓰이지 않습니다.`}>{routeAxesText}{lastAxisText ? <span className="map-route-axes__last" data-map-axis-last="true">{` · ${lastAxisText}`}</span> : null}{lastAxisWhat ? <span className="map-route-axes__what" data-map-axis-what="true">{` ${lastAxisWhat}`}</span> : null}{lastAxisWhat ? <AxisExplainedMarker /> : null}</p> : null}
+            {showRouteAxes ? <p className="map-route-axes tactical-frame" data-map-route-axes="true" role="note" title="결말 조건은 이 네 경로 값을 읽습니다. 「…성향」 점수는 읽지 않습니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다." aria-label={`결말이 읽는 경로 값. ${routeAxesText}.${lastAxisText ? ` ${lastAxisText}.` : ""}${lastAxisWhat ? ` ${lastAxisWhat}` : ""} 성향 점수는 결말 조건에 쓰이지 않습니다.`}>{routeAxesText}{lastAxisText ? <span className="map-route-axes__last" data-map-axis-last="true">{` · ${lastAxisText}`}</span> : null}{lastAxisWhat ? <span className="map-route-axes__what" data-map-axis-what="true">{` ${lastAxisWhat}`}</span> : null}{lastAxisWhat ? <AxisExplainedMarker /> : null}</p> : null}
             {recoveryWarning ? <p className="map-recovery-warning tactical-frame" data-map-recovery-warning="true" role="note" style={{ color: "var(--primary-color)" }}>{recoveryWarning}</p> : null}
             {interruptedFightNote ? <p className="map-recovery-warning tactical-frame" data-map-battle-resume-note="true" data-part1-battle-resume-note="true" role="note">{interruptedFightNote}</p> : null}
             {strainLine ? <p className="map-recovery-warning map-strain-line tactical-frame" data-map-strain-line="true" role="note" style={{ color: "var(--gold-color)" }}>{strainLine}</p> : null}
@@ -1063,7 +1063,7 @@ export const ChapterMapScreen: React.FC = () => {
                 {keyLockLine ? <small className="map-node-key-why" data-map-node-key-why="true">{keyLockLine}</small> : null}
                 {deadlinesHere.map((row) => <small key={row.deadline.questId} className={`map-node-deadline-place${row.urgent ? " is-urgent" : ""}`} data-map-node-deadline-place={row.deadline.questId}><span>기한 장소</span> <strong>{hoursText(row.hoursLeft)} 남음</strong>{isVisited && !isCurrent && eventRunner.canOpenEvent(row.deadline.completionEventId) ? <span className="map-node-deadline-open" data-map-node-deadline-open={row.deadline.questId}>기한 의뢰 사건 남음</span> : null}</small>)}
                 {isReachable && moveCost ? <small className="map-node-cost"><TravelCostChips cost={moveCost} infectionNow={infectionNow} /></small> : null}
-                {moveInfectionWarning ? <small className="map-node-risk-warning" data-map-node-risk-warning={moveInfectionWarning.includes("기록이 끝난다") && moveInfectionWarning.includes("→ 100%") ? "fatal" : "infection"}>{moveInfectionWarning.includes("→ 100%") ? "이 이동이면 감염 100% · 기록이 끝난다" : `감염 위험 ${INFECTION_WARN_AT}% 넘음 · 100%면 끝`}</small> : null}
+                {moveInfectionWarning ? <small className="map-node-risk-warning" data-map-node-risk-warning={moveInfectionWarning.includes("기록이 끝납니다") && moveInfectionWarning.includes("→ 100%") ? "fatal" : "infection"}>{moveInfectionWarning.includes("→ 100%") ? "이 이동이면 감염 위험 100% · 기록이 끝납니다" : `감염 위험 ${INFECTION_WARN_AT}% 넘음 · 100%면 끝`}</small> : null}
                 {strandsTarget || leavesObjectives ? <small className="map-node-deadline-warning" data-map-node-strands-target={strandsTarget ? "true" : undefined} data-map-node-closed-objectives={closedObjectives > 0 ? closedObjectives : undefined} title={strandsTextFull}>{strandsText}</small> : null}
                 {isReachable && deadlineWarning ? <small className="map-node-deadline-warning" data-map-node-deadline={deadlineWarning.kind}>{deadlineWarning.text}</small> : null}
                 {blockedReason ? <small className="map-node-need">필요: {needText(blockedReason)}</small> : null}

@@ -540,4 +540,28 @@
 }
 /* r231 (rubric 48): the battle log scrolls (max-height) so it is a keyboard stop (tabindex 0, axe scrollable-region-focusable); it shows where the focus is. */
 .encounter-screen .battle-log-list:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+/* r232 (rubric 48): the exposure panel's DOM reads 「부상 누적 0」 (name, then number); the number is still drawn first. */
+.encounter-screen .survivor-vitals strong { order: -1; }
+
+/* r232 (USER-20261203-P1-R232-NAMES-AXIS-375, rubric 33/32): at 375-430px (375x812 first) the first fight showed the second card whole in 11/16 real hands (r231 grading) and the automatic runs in 4/14; the second card's bottom stood 1-67px under the window.
+   The 100px picture band (the pressure bar still rides its bottom edge) and the padding / gap / line-height give-backs that already hold below 375px (r205, r228, r231) now hold from 375 to 430px as well. Same text, 12px floor, 44px targets and card order;
+   only the picture crop (128 -> 100px), paddings, gaps and line spacing. Measured on the same 16 real hands (DEV, driver EXPERIMENTS, 375x812 first): second card bottom -131..-144px, 13/16 -> 16/16 inside 812 (largest bottom 694). */
+@media (min-width: 375px) and (max-width: 430px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage img.enemy-sprite { max-height: 100px !important; }
+  .part1-app .encounter-screen .encounter-buttons .encounter-action-card.bp-card { padding-block: 3px !important; gap: 1px !important; }
+  .part1-app .encounter-screen .encounter-buttons { gap: 2px !important; }
+  .part1-app .encounter-screen .encounter-header .encounter-kind-rule,
+  .part1-app .encounter-screen .encounter-header .encounter-key-rule { padding-block: 0 !important; }
+  .part1-app .encounter-screen .encounter-header .encounter-hint { margin-top: 0 !important; margin-bottom: 2px !important; line-height: 1.3 !important; }
+  .part1-app .encounter-screen .encounter-ambush-line { margin-top: 0 !important; line-height: 1.3 !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage .encounter-pressure { padding-top: 6px !important; padding-bottom: 2px !important; gap: 2px !important; }
+  .part1-app .encounter-screen .encounter-tags { gap: 3px !important; }
+  .part1-app .encounter-screen .encounter-tags .status-chip { padding-block: 1px !important; }
+  .part1-app[data-screen-id="BATTLE"] .last-choice-receipt { padding-block: 0 !important; }
+  .part1-app[data-screen-id="BATTLE"] .part1-receipt-strip { margin-block: 0 !important; }
+  .part1-app .encounter-screen .encounter-actions { padding-top: 2px !important; gap: 4px !important; }
+  .part1-app .encounter-screen .encounter-layout { gap: 4px !important; }
+  .part1-app .encounter-screen { gap: 4px !important; }
+  .part1-app .encounter-screen .encounter-header h1 { line-height: 1.1 !important; }
+}
 

@@ -286,6 +286,9 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
 
   React.useEffect(() => { stopEmergencyHum(); }, []);
   const [newGameArmed, setNewGameArmed] = useState(false);
+  // r232 (rubric 8): the two-sentence note about 부상·감염 위험 carrying over was word for word the same on all four chapter results of a run; the full wording shows on the first one in this browser (read here, written in an effect; nothing in the save), later ones keep the numbers line.
+  const [vitalsNoteFull] = useState(() => { try { return localStorage.getItem("donggri-part1-vitals-note-v1") !== "1"; } catch { return true; } });
+  useEffect(() => { if (phase >= 1 && !isLastChapter) { try { localStorage.setItem("donggri-part1-vitals-note-v1", "1"); } catch { /* shows in full again next time */ } } }, [phase, isLastChapter]);
   // r215 (gap #1): the hand-over save is checked before the run is wiped. When it fails nothing is erased; the player retries or starts without handing this ending over.
   const [newGameSaveFailed, setNewGameSaveFailed] = useState(false);
   const isPhone = usePhoneWidth();
@@ -675,7 +678,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                 return (
                   <li key={entry.ending_id} data-ending-seen={seen ? "true" : "false"} data-ending-current={entry.ending_id === ending.endingId ? "true" : undefined}>
                     <strong>{seen ? entry.title : "미발견 결말"}</strong>
-                    <span>{seen ? entry.summary : leanWords.length ? `${leanWords.join(" · ")} 쪽으로 기울면 열린다` : axes.length ? `${axes.join(" · ")} 조합이 달라지면 열린다` : "다른 경로 조합에서 열린다"}</span>
+                    <span>{seen ? entry.summary : leanWords.length ? `${leanWords.join(" · ")} 쪽으로 기울면 열립니다` : axes.length ? `${axes.join(" · ")} 조합이 달라지면 열립니다` : "다른 경로 조합에서 열립니다"}</span>
                     {!seen && ENDING_SCENE_HINT[entry.ending_id] ? <em className="ending-gallery-scene" data-ending-scene-hint={entry.ending_id}>{ENDING_SCENE_HINT[entry.ending_id]}</em> : null}
                   </li>
                 );
@@ -694,7 +697,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           <p className="result-stats-limit" data-risk={vitalsPeak >= 50 ? "high" : "low"}>
             {vitalsPeak >= 50
               ? `부상 ${injury}% · 감염 위험 ${infection}%로 다음 장을 시작합니다. 둘 중 하나가 100%가 되면 그 자리에서 기록이 끝납니다.`
-              : "부상과 감염 위험은 다음 장으로 그대로 이어집니다. 둘 중 하나가 100%가 되면 기록이 끝납니다."}
+              : vitalsNoteFull ? "부상과 감염 위험은 다음 장으로 그대로 이어집니다. 둘 중 하나가 100%가 되면 기록이 끝납니다." : `부상 ${injury}% · 감염 위험 ${infection}%로 다음 장을 시작합니다.`}
           </p>
         ) : null}
 

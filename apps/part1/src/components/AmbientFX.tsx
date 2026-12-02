@@ -317,7 +317,7 @@ function describePart1ReadoutProse(
     injury >= 70 && pressureKey !== "injury"
       ? "부상이 한계에 가까워, 쉬거나 치료할 곳부터 찾아야 한다."
       : infection >= 70 && pressureKey !== "infection"
-        ? "감염이 한계에 가까워, 소독하거나 쉴 곳부터 찾아야 한다."
+        ? "감염 위험이 한계에 가까워, 소독하거나 쉴 곳부터 찾아야 한다."
         : null;
   // At most three short sentences, so the strip stays one line on a desktop and is never cut mid-sentence: the place,
   // the senses, then the pressure that matters now (a near-limit 부상·감염 first). The chapter's stage line only fills

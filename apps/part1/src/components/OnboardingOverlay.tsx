@@ -12,10 +12,10 @@ export function hasSeenOnboarding(): boolean {
 }
 
 const ROWS: Array<{ label: string; body: string }> = [
-  { label: "소음", body: "높을수록 먼저 들킨다. 탄약·강행은 빠르지만 소음을 남긴다." },
-  { label: "부상 · 감염 위험", body: "하나라도 100%면 끝. 끝나도 이 장 처음부터 다시 할 수 있다." },
-  { label: "판단력 · 기력", body: "판단력이 낮으면 선택이 잠긴다. 기력은 조우 행동의 비용, 0이면 탈진." },
-  { label: "기한", body: "이동·선택 1~4시간, 교전은 이기든 지든 1시간, 휴식 2~10시간. 기한을 넘기면 그 신호는 끊긴다." },
+  { label: "소음", body: "높을수록 먼저 들킵니다. 탄약·강행은 빠르지만 소음을 남깁니다." },
+  { label: "부상 · 감염 위험", body: "하나라도 100%면 끝입니다. 끝나도 이 장 처음부터 다시 할 수 있습니다." },
+  { label: "판단력 · 기력", body: "판단력이 낮으면 선택이 잠깁니다. 기력은 조우 행동의 비용이고, 0이면 탈진입니다." },
+  { label: "기한", body: "이동·선택 1~4시간, 교전은 이기든 지든 1시간, 휴식 2~10시간. 기한을 넘기면 그 신호는 끊깁니다." },
 ];
 
 // r219 (rubric 1/24): the window filled one whole screen; it is now two steps (premise + the two numbers that end a record, then the other two numbers + where to look things up). Same text, nothing removed.
@@ -54,7 +54,7 @@ export const OnboardingOverlay: React.FC<{ onClose: () => void }> = ({ onClose }
     <div ref={dialogRef} className="onboarding-overlay" role="dialog" aria-modal="true" aria-labelledby="part1-onboarding-title" data-part1-onboarding="true" onKeyDown={handleKeyDown}>
       <section className="onboarding-card tactical-frame">
         <p className="eyebrow">처음 5분에 알아둘 것 · {step + 1}/2</p>
-        <h2 id="part1-onboarding-title">아래 네 가지 수치가 차거나 바닥나면 기록이 끊긴다</h2>
+        <h2 id="part1-onboarding-title">아래 네 가지 수치가 차거나 바닥나면 기록이 끊깁니다</h2>
         {/* Gamer review 31: the game is built around getting out, not clearing a room — measured in the encounter table,
             where slipping past averages 0.62 success / 8 injury against 0.54 / 12 for everything else. Say it once. */}
         {step === 0 ? (
@@ -69,7 +69,7 @@ export const OnboardingOverlay: React.FC<{ onClose: () => void }> = ({ onClose }
         </ul>
         {/* r124 review 5 (2026-10-03): 「설정」 moved from the bottom-right corner into the top row at every width — the HUD's
             button row on the map and in scenes, the scene-sense row on screens without a HUD (this briefing included). */}
-        {step === 1 ? <p className="onboarding-note">지도와 장면 화면 위쪽의 수치를 누르면 뜻을 볼 수 있다. 글자 속도와 크기는 화면 위쪽 오른쪽 「설정」에서 바꾼다. 누적 부담·경로 축·접근 압박·오염·기력의 뜻은 「내 정보」의 「용어 풀이」에 있고, 이 안내는 「설정」에서 다시 열 수 있다.</p> : null}
+        {step === 1 ? <p className="onboarding-note">지도와 장면 화면 위쪽의 수치를 누르면 뜻을 볼 수 있습니다. 글자 속도와 크기는 화면 위쪽 오른쪽 「설정」에서 바꿉니다. 누적 부담·경로 축·접근 압박·오염·기력의 뜻은 「내 정보」의 「용어 풀이」에 있고, 이 안내는 「설정」에서 다시 열 수 있습니다.</p> : null}
         <div className="onboarding-actions">
           {step === 1 ? <label><input id="part1-onboarding-remember" type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} /> 다시 보지 않기</label> : null}
           {/* The primary button comes first in the DOM (and the Tab order); 「앞으로」 follows it and is drawn to its left (CSS order), so a tool or reader that takes the first button always moves on. */}

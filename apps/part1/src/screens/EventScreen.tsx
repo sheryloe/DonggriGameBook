@@ -1180,9 +1180,9 @@ const EventScreenBody: React.FC = () => {
     const infectionNow = Number(state.stats.infection ?? 0);
     if (injuryNow >= 60 || infectionNow >= 60) {
       const worst = injuryNow >= infectionNow ? { label: "부상", value: injuryNow } : { label: "감염", value: infectionNow };
-      return { kind: "vital", text: `${worst.label} ${Math.ceil(worst.value)}% · 100이면 종료`, title: "부상·감염 위험이 100%가 되면 이 기록은 끝난다." };
+      return { kind: "vital", text: `${worst.label} ${Math.ceil(worst.value)}% · 100이면 종료`, title: "부상·감염 위험이 100%가 되면 이 기록은 끝납니다." };
     }
-    if (nearest) return { kind: "deadline", text: `기한 · ${nearest.deadline.label} ${nearest.hoursLeft}시간`, title: "이 시간이 지나면 신호가 끊긴다. 이동·선택마다 시간이 흐른다." };
+    if (nearest) return { kind: "deadline", text: `기한 · ${nearest.deadline.label} ${nearest.hoursLeft}시간`, title: "이 시간이 지나면 신호가 끊깁니다. 이동·선택마다 시간이 흐릅니다." };
     return null;
   })();
   return (
@@ -1199,7 +1199,7 @@ const EventScreenBody: React.FC = () => {
       <div className="scanline-overlay" />
       <section className="event-layout novel-event-layout" data-vertical-slice={isCh01VerticalSlice ? "ch01" : undefined}>
         <article className={`event-copy glass-panel tactical-frame event-pressure-${event.event_type}${isOutcome && outcomeKind !== "unique-emotional-beat" ? " is-outcome-compact" : ""}`} onClick={skipReveal} onKeyDown={(keyEvent) => { if (!revealDone && (keyEvent.key === "Enter" || keyEvent.key === " ")) { keyEvent.preventDefault(); skipReveal(); } }}>
-          {!revealDone ? <button type="button" className="event-reveal-skip" data-reveal-skip="true" aria-label="건너뛰기 — 본문 표시를 건너뛰고 선택지를 바로 연다" onClick={(clickEvent) => { clickEvent.stopPropagation(); skipReveal(); }}>건너뛰기</button> : null}
+          {!revealDone ? <button type="button" className="event-reveal-skip" data-reveal-skip="true" aria-label="건너뛰기 — 본문 표시를 건너뛰고 선택지를 바로 엽니다" onClick={(clickEvent) => { clickEvent.stopPropagation(); skipReveal(); }}>건너뛰기</button> : null}
           <header className="novel-event-header">
             <div className="novel-event-meta">
               {/* Gamer review 22: two framed tags 「현장 기록 // 제1장」「시점 // 기록국 회수대원 서지훈」 on every scene read as
@@ -1261,7 +1261,7 @@ const EventScreenBody: React.FC = () => {
           ) : null}
 
           {longSceneNote ? (
-            <p className="event-long-note" data-event-long-note="true">{singlePathChoice ? "본문 아래로 이어지는 길이 있다" : `본문 아래에 선택 ${choiceBandCount}개`}</p>
+            <p className="event-long-note" data-event-long-note="true">{singlePathChoice ? "본문 아래로 이어지는 길이 있습니다" : `본문 아래에 선택 ${choiceBandCount}개`}</p>
           ) : null}
           {!isCh01VerticalSlice ? <div className="scene-stack scrollbar-hide novel-scene-stack">
             {isCompactOutcome ? (
@@ -1468,7 +1468,7 @@ const EventScreenBody: React.FC = () => {
                   aria-disabled={disabled || revealing}
                   style={{ animationDelay: `${idx * 90}ms` }}
                 >
-                  <span className="choice-intent" data-choice-key={idx < 9 ? idx + 1 : undefined}>{isSinglePathCard ? "한 갈래 길 · 누르지 않아도 이어진다" : choiceStartsEncounter(event, choice) ? "교전 선택" : "현장 선택"}</span>
+                  <span className="choice-intent" data-choice-key={idx < 9 ? idx + 1 : undefined}>{isSinglePathCard ? "한 갈래 길 · 누르지 않아도 이어집니다" : choiceStartsEncounter(event, choice) ? "교전 선택" : "현장 선택"}</span>
                   <strong>{choice.label}</strong>
                   {isSinglePathCard ? (
                     <>

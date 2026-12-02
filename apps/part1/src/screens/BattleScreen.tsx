@@ -312,7 +312,7 @@ function patternChips(pattern: EncounterPattern, preview: EncounterPatternPrevie
   const moveNote = spend.phase ? threatMoveCardNote(pattern, { chapterId: spend.phase.chapterId, enemyGroupId: spend.phase.enemyGroupId, usedPatterns: spend.used }) : null;
   if (moveNote) chips.push({ label: "예고", value: moveNote });
   if (again) chips.push({ label: "되풀이", value: again });
-  else if (pattern.observedAfterUse && !spend.observed) chips.push({ label: "관찰", value: "처음 읽을 때 거리를 크게 줄이고, 이후 모든 카드 성공률이 오른다" });
+  else if (pattern.observedAfterUse && !spend.observed) chips.push({ label: "관찰", value: "처음 읽을 때 거리를 크게 줄이고, 이후 모든 카드 성공률이 오릅니다" });
   const successBenefit = stateBenefitLabel(preview.success);
   const partialBenefit = stateBenefitLabel(preview.partial);
   if (successBenefit || partialBenefit) chips.splice(4, 0, { label: "회복", value: `성공 ${successBenefit ?? "없음"} / 부분 ${partialBenefit ?? "없음"}` });
@@ -586,6 +586,9 @@ const BattleEncounter: React.FC = () => {
     usedPatterns,
   }), [battleState?.enemyGroupId, currentChapterId, infection, injury, isBoss, isHumanThreat, loadout, noise, observedBonus, pressurePercent, stamina, usedPatterns]);
   /* r197 (row 47): same test as eventRunner isKeyEvent (boss / extraction / priority >= 70); a lost key fight does not close its event (WI-175). */ const keyEvt = contentLoader.getChapter(currentChapterId ?? "")?.events.find((event) => event.event_id === currentEventId); const keyFight = Boolean(keyEvt && (["boss", "extraction"].includes(String(keyEvt.event_type ?? "").toLowerCase()) || Number(keyEvt.priority ?? 0) >= 70));
+  // r232 (rubric 8/33): the key-fight rule (two sentences, two lines at 375) was word for word the same on every key fight of a run; the first one in this browser shows it in full, later ones one short line (the full rule stays in 내 정보).
+  const [keyRuleFull] = useState(() => { try { return localStorage.getItem("donggri-part1-key-rule-v1") !== "1"; } catch { return true; } });
+  useEffect(() => { if (keyFight) { try { localStorage.setItem("donggri-part1-key-rule-v1", "1"); } catch { /* shows in full again next time */ } } }, [keyFight]);
   const bossRule = isBoss ? bossRuleLabel(currentChapterId, battleState?.enemyGroupId ?? "") : null; /* r196 (row 31): an ordinary fight shows its enemy's own registry line (behavior + weak points) as the one-line rule. */ const kindEnemy = enemyInfo?.enemy as { behavior?: string; weak_points?: string[] } | undefined; const kindRule = !isBoss && !isHumanThreat && kindEnemy?.behavior ? `${kindEnemy.behavior}${kindEnemy.weak_points?.length ? ` · 약점 ${kindEnemy.weak_points.join("·")}` : ""}` : null;
   useEffect(() => {
     if (!startStatsRef.current) startStatsRef.current = { injury: injuryPercent, infection: infectionPercent, noise, stamina };
@@ -1060,8 +1063,8 @@ const BattleEncounter: React.FC = () => {
           {/* The chapter hint was one fixed sentence for every fight in a chapter (「폐방송동의 스피커가…」 in the street
               outside too); name where this fight is happening instead, and keep the chapter line as the fallback. */}
           <p className="encounter-hint">{encounterPlaceLine ?? chapterEncounterHint(currentChapterId)}</p>{kindRule ? <p className="encounter-kind-rule" data-part1-kind-rule="true">{kindRule}</p> : null}
-          {isBoss && bossRule && bossCardSeen ? <p className="encounter-boss-rule" data-part1-boss-rule="true" data-boss-observed={isObserved ? "true" : "false"}>{bossRule}{isObserved ? "" : " · 먼저 살피면 약점을 찌르는 대응이 열린다"}{bossSecondPhase && encounterBossProfile({ chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss }) ? ` · 후반: 약점 대응은 덜 먹히고 ${BOSS_SECOND_MOVE[encounterBossProfile({ chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss })!].label}이 먹힌다` : ""}</p> : null}
-          {keyFight ? <p className="encounter-key-rule" data-part1-key-rule="true">핵심 교전에서 져도 그 사건은 닫히지 않습니다. 숨을 고른 뒤 다시 도전할 수 있습니다.</p> : null}
+          {isBoss && bossRule && bossCardSeen ? <p className="encounter-boss-rule" data-part1-boss-rule="true" data-boss-observed={isObserved ? "true" : "false"}>{bossRule}{isObserved ? "" : " · 먼저 살피면 약점을 찌르는 대응이 열립니다"}{bossSecondPhase && encounterBossProfile({ chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss }) ? ` · 후반: 약점 대응은 덜 먹히고 ${BOSS_SECOND_MOVE[encounterBossProfile({ chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss })!].label}이 먹힙니다` : ""}</p> : null}
+          {keyFight ? <p className="encounter-key-rule" data-part1-key-rule="true">{keyRuleFull ? "핵심 교전에서 져도 그 사건은 닫히지 않습니다. 숨을 고른 뒤 다시 도전할 수 있습니다." : "핵심 교전 · 져도 그 사건은 닫히지 않습니다."}</p> : null}
         </div>
         <div className="status-chip tactical-frame encounter-alert">{isHumanThreat ? "인간 위협" : isBoss ? "중대 감염체" : "감염체 접근"}</div>
       </header>
@@ -1077,7 +1080,7 @@ const BattleEncounter: React.FC = () => {
             <div className="encounter-boss-card tactical-frame" role="button" tabIndex={0} ref={(node) => node?.focus({ preventScroll: true })} data-part1-boss-card="true" onClick={() => setBossCardSeen(true)} onKeyDown={(keyEvent) => { if (keyEvent.key === "Enter" || keyEvent.key === " ") { keyEvent.preventDefault(); setBossCardSeen(true); } }}>
               <p className="eyebrow">중대 감염체 · {chapterLabel(currentChapterId)}</p>
               <strong>{enemyName}</strong>
-              <span>{bossRule ?? "다 쓰러뜨리지 않아도 된다. 길이 열리면 빠져나간다."}</span>
+              <span>{bossRule ?? "다 쓰러뜨리지 않아도 됩니다. 길이 열리면 빠져나갑니다."}</span>
               <small>누르면 바로 시작</small>
             </div>
           ) : null}
@@ -1097,7 +1100,7 @@ const BattleEncounter: React.FC = () => {
                 {settlement.rows.length ? settlement.rows.map((row) => <li key={row.label} data-part1-settlement-stat={row.label} data-part1-settlement-value={row.value} data-sign={(row.label === "기력" ? row.value < 0 : row.value > 0) ? "up" : "down"}>{row.label} {row.value > 0 ? "+" : ""}{row.value}</li>) : <li>수치 변화 없음</li>}
               </ul>
               {settlement.afterRows.length > 0 ? <p className="encounter-settlement-defeat" data-part1-settlement-after={settlement.afterRows.map((row) => `${row.label}:${row.value}`).join(",")}>{settlement.afterLabel} {settlement.afterRows.map((row) => `${row.label} ${row.value > 0 ? "+" : ""}${row.value}`).join(" · ")} ({settlement.afterRows.some((row) => row.label === "오염") ? "오염 말고는 " : ""}위 숫자에 들어 있음)</p> : null}
-              {settlement.autoTip ? <p className="encounter-settlement-tip" data-part1-auto-tip="true">다음 교전부터 「이 교전 자동 진행」으로 카드 고르기를 맡길 수 있다. 라운드마다 손패에서 성공률이 가장 높은 카드를 대신 고른다.</p> : null}
+              {settlement.autoTip ? <p className="encounter-settlement-tip" data-part1-auto-tip="true">다음 교전부터 「이 교전 자동 진행」으로 카드 고르기를 맡길 수 있습니다. 라운드마다 손패에서 성공률이 가장 높은 카드를 대신 고릅니다.</p> : null}
               <small className="encounter-settlement-skip">{settlementAutoAdvance ? "잠시 뒤 다음 장면 · 누르면 바로" : "누르면 다음 장면"}</small>
               {/* UI polish (gamer review 39): with auto-advance on, the panel left after 3.2 s with no warning. */}
               {settlementAutoAdvance ? <span className="single-path-timer bp-settlement-timer" aria-hidden="true" /> : null}
@@ -1127,7 +1130,7 @@ const BattleEncounter: React.FC = () => {
             <span className="meter">
               <span style={{ width: `${pressurePercent}%` }} />
             </span>
-            <div className="encounter-readout" data-has-odds={lastOdds ? "true" : "false"}>{lastOdds ?? "상황마다 네 가지 대응이 다시 열린다. 다 쓰러뜨리지 않아도, 길이 열리면 빠져나갈 수 있다."}</div>
+            <div className="encounter-readout" data-has-odds={lastOdds ? "true" : "false"}>{lastOdds ?? "상황마다 네 가지 대응이 다시 열립니다. 다 쓰러뜨리지 않아도, 길이 열리면 빠져나갈 수 있습니다."}</div>
           </div>
         </section>
 
@@ -1135,15 +1138,15 @@ const BattleEncounter: React.FC = () => {
           <div className="survivor-panel">
             <p className="panel-label">노출 상태</p>
             <div className="survivor-vitals danger-vitals">
-              <strong>{Math.ceil(injuryPercent)}</strong>
               <span>부상 누적</span>
+              <strong>{Math.ceil(injuryPercent)}</strong>
             </div>
             <span className="meter survivor-meter injury-meter">
               <span style={{ width: `${injuryPercent}%` }} />
             </span>
             <div className="survivor-vitals danger-vitals compact">
-              <strong>{Math.ceil(infectionPercent)}</strong>
               <span>감염 위험</span>
+              <strong>{Math.ceil(infectionPercent)}</strong>
             </div>
             <span className="meter survivor-meter infection-meter">
               <span style={{ width: `${infectionPercent}%` }} />
@@ -1191,7 +1194,7 @@ const BattleEncounter: React.FC = () => {
           ) : null}
           {isExhausted(stamina) || anyPatternLocked ? (
             <div className="encounter-exhaustion-banner" role="status" data-part1-exhaustion-banner={isExhausted(stamina) ? "exhausted" : "low"}>
-              {isExhausted(stamina) ? "탈진 — 성공률 -10%, 실패 시 노출 1.5배. 숨을 고르거나 가장 싼 대응부터." : `기력 ${Math.floor(stamina)} — 일부 대응은 잠긴다. 회복 카드가 남아 있다면 지금이다.`}
+              {isExhausted(stamina) ? "탈진 — 성공률 -10%, 실패 시 노출 1.5배. 숨을 고르거나 가장 싼 대응부터." : `기력 ${Math.floor(stamina)} — 일부 대응은 잠깁니다. 회복 카드가 남아 있다면 지금입니다.`}
             </div>
           ) : null}
           <div className="battle-buttons encounter-buttons" data-detail={detailMode} data-recovery-position={recoveryUrgent ? "first" : "last"}>
@@ -1231,7 +1234,7 @@ const BattleEncounter: React.FC = () => {
                   <span className="bp-card-key">
                     {affordable ? (
                       <>
-                        <b className="bp-chance">성공 {chancePct}%{moveHit ? <i className="bp-card-move" aria-hidden="true">맞는 대응</i> : null}{moveHit ? <span className="sr-only">{`, ${THREAT_MOVES[threatMoveFor(resolutionContext)].label}에 맞는 카드 성공률 +${Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p`}</span> : null}</b>
+                        <b className="bp-chance">성공 {chancePct}%{moveHit ? <i className="bp-card-move" aria-hidden="true">맞는 대응</i> : null}{moveHit ? <span className="sr-only">{` (${THREAT_MOVES[threatMoveFor(resolutionContext)].label}에 맞는 카드 +${Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p)`}</span> : null}</b>
                         {cardTags}
                         {recoveryAfter ? <b className="bp-chance bp-chance-gain" data-bp-recovery-after="true">{recoveryAfter}</b> : null}
                         {key.stamina ? <span className="bp-card-stamina">{key.stamina}</span> : null}

@@ -146,7 +146,7 @@ export const HUD: React.FC = () => {
               </span>
             </>
           ) : <span className="hud-fold-close">상태 접기 ▴</span>}
-          <span className="sr-only">{folded ? ", 눌러서 보관함·내 정보까지 펼치기" : ""}</span>
+          <span className="sr-only">{folded ? "— 눌러서 보관함·내 정보까지 펼치기" : ""}</span>
         </button>
       ) : null}
       <div className="hud-status-group" style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
@@ -155,7 +155,7 @@ export const HUD: React.FC = () => {
             <span className="hud-stat-label" title="조우 실패와 강행으로 쌓입니다. 100%면 기록이 끝나고, 60%가 넘으면 조우가 더 위험해집니다.">부상 누적</span>
             <span className="hud-stat-value" style={{ color: isHighInjury ? "var(--primary-color)" : "inherit" }}>{injury}%</span>
           </div>
-          <span className="stat-bar-container" role="progressbar" aria-label="부상 누적" aria-valuemin={0} aria-valuemax={maxInjury} aria-valuenow={injury} style={{ height: "4px", background: "rgba(255,255,255,0.05)" }}>
+          <span className="stat-bar-container" aria-hidden="true" role="progressbar" aria-label="부상 누적" aria-valuemin={0} aria-valuemax={maxInjury} aria-valuenow={injury} style={{ height: "4px", background: "rgba(255,255,255,0.05)" }}>
             <span className="stat-bar-fill" style={{ width: `${clampPercent(injury, maxInjury)}%`, background: isHighInjury ? "var(--primary-color)" : "var(--gold-color)", boxShadow: isHighInjury ? "0 0 10px var(--primary-color)" : "none" }} />
           </span>
           {/* r185 (row 51): 기력 is the second line of the body card (it was its own card) — same data-hud-stamina states as before. */}
@@ -167,33 +167,33 @@ export const HUD: React.FC = () => {
             <button type="button" className={`hud-mini-card tactical-frame ${isHighNoise ? "flicker-anim" : ""}`} onClick={toggleStats}  data-hud-explain="noise" data-hud-noise-limit={noiseAtLimit ? "true" : undefined} style={{ padding: "10px 14px", background: "rgba(255,255,255,0.02)", border: "none", minWidth: "76px", textAlign: "center", color: isHighNoise ? "var(--primary-color)" : "inherit" }}>
               <div className="hud-mini-label" title="소음 6마다 교전 성공률이 1%p 내려가고 96에서 멈춥니다(최대 -16%p). 숫자는 그 뒤에도 오르지만 성공률은 더 내려가지 않습니다. 눌러서 규칙 보기">소음{noiseAtLimit ? <span className="hud-mini-limit">·최대</span> : null}</div>
               <div className="hud-mini-value">{noise}</div>
-              {noisePenaltyPoints > 0 ? <div className="hud-mini-sub" data-hud-explain="noise-penalty" style={{ color: noiseAtLimit ? "var(--primary-color)" : undefined }}>{`−${noisePenaltyPoints}%p`}</div> : null}
-              <span className="sr-only">{`${noisePenaltyPoints > 0 ? `, 교전 성공률 ${noisePenaltyPoints}%p 감소${noiseAtLimit ? "(96부터 같음)" : ""}` : ""} — 눌러서 규칙 보기`}</span>
+              {noisePenaltyPoints > 0 ? <div className="hud-mini-sub" aria-hidden="true" data-hud-explain="noise-penalty" style={{ color: noiseAtLimit ? "var(--primary-color)" : undefined }}>{`−${noisePenaltyPoints}%p`}</div> : null}
+              <span className="sr-only">{`${noisePenaltyPoints > 0 ? `교전 성공률 ${noisePenaltyPoints}%p 감소${noiseAtLimit ? "(96부터 같음)" : ""} ` : ""}— 눌러서 규칙 보기`}</span>
             </button>
           ) : null}
           {showInfection || showContamination ? (
             <button type="button" className={`hud-mini-card tactical-frame ${isHighInfection ? "flicker-anim" : ""}`} onClick={toggleStats} data-hud-explain="infection" style={{ padding: "10px 14px", background: "rgba(255,255,255,0.02)", border: "none", minWidth: "76px", textAlign: "center", color: isHighInfection ? "var(--primary-color)" : "inherit" }}>
               <div className="hud-mini-label" title="이동·전투의 오염이 쌓여 오릅니다. 100%면 기록이 끝납니다. 은신처 응급 처치와 해독 물자로 내립니다. 눌러서 규칙 보기">감염 위험</div>
               <div className="hud-mini-value">{Math.round(clampPercent(infection, maxInfection))}%</div>
-              <span className="sr-only">{`${showContamination ? `, 오염 ${contamination}` : ""} — 눌러서 규칙 보기`}</span>
+              <span className="sr-only">{`${showContamination ? `오염 ${contamination} ` : ""}— 눌러서 규칙 보기`}</span>
               {/* r222 (rubric 27): the chip carried two numbers (「감염 위험 9% · 오염 12」). It now reads one: 감염 위험 %. 오염 is the gauge on the bottom edge (its number is in the tooltip, the screen-reader name and 내 정보), so the player is not asked to tell two numbers apart in one chip. */}
               {/* r185 (row 51): 오염 is a gauge on the bottom edge of the card (no extra width or height); 100 is the scale of the stat. */}
-              {showContamination ? <span className="hud-gauge" role="progressbar" aria-label={`오염 ${contamination} — 오염이 오르면 그 4분의 1만큼 감염 위험도 오릅니다`} title={`오염 ${contamination} · 이동·전투에서 쌓입니다. 오염이 오르면 그 4분의 1만큼 감염 위험도 오릅니다. 눌러서 규칙 보기`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, contamination)} data-hud-explain="contamination" data-hud-gauge="contamination"><span className="hud-gauge-fill" style={{ width: `${clampPercent(contamination, 100)}%`, background: isHighContamination ? "var(--primary-color)" : "var(--gold-color)" }} /></span> : null}
+              {showContamination ? <span className="hud-gauge" aria-hidden="true" role="progressbar" aria-label={`오염 ${contamination} — 오염이 오르면 그 4분의 1만큼 감염 위험도 오릅니다`} title={`오염 ${contamination} · 이동·전투에서 쌓입니다. 오염이 오르면 그 4분의 1만큼 감염 위험도 오릅니다. 눌러서 규칙 보기`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, contamination)} data-hud-explain="contamination" data-hud-gauge="contamination"><span className="hud-gauge-fill" style={{ width: `${clampPercent(contamination, 100)}%`, background: isHighContamination ? "var(--primary-color)" : "var(--gold-color)" }} /></span> : null}
             </button>
           ) : null}
           <div className="tactical-frame" role="group" aria-label={`시간 Day ${day} ${timeBlock}`} style={{ padding: "10px 14px", background: "rgba(156,207,214,0.06)", border: "none", minWidth: "112px", textAlign: "center" }}>
-            <div className="hud-mini-label" title="이동·선택 1~4시간, 휴식 2~10시간이 흐릅니다. 기한은 이 시계로 셉니다.">시간</div>
+            <div className="hud-mini-label" aria-hidden="true" title="이동·선택 1~4시간, 휴식 2~10시간이 흐릅니다. 기한은 이 시계로 셉니다.">시간</div>
             {/* r161: on a phone the clock reads 「D2 · 오후」 so the five cards stay on one row (the group's aria-label keeps 「Day 2」). */}
-            <div className="hud-mini-value hud-time-value"><span className="hud-day-long">Day </span><span className="hud-day-short" aria-hidden="true">D</span>{day} · {timeBlock}</div>
+            <div className="hud-mini-value hud-time-value" aria-hidden="true"><span className="hud-day-long">Day </span><span className="hud-day-short" aria-hidden="true">D</span>{day} · {timeBlock}</div>
           </div>
         </div>
       </div>
 
       <div className="hud-actions" style={{ display: "flex", gap: "10px", marginLeft: "auto", marginRight: "16px", flexWrap: "wrap", alignItems: "center" }}>
         {/* r124 review 61 (2026-10-03): on phones the chip ends in an ellipsis, so the whole line is also its tooltip and accessible name. */}
-        {urgentDeadlineText ? <span role="group" className="status-chip tactical-frame flicker-anim" title={urgentPlace ? `${urgentDeadlineText} (${urgentPlace})` : urgentDeadlineText} aria-label={urgentPlace ? `${urgentDeadlineText}, 장소 ${urgentPlace}` : urgentDeadlineText} style={{ background: "rgba(227,75,75,0.14)", color: "#ffb0a8", border: "none" }}><span className="hud-deadline-full">{urgentDeadlineText}</span><span className="hud-deadline-short" aria-hidden="true">{urgentDeadlineShort}{urgentPlace ? <small className="hud-deadline-place">{shortPlace(urgentPlace)}</small> : null}</span></span> : null}
-        {calmDeadlineText ? <span role="group" className="status-chip tactical-frame" data-hud-deadline="calm" title={calmPlace ? `${calmDeadlineText} (${calmPlace})` : calmDeadlineText} aria-label={calmPlace ? `${calmDeadlineText}, 장소 ${calmPlace}` : calmDeadlineText} style={{ background: "rgba(219,176,92,0.12)", color: "var(--gold-color)", border: "none" }}><span className="hud-deadline-full">{calmDeadlineText}</span><span className="hud-deadline-short" aria-hidden="true">{calmDeadlineShort}{calmPlace ? <small className="hud-deadline-place">{shortPlace(calmPlace)}</small> : null}</span></span> : null}
-        {actionParts.length > 0 ? <span role="group" className="status-chip tactical-frame" data-hud-actions="true" data-hud-field-actions={hasFieldActions ? fieldActionsLeft : undefined} title={actionChipTitle} aria-label={actionChipTitle} style={{ background: hasFieldActions && fieldActionsLeft <= 0 && !canRest && !canHeal ? "rgba(227,75,75,0.10)" : "rgba(156,207,214,0.10)", color: hasFieldActions && fieldActionsLeft <= 0 && !canRest && !canHeal ? "#ffb0a8" : "inherit", border: "none" }}>{hasFieldActions ? <><span className="hud-action-lead">{actionParts[0].text}</span>{actionParts.length > 1 ? <span className="hud-action-rest">{` · ${actionParts.slice(1).map((part) => part.text).join(" · ")}`}</span> : null}</> : actionChipText}</span> : null}
+        {urgentDeadlineText ? <span role="group" className="status-chip tactical-frame flicker-anim" title={urgentPlace ? `${urgentDeadlineText} (${urgentPlace})` : urgentDeadlineText} aria-label={urgentPlace ? `${urgentDeadlineText}, 장소 ${urgentPlace}` : urgentDeadlineText} style={{ background: "rgba(227,75,75,0.14)", color: "#ffb0a8", border: "none" }}><span className="hud-deadline-full" aria-hidden="true">{urgentDeadlineText}</span><span className="hud-deadline-short" aria-hidden="true">{urgentDeadlineShort}{urgentPlace ? <small className="hud-deadline-place">{shortPlace(urgentPlace)}</small> : null}</span></span> : null}
+        {calmDeadlineText ? <span role="group" className="status-chip tactical-frame" data-hud-deadline="calm" title={calmPlace ? `${calmDeadlineText} (${calmPlace})` : calmDeadlineText} aria-label={calmPlace ? `${calmDeadlineText}, 장소 ${calmPlace}` : calmDeadlineText} style={{ background: "rgba(219,176,92,0.12)", color: "var(--gold-color)", border: "none" }}><span className="hud-deadline-full" aria-hidden="true">{calmDeadlineText}</span><span className="hud-deadline-short" aria-hidden="true">{calmDeadlineShort}{calmPlace ? <small className="hud-deadline-place">{shortPlace(calmPlace)}</small> : null}</span></span> : null}
+        {actionParts.length > 0 ? <span role="group" className="status-chip tactical-frame" data-hud-actions="true" data-hud-field-actions={hasFieldActions ? fieldActionsLeft : undefined} title={actionChipTitle} aria-label={actionChipTitle} style={{ background: hasFieldActions && fieldActionsLeft <= 0 && !canRest && !canHeal ? "rgba(227,75,75,0.10)" : "rgba(156,207,214,0.10)", color: hasFieldActions && fieldActionsLeft <= 0 && !canRest && !canHeal ? "#ffb0a8" : "inherit", border: "none" }}>{hasFieldActions ? <><span className="hud-action-lead" aria-hidden="true">{actionParts[0].text}</span>{actionParts.length > 1 ? <span className="hud-action-rest" aria-hidden="true">{` · ${actionParts.slice(1).map((part) => part.text).join(" · ")}`}</span> : null}</> : <span aria-hidden="true">{actionChipText}</span>}</span> : null}
         <button className="hud-btn tactical-frame" type="button" onClick={toggleInventory} style={{ border: "none", background: "rgba(156, 207, 214, 0.1)", padding: "10px 18px" }}>보관함</button>
         <button className="hud-btn tactical-frame" type="button" onClick={toggleStats} style={{ border: "none", background: "rgba(255, 255, 255, 0.05)", padding: "10px 18px" }}>내 정보</button>
         {/* Gamer review 62 (2026-10-03): on phones the 설정·오디오 buttons and the autosave toast dock here (App/AutosaveBadge
