@@ -962,6 +962,15 @@ const EventScreenBody: React.FC = () => {
   // r224 (USER-20261201-P1-R224-APP-SCREENS-STABILITY, rubric 36/26): the fixed bar now stands only while the scene types (the cards are not drawn then). When the text is done the bar leaves the fixed place
   // and becomes a line in the flow right under the last line of the scene (`event-inline-band`, above the cards), so it never lies over text again. A long scene also gets one line above its text (`event-long-note`).
   const choiceBandCount = !isOutcome ? event?.choices?.length ?? 0 : 0;
+  // r236 (USER-20261204-P1-R236-EVENT-CARDS-BATTLE-RULES, rubric 26): on a phone the choice cards sat under the whole scene text (article 420-750px at 320-375, the first card inside the first window in 43% of the 320 events of a real run).
+  // Once the text is done (typed, skipped, or an event that is opened again) only its first paragraph stays and a 「본문 전체 보기」 row opens the rest; the cards stand right under that row. The rest of the text is kept (display none, still
+  // mounted, so the typing, the voice lines and the reveal count are untouched) and one tap brings it back. While the text types nothing is folded, so the reading flow, the voice sync and the 「선택 N개 ↓」 bar behave as before.
+  const [bodyOpenFor, setBodyOpenFor] = React.useState<string | null>(null);
+  // (the first chapter's slice shows up to three key lines of the scene instead of the scene stack: there the fold keeps the first of them)
+  const bodyLineTotal = hasAuthoredSceneBlocks ? coreSceneBlocks.reduce((count, block) => count + block.lines.length, 0) : bodyLines.length;
+  const bodyRestCount = isCh01VerticalSlice ? Math.max(0, Math.min(3, bodyLineTotal) - 1) : hasAuthoredSceneBlocks ? Math.max(0, coreSceneBlocks.length - 1) : Math.max(0, bodyLines.length - 1);
+  const bodyFoldable = phoneLayout && !isOutcome && choiceBandCount > 0 && bodyRestCount > 0;
+  const foldBody = bodyFoldable && revealDone && bodyOpenFor !== event?.event_id;
   const [choiceBandShown, setChoiceBandShown] = React.useState(false);
   // r219: when a control (a fold's summary, a button) sits where the bar goes, the bar rides up above it instead of disappearing (r218 ⑥: large-text 360
   // CH01 briefing had neither bar nor card on the first screen). It still never covers a control; with no clear slot above, it hides as before.
@@ -1082,9 +1091,9 @@ const EventScreenBody: React.FC = () => {
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, [choiceBandCount, choiceBandTarget, event?.event_id, revealDone]);
+  }, [choiceBandCount, choiceBandTarget, event?.event_id, foldBody, revealDone]);
   const inlineBandShown = choiceBandCount > 0 && revealDone && inlineBandNeeded && !(isCh01VerticalSlice && !choicesRevealed);
-  const longSceneNote = choiceBandCount > 0 && !isCh01VerticalSlice && !isOutcome && (typingPlan.chars >= longSceneChars || (inlineBandShown && inlineBandBelowFold));
+  const longSceneNote = choiceBandCount > 0 && !isCh01VerticalSlice && !isOutcome && !foldBody && (typingPlan.chars >= longSceneChars || (inlineBandShown && inlineBandBelowFold));
 
   if (!event) {
     return (
@@ -1194,6 +1203,7 @@ const EventScreenBody: React.FC = () => {
       data-outcome-presentation={outcomeKind ?? undefined}
       data-single-path-auto={singlePathChoice ? "true" : undefined}
       data-reveal-progress={`${revealCompleted}/${revealUnitCount}`}
+      data-body-fold={foldBody ? "closed" : bodyFoldable && revealDone ? "open" : undefined}
       style={{ backgroundImage: bgImage ? `linear-gradient(rgba(5,7,8,0.38), rgba(5,7,8,0.78)), url('${bgImage}')` : undefined }}
     >
       <div className="scanline-overlay" />
@@ -1255,7 +1265,7 @@ const EventScreenBody: React.FC = () => {
                 </div>
               </div>
               <div className="ch01-key-lines" aria-label="핵심 현장 기록">
-                {keySceneLines.map((line, index) => <p key={`${event.event_id}-key-${index}`}>{line}</p>)}
+                {keySceneLines.map((line, index) => <p key={`${event.event_id}-key-${index}`} style={foldBody && index > 0 ? { display: "none" } : undefined}>{line}</p>)}
               </div>
             </section>
           ) : null}
@@ -1281,7 +1291,7 @@ const EventScreenBody: React.FC = () => {
                     data-reveal-waiting={paragraphWaiting(coreLineOrdinal.get(`${block.block_id}::0`), sceneLineOrder.get(`${block.block_id}::0`)) ? "true" : undefined}
                     data-speaker-id={block.speaker_id ?? undefined}
                     data-speaker-visual={visual.kind}
-                    style={{ animationDelay: `${bIdx * 120}ms`, ...(paragraphWaiting(coreLineOrdinal.get(`${block.block_id}::0`), sceneLineOrder.get(`${block.block_id}::0`)) ? { display: "none" } : {}) }}
+                    style={{ animationDelay: `${bIdx * 120}ms`, ...(paragraphWaiting(coreLineOrdinal.get(`${block.block_id}::0`), sceneLineOrder.get(`${block.block_id}::0`)) || (foldBody && bIdx > 0) ? { display: "none" } : {}) }}
                   >
                     {speakerLabel ? (
                       <header className="scene-speaker-row">
@@ -1318,7 +1328,7 @@ const EventScreenBody: React.FC = () => {
                     </section>
                   ) : null}
                   {bodyLines.map((line, index) => (
-                    <section key={`${event.event_id}-body-${index}`} className="scene-block fx-scene-block narration" style={paragraphWaiting(index + (outcomeSceneLead ? 1 : 0) + 1) ? { display: "none" } : undefined}>
+                    <section key={`${event.event_id}-body-${index}`} className="scene-block fx-scene-block narration" style={paragraphWaiting(index + (outcomeSceneLead ? 1 : 0) + 1) || (foldBody && index > 0) ? { display: "none" } : undefined}>
                       <p>
                         <Typewriter text={line} speed={TYPING_MS_PER_LETTER_BODY * typingPlan.scale} delay={TYPING_PARAGRAPH_GAP_MS} hold={revealCompleted < index + (outcomeSceneLead ? 1 : 0) + 1} onComplete={markRevealComplete} instant={revealSkipped} />
                       </p>
@@ -1327,6 +1337,18 @@ const EventScreenBody: React.FC = () => {
                 </>
               )}
           </div> : null}
+          {revealDone && bodyFoldable ? (
+            <button
+              type="button"
+              className="event-body-toggle"
+              data-event-body-toggle={foldBody ? "closed" : "open"}
+              aria-expanded={!foldBody}
+              onClick={(clickEvent) => { clickEvent.stopPropagation(); setBodyOpenFor(foldBody ? event.event_id : null); }}
+            >
+              <span>{foldBody ? `본문 전체 보기 · ${bodyRestCount}${isCh01VerticalSlice ? "줄" : "문단"} 더` : "본문 접기"}</span>
+              <span className="event-body-more" aria-hidden="true">{foldBody ? "▾" : "▴"}</span>
+            </button>
+          ) : null}
           {outcomeRouteShift ? (
             <p className="outcome-route-shift" data-outcome-route-shift="true">
               <span className="eyebrow">경로가 기울었다</span>

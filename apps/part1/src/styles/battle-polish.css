@@ -597,3 +597,15 @@
 /* r235 (rubric 22/23): the fatal line is a head (what is added) and one block per card result, so the per-card numbers read as a list instead of one long sentence. */
 .encounter-screen .encounter-fatal-lose .encounter-fatal-lose-head { display: block; }
 .encounter-screen .encounter-fatal-lose .encounter-fatal-lose-row { display: block; margin-top: 2px; padding-left: 8px; text-indent: -8px; }
+
+/* r236 (USER-20261204-P1-R236-EVENT-CARDS-BATTLE-RULES, rubric 17/33): a card that pays for its sure success says so in the key row (「성공해도 기력 −N」), and with the first-card cap gone most first cards carry the 「성공하면 이탈 가능」 tag.
+   Both together made the 320 card a row taller (card two inside the first window 14/16 -> 8/16 in a DEV run). At 400px and under the tag reads 「이탈 가능」 (the long text stays for a screen reader) and the generic 「빠져나가기」 tag is kept for a screen reader only, so the price fits the tag row. */
+.encounter-screen .encounter-buttons .bp-card-price { color: var(--gold-color); white-space: nowrap; font-size: 0.8rem; font-weight: 700; }
+.encounter-screen .encounter-buttons .bp-tag-short { display: none; }
+@media (max-width: 400px) {
+  .encounter-screen .encounter-buttons .bp-tag-escape .bp-tag-long,
+  .encounter-screen .encounter-buttons .bp-card-tags .bp-tag-slip {
+    position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important;
+  }
+  .encounter-screen .encounter-buttons .bp-tag-escape .bp-tag-short { display: inline; }
+}

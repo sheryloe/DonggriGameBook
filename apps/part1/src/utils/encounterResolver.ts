@@ -173,12 +173,29 @@ export function threatMoveCardNote(pattern: EncounterPattern, context: { chapter
 }
 
 /**
- * r225 (rubric 17): an ordinary fight is not closed by its first card. Before any card has been pressed the threat has not been read, so the first card moves the distance by
- * FIRST_CARD_RELIEF_CAP at most (the ordinary start is 26-30). The card faces, the preview and the applied result all use this function, and a card only shows 「성공하면 이탈」 once the cap leaves it a distance to close.
+ * r225 held the first card of an ordinary fight to FIRST_CARD_RELIEF_CAP (22), so every ordinary fight took at least two presses (simulator mean 2.33, one press 0%).
+ * r236 (USER-20261204-P1-R236-EVENT-CARDS-BATTLE-RULES, rubric 18): the cap is gone. A first card that opens the whole distance closes the fight (simulator FIRST hand run, ordinary one press 0% -> 34.6%, ordinary mean 2.29 -> 1.89 presses); the
+ * threat's announced move (THREAT_MOVE_CHANCE_BONUS) is still what makes one card better than another in each round.
  */
-export const FIRST_CARD_RELIEF_CAP = 22;
-export function firstCardReliefCap(context: { isBoss?: boolean; usedPatterns?: Readonly<Record<string, number>> }): number {
-  return !context.isBoss && encounterCardsPressed(context.usedPatterns) === 0 ? FIRST_CARD_RELIEF_CAP : Number.POSITIVE_INFINITY;
+
+/**
+ * r236 (USER-20261204-P1-R236-EVENT-CARDS-BATTLE-RULES, rubric 17/20): the surest card is not free. A card whose success chance is above SURE_PRICE_FROM leaves a trace even when it works:
+ * its success costs extra stamina (SURE_PRICE_PER_POINT points per 1.00 of chance above the line, at most SURE_PRICE_CAP): getting the sure thing exactly right takes focus. The price is part of the card's own success result (statDeltas),
+ * so the card face, the preview, the applied result, the settlement and the auto run all read the same number. Stamina is an existing gauge that a night between chapters and the rests give back (the price is a per-chapter pressure,
+ * it does not pile up the way noise would), and a tired body already loses odds on the heavy cards (tiredChancePenalty). The surest card of a hand is no longer the free answer: simulator, random hands, share of hands where the highest-odds card
+ * is also the lowest expected-harm card 70.5% -> 56.3% (F:/temp/r236/out/hands_*.json). A medical card does not pay it (it is the card that mends).
+ */
+export const SURE_PRICE_FROM = 0.6;
+export const SURE_PRICE_PER_POINT = 20;
+export const SURE_PRICE_CAP = 6;
+export const SURE_PRICE = { stat: "stamina" as ExposureStat, sign: -1 };
+export function surePricePoints(pattern: EncounterPattern, chance: number): number {
+  if (pattern.tags.includes("medical")) return 0;
+  return Math.max(0, Math.min(SURE_PRICE_CAP, Math.round((chance - SURE_PRICE_FROM) * SURE_PRICE_PER_POINT)));
+}
+export function surePriceDeltas(pattern: EncounterPattern, chance: number): Partial<Record<ExposureStat, number>> {
+  const points = surePricePoints(pattern, chance);
+  return points > 0 ? { [SURE_PRICE.stat]: SURE_PRICE.sign * points } : {};
 }
 
 /** WI-187 (C-20): stamina 0 is a real cost — worse odds and heavier exposure — while listen_direction stays the zero-cost fallback. */
@@ -507,10 +524,6 @@ function pressureReliefForOutcome(pattern: EncounterPattern, outcome: PatternOut
   return -(FAILURE_PRESSURE_RISE_BASE + Math.floor(pattern.relief[0] * FAILURE_PRESSURE_RISE_SCALE));
 }
 
-function cappedFirstCardRelief(relief: number, context: { isBoss?: boolean; usedPatterns?: Readonly<Record<string, number>> }): number {
-  return relief > 0 ? Math.min(relief, firstCardReliefCap(context)) : relief;
-}
-
 function scaledExposure(pattern: EncounterPattern, outcome: PatternOutcome): EncounterPattern["failExposure"] | null {
   if (outcome === "success") return null;
   if (outcome === "failure") return { ...pattern.failExposure };
@@ -615,6 +628,7 @@ export function resolveEncounterPattern(
     { stamina: -pattern.staminaCost },
     exposureStatDeltas,
     stateOutcome.statDeltas,
+    outcome === "success" ? surePriceDeltas(pattern, chance) : {},
   );
   const nextInjury = context.injury + (statDeltas.injury ?? 0);
   const nextInfection = context.infection + (statDeltas.infection ?? 0);
@@ -625,7 +639,7 @@ export function resolveEncounterPattern(
     patternId: pattern.id,
     outcome,
     chance,
-    pressureRelief: cappedFirstCardRelief(pressureReliefForOutcome(pattern, outcome, rolls.relief, repeatReliefFactor(pattern, patternRepeatUses(pattern, context)) * (encounterBossProfile(context) && inBossSecondPhase(context) && pattern.bossProfile === encounterBossProfile(context) ? SECOND_PHASE_WEAKNESS_RELIEF : 1)), context),
+    pressureRelief: pressureReliefForOutcome(pattern, outcome, rolls.relief, repeatReliefFactor(pattern, patternRepeatUses(pattern, context)) * (encounterBossProfile(context) && inBossSecondPhase(context) && pattern.bossProfile === encounterBossProfile(context) ? SECOND_PHASE_WEAKNESS_RELIEF : 1)),
     baseStaminaCost: pattern.staminaCost,
     exposure: adjusted.exposure,
     exposureStatDeltas,
@@ -673,10 +687,11 @@ export function previewEncounterPattern(pattern: EncounterPattern, context: Enco
  * stay long. Human threats use the ordinary formula. The internal value may rise above the start (failure) up to
  * PRESSURE_OVERFLOW_RATIO × start; the meter shows at most 100%.
  */
+// r236 (USER-20261204-P1-R236-EVENT-CARDS-BATTLE-RULES, rubric 17/18/20): the boss start goes back down to {96,100,112} (r225 {108,112,128}), the first-card cap is gone, a sure card pays stamina: simulator FIRST hand run 15 fights 44.2 -> 38.2 presses (boss mean 4.27 -> 3.87, ordinary 2.29 -> 1.89), fatal per fight 2.2% -> 1.8% (F:/temp/r236/out/press_*.txt).
 // r225 (USER-20261202-P1-R225-BATTLE-CHOICE, rubric 16/17/18/20): the ordinary start stays {22,26,30}; the first card of an ordinary fight can no longer close it (FIRST_CARD_RELIEF_CAP), the threat's move gives each round its own best card (THREAT_MOVE_CHANCE_BONUS), and the boss start goes up to {108,112,128} because the move's odds shorten boss fights (a first build with {100,104,120} measured a boss mean of 3.83 presses over 12 real fights): simulator FIRST hand run, ordinary one-press 33.8% -> 0%, ordinary mean 2.02 -> 2.33 presses, boss mean 4.03 -> 4.31, total 40.2 -> 44.8, fatal 2.79% -> 2.50% per fight (F:/temp/r225/sim_final2.txt).
 // r223 (USER-20261128-P1-R223-AUTO-BOSS-READING, rubric 18): hand runs took 37-47 presses. Ordinary start {24,28,38} -> {22,26,30}, boss start {100,104,120} -> {92,96,104}, base odds +8 -> +10 points, a failed card adds 7 instead of 10 pressure: simulator hand run (FIRST) 44.7 -> 40.3 presses, ordinary one-press 26% -> 34%, boss mean 4.47 -> 4.03, last boss 5.14 -> 4.54 (F:/temp/r223/sim_w1.txt).
 export const ORDINARY_PRESSURE = { base: 22, min: 26, max: 30 } as const;
-export const BOSS_PRESSURE = { base: 108, min: 112, max: 128 } as const;
+export const BOSS_PRESSURE = { base: 96, min: 100, max: 112 } as const;
 export const PRESSURE_OVERFLOW_RATIO = 1.0; // 2026-10-12: 1.25 let unlucky boss fights run past 20 turns; failures may undo progress but not exceed the start.
 
 export function initialEncounterPressure(noiseResponse: number, isBoss: boolean): number {
@@ -815,7 +830,7 @@ export type FatalLineDetail = { id: string; label: string; outcome: "failure" | 
  * The line under the hand: one entry per card that shows 「치명 N%」 (cards = those the hand can afford): the card's own cost for the outcome that went fatal plus the event's defeat effects, and 「기록이 끝납니다」 when the sum reaches the end of the record.
  * `head` says what is added, each `rows` entry is one card (cards with the same result share a row), `text` is head and rows in one sentence. Where the record ends the gauge that reached its maximum is the number that matters, so only it is shown.
  */
-export function fatalLoseLine(input: { cards: ReadonlyArray<{ id: string; label: string; preview: EncounterPatternPreview }>; from: SettlementFullStats; limits: SettlementLimits; afterEffects: ReadonlyArray<SettlementEffectLike>; applies?: (effect: SettlementEffectLike) => boolean }): { text: string; head: string; rows: string[]; details: FatalLineDetail[] } | null {
+export function fatalLoseLine(input: { cards: ReadonlyArray<{ id: string; label: string; preview: EncounterPatternPreview }>; from: SettlementFullStats; limits: SettlementLimits; afterEffects: ReadonlyArray<SettlementEffectLike>; applies?: (effect: SettlementEffectLike) => boolean; compact?: boolean }): { text: string; head: string; rows: string[]; details: FatalLineDetail[] } | null {
   const { from, limits } = input;
   const maxInjury = Number(limits.maxInjury ?? 100); const maxInfection = Number(limits.maxInfection ?? 100);
   const details: FatalLineDetail[] = [];
@@ -829,6 +844,8 @@ export function fatalLoseLine(input: { cards: ReadonlyArray<{ id: string; label:
     return `${reached.join(" · ")} · 기록이 끝납니다`;
   };
   const groups = new Map<string, string[]>();
+  // r236 (rubric 16/23): `compact` (the first fights of a browser) writes one row, the worst card: a record-ending result first, then the larger injury + infection sum; the other cards are no worse (the sentence says so).
+  const worst = { label: "", text: "", score: -1 };
   for (const card of input.cards) {
     if (!shown(card.preview)) continue;
     const rows: FatalLineDetail[] = [];
@@ -844,11 +861,15 @@ export function fatalLoseLine(input: { cards: ReadonlyArray<{ id: string; label:
     const [first, second] = rows;
     const text = second && resultText(second) !== resultText(first) ? `${resultText(first)} (부분이면 ${resultText(second, false)})` : resultText(first);
     groups.set(text, [...(groups.get(text) ?? []), `「${card.label}」`]);
+    const score = Math.max(...rows.map((row) => (row.ended ? 1000 : 0) + row.total.injury + row.total.infection));
+    if (score > worst.score) { worst.label = card.label; worst.text = text; worst.score = score; }
   }
   if (groups.size === 0) return null;
   const effects = effectStatDeltas(input.afterEffects, from, limits, input.applies);
-  const effectParts = ([["부상", effects.injury], ["오염", effects.contamination]] as Array<[string, number]>).filter(([, value]) => Math.ceil(value) !== 0).map(([label, value]) => `${label} ${Math.ceil(value) > 0 ? "+" : ""}${Math.ceil(value)}`);
-  const head = `치명 판정이 나오면 이 조우를 잃습니다 · ${effectParts.length ? `카드 대가에 패배 효과(${effectParts.join(" · ")})를 더하면` : "패배 효과는 없고 얻는 것도 없습니다. 카드 대가만 붙으면"}`;
-  const rows = [...groups.entries()].map(([text, names]) => `${names.join("·")} ${text}`);
+  // r236 (rubric 23/30): the head names the contamination part of the defeat effects, and the rows carry its share: contamination moves 감염 위험 by a quarter (effectStatDeltas), so the head lists that share and says the rows show only it.
+  const effectParts = ([["부상", effects.injury], ["감염 위험", effects.contamination !== 0 ? effects.infection : 0], ["오염", effects.contamination]] as Array<[string, number]>).filter(([, value]) => Math.ceil(value) !== 0).map(([label, value]) => `${label} ${Math.ceil(value) > 0 ? "+" : ""}${Math.ceil(value)}`);
+  const contaminated = Math.ceil(effects.contamination) !== 0;
+  const head = `치명 판정이 나오면 이 조우를 잃습니다 · ${effectParts.length ? `카드 대가에 패배 효과(${effectParts.join(" · ")}${contaminated ? ", 오염은 감염 위험 몫만 아래에 적습니다" : ""})를 더하면` : "패배 효과는 없고 얻는 것도 없습니다. 카드 대가만 붙으면"}`;
+  const rows = input.compact && groups.size > 1 ? [`「${worst.label}」 ${worst.text} (가장 나쁜 카드만 적었습니다)`] : [...groups.entries()].map(([text, names]) => `${names.join("·")} ${text}`);
   return { text: `${head} ${rows.join(" / ")}`, head, rows, details };
 }
