@@ -336,6 +336,18 @@
   .part1-app .encounter-screen .encounter-boss-card span { line-height: 1.45; }
 }
 
+/* r234 (rubric 33): the 320x640 boss fight's first screen put the second card's bottom 12-60px under the window edge in the key-fight hand (card two inside the window: 5/6, 0/6, 0/6, 0/6, 0/6 over the five bosses).
+   Nothing is removed: the boss card keeps all four lines (kind + chapter, name, rule, 「누르면 바로 시작」) in a 7.5rem stage instead of 9rem (padding, gap and line height give back about 24px; its text stays 12px or more),
+   and in a boss fight the two header lines that only set the scene (the ambush line and the place line) are one line each with an ellipsis, the whole line in its tooltip (about 36px). The 100px ordinary-fight band and card tops are untouched. */
+@media (max-width: 374px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-boss-card) { min-height: 7.5rem !important; }
+  .part1-app .encounter-screen .encounter-boss-card { padding: 4px 12px; gap: 3px; }
+  .part1-app .encounter-screen .encounter-boss-card span { line-height: 1.35; font-size: 0.86rem; }
+  .part1-app .encounter-screen .encounter-boss-card strong { font-size: 1.1rem; line-height: 1.2; }
+  .part1-app .encounter-screen[data-encounter-kind="boss"] .encounter-header .encounter-ambush-line,
+  .part1-app .encounter-screen[data-encounter-kind="boss"] .encounter-header .encounter-hint { -webkit-line-clamp: 1; }
+}
+
 /* r207 (closeout A4): on a phone the pressure bar rides the bottom 56px of the threat picture (index.css, gamer review 68). When the picture fails there is nothing to ride:
    the stage folded to 21px and the bar, pulled 56px up, was cut away with the number the fight is about. Without a picture the bar sits in the stage on its own. */
 @media (max-width: 640px) {
@@ -565,3 +577,6 @@
   .part1-app .encounter-screen .encounter-header h1 { line-height: 1.1 !important; }
 }
 
+
+/* r234 (rubric 22): one line under the hand when a card shows 「치명 N%」: what losing the fight does to the gauges from where they stand now (text built in BattleScreen from the event's defeat effects; not a button, not a press). */
+.encounter-screen .encounter-fatal-lose { margin: 6px 0 0; padding: 4px 8px; border-left: 2px solid var(--line-danger); background: rgba(255, 92, 79, 0.08); color: #ffb3ab; font-size: max(0.78rem, 12px); line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }

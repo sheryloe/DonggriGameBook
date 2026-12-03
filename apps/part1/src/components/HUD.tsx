@@ -1,7 +1,7 @@
 import React from "react";
 import { useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
-import { chapterLabel } from "../utils/koreanLabels";
+import { AXIS_VS_STAT_LONG, AXIS_VS_STAT_SHORT, chapterLabel } from "../utils/koreanLabels";
 import { getActiveDeadlines, getItemUseEffect, isRestEligibleNode } from "../utils/survival";
 import { itemUseHelpsNow } from "../utils/itemUseAvailability";
 import { getSafehouseRestAvailability } from "../utils/safehouseRest";
@@ -10,6 +10,16 @@ function clampPercent(value: number, max: number): number {
   if (!max) return 0;
   return Math.max(0, Math.min(100, (value / max) * 100));
 }
+
+/** r234 (rubric 10/27): 「경로 축은 결말이 읽는 값, 부상·감염 위험·오염·시간은 따로 움직이는 수치」 in one note, shown where something has just been opened (the folded phone HUD, the map's rule fold). Long the first time this browser shows it,
+ *  short after. Read once on mount; written after the first commit (a render-time write is read back by StrictMode's second render and drops the long text). Nothing is stored in the save. */
+const AXIS_STAT_NOTE_KEY = "donggri-part1-axis-stat-note-v1";
+export const AxisStatNote: React.FC<{ className?: string; dataName: string; reopened?: boolean }> = ({ className, dataName, reopened }) => {
+  const [firstTime] = React.useState(() => { try { return localStorage.getItem(AXIS_STAT_NOTE_KEY) !== "1"; } catch { return true; } });
+  React.useEffect(() => { if (firstTime) { try { localStorage.setItem(AXIS_STAT_NOTE_KEY, "1"); } catch { /* the long text just shows again next time */ } } }, [firstTime]);
+  const long = firstTime && !reopened;
+  return <p className={className} role="note" {...{ [dataName]: long ? "long" : "short" }}>{long ? AXIS_VS_STAT_LONG : AXIS_VS_STAT_SHORT}</p>;
+};
 
 const DANGER_ACKED = new Set<string>();
 
@@ -200,6 +210,8 @@ export const HUD: React.FC = () => {
             portal into this slot) instead of floating over the text. */}
         <span className="hud-dock-slot" data-part1-hud-dock="true" />
       </div>
+
+      {foldable && !folded ? <AxisStatNote className="hud-axis-note" dataName="data-hud-axis-note" /> : null}
 
       <div className="hud-chapter tactical-frame" data-text={chapterLabel(currentChapterId)} style={{ border: "none", background: "rgba(156, 207, 214, 0.15)", color: "var(--accent-color)", padding: "10px 18px" }}>
         {chapterLabel(currentChapterId)}

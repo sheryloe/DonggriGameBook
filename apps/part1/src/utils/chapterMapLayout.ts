@@ -6,7 +6,11 @@ export function layoutChapterMap(
   nodes: readonly MapNode[],
   measuredWidth: number,
   heights: Readonly<Record<string, number>> = {},
+  // r234 (rubric 25/33): the authored top-to-bottom spread of the cards (360px). A board that shows only the player's place and the places open from here (the folded phone board) passes 0: the cards keep their authored
+  // order and stack with the usual 12px gap instead of standing up to 175px apart, so the open places sit in the first window beside the player's own place at 320.
+  options: { ySpread?: number } = {},
 ) {
+  const ySpread = options.ySpread ?? 360;
   const width = Math.max(1, Number.isFinite(measuredWidth) ? measuredWidth : 1);
   const padding = Math.min(14, width / 4);
   // r163: 12px between cards (was 18) - with two columns the phone canvas is 6px shorter per row; the cards' own borders and the 2-column offset keep them apart.
@@ -34,7 +38,7 @@ export function layoutChapterMap(
     // order is untouched and the collision rule below still stacks cards that share a column.
     const leftX = padding + nodeWidth / 2;
     const x = usableWidth >= nodeWidth + gap ? (rawX < leftX + usableWidth / 2 ? leftX : leftX + usableWidth) : rawX;
-    let y = padding + height / 2 + (maxY === minY ? 0 : (node.coordinates.y - minY) / (maxY - minY)) * 360;
+    let y = padding + height / 2 + (maxY === minY ? 0 : (node.coordinates.y - minY) / (maxY - minY)) * ySpread;
     for (const previous of placed) {
       y = Math.max(y, previous.y);
       if (Math.abs(x - previous.x) < nodeWidth + gap) {

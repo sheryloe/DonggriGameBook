@@ -4,7 +4,8 @@ import { resolvePart1RuntimeAssetUrl } from "@donggrol/app-runtime/part1-assets"
 import { useGameStore } from "../store/gameStore";
 import type { MapNode } from "../types/game";
 import { contentLoader } from "../loaders/contentLoader";
-import { chapterLabel, routeValueLabel, strainThresholdFromEndingTable, withTopicParticle } from "../utils/koreanLabels";
+import { AXIS_VS_STAT_FIRST_MOVE_TAIL, AXIS_VS_STAT_SHORT, chapterLabel, routeValueLabel, strainThresholdFromEndingTable, withTopicParticle } from "../utils/koreanLabels";
+import { AxisStatNote } from "../components/HUD";
 import { eventRunner } from "../engine/eventRunner";
 import { playChoiceSelect, playMapLocked, playMapTravel, unlockAudio } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
@@ -349,6 +350,8 @@ const AxisExplainedMarker: React.FC = () => {
 export const ChapterMapScreen: React.FC = () => {
   const store = useGameStore();
   const mapNote = useFirstVisitsNote("donggri-part1-map-note-v1", 1);
+  // r234: the axis-vs-numbers note inside 「이동 규칙 더 보기」 is mounted (and its once-per-browser flag written) only after that fold is opened.
+  const [helpFoldOpens, setHelpFoldOpens] = useState(0);
   // r231 (rubric 10): the first time a route axis value moves, the map bar says what the axis is (one sentence); from then on the 「방금」 line only carries the short tail 「결말이 읽는 값」. Read once per mount, written at the first arrival that shows a move (this browser only, nothing in the save).
   const [axisExplainedBefore] = useState(() => { try { return localStorage.getItem("donggri-part1-axis-explained-v1") === "1"; } catch { return false; } });
   const { currentChapterId, currentNodeId, visitedNodes, day, timeBlock, elapsedHours, fieldActionBudget, pendingTravel } = store;
@@ -480,8 +483,11 @@ export const ChapterMapScreen: React.FC = () => {
         const toolRect = toolbar.getBoundingClientRect();
         const toolTop = toolRect.top - shift;
         const toolBottom = toolRect.bottom - shift;
-        if (!(toolTop < hudHeight && toolBottom > hudHeight)) return candidateTop;
-        const hide = toolBottom - hudHeight + 1;
+        // r234 (rubric 48): a toolbar that is wholly under the HUD but runs off the top of the window (e.g. -6..38px at 320x640, a board folded to two or three cards) is still 「partially obscured」 to axe (the HUD's cards do not tile the strip: smallest free space 13.7px, serious, seen once in a 320 full run).
+        // It is moved wholly above the window (scrolled away) or, when the places would not keep their room, wholly below the HUD.
+        const runsOffTop = toolTop < 0 && toolBottom > 0;
+        if (!(toolTop < hudHeight && toolBottom > hudHeight) && !runsOffTop) return candidateTop;
+        const hide = runsOffTop ? toolBottom + 1 : toolBottom - hudHeight + 1;
         const reveal = hudHeight + 2 - toolTop;
         if (spanTop - shift - hide >= hudHeight + 4 && candidateTop + hide >= 0) return candidateTop + hide;
         if (spanBottom - shift + reveal <= visibleBottom && candidateTop - reveal >= 0) return candidateTop - reveal;
@@ -578,7 +584,7 @@ export const ChapterMapScreen: React.FC = () => {
   const shownNodes = foldActive ? chapter.nodes.filter((node) => !foldableNodes.includes(node)) : chapter.nodes;
   const mapLayout = wideMap
     ? layoutWideChapterMap(shownNodes, canvasSize.width, canvasSize.heights)
-    : layoutChapterMap(shownNodes, canvasSize.width, canvasSize.heights);
+    : layoutChapterMap(shownNodes, canvasSize.width, canvasSize.heights, foldActive ? { ySpread: 0 } : undefined);
   const currentNode = chapter.nodes.find((node) => node.node_id === currentNodeId);
   // The chapter is settled when an END_ route was taken, or when the player stands on an exit node
   // with nothing left to open there (the "지도에서 보완" dead end): offer the way back to the result.
@@ -762,7 +768,7 @@ export const ChapterMapScreen: React.FC = () => {
     : null;
   // r231: the one-sentence meaning of the axes that just moved (the facts are the 용어 풀이 「경로 축과 성향 점수」: the ending table reads route values, a later choice overwrites them). Only at the first move in this browser.
   const lastAxisWhat = lastAxisMoves.length > 0 && !axisExplainedBefore
-    ? `${lastAxisMoves.map((mutation) => String(routeAxes.find(([, key]) => key === mutation.key)?.[0] ?? "").replace(/ 경로$/u, "")).join("·")} 경로는 결말 조건이 읽는 값이며, 뒤의 선택이 덮어씁니다.`
+    ? `${lastAxisMoves.map((mutation) => String(routeAxes.find(([, key]) => key === mutation.key)?.[0] ?? "").replace(/ 경로$/u, "")).join("·")} 경로는 결말 조건이 읽는 값이며, 뒤의 선택이 덮어씁니다. ${AXIS_VS_STAT_FIRST_MOVE_TAIL}`
     : null;
   const nextActionTitle = requiredHere ? "이곳에 필수 사건이 남음 · 「이곳 사건 열기」"
     : leaveClosedCount > 0 && suggestedNode ? `가면 필수 목표 ${leaveClosedCount}개를 못 챙김 · ${suggestedNode.name}`
@@ -904,8 +910,9 @@ export const ChapterMapScreen: React.FC = () => {
             {/* r205: the help under the title was five paragraphs on a 375 phone. The one line that names the two buttons stays (it is the aria-describedby text of the map); the exit, travel and
                 hour rules (same sentences as before, r197 / StatsModal data-stat-rule) fold behind 「이동 규칙 더 보기」. */}
             <p id="map-route-help">밝은 구역 = 이동 · 「이곳 사건 열기」 = 이곳의 사건·휴식·추가 탐색</p>
-            <details className="map-help-fold tactical-frame" data-map-help-fold="true">
+            <details className="map-help-fold tactical-frame" data-map-help-fold="true" onToggle={(toggle) => { if ((toggle.currentTarget as HTMLDetailsElement).open) setHelpFoldOpens((count) => count + 1); }}>
               <summary>이동 규칙 더 보기</summary>
+              {helpFoldOpens > 0 ? <AxisStatNote className="map-route-rule" dataName="data-map-axis-stat-note" reopened={helpFoldOpens > 1} /> : null}
               <p className="map-route-rule" data-map-rule="exit-hold">출구에서 「탈출 보류」일 때 누르면 남은 일을 버리고 탈출합니다.</p>
               <p className="map-route-rule" data-map-rule="travel-detour">이동 목표가 걸려 있으면 처음 들른 경유 노드는 이동만 하고 사건이 열리지 않습니다. 그 노드를 다시 누르면 엽니다.</p>
               <p className="map-route-rule" data-map-rule="optional-travel-defer">선택 탐색 목표가 걸린 채 다른 길을 누르면 그 목표는 자동으로 보류됩니다.</p>
@@ -1116,7 +1123,7 @@ export const ChapterMapScreen: React.FC = () => {
                 {suggestedCost ? <small>이동 {suggestedCost.time}시간{suggestedDeadlineNote ? ` · ${suggestedHoursLeft !== null && suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft!)} 남음`}` : ""}</small> : null}
               </button>
               <button type="button" className="secondary-action map-mobile-next-locate" tabIndex={summaryOutOfView ? 0 : -1} onClick={() => focusMapNode(suggestedNode && suggestedNode.node_id !== currentNodeId ? suggestedNode.node_id : currentNodeId ?? chapter.entry_node_id)}>{suggestedNode && suggestedNode.node_id !== currentNodeId ? "위치 보기" : "현재 위치"}</button>
-              {showRouteAxes ? <p className="map-mobile-next-axes" data-map-bar-axes="true" title={`결말이 읽는 경로 값. ${routeAxesText}${lastAxisText ? `. ${lastAxisText}` : ""}`}><span className="map-mobile-next-axes__label">경로</span> {routeAxesShort}{lastAxisText ? <span className="map-mobile-next-axes__last" data-map-bar-axis-last="true">{` · ${lastAxisText}`}</span> : null}{lastAxisWhat ? <span className="map-mobile-next-axes__what" data-map-bar-axis-what="true">{lastAxisWhat}</span> : null}</p> : null}
+              {showRouteAxes ? <p className="map-mobile-next-axes" data-map-bar-axes="true" title={`결말이 읽는 경로 값. ${routeAxesText}${lastAxisText ? `. ${lastAxisText}` : ""}. ${AXIS_VS_STAT_SHORT}`}><span className="map-mobile-next-axes__label">경로</span> {routeAxesShort}{lastAxisText ? <span className="map-mobile-next-axes__last" data-map-bar-axis-last="true">{` · ${lastAxisText}`}</span> : null}{lastAxisWhat ? <span className="map-mobile-next-axes__what" data-map-bar-axis-what="true">{lastAxisWhat}</span> : null}</p> : null}
             </div>,
         document.body,
       ) : null}

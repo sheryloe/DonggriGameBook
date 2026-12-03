@@ -9,7 +9,7 @@ import { SfxDirector } from "./components/SfxDirector";
 import { hardResetPart1Run, PART1_CONTENT_REVISION, PART1_SAVE_KEY, useGameStore } from "./store/gameStore";
 import { chapterLabel } from "./utils/koreanLabels";
 import { markRunStarted, startActiveClock } from "./utils/runClock";
-import { exportPart1SaveText, getPart1LastSaveFailed, getPart1SaveState, importPart1SaveFile, markPart1SaveOwnedByOtherTab, part1SaveFileProblem, type Part1SaveStateDetail } from "./store/part1SafeStorage";
+import { exportPart1SaveText, getPart1LastSaveFailed, getPart1SaveState, importPart1SaveFile, markPart1SaveOwnedByOtherTab, part1SaveFileProblem, part1SaveSameProgress, type Part1SaveStateDetail } from "./store/part1SafeStorage";
 import { contentLoader, isPart1StaleReleaseDetail, type GameContentBundle } from "./loaders/contentLoader";
 import { part1RuntimeClosureRecoveryMessage } from "./loaders/runtimeClosure";
 import runtimeClosure from "./content/runtimeClosure.json";
@@ -260,7 +260,7 @@ const RESUME_SCREEN_LABELS: Record<string, string> = { PROLOGUE: "프롤로그",
 
 // r216 (gap #25): the settings panel's 「만든 것 · 버전」. The release number is the one hand-kept value here; the content and media ids come from the build's own runtimeClosure.json,
 // and the credit sentences are read from the same public/media-rights.json the footer notice and /service-info.html are built from (nothing is retyped, so it cannot drift from it).
-const PART1_RELEASE_LABEL = "r233";
+const PART1_RELEASE_LABEL = "r234";
 interface MediaRightsFile { declarations?: { art?: string; tts?: string; bgm_sfx?: string }; counts?: Record<string, number>; release_boundary?: string }
 function shortClosureId(value: string): string {
   const parts = String(value ?? "").split("-");
@@ -413,7 +413,8 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
   // `storage` fires only in the other tabs: another tab has just saved this record, so stop writing from here.
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
-      if (event.key === PART1_SAVE_KEY && event.newValue !== event.oldValue) markPart1SaveOwnedByOtherTab();
+      // r234: a rewrite that changes no progress (the other tab migrated the same older record at start-up) is not progress made elsewhere.
+      if (event.key === PART1_SAVE_KEY && event.newValue !== event.oldValue && !part1SaveSameProgress(event.oldValue, event.newValue)) markPart1SaveOwnedByOtherTab();
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
@@ -444,6 +445,14 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
           await useGameStore.persist?.rehydrate();
         }
         if (cancelled) return;
+        // r234 (rubric 42): a version-1 record written before the prologue flag existed carries real progress but no `prologueSeen`; the store reads that as 「prologue not seen」 and opened the prologue again
+        // (then the briefing of the chapter it was in). A record with a chapter and any finished event or visited place has seen the prologue: open it on the map like any other resumed record.
+        {
+          const resumed = useGameStore.getState();
+          if (!qaReset && !resumed.prologueSeen && resumed.currentChapterId && (resumed.completedEvents.length > 0 || resumed.visitedNodes.length > 0)) {
+            useGameStore.setState({ prologueSeen: true, currentScreenId: "CHAPTER_MAP" });
+          }
+        }
         if (qaReset) {
           if (!hardResetPart1Run()) throw new Error("part1_hard_reset_failed");
           markRunStarted(true);

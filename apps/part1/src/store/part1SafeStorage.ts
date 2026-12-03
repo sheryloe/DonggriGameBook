@@ -51,6 +51,44 @@ export function markPart1SaveOwnedByOtherTab(): void {
   emit({ status: "degraded", code: "other-tab", message: "다른 창에서 이 기록이 더 진행됐습니다. 이 창은 덮어쓰지 않도록 저장을 멈췄습니다." });
 }
 
+// r234 (rubric 42): the `storage` event fires in every other tab for ANY rewrite of the record, including the rewrite a newer build makes when it migrates an older record at start-up (same run, same place, only new fields).
+// The first tab to load an old save used to be put in the 「다른 창에서…」 state by the second tab's migration write and then lost its own later moves. A rewrite that changes no progress is not another tab's progress.
+const PROGRESS_STATE_KEYS = ["currentChapterId", "currentNodeId", "currentEventId", "currentScreenId", "timeBlock", "fieldActionBudget", "chapterProgress", "pendingTravel", "pendingDeadlineEvent", "interruptedFightEventId"] as const;
+const PROGRESS_COUNTER_KEYS = ["day", "elapsedHours", "restCount", "lastChoiceSequence", "combatRewardSequence"] as const;
+type ProgressPick = { fields: Record<string, string>; completed: number | null; visited: number | null; items: string | null; flags: string | null; stats: Record<string, string> };
+function progressPick(raw: string | null): ProgressPick | null {
+  if (raw === null) return null;
+  try {
+    const state = (JSON.parse(raw) as { state?: Record<string, unknown> })?.state;
+    if (!state || typeof state !== "object") return null;
+    const fields: Record<string, string> = {};
+    for (const key of PROGRESS_STATE_KEYS) fields[key] = JSON.stringify(state[key] ?? null);
+    // counters an older record does not have are 0 once migrated (lastChoiceSequence), not a change
+    for (const key of PROGRESS_COUNTER_KEYS) fields[key] = String(Number(state[key] ?? 0) || 0);
+    const items = Array.isArray(state.inventory)
+      ? state.inventory.map((entry) => `${String((entry as { item_id?: unknown })?.item_id ?? "")}:${Number((entry as { quantity?: unknown })?.quantity ?? 0) || 0}`).sort().join("|")
+      : null;
+    const flags = state.flags && typeof state.flags === "object" ? Object.keys(state.flags as object).sort().map((key) => `${key}=${JSON.stringify((state.flags as Record<string, unknown>)[key])}`).join("|") : null;
+    const stats: Record<string, string> = {};
+    if (state.stats && typeof state.stats === "object") for (const [key, value] of Object.entries(state.stats as Record<string, unknown>)) stats[key] = JSON.stringify(value);
+    return { fields, completed: Array.isArray(state.completedEvents) ? state.completedEvents.length : null, visited: Array.isArray(state.visitedNodes) ? state.visitedNodes.length : null, items, flags, stats };
+  } catch {
+    return null;
+  }
+}
+
+/** True when both texts are readable records of the same run at the same place with the same numbers: a rewrite (migration, normalised items, new fields), not progress made in another tab.
+ *  Stats are compared on the names both records have (a migration may add default relationship values). */
+export function part1SaveSameProgress(before: string | null, after: string | null): boolean {
+  const a = progressPick(before);
+  const b = progressPick(after);
+  if (a === null || b === null) return false;
+  if (a.completed !== b.completed || a.visited !== b.visited || a.items !== b.items || a.flags !== b.flags) return false;
+  for (const key of Object.keys(a.fields)) if (a.fields[key] !== b.fields[key]) return false;
+  for (const key of Object.keys(a.stats)) if (key in b.stats && a.stats[key] !== b.stats[key]) return false;
+  return true;
+}
+
 export function removePart1PersistedState(storage: Storage, name: string): boolean {
   const backupKey = `${name}:last-valid`;
   try {

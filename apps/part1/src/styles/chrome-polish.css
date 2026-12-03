@@ -41,7 +41,9 @@
 }
 /* On the narrowest phones the row cannot hold the deadline chip, 보관함·내 정보, 설정·오디오 and the save chip at once:
    with a deadline chip present the save chip leaves the row visually and stays a polite live region (still announced). */
-@media (max-width: 400px) {
+/* r234 (rubric 35/48): the same row overflowed at 412 and 430 while the 「저장됨」 chip was up (1.4s after every save, map screen with a deadline chip): the 「오디오」 button ran 15.5px (412) and 5.4px (430) past the right edge
+   (r233 measured it as the first .audio-mixer-toggle, which is 「설정」; found by its text, with the animation list empty and the button back inside 1.5s later). The rule now holds up to 440px. */
+@media (max-width: 440px) {
   .hud-container .hud-actions:has(> .status-chip .hud-deadline-short) .hud-dock-slot .autosave-badge[data-docked="hud"] {
     position: absolute;
     width: 1px;
@@ -485,3 +487,6 @@
   .part1-app .route-summary-receipt__header { flex-wrap: wrap; }
   .part1-app .route-summary-receipt__lock { white-space: normal; flex: 0 1 auto; min-width: 0; max-width: 100%; }
 }
+
+/* r234 (rubric 10/27): the note under the opened phone HUD that tells the route axes (read by the ending) from the survival numbers; long the first time, short after. In the page only while the fold is open. */
+.part1-app .hud-container .hud-axis-note { flex: 1 0 100%; margin: 0; padding: 2px 6px 0; color: var(--text-muted); font-family: var(--body-font, inherit); font-size: max(0.75rem, 12px); font-weight: 500; letter-spacing: 0; line-height: 1.4; text-transform: none; word-break: keep-all; overflow-wrap: anywhere; }

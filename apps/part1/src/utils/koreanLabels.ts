@@ -157,6 +157,14 @@ export function strainDisplayName(text: string): string {
   return text.replace(/긴장(?=(?:이|가|은|는)?\s*[+-]?\d)/gu, "누적 부담");
 }
 
+/**
+ * r234 (rubric 10/27): the one sentence that tells the two kinds of numbers apart. Facts: the chapter-5 ending table reads route.* values and flags only (no injury, infection, contamination or clock term), 부상·감염 위험 at 100% end the record
+ * (HUD tooltip), 오염 raises 감염 위험 by a quarter, and the clock counts the deadlines. Long the first time it is opened in this browser, short afterwards.
+ */
+export const AXIS_VS_STAT_LONG = "경로 축(진실·통제·구조·거래)은 결말 조건이 읽는 값입니다. 부상·감염 위험·오염·시간은 기록의 끝과 기한을 정하는 수치이고, 결말 조건에는 쓰이지 않습니다.";
+export const AXIS_VS_STAT_SHORT = "결말이 읽는 값은 경로 축입니다. 부상·감염 위험·오염·시간은 따로 움직이는 수치입니다.";
+export const AXIS_VS_STAT_FIRST_MOVE_TAIL = "부상·감염 위험·오염·시간은 결말 조건과 별개입니다.";
+
 /** r216: the smallest 「route.strain>=N」 an ending of the chapter 5 table asks for (one calculation for the map bar and the 용어 풀이); null while the table is not loaded. */
 export function strainThresholdFromEndingTable(matrix: ReadonlyArray<{ conditions?: ReadonlyArray<unknown> }> | null | undefined): number | null {
   const values = (matrix ?? []).flatMap((rule) => (rule.conditions ?? []).map((condition) => /^route\.strain>=(\d+)$/u.exec(String(condition))?.[1]).filter((value): value is string => Boolean(value)).map(Number));

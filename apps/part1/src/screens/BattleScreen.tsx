@@ -22,7 +22,7 @@ import { markInteraction } from "../utils/telemetry";
 import { shouldApplyEffect } from "../engine/effectConditions";
 import type { EncounterPattern, PatternTag } from "../utils/encounterPatterns";
 import {
-  EXHAUSTION_NOTE, PRESSURE_OVERFLOW_RATIO, isExhausted, boundedRecoveryGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, partialChancePercent, chapterEncounterHint, encounterReadByRounds, ensureAffordableEncounterPatterns, orderOfferedPatterns, pickEncounterPatterns, previewEncounterPattern, repeatNote, repeatShortNote, bossSecondPhaseNote, BOSS_SECOND_MOVE, encounterBossProfile, inBossSecondPhase, resolveEncounterPattern, survivalLoadoutBonus, OBSERVED_CHANCE_BONUS, THREAT_MOVES, THREAT_MOVE_CHANCE_BONUS, FIRST_CARD_RELIEF_CAP, encounterCardsPressed, threatMoveAnswered, threatMoveCardNote, threatMoveExplain, threatMoveFor, type EncounterPatternPreview, type EncounterResolution, encounterSettlement, settlementAfterEffects } from "../utils/encounterResolver";
+  EXHAUSTION_NOTE, PRESSURE_OVERFLOW_RATIO, isExhausted, boundedRecoveryGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, partialChancePercent, chapterEncounterHint, encounterReadByRounds, ensureAffordableEncounterPatterns, orderOfferedPatterns, pickEncounterPatterns, previewEncounterPattern, repeatNote, repeatShortNote, bossSecondPhaseNote, BOSS_SECOND_MOVE, encounterBossProfile, inBossSecondPhase, resolveEncounterPattern, survivalLoadoutBonus, OBSERVED_CHANCE_BONUS, THREAT_MOVES, THREAT_MOVE_CHANCE_BONUS, FIRST_CARD_RELIEF_CAP, encounterCardsPressed, threatMoveAnswered, threatMoveCardNote, threatMoveExplain, threatMoveFor, type EncounterPatternPreview, type EncounterResolution, encounterSettlement, settlementAfterEffects, effectStatDeltas } from "../utils/encounterResolver";
 
 import "../styles/battle-polish.css";
 
@@ -1045,6 +1045,26 @@ const BattleEncounter: React.FC = () => {
     </button>
   );
 
+  // r234 (rubric 22): a card that shows 「치명 N%」 now has its consequence next to the hand, before it is pressed (no new button, no extra press): a fatal roll ends this encounter as lost, and the event's own defeat effects
+  // (chapter data `combat.defeat_effects`, the same ones the settlement applies) take the gauges from where they stand now. The numbers are the settlement's own arithmetic (effectStatDeltas, same clamps, same end-of-record rule).
+  const cardFatalShown = (preview: EncounterPatternPreview) => preview.failure.fatalChance >= 0.05 || preview.partial.fatalChance > 0;
+  const fatalLoseLine = (() => {
+    if (settlement || threatPressure <= 0) return null;
+    const shown = offeredPatterns.some((pattern) => canAffordEncounterPattern(pattern, stamina) && cardFatalShown(offeredPreviews.get(pattern.id) ?? previewEncounterPattern(pattern, resolutionContext)));
+    if (!shown) return null;
+    const lostEvent = contentLoader.getChapter(currentChapterId ?? "")?.events.find((entry) => entry.event_id === (battleState?.sourceEventId ?? currentEventId));
+    const gauges = stats;
+    const from = { injury: Number(gauges.injury ?? 0), infection: Number(gauges.infection ?? 0), noise: Number(gauges.noise ?? 0), stamina: Number(gauges.stamina ?? 0), contamination: Number(gauges.contamination ?? 0) };
+    const limits = { maxInjury: Number(gauges.maxInjury ?? 100), maxInfection: Number(gauges.maxInfection ?? 100), maxNoise: Number(gauges.maxNoise ?? 200), maxStamina: Number(gauges.maxStamina ?? 100) };
+    const delta = effectStatDeltas(settlementAfterEffects(false, lostEvent, battleState?.pendingChoiceEffects), from, limits, (effect) => shouldApplyEffect(effect as never, useGameStore.getState()));
+    const effectParts = ([["부상", delta.injury], ["감염 위험", delta.infection], ["오염", delta.contamination]] as Array<[string, number]>).filter(([label, value]) => Math.ceil(value) !== 0 && label !== "감염 위험").map(([label, value]) => `${label} ${Math.ceil(value) > 0 ? "+" : ""}${Math.ceil(value)}`);
+    const injuryAfter = Math.ceil(from.injury + delta.injury);
+    const infectionAfter = Math.ceil(from.infection + delta.infection);
+    const gaugeText = `부상 ${Math.ceil(from.injury)}% → ${injuryAfter}% · 감염 위험 ${Math.ceil(from.infection)}% → ${infectionAfter}%`;
+    const ends = injuryAfter >= limits.maxInjury || infectionAfter >= limits.maxInfection;
+    return `치명 판정이 나오면 이 조우를 잃습니다${effectParts.length ? ` · 패배 효과 ${effectParts.join(" · ")} → ${gaugeText}` : ` · 패배 효과는 없고 얻는 것도 없습니다 (${gaugeText.split(" → ")[0]}, 감염 위험 ${Math.ceil(from.infection)}% 그대로)`}${ends ? " · 100%에 닿아 기록이 끝납니다" : ""}`;
+  })();
+
   return (
     <main
       className={`battle-screen encounter-screen ${injuryPercent > 74 || infectionPercent > 74 ? "encounter-critical" : ""}`}
@@ -1059,10 +1079,10 @@ const BattleEncounter: React.FC = () => {
         <div>
           <p className="eyebrow" data-text={`위협 기록 / ${chapterLabel(currentChapterId)} / ${frameToneLabel(frameTone)}`}>위협 기록 / {chapterLabel(currentChapterId)} / {frameToneLabel(frameTone)}</p>
           <h1>{enemyName}</h1>
-          {ambushLine ? <p className="encounter-ambush-line" data-part1-ambush-intro="true">{ambushLine}</p> : null}
+          {ambushLine ? <p className="encounter-ambush-line" data-part1-ambush-intro="true" title={isBoss ? ambushLine : undefined}>{ambushLine}</p> : null}
           {/* The chapter hint was one fixed sentence for every fight in a chapter (「폐방송동의 스피커가…」 in the street
               outside too); name where this fight is happening instead, and keep the chapter line as the fallback. */}
-          <p className="encounter-hint">{encounterPlaceLine ?? chapterEncounterHint(currentChapterId)}</p>{kindRule ? <p className="encounter-kind-rule" data-part1-kind-rule="true">{kindRule}</p> : null}
+          <p className="encounter-hint" title={isBoss ? (encounterPlaceLine ?? chapterEncounterHint(currentChapterId)) : undefined}>{encounterPlaceLine ?? chapterEncounterHint(currentChapterId)}</p>{kindRule ? <p className="encounter-kind-rule" data-part1-kind-rule="true">{kindRule}</p> : null}
           {isBoss && bossRule && bossCardSeen ? <p className="encounter-boss-rule" data-part1-boss-rule="true" data-boss-observed={isObserved ? "true" : "false"}>{bossRule}{isObserved ? "" : " · 먼저 살피면 약점을 찌르는 대응이 열립니다"}{bossSecondPhase && encounterBossProfile({ chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss }) ? ` · 후반: 약점 대응은 덜 먹히고 ${BOSS_SECOND_MOVE[encounterBossProfile({ chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss })!].label}이 먹힙니다` : ""}</p> : null}
           {keyFight ? <p className="encounter-key-rule" data-part1-key-rule="true">{keyRuleFull ? "핵심 교전에서 져도 그 사건은 닫히지 않습니다. 숨을 고른 뒤 다시 도전할 수 있습니다." : "핵심 교전 · 져도 그 사건은 닫히지 않습니다."}</p> : null}
         </div>
@@ -1228,7 +1248,7 @@ const BattleEncounter: React.FC = () => {
                 </span>
               ) : null;
               return (
-                <button key={`${pattern.id}-${patternRoll}-${index}`} type="button" className="tactical-frame encounter-action-card bp-card" data-affordable={affordable} data-bp-move={moveHit ? threatMoveFor(resolutionContext) : undefined} data-encounter-slip={isSlipPast ? "true" : undefined} data-bp-chance={chancePct >= 55 ? "high" : chancePct >= 40 ? "mid" : "low"} onClick={() => handlePattern(pattern)} disabled={isProcessing || !affordable} aria-describedby={`bp-cost-${index}`} title={`실패 시 전체: ${outcomeCostLabel(preview.failure, maxThreatPressure, threatPressure)}\n부분 성공: ${outcomeCostLabel(preview.partial, maxThreatPressure, threatPressure)}`}>
+                <button key={`${pattern.id}-${patternRoll}-${index}`} type="button" className="tactical-frame encounter-action-card bp-card" data-affordable={affordable} data-bp-move={moveHit ? threatMoveFor(resolutionContext) : undefined} data-encounter-slip={isSlipPast ? "true" : undefined} data-bp-chance={chancePct >= 55 ? "high" : chancePct >= 40 ? "mid" : "low"} onClick={() => handlePattern(pattern)} disabled={isProcessing || !affordable} aria-describedby={`bp-cost-${index}${fatalLoseLine && affordable && cardFatalShown(preview) ? " encounter-fatal-lose" : ""}`} title={`실패 시 전체: ${outcomeCostLabel(preview.failure, maxThreatPressure, threatPressure)}\n부분 성공: ${outcomeCostLabel(preview.partial, maxThreatPressure, threatPressure)}`}>
                   <span className="bp-card-title"><em className="encounter-action-icon" aria-hidden="true">{patternGlyph(pattern.label, pattern.tags)}</em>{pattern.label}{affordable ? <span className="bp-card-partial bp-card-partial-title" data-bp-partial={partialChancePercent(preview.chance)} title="성공하지 못해도 이 확률로 부분 성공이 됩니다. 대가는 수치 펼치기에서 봅니다.">부분 {partialChancePercent(preview.chance)}%</span> : null}<small className="bp-card-num" aria-hidden="true">[{index + 1}]</small></span>
                   {/* UI polish (gamer review 32/40): folded, a card is the chance and the two costs that decide it. */}
                   <span className="bp-card-key">
@@ -1264,6 +1284,7 @@ const BattleEncounter: React.FC = () => {
             })}
             {recoveryUrgent ? null : recoveryCard}
           </div>
+          {fatalLoseLine ? <p className="encounter-fatal-lose" id="encounter-fatal-lose" data-part1-fatal-lose="true">{fatalLoseLine}</p> : null}
 
           <div className="battle-log encounter-log">
             <p className="panel-label">최근 흔적</p>
