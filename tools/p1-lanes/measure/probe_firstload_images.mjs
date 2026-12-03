@@ -42,7 +42,7 @@ for (let i = 0; i < 240 && !(await page.locator(".prologue-sequence__enter").cou
 const enter = page.locator(".prologue-sequence__enter");
 if (await enter.count()) await enter.click();
 await sleep(1500);
-await clickText(/알겠어요/, 900, 6);
+await clickText(/알겠습니다/, 900, 6);
 const screen = () => page.evaluate(() => document.querySelector(".part1-app")?.getAttribute("data-screen-id"));
 for (let i = 0; i < 16 && (await screen()) !== "BRIEFING"; i++) await sleep(500);
 await sleep(1500);

@@ -1035,8 +1035,8 @@ const BattleEncounter: React.FC = () => {
     <button type="button" className="tactical-frame encounter-action-card bp-recovery-card" data-part1-bounded-recovery="true" data-recovery-highlight={recoveryUrgent ? "true" : "false"} data-bp-idle={recoveryIdle ? "true" : "false"} onClick={handleBoundedRecovery} disabled={isProcessing || recoveryIdle}>
       <span className="bp-card-title"><em className="encounter-action-icon" aria-hidden="true">✚</em>숨 고르기<small className="bp-card-num">[0]</small></span>
       <span className="bp-card-key">
-        {recoveryUsed ? <span className="bp-card-costs">이번 교전에서 이미 썼다</span>
-          : recoveryIdle ? <span className="bp-card-costs">기력이 가득 차 지금은 필요 없다</span>
+        {recoveryUsed ? <span className="bp-card-costs">이번 교전에서 이미 썼습니다</span>
+          : recoveryIdle ? <span className="bp-card-costs">기력이 가득 차 지금은 필요 없습니다</span>
             : <>
               <b className="bp-chance bp-chance-gain">기력 {Math.floor(stamina)} → {Math.floor(stamina + recoveryGain)}</b>
               <span className="bp-card-costs">{recoveryPressurePercent > 0 ? `대신 압박 +${recoveryPressurePercent}%` : "압박은 이미 최대라 그대로"} · 교전당 한 번</span>
@@ -1122,7 +1122,7 @@ const BattleEncounter: React.FC = () => {
 
           {/* Gamer review 34/21: the bar showed a number with no goal — nothing said that emptying it is how the
               encounter ends, so the player could not tell whether a turn had made progress or how many were left. */}
-          <div className="enemy-meter encounter-pressure glass-panel tactical-frame" role="progressbar" aria-label="접근 압박, 0이 되면 빠져나간다" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.ceil(pressurePercent)}>
+          <div className="enemy-meter encounter-pressure glass-panel tactical-frame" role="progressbar" aria-label="접근 압박, 0이 되면 빠져나갑니다" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.ceil(pressurePercent)}>
             <div>
               <span className="eyebrow">접근 압박 · 0이면 이탈</span>
               <strong>{Math.ceil(pressurePercent)}<span>%</span></strong>
@@ -1166,10 +1166,10 @@ const BattleEncounter: React.FC = () => {
           <div className="encounter-buttons-head">
             {/* r168: the first-two-fights note (r165) was a 100px box between this row and the cards and pushed the cards off a 375x812 first screen; it now sits in the free space of this row. */}
             {/* r225 (rubric 16/17/20): the threat's move for the card about to be pressed (and the one after it) sits under the label, in the row the buttons already make 44px tall, so the first screen keeps its cards. The cards that answer the move carry a bordered 「맞는 대응」 tag beside the chance (r227: it was a second ▲, the same glyph as the weapon/barrier kind mark) and a gold edge; an ordinary fight's first card closes the distance only up to the cap (title and the first-fight note). */}
-            <p className="panel-label" data-part1-threat-move={!settlement && threatPressure > 0 ? threatMoveFor(resolutionContext) : undefined} title={!settlement && threatPressure > 0 ? `${threatMoveExplain(resolutionContext)}${!isBoss && encounterCardsPressed(usedPatterns) === 0 ? ` 일반 교전의 첫 카드는 접근 거리를 ${gaugePercent(FIRST_CARD_RELIEF_CAP, maxThreatPressure)}%까지만 줄인다.` : ""}` : undefined}>대응{!settlement && threatPressure > 0 ? <small className="encounter-threat-move" data-part1-threat-move-line="true">{`${THREAT_MOVES[threatMoveFor(resolutionContext)].label} → ${THREAT_MOVES[threatMoveFor(resolutionContext, 1)].label}`}</small> : null}</p>
+            <p className="panel-label" data-part1-threat-move={!settlement && threatPressure > 0 ? threatMoveFor(resolutionContext) : undefined} title={!settlement && threatPressure > 0 ? `${threatMoveExplain(resolutionContext)}${!isBoss && encounterCardsPressed(usedPatterns) === 0 ? ` 일반 교전의 첫 카드는 접근 거리를 ${gaugePercent(FIRST_CARD_RELIEF_CAP, maxThreatPressure)}%까지만 줄입니다.` : ""}` : undefined}>대응{!settlement && threatPressure > 0 ? <small className="encounter-threat-move" data-part1-threat-move-line="true">{`${THREAT_MOVES[threatMoveFor(resolutionContext)].label} → ${THREAT_MOVES[threatMoveFor(resolutionContext, 1)].label}`}</small> : null}</p>
             {/* UI polish: one toggle folds every card; the label says what it will do, aria-expanded says the state. */}
             <span className="encounter-head-actions">
-              <button type="button" className="encounter-detail-toggle encounter-auto-toggle" data-part1-auto-run={autoRun ? "on" : "off"} aria-pressed={autoRun} disabled={!autoRun && Boolean(autoStartBlockedBy())} title={autoRun ? "자동 진행을 멈추고 직접 고른다" : (autoStartBlockedBy() ?? "라운드마다 지금 손패에서 성공률이 가장 높은 카드를 대신 고른다(같으면 실패했을 때 잃는 게 작은 쪽). 기력 0이면 먼저 「숨 고르기」를 한 번 쓴다(접근 압박이 늘 수 있다). 그 뒤에도 고를 카드가 없으면 숨 고르기 전에 멈춘다. 다른 카드가 없으면 이미 읽은 관찰 카드를 다시 고른다. 실패 시 치명 5% 이상인 카드는 뒤로 미루고, 그런 카드뿐이면 그중 성공률이 가장 높은 카드를 고른다(보스 카드는 대개 여기에 든다). 치명 20% 이상인 카드나 물자를 쓰는 카드만 남으면 멈추고 직접 고르게 한다. 30라운드에서도 멈춘다.")} onClick={toggleAutoRun}>{autoRun ? "자동 진행 멈추기" : "이 교전 자동 진행"}</button>
+              <button type="button" className="encounter-detail-toggle encounter-auto-toggle" data-part1-auto-run={autoRun ? "on" : "off"} aria-pressed={autoRun} disabled={!autoRun && Boolean(autoStartBlockedBy())} title={autoRun ? "자동 진행을 멈추고 직접 고릅니다" : (autoStartBlockedBy() ?? "라운드마다 지금 손패에서 성공률이 가장 높은 카드를 대신 고릅니다(같으면 실패했을 때 잃는 게 작은 쪽). 기력 0이면 먼저 「숨 고르기」를 한 번 씁니다(접근 압박이 늘 수 있습니다). 그 뒤에도 고를 카드가 없으면 숨 고르기 전에 멈춥니다. 다른 카드가 없으면 이미 읽은 관찰 카드를 다시 고릅니다. 실패 시 치명 5% 이상인 카드는 뒤로 미루고, 그런 카드뿐이면 그중 성공률이 가장 높은 카드를 고릅니다(보스 카드는 대개 여기에 듭니다). 치명 20% 이상인 카드나 물자를 쓰는 카드만 남으면 멈추고 직접 고르게 합니다. 30라운드에서도 멈춥니다.")} onClick={toggleAutoRun}>{autoRun ? "자동 진행 멈추기" : "이 교전 자동 진행"}</button>
               <button type="button" className="encounter-detail-toggle" data-part1-encounter-detail={detailMode} aria-expanded={detailMode === "full"} onClick={() => setDetailMode((mode) => (mode === "full" ? "compact" : "full"))}>{detailMode === "full" ? "수치 접기" : "수치 펼치기"}</button>
             </span>
           </div>
@@ -1180,7 +1180,7 @@ const BattleEncounter: React.FC = () => {
               <button type="button" className="encounter-head-note-toggle" aria-expanded={battleNoteOpen} onClick={() => setBattleNoteOpen((value) => !value)}>
                 <span>첫 교전 안내 · 「맞는 대응」 카드 +{Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p</span><span aria-hidden="true">{battleNoteOpen ? "접기 ▴" : "펼치기 ▾"}</span>
               </button>
-              {battleNoteOpen ? <p className="encounter-head-note">「성공하면 이탈」은 성공하면 교전이 바로 끝나고, 「성공하면 이탈 가능」은 거리에 따라 끝난다. 「대응」 밑 글자는 위협의 움직임(돌진 → 수색 → 유인)이고, 성공률 옆 「맞는 대응」 카드가 그 움직임에 맞아 성공률 +{Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p다.</p> : null}
+              {battleNoteOpen ? <p className="encounter-head-note">「성공하면 이탈」은 성공하면 교전이 바로 끝나고, 「성공하면 이탈 가능」은 거리에 따라 끝납니다. 「대응」 밑 글자는 위협의 움직임(돌진 → 수색 → 유인)이고, 성공률 옆 「맞는 대응」 카드가 그 움직임에 맞아 성공률 +{Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p입니다.</p> : null}
             </div>
           ) : null}
           {isBoss && !settlement && threatPressure > 0 && (!bossCardSeen || roundsPlayedRef.current === 0) ? <p className="encounter-head-note" data-part1-auto-why="true">보스전은 첫 라운드를 직접 고릅니다.</p> : null}
@@ -1223,7 +1223,7 @@ const BattleEncounter: React.FC = () => {
                 <span className="bp-card-tags">
                   {escapeReach ? <small className="encounter-slip-tag bp-tag-escape">{escapeReach}</small> : null}
                   {bossWeakness ? <small className="encounter-slip-tag encounter-boss-weakness" data-boss-weakness={pattern.bossProfile}>{bossWeakness}</small> : null}
-                  {opensWeakness ? <small className="encounter-slip-tag encounter-boss-weakness bp-tag-observe">먼저 살피기 · 약점이 열린다</small> : null}
+                  {opensWeakness ? <small className="encounter-slip-tag encounter-boss-weakness bp-tag-observe">먼저 살피기 · 약점이 열립니다</small> : null}
                   {isSlipPast ? <small className="encounter-slip-tag">빠져나가기</small> : null}
                 </span>
               ) : null;

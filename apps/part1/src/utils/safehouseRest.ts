@@ -24,10 +24,10 @@ export function getSafehouseRestAvailability(kind: RestKind, state: Pick<GameSta
   const chapterId = state.currentChapterId;
   const rawRemaining = chapterId ? Number(state.safehouseRestBudgets?.[chapterId] ?? SAFEHOUSE_REST_BUDGET_MAX) : 0;
   const remaining = Number.isFinite(rawRemaining) ? Math.max(0, Math.min(SAFEHOUSE_REST_BUDGET_MAX, Math.floor(rawRemaining))) : 0;
-  if (!chapterId) return { allowed: false, reason: "현재 장이 정해지지 않아 쉴 수 없다.", remaining };
-  if (state.pendingDeadlineEvent) return { allowed: false, reason: "먼저 기한 실패 결과를 확인해야 한다.", remaining };
-  if (remaining <= 0) return { allowed: false, reason: "이 장의 휴식 2회를 모두 사용했다.", remaining };
-  if (kind === "medical" && !state.inventory.some((entry) => entry.quantity > 0 && isMedicalSupply(getItem(entry.item_id)))) return { allowed: false, reason: "사용할 의료 물자 1개가 필요하다.", remaining };
+  if (!chapterId) return { allowed: false, reason: "현재 장이 정해지지 않아 쉴 수 없습니다.", remaining };
+  if (state.pendingDeadlineEvent) return { allowed: false, reason: "먼저 기한 실패 결과를 확인해야 합니다.", remaining };
+  if (remaining <= 0) return { allowed: false, reason: "이 장의 휴식 2회를 모두 사용했습니다.", remaining };
+  if (kind === "medical" && !state.inventory.some((entry) => entry.quantity > 0 && isMedicalSupply(getItem(entry.item_id)))) return { allowed: false, reason: "사용할 의료 물자 1개가 필요합니다.", remaining };
   return { allowed: true, reason: "", remaining };
 }
 

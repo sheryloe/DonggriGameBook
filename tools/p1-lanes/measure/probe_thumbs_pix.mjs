@@ -19,7 +19,7 @@ for (const ch of ["CH01", "CH02", "CH03", "CH04", "CH05"]) {
   await page.goto(base, { waitUntil: "networkidle" }); await sleep(1500);
   const screen = async () => page.evaluate(() => document.querySelector(".part1-app")?.getAttribute("data-screen-id"));
   for (let i = 0; i < 12 && !(await page.locator("button[data-map-node-id]").count()); i++) {
-    const b = page.getByRole("button", { name: /작전 계속|작전 지역 진입|알겠어요|기록선에 진입|건너뛰기/ }).first();
+    const b = page.getByRole("button", { name: /작전 계속|작전 지역 진입|알겠습니다|기록선에 진입|건너뛰기/ }).first();
     if (await b.count()) await b.click().catch(() => {});
     await sleep(900);
     // first event of the chapter: take the first available choice so the map appears

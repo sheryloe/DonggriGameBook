@@ -12,7 +12,7 @@ await page.addInitScript(() => {
 });
 await page.goto(base, { waitUntil: "networkidle" }); await sleep(800);
 const clickText = async (t, wait = 800) => { const b = page.getByRole("button", { name: t }).first(); for (let i = 0; i < 40; i++) { if (await b.count() && await b.isEnabled().catch(() => false)) { await b.click().catch(() => {}); await sleep(wait); return; } await sleep(300); } };
-await clickText("기록 재생", 1000); await clickText("건너뛰기", 1000); await clickText("기록선에 진입"); await clickText("알겠어요"); await clickText("작전 지역 진입", 3000);
+await clickText("기록 재생", 1000); await clickText("건너뛰기", 1000); await clickText("기록선에 진입"); await clickText("알겠습니다"); await clickText("작전 지역 진입", 3000);
 const r = await page.evaluate(async () => { try {
   const a = await import("/src/utils/audio.ts");
   const src = "/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING_lit_narration_L1.mp3";

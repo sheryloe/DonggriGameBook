@@ -776,7 +776,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
             <div className="result-evidence-fold" data-result-evidence-fold={evidenceOpen ? "open" : "closed"} data-evidence-count={evidenceCount}>
               <button type="button" className="result-evidence-fold__toggle" aria-expanded={evidenceOpen} aria-controls="part1-result-evidence-body" onClick={() => setEvidenceOpen((value) => !value)}>
                 <span className="result-record-fold__title">회수 기록</span>
-                <span className="result-record-fold__meta">{evidenceOpen ? "접기" : `회수 기록 ${evidenceCount}건 보기`}</span>
+                <span className="result-record-fold__meta">{evidenceOpen ? "접기" : `${evidenceCount}건 보기`}</span>
               </button>
               <div id="part1-result-evidence-body" hidden={!evidenceOpen}>
                 <EvidenceArchive variant="result" chapterId={currentChapterId} eventId={store.currentEventId} />

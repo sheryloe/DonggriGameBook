@@ -117,7 +117,7 @@ export function repeatNote(pattern: EncounterPattern, uses: number, exhausted = 
   if (uses <= 0 || exhausted) return null;
   const drop = Math.round(Math.min(REPEAT_CHANCE_CAP, uses * REPEAT_CHANCE_STEP) * 100);
   const factor = Math.round(repeatReliefFactor(pattern, uses) * 100);
-  return `이번 교전에서 ${uses}번 썼다 · 성공률 -${drop}%p · 거리는 ${factor}%만 준다`;
+  return `이번 교전에서 ${uses}번 썼습니다 · 성공률 -${drop}%p · 거리는 ${factor}%만 줍니다`;
 }
 /** r222 (rubric 17/23): the one line the folded card shows for a card already used in this encounter (same constants as the odds and the distance; the odds on the face already include the read bonus). */
 export function repeatShortNote(pattern: EncounterPattern, uses: number, observed: boolean, exhausted = false): string | null {
@@ -164,7 +164,7 @@ export function threatMoveLine(context: { chapterId: string | null; enemyGroupId
 /** What the line's hover title and the screen reader say: which cards answer this move and what that is worth. */
 export function threatMoveExplain(context: { chapterId: string | null; enemyGroupId?: string; usedPatterns?: Readonly<Record<string, number>> }): string {
   const now = THREAT_MOVES[threatMoveFor(context)];
-  return `위협의 움직임은 카드를 한 장 낼 때마다 돌진 → 수색 → 유인 순으로 돈다. 지금은 ${now.label}: ${now.answers}의 성공률이 +${Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p. 손패 카드에 그 움직임 이름이 붙어 있다.`;
+  return `위협의 움직임은 카드를 한 장 낼 때마다 돌진 → 수색 → 유인 순으로 돕니다. 지금은 ${now.label}: ${now.answers}의 성공률이 +${Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p입니다. 손패 카드에 그 움직임 이름이 붙어 있습니다.`;
 }
 /** The chip on a card that answers this round's move (null when it does not). */
 export function threatMoveCardNote(pattern: EncounterPattern, context: { chapterId: string | null; enemyGroupId?: string; usedPatterns?: Readonly<Record<string, number>> }): string | null {

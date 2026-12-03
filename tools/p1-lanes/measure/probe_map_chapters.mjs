@@ -17,7 +17,7 @@ for (const ch of ["CH01", "CH02", "CH03", "CH04", "CH05"]) {
   const screen = async () => page.evaluate(() => document.querySelector(".part1-app")?.getAttribute("data-screen-id"));
   let s = await screen();
   for (let i = 0; i < 12 && !(s === "CHAPTER_MAP" && await page.locator(".map-canvas .map-node").count()); i++) {
-    const b = page.getByRole("button", { name: /작전 계속|작전 지역 진입|알겠어요|기록선에 진입|건너뛰기/ }).first();
+    const b = page.getByRole("button", { name: /작전 계속|작전 지역 진입|알겠습니다|기록선에 진입|건너뛰기/ }).first();
     if (await b.count()) await b.click().catch(() => {});
     await sleep(900); s = await screen();
   }

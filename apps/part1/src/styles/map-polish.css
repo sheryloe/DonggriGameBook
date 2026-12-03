@@ -228,7 +228,7 @@
   .map-mobile-next-summary:has(small.map-mobile-next-alert) small:not(.map-mobile-next-alert):not(.map-mobile-next-merged) { display: none; }
   .map-mobile-next-summary:has(small.map-mobile-next-alert):not(:has(small.map-mobile-next-merged)) small.map-mobile-next-alert:first-of-type { display: -webkit-box; }
 }
-.map-route-axes { margin: 6px 0 0; padding: 6px 10px; font-size: 0.8rem; line-height: 1.45; color: var(--text-muted); }
+.map-route-axes { margin: 8px 0 0; padding: 6px 10px; font-size: 0.8rem; line-height: 1.45; color: var(--text-muted); }
 .map-route-axes small { font-size: inherit; color: var(--text-muted); opacity: 0.9; }
 .map-canvas .map-node .map-node-deadline-place strong { display: block; font-weight: 900; }
 /* r129 review 52 (2026-10-12): at 375 a node scrolled or focused into view ended under the two-row sticky HUD (0–106px).
@@ -408,3 +408,16 @@
 .map-route-axes .map-route-axes__what { display: block; margin-top: 2px; color: var(--text-main); }
 .map-mobile-next .map-mobile-next-axes__what { display: block; margin-top: 1px; color: var(--text-main); }
 
+
+/* r233 (rubric 25): one row that folds the places not reachable from here; 44px target, text left, state right. */
+.map-locked-fold {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  text-align: left;
+}

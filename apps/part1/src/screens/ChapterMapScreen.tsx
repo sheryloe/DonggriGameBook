@@ -366,6 +366,8 @@ export const ChapterMapScreen: React.FC = () => {
   const canvasRef = useRef<HTMLDivElement>(null);
   const lastAutoFocusKey = useRef<string | null>(null);
   const [canvasSize, setCanvasSize] = useState<{ width: number; heights: Record<string, number> }>({ width: 360, heights: {} });
+  // r233 (rubric 25): on the column board the places the player cannot step to yet fold into one row under the toolbar (the board then shows where the player stands and where it can go); the row opens them in place.
+  const [lockedOpen, setLockedOpen] = useState(false);
   const measureCanvasRef = useRef<(() => void) | null>(null);
   const lastMeasuredRef = useRef<string | null>(null);
   useLayoutEffect(() => {
@@ -469,7 +471,25 @@ export const ChapterMapScreen: React.FC = () => {
         spanBottom = currentRect.bottom;
         spanOk = true;
       }
+      // r233 (rubric 48): the board toolbar (내 위치 보기 / 이곳 사건 열기 / 이동 목표 보기) must not end up half under the sticky HUD (axe target-size: partially obscured; seen at 360x740 once the board got shorter).
+      // The page moves a few pixels so the toolbar sits wholly under the HUD (when the places keep their room) or wholly below it (when they still fit); otherwise the position is left alone.
+      const clearOfToolbarStraddle = (candidateTop: number): number => {
+        const toolbar = document.querySelector<HTMLElement>(".map-board-tools button");
+        if (!toolbar) return candidateTop;
+        const shift = candidateTop - window.scrollY;
+        const toolRect = toolbar.getBoundingClientRect();
+        const toolTop = toolRect.top - shift;
+        const toolBottom = toolRect.bottom - shift;
+        if (!(toolTop < hudHeight && toolBottom > hudHeight)) return candidateTop;
+        const hide = toolBottom - hudHeight + 1;
+        const reveal = hudHeight + 2 - toolTop;
+        if (spanTop - shift - hide >= hudHeight + 4 && candidateTop + hide >= 0) return candidateTop + hide;
+        if (spanBottom - shift + reveal <= visibleBottom && candidateTop - reveal >= 0) return candidateTop - reveal;
+        return candidateTop;
+      };
       if (spanTop >= visibleTop && spanBottom <= visibleBottom) {
+        const keptTop = clearOfToolbarStraddle(window.scrollY);
+        if (Math.abs(keptTop - window.scrollY) >= 1) { window.scrollTo({ top: keptTop, behavior: "auto" }); firstScrollY = window.scrollY; }
         if (attempt < 2) settleTimer = window.setTimeout(() => settle(attempt + 1), 420);
         return;
       }
@@ -480,7 +500,7 @@ export const ChapterMapScreen: React.FC = () => {
           ? Math.max(0, window.scrollY + (spanBottom > visibleBottom ? spanBottom - visibleBottom : spanTop - visibleTop))
           : Math.max(0, window.scrollY + rect.top - Math.max(visibleTop, (window.innerHeight - rect.height) / 2));
       const jump = reduceMotion || compactLandscape || (freshAtTop && attempt <= 1);
-      window.scrollTo({ top, behavior: jump ? "auto" : "smooth" });
+      window.scrollTo({ top: clearOfToolbarStraddle(top), behavior: jump ? "auto" : "smooth" });
       if (jump && freshAtTop && attempt === 0) { firstScrollY = window.scrollY; settleTimer = window.setTimeout(() => settle(1), 220); }
     };
     settleTimer = window.setTimeout(() => settle(0), compactLandscape ? 0 : freshAtTop ? 90 : 180);
@@ -549,9 +569,16 @@ export const ChapterMapScreen: React.FC = () => {
   }
 
   const wideMap = canvasSize.width >= WIDE_MAP_MIN_WIDTH;
+  // The fold keeps the player's own place, every place open from here and the move target; everything else (still locked, or no road from here) is one row. Wide boards keep the whole drawing.
+  const foldOpenFrom = new Set<string>((chapter.nodes.find((node) => node.node_id === currentNodeId)?.connections ?? []).filter((connection) => checkConditions(connection.requires, store)).map((connection) => connection.to));
+  if (!currentNodeId) foldOpenFrom.add(chapter.entry_node_id);
+  const foldTargetId = pendingTravel?.chapterId === chapter.chapter_id ? pendingTravel.targetNodeId : null;
+  const foldableNodes = wideMap ? [] : chapter.nodes.filter((node) => node.node_id !== currentNodeId && !foldOpenFrom.has(node.node_id) && node.node_id !== foldTargetId);
+  const foldActive = foldableNodes.length > 0 && !lockedOpen;
+  const shownNodes = foldActive ? chapter.nodes.filter((node) => !foldableNodes.includes(node)) : chapter.nodes;
   const mapLayout = wideMap
-    ? layoutWideChapterMap(chapter.nodes, canvasSize.width, canvasSize.heights)
-    : layoutChapterMap(chapter.nodes, canvasSize.width, canvasSize.heights);
+    ? layoutWideChapterMap(shownNodes, canvasSize.width, canvasSize.heights)
+    : layoutChapterMap(shownNodes, canvasSize.width, canvasSize.heights);
   const currentNode = chapter.nodes.find((node) => node.node_id === currentNodeId);
   // The chapter is settled when an END_ route was taken, or when the player stands on an exit node
   // with nothing left to open there (the "지도에서 보완" dead end): offer the way back to the result.
@@ -923,8 +950,8 @@ export const ChapterMapScreen: React.FC = () => {
           {mapImage ? <img className="map-canvas-raster" src={mapImage} srcSet={mapSrcSet} sizes={mapRasterSizes} alt="" aria-hidden="true" decoding="async" draggable={false} /> : null}
           <div className="map-canvas-grid" aria-hidden="true" />
           <svg className="map-lines" viewBox={`0 0 ${mapLayout.width} ${mapLayout.height}`} preserveAspectRatio="none" aria-hidden="true">
-            {chapter.nodes.flatMap((node) => node.connections.map((connection) => {
-              const target = chapter.nodes.find((entry) => entry.node_id === connection.to);
+            {shownNodes.flatMap((node) => node.connections.map((connection) => {
+              const target = shownNodes.find((entry) => entry.node_id === connection.to);
               if (!target) return null;
               const active = node.node_id === currentNodeId || target.node_id === currentNodeId;
               const visited = visitedNodes.includes(node.node_id) && visitedNodes.includes(target.node_id);
@@ -932,7 +959,7 @@ export const ChapterMapScreen: React.FC = () => {
             }))}
           </svg>
 
-          {chapter.nodes.map((node) => {
+          {shownNodes.map((node) => {
             const isCurrent = node.node_id === currentNodeId;
             const isVisited = visitedNodes.includes(node.node_id);
             const isReachable = reachableIds.has(node.node_id);
@@ -1045,32 +1072,36 @@ export const ChapterMapScreen: React.FC = () => {
             const strandsTextFull = closedObjectives > 0 ? `이 길로 가면 필수 목표 ${closedObjectives}개를 끝낼 곳으로 돌아올 수 없음` : "이 길로 가면 이동 목표로 돌아올 수 없음";
             const moveRisk = moveCost ? travelCostText(moveCost) : null;
             const moveInfectionWarning = isReachable ? travelInfectionWarning(moveCost, infectionNow) : null;
+            // r233 (rubric 48): the button read the place name twice and every state/deadline/lock phrase twice (a visible line and the sr-only line).
+            // The name is the visible span only; this one list is the states, and the visible lines it covers are aria-hidden below.
+            const srStates = [blockedReason ? `잠긴 경로, 필요 조건: ${blockedReason}` : accessNote ? accessNote : moveRisk ? moveRisk : null, moveInfectionWarning, deadlineWarning?.text, ...deadlinesHere.map((row) => `${row.deadline.label} 기한 장소, ${hoursText(row.hoursLeft)} 남음`), keyLockWhy ? (keyEventState === "partial" ? `${reachLine ? "도착하면 열 사건 있음" : "열 수 있는 사건 있음"}, ${keyLockLineFull}` : `핵심 사건 잠김, 열리려면 ${keyLockWhyFull}`) : null, blockedReason ? reachLine : null, strandsTarget || leavesObjectives ? strandsTextFull : null, isRestEligibleNode(currentChapterId, node) || nodeType === "safehouse" ? "은신처" : null, nothingLeft ? "남은 일 없음" : null].filter((line): line is string => Boolean(line));
             return (
-              <button key={node.node_id} type="button" data-map-node-id={node.node_id} aria-current={isCurrent ? "location" : undefined} data-travel-target={isTravelTarget ? "true" : undefined} className={`map-node tactical-frame ${isCurrent ? "current" : ""} ${isVisited ? "visited" : ""} ${isEnabled ? "reachable" : ""} ${isTravelTarget ? "travel-target" : ""} ${nodeType}`} title={[blockedReason ? `필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : node.name, keyLockLineFull].filter(Boolean).join(" — ")} style={{ left: mapLayout.points[node.node_id].x, top: mapLayout.points[node.node_id].y, background: isCurrent ? "var(--accent-color)" : isTravelTarget ? "linear-gradient(rgba(219,176,92,0.24), rgba(219,176,92,0.24)), rgba(8, 10, 11, 0.86)" : isEnabled ? "linear-gradient(rgba(156, 207, 214, 0.2), rgba(156, 207, 214, 0.2)), rgba(8, 10, 11, 0.84)" : "rgba(5, 7, 8, 0.85)", borderColor: isCurrent ? "var(--accent-color)" : isTravelTarget ? "var(--gold-color)" : isEnabled ? "rgba(156, 207, 214, 0.5)" : "rgba(255, 255, 255, 0.15)", color: isCurrent ? "#08262a" : "inherit", boxShadow: isCurrent ? "0 0 20px var(--accent-glow)" : isTravelTarget ? "0 0 18px rgba(219,176,92,0.28)" : isEnabled ? "0 0 10px rgba(156, 207, 214, 0.1)" : "none", width: mapLayout.nodeWidth }} onClick={() => { if (isEnabled) selectMapNode(node); }} disabled={!isEnabled}>
+              <button key={node.node_id} type="button" data-map-node-id={node.node_id} aria-current={isCurrent ? "location" : undefined} data-travel-target={isTravelTarget ? "true" : undefined} className={`map-node tactical-frame ${isCurrent ? "current" : ""} ${isVisited ? "visited" : ""} ${isEnabled ? "reachable" : ""} ${isTravelTarget ? "travel-target" : ""} ${nodeType}`} style={{ left: mapLayout.points[node.node_id].x, top: mapLayout.points[node.node_id].y, background: isCurrent ? "var(--accent-color)" : isTravelTarget ? "linear-gradient(rgba(219,176,92,0.24), rgba(219,176,92,0.24)), rgba(8, 10, 11, 0.86)" : isEnabled ? "linear-gradient(rgba(156, 207, 214, 0.2), rgba(156, 207, 214, 0.2)), rgba(8, 10, 11, 0.84)" : "rgba(5, 7, 8, 0.85)", borderColor: isCurrent ? "var(--accent-color)" : isTravelTarget ? "var(--gold-color)" : isEnabled ? "rgba(156, 207, 214, 0.5)" : "rgba(255, 255, 255, 0.15)", color: isCurrent ? "#08262a" : "inherit", boxShadow: isCurrent ? "0 0 20px var(--accent-glow)" : isTravelTarget ? "0 0 18px rgba(219,176,92,0.28)" : isEnabled ? "0 0 10px rgba(156, 207, 214, 0.1)" : "none", width: mapLayout.nodeWidth }} onClick={() => { if (isEnabled) selectMapNode(node); }} disabled={!isEnabled}>
                 {nodeThumb ? <span className="map-node-thumb-frame" aria-hidden="true"><img className="map-node-thumb" src={nodeThumb} alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ transformOrigin: `${thumbFocus(node.node_id).x}% ${thumbFocus(node.node_id).y}%` }} /></span> : null}
                 <div className="map-node-icon" aria-hidden="true" />
-                <span className="map-node-name">{node.name}</span>
+                <span className="map-node-name" title={[blockedReason ? `필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : node.name, keyLockLineFull].filter(Boolean).join(" — ")}>{node.name}</span>
                 {/* r230 (rubric 48): the button's name is its visible text plus this line (a replaced aria-label made axe report label-content-name-mismatch: the visible state/description was not in the name). */}
-                <span className="sr-only">{" — "}{[blockedReason ? `${node.name}, 잠긴 경로, 필요 조건: ${blockedReason}` : accessNote ? `${node.name}, ${accessNote}` : moveRisk ? `${node.name}, ${moveRisk}` : node.name, moveInfectionWarning, deadlineWarning?.text, ...deadlinesHere.map((row) => `${row.deadline.label} 기한 장소, ${hoursText(row.hoursLeft)} 남음`), keyLockWhy ? (keyEventState === "partial" ? `${reachLine ? "도착하면 열 사건 있음" : "열 수 있는 사건 있음"}, ${keyLockLineFull}` : `핵심 사건 잠김, 열리려면 ${keyLockWhyFull}`) : null, blockedReason ? reachLine : null, strandsTarget || leavesObjectives ? strandsTextFull : null, isRestEligibleNode(currentChapterId, node) ? "은신처" : null, nothingLeft ? "남은 일 없음" : null].filter(Boolean).join(", ")}</span>
+                {srStates.length > 0 ? <span className="sr-only">{" — "}{srStates.join(", ")}</span> : null}
                 {isCurrent ? <small className="map-node-state">현재 위치</small> : isTravelTarget ? <small className="map-node-state">이동 목표</small> : null}
                 {isCurrent && compactMap && node.description ? <small className="map-current-description" data-map-current-description="node">{node.description}</small> : null}
-                {nodeType === "safehouse" ? <small className="map-node-safehouse-label">은신처</small> : null}
+                {nodeType === "safehouse" ? <small className="map-node-safehouse-label" aria-hidden="true">은신처</small> : null}
                 {canResearch ? <small className="map-node-research" data-map-node-research="true">재수색 가능</small> : null}
                 {canResearch ? <small className="map-node-research-preview" data-map-node-research-preview={researchPreview ? "items" : "count"}>{researchPreview ? `남은 것 · ${researchPreview}` : `추가 탐색 ${repeatActionsRemaining}회 남음`}</small> : null}
-                {isEnabled && !isCurrent && nothingLeft ? <small className="map-node-spent" data-map-node-spent="true">남은 일 없음</small> : null}
-                {keyEventState ? <small className="map-node-key" data-map-node-key={keyEventState}>{keyEventState === "open" ? "핵심 사건" : keyEventState === "partial" ? (reachLine ? "도착하면 열 사건 있음" : "열 수 있는 사건 있음") : "핵심 사건 · 잠김"}</small> : null}
+                {isEnabled && !isCurrent && nothingLeft ? <small className="map-node-spent" data-map-node-spent="true" aria-hidden="true">남은 일 없음</small> : null}
+                {keyEventState ? <small className="map-node-key" data-map-node-key={keyEventState} aria-hidden={keyLockWhy ? "true" : undefined}>{keyEventState === "open" ? "핵심 사건" : keyEventState === "partial" ? (reachLine ? "도착하면 열 사건 있음" : "열 수 있는 사건 있음") : "핵심 사건 · 잠김"}</small> : null}
                 {reachLine ? <small className="map-node-reach" aria-hidden="true" data-map-node-reach={reachVia > 0 || (isTravelTarget && targetNeedsIntermediateStep) ? "via" : "none"}><span className="map-node-reach-state" style={{ display: "block" }}>{reachLabel}</span><span className="map-node-reach-way" style={{ display: "block", fontWeight: 600 }}>{reachDetail}</span></small> : null}
-                {keyLockLine ? <small className="map-node-key-why" data-map-node-key-why="true">{keyLockLine}</small> : null}
-                {deadlinesHere.map((row) => <small key={row.deadline.questId} className={`map-node-deadline-place${row.urgent ? " is-urgent" : ""}`} data-map-node-deadline-place={row.deadline.questId}><span>기한 장소</span> <strong>{hoursText(row.hoursLeft)} 남음</strong>{isVisited && !isCurrent && eventRunner.canOpenEvent(row.deadline.completionEventId) ? <span className="map-node-deadline-open" data-map-node-deadline-open={row.deadline.questId}>기한 의뢰 사건 남음</span> : null}</small>)}
+                {keyLockLine ? <small className="map-node-key-why" data-map-node-key-why="true" aria-hidden="true" title={keyLockLineFull ?? undefined}>{keyLockLine}</small> : null}
+                {deadlinesHere.map((row) => <small key={row.deadline.questId} className={`map-node-deadline-place${row.urgent ? " is-urgent" : ""}`} data-map-node-deadline-place={row.deadline.questId}><span aria-hidden="true">기한 장소</span> <strong aria-hidden="true">{hoursText(row.hoursLeft)} 남음</strong>{isVisited && !isCurrent && eventRunner.canOpenEvent(row.deadline.completionEventId) ? <span className="map-node-deadline-open" data-map-node-deadline-open={row.deadline.questId}>기한 의뢰 사건 남음</span> : null}</small>)}
                 {isReachable && moveCost ? <small className="map-node-cost"><TravelCostChips cost={moveCost} infectionNow={infectionNow} /></small> : null}
-                {moveInfectionWarning ? <small className="map-node-risk-warning" data-map-node-risk-warning={moveInfectionWarning.includes("기록이 끝납니다") && moveInfectionWarning.includes("→ 100%") ? "fatal" : "infection"}>{moveInfectionWarning.includes("→ 100%") ? "이 이동이면 감염 위험 100% · 기록이 끝납니다" : `감염 위험 ${INFECTION_WARN_AT}% 넘음 · 100%면 끝`}</small> : null}
-                {strandsTarget || leavesObjectives ? <small className="map-node-deadline-warning" data-map-node-strands-target={strandsTarget ? "true" : undefined} data-map-node-closed-objectives={closedObjectives > 0 ? closedObjectives : undefined} title={strandsTextFull}>{strandsText}</small> : null}
-                {isReachable && deadlineWarning ? <small className="map-node-deadline-warning" data-map-node-deadline={deadlineWarning.kind}>{deadlineWarning.text}</small> : null}
-                {blockedReason ? <small className="map-node-need">필요: {needText(blockedReason)}</small> : null}
+                {moveInfectionWarning ? <small className="map-node-risk-warning" aria-hidden="true" data-map-node-risk-warning={moveInfectionWarning.includes("기록이 끝납니다") && moveInfectionWarning.includes("→ 100%") ? "fatal" : "infection"}>{moveInfectionWarning.includes("→ 100%") ? "이 이동이면 감염 위험 100% · 기록이 끝납니다" : `감염 위험 ${INFECTION_WARN_AT}% 넘음 · 100%면 끝`}</small> : null}
+                {strandsTarget || leavesObjectives ? <small className="map-node-deadline-warning" aria-hidden="true" data-map-node-strands-target={strandsTarget ? "true" : undefined} data-map-node-closed-objectives={closedObjectives > 0 ? closedObjectives : undefined} title={strandsTextFull}>{strandsText}</small> : null}
+                {isReachable && deadlineWarning ? <small className="map-node-deadline-warning" aria-hidden="true" data-map-node-deadline={deadlineWarning.kind}>{deadlineWarning.text}</small> : null}
+                {blockedReason ? <small className="map-node-need" aria-hidden="true" title={`필요 조건: ${blockedReason}`}>필요: {needText(blockedReason)}</small> : null}
               </button>
             );
           })}
           </div>
+          {foldableNodes.length > 0 ? <button type="button" className="secondary-action tactical-frame map-locked-fold" data-map-locked-fold={lockedOpen ? "open" : "closed"} aria-expanded={lockedOpen} onClick={() => setLockedOpen((value) => !value)}><span>아직 갈 수 없는 곳 {foldableNodes.length}곳</span><span aria-hidden="true">{lockedOpen ? "접기 ▴" : "펼치기 ▾"}</span></button> : null}
         </div>
       </section>
       {/* Portalled to <body>: the board's backdrop-filter and the screen's entrance transform would pin a fixed bar to the board. */}

@@ -41,7 +41,7 @@ for (const objective of writerObjectives) {
 const medical = { item_id: "med", name_ko: "의료", category: "consumable", subcategory: "medical", effects: [{ effect_type: "heal", value: 10 }], rarity: "common", stackable: true, max_stack: 9, weight: 1, value: 1, introduced_in: "CH01", description: "" } as any;
 const base = { currentChapterId: "CH01", safehouseRestBudgets: { CH01: 2 }, pendingDeadlineEvent: null, inventory: [{ item_id: "med", quantity: 1 }] } as Pick<GameState, "currentChapterId" | "safehouseRestBudgets" | "pendingDeadlineEvent" | "inventory">;
 assert.equal(getSafehouseRestAvailability("medical", base, () => medical).allowed, true);
-assert.equal(getSafehouseRestAvailability("medical", { ...base, inventory: [] }, () => medical).reason, "사용할 의료 물자 1개가 필요하다.");
+assert.equal(getSafehouseRestAvailability("medical", { ...base, inventory: [] }, () => medical).reason, "사용할 의료 물자 1개가 필요합니다.");
 assert.equal(getSafehouseRestAvailability("short", { ...base, safehouseRestBudgets: { CH01: 0 } }, () => medical).allowed, false);
 assert.equal(getSafehouseRestAvailability("short", { ...base, pendingDeadlineEvent: {} as any }, () => medical).allowed, false);
 assert.deepEqual(normalizeSafehouseRestBudgets({ CH01: 100, CH02: -1, CH03: Infinity, CH99: 2 }), { CH01: 2, CH02: 0, CH03: 0 });

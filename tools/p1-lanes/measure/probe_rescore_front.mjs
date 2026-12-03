@@ -74,7 +74,7 @@ if (await enter.count()) await enter.click();
 await sleep(1500);
 // onboarding / briefing
 for (let i = 0; i < 6; i++) {
-  const b = page.getByRole("button", { name: /알겠어요/ }).first();
+  const b = page.getByRole("button", { name: /알겠습니다/ }).first();
   if (await b.count()) { out.onboarding = await page.evaluate(() => { const d = document.querySelector('[role="dialog"]'); const r = d?.getBoundingClientRect(); return d ? { h: Math.round(r.height), scrolls: d.scrollHeight > d.clientHeight + 1, vh: innerHeight } : null; }); await b.click(); await sleep(900); break; }
   await sleep(500);
 }

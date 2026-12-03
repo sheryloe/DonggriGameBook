@@ -17,7 +17,7 @@ for (const mode of ["small", "orig"]) {
   await sleep(3500); await page.screenshot({ path: `${outDir}/${mode}_prologue.png` });
   for (let i = 0; i < 240 && !(await page.locator(".prologue-sequence__enter").count()); i++) await sleep(500);
   await page.locator(".prologue-sequence__enter").click(); await sleep(1500);
-  await click(/알겠어요/, 900, 6);
+  await click(/알겠습니다/, 900, 6);
   await sleep(2000); await page.screenshot({ path: `${outDir}/${mode}_briefing.png` });
   await click("작전 지역 진입", 3000);
   await sleep(1500); await page.screenshot({ path: `${outDir}/${mode}_event1.png` });

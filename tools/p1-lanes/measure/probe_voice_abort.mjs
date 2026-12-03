@@ -21,7 +21,7 @@ await page.addInitScript(() => {
 if (process.env.P1_LAT) { const cdp = await page.context().newCDPSession(page); await cdp.send("Network.enable"); await cdp.send("Network.setCacheDisabled", { cacheDisabled: true }); await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: Number(process.env.P1_LAT), downloadThroughput: 400 * 1024, uploadThroughput: 400 * 1024 }); }
 await page.goto(base, { waitUntil: "networkidle", timeout: 120000 }); await sleep(600);
 const clickText = async (t, wait = 600, tries = 40) => { for (let i = 0; i < tries; i++) { const b = page.getByRole("button", { name: t }).first(); if (await b.count() && await b.isEnabled().catch(() => false)) { await b.click().catch(() => {}); await sleep(wait); return true; } await sleep(300); } return false; };
-await clickText("기록 재생", 800); await clickText("건너뛰기", 800, 60); await clickText("기록선에 진입", 400); await clickText("알겠어요", 400); await clickText("작전 지역 진입", 600);
+await clickText("기록 재생", 800); await clickText("건너뛰기", 800, 60); await clickText("기록선에 진입", 400); await clickText("알겠습니다", 400); await clickText("작전 지역 진입", 600);
 for (let i = 0; i < steps; i++) {
   const clicked = await page.evaluate(() => {
     const pick = document.querySelector(".event-reveal-skip") ?? document.querySelector(".choice-card:not([disabled]):not(.is-unavailable)") ?? document.querySelector('[data-testid="outcome-progression-control"]:not([disabled])') ?? document.querySelector("button[data-map-node-id].reachable:not(.current)") ?? document.querySelector("button.primary-action:not([disabled])");

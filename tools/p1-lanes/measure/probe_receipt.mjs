@@ -6,7 +6,7 @@ const page = await (await browser.newContext({ viewport: { width: 375, height: 8
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 await page.goto(base, { waitUntil: "networkidle" });
 const clickText = async (t, wait = 1000, tries = 40) => { for (let i = 0; i < tries; i++) { const b = page.getByRole("button", { name: t }).first(); if (await b.count() && await b.isEnabled().catch(() => false)) { await b.click().catch(() => {}); await sleep(wait); return true; } await sleep(500); } return false; };
-await clickText("기록 재생", 1500); await clickText("건너뛰기", 1500, 30); await clickText("기록선에 진입"); await clickText("알겠어요"); await clickText("작전 지역 진입", 2500);
+await clickText("기록 재생", 1500); await clickText("건너뛰기", 1500, 30); await clickText("기록선에 진입"); await clickText("알겠습니다"); await clickText("작전 지역 진입", 2500);
 const out = [];
 for (let round = 0; round < 12; round++) {
   const info = await page.evaluate(() => {

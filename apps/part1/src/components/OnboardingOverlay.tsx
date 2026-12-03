@@ -40,7 +40,7 @@ export const OnboardingOverlay: React.FC<{ onClose: () => void }> = ({ onClose }
       target?.focus({ preventScroll: true });
     }, 0);
   };
-  // a11y: aria-modal promises the rest of the page is inert — keep Tab inside, and let Escape close like 「알겠어요」.
+  // a11y: aria-modal promises the rest of the page is inert — keep Tab inside, and let Escape close like 「알겠습니다」.
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "Escape") { event.preventDefault(); close(); return; }
     if (event.key !== "Tab") return;
@@ -75,7 +75,7 @@ export const OnboardingOverlay: React.FC<{ onClose: () => void }> = ({ onClose }
           {/* The primary button comes first in the DOM (and the Tab order); 「앞으로」 follows it and is drawn to its left (CSS order), so a tool or reader that takes the first button always moves on. */}
           {step === 0
             ? <button ref={closeRef} type="button" className="primary-action tactical-frame" data-part1-onboarding-next="true" onClick={() => setStep(1)}>다음</button>
-            : <button ref={closeRef} type="button" className="primary-action tactical-frame" data-part1-onboarding-close="true" onClick={close}>알겠어요</button>}
+            : <button ref={closeRef} type="button" className="primary-action tactical-frame" data-part1-onboarding-close="true" onClick={close}>알겠습니다</button>}
           {step === 1 ? <button type="button" className="secondary-action tactical-frame onboarding-back" data-part1-onboarding-back="true" onClick={() => setStep(0)}>앞으로</button> : null}
         </div>
       </section>

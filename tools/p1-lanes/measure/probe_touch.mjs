@@ -11,7 +11,7 @@ const scan = (tag) => page.evaluate((tag) => {
   return [...document.querySelectorAll("button, a[href], [role=button], summary, input, select")].filter(vis).map((el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return { tag, k: (el.className.toString().split(" ").slice(0, 3).join(".")) + "|" + (el.innerText || "").replace(/\s+/g, " ").trim().slice(0, 24), w: +r.width.toFixed(1), h: +r.height.toFixed(1), minH: s.minHeight, pad: s.padding, bs: s.boxSizing }; }).filter((x) => x.h < 44);
 }, tag);
 const seen = new Map(); const add = async (tag) => { for (const x of await scan(tag)) if (!seen.has(x.k)) seen.set(x.k, x); };
-await clickText("기록 재생", 1500); await clickText("건너뛰기", 1500, 30); await clickText("기록선에 진입"); await clickText("알겠어요"); await clickText("작전 지역 진입", 2500);
+await clickText("기록 재생", 1500); await clickText("건너뛰기", 1500, 30); await clickText("기록선에 진입"); await clickText("알겠습니다"); await clickText("작전 지역 진입", 2500);
 await add("event");
 for (let i = 0; i < 40 && !(await page.locator(".map-canvas .map-node").count()); i++) {
   const cards = page.locator("[class*=choice]").locator("button:visible");

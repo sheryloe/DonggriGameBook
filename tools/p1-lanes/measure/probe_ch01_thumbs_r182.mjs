@@ -9,7 +9,7 @@ const page = await ctx.newPage();
 await page.addInitScript(({ k, v }) => { localStorage.setItem(k, v); }, { k: "donggri-part1-survival-save-v1", v: fs.readFileSync(file, "utf8") });
 await page.goto(base, { waitUntil: "networkidle" }); await sleep(1500);
 for (let i = 0; i < 6 && !(await page.locator("button[data-map-node-id]").count()); i++) {
-  const b = page.getByRole("button", { name: /작전 계속|작전 지역 진입|알겠어요|기록선에 진입|건너뛰기|계속|다음/ }).first();
+  const b = page.getByRole("button", { name: /작전 계속|작전 지역 진입|알겠습니다|기록선에 진입|건너뛰기|계속|다음/ }).first();
   if (await b.count()) await b.click({ force: true, timeout: 1500 }).catch(() => {});
   await sleep(700);
   const card = page.locator(".choice-card.is-available").first();
