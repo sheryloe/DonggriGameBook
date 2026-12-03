@@ -22,7 +22,7 @@ import { markInteraction } from "../utils/telemetry";
 import { shouldApplyEffect } from "../engine/effectConditions";
 import type { EncounterPattern, PatternTag } from "../utils/encounterPatterns";
 import {
-  EXHAUSTION_NOTE, PRESSURE_OVERFLOW_RATIO, isExhausted, boundedRecoveryGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, partialChancePercent, chapterEncounterHint, encounterReadByRounds, ensureAffordableEncounterPatterns, orderOfferedPatterns, pickEncounterPatterns, previewEncounterPattern, repeatNote, repeatShortNote, bossSecondPhaseNote, BOSS_SECOND_MOVE, encounterBossProfile, inBossSecondPhase, resolveEncounterPattern, survivalLoadoutBonus, OBSERVED_CHANCE_BONUS, THREAT_MOVES, THREAT_MOVE_CHANCE_BONUS, FIRST_CARD_RELIEF_CAP, encounterCardsPressed, threatMoveAnswered, threatMoveCardNote, threatMoveExplain, threatMoveFor, type EncounterPatternPreview, type EncounterResolution, encounterSettlement, settlementAfterEffects, effectStatDeltas } from "../utils/encounterResolver";
+  EXHAUSTION_NOTE, PRESSURE_OVERFLOW_RATIO, isExhausted, boundedRecoveryGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, partialChancePercent, chapterEncounterHint, encounterReadByRounds, ensureAffordableEncounterPatterns, orderOfferedPatterns, pickEncounterPatterns, previewEncounterPattern, repeatNote, repeatShortNote, bossSecondPhaseNote, BOSS_SECOND_MOVE, encounterBossProfile, inBossSecondPhase, resolveEncounterPattern, survivalLoadoutBonus, OBSERVED_CHANCE_BONUS, THREAT_MOVES, THREAT_MOVE_CHANCE_BONUS, FIRST_CARD_RELIEF_CAP, encounterCardsPressed, threatMoveAnswered, threatMoveCardNote, threatMoveExplain, threatMoveFor, type EncounterPatternPreview, type EncounterResolution, encounterSettlement, settlementAfterEffects, fatalLoseLine } from "../utils/encounterResolver";
 
 import "../styles/battle-polish.css";
 
@@ -588,6 +588,8 @@ const BattleEncounter: React.FC = () => {
   /* r197 (row 47): same test as eventRunner isKeyEvent (boss / extraction / priority >= 70); a lost key fight does not close its event (WI-175). */ const keyEvt = contentLoader.getChapter(currentChapterId ?? "")?.events.find((event) => event.event_id === currentEventId); const keyFight = Boolean(keyEvt && (["boss", "extraction"].includes(String(keyEvt.event_type ?? "").toLowerCase()) || Number(keyEvt.priority ?? 0) >= 70));
   // r232 (rubric 8/33): the key-fight rule (two sentences, two lines at 375) was word for word the same on every key fight of a run; the first one in this browser shows it in full, later ones one short line (the full rule stays in 내 정보).
   const [keyRuleFull] = useState(() => { try { return localStorage.getItem("donggri-part1-key-rule-v1") !== "1"; } catch { return true; } });
+  // r235 (rubric 33): on a phone the first key fight's two sentences took two lines (33px) and pushed card two of a 320x640 boss hand out of the window in 14 of 20 new-browser hands (T-ref). Under 400px the first time shows the one-line form and a ▾ that opens the full text (nothing removed; the second sentence is also in the button's name).
+  const [keyRuleOpen, setKeyRuleOpen] = useState(false);
   useEffect(() => { if (keyFight) { try { localStorage.setItem("donggri-part1-key-rule-v1", "1"); } catch { /* shows in full again next time */ } } }, [keyFight]);
   const bossRule = isBoss ? bossRuleLabel(currentChapterId, battleState?.enemyGroupId ?? "") : null; /* r196 (row 31): an ordinary fight shows its enemy's own registry line (behavior + weak points) as the one-line rule. */ const kindEnemy = enemyInfo?.enemy as { behavior?: string; weak_points?: string[] } | undefined; const kindRule = !isBoss && !isHumanThreat && kindEnemy?.behavior ? `${kindEnemy.behavior}${kindEnemy.weak_points?.length ? ` · 약점 ${kindEnemy.weak_points.join("·")}` : ""}` : null;
   useEffect(() => {
@@ -1045,25 +1047,21 @@ const BattleEncounter: React.FC = () => {
     </button>
   );
 
-  // r234 (rubric 22): a card that shows 「치명 N%」 now has its consequence next to the hand, before it is pressed (no new button, no extra press): a fatal roll ends this encounter as lost, and the event's own defeat effects
-  // (chapter data `combat.defeat_effects`, the same ones the settlement applies) take the gauges from where they stand now. The numbers are the settlement's own arithmetic (effectStatDeltas, same clamps, same end-of-record rule).
+  // r234 (rubric 22): a card that shows 「치명 N%」 has its consequence next to the hand, before it is pressed (no new button, no extra press): a fatal roll ends this encounter as lost.
   const cardFatalShown = (preview: EncounterPatternPreview) => preview.failure.fatalChance >= 0.05 || preview.partial.fatalChance > 0;
-  const fatalLoseLine = (() => {
+  // r235 (rubric 22/23): the line is built by fatalLoseLine (encounterResolver.ts) from what a fatal roll really leaves behind, card by card: the card's own cost for the outcome that went fatal (the same statDeltas applyResolution writes, with the store clamps),
+  // then the event's defeat effects, and 「기록이 끝납니다」 when either step reaches 100%. The r234 line added only the defeat effects to the gauges as they stand now.
+  const fatalLose = (() => {
     if (settlement || threatPressure <= 0) return null;
-    const shown = offeredPatterns.some((pattern) => canAffordEncounterPattern(pattern, stamina) && cardFatalShown(offeredPreviews.get(pattern.id) ?? previewEncounterPattern(pattern, resolutionContext)));
-    if (!shown) return null;
+    const cards = offeredPatterns.filter((pattern) => canAffordEncounterPattern(pattern, stamina)).map((pattern) => ({ id: pattern.id, label: pattern.label, preview: offeredPreviews.get(pattern.id) ?? previewEncounterPattern(pattern, resolutionContext) }));
+    if (!cards.some((card) => cardFatalShown(card.preview))) return null;
     const lostEvent = contentLoader.getChapter(currentChapterId ?? "")?.events.find((entry) => entry.event_id === (battleState?.sourceEventId ?? currentEventId));
     const gauges = stats;
     const from = { injury: Number(gauges.injury ?? 0), infection: Number(gauges.infection ?? 0), noise: Number(gauges.noise ?? 0), stamina: Number(gauges.stamina ?? 0), contamination: Number(gauges.contamination ?? 0) };
     const limits = { maxInjury: Number(gauges.maxInjury ?? 100), maxInfection: Number(gauges.maxInfection ?? 100), maxNoise: Number(gauges.maxNoise ?? 200), maxStamina: Number(gauges.maxStamina ?? 100) };
-    const delta = effectStatDeltas(settlementAfterEffects(false, lostEvent, battleState?.pendingChoiceEffects), from, limits, (effect) => shouldApplyEffect(effect as never, useGameStore.getState()));
-    const effectParts = ([["부상", delta.injury], ["감염 위험", delta.infection], ["오염", delta.contamination]] as Array<[string, number]>).filter(([label, value]) => Math.ceil(value) !== 0 && label !== "감염 위험").map(([label, value]) => `${label} ${Math.ceil(value) > 0 ? "+" : ""}${Math.ceil(value)}`);
-    const injuryAfter = Math.ceil(from.injury + delta.injury);
-    const infectionAfter = Math.ceil(from.infection + delta.infection);
-    const gaugeText = `부상 ${Math.ceil(from.injury)}% → ${injuryAfter}% · 감염 위험 ${Math.ceil(from.infection)}% → ${infectionAfter}%`;
-    const ends = injuryAfter >= limits.maxInjury || infectionAfter >= limits.maxInfection;
-    return `치명 판정이 나오면 이 조우를 잃습니다${effectParts.length ? ` · 패배 효과 ${effectParts.join(" · ")} → ${gaugeText}` : ` · 패배 효과는 없고 얻는 것도 없습니다 (${gaugeText.split(" → ")[0]}, 감염 위험 ${Math.ceil(from.infection)}% 그대로)`}${ends ? " · 100%에 닿아 기록이 끝납니다" : ""}`;
+    return fatalLoseLine({ cards, from, limits, afterEffects: settlementAfterEffects(false, lostEvent, battleState?.pendingChoiceEffects), applies: (effect) => shouldApplyEffect(effect as never, useGameStore.getState()) });
   })();
+  const fatalLoseLineText = fatalLose?.text ?? null;
 
   return (
     <main
@@ -1084,7 +1082,13 @@ const BattleEncounter: React.FC = () => {
               outside too); name where this fight is happening instead, and keep the chapter line as the fallback. */}
           <p className="encounter-hint" title={isBoss ? (encounterPlaceLine ?? chapterEncounterHint(currentChapterId)) : undefined}>{encounterPlaceLine ?? chapterEncounterHint(currentChapterId)}</p>{kindRule ? <p className="encounter-kind-rule" data-part1-kind-rule="true">{kindRule}</p> : null}
           {isBoss && bossRule && bossCardSeen ? <p className="encounter-boss-rule" data-part1-boss-rule="true" data-boss-observed={isObserved ? "true" : "false"}>{bossRule}{isObserved ? "" : " · 먼저 살피면 약점을 찌르는 대응이 열립니다"}{bossSecondPhase && encounterBossProfile({ chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss }) ? ` · 후반: 약점 대응은 덜 먹히고 ${BOSS_SECOND_MOVE[encounterBossProfile({ chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss })!].label}이 먹힙니다` : ""}</p> : null}
-          {keyFight ? <p className="encounter-key-rule" data-part1-key-rule="true">{keyRuleFull ? "핵심 교전에서 져도 그 사건은 닫히지 않습니다. 숨을 고른 뒤 다시 도전할 수 있습니다." : "핵심 교전 · 져도 그 사건은 닫히지 않습니다."}</p> : null}
+          {keyFight ? (keyRuleFull ? (
+            <p className="encounter-key-rule" data-part1-key-rule="true" data-key-rule-open={keyRuleOpen ? "true" : "false"}>
+              <span className="encounter-key-rule-long">핵심 교전에서 져도 그 사건은 닫히지 않습니다. 숨을 고른 뒤 다시 도전할 수 있습니다.</span>
+              <span className="encounter-key-rule-short">핵심 교전 · 져도 그 사건은 닫히지 않습니다.</span>
+              <button type="button" className="encounter-key-rule-more" aria-expanded={keyRuleOpen} aria-label={keyRuleOpen ? "핵심 교전 안내 접기" : "핵심 교전 안내 펼치기: 숨을 고른 뒤 다시 도전할 수 있습니다"} onClick={() => setKeyRuleOpen((value) => !value)}>{keyRuleOpen ? "▴" : "▾"}</button>
+            </p>
+          ) : <p className="encounter-key-rule" data-part1-key-rule="true">핵심 교전 · 져도 그 사건은 닫히지 않습니다.</p>) : null}
         </div>
         <div className="status-chip tactical-frame encounter-alert">{isHumanThreat ? "인간 위협" : isBoss ? "중대 감염체" : "감염체 접근"}</div>
       </header>
@@ -1248,7 +1252,7 @@ const BattleEncounter: React.FC = () => {
                 </span>
               ) : null;
               return (
-                <button key={`${pattern.id}-${patternRoll}-${index}`} type="button" className="tactical-frame encounter-action-card bp-card" data-affordable={affordable} data-bp-move={moveHit ? threatMoveFor(resolutionContext) : undefined} data-encounter-slip={isSlipPast ? "true" : undefined} data-bp-chance={chancePct >= 55 ? "high" : chancePct >= 40 ? "mid" : "low"} onClick={() => handlePattern(pattern)} disabled={isProcessing || !affordable} aria-describedby={`bp-cost-${index}${fatalLoseLine && affordable && cardFatalShown(preview) ? " encounter-fatal-lose" : ""}`} title={`실패 시 전체: ${outcomeCostLabel(preview.failure, maxThreatPressure, threatPressure)}\n부분 성공: ${outcomeCostLabel(preview.partial, maxThreatPressure, threatPressure)}`}>
+                <button key={`${pattern.id}-${patternRoll}-${index}`} type="button" className="tactical-frame encounter-action-card bp-card" data-affordable={affordable} data-bp-move={moveHit ? threatMoveFor(resolutionContext) : undefined} data-encounter-slip={isSlipPast ? "true" : undefined} data-bp-chance={chancePct >= 55 ? "high" : chancePct >= 40 ? "mid" : "low"} onClick={() => handlePattern(pattern)} disabled={isProcessing || !affordable} aria-describedby={`bp-cost-${index}${fatalLoseLineText && affordable && cardFatalShown(preview) ? " encounter-fatal-lose" : ""}`} title={`실패 시 전체: ${outcomeCostLabel(preview.failure, maxThreatPressure, threatPressure)}\n부분 성공: ${outcomeCostLabel(preview.partial, maxThreatPressure, threatPressure)}`}>
                   <span className="bp-card-title"><em className="encounter-action-icon" aria-hidden="true">{patternGlyph(pattern.label, pattern.tags)}</em>{pattern.label}{affordable ? <span className="bp-card-partial bp-card-partial-title" data-bp-partial={partialChancePercent(preview.chance)} title="성공하지 못해도 이 확률로 부분 성공이 됩니다. 대가는 수치 펼치기에서 봅니다.">부분 {partialChancePercent(preview.chance)}%</span> : null}<small className="bp-card-num" aria-hidden="true">[{index + 1}]</small></span>
                   {/* UI polish (gamer review 32/40): folded, a card is the chance and the two costs that decide it. */}
                   <span className="bp-card-key">
@@ -1284,7 +1288,7 @@ const BattleEncounter: React.FC = () => {
             })}
             {recoveryUrgent ? null : recoveryCard}
           </div>
-          {fatalLoseLine ? <p className="encounter-fatal-lose" id="encounter-fatal-lose" data-part1-fatal-lose="true">{fatalLoseLine}</p> : null}
+          {fatalLose ? <p className="encounter-fatal-lose" id="encounter-fatal-lose" data-part1-fatal-lose="true" data-part1-fatal-detail={JSON.stringify(fatalLose.details)}><span className="encounter-fatal-lose-head">{fatalLose.head}</span>{fatalLose.rows.map((row) => <React.Fragment key={row}>{" "}<span className="encounter-fatal-lose-row">{row}</span></React.Fragment>)}</p> : null}
 
           <div className="battle-log encounter-log">
             <p className="panel-label">최근 흔적</p>

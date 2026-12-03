@@ -770,3 +770,85 @@ export function encounterSettlement(input: {
   ].filter((row) => row.value !== 0);
   return { rows, afterLabel: input.success ? "이탈 뒤 효과" : "패배 효과", afterRows };
 }
+
+/**
+ * r235 (USER-20261203-P1-R235-FATAL-LINE-TRUTH, rubric 22/23): what a fatal roll really leaves behind, for the one line under the hand (display only; nothing here is called by the resolver).
+ * The r234 line added only the event's defeat effects to the gauges as they stand now. A fatal roll lands on a card that has already been resolved, so the order is the one BattleScreen.applyResolution and
+ * eventRunner.finishBattle really use: (1) the card's own deltas for that outcome (`statDeltas`: injury, infection with contamination, noise, stamina ...) go through gameStore.updateStat one key at a time with the store clamps;
+ * if injury or infection reaches its maximum there the record ends on the spot (criticalFailurePatch) and nothing after it is applied; (2) otherwise the event's `combat.defeat_effects` apply on top (the same arithmetic as the settlement,
+ * effectStatDeltas), and a gauge that reaches its maximum there also ends the record (finishBattle's last check).
+ */
+export type FatalLossResult = {
+  cardOnly: { injury: number; infection: number; contamination: number };
+  total: { injury: number; infection: number; contamination: number };
+  ended: boolean;
+};
+
+export function fatalLossAfterCard(input: { cardDeltas: Partial<Record<ExposureStat, number>>; from: SettlementFullStats; limits?: SettlementLimits; afterEffects: ReadonlyArray<SettlementEffectLike>; applies?: (effect: SettlementEffectLike) => boolean }): FatalLossResult {
+  const limits = input.limits ?? {};
+  const max = { injury: Number(limits.maxInjury ?? 100), infection: Number(limits.maxInfection ?? 100), noise: Number(limits.maxNoise ?? 200), stamina: Number(limits.maxStamina ?? 100) };
+  const now: SettlementFullStats = { ...input.from };
+  let ended = false;
+  for (const [key, raw] of Object.entries(input.cardDeltas) as Array<[ExposureStat, number]>) {
+    const delta = Number(raw ?? 0);
+    if (!delta) continue;
+    if (key === "injury" || key === "infection") {
+      const before = now[key];
+      now[key] = Math.max(0, Math.min(max[key], before + delta));
+      if (before < max[key] && now[key] >= max[key]) ended = true;
+    } else if (key === "contamination") now.contamination = Math.max(0, now.contamination + delta);
+    else if (key === "noise" || key === "stamina") now[key] = Math.max(0, Math.min(max[key], now[key] + delta));
+  }
+  const cardOnly = { injury: now.injury, infection: now.infection, contamination: now.contamination };
+  let total = { ...cardOnly };
+  if (!ended) {
+    const after = effectStatDeltas(input.afterEffects, now, limits, input.applies);
+    total = { injury: now.injury + after.injury, infection: now.infection + after.infection, contamination: now.contamination + after.contamination };
+    if (total.injury >= max.injury || total.infection >= max.infection) ended = true;
+  }
+  return { cardOnly, total, ended };
+}
+
+export type FatalLineDetail = { id: string; label: string; outcome: "failure" | "partial"; fatalChance: number; cardOnly: { injury: number; infection: number }; total: { injury: number; infection: number; contamination: number }; ended: boolean };
+
+/**
+ * The line under the hand: one entry per card that shows 「치명 N%」 (cards = those the hand can afford): the card's own cost for the outcome that went fatal plus the event's defeat effects, and 「기록이 끝납니다」 when the sum reaches the end of the record.
+ * `head` says what is added, each `rows` entry is one card (cards with the same result share a row), `text` is head and rows in one sentence. Where the record ends the gauge that reached its maximum is the number that matters, so only it is shown.
+ */
+export function fatalLoseLine(input: { cards: ReadonlyArray<{ id: string; label: string; preview: EncounterPatternPreview }>; from: SettlementFullStats; limits: SettlementLimits; afterEffects: ReadonlyArray<SettlementEffectLike>; applies?: (effect: SettlementEffectLike) => boolean }): { text: string; head: string; rows: string[]; details: FatalLineDetail[] } | null {
+  const { from, limits } = input;
+  const maxInjury = Number(limits.maxInjury ?? 100); const maxInfection = Number(limits.maxInfection ?? 100);
+  const details: FatalLineDetail[] = [];
+  const shown = (preview: EncounterPatternPreview) => preview.failure.fatalChance >= 0.05 || preview.partial.fatalChance > 0;
+  // the partial result is written without the starting numbers (they are the ones just before it): 「(부분이면 부상 43% · 감염 위험 11%)」
+  const resultText = (detail: FatalLineDetail, withFrom = true) => {
+    const injury = `부상 ${withFrom ? `${Math.ceil(from.injury)}→` : ""}${Math.ceil(detail.total.injury)}%`;
+    const infection = `감염 위험 ${withFrom ? `${Math.ceil(from.infection)}→` : ""}${Math.ceil(detail.total.infection)}%`;
+    if (!detail.ended) return `${injury} · ${infection}`;
+    const reached = [detail.total.injury >= maxInjury ? injury : null, detail.total.infection >= maxInfection ? infection : null].filter(Boolean);
+    return `${reached.join(" · ")} · 기록이 끝납니다`;
+  };
+  const groups = new Map<string, string[]>();
+  for (const card of input.cards) {
+    if (!shown(card.preview)) continue;
+    const rows: FatalLineDetail[] = [];
+    for (const outcome of ["failure", "partial"] as const) {
+      const preview = card.preview[outcome];
+      // the card face names the partial fatal odds only from 0.5% (「부분도 N%」); the line follows the face
+      if (outcome === "failure" ? !(preview.fatalChance > 0) : !(preview.fatalChance >= 0.005)) continue;
+      const loss = fatalLossAfterCard({ cardDeltas: preview.statDeltas, from, limits, afterEffects: input.afterEffects, applies: input.applies });
+      rows.push({ id: card.id, label: card.label, outcome, fatalChance: preview.fatalChance, cardOnly: { injury: loss.cardOnly.injury, infection: loss.cardOnly.infection }, total: loss.total, ended: loss.ended });
+    }
+    if (rows.length === 0) continue;
+    details.push(...rows);
+    const [first, second] = rows;
+    const text = second && resultText(second) !== resultText(first) ? `${resultText(first)} (부분이면 ${resultText(second, false)})` : resultText(first);
+    groups.set(text, [...(groups.get(text) ?? []), `「${card.label}」`]);
+  }
+  if (groups.size === 0) return null;
+  const effects = effectStatDeltas(input.afterEffects, from, limits, input.applies);
+  const effectParts = ([["부상", effects.injury], ["오염", effects.contamination]] as Array<[string, number]>).filter(([, value]) => Math.ceil(value) !== 0).map(([label, value]) => `${label} ${Math.ceil(value) > 0 ? "+" : ""}${Math.ceil(value)}`);
+  const head = `치명 판정이 나오면 이 조우를 잃습니다 · ${effectParts.length ? `카드 대가에 패배 효과(${effectParts.join(" · ")})를 더하면` : "패배 효과는 없고 얻는 것도 없습니다. 카드 대가만 붙으면"}`;
+  const rows = [...groups.entries()].map(([text, names]) => `${names.join("·")} ${text}`);
+  return { text: `${head} ${rows.join(" / ")}`, head, rows, details };
+}

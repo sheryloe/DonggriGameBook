@@ -524,7 +524,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           {/* Gamer review 75: the coda track is named under the ending title, with a way to hear it again from the top. */}
           {ending && endingCodaTrack ? (
             <p className="result-ending-coda-line" data-part1-ending-coda-title={endingCodaTrack.trackId}>
-              <span>♪ 결말 테마 「{endingCodaTrack.title}」</span>
+              <span className="result-ending-coda-name">♪ 결말 테마 <b className="result-ending-coda-title">「{endingCodaTrack.title}」</b></span>
               <button type="button" className="result-ending-coda-replay tactical-frame" data-part1-ending-coda-replay="true" aria-pressed={codaReplaying} onClick={() => { void replayPart1EndingCoda(endingCoda?.audioSlot); setCodaReplaying(true); window.setTimeout(() => setCodaReplaying(false), 4000); }}>{codaReplaying ? "듣는 중…" : "다시 듣기"}</button>
             </p>
           ) : null}

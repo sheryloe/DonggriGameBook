@@ -333,3 +333,6 @@
   .result-screen .result-jump-row { display: none; }
 }
 
+/* r235 (rubric 29): the coda title was cut in the middle at 320 (「…읽는 / 밤」). The name is one unbroken piece (it moves to the next line as a whole when the label and the name do not fit together); text size stays 12px or more. */
+.result-screen .result-ending-coda-line .result-ending-coda-title { display: inline-block; white-space: nowrap; font-weight: inherit; }
+.result-screen .result-ending-coda-line .result-ending-coda-name { text-align: center; }

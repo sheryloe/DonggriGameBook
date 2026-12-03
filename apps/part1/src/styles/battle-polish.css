@@ -580,3 +580,20 @@
 
 /* r234 (rubric 22): one line under the hand when a card shows 「치명 N%」: what losing the fight does to the gauges from where they stand now (text built in BattleScreen from the event's defeat effects; not a button, not a press). */
 .encounter-screen .encounter-fatal-lose { margin: 6px 0 0; padding: 4px 8px; border-left: 2px solid var(--line-danger); background: rgba(255, 92, 79, 0.08); color: #ffb3ab; font-size: max(0.78rem, 12px); line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* r235 (rubric 33): the first key fight's rule is two sentences (two lines on a phone). Up to 400px the first time shows the one-line form with a ▾ that opens the full text (nothing removed); wider screens show the full text, no button. After the first key fight the one-line form is all there is (unchanged).
+   The ▾ is a 44px touch target laid over the right end of the one line (absolute, so the line stays 16px high; the text ends well before it); opened, the text takes two lines with room on the right for it. */
+.encounter-screen .encounter-key-rule .encounter-key-rule-short, .encounter-screen .encounter-key-rule .encounter-key-rule-more { display: none; }
+@media (max-width: 400px) {
+  .encounter-screen .encounter-key-rule[data-key-rule-open] { position: relative; }
+  .encounter-screen .encounter-key-rule[data-key-rule-open="false"] .encounter-key-rule-long { display: none; }
+  .encounter-screen .encounter-key-rule[data-key-rule-open="false"] .encounter-key-rule-short { display: inline; }
+  .encounter-screen .encounter-key-rule[data-key-rule-open="true"] { padding-right: 46px; }
+  .encounter-screen .encounter-key-rule .encounter-key-rule-more { display: flex; align-items: center; justify-content: center; position: absolute; z-index: 3; right: 0; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; color: var(--gold-color); font: inherit; font-weight: 800; cursor: pointer; }
+  .encounter-screen .encounter-key-rule[data-key-rule-open="true"] .encounter-key-rule-more { top: 0; transform: none; }
+  .encounter-screen .encounter-key-rule .encounter-key-rule-more:focus-visible { outline: 2px solid var(--gold-color); outline-offset: -2px; }
+}
+
+/* r235 (rubric 22/23): the fatal line is a head (what is added) and one block per card result, so the per-card numbers read as a list instead of one long sentence. */
+.encounter-screen .encounter-fatal-lose .encounter-fatal-lose-head { display: block; }
+.encounter-screen .encounter-fatal-lose .encounter-fatal-lose-row { display: block; margin-top: 2px; padding-left: 8px; text-indent: -8px; }
