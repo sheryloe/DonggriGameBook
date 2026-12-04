@@ -58,6 +58,8 @@ const PLAYER_CALLSIGN = "서지훈";
 // r219: paragraphs type one after another; a long scene's per-character pace speeds up so the whole reveal fits this budget (ms, at the chosen text speed).
 // r222 (rubric 26): the whole scene used to take 0.9-6.6 s (mean 4.3 s) to type; the budget, the per-letter pace and the gap between paragraphs are shorter, and a paragraph that has not started is not drawn at all (no empty box holds its place).
 const TYPING_BUDGET_MS = 3500;
+/** r237: a page scrolled further than this when the scene's recording ends stays open (nothing is folded under a reader). */
+const FOLD_KEEP_SCROLL_PX = 4;
 const TYPING_PARAGRAPH_GAP_MS = 0;
 const TYPING_MS_PER_LETTER_SCENE = 15;
 const TYPING_MS_PER_LETTER_BODY = 12;
@@ -649,6 +651,8 @@ const EventScreenBody: React.FC = () => {
     return () => query.removeEventListener("change", onChange);
   }, []);
   const [coreVoiceSettledFor, setCoreVoiceSettledFor] = React.useState<string | null>(null);
+  // r237 (rubric 26): the body fold waits for this scene's own recording (line cues or the event-level narration) to be over, so the paragraph being read aloud is never folded away.
+  const [bodyVoiceDoneFor, setBodyVoiceDoneFor] = React.useState<string | null>(null);
   const foldOpen = foldBlocks.length > 0 && Boolean(event?.event_id) && foldOpenFor === event?.event_id;
   const coreVoiceSettled = Boolean(event?.event_id) && coreVoiceSettledFor === event?.event_id;
   const foldVoiceStopRef = React.useRef<((reason: string) => void) | null>(null);
@@ -790,6 +794,7 @@ const EventScreenBody: React.FC = () => {
     // Scorecard 8: only the core blocks play here; the 「더 듣기」 fold plays its own lines when opened.
     const eventId = event?.event_id ?? null;
     setCoreVoiceSettledFor(null);
+    setBodyVoiceDoneFor(null);
     const lineCues = orderLineCuesByScene(
       approvedVoiceCuesForEventLines(eventId),
       coreSceneBlocks.map((block) => block.block_id),
@@ -807,7 +812,7 @@ const EventScreenBody: React.FC = () => {
           setSpeaking({ eventId, blockId: isNarrationVoiceCue(cue) ? null : cue.blockId });
           setVoiceRevealThrough(sceneLineOrder.get(`${cue.blockId}::${cue.lineIndex ?? 0}`) ?? 0);
         },
-        onRelease: (outcome) => { setVoiceHold(outcome); setCoreVoiceSettledFor(eventId); },
+        onRelease: (outcome) => { setVoiceHold(outcome); setCoreVoiceSettledFor(eventId); setBodyVoiceDoneFor(eventId); },
       });
       stopVoiceSequenceRef.current = stopSequence;
       return () => { stopSequence("event-left"); if (stopVoiceSequenceRef.current === stopSequence) stopVoiceSequenceRef.current = null; };
@@ -815,10 +820,13 @@ const EventScreenBody: React.FC = () => {
     stopVoiceSequenceRef.current = null;
     setCoreVoiceSettledFor(eventId);
     setVoiceHold("none");
+    // r237: an authored event-level recording holds the body fold until it ends; browser speech or no voice releases it at once.
+    if (!voiceLine) setBodyVoiceDoneFor(eventId);
     playAuthoredOrBrowserTts(voiceLine, narrationText, {
       mood: narration.mood,
       delay: 900,
       volume: voiceLine ? 0.86 : 0.58,
+      onSettled: () => setBodyVoiceDoneFor(eventId),
     });
     return () => cancelNarration();
   }, [currentChapterId, event?.event_id, event?.event_type, event?.presentation?.music_key, voiceCue?.voiceId, voiceLine, narrationText, narration.mood, narrationVoice, coreSceneBlocks, sceneLineOrder]);
@@ -970,7 +978,34 @@ const EventScreenBody: React.FC = () => {
   const bodyLineTotal = hasAuthoredSceneBlocks ? coreSceneBlocks.reduce((count, block) => count + block.lines.length, 0) : bodyLines.length;
   const bodyRestCount = isCh01VerticalSlice ? Math.max(0, Math.min(3, bodyLineTotal) - 1) : hasAuthoredSceneBlocks ? Math.max(0, coreSceneBlocks.length - 1) : Math.max(0, bodyLines.length - 1);
   const bodyFoldable = phoneLayout && !isOutcome && choiceBandCount > 0 && bodyRestCount > 0;
-  const foldBody = bodyFoldable && revealDone && bodyOpenFor !== event?.event_id;
+  // r237 (rubric 26): the fold waits until the scene's recording is over (the r236 fold came at the end of the 3.5 s typing budget, while the first line was still being read aloud (10 of 10 folds), and the
+  // dialogue after it played from folded paragraphs), and it is not done under a reader who has scrolled (a folded paragraph above the viewport moves everything under the finger; WebKit has no scroll anchoring).
+  // The decision is taken once per scene, in the render in which the fold would first apply; a scene that stays open keeps its 「본문 접기」 row. Muted voice, a blocked start and scenes without a recording release at once.
+  const foldReady = revealDone && bodyVoiceDoneFor === event?.event_id;
+  // Only the reader's own scroll (wheel, touch drag, scroll keys) counts: the page also scrolls by itself (the first chapter's scene brings its first card into view when the text is done), and that must not stop the fold.
+  const userScrolledForRef = React.useRef<string | null>(null);
+  React.useEffect(() => {
+    const eventId = event?.event_id ?? null;
+    if (!eventId || typeof window === "undefined") return undefined;
+    const mark = () => { userScrolledForRef.current = eventId; };
+    const markKey = (keyEvent: KeyboardEvent) => { if (["PageDown", "PageUp", "ArrowDown", "ArrowUp", "End", "Home", " "].includes(keyEvent.key)) mark(); };
+    window.addEventListener("wheel", mark, { passive: true });
+    window.addEventListener("touchmove", mark, { passive: true });
+    window.addEventListener("keydown", markKey);
+    return () => { window.removeEventListener("wheel", mark); window.removeEventListener("touchmove", mark); window.removeEventListener("keydown", markKey); };
+  }, [event?.event_id]);
+  const foldDecisionRef = React.useRef<{ eventId: string; keep: boolean } | null>(null);
+  const [, bumpFoldDecision] = React.useReducer((count: number) => count + 1, 0);
+  if (bodyFoldable && foldReady && event?.event_id && foldDecisionRef.current?.eventId !== event.event_id) {
+    foldDecisionRef.current = { eventId: event.event_id, keep: typeof window !== "undefined" && window.scrollY > FOLD_KEEP_SCROLL_PX && userScrolledForRef.current === event.event_id };
+  }
+  const foldKept = Boolean(event?.event_id) && foldDecisionRef.current?.eventId === event?.event_id && foldDecisionRef.current?.keep === true;
+  const foldBody = bodyFoldable && foldReady && !foldKept && bodyOpenFor !== event?.event_id;
+  const foldVoiceWaiting = bodyFoldable && revealDone && !foldReady && bodyOpenFor !== event?.event_id;
+  // The page was scrolled by the app itself (not by the reader) and the body folds: the scene goes back to its top, where the first paragraph, the 「본문 전체 보기」 row and the cards stand together.
+  React.useLayoutEffect(() => {
+    if (foldBody && typeof window !== "undefined" && window.scrollY > FOLD_KEEP_SCROLL_PX && userScrolledForRef.current !== event?.event_id) window.scrollTo({ top: 0, behavior: "auto" });
+  }, [foldBody, event?.event_id]);
   const [choiceBandShown, setChoiceBandShown] = React.useState(false);
   // r219: when a control (a fold's summary, a button) sits where the bar goes, the bar rides up above it instead of disappearing (r218 ⑥: large-text 360
   // CH01 briefing had neither bar nor card on the first screen). It still never covers a control; with no clear slot above, it hides as before.
@@ -1203,7 +1238,7 @@ const EventScreenBody: React.FC = () => {
       data-outcome-presentation={outcomeKind ?? undefined}
       data-single-path-auto={singlePathChoice ? "true" : undefined}
       data-reveal-progress={`${revealCompleted}/${revealUnitCount}`}
-      data-body-fold={foldBody ? "closed" : bodyFoldable && revealDone ? "open" : undefined}
+      data-body-fold={foldBody ? "closed" : foldVoiceWaiting ? "voice" : bodyFoldable && revealDone ? "open" : undefined}
       style={{ backgroundImage: bgImage ? `linear-gradient(rgba(5,7,8,0.38), rgba(5,7,8,0.78)), url('${bgImage}')` : undefined }}
     >
       <div className="scanline-overlay" />
@@ -1337,15 +1372,15 @@ const EventScreenBody: React.FC = () => {
                 </>
               )}
           </div> : null}
-          {revealDone && bodyFoldable ? (
+          {foldReady && bodyFoldable ? (
             <button
               type="button"
               className="event-body-toggle"
               data-event-body-toggle={foldBody ? "closed" : "open"}
               aria-expanded={!foldBody}
-              onClick={(clickEvent) => { clickEvent.stopPropagation(); setBodyOpenFor(foldBody ? event.event_id : null); }}
+              onClick={(clickEvent) => { clickEvent.stopPropagation(); if (!foldBody) foldDecisionRef.current = { eventId: event.event_id, keep: false }; setBodyOpenFor(foldBody ? event.event_id : null); bumpFoldDecision(); }}
             >
-              <span>{foldBody ? `본문 전체 보기 · ${bodyRestCount}${isCh01VerticalSlice ? "줄" : "문단"} 더` : "본문 접기"}</span>
+              <span>{foldBody ? (isCh01VerticalSlice ? `핵심 줄 더 보기 · ${bodyRestCount}줄` : `본문 전체 보기 · ${bodyRestCount}문단 더`) : isCh01VerticalSlice ? "핵심 줄 접기" : "본문 접기"}</span>
               <span className="event-body-more" aria-hidden="true">{foldBody ? "▾" : "▴"}</span>
             </button>
           ) : null}

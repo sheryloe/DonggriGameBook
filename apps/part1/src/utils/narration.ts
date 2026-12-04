@@ -8,6 +8,8 @@ interface NarrationOptions {
   mood?: NarrationMood;
   delay?: number;
   volume?: number;
+  /** r237: called once when the authored recording is over (ended, failed, or never started because the channel is muted/blocked); not called when the narration is cancelled. */
+  onSettled?: () => void;
 }
 
 let currentTimeout: number | null = null;
@@ -152,6 +154,31 @@ export function playAuthoredOrBrowserTts(audioSrc: string | null, fallbackText: 
         },
         { once: true },
       );
+      if (options.onSettled) {
+        const settled = options.onSettled;
+        if (!audio || audio.volume === 0) {
+          settled();
+        } else {
+          // r237: the recording's end releases the body fold; a watchdog (file length + 3 s, 25 s until the length is known) keeps a stuck element from holding the page open.
+          let watchdog = 0;
+          let done = false;
+          const onState = (stateEvent: Event) => {
+            const detail = (stateEvent as CustomEvent<{ kind?: string; reason?: string; src?: string }>).detail;
+            if (detail?.kind !== "voice-playback-stopped" || detail.reason !== "play-rejected" || !detail.src) return;
+            let same = false;
+            try { same = new URL(detail.src, window.location.href).href === audio.src; } catch { same = false; }
+            if (same) finish();
+          };
+          const finish = () => { if (done) return; done = true; window.clearTimeout(watchdog); window.removeEventListener("part1-audio-state", onState); settled(); };
+          window.addEventListener("part1-audio-state", onState);
+          const arm = () => { window.clearTimeout(watchdog); watchdog = window.setTimeout(finish, (Number.isFinite(audio.duration) ? audio.duration : 25) * 1000 + 3000); };
+          arm();
+          if (audio.readyState < 1) audio.addEventListener("loadedmetadata", arm, { once: true });
+          audio.addEventListener("ended", finish, { once: true });
+          audio.addEventListener("error", finish, { once: true });
+          audio.addEventListener("pause", () => { if (audio.ended || audio.currentTime === 0) finish(); }, { once: true });
+        }
+      }
       markDebug(audio ? "authored" : "none", fallbackText);
       currentTimeout = null;
     }, options.delay ?? 450);

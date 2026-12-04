@@ -917,7 +917,7 @@ export const ChapterMapScreen: React.FC = () => {
               <p className="map-route-rule" data-map-rule="travel-detour">이동 목표가 걸려 있으면 처음 들른 경유 노드는 이동만 하고 사건이 열리지 않습니다. 그 노드를 다시 누르면 엽니다.</p>
               <p className="map-route-rule" data-map-rule="optional-travel-defer">선택 탐색 목표가 걸린 채 다른 길을 누르면 그 목표는 자동으로 보류됩니다.</p>
               {combatAhead ? <p className="map-combat-hour-note" data-map-combat-hour="true">이동 시간은 카드마다 적혀 있습니다. 교전은 이기든 지든 1시간이 더 흐릅니다.</p> : null}
-              {combatAhead ? <p className="map-route-rule" data-map-rule="sure-card-price">교전 카드는 성공률이 60%를 넘으면 성공해도 기력이 더 듭니다(카드에 「성공해도 기력 −N」). 기력은 휴식과 장이 바뀔 때의 하룻밤으로 돌아옵니다.</p> : null}
+              {combatAhead ? <p className="map-route-rule" data-map-rule="sure-card-price">교전 카드는 손패에서 성공률이 가장 낮은 카드보다 확실할수록 성공해도 기력이 더 듭니다(카드에 「성공해도 기력 −N」, 가장 낮은 카드는 값이 없습니다). 기력은 휴식과 장이 바뀔 때의 하룻밤으로 돌아옵니다.</p> : null}
             </details>
             <section ref={primaryActionRef} className="map-primary-action tactical-frame" aria-label="다음 이동 요약">
               <div>

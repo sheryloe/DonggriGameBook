@@ -26,6 +26,8 @@ export interface EncounterResolutionContext {
   stamina?: number;
   /** r221: how many times each card has already been resolved in this encounter (card id -> count). Optional so contract fixtures stay valid. */
   usedPatterns?: Readonly<Record<string, number>>;
+  /** r237: the lowest success chance among the cards of the hand the player can press (see handSureFloor). When it is set the certainty price is measured from it; without it the old fixed line applies (contract fixtures stay valid). */
+  sureFloor?: number | null;
 }
 
 /**
@@ -185,16 +187,29 @@ export function threatMoveCardNote(pattern: EncounterPattern, context: { chapter
  * it does not pile up the way noise would), and a tired body already loses odds on the heavy cards (tiredChancePenalty). The surest card of a hand is no longer the free answer: simulator, random hands, share of hands where the highest-odds card
  * is also the lowest expected-harm card 70.5% -> 56.3% (F:/temp/r236/out/hands_*.json). A medical card does not pay it (it is the card that mends).
  */
-export const SURE_PRICE_FROM = 0.6;
-export const SURE_PRICE_PER_POINT = 20;
-export const SURE_PRICE_CAP = 6;
+export const SURE_PRICE_FROM = 0.4;
+export const SURE_PRICE_PER_POINT = 30;
+export const SURE_PRICE_CAP = 7;
+/** r237: inside a hand the price is measured from its lowest-odds card: that card, and any card within this band above it, is free (a hand always has a card with no price). */
+export const SURE_PRICE_BAND = 0.04;
+export const SURE_PRICE_TAPER_FULL = 40;
+export const SURE_PRICE_TAPER_NONE = 10;
 export const SURE_PRICE = { stat: "stamina" as ExposureStat, sign: -1 };
-export function surePricePoints(pattern: EncounterPattern, chance: number): number {
-  if (pattern.tags.includes("medical")) return 0;
-  return Math.max(0, Math.min(SURE_PRICE_CAP, Math.round((chance - SURE_PRICE_FROM) * SURE_PRICE_PER_POINT)));
+export function surePricePoints(pattern: EncounterPattern, chance: number, floor?: number | null, stamina?: number): number {
+  if (pattern.tags.includes("medical") || floor === null) return 0;
+  const line = floor === undefined ? SURE_PRICE_FROM : Math.max(SURE_PRICE_FROM, floor + SURE_PRICE_BAND);
+  const raw = Math.max(0, Math.min(SURE_PRICE_CAP, (chance - line) * SURE_PRICE_PER_POINT));
+  // r237: a worn-down body is not charged on top (the price tapers to nothing between SURE_PRICE_TAPER_FULL and SURE_PRICE_TAPER_NONE stamina), so the price is a pressure on the way down, not a spiral at the bottom.
+  const taper = stamina === undefined ? 1 : Math.max(0, Math.min(1, (stamina - SURE_PRICE_TAPER_NONE) / (SURE_PRICE_TAPER_FULL - SURE_PRICE_TAPER_NONE)));
+  return Math.max(0, Math.round(raw * taper));
 }
-export function surePriceDeltas(pattern: EncounterPattern, chance: number): Partial<Record<ExposureStat, number>> {
-  const points = surePricePoints(pattern, chance);
+/** r237: the floor of a hand: the lowest success chance among the cards that can be pressed (medical cards never pay, so they do not set the floor). Null when the hand has nothing to compare (then nothing pays). */
+export function handSureFloor(patterns: readonly EncounterPattern[], context: EncounterResolutionContext): number | null {
+  const chances = patterns.filter((pattern) => canAffordEncounterPattern(pattern, context.stamina ?? 100) && !pattern.tags.includes("medical")).map((pattern) => resolvePatternChance(pattern, context));
+  return chances.length >= 2 ? Math.min(...chances) : null;
+}
+export function surePriceDeltas(pattern: EncounterPattern, chance: number, floor?: number | null, stamina?: number): Partial<Record<ExposureStat, number>> {
+  const points = surePricePoints(pattern, chance, floor, stamina);
   return points > 0 ? { [SURE_PRICE.stat]: SURE_PRICE.sign * points } : {};
 }
 
@@ -628,7 +643,7 @@ export function resolveEncounterPattern(
     { stamina: -pattern.staminaCost },
     exposureStatDeltas,
     stateOutcome.statDeltas,
-    outcome === "success" ? surePriceDeltas(pattern, chance) : {},
+    outcome === "success" ? surePriceDeltas(pattern, chance, context.sureFloor, context.stamina) : {},
   );
   const nextInjury = context.injury + (statDeltas.injury ?? 0);
   const nextInfection = context.infection + (statDeltas.infection ?? 0);
@@ -830,7 +845,7 @@ export type FatalLineDetail = { id: string; label: string; outcome: "failure" | 
  * The line under the hand: one entry per card that shows 「치명 N%」 (cards = those the hand can afford): the card's own cost for the outcome that went fatal plus the event's defeat effects, and 「기록이 끝납니다」 when the sum reaches the end of the record.
  * `head` says what is added, each `rows` entry is one card (cards with the same result share a row), `text` is head and rows in one sentence. Where the record ends the gauge that reached its maximum is the number that matters, so only it is shown.
  */
-export function fatalLoseLine(input: { cards: ReadonlyArray<{ id: string; label: string; preview: EncounterPatternPreview }>; from: SettlementFullStats; limits: SettlementLimits; afterEffects: ReadonlyArray<SettlementEffectLike>; applies?: (effect: SettlementEffectLike) => boolean; compact?: boolean }): { text: string; head: string; rows: string[]; details: FatalLineDetail[] } | null {
+export function fatalLoseLine(input: { cards: ReadonlyArray<{ id: string; label: string; preview: EncounterPatternPreview }>; from: SettlementFullStats; limits: SettlementLimits; afterEffects: ReadonlyArray<SettlementEffectLike>; applies?: (effect: SettlementEffectLike) => boolean; compact?: boolean }): { text: string; head: string; rows: string[]; allRows: string[]; details: FatalLineDetail[] } | null {
   const { from, limits } = input;
   const maxInjury = Number(limits.maxInjury ?? 100); const maxInfection = Number(limits.maxInfection ?? 100);
   const details: FatalLineDetail[] = [];
@@ -870,6 +885,8 @@ export function fatalLoseLine(input: { cards: ReadonlyArray<{ id: string; label:
   const effectParts = ([["부상", effects.injury], ["감염 위험", effects.contamination !== 0 ? effects.infection : 0], ["오염", effects.contamination]] as Array<[string, number]>).filter(([, value]) => Math.ceil(value) !== 0).map(([label, value]) => `${label} ${Math.ceil(value) > 0 ? "+" : ""}${Math.ceil(value)}`);
   const contaminated = Math.ceil(effects.contamination) !== 0;
   const head = `치명 판정이 나오면 이 조우를 잃습니다 · ${effectParts.length ? `카드 대가에 패배 효과(${effectParts.join(" · ")}${contaminated ? ", 오염은 감염 위험 몫만 아래에 적습니다" : ""})를 더하면` : "패배 효과는 없고 얻는 것도 없습니다. 카드 대가만 붙으면"}`;
-  const rows = input.compact && groups.size > 1 ? [`「${worst.label}」 ${worst.text} (가장 나쁜 카드만 적었습니다)`] : [...groups.entries()].map(([text, names]) => `${names.join("·")} ${text}`);
-  return { text: `${head} ${rows.join(" / ")}`, head, rows, details };
+  const allRows = [...groups.entries()].map(([text, names]) => `${names.join("·")} ${text}`);
+  const rows = input.compact && groups.size > 1 ? [`「${worst.label}」 ${worst.text} (가장 나쁜 카드만 적었습니다)`] : allRows;
+  // r237 (rubric 23): `allRows` is the per-card list; the screen writes only the worst card at every fight and opens this list behind 「다른 카드 보기」.
+  return { text: `${head} ${rows.join(" / ")}`, head, rows, allRows, details };
 }

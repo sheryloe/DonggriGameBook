@@ -22,7 +22,7 @@ import { markInteraction } from "../utils/telemetry";
 import { shouldApplyEffect } from "../engine/effectConditions";
 import type { EncounterPattern, PatternTag } from "../utils/encounterPatterns";
 import {
-  EXHAUSTION_NOTE, PRESSURE_OVERFLOW_RATIO, isExhausted, boundedRecoveryGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, partialChancePercent, chapterEncounterHint, encounterReadByRounds, ensureAffordableEncounterPatterns, orderOfferedPatterns, pickEncounterPatterns, previewEncounterPattern, repeatNote, repeatShortNote, bossSecondPhaseNote, BOSS_SECOND_MOVE, encounterBossProfile, inBossSecondPhase, resolveEncounterPattern, survivalLoadoutBonus, OBSERVED_CHANCE_BONUS, THREAT_MOVES, THREAT_MOVE_CHANCE_BONUS, SURE_PRICE_FROM, SURE_PRICE_PER_POINT, threatMoveAnswered, threatMoveCardNote, threatMoveExplain, threatMoveFor, type EncounterPatternPreview, type EncounterResolution, encounterSettlement, settlementAfterEffects, fatalLoseLine } from "../utils/encounterResolver";
+  EXHAUSTION_NOTE, PRESSURE_OVERFLOW_RATIO, isExhausted, boundedRecoveryGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, partialChancePercent, chapterEncounterHint, encounterReadByRounds, ensureAffordableEncounterPatterns, orderOfferedPatterns, pickEncounterPatterns, previewEncounterPattern, repeatNote, repeatShortNote, bossSecondPhaseNote, BOSS_SECOND_MOVE, encounterBossProfile, inBossSecondPhase, resolveEncounterPattern, survivalLoadoutBonus, OBSERVED_CHANCE_BONUS, THREAT_MOVES, THREAT_MOVE_CHANCE_BONUS, SURE_PRICE_BAND, SURE_PRICE_PER_POINT, handSureFloor, threatMoveAnswered, threatMoveCardNote, threatMoveExplain, threatMoveFor, type EncounterPatternPreview, type EncounterResolution, encounterSettlement, settlementAfterEffects, fatalLoseLine } from "../utils/encounterResolver";
 
 import "../styles/battle-polish.css";
 
@@ -368,7 +368,8 @@ const AUTO_RUN_FATAL_CHANCE = 0.05; // the card line already names a fatal roll 
 const AUTO_RUN_HARD_FATAL_CHANCE = 0.2;
 const AUTO_RUN_MAX_ROUNDS = 30;
 const AUTO_RUN_DELAY_MS = 1100;
-const AUTO_RUN_FAST_DELAY_MS = 60;
+// r237: the fast run (「건너뛰기」) waits for the next hand (rerollPatterns draws it 120 ms after a card) before it chooses; at 60 ms it chose from the hand that had just been played, so its price floor and its card came from the old hand.
+const AUTO_RUN_FAST_DELAY_MS = 200;
 const AUTO_RUN_LOG_LINES = 4;
 
 export const BattleScreen: React.FC = () => {
@@ -579,7 +580,7 @@ const BattleEncounter: React.FC = () => {
   const maxStamina = Math.max(stamina, Number(stats.maxStamina ?? 100));
   const recoveryGain = boundedRecoveryGain(stamina, maxStamina, recoveryUsed);
   const loadout = useMemo(() => survivalLoadoutBonus(inventory, (itemId) => contentLoader.getItem(itemId), equippedItems), [equippedItems, inventory]);
-  const resolutionContext = useMemo(() => ({
+  const baseResolutionContext = useMemo(() => ({
     chapterId: currentChapterId,
     enemyGroupId: battleState?.enemyGroupId ?? "",
     isBoss,
@@ -598,6 +599,8 @@ const BattleEncounter: React.FC = () => {
   const [keyRuleFull] = useState(() => { try { return localStorage.getItem("donggri-part1-key-rule-v1") !== "1"; } catch { return true; } });
   // r235 (rubric 33): on a phone the first key fight's two sentences took two lines (33px) and pushed card two of a 320x640 boss hand out of the window in 14 of 20 new-browser hands (T-ref). Under 400px the first time shows the one-line form and a ▾ that opens the full text (nothing removed; the second sentence is also in the button's name).
   const [keyRuleOpen, setKeyRuleOpen] = useState(false);
+  // r237 (rubric 23): the line under the hand names the worst card only; the per-card list opens behind 「다른 카드 보기」 and goes back to one row with every new hand.
+  const [fatalListOpenRoll, setFatalListOpenRoll] = useState<number | null>(null);
   useEffect(() => { if (keyFight) { try { localStorage.setItem("donggri-part1-key-rule-v1", "1"); } catch { /* shows in full again next time */ } } }, [keyFight]);
   const bossRule = isBoss ? bossRuleLabel(currentChapterId, battleState?.enemyGroupId ?? "") : null; /* r196 (row 31): an ordinary fight shows its enemy's own registry line (behavior + weak points) as the one-line rule. */ const kindEnemy = enemyInfo?.enemy as { behavior?: string; weak_points?: string[] } | undefined; const kindRule = !isBoss && !isHumanThreat && kindEnemy?.behavior ? `${kindEnemy.behavior}${kindEnemy.weak_points?.length ? ` · 약점 ${kindEnemy.weak_points.join("·")}` : ""}` : null;
   useEffect(() => {
@@ -631,6 +634,8 @@ const BattleEncounter: React.FC = () => {
     const draw = drawInputsRef.current;
     return orderOfferedPatterns(ensureAffordableEncounterPatterns(pickEncounterPatterns(currentChapterId, frameTone, isObserved, draw.loadout, contextKey, draw.injury, draw.infection, bossSecondPhase), draw.stamina), usedPatternsRef.current);
   }, [contextKey, currentChapterId, frameTone, isObserved, patternRoll, bossSecondPhase]);
+  // r237 (rubric 17): the certainty price is measured from the lowest-odds card of this hand (handSureFloor), so every hand has a card with no price; the same floor goes into the preview, the press, the auto run and the settlement.
+  const resolutionContext = useMemo(() => ({ ...baseResolutionContext, sureFloor: handSureFloor(offeredPatterns, baseResolutionContext) }), [baseResolutionContext, offeredPatterns]);
   const minPatternCost = Math.min(...offeredPatterns.map((pattern) => pattern.staminaCost), 999);
   const anyPatternLocked = offeredPatterns.some((pattern) => !canAffordEncounterPattern(pattern, stamina));
   const spendLabels = {
@@ -939,7 +944,8 @@ const BattleEncounter: React.FC = () => {
     const { fresh, pool, limit } = autoPools(open);
     if (recoveryGain > 0 && !isProcessing && (isExhausted(stamina) || (fresh.length === 0 && rated.some((entry) => !entry.affordable)))) {
       // r215 (F6): the breath is taken only when the hand after it has a card the run may press. Otherwise the run stops before it, so the player can use the breath themselves.
-      const afterContext = { ...resolutionContext, stamina: Math.min(maxStamina, stamina + recoveryGain), pressurePercent: Math.max(0, Math.min(100, ((threatPressure + recoveryPressureRise) / maxThreatPressure) * 100)) };
+      const afterBase = { ...baseResolutionContext, stamina: Math.min(maxStamina, stamina + recoveryGain), pressurePercent: Math.max(0, Math.min(100, ((threatPressure + recoveryPressureRise) / maxThreatPressure) * 100)) };
+      const afterContext = { ...afterBase, sureFloor: handSureFloor(offeredPatterns, afterBase) };
       const ratedAfter = rateHand(afterContext, false);
       if (autoPools(ratedAfter.filter((entry) => entry.affordable)).pool.length > 0) return { breath: true };
       if (pool.length === 0) return { stop: `숨 고르기를 써도 남은 것은 ${leftOutSentence(ratedAfter)}뿐이라 자동으로 고르지 않습니다` };
@@ -1067,7 +1073,7 @@ const BattleEncounter: React.FC = () => {
     const gauges = stats;
     const from = { injury: Number(gauges.injury ?? 0), infection: Number(gauges.infection ?? 0), noise: Number(gauges.noise ?? 0), stamina: Number(gauges.stamina ?? 0), contamination: Number(gauges.contamination ?? 0) };
     const limits = { maxInjury: Number(gauges.maxInjury ?? 100), maxInfection: Number(gauges.maxInfection ?? 100), maxNoise: Number(gauges.maxNoise ?? 200), maxStamina: Number(gauges.maxStamina ?? 100) };
-    return fatalLoseLine({ cards, from, limits, afterEffects: settlementAfterEffects(false, lostEvent, battleState?.pendingChoiceEffects), applies: (effect) => shouldApplyEffect(effect as never, useGameStore.getState()), compact: battleNote });
+    return fatalLoseLine({ cards, from, limits, afterEffects: settlementAfterEffects(false, lostEvent, battleState?.pendingChoiceEffects), applies: (effect) => shouldApplyEffect(effect as never, useGameStore.getState()), compact: true });
   })();
   const fatalLoseLineText = fatalLose?.text ?? null;
 
@@ -1198,7 +1204,7 @@ const BattleEncounter: React.FC = () => {
           <div className="encounter-buttons-head">
             {/* r168: the first-two-fights note (r165) was a 100px box between this row and the cards and pushed the cards off a 375x812 first screen; it now sits in the free space of this row. */}
             {/* r225 (rubric 16/17/20): the threat's move for the card about to be pressed (and the one after it) sits under the label, in the row the buttons already make 44px tall, so the first screen keeps its cards. The cards that answer the move carry a bordered 「맞는 대응」 tag beside the chance (r227: it was a second ▲, the same glyph as the weapon/barrier kind mark) and a gold edge; an ordinary fight's first card closes the distance only up to the cap (title and the first-fight note). */}
-            <p className="panel-label" data-part1-threat-move={!settlement && threatPressure > 0 ? threatMoveFor(resolutionContext) : undefined} title={!settlement && threatPressure > 0 ? `${threatMoveExplain(resolutionContext)}${` 성공률이 ${Math.round(SURE_PRICE_FROM * 100)}%를 넘는 카드는 성공해도 기력이 더 듭니다(${Math.round(100 / SURE_PRICE_PER_POINT)}%p마다 1).`}` : undefined}>대응{!settlement && threatPressure > 0 ? <small className="encounter-threat-move" data-part1-threat-move-line="true">{`${THREAT_MOVES[threatMoveFor(resolutionContext)].label} → ${THREAT_MOVES[threatMoveFor(resolutionContext, 1)].label}`}</small> : null}</p>
+            <p className="panel-label" data-part1-threat-move={!settlement && threatPressure > 0 ? threatMoveFor(resolutionContext) : undefined} title={!settlement && threatPressure > 0 ? `${threatMoveExplain(resolutionContext)}${` 손패에서 성공률이 가장 낮은 카드보다 ${Math.round(SURE_PRICE_BAND * 100)}%p 넘게 높은 카드는 성공해도 기력이 더 듭니다(그 위로 약 ${Math.round(100 / SURE_PRICE_PER_POINT)}%p마다 1, 가장 낮은 카드는 값이 없습니다).`}` : undefined}>대응{!settlement && threatPressure > 0 ? <small className="encounter-threat-move" data-part1-threat-move-line="true">{`${THREAT_MOVES[threatMoveFor(resolutionContext)].label} → ${THREAT_MOVES[threatMoveFor(resolutionContext, 1)].label}`}</small> : null}</p>
             {/* UI polish: one toggle folds every card; the label says what it will do, aria-expanded says the state. */}
             <span className="encounter-head-actions">
               <button type="button" className="encounter-detail-toggle encounter-auto-toggle" data-part1-auto-run={autoRun ? "on" : "off"} aria-pressed={autoRun} disabled={!autoRun && Boolean(autoStartBlockedBy())} title={autoRun ? "자동 진행을 멈추고 직접 고릅니다" : (autoStartBlockedBy() ?? "라운드마다 지금 손패에서 성공률이 가장 높은 카드를 대신 고릅니다(같으면 실패했을 때 잃는 게 작은 쪽). 기력 0이면 먼저 「숨 고르기」를 한 번 씁니다(접근 압박이 늘 수 있습니다). 그 뒤에도 고를 카드가 없으면 숨 고르기 전에 멈춥니다. 다른 카드가 없으면 이미 읽은 관찰 카드를 다시 고릅니다. 실패 시 치명 5% 이상인 카드는 뒤로 미루고, 그런 카드뿐이면 그중 성공률이 가장 높은 카드를 고릅니다(보스 카드는 대개 여기에 듭니다). 치명 20% 이상인 카드나 물자를 쓰는 카드만 남으면 멈추고 직접 고르게 합니다. 30라운드에서도 멈춥니다.")} onClick={toggleAutoRun}>{autoRun ? "자동 진행 멈추기" : "이 교전 자동 진행"}</button>
@@ -1212,7 +1218,7 @@ const BattleEncounter: React.FC = () => {
               <button type="button" className="encounter-head-note-toggle" aria-expanded={battleNoteOpen} onClick={() => setBattleNoteOpen((value) => !value)}>
                 <span>첫 교전 안내 · 「맞는 대응」 카드 +{Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p</span><span aria-hidden="true">{battleNoteOpen ? "접기 ▴" : "펼치기 ▾"}</span>
               </button>
-              {battleNoteOpen ? <p className="encounter-head-note">「성공하면 이탈」은 성공하면 교전이 바로 끝나고, 「성공하면 이탈 가능」은 거리에 따라 끝납니다. 「대응」 밑 글자는 위협의 움직임(돌진 → 수색 → 유인)이고, 성공률 옆 「맞는 대응」 카드가 그 움직임에 맞아 성공률 +{Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p입니다. 성공률이 {Math.round(SURE_PRICE_FROM * 100)}%를 넘는 확실한 카드는 성공해도 기력이 더 들어서(「성공해도 기력 −N」), 늘 가장 높은 카드가 정답은 아닙니다.</p> : null}
+              {battleNoteOpen ? <p className="encounter-head-note">「성공하면 이탈」은 성공하면 교전이 바로 끝나고, 「성공하면 이탈 가능」은 거리에 따라 끝납니다. 「대응」 밑 글자는 위협의 움직임(돌진 → 수색 → 유인)이고, 성공률 옆 「맞는 대응」 카드가 그 움직임에 맞아 성공률 +{Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p입니다. 손패에서 가장 성공률이 낮은 카드는 값이 없고, 그보다 확실한 카드는 성공해도 기력이 더 들어서(「성공해도 기력 −N」) 늘 가장 높은 카드가 정답은 아닙니다.</p> : null}
             </div>
           ) : null}
           {isBoss && !settlement && threatPressure > 0 && (!bossCardSeen || roundsPlayedRef.current === 0) ? <p className="encounter-head-note" data-part1-auto-why="true">보스전은 첫 라운드를 직접 고릅니다.</p> : null}
@@ -1297,7 +1303,16 @@ const BattleEncounter: React.FC = () => {
             })}
             {recoveryUrgent ? null : recoveryCard}
           </div>
-          {fatalLose ? <p className="encounter-fatal-lose" id="encounter-fatal-lose" data-part1-fatal-lose="true" data-part1-fatal-detail={JSON.stringify(fatalLose.details)}><span className="encounter-fatal-lose-head">{fatalLose.head}</span>{fatalLose.rows.map((row) => <React.Fragment key={row}>{" "}<span className="encounter-fatal-lose-row">{row}</span></React.Fragment>)}</p> : null}
+          {fatalLose ? (
+            <div className="encounter-fatal-wrap" data-part1-fatal-wrap="true">
+              <p className="encounter-fatal-lose" id="encounter-fatal-lose" data-part1-fatal-lose="true" data-part1-fatal-list={fatalListOpenRoll === patternRoll ? "all" : "worst"} data-part1-fatal-detail={JSON.stringify(fatalLose.details)}><span className="encounter-fatal-lose-head">{fatalLose.head}</span>{(fatalListOpenRoll === patternRoll ? fatalLose.allRows : fatalLose.rows).map((row) => <React.Fragment key={row}>{" "}<span className="encounter-fatal-lose-row">{row}</span></React.Fragment>)}</p>
+              {fatalLose.allRows.length > 1 ? (
+                <button type="button" className="encounter-fatal-more" aria-expanded={fatalListOpenRoll === patternRoll} aria-controls="encounter-fatal-lose" onClick={() => setFatalListOpenRoll((current) => (current === patternRoll ? null : patternRoll))}>
+                  {fatalListOpenRoll === patternRoll ? "카드별 줄 접기 ▴" : "다른 카드 보기 ▾"}
+                </button>
+              ) : null}
+            </div>
+          ) : null}
 
           <div className="battle-log encounter-log">
             <p className="panel-label">최근 흔적</p>
