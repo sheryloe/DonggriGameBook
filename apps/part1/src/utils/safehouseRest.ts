@@ -4,6 +4,7 @@ import { isMedicalSupply } from "./itemSemantics";
 export const SAFEHOUSE_REST_BUDGET_MAX = 2;
 /** r221 (rubric 20): the stamina a run gets back when it enters chapter 2-5 (a night between chapters). Before r221 runs reached chapter 4 and 5 at stamina 0. */
 export const CHAPTER_ENTRY_STAMINA_GAIN = 35;
+export const LOW_STAMINA_WARNING = 30;
 export type SafehouseRestAvailability = { allowed: boolean; reason: string; remaining: number };
 
 export function ensureChapterSafehouseRestBudget(value: unknown, chapterId: string): Record<string, number> {
@@ -36,9 +37,11 @@ export function getSafehouseRestAvailability(kind: RestKind, state: Pick<GameSta
 export function recoveryWarningText(stats: Record<string, unknown>, means: string[]): string | null {
   const injury = Math.round(Number(stats.injury ?? 0));
   const stamina = Number(stats.stamina ?? 100);
-  const parts = [injury >= 80 ? `부상 ${injury}%` : null, stamina <= 0 ? "기력 0" : null].filter((part): part is string => part !== null);
+  // r238 (USER-20261204-P1-R238-STAMINA-BALANCE): the line also comes up while stamina is low (under LOW_STAMINA_WARNING, the number the battle's 「숨 고르기」 card turns urgent at), so 「쉬면 회복」 is on the map before the next fight, not only at 0.
+  const parts = [injury >= 80 ? `부상 ${injury}%` : null, stamina < LOW_STAMINA_WARNING ? `기력 ${Math.max(0, Math.round(stamina))}` : null].filter((part): part is string => part !== null);
   if (parts.length === 0) return null;
   return means.length > 0
     ? `${parts.join(" · ")} — 다음 교전 전에 회복: ${means.join(" · ")}`
-    : `${parts.join(" · ")} — 지금 쓸 수 있는 회복 수단이 없습니다. 다음 교전이 위험합니다.`;
+    : injury < 80 ? `${parts.join(" · ")} — 쉴 곳이 없어도 교전 중 「숨 고르기」로 기력을 조금 되찾을 수 있습니다.`
+      : `${parts.join(" · ")} — 지금 쓸 수 있는 회복 수단이 없습니다. 다음 교전이 위험합니다.`;
 }

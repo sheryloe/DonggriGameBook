@@ -263,6 +263,8 @@
 /* r183 (rescore r181 row 39): the settlement card's 「획득」 line — what a victory grants (named items; loot-table draws are counted, their content is rolled afterwards). */
 .encounter-screen .encounter-settlement .encounter-settlement-gain { margin: 0; font-size: 0.84rem; line-height: 1.4; color: var(--text-main); word-break: keep-all; }
 .encounter-screen .encounter-settlement .encounter-settlement-gain b { margin-right: 6px; color: var(--gold-color); font-weight: 700; }
+/* r238: an escape gives a breath back; one line under the 획득 line (the 기력 row below already carries the number). */
+.encounter-screen .encounter-settlement .encounter-settlement-breather { margin: 0; font-size: max(0.75rem, 12px); line-height: 1.35; color: var(--text-muted); word-break: keep-all; }
 /* r183: the card grew by the 「획득」 line (166 -> 191-210px) and on a phone it is taller than the 149px stage it sits at the bottom of, so it covered the place line above. While it shows, the stage is as tall as the card. */
 @media (max-width: 560px) {
   .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement) { min-height: 236px !important; }
@@ -346,6 +348,9 @@
   .part1-app .encounter-screen .encounter-boss-card strong { font-size: 1.1rem; line-height: 1.2; }
   .part1-app .encounter-screen[data-encounter-kind="boss"] .encounter-header .encounter-ambush-line,
   .part1-app .encounter-screen[data-encounter-kind="boss"] .encounter-header .encounter-hint { -webkit-line-clamp: 1; }
+  /* r238 (rubric 33, USER-20261204-P1-R238-STAMINA-BALANCE): the first ordinary fight of a chapter at 320x640 (header 144px: eyebrow, name, ambush line, two-line place line, two-line kind rule) put card two's bottom at 651px in the r237 and r238 runs (11px under the edge).
+     The place line is one line with an ellipsis like the boss's (its whole text is the tooltip); the ambush line and the kind rule (weakness, what answers it) keep their lines. Header 144 -> 127px in all 25 ordinary fights (DEV probe, card-two bottom 17px higher). */
+  .part1-app .encounter-screen .encounter-header .encounter-hint { -webkit-line-clamp: 1; }
 }
 
 /* r207 (closeout A4): on a phone the pressure bar rides the bottom 56px of the threat picture (index.css, gamer review 68). When the picture fails there is nothing to ride:

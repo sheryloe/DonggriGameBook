@@ -464,6 +464,17 @@ export function ensureAffordableEncounterPatterns(patterns: EncounterPattern[], 
   return [...withoutFallback.slice(0, 3), fallback];
 }
 
+/**
+ * r238 (USER-20261204-P1-R238-STAMINA-BALANCE, rubric 20): getting away from a fight gives a breath back. The stamina returned is WIN_BREATHER_FRACTION of what is missing (rounded, nothing at full stamina), so a worn-down body gets more back than a fresh one
+ * and the first fights of a chapter keep their price. BattleScreen.finishEncounter writes it into the stats before the settlement is read, so the settlement's 기력 row, the HUD and the event effects that follow all start from the same number. A lost fight gives nothing.
+ */
+export const WIN_BREATHER_FRACTION = 0.16;
+export function winBreatherGain(stamina: number, maxStamina: number): number {
+  const current = Number.isFinite(Number(stamina)) ? Math.max(0, Number(stamina)) : 0;
+  const maximum = Number.isFinite(Number(maxStamina)) ? Math.max(current, Number(maxStamina)) : current;
+  return Math.max(0, Math.round((maximum - current) * WIN_BREATHER_FRACTION));
+}
+
 export function boundedRecoveryGain(stamina: number, maxStamina: number, alreadyUsed: boolean): number {
   if (alreadyUsed) return 0;
   const current = Math.max(0, Number(stamina) || 0);

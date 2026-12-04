@@ -22,7 +22,7 @@ import { markInteraction } from "../utils/telemetry";
 import { shouldApplyEffect } from "../engine/effectConditions";
 import type { EncounterPattern, PatternTag } from "../utils/encounterPatterns";
 import {
-  EXHAUSTION_NOTE, PRESSURE_OVERFLOW_RATIO, isExhausted, boundedRecoveryGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, partialChancePercent, chapterEncounterHint, encounterReadByRounds, ensureAffordableEncounterPatterns, orderOfferedPatterns, pickEncounterPatterns, previewEncounterPattern, repeatNote, repeatShortNote, bossSecondPhaseNote, BOSS_SECOND_MOVE, encounterBossProfile, inBossSecondPhase, resolveEncounterPattern, survivalLoadoutBonus, OBSERVED_CHANCE_BONUS, THREAT_MOVES, THREAT_MOVE_CHANCE_BONUS, SURE_PRICE_BAND, SURE_PRICE_PER_POINT, handSureFloor, threatMoveAnswered, threatMoveCardNote, threatMoveExplain, threatMoveFor, type EncounterPatternPreview, type EncounterResolution, encounterSettlement, settlementAfterEffects, fatalLoseLine } from "../utils/encounterResolver";
+  EXHAUSTION_NOTE, PRESSURE_OVERFLOW_RATIO, isExhausted, boundedRecoveryGain, winBreatherGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, partialChancePercent, chapterEncounterHint, encounterReadByRounds, ensureAffordableEncounterPatterns, orderOfferedPatterns, pickEncounterPatterns, previewEncounterPattern, repeatNote, repeatShortNote, bossSecondPhaseNote, BOSS_SECOND_MOVE, encounterBossProfile, inBossSecondPhase, resolveEncounterPattern, survivalLoadoutBonus, OBSERVED_CHANCE_BONUS, THREAT_MOVES, THREAT_MOVE_CHANCE_BONUS, SURE_PRICE_BAND, SURE_PRICE_PER_POINT, handSureFloor, threatMoveAnswered, threatMoveCardNote, threatMoveExplain, threatMoveFor, type EncounterPatternPreview, type EncounterResolution, encounterSettlement, settlementAfterEffects, fatalLoseLine } from "../utils/encounterResolver";
 
 import "../styles/battle-polish.css";
 
@@ -421,10 +421,11 @@ const BattleEncounter: React.FC = () => {
   // D6: pressure history + stat deltas since the encounter began, shown on the settlement panel.
   const historyRef = useRef<number[]>([]);
   const startStatsRef = useRef<{ injury: number; infection: number; noise: number; stamina: number } | null>(resumed?.start ?? null);
-  const [settlement, setSettlement] = useState<{ success: boolean; cause: string | null; afterLabel: string; afterRows: Array<{ label: string; value: number }>; history: number[]; rows: Array<{ label: string; value: number }>; tally: { success: number; partial: number; failure: number }; gain: string; autoTip?: boolean } | null>(null);
+  const [settlement, setSettlement] = useState<{ success: boolean; cause: string | null; afterLabel: string; afterRows: Array<{ label: string; value: number }>; history: number[]; rows: Array<{ label: string; value: number }>; tally: { success: number; partial: number; failure: number }; gain: string; breather?: number; autoTip?: boolean } | null>(null);
   // Gamer review 39: the settlement said what the encounter cost but not how it went — count each response's result.
   const tallyRef = useRef({ success: resumed?.tally.success ?? 0, partial: resumed?.tally.partial ?? 0, failure: resumed?.tally.failure ?? 0 });
   const settlementShownRef = useRef(false);
+  const breatherGivenRef = useRef(false);
   const [popups, setPopups] = useState<SignalPopup[]>([]);
   const popupSequenceRef = useRef(0);
   const logEndRef = useRef<HTMLDivElement>(null);
@@ -727,6 +728,14 @@ const BattleEncounter: React.FC = () => {
     // r224: a lost fight is recorded in the fight's progress at once, so a reload during the settlement settles it as lost (eventRunner.resumeInterruptedFight) instead of reopening a fight whose fatal roll already landed.
     if (!success) { const current = useGameStore.getState().battleState?.progress; if (current) useGameStore.getState().setBattleProgress({ ...current, lost: true }); }
     // D6: settle the encounter on screen (pressure curve + what it cost) before the runner moves on.
+    // r238 (rubric 20): an escape gives a breath back (winBreatherGain) before the settlement reads the numbers, so the 기력 row, the HUD and the event effects after it start from the same stamina. Once per fight.
+    let breather = 0;
+    if (success && !breatherGivenRef.current) {
+      const before = useGameStore.getState().stats;
+      breather = winBreatherGain(Number(before.stamina ?? 0), Number(before.maxStamina ?? 100));
+      breatherGivenRef.current = true;
+      if (breather > 0) { updateStat("stamina", breather); addBattleLog(`[숨 돌림] 빠져나온 뒤 숨을 돌려 기력 ${breather} 회복했다.`); }
+    }
     const now = useGameStore.getState().stats;
     const start = startStatsRef.current ?? { injury: injuryPercent, infection: infectionPercent, noise, stamina };
     // r229 (rubric 22/23): eventRunner.finishBattle adds the event's own effects after this screen (defeat_effects: CH05 boss injury +23, contamination +15; after an escape the pending choice's, victory and on-complete effects: noise +3, injury +2).
@@ -745,7 +754,7 @@ const BattleEncounter: React.FC = () => {
     // r219 (rubric 18): after the first fight a player has played by hand, one line offers 「이 교전 자동 진행」; it is remembered in the term-notes list that already lives in this browser's storage, so it never shows twice.
     const autoTip = autoRoundsRef.current === 0 && !hasSeenAutoRunTip();
     if (autoRoundsRef.current > 0 || autoTip) markAutoRunTipSeen();
-    setSettlement({ autoTip, success, cause, afterLabel, afterRows, history: [...historyRef.current, success ? 0 : lastPressure], rows, tally: { ...tallyRef.current }, gain: encounterGainLine(success, currentChapterId, battleState?.sourceEventId ?? currentEventId ?? undefined, battleState?.primaryEnemyId, useGameStore.getState().inventory) });
+    setSettlement({ breather, autoTip, success, cause, afterLabel, afterRows, history: [...historyRef.current, success ? 0 : lastPressure], rows, tally: { ...tallyRef.current }, gain: encounterGainLine(success, currentChapterId, battleState?.sourceEventId ?? currentEventId ?? undefined, battleState?.primaryEnemyId, useGameStore.getState().inventory) });
     settlementShownRef.current = true;
     // r214 (N2): the settlement is the end of the run; its 「자동 진행 중」 panel and 「건너뛰기」 button come down with it.
     if (autoRunRef.current) stopAutoRun(null);
@@ -1094,7 +1103,7 @@ const BattleEncounter: React.FC = () => {
           {ambushLine ? <p className="encounter-ambush-line" data-part1-ambush-intro="true" title={isBoss ? ambushLine : undefined}>{ambushLine}</p> : null}
           {/* The chapter hint was one fixed sentence for every fight in a chapter (「폐방송동의 스피커가…」 in the street
               outside too); name where this fight is happening instead, and keep the chapter line as the fallback. */}
-          <p className="encounter-hint" title={isBoss ? (encounterPlaceLine ?? chapterEncounterHint(currentChapterId)) : undefined}>{encounterPlaceLine ?? chapterEncounterHint(currentChapterId)}</p>{kindRule ? <p className="encounter-kind-rule" data-part1-kind-rule="true">{kindRule}</p> : null}
+          <p className="encounter-hint" title={encounterPlaceLine ?? chapterEncounterHint(currentChapterId)}>{encounterPlaceLine ?? chapterEncounterHint(currentChapterId)}</p>{kindRule ? <p className="encounter-kind-rule" data-part1-kind-rule="true">{kindRule}</p> : null}
           {isBoss && bossRule && bossCardSeen ? <p className="encounter-boss-rule" data-part1-boss-rule="true" data-boss-observed={isObserved ? "true" : "false"}>{bossRule}{isObserved ? "" : " · 먼저 살피면 약점을 찌르는 대응이 열립니다"}{bossSecondPhase && encounterBossProfile({ chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss }) ? ` · 후반: 약점 대응은 덜 먹히고 ${BOSS_SECOND_MOVE[encounterBossProfile({ chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss })!].label}이 먹힙니다` : ""}</p> : null}
           {keyFight ? (keyRuleFull ? (
             <p className="encounter-key-rule" data-part1-key-rule="true" data-key-rule-open={keyRuleOpen ? "true" : "false"}>
@@ -1130,6 +1139,7 @@ const BattleEncounter: React.FC = () => {
                 <p className="encounter-settlement-tally" data-part1-settlement-tally="true">{settlement.tally.success + settlement.tally.partial + settlement.tally.failure}턴 · 성공 {settlement.tally.success} · 부분 {settlement.tally.partial} · 실패 {settlement.tally.failure}</p>
               ) : null}
               <p className="encounter-settlement-gain" data-part1-settlement-gain="true"><b>획득</b> {settlement.gain}</p>
+              {settlement.breather ? <p className="encounter-settlement-breather" data-part1-settlement-breather={settlement.breather}>숨을 돌려 기력 +{settlement.breather} (아래 기력 숫자에 들어 있습니다)</p> : null}
               <p className="bp-settlement-caption" aria-hidden="true"><span>접근 압박</span><span>{Math.round(settlement.history[0] ?? 100)}% → {Math.round(settlement.history[settlement.history.length - 1] ?? 0)}%</span></p>
               <svg viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true">
                 <polyline fill="none" strokeWidth="2" points={settlement.history.map((value, index) => `${settlement.history.length > 1 ? (index / (settlement.history.length - 1)) * 120 : 0},${32 - (value / 100) * 30}`).join(" ")} />
