@@ -60,6 +60,8 @@ const PLAYER_CALLSIGN = "서지훈";
 const TYPING_BUDGET_MS = 3500;
 /** r237: a page scrolled further than this when the scene's recording ends stays open (nothing is folded under a reader). */
 const FOLD_KEEP_SCROLL_PX = 4;
+// r239: a fold that comes this long after the text was done is a late one (the scene waited for its recording); with the voice off the wait is a few milliseconds and the fold belongs to the end of the text.
+const FOLD_LATE_MS = 1500;
 const TYPING_PARAGRAPH_GAP_MS = 0;
 const TYPING_MS_PER_LETTER_SCENE = 15;
 const TYPING_MS_PER_LETTER_BODY = 12;
@@ -994,12 +996,28 @@ const EventScreenBody: React.FC = () => {
     window.addEventListener("keydown", markKey);
     return () => { window.removeEventListener("wheel", mark); window.removeEventListener("touchmove", mark); window.removeEventListener("keydown", markKey); };
   }, [event?.event_id]);
-  const foldDecisionRef = React.useRef<{ eventId: string; keep: boolean } | null>(null);
+  const foldDecisionRef = React.useRef<{ eventId: string; keep: boolean; quiet?: boolean } | null>(null);
   const [, bumpFoldDecision] = React.useReducer((count: number) => count + 1, 0);
+  // r239 (rubric 26): a fold that comes after the recording (13-23 s after the text) moved a first card that was already on screen by 10-34px, under a finger that may be on its way to it (r238 review: 519 -> 485, 462 -> 452).
+  // When the scene had to wait for its recording and the first card can already be pressed at that moment (its top is inside the window with 44px or more of the card showing), the body stays open; a card that is still below the window folds as before.
+  // (A first build asked for the whole card inside the window: at 320x640 a card with its top at 500 still folded and moved 34px, and a finger aimed at its lower edge would have met the second card.)
+  // Such a scene also gets no 「본문 접기」 row (`quiet`): the row is 44px plus its margins above the cards, and putting it in moved the same card 64px the other way (DEV wheel probe: 519 -> 583, 495 -> 559, 462 -> 526).
+  // Only a real wait counts (FOLD_LATE_MS): with the voice off the same render order passes through the waiting state for a moment, and a DEV run without voice kept 5 scenes open that r238 folded (first chapter first card 7/12 -> 3/12).
+  // The first chapter's 「선택지 열기」 button is left out: it is one button with no other choice under it, and its scenes fold as in r238.
+  const voiceWaitRef = React.useRef<{ eventId: string; at: number } | null>(null);
+  if (bodyFoldable && revealDone && !foldReady && event?.event_id && voiceWaitRef.current?.eventId !== event.event_id) voiceWaitRef.current = { eventId: event.event_id, at: Date.now() };
   if (bodyFoldable && foldReady && event?.event_id && foldDecisionRef.current?.eventId !== event.event_id) {
-    foldDecisionRef.current = { eventId: event.event_id, keep: typeof window !== "undefined" && window.scrollY > FOLD_KEEP_SCROLL_PX && userScrolledForRef.current === event.event_id };
+    const scrolledReader = typeof window !== "undefined" && window.scrollY > FOLD_KEEP_SCROLL_PX && userScrolledForRef.current === event.event_id;
+    let cardOnScreen = false;
+    const waitedMs = voiceWaitRef.current?.eventId === event.event_id ? Date.now() - voiceWaitRef.current.at : 0;
+    if (!scrolledReader && waitedMs >= FOLD_LATE_MS && typeof window !== "undefined" && typeof document !== "undefined" && !document.querySelector(".event-screen .ch01-decision-launcher")) {
+      const cardRect = choiceListRef.current?.querySelector<HTMLElement>(".novel-choice-card")?.getBoundingClientRect();
+      cardOnScreen = Boolean(cardRect && cardRect.height > 2 && cardRect.top >= 0 && cardRect.top <= window.innerHeight - 44);
+    }
+    foldDecisionRef.current = { eventId: event.event_id, keep: scrolledReader || cardOnScreen, quiet: cardOnScreen };
   }
   const foldKept = Boolean(event?.event_id) && foldDecisionRef.current?.eventId === event?.event_id && foldDecisionRef.current?.keep === true;
+  const foldKeptQuiet = foldKept && foldDecisionRef.current?.quiet === true;
   const foldBody = bodyFoldable && foldReady && !foldKept && bodyOpenFor !== event?.event_id;
   const foldVoiceWaiting = bodyFoldable && revealDone && !foldReady && bodyOpenFor !== event?.event_id;
   // The page was scrolled by the app itself (not by the reader) and the body folds: the scene goes back to its top, where the first paragraph, the 「본문 전체 보기」 row and the cards stand together.
@@ -1372,7 +1390,7 @@ const EventScreenBody: React.FC = () => {
                 </>
               )}
           </div> : null}
-          {foldReady && bodyFoldable ? (
+          {foldReady && bodyFoldable && !foldKeptQuiet ? (
             <button
               type="button"
               className="event-body-toggle"

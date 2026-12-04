@@ -189,7 +189,11 @@ export function threatMoveCardNote(pattern: EncounterPattern, context: { chapter
  */
 export const SURE_PRICE_FROM = 0.4;
 export const SURE_PRICE_PER_POINT = 30;
-export const SURE_PRICE_CAP = 7;
+export const SURE_PRICE_CAP = 8;
+/** r239 (rubric 17): the price ran into its cap 22 points above the hand's line, so an 83% card and a 67% card of one hand both cost 7 and the 67% card was simply worse. Up to SURE_PRICE_KNEE the price climbs as before (SURE_PRICE_PER_POINT),
+ *  above it at SURE_PRICE_SLOW_PER_POINT, and the cap is one higher: 20 points above the line cost 6, 30 cost 7, 40 and more cost 8 (r238: 6, 7, 7). Random hands (3,000, seed 30): priced cards standing at the cap 27.5% -> 7.8%, mean price per card 2.57 -> 2.57. */
+export const SURE_PRICE_KNEE = 6;
+export const SURE_PRICE_SLOW_PER_POINT = 10;
 /** r237: inside a hand the price is measured from its lowest-odds card: that card, and any card within this band above it, is free (a hand always has a card with no price). */
 export const SURE_PRICE_BAND = 0.04;
 export const SURE_PRICE_TAPER_FULL = 40;
@@ -198,7 +202,9 @@ export const SURE_PRICE = { stat: "stamina" as ExposureStat, sign: -1 };
 export function surePricePoints(pattern: EncounterPattern, chance: number, floor?: number | null, stamina?: number): number {
   if (pattern.tags.includes("medical") || floor === null) return 0;
   const line = floor === undefined ? SURE_PRICE_FROM : Math.max(SURE_PRICE_FROM, floor + SURE_PRICE_BAND);
-  const raw = Math.max(0, Math.min(SURE_PRICE_CAP, (chance - line) * SURE_PRICE_PER_POINT));
+  const over = Math.max(0, chance - line);
+  const steep = over * SURE_PRICE_PER_POINT;
+  const raw = Math.min(SURE_PRICE_CAP, steep <= SURE_PRICE_KNEE ? steep : SURE_PRICE_KNEE + (over - SURE_PRICE_KNEE / SURE_PRICE_PER_POINT) * SURE_PRICE_SLOW_PER_POINT);
   // r237: a worn-down body is not charged on top (the price tapers to nothing between SURE_PRICE_TAPER_FULL and SURE_PRICE_TAPER_NONE stamina), so the price is a pressure on the way down, not a spiral at the bottom.
   const taper = stamina === undefined ? 1 : Math.max(0, Math.min(1, (stamina - SURE_PRICE_TAPER_NONE) / (SURE_PRICE_TAPER_FULL - SURE_PRICE_TAPER_NONE)));
   return Math.max(0, Math.round(raw * taper));
@@ -468,7 +474,8 @@ export function ensureAffordableEncounterPatterns(patterns: EncounterPattern[], 
  * r238 (USER-20261204-P1-R238-STAMINA-BALANCE, rubric 20): getting away from a fight gives a breath back. The stamina returned is WIN_BREATHER_FRACTION of what is missing (rounded, nothing at full stamina), so a worn-down body gets more back than a fresh one
  * and the first fights of a chapter keep their price. BattleScreen.finishEncounter writes it into the stats before the settlement is read, so the settlement's 기력 row, the HUD and the event effects that follow all start from the same number. A lost fight gives nothing.
  */
-export const WIN_BREATHER_FRACTION = 0.16;
+// r239 (rubric 18/20): with the boss start lowered a run presses about 2.4 cards fewer and spends less stamina, so the share given back goes from 0.16 to 0.13 and the pressure stays where r238 left it (simulator, 18-fight route, driver rests: safe strategy chapter-5 entry 70.5 -> 71.5, chapter-entry p5 61 -> 61, runs touching stamina <= 5: 3.3% -> 1.1%).
+export const WIN_BREATHER_FRACTION = 0.13;
 export function winBreatherGain(stamina: number, maxStamina: number): number {
   const current = Number.isFinite(Number(stamina)) ? Math.max(0, Number(stamina)) : 0;
   const maximum = Number.isFinite(Number(maxStamina)) ? Math.max(current, Number(maxStamina)) : current;
@@ -717,7 +724,9 @@ export function previewEncounterPattern(pattern: EncounterPattern, context: Enco
 // r225 (USER-20261202-P1-R225-BATTLE-CHOICE, rubric 16/17/18/20): the ordinary start stays {22,26,30}; the first card of an ordinary fight can no longer close it (FIRST_CARD_RELIEF_CAP), the threat's move gives each round its own best card (THREAT_MOVE_CHANCE_BONUS), and the boss start goes up to {108,112,128} because the move's odds shorten boss fights (a first build with {100,104,120} measured a boss mean of 3.83 presses over 12 real fights): simulator FIRST hand run, ordinary one-press 33.8% -> 0%, ordinary mean 2.02 -> 2.33 presses, boss mean 4.03 -> 4.31, total 40.2 -> 44.8, fatal 2.79% -> 2.50% per fight (F:/temp/r225/sim_final2.txt).
 // r223 (USER-20261128-P1-R223-AUTO-BOSS-READING, rubric 18): hand runs took 37-47 presses. Ordinary start {24,28,38} -> {22,26,30}, boss start {100,104,120} -> {92,96,104}, base odds +8 -> +10 points, a failed card adds 7 instead of 10 pressure: simulator hand run (FIRST) 44.7 -> 40.3 presses, ordinary one-press 26% -> 34%, boss mean 4.47 -> 4.03, last boss 5.14 -> 4.54 (F:/temp/r223/sim_w1.txt).
 export const ORDINARY_PRESSURE = { base: 22, min: 26, max: 30 } as const;
-export const BOSS_PRESSURE = { base: 96, min: 100, max: 112 } as const;
+// r239 (USER-20261204-P1-R239-RELEASE-STEP1, rubric 18): hand runs of the first choice took 41 and 43 presses (r238). The boss start goes down to {76,80,92} (r236 {96,100,112}); simulator (sim_battle_r239.ts, 20 seeds x 100 runs, the 15 fights a first-choice run meets, a lost key fight is tried again):
+// FIRST mean 35.8 -> 33.4 presses, p90 41 -> 38, share of runs over 40 presses 11.6% -> 3.1%, boss mean 3.9 -> 3.3 presses a fight. A failed card's pressure rise (7 -> 3) changed nothing (11.6 -> 10.6%) and is left alone.
+export const BOSS_PRESSURE = { base: 76, min: 80, max: 92 } as const;
 export const PRESSURE_OVERFLOW_RATIO = 1.0; // 2026-10-12: 1.25 let unlucky boss fights run past 20 turns; failures may undo progress but not exceed the start.
 
 export function initialEncounterPressure(noiseResponse: number, isBoss: boolean): number {
@@ -893,11 +902,15 @@ export function fatalLoseLine(input: { cards: ReadonlyArray<{ id: string; label:
   if (groups.size === 0) return null;
   const effects = effectStatDeltas(input.afterEffects, from, limits, input.applies);
   // r236 (rubric 23/30): the head names the contamination part of the defeat effects, and the rows carry its share: contamination moves 감염 위험 by a quarter (effectStatDeltas), so the head lists that share and says the rows show only it.
-  const effectParts = ([["부상", effects.injury], ["감염 위험", effects.contamination !== 0 ? effects.infection : 0], ["오염", effects.contamination]] as Array<[string, number]>).filter(([, value]) => Math.ceil(value) !== 0).map(([label, value]) => `${label} ${Math.ceil(value) > 0 ? "+" : ""}${Math.ceil(value)}`);
+  // r239 (rubric 8/23): the head was 4-6 lines on a phone (「…오염은 감염 위험 몫만 아래에 적습니다)를 더하면」). It now names the same parts without the aside: contamination is written with the share it moves into 감염 위험 (「오염 +15 → 감염 위험 +4」), which is the number the rows carry.
+  const signed = (value: number) => `${Math.ceil(value) > 0 ? "+" : ""}${Math.ceil(value)}`;
   const contaminated = Math.ceil(effects.contamination) !== 0;
-  const head = `치명 판정이 나오면 이 조우를 잃습니다 · ${effectParts.length ? `카드 대가에 패배 효과(${effectParts.join(" · ")}${contaminated ? ", 오염은 감염 위험 몫만 아래에 적습니다" : ""})를 더하면` : "패배 효과는 없고 얻는 것도 없습니다. 카드 대가만 붙으면"}`;
+  const effectParts = [Math.ceil(effects.injury) !== 0 ? `부상 ${signed(effects.injury)}` : null, contaminated ? `오염 ${signed(effects.contamination)}${Math.ceil(effects.infection) !== 0 ? ` → 감염 위험 ${signed(effects.infection)}` : ""}` : null].filter((part): part is string => part !== null);
+  const head = `치명이 나오면 이 조우를 잃습니다 · ${effectParts.length ? `카드 대가 + 패배 효과(${effectParts.join(" · ")})` : "패배 효과 없음, 카드 대가만"}`;
   const allRows = [...groups.entries()].map(([text, names]) => `${names.join("·")} ${text}`);
-  const rows = input.compact && groups.size > 1 ? [`「${worst.label}」 ${worst.text} (가장 나쁜 카드만 적었습니다)`] : allRows;
+  // r239 (rubric 20/22): when the one visible row is the worst card and other cards of the hand would end the record too, the row says how many (simulator: a record-ending press named another card in the visible row in 4-7% of the cases; the pressed card's own row was behind 「다른 카드 보기」).
+  const endingCards = new Set(details.filter((detail) => detail.ended).map((detail) => detail.id)).size;
+  const rows = input.compact && groups.size > 1 ? [`「${worst.label}」 ${worst.text} (가장 나쁜 카드${endingCards >= 2 ? ` · 기록이 끝나는 카드 ${endingCards}장` : ""})`] : allRows;
   // r237 (rubric 23): `allRows` is the per-card list; the screen writes only the worst card at every fight and opens this list behind 「다른 카드 보기」.
   return { text: `${head} ${rows.join(" / ")}`, head, rows, allRows, details };
 }

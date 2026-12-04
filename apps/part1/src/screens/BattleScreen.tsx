@@ -22,7 +22,7 @@ import { markInteraction } from "../utils/telemetry";
 import { shouldApplyEffect } from "../engine/effectConditions";
 import type { EncounterPattern, PatternTag } from "../utils/encounterPatterns";
 import {
-  EXHAUSTION_NOTE, PRESSURE_OVERFLOW_RATIO, isExhausted, boundedRecoveryGain, winBreatherGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, partialChancePercent, chapterEncounterHint, encounterReadByRounds, ensureAffordableEncounterPatterns, orderOfferedPatterns, pickEncounterPatterns, previewEncounterPattern, repeatNote, repeatShortNote, bossSecondPhaseNote, BOSS_SECOND_MOVE, encounterBossProfile, inBossSecondPhase, resolveEncounterPattern, survivalLoadoutBonus, OBSERVED_CHANCE_BONUS, THREAT_MOVES, THREAT_MOVE_CHANCE_BONUS, SURE_PRICE_BAND, SURE_PRICE_PER_POINT, handSureFloor, threatMoveAnswered, threatMoveCardNote, threatMoveExplain, threatMoveFor, type EncounterPatternPreview, type EncounterResolution, encounterSettlement, settlementAfterEffects, fatalLoseLine } from "../utils/encounterResolver";
+  EXHAUSTION_NOTE, PRESSURE_OVERFLOW_RATIO, isExhausted, boundedRecoveryGain, winBreatherGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, partialChancePercent, chapterEncounterHint, encounterReadByRounds, ensureAffordableEncounterPatterns, orderOfferedPatterns, pickEncounterPatterns, previewEncounterPattern, repeatNote, repeatShortNote, bossSecondPhaseNote, BOSS_SECOND_MOVE, encounterBossProfile, inBossSecondPhase, resolveEncounterPattern, survivalLoadoutBonus, OBSERVED_CHANCE_BONUS, THREAT_MOVES, THREAT_MOVE_CHANCE_BONUS, SURE_PRICE_BAND, SURE_PRICE_PER_POINT, SURE_PRICE_KNEE, SURE_PRICE_SLOW_PER_POINT, SURE_PRICE_CAP, handSureFloor, threatMoveAnswered, threatMoveCardNote, threatMoveExplain, threatMoveFor, type EncounterPatternPreview, type EncounterResolution, encounterSettlement, settlementAfterEffects, fatalLoseLine } from "../utils/encounterResolver";
 
 import "../styles/battle-polish.css";
 
@@ -734,7 +734,7 @@ const BattleEncounter: React.FC = () => {
       const before = useGameStore.getState().stats;
       breather = winBreatherGain(Number(before.stamina ?? 0), Number(before.maxStamina ?? 100));
       breatherGivenRef.current = true;
-      if (breather > 0) { updateStat("stamina", breather); addBattleLog(`[숨 돌림] 빠져나온 뒤 숨을 돌려 기력 ${breather} 회복했다.`); }
+      if (breather > 0) { updateStat("stamina", breather); addBattleLog(`[이탈 회복] 빠져나온 뒤 기력 ${breather} 회복했다.`); }
     }
     const now = useGameStore.getState().stats;
     const start = startStatsRef.current ?? { injury: injuryPercent, infection: infectionPercent, noise, stamina };
@@ -1139,7 +1139,8 @@ const BattleEncounter: React.FC = () => {
                 <p className="encounter-settlement-tally" data-part1-settlement-tally="true">{settlement.tally.success + settlement.tally.partial + settlement.tally.failure}턴 · 성공 {settlement.tally.success} · 부분 {settlement.tally.partial} · 실패 {settlement.tally.failure}</p>
               ) : null}
               <p className="encounter-settlement-gain" data-part1-settlement-gain="true"><b>획득</b> {settlement.gain}</p>
-              {settlement.breather ? <p className="encounter-settlement-breather" data-part1-settlement-breather={settlement.breather}>숨을 돌려 기력 +{settlement.breather} (아래 기력 숫자에 들어 있습니다)</p> : null}
+              {/* r239 (rubric 23/30/8): the line is named 「이탈 회복」 (the card that gives stamina back inside a fight is 「숨 고르기」; the two shared the word 숨 on one screen), has no bracketed aside, and when the stamina given back equals what the fight cost (no 기력 row below) it says so instead of pointing at a row that is not there. */}
+              {settlement.breather ? <p className="encounter-settlement-breather" data-part1-settlement-breather={settlement.breather} data-part1-settlement-breather-net={settlement.rows.some((row) => row.label === "기력") ? "row" : "zero"}>이탈 회복 · 기력 +{settlement.breather}{settlement.rows.some((row) => row.label === "기력") ? " · 아래 기력 숫자에 포함" : " · 쓴 기력과 상쇄되어 기력 변화 0"}</p> : null}
               <p className="bp-settlement-caption" aria-hidden="true"><span>접근 압박</span><span>{Math.round(settlement.history[0] ?? 100)}% → {Math.round(settlement.history[settlement.history.length - 1] ?? 0)}%</span></p>
               <svg viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true">
                 <polyline fill="none" strokeWidth="2" points={settlement.history.map((value, index) => `${settlement.history.length > 1 ? (index / (settlement.history.length - 1)) * 120 : 0},${32 - (value / 100) * 30}`).join(" ")} />
@@ -1214,7 +1215,7 @@ const BattleEncounter: React.FC = () => {
           <div className="encounter-buttons-head">
             {/* r168: the first-two-fights note (r165) was a 100px box between this row and the cards and pushed the cards off a 375x812 first screen; it now sits in the free space of this row. */}
             {/* r225 (rubric 16/17/20): the threat's move for the card about to be pressed (and the one after it) sits under the label, in the row the buttons already make 44px tall, so the first screen keeps its cards. The cards that answer the move carry a bordered 「맞는 대응」 tag beside the chance (r227: it was a second ▲, the same glyph as the weapon/barrier kind mark) and a gold edge; an ordinary fight's first card closes the distance only up to the cap (title and the first-fight note). */}
-            <p className="panel-label" data-part1-threat-move={!settlement && threatPressure > 0 ? threatMoveFor(resolutionContext) : undefined} title={!settlement && threatPressure > 0 ? `${threatMoveExplain(resolutionContext)}${` 손패에서 성공률이 가장 낮은 카드보다 ${Math.round(SURE_PRICE_BAND * 100)}%p 넘게 높은 카드는 성공해도 기력이 더 듭니다(그 위로 약 ${Math.round(100 / SURE_PRICE_PER_POINT)}%p마다 1, 가장 낮은 카드는 값이 없습니다).`}` : undefined}>대응{!settlement && threatPressure > 0 ? <small className="encounter-threat-move" data-part1-threat-move-line="true">{`${THREAT_MOVES[threatMoveFor(resolutionContext)].label} → ${THREAT_MOVES[threatMoveFor(resolutionContext, 1)].label}`}</small> : null}</p>
+            <p className="panel-label" data-part1-threat-move={!settlement && threatPressure > 0 ? threatMoveFor(resolutionContext) : undefined} title={!settlement && threatPressure > 0 ? `${threatMoveExplain(resolutionContext)}${` 손패에서 성공률이 가장 낮은 카드보다 ${Math.round(SURE_PRICE_BAND * 100)}%p 넘게 높은 카드는 성공해도 기력이 더 듭니다(그 위로 약 ${Math.round(100 / SURE_PRICE_PER_POINT)}%p마다 1, ${SURE_PRICE_KNEE}부터는 ${Math.round(100 / SURE_PRICE_SLOW_PER_POINT)}%p마다 1, 많아야 ${SURE_PRICE_CAP}. 가장 낮은 카드는 값이 없습니다).`}` : undefined}>대응{!settlement && threatPressure > 0 ? <small className="encounter-threat-move" data-part1-threat-move-line="true">{`${THREAT_MOVES[threatMoveFor(resolutionContext)].label} → ${THREAT_MOVES[threatMoveFor(resolutionContext, 1)].label}`}</small> : null}</p>
             {/* UI polish: one toggle folds every card; the label says what it will do, aria-expanded says the state. */}
             <span className="encounter-head-actions">
               <button type="button" className="encounter-detail-toggle encounter-auto-toggle" data-part1-auto-run={autoRun ? "on" : "off"} aria-pressed={autoRun} disabled={!autoRun && Boolean(autoStartBlockedBy())} title={autoRun ? "자동 진행을 멈추고 직접 고릅니다" : (autoStartBlockedBy() ?? "라운드마다 지금 손패에서 성공률이 가장 높은 카드를 대신 고릅니다(같으면 실패했을 때 잃는 게 작은 쪽). 기력 0이면 먼저 「숨 고르기」를 한 번 씁니다(접근 압박이 늘 수 있습니다). 그 뒤에도 고를 카드가 없으면 숨 고르기 전에 멈춥니다. 다른 카드가 없으면 이미 읽은 관찰 카드를 다시 고릅니다. 실패 시 치명 5% 이상인 카드는 뒤로 미루고, 그런 카드뿐이면 그중 성공률이 가장 높은 카드를 고릅니다(보스 카드는 대개 여기에 듭니다). 치명 20% 이상인 카드나 물자를 쓰는 카드만 남으면 멈추고 직접 고르게 합니다. 30라운드에서도 멈춥니다.")} onClick={toggleAutoRun}>{autoRun ? "자동 진행 멈추기" : "이 교전 자동 진행"}</button>
@@ -1228,7 +1229,7 @@ const BattleEncounter: React.FC = () => {
               <button type="button" className="encounter-head-note-toggle" aria-expanded={battleNoteOpen} onClick={() => setBattleNoteOpen((value) => !value)}>
                 <span>첫 교전 안내 · 「맞는 대응」 카드 +{Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p</span><span aria-hidden="true">{battleNoteOpen ? "접기 ▴" : "펼치기 ▾"}</span>
               </button>
-              {battleNoteOpen ? <p className="encounter-head-note">「성공하면 이탈」은 성공하면 교전이 바로 끝나고, 「성공하면 이탈 가능」은 거리에 따라 끝납니다. 「대응」 밑 글자는 위협의 움직임(돌진 → 수색 → 유인)이고, 성공률 옆 「맞는 대응」 카드가 그 움직임에 맞아 성공률 +{Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p입니다. 손패에서 가장 성공률이 낮은 카드는 값이 없고, 그보다 확실한 카드는 성공해도 기력이 더 들어서(「성공해도 기력 −N」) 늘 가장 높은 카드가 정답은 아닙니다.</p> : null}
+              {battleNoteOpen ? <p className="encounter-head-note">「성공하면 이탈」은 성공하면 교전이 바로 끝나고, 「성공하면 이탈 가능」은 거리에 따라 끝납니다. 「대응」 밑 글자는 위협의 움직임(돌진 → 수색 → 유인)이고, 성공률 옆 「맞는 대응」 카드가 그 움직임에 맞아 성공률 +{Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p입니다. 손패에서 가장 성공률이 낮은 카드는 값이 없고, 그보다 확실한 카드는 성공해도 기력이 더 들어서(「성공해도 기력 −N」) 늘 가장 높은 카드가 정답은 아닙니다. 「실패하면 치명 N% (부분도 M%)」는 실패했을 때 N%, 부분 성공이어도 M% 확률로 치명 판정이 나온다는 뜻입니다. 치명이 나오면 그 조우를 잃고, 부상이나 감염 위험이 100%가 되면 기록이 끝납니다.</p> : null}
             </div>
           ) : null}
           {isBoss && !settlement && threatPressure > 0 && (!bossCardSeen || roundsPlayedRef.current === 0) ? <p className="encounter-head-note" data-part1-auto-why="true">보스전은 첫 라운드를 직접 고릅니다.</p> : null}
@@ -1283,10 +1284,11 @@ const BattleEncounter: React.FC = () => {
                     {affordable ? (
                       <>
                         <b className="bp-chance">성공 {chancePct}%{moveHit ? <i className="bp-card-move" aria-hidden="true">맞는 대응</i> : null}{moveHit ? <span className="sr-only">{` (${THREAT_MOVES[threatMoveFor(resolutionContext)].label}에 맞는 카드 +${Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p)`}</span> : null}</b>
+                        {/* r239 (rubric 21/33/34): the price of a sure success stands right after the chance it belongs to (it used to come after the tag row, where a long boss tag such as 「먼저 살피기 · 약점이 열립니다」 pushed it to a line of its own: 320 boss first hand, card two 653/640). */}
+                        {key.price > 0 ? <span className="bp-card-price" data-bp-price={key.price}>{`성공해도 기력 −${key.price}`}</span> : null}
                         {cardTags}
                         {recoveryAfter ? <b className="bp-chance bp-chance-gain" data-bp-recovery-after="true">{recoveryAfter}</b> : null}
                         {key.stamina ? <span className="bp-card-stamina">{key.stamina}</span> : null}
-                        {key.price > 0 ? <span className="bp-card-price" data-bp-price={key.price}>{`성공해도 기력 −${key.price}`}</span> : null}
                         <span className="bp-card-costs">{key.failure.length ? `실패하면 ${key.failure.join(" · ")}` : key.price > 0 ? "실패 대가 적음" : "실패해도 대가 적음"}</span>
                         {/* r228 (rubric 33/34): below 375px the partial chance moves from the title row (where it made a 12-character card name wrap to two lines) to the end of the cost line; one of the two is shown (CSS), the other is display:none. */}
                         <span className="bp-card-partial bp-card-partial-key" data-bp-partial-key={partialChancePercent(preview.chance)} title="성공하지 못해도 이 확률로 부분 성공이 됩니다. 대가는 수치 펼치기에서 봅니다.">부분 {partialChancePercent(preview.chance)}%</span>
