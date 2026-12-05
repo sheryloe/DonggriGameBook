@@ -460,6 +460,13 @@
   .event-screen .novel-event-header .event-title { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .event-choice-band { transition: none; } }
+/* r243 (USER-20261206-P1-R243-NARROW-READING, rubric 26): while a scene's recording is still read over a finished text and the first choice card is below the window, the same fixed box is a small 「선택으로 ↓」 button in the
+   bottom right corner (44px high; EventScreen sets data-event-choice-band-mode="voice"). It stands over one corner of the text, never over a control, and leaves when the card is in the window or the recording ends. */
+@media (max-width: 480px) {
+  .event-choice-band[data-event-choice-band-mode="voice"] { left: auto; right: 12px; padding: 0 4px; border-color: var(--accent-color); }
+  .event-choice-band[data-event-choice-band-mode="voice"] .event-choice-band-go { min-width: 104px; min-height: 44px; padding: 0 10px; text-align: center; }
+  .event-choice-band[data-event-choice-band-mode="voice"] strong { font-size: 0.9rem; white-space: nowrap; }
+}
 
 /* r223 (rubric 26): while the scene text types, the choice rail (cards and the notes above them) is not drawn on the stacked layout; the growing text used to push the first card down by up to 800px.
    The fixed 「선택 N개」 bar is the way to the cards meanwhile; the rail appears in its final place when the text is done. The desktop split keeps its side column (it never moved). */

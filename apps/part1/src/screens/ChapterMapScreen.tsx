@@ -25,6 +25,8 @@ import "../styles/map-polish.css";
 // painting's own 16:9 frame instead of the phone's tall column — the whole chapter fits one desktop screen and the
 // drawing is no longer cover-cropped to a narrow vertical slice.
 const WIDE_MAP_MIN_WIDTH = 720;
+/** r243: the widths whose map head folds to one row (r242 folded 340px and below). Phones up to 480px; map-polish.css uses the same number. */
+const MAP_HEAD_FOLD_QUERY = "(max-width: 480px)";
 const WIDE_MAP_NODE_WIDTH = 152;
 // r125 review 44 (2026-10-03): a deadline turned 「임박」 only in its last six hours, and CH01's first clock was usually lost
 // inside that window. The map, HUD, choice cards and safehouse now all warn from eight hours (presentation only — the
@@ -418,9 +420,11 @@ export const ChapterMapScreen: React.FC = () => {
   // r242 (r241 report ⑧, Codex rubric 33/25): at 320 the board's head (rule line 34px, 「이동 규칙 더 보기」 46px, the 「다음 행동」 panel about 190px, the route line 68px) is 372-490px tall, so at 4 of the 33 places with somewhere to go
   // (YD-03, YD-07, MJ-04, MJ-07) no card the player can move to was 60 % inside the first window. At 340px and below those four rows fold behind one row that names the next action and a 44px 「펼치기」 button
   // (aria-expanded; one press shows all of them, nothing is removed). The rows stay in the DOM (map-polish.css hides them), so the map's aria-describedby text and the refs keep working. 360px and wider never render the row.
-  const [narrowHead, setNarrowHead] = useState(() => (typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(max-width: 340px)").matches : false));
+  // r243 (USER-20261206-P1-R243-NARROW-READING, rubric 25/33): the fold was for 340px and below; at 360x740 the head still stood 482px and MJ-04 / MJ-07 had no reachable card 60 % inside the first window. Every phone width (480px and
+  // below, the same line the event screen's phone rules use: 360, 375, 412, 430) now gets the same one row + 「펼치기」; wider layouts never render it.
+  const [narrowHead, setNarrowHead] = useState(() => (typeof window !== "undefined" && window.matchMedia ? window.matchMedia(MAP_HEAD_FOLD_QUERY).matches : false));
   useEffect(() => {
-    const query = window.matchMedia?.("(max-width: 340px)");
+    const query = window.matchMedia?.(MAP_HEAD_FOLD_QUERY);
     if (!query) return undefined;
     const update = () => setNarrowHead(query.matches);
     update();
@@ -531,31 +535,38 @@ export const ChapterMapScreen: React.FC = () => {
       // r242: 340px and below. With the head folded the arrival scroll starts from a shorter page, and at one of the 33 places with somewhere to go (NR-06: own card 236px, one card above, one below, 405px between the HUD and the bar)
       // the toolbar rule above pushed the page 48px further and left both cards under 60 % (49 % and 29 %). When no card the player can move to is 60 % inside the band between the HUD and the fixed bar, the nearest scroll
       // position (searched 200px either way) is taken where one is, the own card stays whole in the band and neither button is cut by the HUD or the window's top. Positions that already show such a card are left alone.
+      // r243 (rubric 25): at 4 of the 33 places of r242 (NR-04, NR-05, NR-06, PG-04 at 320) the card that counted as seen had its name row under the HUD (65-79 % of the card showed, but not what it is called). A card now counts only
+      // when 60 % of it and its whole name row are in the band. The nearest position that shows such a card is searched first with the own card whole in the band, then with the own card's top and 70 % of it kept (its name and the start of
+      // its description stay; the page gives the lower end of the own card to the name of the place the player can go to). When neither exists the r242 rule (60 % of a card, name or not) decides as before.
       const keepReachableInView = (candidateTop: number): number => {
-        if (!window.matchMedia?.("(max-width: 340px)").matches) return candidateTop;
+        if (!window.matchMedia?.(MAP_HEAD_FOLD_QUERY).matches) return candidateTop;
         const shift = candidateTop - window.scrollY;
-        const cards = Array.from(canvasRef.current?.querySelectorAll<HTMLButtonElement>("button[data-map-node-id].reachable:not(.current):not(:disabled)") ?? []).map((element) => element.getBoundingClientRect()).filter((cardRect) => cardRect.height > 0);
+        const cards = Array.from(canvasRef.current?.querySelectorAll<HTMLButtonElement>("button[data-map-node-id].reachable:not(.current):not(:disabled)") ?? []).map((element) => ({ card: element.getBoundingClientRect(), name: element.querySelector<HTMLElement>(".map-node-name")?.getBoundingClientRect() })).filter((entry) => entry.card.height > 0);
         if (cards.length === 0) return candidateTop;
         const bandTop = hudHeight;
         // the bar's top edge once it is up: its height plus the gap its CSS keeps under it (10px at these widths)
         const bandBottom = nextBar && nextBarHeight > 0 ? window.innerHeight - nextBar.offsetHeight - (parseFloat(getComputedStyle(nextBar).bottom) || 0) : window.innerHeight;
         const seen = (cardRect: DOMRect, by: number) => (Math.min(cardRect.bottom - by, bandBottom) - Math.max(cardRect.top - by, bandTop)) / cardRect.height;
-        if (cards.some((cardRect) => seen(cardRect, shift) >= 0.6)) return candidateTop;
+        const named = (entry: { card: DOMRect; name?: DOMRect }, by: number, share: number) => seen(entry.card, by) >= share && (!entry.name || entry.name.height <= 0 || (entry.name.top - by >= bandTop + 1 && entry.name.bottom - by <= bandBottom - 1));
+        if (cards.some((entry) => named(entry, shift, 0.6))) return candidateTop;
         const own = currentRect ?? (autoFocusNodeId === currentNodeId ? rect : undefined);
         const toolRect = document.querySelector<HTMLElement>(".map-board-tools button")?.getBoundingClientRect();
         const foldRect = foldedHeadToggleRect();
-        const fits = (by: number): boolean => {
-          if (window.scrollY + by < 0) return false;
-          if (!cards.some((cardRect) => seen(cardRect, by) >= 0.62)) return false;
-          if (own && own.height <= bandBottom - bandTop - 6 && (own.top - by < bandTop + 4 || own.bottom - by > bandBottom - 2)) return false;
-          if ((toolRect && cutByHudOrWindowTop(toolRect, by)) || (foldRect && cutByHudOrWindowTop(foldRect, by))) return false;
-          return true;
+        const ownWhole = (by: number) => !own || own.height > bandBottom - bandTop - 6 || (own.top - by >= bandTop + 4 && own.bottom - by <= bandBottom - 2);
+        const ownTopKept = (by: number) => !own || (own.top - by >= bandTop + 4 && seen(own, by) >= 0.7);
+        const controlsClear = (by: number) => !((toolRect && cutByHudOrWindowTop(toolRect, by)) || (foldRect && cutByHudOrWindowTop(foldRect, by)));
+        const search = (fits: (by: number) => boolean): number | null => {
+          for (let distance = 1; distance <= 200; distance += 1) {
+            if (window.scrollY + shift - distance >= 0 && fits(shift - distance)) return candidateTop - distance;
+            if (fits(shift + distance)) return candidateTop + distance;
+          }
+          return null;
         };
-        for (let distance = 1; distance <= 200; distance += 1) {
-          if (fits(shift - distance)) return candidateTop - distance;
-          if (fits(shift + distance)) return candidateTop + distance;
-        }
-        return candidateTop;
+        const withName = search((by) => cards.some((entry) => named(entry, by, 0.62)) && ownWhole(by) && controlsClear(by))
+          ?? search((by) => cards.some((entry) => named(entry, by, 0.62)) && ownTopKept(by) && controlsClear(by));
+        if (withName !== null) return withName;
+        if (cards.some((entry) => seen(entry.card, shift) >= 0.6)) return candidateTop;
+        return search((by) => cards.some((entry) => seen(entry.card, by) >= 0.62) && ownWhole(by) && controlsClear(by)) ?? candidateTop;
       };
       if (spanTop >= visibleTop && spanBottom <= visibleBottom) {
         const keptTop = keepReachableInView(clearOfToolbarStraddle(window.scrollY));

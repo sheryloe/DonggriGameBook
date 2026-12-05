@@ -12,7 +12,7 @@ function markAutoRunTipSeen(): void {
 import { useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
-import { chapterLabel, withObjectParticle, withTopicParticle } from "../utils/koreanLabels";
+import { chapterLabel, FATAL_LOSS_RECORD_RULE, withObjectParticle, withTopicParticle } from "../utils/koreanLabels";
 import { getPlayerSettings } from "../utils/playerSettings";
 import { playBattleAction, playBossReveal, playCombatJudgement, playFrameCue, playPressureRise, playSignalBurst, playResultReveal } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
@@ -1147,7 +1147,7 @@ const BattleEncounter: React.FC = () => {
               <p className="eyebrow">{settlement.success ? "이탈 정산" : "조우 손실"}</p>
               {settlement.cause ? <p className="encounter-settlement-cause" data-part1-settlement-cause="true">{settlement.cause}</p> : null}
               {settlement.tally.success + settlement.tally.partial + settlement.tally.failure > 0 ? (
-                <p className="encounter-settlement-tally" data-part1-settlement-tally="true">{settlement.tally.success + settlement.tally.partial + settlement.tally.failure}턴 · 성공 {settlement.tally.success} · 부분 {settlement.tally.partial} · 실패 {settlement.tally.failure}</p>
+                <p className="encounter-settlement-tally" data-part1-settlement-tally="true">{settlement.tally.success + settlement.tally.partial + settlement.tally.failure}라운드 · 성공 {settlement.tally.success} · 부분 {settlement.tally.partial} · 실패 {settlement.tally.failure}</p>
               ) : null}
               <p className="encounter-settlement-gain" data-part1-settlement-gain="true"><b>획득</b> {settlement.gain}</p>
               {/* r239 (rubric 23/30/8): the line is named 「이탈 회복」 (the card that gives stamina back inside a fight is 「숨 고르기」; the two shared the word 숨 on one screen), has no bracketed aside, and when the stamina given back equals what the fight cost (no 기력 row below) it says so instead of pointing at a row that is not there. */}
@@ -1240,7 +1240,7 @@ const BattleEncounter: React.FC = () => {
               <button type="button" className="encounter-head-note-toggle" aria-expanded={battleNoteOpen} onClick={() => setBattleNoteOpen((value) => !value)}>
                 <span>첫 교전 안내 · 「맞는 대응」 카드 +{Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p</span><span aria-hidden="true">{battleNoteOpen ? "접기 ▴" : "펼치기 ▾"}</span>
               </button>
-              {battleNoteOpen ? <p className="encounter-head-note">「성공하면 이탈」은 성공하면 교전이 바로 끝나고, 「성공하면 이탈 가능」은 거리에 따라 끝납니다. 「대응」 밑 글자는 위협의 움직임(돌진 → 수색 → 유인)이고, 성공률 옆 「맞는 대응」 카드가 그 움직임에 맞아 성공률 +{Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p입니다. 손패에서 가장 성공률이 낮은 카드는 값이 없고, 그보다 확실한 카드는 성공해도 기력이 더 들어서(「성공해도 기력 −N」) 늘 가장 높은 카드가 정답은 아닙니다. 「실패하면 치명 N% (부분도 M%)」는 실패했을 때 N%, 부분 성공이어도 M% 확률로 치명 판정이 나온다는 뜻입니다. 치명이 나오면 그 조우를 잃고, 부상이나 감염 위험이 100%가 되면 기록이 끝납니다.</p> : null}
+              {battleNoteOpen ? <p className="encounter-head-note">「성공하면 이탈」은 성공하면 교전이 바로 끝나고, 「성공하면 이탈 가능」은 거리에 따라 끝납니다. 「대응」 밑 글자는 위협의 움직임(돌진 → 수색 → 유인)이고, 성공률 옆 「맞는 대응」 카드가 그 움직임에 맞아 성공률 +{Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p입니다. 손패에서 가장 성공률이 낮은 카드는 값이 없고, 그보다 확실한 카드는 성공해도 기력이 더 들어서(「성공해도 기력 −N」) 늘 가장 높은 카드가 정답은 아닙니다. 「실패하면 치명 N% (부분도 M%)」는 실패했을 때 N%, 부분 성공이어도 M% 확률로 치명 판정이 나온다는 뜻입니다. {FATAL_LOSS_RECORD_RULE}</p> : null}
             </div>
           ) : null}
           {isBoss && !settlement && threatPressure > 0 && (!bossCardSeen || roundsPlayedRef.current === 0) ? <p className="encounter-head-note" data-part1-auto-why="true">보스전은 첫 라운드를 직접 고릅니다.</p> : null}

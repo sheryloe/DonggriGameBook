@@ -620,3 +620,12 @@
 .encounter-screen .encounter-fatal-wrap .encounter-fatal-lose { margin: 0; }
 .encounter-screen .encounter-fatal-more { display: block; width: 100%; min-height: 44px; margin: 0; padding: 0 8px; border: 0; border-left: 2px solid var(--line-danger); background: rgba(255, 92, 79, 0.05); color: #ffb3ab; font: inherit; font-size: max(0.78rem, 12px); text-align: left; cursor: pointer; }
 .encounter-screen .encounter-fatal-more:focus-visible { outline: 2px solid var(--gold-color); outline-offset: -2px; }
+
+/* r243 (USER-20261206-P1-R243-NARROW-READING, rubric 34): at the large text size on a 360x740 phone the boss fight's first hand (entry card still up, first-fight note showing, the chip row on two lines: 「구조 라인」 + 「전원 보조」 + a kit)
+   ended its second card at 750-751px, 10px under the window (r242 grading: 748). While the entry card is up the stage was 7.5rem, which is 135px at 112.5 % text, around a text block of 87px (rule on one line) or 108px (two lines).
+   Below 375px at the large size the stage is 114px while the card is up and the card's block padding is 2px: the four lines (kind + chapter, name, rule, 「누르면 바로 시작」) keep their sizes and all of them stay inside (108 + 4).
+   Nothing else moves; once the card is tapped away the stage is the picture band as before. */
+@media (max-width: 374px) {
+  :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-boss-card) { min-height: 114px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-boss-card { padding-block: 2px; }
+}

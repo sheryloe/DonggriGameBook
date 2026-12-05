@@ -176,6 +176,13 @@ export function strainThresholdFromEndingTable(matrix: ReadonlyArray<{ condition
  * shown the first time a card carries one of the `chips` labels. Numbers that belong to the data (the strain threshold) come in through the context, they are not typed here.
  * Facts follow the engine: eventRunner/gameStore never lower route.strain on rest, set_value overwrites a route, the ending table reads route values, and the battle meter is named 「접근 압박 · 0이면 이탈」.
  */
+/**
+ * r243 (USER-20261206-P1-R243-NARROW-READING, rubric 30): one sentence for how 치명 / 조우 손실(패배 효과) / 기록 끝 and 오염 / 감염 위험 hang together, written once and used by the first-fight note (BattleScreen) and the
+ * 「용어 풀이」 entry below. Facts: a fatal roll ends the encounter as lost and the event's defeat effects, when it has any, are applied (BattleScreen finishBattle, encounterResolver settlementAfterEffects); the record ends when 부상 or 감염 위험
+ * reaches its maximum (gameStore failure check, FailureScreen); contamination moves 감염 위험 by a quarter, rounded up (eventRunner.applyEffect, encounterResolver effectStatDeltas).
+ */
+export const FATAL_LOSS_RECORD_RULE = "치명이 나오면 그 조우를 잃어 「조우 손실」이 되고, 사건에 패배 효과가 있으면 그것도 받습니다. 기록이 끝나는 것은 부상이나 감염 위험이 100%가 될 때이고, 오염은 오를 때마다 그 4분의 1만큼 감염 위험을 올립니다.";
+
 export interface TermGuideEntry {
   key: string;
   label: string;
@@ -213,14 +220,21 @@ export const TERM_GUIDE: readonly TermGuideEntry[] = [
     key: "contamination",
     label: "오염과 감염 위험",
     chips: ["오염"],
-    short: "「오염」이 오르면 그 4분의 1만큼 감염 위험도 따라 오릅니다. 감염 위험이 100%가 되면 기록이 끊깁니다.",
-    body: () => "카드의 「오염 +N」만큼 오염이 오르고, 오를 때마다 그 4분의 1만큼 감염 위험도 오릅니다. 감염 위험이 100%가 되면 부상 100%와 같이 그 장의 기록이 끊깁니다. 은신처에 처음 도착하면 줄어들고, 휴식으로도 회복할 수 있지만 기한을 씁니다.",
+    short: "「오염」이 오르면 그 4분의 1만큼 감염 위험도 따라 오릅니다. 감염 위험이 100%가 되면 기록이 끝납니다.",
+    body: () => "카드의 「오염 +N」만큼 오염이 오르고, 오를 때마다 그 4분의 1만큼 감염 위험도 오릅니다. 감염 위험이 100%가 되면 부상 100%와 같이 기록이 끝납니다. 은신처에 처음 도착하면 줄어들고, 휴식으로도 회복할 수 있지만 기한을 씁니다.",
+  },
+  {
+    key: "fatal",
+    label: "치명·조우 손실·기록 끝",
+    chips: [],
+    short: "",
+    body: () => `교전 카드의 「실패하면 치명 N%」는 실패했을 때 그 확률로 치명 판정이 나온다는 뜻입니다. ${FATAL_LOSS_RECORD_RULE}`,
   },
   {
     key: "stamina",
     label: "기력",
     chips: [],
     short: "",
-    body: () => "교전 카드와 무리한 행동을 쓸 때 줄어듭니다. 손패에서 성공률이 가장 낮은 카드보다 4%p 넘게 높은 카드는 성공해도 기력이 더 듭니다(카드에 「성공해도 기력 −N」, 그 위로 약 3%p마다 1, 최대 7, 기력이 40 아래로 내려가면 줄어 10 이하에서는 없습니다). 손패에는 값이 없는 카드가 늘 하나 있습니다. 0이 되면 탈진해서 쓸 수 있는 카드가 줄어듭니다. 교전 중 숨 고르기, 은신처 휴식, 장이 바뀔 때의 하룻밤으로 회복합니다.",
+    body: () => "교전 카드와 무리한 행동을 쓸 때 줄어듭니다. 손패에서 성공률이 가장 낮은 카드보다 4%p 넘게 높은 카드는 성공해도 기력이 더 듭니다(카드에 「성공해도 기력 −N」, 그 위로 약 3%p마다 1, 6부터는 10%p마다 1, 많아야 8, 기력이 40 아래로 내려가면 줄어 10 이하에서는 없습니다). 손패에는 값이 없는 카드가 늘 하나 있습니다. 0이 되면 탈진해서 쓸 수 있는 카드가 줄어듭니다. 교전 중 숨 고르기, 은신처 휴식, 장이 바뀔 때의 하룻밤으로 회복합니다.",
   },
 ];

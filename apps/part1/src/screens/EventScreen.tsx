@@ -60,6 +60,8 @@ const PLAYER_CALLSIGN = "서지훈";
 const TYPING_BUDGET_MS = 3500;
 /** r237: a page scrolled further than this when the scene's recording ends stays open (nothing is folded under a reader). */
 const FOLD_KEEP_SCROLL_PX = 4;
+/** r243: the 「선택으로 ↓」 button appears only when the scene's recording has kept playing this long after the text was done (a scene without voice passes through the waiting state for a few milliseconds). */
+const VOICE_SHORTCUT_WAIT_MS = 600;
 // r239: a fold that comes this long after the text was done is a late one (the scene waited for its recording); with the voice off the wait is a few milliseconds and the fold belongs to the end of the text.
 const FOLD_LATE_MS = 1500;
 const TYPING_PARAGRAPH_GAP_MS = 0;
@@ -1025,6 +1027,20 @@ const EventScreenBody: React.FC = () => {
     if (foldBody && typeof window !== "undefined" && window.scrollY > FOLD_KEEP_SCROLL_PX && userScrolledForRef.current !== event?.event_id) window.scrollTo({ top: 0, behavior: "auto" });
   }, [foldBody, event?.event_id]);
   const [choiceBandShown, setChoiceBandShown] = React.useState(false);
+  // r243 (USER-20261206-P1-R243-NARROW-READING, rubric 26): with the voice on the body is not folded until the scene's recording is over (r237), so on a 320 phone the first card stood below the first window in 12 of 32 scenes
+  // for as long as the lines were read (13-23 s). While the recording still plays, the text is done and the first card (or the first chapter's 「선택지 열기」) is not yet in the window, the fixed bar comes back as a small
+  // 「선택으로 ↓」 button at the bottom right: one press scrolls the card under the HUD and moves the focus to it. The recording is not stopped (goToChoices only finishes a text that is still typing) and nothing is folded.
+  // It leaves as soon as the card is in the window or the recording ends. With the voice off the wait is over in the same task (bodyVoiceDoneFor), so the button is never drawn; above 480px the bar has no box at all.
+  const voiceShortcutWanted = revealDone && choiceBandCount > 0 && Boolean(event?.event_id) && bodyVoiceDoneFor !== event?.event_id;
+  // Only a real wait counts (VOICE_SHORTCUT_WAIT_MS), as with the fold: a scene without voice passes through the waiting state for a moment, and the bar's words must not change while it fades out at the end of the typing.
+  const [voiceShortcutLateFor, setVoiceShortcutLateFor] = React.useState<string | null>(null);
+  React.useEffect(() => {
+    const eventId = event?.event_id ?? null;
+    if (!voiceShortcutWanted || !eventId) { setVoiceShortcutLateFor(null); return undefined; }
+    const timer = window.setTimeout(() => setVoiceShortcutLateFor(eventId), VOICE_SHORTCUT_WAIT_MS);
+    return () => window.clearTimeout(timer);
+  }, [voiceShortcutWanted, event?.event_id]);
+  const voiceShortcutMode = voiceShortcutWanted && voiceShortcutLateFor === event?.event_id;
   // r219: when a control (a fold's summary, a button) sits where the bar goes, the bar rides up above it instead of disappearing (r218 ⑥: large-text 360
   // CH01 briefing had neither bar nor card on the first screen). It still never covers a control; with no clear slot above, it hides as before.
   const [choiceBandLift, setChoiceBandLift] = React.useState(0);
@@ -1044,12 +1060,19 @@ const EventScreenBody: React.FC = () => {
       frame = 0;
       const target = phone.matches && !modalOpen ? choiceBandTarget() : null;
       let show = false;
+      let voice = false;
       let lift = 0;
       if (target) {
         const viewport = window.innerHeight;
         // r223: held cards (display none while the text types) have no top to read; the bar is the way to them.
         // r224: once the text is done the in-flow line takes over, so the fixed bar is only for the typing time.
         show = !revealDone;
+        // r243: the recording is still being read over a finished text and the first card's top is not in the window (the same line r239 draws: 44px of the card showing).
+        if (!show && voiceShortcutMode) {
+          const targetRect = target.getBoundingClientRect();
+          voice = targetRect.height > 2 && targetRect.top > viewport - 44;
+          show = voice;
+        }
         if (show) {
           const bandHeight = choiceBandRef.current?.offsetHeight || 60;
           const rects: DOMRect[] = [];
@@ -1064,14 +1087,16 @@ const EventScreenBody: React.FC = () => {
           // (a control under the bar lifts it, text cannot be lifted over, so the bar is hidden; 건너뛰기 stays at the top of the text).
           const textRects = Array.from(document.querySelectorAll<HTMLElement>(".event-screen .scene-block .typing-container, .event-screen .event-title")).map((node) => node.getBoundingClientRect()).filter((rect) => rect.width >= 2 && rect.height >= 2);
           const textHits = (zoneTop: number, zoneBottom: number) => textRects.some((rect) => rect.bottom > zoneTop && rect.top < zoneBottom);
-          if (textHits(baseBottom - bandHeight, baseBottom)) show = false;
-          const blockers = show ? hits(baseBottom - bandHeight - 2, viewport) : [];
+          // (the voice shortcut stands over finished text by design: it is a 44px button in the corner, and the text under it is one scroll away; a control under it still lifts or hides it)
+          if (!voice && textHits(baseBottom - bandHeight, baseBottom)) show = false;
+          const bandLeft = voice ? (choiceBandRef.current?.getBoundingClientRect().left ?? 0) : 0;
+          const blockers = show ? hits(baseBottom - bandHeight - 2, viewport).filter((rect) => !voice || rect.right > bandLeft - 2) : [];
           if (blockers.length > 0) {
             const hud = document.querySelector<HTMLElement>(".hud-container");
             const hudBottom = hud && ["sticky", "fixed"].includes(getComputedStyle(hud).position) ? hud.getBoundingClientRect().bottom : 0;
             const liftedBottom = Math.min(...blockers.map((rect) => rect.top)) - 8;
             const liftedTop = liftedBottom - bandHeight;
-            if (liftedTop >= hudBottom + 8 && hits(liftedTop - 2, liftedBottom + 2).length === 0 && !textHits(liftedTop, liftedBottom)) lift = Math.round(baseBottom - liftedBottom);
+            if (liftedTop >= hudBottom + 8 && hits(liftedTop - 2, liftedBottom + 2).filter((rect) => !voice || rect.right > bandLeft - 2).length === 0 && (voice || !textHits(liftedTop, liftedBottom))) lift = Math.round(baseBottom - liftedBottom);
             else show = false;
           }
         }
@@ -1102,7 +1127,7 @@ const EventScreenBody: React.FC = () => {
     // and the bar stayed over the 「이 선택이 남기는 것 펴기」 toggle (35-44px, measured in the completion runs). A light re-check twice a second keeps the placement current.
     const recheck = window.setInterval(schedule, 400);
     return () => { observer?.disconnect(); mutations?.disconnect(); window.cancelAnimationFrame(frame); window.clearTimeout(settle); window.clearInterval(recheck); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); };
-  }, [choiceBandCount, choiceBandTarget, choicesRevealed, event?.event_id, modalOpen, revealDone]);
+  }, [choiceBandCount, choiceBandTarget, choicesRevealed, event?.event_id, modalOpen, revealDone, voiceShortcutMode]);
   const goToChoices = React.useCallback(() => {
     // Same as 「건너뛰기」: finish the typewriter first (the card tops do not move: the lines keep their height), then bring the first card under the HUD.
     skipReveal();
@@ -1621,16 +1646,23 @@ const EventScreenBody: React.FC = () => {
           ref={choiceBandRef}
           className="event-choice-band tactical-frame"
           data-event-choice-band={choiceBandShown ? "shown" : "hidden"}
+          data-event-choice-band-mode={voiceShortcutMode ? "voice" : undefined}
           data-event-choice-band-count={choiceBandCount}
           data-event-choice-band-lift={choiceBandLift > 0 ? choiceBandLift : undefined}
           style={choiceBandLift > 0 ? ({ "--event-choice-band-lift": `${choiceBandLift}px` } as React.CSSProperties) : undefined}
           aria-hidden={choiceBandShown ? undefined : true}
         >
-          <button type="button" className="event-choice-band-go" tabIndex={choiceBandShown ? 0 : -1} onClick={goToChoices}>
-            <span className="eyebrow">다음 행동</span>
-            <strong>{singlePathChoice ? "이어지는 길" : `선택 ${choiceBandCount}개`}<span aria-hidden="true"> ↓</span></strong>
-            {!revealDone ? <small>누르면 본문을 끝까지 보여 주고 이동합니다</small> : null}
-          </button>
+          {voiceShortcutMode ? (
+            <button type="button" className="event-choice-band-go" data-event-voice-shortcut={choiceBandShown ? "shown" : "hidden"} tabIndex={choiceBandShown ? 0 : -1} title="음성은 끊기지 않습니다" onClick={goToChoices}>
+              <strong>{singlePathChoice ? "이어지는 길로" : "선택으로"}<span aria-hidden="true"> ↓</span></strong>
+            </button>
+          ) : (
+            <button type="button" className="event-choice-band-go" tabIndex={choiceBandShown ? 0 : -1} onClick={goToChoices}>
+              <span className="eyebrow">다음 행동</span>
+              <strong>{singlePathChoice ? "이어지는 길" : `선택 ${choiceBandCount}개`}<span aria-hidden="true"> ↓</span></strong>
+              {!revealDone ? <small>누르면 본문을 끝까지 보여 주고 이동합니다</small> : null}
+            </button>
+          )}
         </div>,
         document.body,
       ) : null}

@@ -910,7 +910,8 @@ export function fatalLoseLine(input: { cards: ReadonlyArray<{ id: string; label:
   const allRows = [...groups.entries()].map(([text, names]) => `${names.join("·")} ${text}`);
   // r239 (rubric 20/22): when the one visible row is the worst card and other cards of the hand would end the record too, the row says how many (simulator: a record-ending press named another card in the visible row in 4-7% of the cases; the pressed card's own row was behind 「다른 카드 보기」).
   const endingCards = new Set(details.filter((detail) => detail.ended).map((detail) => detail.id)).size;
-  const rows = input.compact && groups.size > 1 ? [`「${worst.label}」 ${worst.text} (가장 나쁜 카드${endingCards >= 2 ? ` · 기록이 끝나는 카드 ${endingCards}장` : ""})`] : allRows;
+  // r243 (rubric 8): the row ended in two brackets in a row (「… (부분이면 부상 26% · 감염 위험 7%) (가장 나쁜 카드)」). The label now stands in front of the card's name and the count after the numbers, so a row has one bracket at most.
+  const rows = input.compact && groups.size > 1 ? [`가장 나쁜 카드 「${worst.label}」 ${worst.text}${endingCards >= 2 ? ` · 기록이 끝나는 카드 ${endingCards}장` : ""}`] : allRows;
   // r237 (rubric 23): `allRows` is the per-card list; the screen writes only the worst card at every fight and opens this list behind 「다른 카드 보기」.
   return { text: `${head} ${rows.join(" / ")}`, head, rows, allRows, details };
 }

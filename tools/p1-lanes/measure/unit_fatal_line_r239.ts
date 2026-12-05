@@ -144,11 +144,11 @@ for (const { chapterId, event, isBoss } of combat) {
         if (JSON.stringify(handLineCompact.allRows) !== JSON.stringify(handLine.rows)) allRowsMismatch += 1; // r237: the list behind 「다른 카드 보기」 is the full per-card list
         const scoreOf = (d: { total: { injury: number; infection: number }; ended: boolean }) => (d.ended ? 1000 : 0) + d.total.injury + d.total.infection;
         const maxScore = Math.max(...handLine.details.map(scoreOf));
-        const named = handLineCompact.rows[0].match(/^「([^」]+)」/u)?.[1] ?? "";
+        const named = handLineCompact.rows[0].match(/^(?:가장 나쁜 카드 )?「([^」]+)」/u)?.[1] ?? ""; // r243: the label stands in front of the name (「가장 나쁜 카드 「…」 …[ · 기록이 끝나는 카드 N장]」), one bracket at most
         const namedScore = Math.max(-1, ...handLine.details.filter((d) => d.label === named).map(scoreOf));
-        const suffixed = / \(가장 나쁜 카드(?: · 기록이 끝나는 카드 \d+장)?\)$/u.test(handLineCompact.rows[0]);
+        const suffixed = /^가장 나쁜 카드 「/u.test(handLineCompact.rows[0]);
         if (handLineCompact.rows.length !== 1 || (suffixed && namedScore < maxScore - 1e-9)) { compactNotWorst += 1; if (compactSamples.length < 4) compactSamples.push({ event: event.event_id, text: handLineCompact.text, maxScore, namedScore }); }
-        if (handLine.rows.length === 1 && handLineCompact.rows[0].replace(/ \(가장 나쁜 카드(?: · 기록이 끝나는 카드 \d+장)?\)$/u, "") !== handLine.rows[0]) compactNotWorst += 1;
+        if (handLine.rows.length === 1 && handLineCompact.rows[0].replace(/^가장 나쁜 카드 /u, "").replace(/ · 기록이 끝나는 카드 \d+장$/u, "") !== handLine.rows[0]) compactNotWorst += 1;
       }
       const oldEffects = R.effectStatDeltas(afterEffects, from, limits, applies);
       const label = isBoss ? "boss" : "ordinary";
@@ -171,7 +171,9 @@ for (const { chapterId, event, isBoss } of combat) {
           const oldEnded = Math.ceil(oldInjury) >= limits.maxInjury || Math.ceil(oldInfection) >= limits.maxInfection;
           const handCard = hand.find((p) => p.id === pattern.id);
           const parsed = handLine && handCard ? parseLine(handLine.text, pattern.label, outcome) : null;
-          const parsedCompact = handLineCompact && handCard && handLineCompact.rows.length === 1 && handLineCompact.rows[0].startsWith(`「${pattern.label}」`) ? parseLine(handLineCompact.text, pattern.label, outcome) : null;
+          // r243: the compact row reads 「가장 나쁜 카드 「…」 … · 기록이 끝나는 카드 N장」; the label in front and the count behind are taken off before the numbers are read (the count has its own check below)
+          const compactRowPlain = handLineCompact ? handLineCompact.rows[0].replace(/^가장 나쁜 카드 /u, "").replace(/ · 기록이 끝나는 카드 \d+장$/u, "") : "";
+          const parsedCompact = handLineCompact && handCard && handLineCompact.rows.length === 1 && compactRowPlain.startsWith(`「${pattern.label}」`) ? parseLine(`${handLineCompact.head} ${compactRowPlain}`, pattern.label, outcome) : null;
           const shownByCard = Boolean(handCard) && (preview.failure.fatalChance >= 0.05 || preview.partial.fatalChance > 0) && (outcome === "failure" || preview.partial.fatalChance >= 0.005);
           if (shownByCard && real.ended) realEndIds.add(pattern.id);
           for (const t of [group(label), group("ALL")]) {
@@ -212,9 +214,9 @@ for (const { chapterId, event, isBoss } of combat) {
         }
       }
       // r239: 「(가장 나쁜 카드 · 기록이 끝나는 카드 N장)」 — N is the number of hand cards whose fatal roll really ended the record (store + finishBattle); no count when fewer than two.
-      if (handLineCompact && handLineCompact.rows.length === 1 && / \(가장 나쁜 카드/u.test(handLineCompact.rows[0])) {
+      if (handLineCompact && handLineCompact.rows.length === 1 && /^가장 나쁜 카드 「/u.test(handLineCompact.rows[0])) {
         countChecked += 1;
-        const shownN = Number(handLineCompact.rows[0].match(/기록이 끝나는 카드 (\d+)장\)$/u)?.[1] ?? 0);
+        const shownN = Number(handLineCompact.rows[0].match(/기록이 끝나는 카드 (\d+)장$/u)?.[1] ?? 0);
         const expectN = realEndIds.size >= 2 ? realEndIds.size : 0;
         if (shownN > 0) countShown += 1;
         if (shownN !== expectN) { countMismatch += 1; if (countSamples.length < 4) countSamples.push({ event: event.event_id, row: handLineCompact.rows[0], shownN, real: [...realEndIds] }); }
