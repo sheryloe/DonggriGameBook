@@ -94,6 +94,49 @@ async function screenChunkNeedsReload(chunkUrl: string | null, manualRetries: nu
   }
 }
 
+// r242 (r241 report ⑤-ㄴ): a tab that was open when a new release went live still runs the old bundle. The first screen it had not fetched yet asks for a chunk name that is gone, Pages answers it with index.html,
+// and the player met the 「다음 화면을 받지 못했습니다」 notice with a 「새로 열기」 button. That one case (the server answers, with HTML or with an index that no longer names this page's entry script) now reloads the page
+// by itself, once: the entry script this page runs is written to sessionStorage first, and a page that finds its own entry there does not reload again (a reload that brought the same old index back, a broken release)
+// and falls back to the notice. Nothing reloads when the last save failed (the notice warns about that instead), when the connection is down (the check cannot reach the server) or when sessionStorage is closed.
+const STALE_BUNDLE_RELOAD_KEY = "donggri-part1-stale-bundle-reload-v1";
+const STALE_BUNDLE_REOPENED_KEY = "donggri-part1-stale-bundle-reopened-v1";
+/** True on the one page load that follows such a reload: the resume gate says why the title came back. */
+const reopenedForNewRelease = (() => {
+  try {
+    if (typeof window === "undefined" || window.sessionStorage.getItem(STALE_BUNDLE_REOPENED_KEY) !== "1") return false;
+    window.sessionStorage.removeItem(STALE_BUNDLE_REOPENED_KEY);
+    return true;
+  } catch {
+    return false;
+  }
+})();
+let staleBundleCheck: Promise<boolean> | null = null;
+/** Resolves true when the page is on its way to a reload (the caller then keeps its 「장면을 준비하고 있습니다」 line up instead of raising the notice). */
+function reloadOnceForNewRelease(error: unknown, knownChunkUrl: string | null = null): Promise<boolean> {
+  staleBundleCheck ??= (async () => {
+    if (!(await screenChunkNeedsReload(failedChunkUrl(error) ?? knownChunkUrl, 0)) || getPart1LastSaveFailed()) return false;
+    const entry = document.querySelector<HTMLScriptElement>('script[type="module"][src]')?.getAttribute("src") ?? "";
+    try {
+      if (window.sessionStorage.getItem(STALE_BUNDLE_RELOAD_KEY) === entry) return false;
+      window.sessionStorage.setItem(STALE_BUNDLE_RELOAD_KEY, entry);
+      window.sessionStorage.setItem(STALE_BUNDLE_REOPENED_KEY, "1");
+    } catch {
+      return false;
+    }
+    window.location.reload();
+    return true;
+  })().then((reloading) => {
+    if (!reloading) staleBundleCheck = null;
+    return reloading;
+  });
+  return staleBundleCheck;
+}
+// Vite's build wraps every import() and raises this event when the chunk or one of its stylesheets cannot be fetched. The error still reaches lazyScreen below (the event is not cancelled); this only starts the check sooner
+// and covers an import() that is not a screen.
+if (typeof window !== "undefined") {
+  window.addEventListener("vite:preloadError", (event) => { void reloadOnceForNewRelease((event as Event & { payload?: unknown }).payload); });
+}
+
 function lazyScreen<M>(load: () => Promise<M>, pick: (module: M) => React.ComponentType | undefined): React.FC {
   let manualRetries = 0;
   // Measured in Chromium (r207 probe, one request for four import() calls): a module whose fetch failed stays failed for the life of the page, so importing the same address again
@@ -135,8 +178,11 @@ function lazyScreen<M>(load: () => Promise<M>, pick: (module: M) => React.Compon
         return loaded;
       } catch (error) {
         remember(error);
+        // r242: an old tab after a new release reloads here by itself (once); the promise is left pending so the 「장면을 준비하고 있습니다」 line stays until the page goes.
+        if (delay === 0 && await reloadOnceForNewRelease(error, failedUrl)) return new Promise<never>(() => undefined);
       }
     }
+    if (await reloadOnceForNewRelease(null, failedUrl)) return new Promise<never>(() => undefined);
     const needsReload = await screenChunkNeedsReload(failedUrl, manualRetries);
     throw new ScreenChunkLoadError(needsReload, () => { manualRetries += 1; Lazy = React.lazy(loadWithRetry); });
   };
@@ -260,7 +306,7 @@ const RESUME_SCREEN_LABELS: Record<string, string> = { PROLOGUE: "프롤로그",
 
 // r216 (gap #25): the settings panel's 「만든 것 · 버전」. The release number is the one hand-kept value here; the content and media ids come from the build's own runtimeClosure.json,
 // and the credit sentences are read from the same public/media-rights.json the footer notice and /service-info.html are built from (nothing is retyped, so it cannot drift from it).
-const PART1_RELEASE_LABEL = "r241";
+const PART1_RELEASE_LABEL = "r242";
 interface MediaRightsFile { declarations?: { art?: string; tts?: string; bgm_sfx?: string }; counts?: Record<string, number>; release_boundary?: string }
 function shortClosureId(value: string): string {
   const parts = String(value ?? "").split("-");
@@ -1042,7 +1088,8 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
           ) : notice ? (
             <section key={kind} className={`resource-status-banner resource-status-${kind} tactical-frame`} data-part1-resource-kind={kind} data-part1-resource-status={notice.status} role={kind === "content" ? "alert" : "status"}>
               {/* r241 (Codex rubric 39): there is no service worker, so a reload while the connection is down opens the browser's own error page. The offline notices for the record and the images say so and say the record stays on this device (the sound notice can stand beside them and stays short). */}
-              <span>{notice.message}{notice.status === "offline" && kind !== "audio" ? " 진행은 이 기기에 계속 저장됩니다. 연결이 끊긴 동안 새로고침하면 페이지가 열리지 않습니다." : ""}</span>
+              {/* r242: with the record notice and the image notice both up the two sentences stood on screen twice. They now follow one notice only: the record notice when it is offline, otherwise the image notice. */}
+              <span>{notice.message}{notice.status === "offline" && (kind === "content" || (kind === "image" && resourceNotices.content?.status !== "offline")) ? " 진행은 이 기기에 계속 저장됩니다. 연결이 끊긴 동안 새로고침하면 페이지가 열리지 않습니다." : ""}</span>
               <div>
                 <button type="button" onClick={() => {
                   void contentLoader.retryLastFailure(kind).then(() => {
@@ -1124,6 +1171,7 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
                   지난번에 멈춘 자리부터 이어서 할 수 있습니다. 계속하면 소리도
                   함께 다시 켜집니다.
                 </p>
+                {reopenedForNewRelease ? <p role="status" data-part1-reopened-for-release="true">새 버전이 올라와 화면을 새로 열었습니다. 저장된 진행은 그대로입니다.</p> : null}
                 <div className="resume-operation-readouts">
                   <span>{chapterLabel(currentChapterId ?? "CH01")}</span>
                   <span>{RESUME_SCREEN_LABELS[currentScreenId ?? ""] ?? "진행 중"}</span>

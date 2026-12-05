@@ -415,6 +415,22 @@ export const ChapterMapScreen: React.FC = () => {
     return () => query.removeEventListener?.("change", update);
   }, []);
 
+  // r242 (r241 report ⑧, Codex rubric 33/25): at 320 the board's head (rule line 34px, 「이동 규칙 더 보기」 46px, the 「다음 행동」 panel about 190px, the route line 68px) is 372-490px tall, so at 4 of the 33 places with somewhere to go
+  // (YD-03, YD-07, MJ-04, MJ-07) no card the player can move to was 60 % inside the first window. At 340px and below those four rows fold behind one row that names the next action and a 44px 「펼치기」 button
+  // (aria-expanded; one press shows all of them, nothing is removed). The rows stay in the DOM (map-polish.css hides them), so the map's aria-describedby text and the refs keep working. 360px and wider never render the row.
+  const [narrowHead, setNarrowHead] = useState(() => (typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(max-width: 340px)").matches : false));
+  useEffect(() => {
+    const query = window.matchMedia?.("(max-width: 340px)");
+    if (!query) return undefined;
+    const update = () => setNarrowHead(query.matches);
+    update();
+    query.addEventListener?.("change", update);
+    return () => query.removeEventListener?.("change", update);
+  }, []);
+  const [headOpen, setHeadOpen] = useState(false);
+  const headFolded = narrowHead && !headOpen;
+  const headFoldRowRef = useRef<HTMLDivElement>(null);
+
   useLayoutEffect(() => {
     const autoFocusNodeId = pendingTravel?.chapterId === currentChapterId
       ? nextTravelNodeId ?? currentNodeId
@@ -476,11 +492,30 @@ export const ChapterMapScreen: React.FC = () => {
       }
       // r233 (rubric 48): the board toolbar (내 위치 보기 / 이곳 사건 열기 / 이동 목표 보기) must not end up half under the sticky HUD (axe target-size: partially obscured; seen at 360x740 once the board got shorter).
       // The page moves a few pixels so the toolbar sits wholly under the HUD (when the places keep their room) or wholly below it (when they still fit); otherwise the position is left alone.
+      const foldedHeadToggleRect = (): DOMRect | undefined => document.querySelector<HTMLElement>('.map-board-heading[data-map-head-fold="closed"] [data-map-head-fold-toggle="true"]')?.getBoundingClientRect();
+      const cutByHudOrWindowTop = (control: { top: number; bottom: number }, by: number): boolean => {
+        const top = control.top - by;
+        const bottom = control.bottom - by;
+        return (top < hudHeight + 2 && bottom > hudHeight - 1) || (top < 0 && bottom > 0);
+      };
       const clearOfToolbarStraddle = (candidateTop: number): number => {
         const toolbar = document.querySelector<HTMLElement>(".map-board-tools button");
         if (!toolbar) return candidateTop;
         const shift = candidateTop - window.scrollY;
         const toolRect = toolbar.getBoundingClientRect();
+        // r242: 340px and below, the folded head's 「펼치기」 button stands above the toolbar (a warning row can stand between them) and was cut by the HUD the same way (first r242 preview, 320 run, chapter-2 arrival:
+        // axe target-size, 64x19px left). While the head is folded both buttons are checked, each on its own (wholly under the HUD inside the window, wholly below it, or scrolled away), and the nearest position
+        // within 240px where neither is cut is taken: further down when the places keep their room under the HUD, back up when they still fit above the bar. Wider layouts never have the button and use the rule below unchanged.
+        const foldRect = foldedHeadToggleRect();
+        if (foldRect) {
+          const clear = (by: number) => !cutByHudOrWindowTop(toolRect, by) && !cutByHudOrWindowTop(foldRect, by);
+          if (clear(shift)) return candidateTop;
+          for (let distance = 1; distance <= 240; distance += 1) {
+            if (spanTop - (shift + distance) >= hudHeight + 4 && clear(shift + distance)) return candidateTop + distance;
+            if (candidateTop - distance >= 0 && spanBottom - (shift - distance) <= visibleBottom && clear(shift - distance)) return candidateTop - distance;
+          }
+          return candidateTop;
+        }
         const toolTop = toolRect.top - shift;
         const toolBottom = toolRect.bottom - shift;
         // r234 (rubric 48): a toolbar that is wholly under the HUD but runs off the top of the window (e.g. -6..38px at 320x640, a board folded to two or three cards) is still 「partially obscured」 to axe (the HUD's cards do not tile the strip: smallest free space 13.7px, serious, seen once in a 320 full run).
@@ -493,8 +528,37 @@ export const ChapterMapScreen: React.FC = () => {
         if (spanBottom - shift + reveal <= visibleBottom && candidateTop - reveal >= 0) return candidateTop - reveal;
         return candidateTop;
       };
+      // r242: 340px and below. With the head folded the arrival scroll starts from a shorter page, and at one of the 33 places with somewhere to go (NR-06: own card 236px, one card above, one below, 405px between the HUD and the bar)
+      // the toolbar rule above pushed the page 48px further and left both cards under 60 % (49 % and 29 %). When no card the player can move to is 60 % inside the band between the HUD and the fixed bar, the nearest scroll
+      // position (searched 200px either way) is taken where one is, the own card stays whole in the band and neither button is cut by the HUD or the window's top. Positions that already show such a card are left alone.
+      const keepReachableInView = (candidateTop: number): number => {
+        if (!window.matchMedia?.("(max-width: 340px)").matches) return candidateTop;
+        const shift = candidateTop - window.scrollY;
+        const cards = Array.from(canvasRef.current?.querySelectorAll<HTMLButtonElement>("button[data-map-node-id].reachable:not(.current):not(:disabled)") ?? []).map((element) => element.getBoundingClientRect()).filter((cardRect) => cardRect.height > 0);
+        if (cards.length === 0) return candidateTop;
+        const bandTop = hudHeight;
+        // the bar's top edge once it is up: its height plus the gap its CSS keeps under it (10px at these widths)
+        const bandBottom = nextBar && nextBarHeight > 0 ? window.innerHeight - nextBar.offsetHeight - (parseFloat(getComputedStyle(nextBar).bottom) || 0) : window.innerHeight;
+        const seen = (cardRect: DOMRect, by: number) => (Math.min(cardRect.bottom - by, bandBottom) - Math.max(cardRect.top - by, bandTop)) / cardRect.height;
+        if (cards.some((cardRect) => seen(cardRect, shift) >= 0.6)) return candidateTop;
+        const own = currentRect ?? (autoFocusNodeId === currentNodeId ? rect : undefined);
+        const toolRect = document.querySelector<HTMLElement>(".map-board-tools button")?.getBoundingClientRect();
+        const foldRect = foldedHeadToggleRect();
+        const fits = (by: number): boolean => {
+          if (window.scrollY + by < 0) return false;
+          if (!cards.some((cardRect) => seen(cardRect, by) >= 0.62)) return false;
+          if (own && own.height <= bandBottom - bandTop - 6 && (own.top - by < bandTop + 4 || own.bottom - by > bandBottom - 2)) return false;
+          if ((toolRect && cutByHudOrWindowTop(toolRect, by)) || (foldRect && cutByHudOrWindowTop(foldRect, by))) return false;
+          return true;
+        };
+        for (let distance = 1; distance <= 200; distance += 1) {
+          if (fits(shift - distance)) return candidateTop - distance;
+          if (fits(shift + distance)) return candidateTop + distance;
+        }
+        return candidateTop;
+      };
       if (spanTop >= visibleTop && spanBottom <= visibleBottom) {
-        const keptTop = clearOfToolbarStraddle(window.scrollY);
+        const keptTop = keepReachableInView(clearOfToolbarStraddle(window.scrollY));
         if (Math.abs(keptTop - window.scrollY) >= 1) { window.scrollTo({ top: keptTop, behavior: "auto" }); firstScrollY = window.scrollY; }
         if (attempt < 2) settleTimer = window.setTimeout(() => settle(attempt + 1), 420);
         return;
@@ -506,7 +570,7 @@ export const ChapterMapScreen: React.FC = () => {
           ? Math.max(0, window.scrollY + (spanBottom > visibleBottom ? spanBottom - visibleBottom : spanTop - visibleTop))
           : Math.max(0, window.scrollY + rect.top - Math.max(visibleTop, (window.innerHeight - rect.height) / 2));
       const jump = reduceMotion || compactLandscape || (freshAtTop && attempt <= 1);
-      window.scrollTo({ top: clearOfToolbarStraddle(top), behavior: jump ? "auto" : "smooth" });
+      window.scrollTo({ top: keepReachableInView(clearOfToolbarStraddle(top)), behavior: jump ? "auto" : "smooth" });
       if (jump && freshAtTop && attempt === 0) { firstScrollY = window.scrollY; settleTimer = window.setTimeout(() => settle(1), 220); }
     };
     settleTimer = window.setTimeout(() => settle(0), compactLandscape ? 0 : freshAtTop ? 90 : 180);
@@ -554,12 +618,13 @@ export const ChapterMapScreen: React.FC = () => {
     return () => { observer.disconnect(); root.style.removeProperty("--map-bar-height"); };
   }, [mapBarElement]);
   useEffect(() => {
-    const element = primaryActionRef.current;
+    // r242: while the head is folded (340px and below) the 「다음 행동」 panel is not drawn, so the row that stands for it is the one watched; the fixed bar then appears only once that row has scrolled away, as before.
+    const element = headFolded ? headFoldRowRef.current : primaryActionRef.current;
     if (!element || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(([entry]) => setSummaryOutOfView(!entry.isIntersecting), { threshold: 0 });
     observer.observe(element);
     return () => observer.disconnect();
-  }, [chapter?.chapter_id]);
+  }, [chapter?.chapter_id, headFolded]);
   // r212 (item 3): the 「누적 부담 N / 기준」 line reads its threshold from the chapter 5 ending table, which a run loads only when chapter 4 ends. Once any strain has built up the table is fetched here (a failed fetch changes nothing: the line just stays out).
   const [, setEndingTableReady] = useState(false);
   const strainBuilt = Number(store.stats["route.strain"] ?? 0) > 0;
@@ -904,13 +969,21 @@ export const ChapterMapScreen: React.FC = () => {
         </aside>
 
         <div className="map-board glass-panel tactical-frame" style={{ border: "none", background: "rgba(0, 0, 0, 0.3)" }}>
-          <header className="map-board-heading">
+          <header className="map-board-heading" data-map-head-fold={narrowHead ? (headOpen ? "open" : "closed") : undefined}>
             <h2>{chapterLabel(chapter.chapter_id)} 지역 지도</h2>
             {mapNote ? <p className="choice-coach tactical-frame" data-part1-map-note="true" role="note">밝게 켜진 구역을 누르면 바로 이동합니다. 카드에 적힌 시간·소음·오염이 그 이동으로 치르는 값입니다.</p> : null}
+            {narrowHead ? (
+              <div ref={headFoldRowRef} className="map-head-fold-row" data-map-head-fold-row="true">
+                <p className="map-head-fold-line" data-map-head-fold-line="true">{headOpen
+                  ? "이동 규칙 · 다음 행동 · 경로 값"
+                  : <><span className="map-head-fold-line__label">다음 행동</span>{` ${nextActionTitle}`}{suggestedDeadlineNote && suggestedHoursLeft !== null && suggestedHoursLeft <= 2 && !(travelTarget && !suggestedNode) ? <span className="map-head-fold-line__tight" data-map-head-fold-deadline="true">{` · ${suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft)} 남음`}`}</span> : null}</>}</p>
+                <button type="button" className="secondary-action tactical-frame" data-map-head-fold-toggle="true" aria-expanded={headOpen} aria-controls={`map-route-help map-help-fold map-next-action${showRouteAxes ? " map-route-axes" : ""}`} aria-label={headOpen ? "이동 규칙·다음 행동·경로 값 접기" : "이동 규칙·다음 행동·경로 값 펼치기"} onClick={() => setHeadOpen((value) => !value)}>{headOpen ? "접기" : "펼치기"}</button>
+              </div>
+            ) : null}
             {/* r205: the help under the title was five paragraphs on a 375 phone. The one line that names the two buttons stays (it is the aria-describedby text of the map); the exit, travel and
                 hour rules (same sentences as before, r197 / StatsModal data-stat-rule) fold behind 「이동 규칙 더 보기」. */}
             <p id="map-route-help">밝은 구역 = 이동 · 「이곳 사건 열기」 = 이곳의 사건·휴식·추가 탐색</p>
-            <details className="map-help-fold tactical-frame" data-map-help-fold="true" onToggle={(toggle) => { if ((toggle.currentTarget as HTMLDetailsElement).open) setHelpFoldOpens((count) => count + 1); }}>
+            <details id="map-help-fold" className="map-help-fold tactical-frame" data-map-help-fold="true" onToggle={(toggle) => { if ((toggle.currentTarget as HTMLDetailsElement).open) setHelpFoldOpens((count) => count + 1); }}>
               <summary>이동 규칙 더 보기</summary>
               {helpFoldOpens > 0 ? <AxisStatNote className="map-route-rule" dataName="data-map-axis-stat-note" reopened={helpFoldOpens > 1} /> : null}
               <p className="map-route-rule" data-map-rule="exit-hold">출구에서 「탈출 보류」일 때 누르면 남은 일을 버리고 탈출합니다.</p>
@@ -919,7 +992,7 @@ export const ChapterMapScreen: React.FC = () => {
               {combatAhead ? <p className="map-combat-hour-note" data-map-combat-hour="true">이동 시간은 카드마다 적혀 있습니다. 교전은 이기든 지든 1시간이 더 흐릅니다.</p> : null}
               {combatAhead ? <p className="map-route-rule" data-map-rule="sure-card-price">교전 카드는 손패에서 성공률이 가장 낮은 카드보다 확실할수록 성공해도 기력이 더 듭니다(카드에 「성공해도 기력 −N」, 가장 낮은 카드는 값이 없습니다). 기력은 휴식과 장이 바뀔 때의 하룻밤으로 돌아옵니다.</p> : null}
             </details>
-            <section ref={primaryActionRef} className="map-primary-action tactical-frame" aria-label="다음 이동 요약">
+            <section ref={primaryActionRef} id="map-next-action" className="map-primary-action tactical-frame" aria-label="다음 이동 요약">
               <div>
                 <p className="eyebrow">다음 행동</p>
                 <strong>{nextActionTitle}</strong>
@@ -934,7 +1007,7 @@ export const ChapterMapScreen: React.FC = () => {
               </div>
             </section>
             {/* r223 (rubric 10): the four route axes sit right under the 「다음 행동」 summary, above the warnings, so they are on the first screen with it. */}
-            {showRouteAxes ? <p className="map-route-axes tactical-frame" data-map-route-axes="true" role="note" title="결말 조건은 이 네 경로 값을 읽습니다. 「…성향」 점수는 읽지 않습니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다." aria-label={`결말이 읽는 경로 값. ${routeAxesText}.${lastAxisText ? ` ${lastAxisText}.` : ""}${lastAxisWhat ? ` ${lastAxisWhat}` : ""} 성향 점수는 결말 조건에 쓰이지 않습니다.`}>{routeAxesText}{lastAxisText ? <span className="map-route-axes__last" data-map-axis-last="true">{` · ${lastAxisText}`}</span> : null}{lastAxisWhat ? <span className="map-route-axes__what" data-map-axis-what="true">{` ${lastAxisWhat}`}</span> : null}{lastAxisWhat ? <AxisExplainedMarker /> : null}</p> : null}
+            {showRouteAxes ? <p id="map-route-axes" className="map-route-axes tactical-frame" data-map-route-axes="true" role="note" title="결말 조건은 이 네 경로 값을 읽습니다. 「…성향」 점수는 읽지 않습니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다." aria-label={`결말이 읽는 경로 값. ${routeAxesText}.${lastAxisText ? ` ${lastAxisText}.` : ""}${lastAxisWhat ? ` ${lastAxisWhat}` : ""} 성향 점수는 결말 조건에 쓰이지 않습니다.`}>{routeAxesText}{lastAxisText ? <span className="map-route-axes__last" data-map-axis-last="true">{` · ${lastAxisText}`}</span> : null}{lastAxisWhat ? <span className="map-route-axes__what" data-map-axis-what="true">{` ${lastAxisWhat}`}</span> : null}{lastAxisWhat ? <AxisExplainedMarker /> : null}</p> : null}
             {recoveryWarning ? <p className="map-recovery-warning tactical-frame" data-map-recovery-warning="true" role="note" style={{ color: "var(--primary-color)" }}>{recoveryWarning}</p> : null}
             {interruptedFightNote ? <p className="map-recovery-warning tactical-frame" data-map-battle-resume-note="true" data-part1-battle-resume-note="true" role="note">{interruptedFightNote}</p> : null}
             {strainLine ? <p className="map-recovery-warning map-strain-line tactical-frame" data-map-strain-line="true" role="note" style={{ color: "var(--gold-color)" }}>{strainLine}</p> : null}
@@ -1115,7 +1188,7 @@ export const ChapterMapScreen: React.FC = () => {
       {/* Portalled to <body>: the board's backdrop-filter and the screen's entrance transform would pin a fixed bar to the board. */}
       {typeof document !== "undefined" ? createPortal(
             <div ref={setMapBarElement} role="region" aria-label="다음 행동 안내" className="map-mobile-next tactical-frame map-screen-mobile-next" data-map-mobile-next={summaryOutOfView ? "shown" : "hidden"} data-map-bar-alerts={barAlertCount} aria-hidden={summaryOutOfView ? undefined : true}>
-              <button type="button" className="map-mobile-next-summary" tabIndex={summaryOutOfView ? 0 : -1} onClick={() => primaryActionRef.current?.scrollIntoView({ block: "center", behavior: "smooth" })}>
+              <button type="button" className="map-mobile-next-summary" tabIndex={summaryOutOfView ? 0 : -1} onClick={() => (headFolded ? headFoldRowRef.current : primaryActionRef.current)?.scrollIntoView({ block: "center", behavior: "smooth" })}>
                 <span className="eyebrow">다음 행동</span>
                 <strong>{nextActionTitle}</strong>
                 {barRecoveryLine ? <small className="map-mobile-next-alert" data-map-bar-recovery="true" style={{ color: "var(--primary-color)", fontWeight: 700 }}>{barRecoveryLine}</small> : null}
