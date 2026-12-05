@@ -488,3 +488,13 @@
   to { opacity: 1; transform: none; }
 }
 
+
+/* r241 (USER-20261205-P1-R241-PRERELEASE, Codex rubric 33/26): at 320px the rows between the HUD and the first choice card stood 12 px apart with extra margins on the fold button, the carry line and the
+   「다음 행동」 pointer, and 22 of the 245 scenes with choices had their first card start below a 640 px window. Only the spacing changes here (no row, sentence or number is removed); pages wider than 340 px keep theirs. */
+@media (max-width: 340px) {
+  main.event-screen .event-layout.novel-event-layout { gap: 6px; }
+  main.event-screen .event-layout.novel-event-layout > .event-copy { gap: 8px; }
+  main.event-screen .event-copy > .event-body-toggle { margin-top: 2px; }
+  main.event-screen .event-copy > .event-carry-line { margin-top: 0; }
+  main.event-screen .event-copy > .event-inline-band { margin-top: 4px; }
+}

@@ -302,7 +302,7 @@
 .ending-coda-fold { margin-top: 12px; }
 .ending-coda-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 6px 12px; background: rgba(156, 207, 214, 0.1); border: 1px solid var(--line-soft); color: var(--accent-color); font-weight: 800; cursor: pointer; list-style: none; }
 .ending-coda-fold > summary::-webkit-details-marker { display: none; }
-.ending-coda-fold > summary::after { content: "펴기"; font-size: 0.78rem; font-weight: 800; }
+.ending-coda-fold > summary::after { content: "펴기"; font-size: 0.78rem; font-weight: 800; white-space: nowrap; flex: none; } /* r241: at 320px the two letters broke into 「펴 / 기」; the label keeps its width and the title beside it wraps instead. */
 .ending-coda-fold[open] > summary::after { content: "접기"; }
 .ending-coda-fold > summary:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 

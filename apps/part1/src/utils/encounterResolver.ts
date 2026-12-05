@@ -914,3 +914,38 @@ export function fatalLoseLine(input: { cards: ReadonlyArray<{ id: string; label:
   // r237 (rubric 23): `allRows` is the per-card list; the screen writes only the worst card at every fight and opens this list behind 「다른 카드 보기」.
   return { text: `${head} ${rows.join(" / ")}`, head, rows, allRows, details };
 }
+
+/**
+ * r241 (USER-20261205-P1-R241-PRERELEASE, rubric 43): the four cards on screen are written next to the save every time a hand is drawn, and a fight that is reopened after a reload shows those same cards.
+ * Until r240 the reopened fight kept its distance and stats but drew a new hand, so a reload was a free redraw. The record names the fight (chapter, place, event, enemy), the round, the cards used so far,
+ * whether the threat is read and whether a boss is in its second half; a record that does not match all of these, or that names a card this build does not have, is ignored and the hand is drawn as before
+ * (so a save made before r241, an imported save and a save from another browser draw a new hand). It lives in its own storage item (ENCOUNTER_HAND_STORAGE_KEY), not in the save record.
+ */
+export const ENCOUNTER_HAND_STORAGE_KEY = "donggri-part1-battle-hand-v1";
+export interface EncounterHandMark {
+  fight: string;
+  rounds: number;
+  observed: boolean;
+  secondPhase: boolean;
+  used: Readonly<Record<string, number>>;
+}
+const encounterHandUsedKey = (used: Readonly<Record<string, number>> | undefined): string => Object.entries(used ?? {}).filter(([, count]) => Number(count) > 0).map(([id, count]) => `${id}:${Math.floor(Number(count))}`).sort().join(",");
+export function encodeEncounterHand(mark: EncounterHandMark, cardIds: readonly string[]): string {
+  return JSON.stringify({ v: 1, fight: mark.fight, rounds: mark.rounds, observed: mark.observed, secondPhase: mark.secondPhase, used: encounterHandUsedKey(mark.used), ids: [...cardIds] });
+}
+export function restoreEncounterHand(raw: string | null | undefined, mark: EncounterHandMark): EncounterPattern[] | null {
+  if (typeof raw !== "string" || raw.length === 0 || raw.length > 2000) return null;
+  let saved: unknown;
+  try { saved = JSON.parse(raw); } catch { return null; }
+  if (!saved || typeof saved !== "object") return null;
+  const record = saved as { v?: unknown; fight?: unknown; rounds?: unknown; observed?: unknown; secondPhase?: unknown; used?: unknown; ids?: unknown };
+  if (record.v !== 1 || record.fight !== mark.fight || record.rounds !== mark.rounds || record.observed !== mark.observed || record.secondPhase !== mark.secondPhase || record.used !== encounterHandUsedKey(mark.used)) return null;
+  if (!Array.isArray(record.ids) || record.ids.length < 1 || record.ids.length > 4 || new Set(record.ids).size !== record.ids.length) return null;
+  const cards: EncounterPattern[] = [];
+  for (const id of record.ids) {
+    const card = typeof id === "string" ? ENCOUNTER_PATTERNS.find((pattern) => pattern.id === id) : undefined;
+    if (!card) return null;
+    cards.push(card);
+  }
+  return cards;
+}

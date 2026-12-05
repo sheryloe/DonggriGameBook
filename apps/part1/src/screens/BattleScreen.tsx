@@ -22,7 +22,7 @@ import { markInteraction } from "../utils/telemetry";
 import { shouldApplyEffect } from "../engine/effectConditions";
 import type { EncounterPattern, PatternTag } from "../utils/encounterPatterns";
 import {
-  EXHAUSTION_NOTE, PRESSURE_OVERFLOW_RATIO, isExhausted, boundedRecoveryGain, winBreatherGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, partialChancePercent, chapterEncounterHint, encounterReadByRounds, ensureAffordableEncounterPatterns, orderOfferedPatterns, pickEncounterPatterns, previewEncounterPattern, repeatNote, repeatShortNote, bossSecondPhaseNote, BOSS_SECOND_MOVE, encounterBossProfile, inBossSecondPhase, resolveEncounterPattern, survivalLoadoutBonus, OBSERVED_CHANCE_BONUS, THREAT_MOVES, THREAT_MOVE_CHANCE_BONUS, SURE_PRICE_BAND, SURE_PRICE_PER_POINT, SURE_PRICE_KNEE, SURE_PRICE_SLOW_PER_POINT, SURE_PRICE_CAP, handSureFloor, threatMoveAnswered, threatMoveCardNote, threatMoveExplain, threatMoveFor, type EncounterPatternPreview, type EncounterResolution, encounterSettlement, settlementAfterEffects, fatalLoseLine } from "../utils/encounterResolver";
+  EXHAUSTION_NOTE, PRESSURE_OVERFLOW_RATIO, isExhausted, boundedRecoveryGain, winBreatherGain, bossRuleLabel, canAffordEncounterPattern, chancePercent, partialChancePercent, chapterEncounterHint, encounterReadByRounds, ensureAffordableEncounterPatterns, orderOfferedPatterns, pickEncounterPatterns, previewEncounterPattern, repeatNote, repeatShortNote, bossSecondPhaseNote, BOSS_SECOND_MOVE, encounterBossProfile, inBossSecondPhase, resolveEncounterPattern, survivalLoadoutBonus, OBSERVED_CHANCE_BONUS, THREAT_MOVES, THREAT_MOVE_CHANCE_BONUS, SURE_PRICE_BAND, SURE_PRICE_PER_POINT, SURE_PRICE_KNEE, SURE_PRICE_SLOW_PER_POINT, SURE_PRICE_CAP, handSureFloor, threatMoveAnswered, threatMoveCardNote, threatMoveExplain, threatMoveFor, type EncounterPatternPreview, type EncounterResolution, encounterSettlement, settlementAfterEffects, fatalLoseLine, ENCOUNTER_HAND_STORAGE_KEY, encodeEncounterHand, restoreEncounterHand } from "../utils/encounterResolver";
 
 import "../styles/battle-polish.css";
 
@@ -392,6 +392,8 @@ const BattleEncounter: React.FC = () => {
   // r221: a read card that landed, or three cards played: the threat counts as read (weak point open, read bonus on every card).
   const isObserved = readLanded || encounterReadByRounds(usedPatterns);
   const [patternRoll, setPatternRoll] = useState(0);
+  // r241 (rubric 43): a fight reopened after a reload reads the hand that was written when it was last drawn (see restoreEncounterHand); a new fight never reads it.
+  const [savedHandRaw] = useState<string | null>(() => { if (!resumed) return null; try { return localStorage.getItem(ENCOUNTER_HAND_STORAGE_KEY); } catch { return null; } });
   // r212: 「이 교전 자동 진행」: whether it is running, the short record of what it chose and how each round went, the line that says why it stopped, and 「건너뛰기」 (no wait between rounds).
   const [autoRun, setAutoRun] = useState(false);
   const [autoNote, setAutoNote] = useState<string | null>(null);
@@ -633,8 +635,17 @@ const BattleEncounter: React.FC = () => {
   const bossSecondPhase = inBossSecondPhase({ isBoss, pressurePercent });
   const offeredPatterns = useMemo(() => {
     const draw = drawInputsRef.current;
+    // r241: the same four cards as before the reload, as long as nothing was played since (round, cards used, read and boss half are the ones the hand was written with).
+    const restored = savedHandRaw ? restoreEncounterHand(savedHandRaw, { fight: contextKey, rounds: roundsPlayedRef.current, observed: isObserved, secondPhase: bossSecondPhase, used: usedPatternsRef.current }) : null;
+    if (restored) return restored;
     return orderOfferedPatterns(ensureAffordableEncounterPatterns(pickEncounterPatterns(currentChapterId, frameTone, isObserved, draw.loadout, contextKey, draw.injury, draw.infection, bossSecondPhase), draw.stamina), usedPatternsRef.current);
   }, [contextKey, currentChapterId, frameTone, isObserved, patternRoll, bossSecondPhase]);
+  // r241: every hand that reaches the screen is written with the state it was drawn in; a reload reads it back above.
+  useEffect(() => {
+    if (!battleState?.active) return;
+    try { localStorage.setItem(ENCOUNTER_HAND_STORAGE_KEY, encodeEncounterHand({ fight: contextKey, rounds: roundsPlayedRef.current, observed: isObserved, secondPhase: bossSecondPhase, used: usedPatternsRef.current }, offeredPatterns.map((pattern) => pattern.id))); } catch { /* without it the hand is drawn again after a reload, as before r241 */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [offeredPatterns]);
   // r237 (rubric 17): the certainty price is measured from the lowest-odds card of this hand (handSureFloor), so every hand has a card with no price; the same floor goes into the preview, the press, the auto run and the settlement.
   const resolutionContext = useMemo(() => ({ ...baseResolutionContext, sureFloor: handSureFloor(offeredPatterns, baseResolutionContext) }), [baseResolutionContext, offeredPatterns]);
   const minPatternCost = Math.min(...offeredPatterns.map((pattern) => pattern.staminaCost), 999);

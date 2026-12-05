@@ -260,7 +260,7 @@ const RESUME_SCREEN_LABELS: Record<string, string> = { PROLOGUE: "프롤로그",
 
 // r216 (gap #25): the settings panel's 「만든 것 · 버전」. The release number is the one hand-kept value here; the content and media ids come from the build's own runtimeClosure.json,
 // and the credit sentences are read from the same public/media-rights.json the footer notice and /service-info.html are built from (nothing is retyped, so it cannot drift from it).
-const PART1_RELEASE_LABEL = "r240";
+const PART1_RELEASE_LABEL = "r241";
 interface MediaRightsFile { declarations?: { art?: string; tts?: string; bgm_sfx?: string }; counts?: Record<string, number>; release_boundary?: string }
 function shortClosureId(value: string): string {
   const parts = String(value ?? "").split("-");
@@ -1041,7 +1041,8 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
             </section>
           ) : notice ? (
             <section key={kind} className={`resource-status-banner resource-status-${kind} tactical-frame`} data-part1-resource-kind={kind} data-part1-resource-status={notice.status} role={kind === "content" ? "alert" : "status"}>
-              <span>{notice.message}</span>
+              {/* r241 (Codex rubric 39): there is no service worker, so a reload while the connection is down opens the browser's own error page. The offline notices for the record and the images say so and say the record stays on this device (the sound notice can stand beside them and stays short). */}
+              <span>{notice.message}{notice.status === "offline" && kind !== "audio" ? " 진행은 이 기기에 계속 저장됩니다. 연결이 끊긴 동안 새로고침하면 페이지가 열리지 않습니다." : ""}</span>
               <div>
                 <button type="button" onClick={() => {
                   void contentLoader.retryLastFailure(kind).then(() => {
