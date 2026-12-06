@@ -163,7 +163,7 @@ export const BriefingScreen: React.FC = () => {
             ) : null}
             {/* Gamer review 29/10: the two ways a record ends, with where the player stands right now. */}
             <p className="briefing-loss-note" data-briefing-loss-conditions="true" style={{ marginTop: "10px", color: "var(--text-muted)", fontSize: "0.86rem", lineHeight: 1.6 }}>
-              기록이 끊기는 조건: 부상 누적 {maxInjury}%(현재 {currentInjury}%) 또는 감염 위험 {maxInfection}%(현재 {currentInfection}%)
+              기록이 끝나는 조건: 부상 누적 {maxInjury}%(현재 {currentInjury}%) 또는 감염 위험 {maxInfection}%(현재 {currentInfection}%)
               {chapterDeadlines.length > 0 ? " · 기한을 넘기면 그 의뢰는 실패로 닫힙니다" : ""}.
             </p>
             </details>

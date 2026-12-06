@@ -1031,7 +1031,18 @@ const EventScreenBody: React.FC = () => {
   // for as long as the lines were read (13-23 s). While the recording still plays, the text is done and the first card (or the first chapter's 「선택지 열기」) is not yet in the window, the fixed bar comes back as a small
   // 「선택으로 ↓」 button at the bottom right: one press scrolls the card under the HUD and moves the focus to it. The recording is not stopped (goToChoices only finishes a text that is still typing) and nothing is folded.
   // It leaves as soon as the card is in the window or the recording ends. With the voice off the wait is over in the same task (bodyVoiceDoneFor), so the button is never drawn; above 480px the bar has no box at all.
-  const voiceShortcutWanted = revealDone && choiceBandCount > 0 && Boolean(event?.event_id) && bodyVoiceDoneFor !== event?.event_id;
+  // r244 (r243 report ⑥-4): a scene whose recording never starts (no file for it, a refused play) still passed through the waiting state for up to a second, and the button flashed for 0.3-0.4 s in 2 of 88 scenes.
+  // The button now needs a recording of this scene to have actually started (audio.ts publishes "voice-playback-started" from the clip's own play event); it stays through the 0.26 s between two lines and leaves when the wait is released.
+  const [voiceHeardFor, setVoiceHeardFor] = React.useState<string | null>(null);
+  React.useEffect(() => {
+    const eventId = event?.event_id ?? null;
+    setVoiceHeardFor(null);
+    if (!eventId || typeof window === "undefined") return undefined;
+    const onAudioState = (stateEvent: Event) => { if ((stateEvent as CustomEvent<{ kind?: string }>).detail?.kind === "voice-playback-started") setVoiceHeardFor(eventId); };
+    window.addEventListener("part1-audio-state", onAudioState);
+    return () => window.removeEventListener("part1-audio-state", onAudioState);
+  }, [event?.event_id]);
+  const voiceShortcutWanted = revealDone && choiceBandCount > 0 && Boolean(event?.event_id) && bodyVoiceDoneFor !== event?.event_id && voiceHeardFor === event?.event_id;
   // Only a real wait counts (VOICE_SHORTCUT_WAIT_MS), as with the fold: a scene without voice passes through the waiting state for a moment, and the bar's words must not change while it fades out at the end of the typing.
   const [voiceShortcutLateFor, setVoiceShortcutLateFor] = React.useState<string | null>(null);
   React.useEffect(() => {
@@ -1082,21 +1093,32 @@ const EventScreenBody: React.FC = () => {
             if (rect.right > 0 && rect.left < window.innerWidth && getComputedStyle(control).visibility !== "hidden") rects.push(rect);
           }
           const hits = (zoneTop: number, zoneBottom: number) => rects.filter((rect) => rect.bottom > zoneTop && rect.top < zoneBottom);
-          const baseBottom = viewport - 8;
+          // r244: the voice shortcut is a strip on the window's bottom edge (event-polish.css), the typing bar rests 8px above it.
+          const baseBottom = voice ? viewport : viewport - 8;
           // r230 (rubric 26): a line that is being typed is text too: when it sits where the bar is (measured up to 49px of overlap in the 320 runs), the bar steps aside until the text has moved on
           // (a control under the bar lifts it, text cannot be lifted over, so the bar is hidden; 건너뛰기 stays at the top of the text).
           const textRects = Array.from(document.querySelectorAll<HTMLElement>(".event-screen .scene-block .typing-container, .event-screen .event-title")).map((node) => node.getBoundingClientRect()).filter((rect) => rect.width >= 2 && rect.height >= 2);
           const textHits = (zoneTop: number, zoneBottom: number) => textRects.some((rect) => rect.bottom > zoneTop && rect.top < zoneBottom);
-          // (the voice shortcut stands over finished text by design: it is a 44px button in the corner, and the text under it is one scroll away; a control under it still lifts or hides it)
+          // (the voice shortcut stands over finished text by design. r243 drew it as a 114px button in the bottom right corner, which hid the ends of two lines; r244 draws a strip across the window's bottom edge, so the window is
+          // 45px shorter while it is up and no line is half covered. The page always goes on under it (the first card is below the window whenever it shows), so every line can be scrolled above it. A control under it still lifts or hides it;
+          // lifted, the box is r243's small one at the right again (event-polish.css), because a strip in the middle of the window would lie across whole lines.)
           if (!voice && textHits(baseBottom - bandHeight, baseBottom)) show = false;
-          const bandLeft = voice ? (choiceBandRef.current?.getBoundingClientRect().left ?? 0) : 0;
-          const blockers = show ? hits(baseBottom - bandHeight - 2, viewport).filter((rect) => !voice || rect.right > bandLeft - 2) : [];
+          const blockers = show ? hits(baseBottom - bandHeight - 2, viewport) : [];
           if (blockers.length > 0) {
             const hud = document.querySelector<HTMLElement>(".hud-container");
             const hudBottom = hud && ["sticky", "fixed"].includes(getComputedStyle(hud).position) ? hud.getBoundingClientRect().bottom : 0;
-            const liftedBottom = Math.min(...blockers.map((rect) => rect.top)) - 8;
-            const liftedTop = liftedBottom - bandHeight;
-            if (liftedTop >= hudBottom + 8 && hits(liftedTop - 2, liftedBottom + 2).filter((rect) => !voice || rect.right > bandLeft - 2).length === 0 && (voice || !textHits(liftedTop, liftedBottom))) lift = Math.round(baseBottom - liftedBottom);
+            // r244 (r243 report ⑥-4): the slot above the control under the bar can hold another control (EV_CH03_BLACKOUT_REPAIR: the first card 34px into the window with a button right above it, and no shortcut for the 6.3 s of its recording).
+            // The voice shortcut looks one slot further up, above that second control; the typing bar keeps its single try.
+            let slotBottom = Math.min(...blockers.map((rect) => rect.top)) - 8;
+            let slotFound = false;
+            for (let hop = 0; hop < (voice ? 2 : 1); hop += 1) {
+              const slotTop = slotBottom - bandHeight;
+              if (slotTop < hudBottom + 8) break;
+              const inSlot = hits(slotTop - 2, slotBottom + 2);
+              if (inSlot.length === 0) { slotFound = voice || !textHits(slotTop, slotBottom); break; }
+              slotBottom = Math.min(...inSlot.map((rect) => rect.top)) - 8;
+            }
+            if (slotFound) lift = Math.round(baseBottom - slotBottom);
             else show = false;
           }
         }

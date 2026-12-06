@@ -462,10 +462,15 @@
 @media (prefers-reduced-motion: reduce) { .event-choice-band { transition: none; } }
 /* r243 (USER-20261206-P1-R243-NARROW-READING, rubric 26): while a scene's recording is still read over a finished text and the first choice card is below the window, the same fixed box is a small 「선택으로 ↓」 button in the
    bottom right corner (44px high; EventScreen sets data-event-choice-band-mode="voice"). It stands over one corner of the text, never over a control, and leaves when the card is in the window or the recording ends. */
+/* r244 (USER-20261206-P1-R244-FIRST-NOTE, r243 report ⑥-3): the corner button (114x46px) hid the ends of two lines of the text. On the window's bottom edge it is now a strip across the whole width (45px with its top line, the
+   whole strip is the 44px button): the window is that much shorter while it is up and no line is half covered; the page always goes on under it, so the lines behind it are one scroll away.
+   Lifted above a control (a strip there would lie across whole lines in the middle of the text) it keeps r243's small box at the right. */
 @media (max-width: 480px) {
-  .event-choice-band[data-event-choice-band-mode="voice"] { left: auto; right: 12px; padding: 0 4px; border-color: var(--accent-color); }
-  .event-choice-band[data-event-choice-band-mode="voice"] .event-choice-band-go { min-width: 104px; min-height: 44px; padding: 0 10px; text-align: center; }
+  .event-choice-band[data-event-choice-band-mode="voice"] { left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + var(--event-choice-band-lift, 0px)); padding: 0; background: rgb(5, 7, 8); border-width: 1px 0 0; border-color: var(--accent-color); }
+  .event-choice-band[data-event-choice-band-mode="voice"] .event-choice-band-go { min-height: 44px; padding: 0 12px; text-align: center; }
   .event-choice-band[data-event-choice-band-mode="voice"] strong { font-size: 0.9rem; white-space: nowrap; }
+  .event-choice-band[data-event-choice-band-mode="voice"][data-event-choice-band-lift] { left: auto; right: 12px; padding: 0 4px; border-width: 1px; }
+  .event-choice-band[data-event-choice-band-mode="voice"][data-event-choice-band-lift] .event-choice-band-go { min-width: 104px; padding: 0 10px; }
 }
 
 /* r223 (rubric 26): while the scene text types, the choice rail (cards and the notes above them) is not drawn on the stacked layout; the growing text used to push the first card down by up to 800px.

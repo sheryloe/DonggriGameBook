@@ -54,7 +54,7 @@ export const OnboardingOverlay: React.FC<{ onClose: () => void }> = ({ onClose }
     <div ref={dialogRef} className="onboarding-overlay" role="dialog" aria-modal="true" aria-labelledby="part1-onboarding-title" data-part1-onboarding="true" onKeyDown={handleKeyDown}>
       <section className="onboarding-card tactical-frame">
         <p className="eyebrow">처음 5분에 알아둘 것 · {step + 1}/2</p>
-        <h2 id="part1-onboarding-title">아래 네 가지 수치가 차거나 바닥나면 기록이 끊깁니다</h2>
+        <h2 id="part1-onboarding-title">아래 네 가지 수치가 차거나 바닥나면 기록이 끝납니다</h2>
         {/* Gamer review 31: the game is built around getting out, not clearing a room — measured in the encounter table,
             where slipping past averages 0.62 success / 8 injury against 0.54 / 12 for everything else. Say it once. */}
         {step === 0 ? (

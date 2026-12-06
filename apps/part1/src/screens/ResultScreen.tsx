@@ -641,7 +641,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                 and these three cards say them again from the record (counts and percentages). On a phone the two blocks were 1,130px in a row at 320. The closing scene stays open; the cards fold behind one 44px row there
                 (closed on phones, open from 721px like the gallery and the discovery record). Nothing is removed: the three cards are in the DOM, one press shows them, and 「후일담·최종 기록 전체 보기」 opens this fold too. */}
             <details className="ending-gallery-fold ending-snapshot-fold" data-part1-ending-snapshot-fold="true" open={metaOpenByDefault}>
-            <summary className="panel-label">결말 스냅샷 · 3장<span className="ending-gallery-fold__hint"> · 사람 · 관계 · 다음 문 — 위 「그 뒤, 남은 것」을 기록의 숫자로 보기</span></summary>
+            <summary className="panel-label">결말 스냅샷 · 3장<span className="ending-gallery-fold__hint"> · 사람·관계·다음 문을 기록의 숫자로</span></summary>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "12px", marginTop: "10px" }}>
               {([
                 ["사람", endingReceipt.humanCost.text],

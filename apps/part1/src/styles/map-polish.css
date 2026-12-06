@@ -438,3 +438,14 @@
   .map-screen .map-board-heading[data-map-head-fold="closed"] > .map-primary-action,
   .map-screen .map-board-heading[data-map-head-fold="closed"] > .map-route-axes { display: none; }
 }
+
+/* r244 (USER-20261206-P1-R244-FIRST-NOTE, r243 report ⑥-2): the folded head row names the route value the last choice moved (「방금 진실 경로 미정→진실」) on a line of its own; a row with that line is not clamped (nothing is cut short, the row grows by the line). */
+@media (max-width: 480px) {
+  .map-screen .map-board-heading > .map-head-fold-row .map-head-fold-line__moved { display: block; }
+  .map-screen .map-board-heading > .map-head-fold-row > .map-head-fold-line[data-map-head-fold-moved="true"] { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; padding-block: 3px; }
+}
+/* r244 (r243 report ⑥-5): at 340px and below the fixed bar under the map gives back 14px (4px under it instead of 10px, 3px of padding above and below instead of 7px; its two 44px buttons and its lines are unchanged), so the band between the HUD
+   and the bar (405px at 320x640) holds the own card whole together with the name row of a place the player can move to at NR-04 and PG-04 (r243: the own card's last 3-5px were behind the bar). */
+@media (max-width: 340px) {
+  .map-mobile-next.map-screen-mobile-next { bottom: calc(4px + env(safe-area-inset-bottom, 0px)); padding-block: 3px; }
+}

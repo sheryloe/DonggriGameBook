@@ -347,14 +347,19 @@ function writeEncounterDetail(mode: "full" | "compact"): void {
 
 
 // r165 (Haiku playtest): a one-line note shown on the first two visits of a screen in this browser (localStorage; failures are ignored). Nothing is stored in the save.
+// r244 (USER-20261206-P1-R244-FIRST-NOTE, r243 report ⑥-1): the visit counter was raised inside the state initialiser. React runs an initialiser again when it throws a first render away before it is committed
+// (on the r243 build: two runs 20 ms apart at the first fight of 3 of 6 new browsers; in DEV StrictMode always), and the second run read its own write, so the first-fight note was never drawn and the counter said it had been.
+// The initialiser now only reads; the counter is raised once after the screen is on the page (the ref keeps StrictMode's second effect run from counting twice). Same storage key, same value format.
 function useFirstVisitsNote(key: string, times: number): boolean {
   const [show] = useState(() => {
-    try {
-      const seen = Number(localStorage.getItem(key) ?? "0") || 0;
-      localStorage.setItem(key, String(seen + 1));
-      return seen < times;
-    } catch { return false; }
+    try { return (Number(localStorage.getItem(key) ?? "0") || 0) < times; } catch { return false; }
   });
+  const countedRef = useRef(false);
+  useEffect(() => {
+    if (countedRef.current) return;
+    countedRef.current = true;
+    try { localStorage.setItem(key, String((Number(localStorage.getItem(key) ?? "0") || 0) + 1)); } catch { /* storage blocked: the note was not shown either */ }
+  }, [key]);
   return show;
 }
 

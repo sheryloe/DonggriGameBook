@@ -332,14 +332,17 @@ function thumbFocus(nodeId: string): { x: number; y: number } {
 
 
 // r165 (Haiku playtest): a one-line note shown on the first `times` visits of a screen in this browser (localStorage; failures are ignored). Nothing is stored in the save. r197 (row 5): the map note now uses 1, so it appears exactly once.
+// r244 (r243 report ⑥-1): the initialiser only reads; the counter is raised once after the map is on the page (an initialiser that writes is run again when React throws a first render away, and then reads its own write: see BattleScreen.tsx).
 function useFirstVisitsNote(key: string, times: number): boolean {
   const [show] = useState(() => {
-    try {
-      const seen = Number(localStorage.getItem(key) ?? "0") || 0;
-      localStorage.setItem(key, String(seen + 1));
-      return seen < times;
-    } catch { return false; }
+    try { return (Number(localStorage.getItem(key) ?? "0") || 0) < times; } catch { return false; }
   });
+  const countedRef = useRef(false);
+  useEffect(() => {
+    if (countedRef.current) return;
+    countedRef.current = true;
+    try { localStorage.setItem(key, String((Number(localStorage.getItem(key) ?? "0") || 0) + 1)); } catch { /* storage blocked: the note was not shown either */ }
+  }, [key]);
   return show;
 }
 
@@ -547,12 +550,14 @@ export const ChapterMapScreen: React.FC = () => {
         // the bar's top edge once it is up: its height plus the gap its CSS keeps under it (10px at these widths)
         const bandBottom = nextBar && nextBarHeight > 0 ? window.innerHeight - nextBar.offsetHeight - (parseFloat(getComputedStyle(nextBar).bottom) || 0) : window.innerHeight;
         const seen = (cardRect: DOMRect, by: number) => (Math.min(cardRect.bottom - by, bandBottom) - Math.max(cardRect.top - by, bandTop)) / cardRect.height;
-        const named = (entry: { card: DOMRect; name?: DOMRect }, by: number, share: number) => seen(entry.card, by) >= share && (!entry.name || entry.name.height <= 0 || (entry.name.top - by >= bandTop + 1 && entry.name.bottom - by <= bandBottom - 1));
+        const named = (entry: { card: DOMRect; name?: DOMRect }, by: number, share: number, edge = 1) => seen(entry.card, by) >= share && (!entry.name || entry.name.height <= 0 || (entry.name.top - by >= bandTop + edge && entry.name.bottom - by <= bandBottom - edge));
         if (cards.some((entry) => named(entry, shift, 0.6))) return candidateTop;
         const own = currentRect ?? (autoFocusNodeId === currentNodeId ? rect : undefined);
         const toolRect = document.querySelector<HTMLElement>(".map-board-tools button")?.getBoundingClientRect();
         const foldRect = foldedHeadToggleRect();
         const ownWhole = (by: number) => !own || own.height > bandBottom - bandTop - 6 || (own.top - by >= bandTop + 4 && own.bottom - by <= bandBottom - 2);
+        // r244 (r243 report ⑥-5): the own card exactly inside the band (no spare pixels) still counts as whole; r243 went straight from 「whole with 4px above and 2px below」 to 「70 % of it」 and at NR-04 / PG-04 (320) left 3-5px of the own card behind the bar.
+        const ownJustWhole = (by: number) => !own || own.height > bandBottom - bandTop || (own.top - by >= bandTop && own.bottom - by <= bandBottom);
         const ownTopKept = (by: number) => !own || (own.top - by >= bandTop + 4 && seen(own, by) >= 0.7);
         const controlsClear = (by: number) => !((toolRect && cutByHudOrWindowTop(toolRect, by)) || (foldRect && cutByHudOrWindowTop(foldRect, by)));
         const search = (fits: (by: number) => boolean): number | null => {
@@ -563,6 +568,7 @@ export const ChapterMapScreen: React.FC = () => {
           return null;
         };
         const withName = search((by) => cards.some((entry) => named(entry, by, 0.62)) && ownWhole(by) && controlsClear(by))
+          ?? search((by) => cards.some((entry) => named(entry, by, 0.61, 0.5)) && ownJustWhole(by) && controlsClear(by))
           ?? search((by) => cards.some((entry) => named(entry, by, 0.62)) && ownTopKept(by) && controlsClear(by));
         if (withName !== null) return withName;
         if (cards.some((entry) => seen(entry.card, shift) >= 0.6)) return candidateTop;
@@ -842,6 +848,11 @@ export const ChapterMapScreen: React.FC = () => {
       ? `방금: ${lastAxisMoves.map((mutation) => { const axis = String(routeAxes.find(([, key]) => key === mutation.key)?.[0] ?? "").replace(/ 경로$/u, ""); return `${axis} 경로 (${routeValueLabel(mutation.before)}→${routeValueLabel(mutation.after)})`; }).join(" · ")}${axisExplainedBefore ? " · 결말이 읽는 값" : ""}`
       : "방금: 경로 값 그대로"
     : null;
+  // r244 (USER-20261206-P1-R244-FIRST-NOTE, r243 report ⑥-2): with the head folded the route line is not on the first screen (the bar under the window carries it only once the page has scrolled). When the choice just made moved a route
+  // value, the folded row says so on a line of its own under the next action (same axis and value names as the route line; nothing when no value moved).
+  const lastAxisFoldText = lastAxisMoves.length > 0
+    ? lastAxisMoves.map((mutation) => { const axis = String(routeAxes.find(([, key]) => key === mutation.key)?.[0] ?? "").replace(/ 경로$/u, ""); return `${axis} 경로 ${routeValueLabel(mutation.before)}→${routeValueLabel(mutation.after)}`; }).join(" · ")
+    : null;
   // r231: the one-sentence meaning of the axes that just moved (the facts are the 용어 풀이 「경로 축과 성향 점수」: the ending table reads route values, a later choice overwrites them). Only at the first move in this browser.
   const lastAxisWhat = lastAxisMoves.length > 0 && !axisExplainedBefore
     ? `${lastAxisMoves.map((mutation) => String(routeAxes.find(([, key]) => key === mutation.key)?.[0] ?? "").replace(/ 경로$/u, "")).join("·")} 경로는 결말 조건이 읽는 값이며, 뒤의 선택이 덮어씁니다. ${AXIS_VS_STAT_FIRST_MOVE_TAIL}`
@@ -985,9 +996,9 @@ export const ChapterMapScreen: React.FC = () => {
             {mapNote ? <p className="choice-coach tactical-frame" data-part1-map-note="true" role="note">밝게 켜진 구역을 누르면 바로 이동합니다. 카드에 적힌 시간·소음·오염이 그 이동으로 치르는 값입니다.</p> : null}
             {narrowHead ? (
               <div ref={headFoldRowRef} className="map-head-fold-row" data-map-head-fold-row="true">
-                <p className="map-head-fold-line" data-map-head-fold-line="true">{headOpen
+                <p className="map-head-fold-line" data-map-head-fold-line="true" data-map-head-fold-moved={!headOpen && lastAxisFoldText ? "true" : undefined}>{headOpen
                   ? "이동 규칙 · 다음 행동 · 경로 값"
-                  : <><span className="map-head-fold-line__label">다음 행동</span>{` ${nextActionTitle}`}{suggestedDeadlineNote && suggestedHoursLeft !== null && suggestedHoursLeft <= 2 && !(travelTarget && !suggestedNode) ? <span className="map-head-fold-line__tight" data-map-head-fold-deadline="true">{` · ${suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft)} 남음`}`}</span> : null}</>}</p>
+                  : <><span className="map-head-fold-line__label">다음 행동</span>{` ${nextActionTitle}`}{suggestedDeadlineNote && suggestedHoursLeft !== null && suggestedHoursLeft <= 2 && !(travelTarget && !suggestedNode) ? <span className="map-head-fold-line__tight" data-map-head-fold-deadline="true">{` · ${suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft)} 남음`}`}</span> : null}{lastAxisFoldText ? <span className="map-head-fold-line__moved" data-map-head-fold-axis="true"><span className="map-head-fold-line__label">방금</span>{` ${lastAxisFoldText}`}</span> : null}</>}</p>
                 <button type="button" className="secondary-action tactical-frame" data-map-head-fold-toggle="true" aria-expanded={headOpen} aria-controls={`map-route-help map-help-fold map-next-action${showRouteAxes ? " map-route-axes" : ""}`} aria-label={headOpen ? "이동 규칙·다음 행동·경로 값 접기" : "이동 규칙·다음 행동·경로 값 펼치기"} onClick={() => setHeadOpen((value) => !value)}>{headOpen ? "접기" : "펼치기"}</button>
               </div>
             ) : null}
