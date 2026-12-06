@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "policy": {
+    "reference_audio_required": true,
+    "reference_audio_min_seconds": 5,
+    "reference_audio_recommended_seconds": "5-20",
+    "reference_audio_note": "Use consented Korean recordings only. Keep raw recordings under private/reference/audio/voices."
+  },
+  "default": {
+    "speaker_name": "Narrator",
+    "gender": "female",
+    "reference_audio": "private/reference/audio/voices/narrator.wav",
+    "style": "restrained Korean apocalypse narration",
+    "exaggeration": 0.5,
+    "cfg_weight": 0.45,
+    "temperature": 0.65
+  },
+  "speakers": {
+    "narrator": {
+      "speaker_name": "Narrator",
+      "gender": "female",
+      "reference_audio": "private/reference/audio/voices/narrator.wav",
+      "style": "restrained Korean apocalypse narration",
+      "exaggeration": 0.5,
+      "cfg_weight": 0.45,
+      "temperature": 0.65
+    },
+    "npc_yoon_haein": {
+      "speaker_name": "Yoon Haein",
+      "gender": "female",
+      "reference_audio": "private/reference/audio/voices/yoon_haein.wav",
+      "style": "controlled emergency radio operator",
+      "exaggeration": 0.48,
+      "cfg_weight": 0.45,
+      "temperature": 0.65
+    },
+    "npc_han_somyeong": {
+      "speaker_name": "Han Somyeong",
+      "gender": "male",
+      "reference_audio": "private/reference/audio/voices/han_somyeong.wav",
+      "style": "calm field commander",
+      "exaggeration": 0.42,
+      "cfg_weight": 0.5,
+      "temperature": 0.6
+    },
+    "npc_jung_noah": {
+      "speaker_name": "Jung Noah",
+      "gender": "male",
+      "reference_audio": "private/reference/audio/voices/jung_noah.wav",
+      "style": "dry survivor broker",
+      "exaggeration": 0.45,
+      "cfg_weight": 0.48,
+      "temperature": 0.65
+    },
+    "npc_ryu_seon": {
+      "speaker_name": "Ryu Seon",
+      "gender": "female",
+      "reference_audio": "private/reference/audio/voices/ryu_seon.wav",
+      "style": "sharp strategist",
+      "exaggeration": 0.55,
+      "cfg_weight": 0.42,
+      "temperature": 0.68
+    },
+    "npc_ahn_bogyeong": {
+      "speaker_name": "Ahn Bogyeong",
+      "gender": "female",
+      "reference_audio": "private/reference/audio/voices/ahn_bogyeong.wav",
+      "style": "exhausted engineer",
+      "exaggeration": 0.6,
+      "cfg_weight": 0.38,
+      "temperature": 0.7
+    },
+    "npc_kim_ara": {
+      "speaker_name": "Kim Ara",
+      "gender": "female",
+      "reference_audio": "private/reference/audio/voices/kim_ara.wav",
+      "style": "tense analyst",
+      "exaggeration": 0.52,
+      "cfg_weight": 0.42,
+      "temperature": 0.66
+    },
+    "npc_seo_jinseo": {
+      "speaker_name": "Seo Jinseo",
+      "gender": "female",
+      "reference_audio": "private/reference/audio/voices/seo_jinseo.wav",
+      "style": "cautious field survivor",
+      "exaggeration": 0.5,
+      "cfg_weight": 0.45,
+      "temperature": 0.65
+    }
+  }
+}

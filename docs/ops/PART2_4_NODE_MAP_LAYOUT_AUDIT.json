@@ -1,0 +1,204 @@
+{
+  "schema": "donggrol.part2_4.node_map_layout_audit.v1",
+  "generated_at": "2026-07-15T22:03:40.883Z",
+  "pass": true,
+  "release_go_allowed": false,
+  "chapters": [
+    {
+      "chapter_id": "CH06",
+      "node_count": 5,
+      "raw_duplicate_pairs": [
+        [
+          "CH06_N01",
+          "CH06_N03"
+        ]
+      ],
+      "normalized_minimum_distance": 33.84
+    },
+    {
+      "chapter_id": "CH07",
+      "node_count": 5,
+      "raw_duplicate_pairs": [
+        [
+          "CH07_N01",
+          "CH07_N03"
+        ]
+      ],
+      "normalized_minimum_distance": 33.84
+    },
+    {
+      "chapter_id": "CH08",
+      "node_count": 5,
+      "raw_duplicate_pairs": [
+        [
+          "CH08_N01",
+          "CH08_N03"
+        ]
+      ],
+      "normalized_minimum_distance": 33.84
+    },
+    {
+      "chapter_id": "CH09",
+      "node_count": 5,
+      "raw_duplicate_pairs": [
+        [
+          "CH09_N01",
+          "CH09_N03"
+        ]
+      ],
+      "normalized_minimum_distance": 33.84
+    },
+    {
+      "chapter_id": "CH10",
+      "node_count": 5,
+      "raw_duplicate_pairs": [
+        [
+          "CH10_N01",
+          "CH10_N03"
+        ]
+      ],
+      "normalized_minimum_distance": 33.84
+    },
+    {
+      "chapter_id": "CH11",
+      "node_count": 5,
+      "raw_duplicate_pairs": [
+        [
+          "CH11_N01",
+          "CH11_N03"
+        ]
+      ],
+      "normalized_minimum_distance": 33.84
+    },
+    {
+      "chapter_id": "CH12",
+      "node_count": 5,
+      "raw_duplicate_pairs": [
+        [
+          "CH12_N01",
+          "CH12_N03"
+        ]
+      ],
+      "normalized_minimum_distance": 33.84
+    },
+    {
+      "chapter_id": "CH13",
+      "node_count": 5,
+      "raw_duplicate_pairs": [
+        [
+          "CH13_N01",
+          "CH13_N03"
+        ]
+      ],
+      "normalized_minimum_distance": 33.84
+    },
+    {
+      "chapter_id": "CH14",
+      "node_count": 5,
+      "raw_duplicate_pairs": [
+        [
+          "CH14_N01",
+          "CH14_N03"
+        ]
+      ],
+      "normalized_minimum_distance": 33.84
+    },
+    {
+      "chapter_id": "CH15",
+      "node_count": 5,
+      "raw_duplicate_pairs": [
+        [
+          "CH15_N01",
+          "CH15_N03"
+        ]
+      ],
+      "normalized_minimum_distance": 33.84
+    },
+    {
+      "chapter_id": "CH16",
+      "node_count": 5,
+      "raw_duplicate_pairs": [
+        [
+          "CH16_N01",
+          "CH16_N03"
+        ]
+      ],
+      "normalized_minimum_distance": 33.84
+    },
+    {
+      "chapter_id": "CH17",
+      "node_count": 5,
+      "raw_duplicate_pairs": [
+        [
+          "CH17_N01",
+          "CH17_N03"
+        ]
+      ],
+      "normalized_minimum_distance": 33.84
+    },
+    {
+      "chapter_id": "CH18",
+      "node_count": 6,
+      "raw_duplicate_pairs": [
+        [
+          "CH18_N01",
+          "CH18_N03"
+        ],
+        [
+          "CH18_N02",
+          "CH18_N06"
+        ]
+      ],
+      "normalized_minimum_distance": 30.4
+    },
+    {
+      "chapter_id": "CH19",
+      "node_count": 5,
+      "raw_duplicate_pairs": [
+        [
+          "CH19_N01",
+          "CH19_N03"
+        ]
+      ],
+      "normalized_minimum_distance": 33.84
+    },
+    {
+      "chapter_id": "CH20",
+      "node_count": 5,
+      "raw_duplicate_pairs": [
+        [
+          "CH20_N01",
+          "CH20_N03"
+        ]
+      ],
+      "normalized_minimum_distance": 33.84
+    }
+  ],
+  "checks": [
+    {
+      "id": "NODE-MAP-001",
+      "pass": true,
+      "detail": "legacy P2-P4 coordinate collisions are explicitly recorded"
+    },
+    {
+      "id": "NODE-MAP-002",
+      "pass": true,
+      "detail": "normalized desktop nodes have at least 30 coordinate units separation"
+    },
+    {
+      "id": "NODE-MAP-003",
+      "pass": true,
+      "detail": "SVG connections and percentage buttons use one coordinate system"
+    },
+    {
+      "id": "NODE-MAP-004",
+      "pass": true,
+      "detail": "only current or directly reachable nodes are actionable"
+    },
+    {
+      "id": "NODE-MAP-005",
+      "pass": true,
+      "detail": "mobile map becomes a non-overlapping list"
+    }
+  ]
+}

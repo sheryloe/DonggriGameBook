@@ -1,0 +1,143 @@
+{
+  "generated_at": "2026-08-12T22:16:56.413Z",
+  "overall_status": "incomplete",
+  "public_test_ready": false,
+  "public_gate_ready": false,
+  "final_public_go_allowed": false,
+  "decision_label": "공개 테스트 NO-GO",
+  "automatic_gates_passed": false,
+  "manual_gates_tracked": true,
+  "release_readiness_tracked": true,
+  "release_go_pass": false,
+  "release_go_allowed_by_freshness": false,
+  "release_candidate_fresh": true,
+  "manual_status_artifact": "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+  "gates": [
+    {
+      "id": "AUTO-001",
+      "title": "Part 1 smoke QA가 RESULT까지 도달하고 텍스트 경로 이슈가 없다.",
+      "status": "pass",
+      "evidence": "pass=true, issues=0, final=RESULT, mode=data-fallback-no-playwright",
+      "remaining": ""
+    },
+    {
+      "id": "AUTO-002",
+      "title": "대표 화면 QA가 CH01~CH05 핵심 화면과 결과 화면을 확인한다.",
+      "status": "pass",
+      "evidence": "pass=true, cases=8, issues=0, result=RESULT, mode=data-fallback-no-playwright",
+      "remaining": ""
+    },
+    {
+      "id": "AUTO-003",
+      "title": "safe/balanced/risky long route가 CH05 RESULT에 도달한다.",
+      "status": "pass",
+      "evidence": "pass=true, routes=3, routeErrors=0",
+      "remaining": ""
+    },
+    {
+      "id": "AUTO-004",
+      "title": "TTS 공개 테스트 20-line 기술 준비가 통과하고 전체 TTS 제작 backlog가 분리 추적된다.",
+      "status": "pass",
+      "evidence": "20line=20/20, 20lineMissing=0, fullTts=144/355, fullMissing=211, fullTechnicalReview=211",
+      "remaining": "전체 355개 TTS 제작 완료는 공개 테스트 20-line readiness와 분리된 제작 backlog로 추적한다."
+    },
+    {
+      "id": "AUTO-005",
+      "title": "TTS 20-line 사람 청취 템플릿과 TTS text lock이 준비되어 있다.",
+      "status": "pass",
+      "evidence": "selectedLines=20, scoringRows=20, lockEvents=355, sha256=8eee3517f0d3bb2a60c4c95226daadfc99899bdc4b9652ebd6d037f15d03f9d6",
+      "remaining": ""
+    },
+    {
+      "id": "AUTO-006",
+      "title": "CH01~CH05 flow audit가 반복 피로, 반복 preview, flow 이슈 없이 통과한다.",
+      "status": "pass",
+      "evidence": "pass=true, issueCount=0, events=unknown, choices=unknown",
+      "remaining": ""
+    },
+    {
+      "id": "AUTO-007",
+      "title": "awkwardness critical/major/findings가 0이다.",
+      "status": "pass",
+      "evidence": "status=pass, score=100, criticalMajor=0, findings=0",
+      "remaining": ""
+    },
+    {
+      "id": "AUTO-008",
+      "title": "extraction loop audit가 P0/P1 및 same-next stat-only 없이 통과한다.",
+      "status": "fail",
+      "evidence": "pass=false, p0=0, p1=2, sameNextMulti=26, sameNextStatOnly=15",
+      "remaining": ""
+    },
+    {
+      "id": "AUTO-009",
+      "title": "보수 release score가 최소 카테고리/리뷰어 90 이상이다.",
+      "status": "fail",
+      "evidence": "pass=false, score=93.4, minCategory=80, minReviewer=80",
+      "remaining": ""
+    },
+    {
+      "id": "AUTO-010",
+      "title": "Chrome CDP 390px 모바일 audio unlock 자동 증거가 통과한다.",
+      "status": "pass",
+      "evidence": "pass=true, width=390, overflow=false, textOverflow=0, outOfBounds=0, lockedHints=5, unlock=18/18, audioFailures=1, context=running, contextProvenRunning=true",
+      "remaining": "CDP는 실제 기기 대체가 아니므로 MANUAL-003이 별도로 필요하다."
+    },
+    {
+      "id": "AUTO-011",
+      "title": "TTS 20-line MP3 readiness가 사람 청취 직전 상태로 통과한다.",
+      "status": "pass",
+      "evidence": "pass=true, ready=20/20, duration=3.42min, humanListeningRequired=20",
+      "remaining": "연기/억양/몰입성은 MANUAL-001 사람 청취로만 통과 가능하다."
+    },
+    {
+      "id": "AUTO-012",
+      "title": "수동 evidence packet은 TTS 청취와 실제 모바일 기기 입력을 받을 준비가 되어 있다.",
+      "status": "pass",
+      "evidence": "schema=donggrol.part1.manual_evidence_packet.v1, html=true, ttsLines=20, auto=13/13, manual=0/3",
+      "remaining": "packet은 입력 도구이며 수동 점수 자체가 아니다."
+    },
+    {
+      "id": "AUTO-013",
+      "title": "수동 evidence packet HTML은 오디오, 채점, export 컨트롤을 갖췄다.",
+      "status": "pass",
+      "evidence": "pass=true, checks=13/13, audio=20/20, scoreFieldSets=20",
+      "remaining": "packet 구조 감사는 사람 청취와 실제 기기 점수를 대체하지 않는다."
+    },
+    {
+      "id": "MANUAL-001",
+      "title": "TTS 20-line 사람 청취 평균 90+ 입력",
+      "status": "tracked",
+      "evidence": "declaredStatus=pending, evidenceReady=false, scored=0/20, average=pending, critical=0",
+      "remaining": "20개 청취 점수와 평균 90+ 증거 입력 필요"
+    },
+    {
+      "id": "MANUAL-002",
+      "title": "TTS 재생성 후보 확정 또는 명시적 waiver",
+      "status": "tracked",
+      "evidence": "declaredStatus=pending, evidenceReady=false, decision=pending",
+      "remaining": "청취 후 재생성 후보를 확정하거나 waiver를 명시해야 한다."
+    },
+    {
+      "id": "MANUAL-003",
+      "title": "실제 모바일 390px 첫 3분 체감과 audio unlock 기록",
+      "status": "tracked",
+      "evidence": "declaredStatus=pending, evidenceReady=false, width=pending, first3=pending, unlock=pending, decision=pending, hashMatch=0/0, manifestHashes=0",
+      "remaining": "실제 기기에서 위치, 스크롤, audio unlock, 반복 피로, screenshot/video hash를 기록해야 한다."
+    },
+    {
+      "id": "RELEASE-001",
+      "title": "Post-manual 98+ 감독단 상태 감사가 Public GO 직전 hard gate로 표시된다.",
+      "status": "tracked",
+      "evidence": "pass=false, errors=수동 증거 후 감독단 상태 파일이 없다,수동 공개 테스트 상태가 pass/go가 아니다,공개 테스트 게이트 감사가 수동 증거 후 리뷰 직전 상태가 아니다, manualPass=false, gateReady=false, input=docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json",
+      "remaining": "실제 수동 증거 입력 후 모든 렌즈 98+ status가 필요하다."
+    },
+    {
+      "id": "RELEASE-002",
+      "title": "Release candidate manifest가 현재 핵심 후보 파일, 증거 파일, Git 상태를 모두 고정한다.",
+      "status": "pass",
+      "evidence": "candidateFresh=true, coreFresh=true, evidenceFresh=true, manifestCoverage=true, missingGuardians=0, headFresh=true, gitStatusFresh=true, coreDrift=0, evidenceDrift=0",
+      "remaining": "Public GO 직전 최신 검증 산출물과 manifest를 다시 고정해야 한다."
+    }
+  ]
+}

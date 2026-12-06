@@ -1,0 +1,3037 @@
+{
+  "schema": "donggrol.part1.korean_surface_audit.v1",
+  "generated_at": "2026-08-12T22:15:06.901Z",
+  "pass": true,
+  "scope": "docs/ops/PART1_* plus scripts/*part1*.{mjs,js,json,md,html,txt} plus active control-plane spec docs",
+  "files_checked": 753,
+  "files_with_findings": 0,
+  "finding_count": 0,
+  "rules": {
+    "replacement_character": "U+FFFD is forbidden",
+    "latin1_mojibake_markers": [
+      "U+00C2",
+      "U+00C3",
+      "U+00EA",
+      "U+00EB",
+      "U+00EC",
+      "U+00ED",
+      "U+00F0"
+    ],
+    "cjk_unified_ideographs": "U+4E00..U+9FFF are forbidden in Part 1 Korean ops/script surface",
+    "cjk_compatibility_ideographs": "U+F900..U+FAFF are forbidden in Part 1 Korean ops/script surface"
+  },
+  "file_results": [
+    {
+      "file": "control-plane/storage/codex-control/specs/20260529-donggrolgamebook-part1-extraction-quality-v1/approvals.md",
+      "findings": []
+    },
+    {
+      "file": "control-plane/storage/codex-control/specs/20260529-donggrolgamebook-part1-extraction-quality-v1/design.md",
+      "findings": []
+    },
+    {
+      "file": "control-plane/storage/codex-control/specs/20260529-donggrolgamebook-part1-extraction-quality-v1/evidence.md",
+      "findings": []
+    },
+    {
+      "file": "control-plane/storage/codex-control/specs/20260529-donggrolgamebook-part1-extraction-quality-v1/handoff.md",
+      "findings": []
+    },
+    {
+      "file": "control-plane/storage/codex-control/specs/20260529-donggrolgamebook-part1-extraction-quality-v1/implement-start.md",
+      "findings": []
+    },
+    {
+      "file": "control-plane/storage/codex-control/specs/20260529-donggrolgamebook-part1-extraction-quality-v1/learnings.md",
+      "findings": []
+    },
+    {
+      "file": "control-plane/storage/codex-control/specs/20260529-donggrolgamebook-part1-extraction-quality-v1/metadata.md",
+      "findings": []
+    },
+    {
+      "file": "control-plane/storage/codex-control/specs/20260529-donggrolgamebook-part1-extraction-quality-v1/repo-map.md",
+      "findings": []
+    },
+    {
+      "file": "control-plane/storage/codex-control/specs/20260529-donggrolgamebook-part1-extraction-quality-v1/requirements.md",
+      "findings": []
+    },
+    {
+      "file": "control-plane/storage/codex-control/specs/20260529-donggrolgamebook-part1-extraction-quality-v1/tasks.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_COUNCIL_REVIEW.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_COUNCIL_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_950_EXECUTION_BOARD.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_950_EXECUTION_BOARD.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_950_SCORECARD_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_950_SCORECARD_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_950_STRATEGY_AND_TOSS_ANALYSIS.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_AGY_PROMPT_03_CHOICE_UX.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_AGY_PROMPT_04_10STEP.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_AGY_PROMPT_05_TOSS.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_AGY_REVIEW_01_PROSE.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_AGY_REVIEW_01_PROSE.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_AGY_REVIEW_02_SCORE.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_AGY_REVIEW_02_SCORE.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_AGY_REVIEW_03_CHOICE_UX.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_AGY_REVIEW_03_CHOICE_UX.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_AGY_REVIEW_04_10STEP.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_AGY_REVIEW_04_10STEP.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_AGY_REVIEW_05_TOSS.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_AGY_REVIEW_05_TOSS.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_ASSET_PRODUCTION_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_ASSET_PRODUCTION_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_CAMPAIGN_HANDOFF_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_CAMPAIGN_HANDOFF_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_COMPLETION_SEAL_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_COMPLETION_SEAL_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_COMPLETION_SEALS.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_DETAILED_40_STEP_ROADMAP_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_DETAILED_40_STEP_ROADMAP_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_DETAILED_40_STEP_ROADMAP.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_DETAILED_40_STEP_ROADMAP.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_FULL_CAMPAIGN_REGRESSION.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_FULL_CAMPAIGN_REGRESSION.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_KOREAN_CONTEXT_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_KOREAN_CONTEXT_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_KOREAN_REVIEW_LEDGER.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_KOREAN_REVIEW_LEDGER.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_MISSING_VISUAL_ASSET_QUEUE.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_MISSING_VISUAL_ASSET_QUEUE.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_QA_SPINE_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_QA_SPINE_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_REPEAT_COPY_POLISH.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_REPEAT_COPY_POLISH.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_SCORE_GAP_MATRIX.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_SCORE_GAP_MATRIX.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_TYPESCRIPT_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_TYPESCRIPT_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_VISUAL_QUALITY_WORKBENCH_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_VISUAL_QUALITY_WORKBENCH.html",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_VISUAL_QUALITY_WORKBENCH.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_4_VISUAL_QUALITY_WORKBENCH.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_95_AGENT_REVIEW.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_95_AGENT_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_95_CHIP_POLISH.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_95_CHIP_POLISH.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_95_COPY_POLISH.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_95_COPY_POLISH.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_95_IMMERSION_UPGRADE.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_95_IMMERSION_UPGRADE.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_95_READINESS_SCORE.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_95_REPEAT_POLISH_PASS2.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_95_REPEAT_POLISH_PASS2.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_95_REPEAT_POLISH.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_95_REPEAT_POLISH.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_950_ASSUMPTION_CLOSURE_STRATEGY_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_950_ASSUMPTION_CLOSURE_STRATEGY_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_950_ASSUMPTION_CLOSURE_STRATEGY.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_950_ASSUMPTION_CLOSURE_STRATEGY.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_950_CLOSEOUT_BOARD_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_950_CLOSEOUT_BOARD_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_950_CLOSEOUT_BOARD.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_950_CLOSEOUT_BOARD.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_950_MANUAL_EXECUTION_PREFLIGHT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_950_MANUAL_EXECUTION_PREFLIGHT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_950_MANUAL_SESSION_PACKET_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_950_MANUAL_SESSION_PACKET_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_950_MANUAL_SESSION_PACKET.html",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_950_MANUAL_SESSION_PACKET.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_950_MANUAL_SESSION_PACKET.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_950_SCORECARD_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_950_SCORECARD_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_970_EVIDENCE_STRATEGY_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_970_EVIDENCE_STRATEGY_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_970_EVIDENCE_STRATEGY.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_970_EVIDENCE_STRATEGY.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF.html",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_970_REAL_EVIDENCE_DOCTOR_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_970_REAL_EVIDENCE_DOCTOR_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_970_REAL_EVIDENCE_DOCTOR.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_970_REAL_EVIDENCE_DOCTOR.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_98_COMPLETION_EVIDENCE_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_98_COMPLETION_EVIDENCE_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_98_GOAL_EXECUTION_BOARD.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_98_GOAL_EXECUTION_BOARD.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_98_RELEASE_READINESS_PLAN.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGENCY_OUTCOME_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGENCY_OUTCOME_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_950_STRATEGY_REVIEW_01.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_950_STRATEGY_REVIEW_02_AUDIO.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_950_STRATEGY_REVIEW_03_MOBILE_TOSS.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_950_STRATEGY_REVIEW_04_NO_FALSE_GO.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_950_STRATEGY_REVIEW_05_STORY_VALUE.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T026_ASSET_BINDING_PROMPT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T026_ASSET_BINDING_REVIEW.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T026_ASSET_BINDING_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T028_INTAKE_BOARD_REVIEW_PROMPT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T028_INTAKE_BOARD_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T029_TOSS_FEASIBILITY_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T030_5REVIEW_SYNTHESIS.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T030_REVIEW_01_RELEASE_QA_PROMPT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T030_REVIEW_01_RELEASE_QA.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T030_REVIEW_01_RELEASE_QA.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T030_REVIEW_02_TTS_BGM_PROMPT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T030_REVIEW_02_TTS_BGM.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T030_REVIEW_02_TTS_BGM.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T030_REVIEW_03_TOSS_WEBVIEW_PROMPT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T030_REVIEW_03_TOSS_WEBVIEW.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T030_REVIEW_03_TOSS_WEBVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T030_REVIEW_04_GAME_VALUE_PROMPT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T030_REVIEW_04_GAME_VALUE.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T030_REVIEW_04_GAME_VALUE.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T030_REVIEW_05_OPERATOR_EVIDENCE_PROMPT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T030_REVIEW_05_OPERATOR_EVIDENCE.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T030_REVIEW_05_OPERATOR_EVIDENCE.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T031_PROOF_BINDER_REVIEW_PROMPT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T031_PROOF_BINDER_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T032_EVIDENCE_PERMISSION_STRATEGY_REVIEW_PROMPT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T032_EVIDENCE_PERMISSION_STRATEGY_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T034_CAPTURE_OVERLAY_REVIEW_PROMPT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T034_CAPTURE_OVERLAY_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T035_TTS_CONSOLE_REVIEW_PROMPT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T035_TTS_CONSOLE_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T036_MOBILE_TOSS_CONSOLE_REVIEW_PROMPT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T036_MOBILE_TOSS_CONSOLE_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T043_BGM_RUN_SHEET_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T045_EVIDENCE_IMPORTER_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T049_SCORECARD_ROUTING_REVIEW_PROMPT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T053_FOLLOWUP_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T057_5REVIEW_SYNTHESIS.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T061_MOBILE_TOSS_CLOSEOUT_REVIEW_PROMPT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T061_MOBILE_TOSS_CLOSEOUT_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T065_950_STRATEGY_REVIEW_PROMPT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T065_950_STRATEGY_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T070_BGM_CLOSEOUT_ROUTING_REVIEW_PROMPT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T070_CLOSEOUT_ROUTING_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T072_ASSUMPTION_STRATEGY_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T076_BGM_NOTE_QUALITY_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T077_TTS_MOBILE_NOTE_QUALITY_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T078_NEAR_DUPLICATE_GUARD_REVIEW_PROMPT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T078_NEAR_DUPLICATE_GUARD_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T082_950_ASSUMPTION_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AWKWARDNESS_AGENT_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AWKWARDNESS_AGENT_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_AWKWARDNESS_AGENT_RUBRIC.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.html",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CONTEXT_EXPORT_IMPORTER_STATUS.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CONTEXT_EXPORT_IMPORTER_STATUS.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CONTEXT_RUN_SHEET_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CONTEXT_RUN_SHEET_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CONTEXT_RUN_SHEET.html",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CONTEXT_RUN_SHEET.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CONTEXT_RUN_SHEET.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_EVIDENCE_CLOSEOUT_RUNNER_STATUS.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_EVIDENCE_CLOSEOUT_RUNNER_STATUS.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER.html",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET.html",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_SYSTEM_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_SYSTEM_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_TECHNICAL_PREFLIGHT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BGM_TECHNICAL_PREFLIGHT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BOSS_LOCK_TEACHING_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BOSS_LOCK_TEACHING_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BROWSER_ROUTE_balanced.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BROWSER_USE_QA.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_BROWSER_USE_QA.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_CH01_FIRST10_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_CH01_FIRST10_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_CHAPTER_QUALITY.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_CHAPTER_QUALITY.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_CHOICE_COPY_DIVERSIFY.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_CHOICE_COPY_DIVERSIFY.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_CHOICE_TRUTH.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_CLOUDFLARE_R2_PLAN.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_CLOUDFLARE_R2_PLAN.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_COMPLETION_PATH_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_COMPLETION_PATH_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_CONDITION_SAFETY_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_CONDITION_SAFETY_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_CONSERVATIVE_90_SCORE.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_CONSERVATIVE_90_SCORE.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_CONSERVATIVE_90_UPGRADE.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_CONSERVATIVE_90_UPGRADE.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_CONSERVATIVE_NATURAL_POLISH.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_CONSERVATIVE_NATURAL_POLISH.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_CONSERVATIVE_SCORE_KOREAN_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_CONSERVATIVE_SCORE_KOREAN_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_COPY_RENEWAL_REPORT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_COPY_RENEWAL_REPORT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTION.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POLISH.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POLISH.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS_TEMPLATE.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS_TEMPLATE.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POST_POLISH_STATUS.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POST_POLISH_STATUS.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_EVIDENCE_ORDER_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_EVIDENCE_ORDER_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_EXTRACTION_QUALITY_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_EXTRACTION_QUALITY_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_EXTRACTION_QUALITY_POLISH.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_EXTRACTION_QUALITY_POLISH.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_FINAL_EVALUATION_REPORT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_FINAL_EVIDENCE_CLOSURE_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_FINAL_EVIDENCE_CLOSURE_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_CLI_EVALUATION.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_CODEX_10STEP_ACTION_REPORT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_CODEX_95_SCORE_REPORT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_CURRENT_RECHECK_PROMPT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260602.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260602.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260602.meta.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260603.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260603.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260603.meta.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_CDP_RECHECK.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_CDP_RECHECK.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_CDP_RECHECK.meta.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_MANUAL_GATE_V2.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_MANUAL_GATE_V2.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_MANUAL_GATE_V2.meta.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_POST_POLISH.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_POST_POLISH.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_POST_POLISH.meta.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_FULL_EVALUATION.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_FULL_EVALUATION.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_FULL_EVALUATION.meta.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_STORYLINE_98_RECHECK_20260530.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_STORYLINE_98_RECHECK_20260530.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_STORYLINE_98_RECHECK_20260530.meta.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_STORYLINE_REVIEW.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_STORYLINE_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_STORYLINE_REVIEW.meta.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FULL_EVALUATION_SYNTHESIS.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_LITERARY_EVALUATION.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260602.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260602.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260602.meta.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260603.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260603.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260603.meta.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_CDP_RECHECK.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_CDP_RECHECK.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_CDP_RECHECK.meta.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_MANUAL_GATE_V2.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_MANUAL_GATE_V2.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_MANUAL_GATE_V2.meta.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_POST_POLISH.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_POST_POLISH.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_POST_POLISH.meta.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_FULL_EVALUATION.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_FULL_EVALUATION.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_FULL_EVALUATION.meta.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_STORYLINE_98_RECHECK_20260530.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_STORYLINE_98_RECHECK_20260530.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_STORYLINE_98_RECHECK_20260530.meta.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_STORYLINE_REVIEW.err.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_STORYLINE_REVIEW.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_STORYLINE_REVIEW.meta.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_USAGE_LOG.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_BLOCKER_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_BLOCKER_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_COMPLETION_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_COMPLETION_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_LITERARY_ATMOSPHERE_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_LITERARY_ATMOSPHERE_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_CAPTURE_OVERLAY_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_CAPTURE_OVERLAY_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_CAPTURE_OVERLAY_DATA.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_CAPTURE_OVERLAY_DATA.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_TEMPLATES_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_TEMPLATES_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_TEMPLATES.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_TEMPLATES.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_DOCTOR.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_DOCTOR.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED.template.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORT_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORT_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_BOARD_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_BOARD_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_BOARD.html",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_BOARD.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_BOARD.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_STATUS_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_STATUS_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_STATUS.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_STATUS.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.html",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_SESSION_RUNBOOK_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_SESSION_RUNBOOK_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_SESSION_RUNBOOK.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_SESSION_RUNBOOK.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH_SESSION_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH_SESSION_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.html",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_GO_KIT_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_GO_KIT_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_GO_KIT.html",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_GO_KIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_GO_KIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PROOF_READINESS_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PROOF_READINESS_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PUBLIC_TEST_CHECKLIST.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_SESSION_CHALLENGE_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_SESSION_CHALLENGE_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_SESSION_CHALLENGE.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_SESSION_CHALLENGE.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MARKET_TTS_ANALYSIS.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_LIFECYCLE_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_LIFECYCLE_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_APPLY_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_APPLY_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.html",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_EXPORT_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_EXPORT_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_IMPORTER_STATUS.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_IMPORTER_STATUS.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_EVIDENCE_CLOSEOUT_RUNNER_STATUS.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_EVIDENCE_CLOSEOUT_RUNNER_STATUS.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_NARRATIVE_FORMULA_950_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_NARRATIVE_FORMULA_950_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_NARRATIVE_REPEAT_POLISH.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_NARRATIVE_REPEAT_POLISH.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_NATURAL_CHOICE_AGENCY_POLISH.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_NATURAL_CHOICE_AGENCY_POLISH.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_OBJECTIVE_KOREAN_READBACK_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_OBJECTIVE_KOREAN_READBACK_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_OBJECTIVE_REQUIREMENTS_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_OBJECTIVE_REQUIREMENTS_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_OPEN_SOURCE_TTS_SELECTION_20260605.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_OPEN_SOURCE_VOICE_PIPELINE.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_P0_KOREAN_PATTERN_FIX.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_P0_KOREAN_PATTERN_FIX.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_CLOSEOUT_CHAIN.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_CLOSEOUT_CHAIN.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_CLOSEOUT_RUNBOOK_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_CLOSEOUT_RUNBOOK_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_CLOSEOUT_RUNBOOK.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_GEMINI_REVIEW_RUN_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_GEMINI_REVIEW_RUN_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_GEMINI_REVIEW_RUNNER_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_GEMINI_REVIEW_RUNNER_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_STATUS_TEMPLATE_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_STATUS_TEMPLATE_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_PRIORITY_TEXT_POLISH.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_PRIORITY_TEXT_POLISH.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_CURRENT_ACTION_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_CURRENT_ACTION_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_CURRENT_ACTION.html",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_CURRENT_ACTION.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_CURRENT_ACTION.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_SESSION_RUNWAY_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_SESSION_RUNWAY_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_SESSION_RUNWAY.html",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_SESSION_RUNWAY.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_SESSION_RUNWAY.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_CANDIDATE_FRESHNESS_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_CANDIDATE_FRESHNESS_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_REVIEW_RESULTS.example.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_REVIEW_SURFACE_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_REVIEW_SURFACE_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_SDD_APPROVAL_LEDGER_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_SDD_APPROVAL_LEDGER_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_SOURCE_RUNTIME_SYNC_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_SOURCE_RUNTIME_SYNC_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_STORYLINE_REVIEW_INPUT_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_STORYLINE_REVIEW_INPUT_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_STORYLINE_REVIEW_INPUT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_SURVIVAL_LOOP.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_T112_MEDIA_EVIDENCE_PACKET.template.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_T112_MEDIA_EVIDENCE_READINESS.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_T112_MEDIA_EVIDENCE_READINESS.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TOP_AWKWARDNESS_FIX.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TOP_AWKWARDNESS_FIX.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TOSS_INAPP_FEASIBILITY_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TOSS_INAPP_FEASIBILITY_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TOSS_THREE_STAGE_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TOSS_THREE_STAGE_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TOSS_THREE_STAGE_HARDENING.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TOSS_THREE_STAGE_HARDENING.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_144_EVALUATION.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_144_EVALUATION.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_AUDIO_READINESS.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_AUDIO_READINESS.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT_TEMPLATE_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT_TEMPLATE_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT_TEMPLATE.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT.template.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.html",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.html",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_EVIDENCE_CLOSEOUT_RUNNER_STATUS.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_EVIDENCE_CLOSEOUT_RUNNER_STATUS.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_HUMAN_LISTENING_EXPORT_AUDIT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_HUMAN_LISTENING_EXPORT_AUDIT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_LISTENING_EXPORT_IMPORTER_STATUS.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_LISTENING_EXPORT_IMPORTER_STATUS.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_SCRIPT_DRIFT.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_TEXT_LOCK.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_TEXT_LOCK.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_VOICED.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_V1_PLAN.md",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_ZERO_AWKWARDNESS_PASS.json",
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_ZERO_AWKWARDNESS_PASS.md",
+      "findings": []
+    },
+    {
+      "file": "scripts/apply-apr029-part1-three-stage-gameplay-refreeze.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/apply-part1-mobile-toss-capture-export.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/apply-part1-release-review.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/apply-part1-tts-comparison-export.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-apr031-part1-audio-urgency.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-apr031-part1-lyria-bgm-acoustics.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-apr031-part1-lyria-bgm-kit.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-4-950-scorecards.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-4-asset-production.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-4-campaign-handoff.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-4-detailed-roadmap.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-4-full-campaign-regression.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-4-korean-context.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-4-master-execution.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-4-qa-spine.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-4-score-gap-matrix.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-4-typescript.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-4-visual-quality-workbench.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-950-assumption-closure-strategy.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-950-closeout-board.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-950-manual-execution-preflight.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-950-manual-session-packet.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-950-scorecard.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-970-evidence-strategy.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-970-manual-kickoff-pack.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-970-real-evidence-doctor.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-98-completion-evidence.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-agency-outcomes.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-awkwardness-agent.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-bgm-context-run-sheet.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-bgm-evidence-closeout-runner.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-bgm-evidence-session-launcher.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-bgm-listening-console.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-bgm-operator-open-packet.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-bgm-system.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-bgm-technical-preflight.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-boss-distance.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-boss-lock-teaching.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-ch01-first10.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-chapter-quality.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-choice-truth.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-condition-safety.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-conservative-score-korean.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-deadline-reach.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-evaluation-currentness.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-evidence-order.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-extraction-quality.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-flow.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-gemini-director-evidence.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-gemini-usage-evidence.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-goal-blockers.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-goal-scope-coverage.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-korean-ops-text.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-korean-surface.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-capture-overlay.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-asset-proof-binder.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-asset-proof-templates.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-assets.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-doctor.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-importer-contract.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-intake-board.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-intake-status.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-packet.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-workbench-session.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-workbench.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-filled-template.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-go-kit.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-proof-readiness.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-session-challenge.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-session-runbook.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-mobile-lifecycle.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-mobile-toss-capture-console.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-mobile-toss-capture-export.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-mobile-toss-evidence-closeout-runner.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-narrative-950.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-objective-korean-readback.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-objective-requirements.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-post-manual-closeout-runbook.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-post-manual-gemini-prompt.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-post-manual-gemini-review-runner.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-post-manual-review-packet.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-post-manual-status-template.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-real-evidence-current-action.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-real-evidence-session-runway.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-release-review-surface.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-sdd-approval-ledger.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-source-runtime-sync.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-storyline-review-input.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-t112-media-evidence-readiness.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-toss-inapp-feasibility.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-toss-three-stage.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-tts-144.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-tts-20line-readiness.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-tts-comparison-export-template.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-tts-comparison-packet.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-tts-evidence-closeout-runner.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-tts-freshness.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-tts-human-listening-export.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-tts-listening-console.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-tts-script-drift.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-wave12-part1-3-image-runtime.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/bind-part1-manual-evidence-asset-proof.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/derive-apr032-part1-lyria-v02-master.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/diversify-part1-choice-copy.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/fix-part1-p0-korean-patterns.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/fix-part1-top-awkwardness.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/generate-chatterbox-part1-queue.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/generate-chatterbox-part1.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/generate-hume-part1-tts-audition.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/generate-openai-part1-images.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/generate-part1-enhancements.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/generate-part1-korean-posters.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/generate-part1-release-review.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/generate-part1-tts-mp3.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/generate-part1-tts.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/generate-vibevoice-part1-queue.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/generate-vibevoice-part1.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/harden-part1-98-content.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/harden-part1-toss-three-stage.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/harden-wave12-part1-3-image-runtime.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/hash-part1-manual-evidence-assets.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/import-apr031-part1-lyria-bgm-candidate.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/import-apr031-part1-lyria-bgm-review.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/import-part1-bgm-context-export.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/import-part1-manual-evidence.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/import-part1-mobile-toss-capture-export.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/import-part1-tts-listening-export.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/lib/part1-korean-copy.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/lib/part1-late-exploration.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/lib/part1-second-choices.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/lint-part1-korean.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/literary-polish-part1-copy.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/lock-part1-tts-text.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/ops-part1-bust-promote.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/ops-part1-bust-stage.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/ops-part1-bust.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/ops-part1-cloudflare-handoff.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/ops-part1-cloudflare-r2.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/ops-part1-media-promote.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/ops-part1-media.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/ops-part1-outcome-previews.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/ops-part1-portraits.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/part1-accountable-identity.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/part1-manual-evidence-substance.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/part1-manual-session-challenge.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/part1-no-playwright-qa.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/polish-part1-4-entry-copy.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/polish-part1-4-repeat-copy.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/polish-part1-95-copy.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/polish-part1-choice-chips.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/polish-part1-conservative-natural.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/polish-part1-extraction-quality.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/polish-part1-narrative-950.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/polish-part1-narrative-repeats.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/polish-part1-natural-choice-agency.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/polish-part1-priority-fixes.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/polish-part1-repeat-lines-pass2.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/polish-part1-repeat-lines.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/polish-part1-storyline-dedupe.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/polish-part1-storyline-immersion.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/polish-part1-zero-awkwardness-pass.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/prepare-chatterbox-part1-references.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/promote-apr031-part1-lyria-bgm-runtime.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/qa-part1-cdp-mobile-audio.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/qa-part1-long-route.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/qa-part1-playtest.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/qa-part1-representative.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/refresh-part1-final-evidence-closure.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/regenerate-part1-tts-openai-review.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/renew-part1-copy.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/repair-part1-art-mapping.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/repair-part1-art-variety.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/repair-part1-choice-previews.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/repair-part1-faction-spread.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/repair-part1-hub-cast.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/repair-part1-korean.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/repair-part1-label-dedup.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/repair-part1-late-exploration.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/repair-part1-late-weight.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/repair-part1-new-backgrounds.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/repair-part1-orphan-events.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/repair-part1-quality-defects.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/repair-part1-second-choices.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/repair-part1-shortcuts.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/repair-part1-stat-keys.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/run-part1-bgm-evidence-closeout.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/run-part1-mobile-toss-evidence-closeout.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/run-part1-post-manual-closeout-chain.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/run-part1-post-manual-gemini-review.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/run-part1-tts-evidence-closeout.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/score-part1-conservative.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/score-part1-readiness.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/serve-apr031-part1-lyria-bgm-review.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/sync-part1-manual-status-v2.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/sync-part1-manual-status.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/sync-part1-tts-assets.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/test-part1-deadlines.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/test-part1-speech.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/update-part1-choice-previews.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/upgrade-part1-95-immersion.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/upgrade-part1-conservative-90.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/upgrade-part1-director-98.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/verify-part1-completion-path.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/verify-part1-goal-completion-v2.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/verify-part1-goal-completion.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/verify-part1-post-manual-98-status.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/verify-part1-public-gates-v2.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/verify-part1-public-gates.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/verify-part1-release-candidate-freshness.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-apr031-part1-lyria-bgm-kit.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-4-950-execution-board.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-4-detailed-roadmap.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-4-korean-review-ledger.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-4-visual-quality-workbench.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-950-assumption-closure-strategy.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-950-closeout-board.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-950-manual-session-packet.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-970-evidence-strategy.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-970-manual-kickoff-pack.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-970-real-evidence-doctor.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-98-goal-execution-board.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-agent-review-refresh.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-bgm-context-run-sheet.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-bgm-evidence-session-launcher.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-bgm-listening-console.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-bgm-operator-open-packet.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-director-98-internal-status.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-manual-capture-overlay-data.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-manual-evidence-asset-proof-templates.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-manual-evidence-intake-board.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-manual-evidence-intake-status.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-manual-evidence-packet.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-manual-evidence-workbench.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-manual-filled-template.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-manual-go-kit.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-manual-public-test-docs.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-manual-session-challenge.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-manual-session-runbook.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-mobile-toss-capture-console.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-post-manual-gemini-prompt.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-post-manual-review-packet.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-post-manual-status-template.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-real-evidence-current-action.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-real-evidence-session-runway.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-release-candidate-manifest.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-storyline-review-input.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-tts-comparison-export-template.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-tts-comparison-packet.mjs",
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-tts-listening-console.mjs",
+      "findings": []
+    }
+  ]
+}

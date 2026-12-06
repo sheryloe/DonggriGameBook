@@ -1,0 +1,24 @@
+{
+  "schema": "donggrol.part1.approved_voice_manifest.v1",
+  "cues": [
+    {
+      "voiceId": "p1_ch01_prologue_yoon_haein_cosyvoice3_medium_v003",
+      "prologueBeatId": "city",
+      "speakerId": "npc_yoon_haein",
+      "function": "prologue",
+      "transcript": "여기는 여의도 방송국. 잡음이 끊기면 바로 들어와. 기록은 살아 있고, 구조 신호는 아직 꺼지지 않았다.",
+      "sourceTextSha256": "d073a24151642ab4c43cdcba2d35a633cc234b952080934a7e8c317659a195d8",
+      "runtimePath": "/generated/audio/tts/P1/CH01/FIRST_SCREEN_CH01.mp3",
+      "bytes": 100652,
+      "sha256": "40a747ba4c3dd7d57e0f6d62b63258c1344bcf12cd2b114e33dc16cfba0ece81",
+      "durationSeconds": 6.264,
+      "runtimeApproved": true,
+      "approval": {
+        "candidateId": "medium.v003",
+        "transcriptVerifiedBy": "user-human-listening",
+        "automaticAsrExact": false,
+        "referenceCommercialRuntimeRightsConfirmed": true
+      }
+    }
+  ]
+}

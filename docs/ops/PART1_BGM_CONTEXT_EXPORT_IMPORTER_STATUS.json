@@ -1,0 +1,55 @@
+{
+  "schema": "donggrol.part1.bgm_context_export_importer_status.v1",
+  "generated_at": "2026-07-14T07:21:21.101Z",
+  "pass": true,
+  "status": "waiting_for_operator_download",
+  "input_path": "C:\\Users\\wlflq\\Downloads\\PART1_BGM_CHRONO_LISTENING_EXPORT.json",
+  "input_present": false,
+  "input_valid": false,
+  "target_export_path": "docs/ops/PART1_BGM_CHRONO_LISTENING_EXPORT.json",
+  "target_present_before": false,
+  "wrote_export": false,
+  "dry_run": false,
+  "confirm_real_listening": false,
+  "replace_existing": false,
+  "public_go_allowed": false,
+  "app_go_allowed": false,
+  "release_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "substitutes_tts_or_mobile_proof": false,
+  "validation_metrics": null,
+  "download_candidate_inspection": {
+    "download_dir": "C:\\Users\\wlflq\\Downloads",
+    "expected_name": "PART1_BGM_CHRONO_LISTENING_EXPORT.json",
+    "checked_names": [
+      "PART1_BGM_CHRONO_LISTENING_EXPORT.json",
+      "PART1_BGM_CHRONO_LISTENING_EXPORT (1).json",
+      "PART1_BGM_CHRONO_LISTENING_EXPORT (2).json",
+      "PART1_BGM_CHRONO_LISTENING_EXPORT (3).json",
+      "PART1_BGM_CHRONO_LISTENING_EXPORT (4).json",
+      "PART1_BGM_CHRONO_LISTENING_EXPORT (5).json"
+    ],
+    "present_count": 0,
+    "canonical_present": false,
+    "numbered_present": false,
+    "ambiguous": false,
+    "candidates": []
+  },
+  "errors": [],
+  "next_commands": [
+    "open docs/ops/PART1_BGM_CONTEXT_RUN_SHEET.html",
+    "npm run ops:part1:bgm-evidence-closeout -- --confirm-real-listening",
+    "npm run qa:part1:bgm-evidence-closeout"
+  ],
+  "no_fabrication_policy": [
+    "No-argument run is status-only and never writes proof.",
+    "Import requires a real operator-created JSON file and --confirm-real-listening.",
+    "If a canonical export already exists, replacement requires an explicit --replace-existing flag.",
+    "The importer validates but does not create listening scores or notes.",
+    "The imported BGM context remains non-scoring and cannot substitute TTS/mobile proof."
+  ],
+  "artifacts": {
+    "json": "docs/ops/PART1_BGM_CONTEXT_EXPORT_IMPORTER_STATUS.json",
+    "markdown": "docs/ops/PART1_BGM_CONTEXT_EXPORT_IMPORTER_STATUS.md"
+  }
+}

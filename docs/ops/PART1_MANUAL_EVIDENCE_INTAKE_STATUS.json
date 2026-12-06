@@ -1,0 +1,191 @@
+{
+  "schema": "donggrol.part1.manual_evidence_intake_status.v1",
+  "generated_at": "2026-08-12T22:15:49.071Z",
+  "pass": true,
+  "status": "waiting_for_filled_file",
+  "public_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "import_allowed_now": false,
+  "target": {
+    "filled_evidence_file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+    "template_file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED.template.json",
+    "doctor": "docs/ops/PART1_MANUAL_EVIDENCE_DOCTOR.json",
+    "scorecard": "docs/ops/PART1_950_SCORECARD_AUDIT.json",
+    "workbench": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.html",
+    "runbook": "docs/ops/PART1_MANUAL_EVIDENCE_SESSION_RUNBOOK.md"
+  },
+  "file_policy": {
+    "downloads_scanned": false,
+    "external_candidate_scan_policy": "다운로드 폴더와 임시 위치는 스캔하지 않는다. 실제 증거 JSON은 반드시 docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json 경로에 놓는다."
+  },
+  "filled_evidence": {
+    "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+    "exists": false,
+    "bytes": 0,
+    "sha256": null,
+    "parse_ok": false,
+    "parse_error": null,
+    "schema": null,
+    "template_only": null,
+    "public_test_ready": false,
+    "exported_at": null,
+    "source_fingerprint_present": false,
+    "source_fingerprint_matches_template": null,
+    "source_fingerprint_sha256": null
+  },
+  "template": {
+    "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED.template.json",
+    "exists": true,
+    "bytes": 11676,
+    "sha256": "d8910fde8f311b0c60c4447601c31acd9e02d99ab89e3dd651a252d1b93ead5c",
+    "parse_ok": true,
+    "schema": "donggrol.part1.manual_evidence_export.v1",
+    "template_only": true,
+    "source_fingerprint_sha256": "29f053ac90b27c4e79d92bfb483120399e53ef12740b117bea46dd98fed79881"
+  },
+  "doctor": {
+    "file": "docs/ops/PART1_MANUAL_EVIDENCE_DOCTOR.json",
+    "exists": true,
+    "bytes": 8131,
+    "sha256": "9be2f4a7d9e7a961367d9d7c81aeadda96040cd16f99403a1ef965f8a77da308",
+    "parse_ok": true,
+    "status": "missing_input",
+    "pass": true,
+    "public_go_allowed": false,
+    "declared_public_test_ready": false,
+    "import_ready": false,
+    "real_evidence_ready": false,
+    "unsafe_false_ready_detected": false,
+    "missing_count": 4,
+    "errors_count": 0,
+    "field_checklist_total": 15,
+    "field_checklist_pending": 15,
+    "field_checklist_pending_ids": [
+      "FIELD-001",
+      "FIELD-002",
+      "FIELD-003",
+      "FIELD-004",
+      "FIELD-005",
+      "FIELD-006",
+      "FIELD-007",
+      "FIELD-008",
+      "FIELD-009",
+      "FIELD-010",
+      "FIELD-011",
+      "FIELD-012",
+      "FIELD-013",
+      "FIELD-014",
+      "FIELD-015"
+    ]
+  },
+  "scorecard": {
+    "file": "docs/ops/PART1_950_SCORECARD_AUDIT.json",
+    "exists": true,
+    "bytes": 23144,
+    "sha256": "80c629f54d810f8f51cc0557643e73f4db4e9b6415d62c36dc487dbbbef53835",
+    "parse_ok": true,
+    "conservative_total": 954,
+    "score_assumption_guard_pass": true,
+    "score_semantics": {
+      "status_headline": "RELEASE BLOCKED: 4 manual evidence lanes pending (950-05, 950-14, 950-17, 950-20)",
+      "release_evidence_score": 787,
+      "release_evidence_meets_950": false,
+      "proven_score": 787,
+      "proven_score_max": 800,
+      "unverified_pending_score": 167,
+      "unverified_pending_score_max": 200,
+      "conservative_total_usage": "product_value_tracking_not_release_readiness",
+      "pending_manual_ids": [
+        "950-05",
+        "950-14",
+        "950-17",
+        "950-20"
+      ]
+    },
+    "item_count": 20,
+    "items_floor_proven": 16,
+    "all_items_48_plus_proven": false,
+    "pending_items": [
+      {
+        "id": "950-05",
+        "title": "Fairness and trust parity",
+        "score": 40,
+        "next_action": "After BGM, TTS, and Mobile/Toss exports are imported/applied, run npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json, then npm run qa:part1:post-manual-98 -- --require-ready, then npm run qa:part1:950-scorecard."
+      },
+      {
+        "id": "950-14",
+        "title": "TTS human listening readiness",
+        "score": 40,
+        "next_action": "After BGM closeout is valid, run npm run ops:part1:tts-evidence-closeout, open docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.html, human-listen all 20 locked lines, download PART1_TTS_20LINE_COMPARISON_EXPORT.json, then run npm run ops:part1:tts-evidence-closeout -- --confirm-real-listening so the runner checks default download candidates and internally runs npm run ops:part1:import-tts-listening, npm run qa:part1:tts-human-listening-export, npm run ops:part1:apply-tts-comparison, and the real evidence doctor when the export is valid. Use an explicit --input only after intentionally selecting an exact numbered browser download."
+      },
+      {
+        "id": "950-17",
+        "title": "Toss/WebView back behavior",
+        "score": 47,
+        "next_action": "After TTS closeout is valid, run npm run ops:part1:mobile-toss-evidence-closeout, open docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.html, run a real 360-430px physical/Toss-like session, save screenshot/video assets, run npm run ops:part1:evidence-assets, run npm run ops:part1:evidence-asset-proof-bind with the exact asset/challenge transcript after real visual inspection, download PART1_MOBILE_TOSS_CAPTURE_EXPORT.json, then run npm run ops:part1:mobile-toss-evidence-closeout -- --confirm-real-capture so the runner checks default download candidates and internally runs npm run ops:part1:import-mobile-toss-capture, npm run qa:part1:mobile-toss-capture-export, npm run ops:part1:apply-mobile-toss-capture, and the real evidence doctor when TTS and Mobile/Toss evidence are valid. Use an explicit --input only after intentionally selecting an exact numbered browser download."
+      },
+      {
+        "id": "950-20",
+        "title": "Release evidence and no-false-GO boundary",
+        "score": 40,
+        "next_action": "After all manual lanes are real-proof ready, run npm run qa:part1:950-scorecard, npm run qa:part1:completion-path, node scripts/write-part1-release-candidate-manifest.mjs, and npm run qa:part1:release-candidate before any completion claim."
+      }
+    ]
+  },
+  "next_commands": [
+    "npm run ops:part1:manual-workbench",
+    "npm run ops:part1:manual-intake-status",
+    "npm run qa:part1:manual-intake-status",
+    "npm run ops:part1:manual-evidence-doctor",
+    "npm run qa:part1:manual-evidence-doctor",
+    "npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+    "npm run qa:part1:post-manual-98 -- --require-ready",
+    "npm run qa:part1:950-scorecard",
+    "npm run qa:part1:final-evidence-closure",
+    "npm run qa:part1:completion-path"
+  ],
+  "source_artifacts": [
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED.template.json",
+      "exists": true,
+      "bytes": 11676,
+      "sha256": "d8910fde8f311b0c60c4447601c31acd9e02d99ab89e3dd651a252d1b93ead5c"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_DOCTOR.json",
+      "exists": true,
+      "bytes": 8131,
+      "sha256": "9be2f4a7d9e7a961367d9d7c81aeadda96040cd16f99403a1ef965f8a77da308"
+    },
+    {
+      "file": "docs/ops/PART1_950_SCORECARD_AUDIT.json",
+      "exists": true,
+      "bytes": 23144,
+      "sha256": "80c629f54d810f8f51cc0557643e73f4db4e9b6415d62c36dc487dbbbef53835"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.html",
+      "exists": true,
+      "bytes": 100907,
+      "sha256": "c502a00d3b71a84782cff54611842c5f85c3165a7e4e5d6f76b3dbfead7367df"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_SESSION_RUNBOOK.md",
+      "exists": true,
+      "bytes": 11908,
+      "sha256": "50f10b438fce72d24b9da62b8828ddc5a1953495552641e0ef1262b8a552b3f8"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.json",
+      "exists": true,
+      "bytes": 17856,
+      "sha256": "2219b7cea284d539fa85bea9a7efbf7e89b43dcabc21ad2ebbd3ed0d8edb8651"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json",
+      "exists": true,
+      "bytes": 1389,
+      "sha256": "f705973c50a0c8a1804e3e96ce245c8cee9b4de00ad969026910f34a90e68412"
+    }
+  ]
+}

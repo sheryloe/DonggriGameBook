@@ -1,0 +1,2093 @@
+{
+  "schema": "donggrol.part1.korean_ops_text_audit.v4",
+  "generated_at": "2026-08-12T22:15:50.321Z",
+  "pass": true,
+  "summary_ko": "Part 1 운영 산출물은 한국어 우선 표기와 공개 테스트 GO 증거 경계 문구를 유지한다.",
+  "summary": {
+    "files_checked": 74,
+    "files_with_findings": 0,
+    "readable_markdown_files": 26,
+    "readability_failures": 0,
+    "required_snippets": 73,
+    "missing_snippets": 0,
+    "forbidden_checks": 176,
+    "forbidden_hits": 0
+  },
+  "file_results": [
+    {
+      "file": "scripts/verify-part1-completion-path.mjs",
+      "bytes": 106753,
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-98-completion-evidence.mjs",
+      "bytes": 26818,
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-goal-blockers.mjs",
+      "bytes": 14231,
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-gemini-director-evidence.mjs",
+      "bytes": 13890,
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-gemini-usage-evidence.mjs",
+      "bytes": 16168,
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-evaluation-currentness.mjs",
+      "bytes": 11750,
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-goal-scope-coverage.mjs",
+      "bytes": 33153,
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-98-goal-execution-board.mjs",
+      "bytes": 10907,
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-objective-requirements.mjs",
+      "bytes": 20870,
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-evidence-order.mjs",
+      "bytes": 14371,
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-proof-readiness.mjs",
+      "bytes": 34201,
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-assets.mjs",
+      "bytes": 7447,
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-filled-template.mjs",
+      "bytes": 10582,
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-importer-contract.mjs",
+      "bytes": 10601,
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-packet.mjs",
+      "bytes": 12592,
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-tts-20line-readiness.mjs",
+      "bytes": 11385,
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-manual-evidence-packet.mjs",
+      "bytes": 19156,
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-manual-public-test-docs.mjs",
+      "bytes": 13273,
+      "findings": []
+    },
+    {
+      "file": "scripts/verify-part1-post-manual-98-status.mjs",
+      "bytes": 25749,
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-post-manual-review-packet.mjs",
+      "bytes": 14517,
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-post-manual-review-packet.mjs",
+      "bytes": 15896,
+      "findings": []
+    },
+    {
+      "file": "scripts/verify-part1-release-candidate-freshness.mjs",
+      "bytes": 45483,
+      "findings": []
+    },
+    {
+      "file": "scripts/write-part1-director-98-internal-status.mjs",
+      "bytes": 16159,
+      "findings": []
+    },
+    {
+      "file": "scripts/audit-part1-korean-ops-text.mjs",
+      "bytes": 25926,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_COMPLETION_PATH_AUDIT.json",
+      "bytes": 311760,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_COMPLETION_PATH_AUDIT.md",
+      "bytes": 59983,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_98_COMPLETION_EVIDENCE_AUDIT.json",
+      "bytes": 6135,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_98_COMPLETION_EVIDENCE_AUDIT.md",
+      "bytes": 3716,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_BLOCKER_AUDIT.json",
+      "bytes": 5598,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_BLOCKER_AUDIT.md",
+      "bytes": 2879,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.json",
+      "bytes": 10708,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.md",
+      "bytes": 1830,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.json",
+      "bytes": 11065,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.md",
+      "bytes": 3041,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POST_POLISH_STATUS.json",
+      "bytes": 5202,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POST_POLISH_STATUS.md",
+      "bytes": 2163,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.json",
+      "bytes": 3836,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.md",
+      "bytes": 2899,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.json",
+      "bytes": 3482,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.md",
+      "bytes": 2408,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.json",
+      "bytes": 6873,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.md",
+      "bytes": 5940,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_98_GOAL_EXECUTION_BOARD.json",
+      "bytes": 7211,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_98_GOAL_EXECUTION_BOARD.md",
+      "bytes": 1399,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_OBJECTIVE_REQUIREMENTS_AUDIT.json",
+      "bytes": 6042,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_OBJECTIVE_REQUIREMENTS_AUDIT.md",
+      "bytes": 4032,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_EVIDENCE_ORDER_AUDIT.json",
+      "bytes": 13882,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_EVIDENCE_ORDER_AUDIT.md",
+      "bytes": 2959,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PROOF_READINESS_AUDIT.json",
+      "bytes": 93992,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PROOF_READINESS_AUDIT.md",
+      "bytes": 10302,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.json",
+      "bytes": 1416,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.md",
+      "bytes": 1098,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.json",
+      "bytes": 3236,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.md",
+      "bytes": 2479,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.json",
+      "bytes": 68578,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.md",
+      "bytes": 2367,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.html",
+      "bytes": 33003,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.md",
+      "bytes": 1321,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.json",
+      "bytes": 2832,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.md",
+      "bytes": 1732,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_AUDIO_READINESS.md",
+      "bytes": 5200,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md",
+      "bytes": 4778,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PUBLIC_TEST_CHECKLIST.md",
+      "bytes": 2813,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+      "bytes": 2844,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.json",
+      "bytes": 1906,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.md",
+      "bytes": 669,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.json",
+      "bytes": 9049,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.md",
+      "bytes": 7816,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.json",
+      "bytes": 4377,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.md",
+      "bytes": 3059,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_CANDIDATE_FRESHNESS_AUDIT.json",
+      "bytes": 177528,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_CANDIDATE_FRESHNESS_AUDIT.md",
+      "bytes": 606,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_KOREAN_OPS_TEXT_AUDIT.json",
+      "bytes": 74394,
+      "findings": []
+    },
+    {
+      "file": "docs/ops/PART1_KOREAN_OPS_TEXT_AUDIT.md",
+      "bytes": 44814,
+      "findings": []
+    }
+  ],
+  "readability_results": [
+    {
+      "file": "docs/ops/PART1_COMPLETION_PATH_AUDIT.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 1895,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_98_COMPLETION_EVIDENCE_AUDIT.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 364,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_BLOCKER_AUDIT.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 420,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 138,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 176,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POST_POLISH_STATUS.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 310,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 407,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 281,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 298,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_98_GOAL_EXECUTION_BOARD.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 251,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_OBJECTIVE_REQUIREMENTS_AUDIT.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 390,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_EVIDENCE_ORDER_AUDIT.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 318,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PROOF_READINESS_AUDIT.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 581,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 140,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 296,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 191,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 179,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 127,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_AUDIO_READINESS.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 460,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 526,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PUBLIC_TEST_CHECKLIST.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 400,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 141,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 783,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 406,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_CANDIDATE_FRESHNESS_AUDIT.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 111,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    },
+    {
+      "file": "docs/ops/PART1_KOREAN_OPS_TEXT_AUDIT.md",
+      "pass": true,
+      "min_hangul": 1,
+      "hangul": 1316,
+      "cjk": 0,
+      "compatibility": 0,
+      "question_marks": 0,
+      "replacement": 0
+    }
+  ],
+  "snippet_results": [
+    {
+      "file": "docs/ops/PART1_COMPLETION_PATH_AUDIT.md",
+      "snippet": "Part 1 완료 경로 감사",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_COMPLETION_PATH_AUDIT.md",
+      "snippet": "실제 목표 완료",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_98_COMPLETION_EVIDENCE_AUDIT.md",
+      "snippet": "Part 1 98+ 완료 증거 감사",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_98_COMPLETION_EVIDENCE_AUDIT.md",
+      "snippet": "공개 테스트 GO 허용",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_BLOCKER_AUDIT.md",
+      "snippet": "Part 1 목표 차단 조건 감사",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_BLOCKER_AUDIT.md",
+      "snippet": "남은 차단 조건",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.md",
+      "snippet": "Part 1 Gemini/감독단 증거 감사",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.md",
+      "snippet": "공개 테스트 GO 증명",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.md",
+      "snippet": "Part 1 Gemini 사용량 증거 감사",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.md",
+      "snippet": "공개 테스트 GO 허용",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.md",
+      "snippet": "공개 테스트 GO에는 실제 사람 TTS 청취",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POST_POLISH_STATUS.md",
+      "snippet": "Part 1 감독단 98+ 내부 상태",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POST_POLISH_STATUS.md",
+      "snippet": "공개 테스트 GO 증명",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.md",
+      "snippet": "Part 1 20년차 게임 감독단 현재 98+ 리뷰",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.md",
+      "snippet": "역사적 초기 리뷰",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.md",
+      "snippet": "공개 테스트 GO와 /goals 완료는 선언하지 않는다",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.md",
+      "snippet": "Part 1 평가 최신성 감사",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.md",
+      "snippet": "현재 권위 산출물",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.md",
+      "snippet": "공개 테스트 GO 허용",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.md",
+      "snippet": "Part 1 목표 범위 커버리지 감사",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.md",
+      "snippet": "공개 테스트 GO 허용",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.md",
+      "snippet": "same-next 체감 분기 문제",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_98_GOAL_EXECUTION_BOARD.md",
+      "snippet": "Part 1 98+ 목표 실행판",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_98_GOAL_EXECUTION_BOARD.md",
+      "snippet": "자동 98+ 완료",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_98_GOAL_EXECUTION_BOARD.md",
+      "snippet": "공개 GO 완료",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_98_GOAL_EXECUTION_BOARD.md",
+      "snippet": "외부 증거 필요",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_98_GOAL_EXECUTION_BOARD.json",
+      "snippet": "automatic_done",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_98_GOAL_EXECUTION_BOARD.json",
+      "snippet": "public_go_done",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_98_GOAL_EXECUTION_BOARD.json",
+      "snippet": "TTS 20-line 사람 청취",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_98_GOAL_EXECUTION_BOARD.json",
+      "snippet": "실제 모바일 390px",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_OBJECTIVE_REQUIREMENTS_AUDIT.md",
+      "snippet": "Part 1 목표 요구사항 감사",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_OBJECTIVE_REQUIREMENTS_AUDIT.md",
+      "snippet": "실제 완료 증명",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_OBJECTIVE_REQUIREMENTS_AUDIT.md",
+      "snippet": "외부 증거 대기",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVIDENCE_ORDER_AUDIT.md",
+      "snippet": "Part 1 증거 순서 감사",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVIDENCE_ORDER_AUDIT.md",
+      "snippet": "평가",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVIDENCE_ORDER_AUDIT.md",
+      "snippet": "실패",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PROOF_READINESS_AUDIT.md",
+      "snippet": "Part 1 수동 증거 준비도 감사",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PROOF_READINESS_AUDIT.md",
+      "snippet": "공개 테스트 GO 증명",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PROOF_READINESS_AUDIT.md",
+      "snippet": "필수 수동 게이트",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.md",
+      "snippet": "Part 1 수동 모바일 증거 파일 감사",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.md",
+      "snippet": "공개 테스트 GO 허용",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.md",
+      "snippet": "다음 단계",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.md",
+      "snippet": "Part 1 수동 증거 입력 템플릿 감사",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.md",
+      "snippet": "공개 테스트 GO 허용",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.md",
+      "snippet": "Part 1 수동 증거 Importer 계약 감사",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.md",
+      "snippet": "수동 증거를 만들지 않는다",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.md",
+      "snippet": "실제 GO는 여전히 사람이 채운 수동 증거와 asset hash가 들어온 뒤에만 가능하다",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.md",
+      "snippet": "Part 1 수동 증거 패킷",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.md",
+      "snippet": "공개 테스트 GO 증거가 아니다",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.html",
+      "snippet": "Part 1 수동 증거 패킷",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.html",
+      "snippet": "공개 테스트 GO 보류",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.md",
+      "snippet": "Part 1 수동 증거 패킷 감사",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.md",
+      "snippet": "입력 도구 준비 상태",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_AUDIO_READINESS.md",
+      "snippet": "Part 1 TTS 20-line 오디오 준비도 감사",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_AUDIO_READINESS.md",
+      "snippet": "사람 청취 점수로만 통과",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md",
+      "snippet": "Part 1 TTS 20-line 사람 청취 템플릿",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md",
+      "snippet": "공개 테스트 GO를 선언하지 않는다",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PUBLIC_TEST_CHECKLIST.md",
+      "snippet": "Part 1 수동 공개 테스트 체크리스트",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PUBLIC_TEST_CHECKLIST.md",
+      "snippet": "사람 청취와 실제 기기 평가 대기",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PUBLIC_TEST_CHECKLIST.md",
+      "snippet": "실제 기기 screenshot/video hash 기록",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+      "snippet": "자동 게이트가 통과해도 사람 TTS 청취와 실제 기기 감각 평가가 기록되기 전에는 공개 테스트 GO를 선언하지 않는다",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+      "snippet": "TTS 20-line 사람 청취 점수",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+      "snippet": "실제 기기 390px 모바일 및 첫 3분 감각 확인",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.md",
+      "snippet": "Part 1 수동 증거 후 98+ 상태 감사",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.md",
+      "snippet": "아직 공개 테스트 GO가 아니다",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.md",
+      "snippet": "Part 1 수동 증거 후 98+ 리뷰 패킷",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.md",
+      "snippet": "이 파일 자체는 리뷰 입력물",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.md",
+      "snippet": "구체 참조를 포함해야 한다",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.md",
+      "snippet": "Part 1 수동 증거 후 98+ 리뷰 패킷 감사",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.md",
+      "snippet": "리뷰 프롬프트가 구체 산출물 없는 점수 주장만으로 통과하지 말라고 요구한다",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_CANDIDATE_FRESHNESS_AUDIT.md",
+      "snippet": "Part 1 릴리스 후보 최신성 감사",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_CANDIDATE_FRESHNESS_AUDIT.md",
+      "snippet": "공개 테스트 GO 허용",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_CANDIDATE_FRESHNESS_AUDIT.md",
+      "snippet": "오래된 증거 파일",
+      "pass": true
+    }
+  ],
+  "forbidden_results": [
+    {
+      "file": "docs/ops/PART1_COMPLETION_PATH_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0043\\u006F\\u006D\\u0070\\u006C\\u0065\\u0074\\u0069\\u006F\\u006E\\u0020\\u0050\\u0061\\u0074\\u0068\\u0020\\u0041\\u0075\\u0064\\u0069\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_98_COMPLETION_EVIDENCE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0043\\u006F\\u006D\\u0070\\u006C\\u0065\\u0074\\u0069\\u006F\\u006E\\u0020\\u0045\\u0076\\u0069\\u0064\\u0065\\u006E\\u0063\\u0065\\u0020\\u0041\\u0075\\u0064\\u0069\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_BLOCKER_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0042\\u006C\\u006F\\u0063\\u006B\\u0065\\u0072",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0047\\u0065\\u006D\\u0069\\u006E\\u0069\\u0020\\u0055\\u0073\\u0061\\u0067\\u0065\\u0020\\u0045\\u0076\\u0069\\u0064\\u0065\\u006E\\u0063\\u0065\\u0020\\u0041\\u0075\\u0064\\u0069\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0045\\u0076\\u0061\\u006C\\u0075\\u0061\\u0074\\u0069\\u006F\\u006E\\u0020\\u0043\\u0075\\u0072\\u0072\\u0065\\u006E\\u0074\\u006E\\u0065\\u0073\\u0073\\u0020\\u0041\\u0075\\u0064\\u0069\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0047\\u006F\\u0061\\u006C\\u0020\\u0053\\u0063\\u006F\\u0070\\u0065\\u0020\\u0043\\u006F\\u0076\\u0065\\u0072\\u0061\\u0067\\u0065\\u0020\\u0041\\u0075\\u0064\\u0069\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_OBJECTIVE_REQUIREMENTS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u004F\\u0062\\u006A\\u0065\\u0063\\u0074\\u0069\\u0076\\u0065\\u0020\\u0052\\u0065\\u0071\\u0075\\u0069\\u0072\\u0065\\u006D\\u0065\\u006E\\u0074\\u0073\\u0020\\u0041\\u0075\\u0064\\u0069\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVIDENCE_ORDER_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0045\\u0076\\u0069\\u0064\\u0065\\u006E\\u0063\\u0065\\u0020\\u004F\\u0072\\u0064\\u0065\\u0072\\u0020\\u0041\\u0075\\u0064\\u0069\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PROOF_READINESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u004D\\u0061\\u006E\\u0075\\u0061\\u006C\\u0020\\u0050\\u0072\\u006F\\u006F\\u0066\\u0020\\u0052\\u0065\\u0061\\u0064\\u0069\\u006E\\u0065\\u0073\\u0073\\u0020\\u0041\\u0075\\u0064\\u0069\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u004D\\u0061\\u006E\\u0075\\u0061\\u006C\\u0020\\u0045\\u0076\\u0069\\u0064\\u0065\\u006E\\u0063\\u0065\\u0020\\u0041\\u0073\\u0073\\u0065\\u0074\\u0020\\u0041\\u0075\\u0064\\u0069\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0043\\u0068\\u0065\\u0063\\u006B\\u0073",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u004D\\u0061\\u006E\\u0075\\u0061\\u006C\\u0020\\u0046\\u0069\\u006C\\u006C\\u0065\\u0064\\u0020\\u0054\\u0065\\u006D\\u0070\\u006C\\u0061\\u0074\\u0065\\u0020\\u0041\\u0075\\u0064\\u0069\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u004D\\u0061\\u006E\\u0075\\u0061\\u006C\\u0020\\u0045\\u0076\\u0069\\u0064\\u0065\\u006E\\u0063\\u0065\\u0020\\u0049\\u006D\\u0070\\u006F\\u0072\\u0074\\u0065\\u0072\\u0020\\u0043\\u006F\\u006E\\u0074\\u0072\\u0061\\u0063\\u0074\\u0020\\u0041\\u0075\\u0064\\u0069\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0049\\u006D\\u0070\\u006F\\u0072\\u0074\\u0065\\u0072\\u0020\\u0043\\u006F\\u006E\\u0074\\u0072\\u0061\\u0063\\u0074\\u0020\\u0041\\u0075\\u0064\\u0069\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0043\\u0068\\u0065\\u0063\\u006B\\u0073",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u004D\\u0061\\u006E\\u0075\\u0061\\u006C\\u0020\\u0045\\u0076\\u0069\\u0064\\u0065\\u006E\\u0063\\u0065\\u0020\\u0050\\u0061\\u0063\\u006B\\u0065\\u0074\\u0020\\u0041\\u0075\\u0064\\u0069\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0043\\u0068\\u0065\\u0063\\u006B\\u0073",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u004D\\u0061\\u006E\\u0075\\u0061\\u006C\\u0020\\u0045\\u0076\\u0069\\u0064\\u0065\\u006E\\u0063\\u0065\\u0020\\u0050\\u0061\\u0063\\u006B\\u0065\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_AUDIO_READINESS.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0072\\u0065\\u0061\\u0064\\u0069\\u006E\\u0065\\u0073\\u0073\\u0020\\uAC10\\uC0AC",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_AUDIO_READINESS.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0072\\u0065\\u0076\\u0069\\u0065\\u0077\\u0020\\u0072\\u0065\\u0071\\u0075\\u0069\\u0072\\u0065\\u0064",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0054\\u0054\\u0053\\u0020\\u0032\\u0030\\u002D\\u004C\\u0069\\u006E\\u0065\\u0020\\u0048\\u0075\\u006D\\u0061\\u006E\\u0020\\u004C\\u0069\\u0073\\u0074\\u0065\\u006E\\u0069\\u006E\\u0067\\u0020\\u0054\\u0065\\u006D\\u0070\\u006C\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0041\\u0075\\u0074\\u006F\\u006D\\u0061\\u0074\\u0069\\u0063\\u0020\\u0067\\u0061\\u0074\\u0065\\u0073\\u0020\\u006D\\u0061\\u0079\\u0020\\u0070\\u0061\\u0073\\u0073",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0054\\u0054\\u0053\\u0020\\u0032\\u0030\\u002D\\u006C\\u0069\\u006E\\u0065\\u0020\\u0068\\u0075\\u006D\\u0061\\u006E\\u0020\\u006C\\u0069\\u0073\\u0074\\u0065\\u006E\\u0069\\u006E\\u0067\\u0020\\u0073\\u0063\\u006F\\u0072\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0054\\u0054\\u0053\\u0020\\u0072\\u0065\\u0067\\u0065\\u006E\\u0065\\u0072\\u0061\\u0074\\u0069\\u006F\\u006E\\u0020\\u0063\\u0061\\u006E\\u0064\\u0069\\u0064\\u0061\\u0074\\u0065\\u0020\\u0064\\u0065\\u0063\\u0069\\u0073\\u0069\\u006F\\u006E",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u0061\\u006C\\u002D\\u0064\\u0065\\u0076\\u0069\\u0063\\u0065\\u0020\\u0033\\u0039\\u0030\\u0070\\u0078\\u0020\\u006D\\u006F\\u0062\\u0069\\u006C\\u0065\\u0020\\u0061\\u006E\\u0064\\u0020\\u0066\\u0069\\u0072\\u0073\\u0074\\u002D\\u0074\\u0068\\u0072\\u0065\\u0065\\u002D\\u006D\\u0069\\u006E\\u0075\\u0074\\u0065\\u0020\\u0073\\u0065\\u006E\\u0073\\u006F\\u0072\\u0079\\u0020\\u0063\\u0068\\u0065\\u0063\\u006B",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0032\\u0030\\u002D\\u0059\\u0065\\u0061\\u0072\\u0020\\u0047\\u0061\\u006D\\u0065\\u0020\\u0044\\u0069\\u0072\\u0065\\u0063\\u0074\\u006F\\u0072\\u0020\\u0043\\u0075\\u0072\\u0072\\u0065\\u006E\\u0074\\u0020\\u0052\\u0065\\u0076\\u0069\\u0065\\u0077",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0032\\u0030\\u002D\\u0059\\u0065\\u0061\\u0072\\u0020\\u0047\\u0061\\u006D\\u0065\\u0020\\u0044\\u0069\\u0072\\u0065\\u0063\\u0074\\u006F\\u0072\\u0020\\u0043\\u006F\\u0075\\u006E\\u0063\\u0069\\u006C\\u0020\\u0052\\u0065\\u0076\\u0069\\u0065\\u0077",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C\\u0020\\u0039\\u0038\\u0020\\u0053\\u0074\\u0061\\u0074\\u0075\\u0073\\u0020\\u0041\\u0075\\u0064\\u0069\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u0020\\u004D\\u0061\\u006E\\u0075\\u0061\\u006C\\u0020\\u0039\\u0038\\u0020\\u0053\\u0074\\u0061\\u0074\\u0075\\u0073\\u0020\\u0041\\u0075\\u0064\\u0069\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C\\u0020\\u0052\\u0065\\u0076\\u0069\\u0065\\u0077\\u0020\\u0050\\u0061\\u0063\\u006B\\u0065\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u0020\\u004D\\u0061\\u006E\\u0075\\u0061\\u006C\\u0020\\u0052\\u0065\\u0076\\u0069\\u0065\\u0077\\u0020\\u0050\\u0061\\u0063\\u006B\\u0065\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C\\u0020\\u0052\\u0065\\u0076\\u0069\\u0065\\u0077\\u0020\\u0050\\u0061\\u0063\\u006B\\u0065\\u0074\\u0020\\u0041\\u0075\\u0064\\u0069\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u0020\\u004D\\u0061\\u006E\\u0075\\u0061\\u006C\\u0020\\u0052\\u0065\\u0076\\u0069\\u0065\\u0077\\u0020\\u0050\\u0061\\u0063\\u006B\\u0065\\u0074\\u0020\\u0041\\u0075\\u0064\\u0069\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_CANDIDATE_FRESHNESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0043\\u0061\\u006E\\u0064\\u0069\\u0064\\u0061\\u0074\\u0065\\u0020\\u0046\\u0072\\u0065\\u0073\\u0068\\u006E\\u0065\\u0073\\u0073\\u0020\\u0041\\u0075\\u0064\\u0069\\u0074",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0070\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0070\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POST_POLISH_STATUS.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POST_POLISH_STATUS.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POST_POLISH_STATUS.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POST_POLISH_STATUS.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POST_POLISH_STATUS.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0070\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POST_POLISH_STATUS.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0070\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0070\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0070\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_OBJECTIVE_REQUIREMENTS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_OBJECTIVE_REQUIREMENTS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_OBJECTIVE_REQUIREMENTS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_OBJECTIVE_REQUIREMENTS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_OBJECTIVE_REQUIREMENTS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0070\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_OBJECTIVE_REQUIREMENTS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVIDENCE_ORDER_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVIDENCE_ORDER_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVIDENCE_ORDER_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVIDENCE_ORDER_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVIDENCE_ORDER_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0070\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_EVIDENCE_ORDER_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PROOF_READINESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PROOF_READINESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PROOF_READINESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PROOF_READINESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PROOF_READINESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0070\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0070\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0070\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0070\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0070\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_AUDIO_READINESS.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_AUDIO_READINESS.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_AUDIO_READINESS.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_AUDIO_READINESS.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_AUDIO_READINESS.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0070\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_AUDIO_READINESS.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0070\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0070\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0070\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0070\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_CANDIDATE_FRESHNESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_CANDIDATE_FRESHNESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_CANDIDATE_FRESHNESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_CANDIDATE_FRESHNESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_CANDIDATE_FRESHNESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0070\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_CANDIDATE_FRESHNESS_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_KOREAN_OPS_TEXT_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0052\\u0065\\u006C\\u0065\\u0061\\u0073\\u0065\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_KOREAN_OPS_TEXT_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_KOREAN_OPS_TEXT_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u0075\\u0062\\u006C\\u0069\\u0063\\u0020\\u0054\\u0065\\u0073\\u0074\\u0020\\u0047\\u004F",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_KOREAN_OPS_TEXT_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0050\\u006F\\u0073\\u0074\\u002D\\u006D\\u0061\\u006E\\u0075\\u0061\\u006C",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_KOREAN_OPS_TEXT_AUDIT.md",
+      "type": "forbidden_snippet",
+      "snippet": "\\u0068\\u0061\\u0072\\u0064\\u0020\\u0067\\u0061\\u0074\\u0065",
+      "pass": true
+    },
+    {
+      "file": "docs/ops/PART1_COMPLETION_PATH_AUDIT.md",
+      "type": "raw_table_status",
+      "pattern": "\\u002F\\u005C\\u007C\\u0020\\u0028\\u0070\\u0061\\u0073\\u0073\\u007C\\u0074\\u0072\\u0061\\u0063\\u006B\\u0065\\u0064\\u007C\\u0066\\u0061\\u0069\\u006C\\u0029\\u0020\\u005C\\u007C\\u002F\\u0075",
+      "pass": true,
+      "sample": ""
+    },
+    {
+      "file": "docs/ops/PART1_98_COMPLETION_EVIDENCE_AUDIT.md",
+      "type": "raw_table_status",
+      "pattern": "\\u002F\\u005C\\u007C\\u0020\\u0028\\u0070\\u0061\\u0073\\u0073\\u007C\\u0074\\u0072\\u0061\\u0063\\u006B\\u0065\\u0064\\u007C\\u0066\\u0061\\u0069\\u006C\\u007C\\u0070\\u0072\\u006F\\u0076\\u0065\\u006E\\u007C\\u0070\\u0065\\u006E\\u0064\\u0069\\u006E\\u0067\\u005F\\u0065\\u0078\\u0074\\u0065\\u0072\\u006E\\u0061\\u006C\\u007C\\u006D\\u0069\\u0073\\u0073\\u0069\\u006E\\u0067\\u005F\\u006F\\u0072\\u005F\\u0066\\u0061\\u0069\\u006C\\u0065\\u0064\\u0029\\u0020\\u005C\\u007C\\u002F\\u0075",
+      "pass": true,
+      "sample": ""
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_BLOCKER_AUDIT.md",
+      "type": "raw_table_status",
+      "pattern": "\\u002F\\u005C\\u007C\\u0020\\u0028\\u0070\\u0061\\u0073\\u0073\\u007C\\u0074\\u0072\\u0061\\u0063\\u006B\\u0065\\u0064\\u007C\\u0066\\u0061\\u0069\\u006C\\u007C\\u0070\\u0072\\u006F\\u0076\\u0065\\u006E\\u007C\\u0070\\u0065\\u006E\\u0064\\u0069\\u006E\\u0067\\u005F\\u0065\\u0078\\u0074\\u0065\\u0072\\u006E\\u0061\\u006C\\u007C\\u006D\\u0069\\u0073\\u0073\\u0069\\u006E\\u0067\\u005F\\u006F\\u0072\\u005F\\u0066\\u0061\\u0069\\u006C\\u0065\\u0064\\u0029\\u0020\\u005C\\u007C\\u002F\\u0075",
+      "pass": true,
+      "sample": ""
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.md",
+      "type": "raw_table_status",
+      "pattern": "\\u002F\\u005C\\u007C\\u0020\\u0028\\u0070\\u0061\\u0073\\u0073\\u007C\\u0074\\u0072\\u0061\\u0063\\u006B\\u0065\\u0064\\u007C\\u0066\\u0061\\u0069\\u006C\\u0029\\u0020\\u005C\\u007C\\u002F\\u0075",
+      "pass": true,
+      "sample": ""
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.md",
+      "type": "raw_table_status",
+      "pattern": "\\u002F\\u005C\\u007C\\u0020\\u0028\\u0070\\u0061\\u0073\\u0073\\u007C\\u0074\\u0072\\u0061\\u0063\\u006B\\u0065\\u0064\\u007C\\u0066\\u0061\\u0069\\u006C\\u0029\\u0020\\u005C\\u007C\\u002F\\u0075",
+      "pass": true,
+      "sample": ""
+    },
+    {
+      "file": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.md",
+      "type": "raw_table_status",
+      "pattern": "\\u002F\\u005C\\u007C\\u0020\\u0028\\u0074\\u0072\\u0075\\u0065\\u007C\\u0066\\u0061\\u006C\\u0073\\u0065\\u007C\\u0070\\u0061\\u0073\\u0073\\u007C\\u0074\\u0072\\u0061\\u0063\\u006B\\u0065\\u0064\\u007C\\u0066\\u0061\\u0069\\u006C\\u0029\\u0020\\u005C\\u007C\\u002F\\u0075",
+      "pass": true,
+      "sample": ""
+    },
+    {
+      "file": "docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.md",
+      "type": "raw_table_status",
+      "pattern": "\\u002F\\u005C\\u007C\\u0020\\u0028\\u0070\\u0061\\u0073\\u0073\\u007C\\u0074\\u0072\\u0061\\u0063\\u006B\\u0065\\u0064\\u007C\\u0066\\u0061\\u0069\\u006C\\u0029\\u0020\\u005C\\u007C\\u002F\\u0075",
+      "pass": true,
+      "sample": ""
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.md",
+      "type": "raw_table_status",
+      "pattern": "\\u002F\\u005C\\u007C\\u0020\\u0028\\u0070\\u0061\\u0073\\u0073\\u007C\\u0074\\u0072\\u0061\\u0063\\u006B\\u0065\\u0064\\u007C\\u0066\\u0061\\u0069\\u006C\\u0029\\u0020\\u005C\\u007C\\u002F\\u0075",
+      "pass": true,
+      "sample": ""
+    },
+    {
+      "file": "docs/ops/PART1_OBJECTIVE_REQUIREMENTS_AUDIT.md",
+      "type": "raw_table_status",
+      "pattern": "\\u002F\\u005C\\u007C\\u0020\\u0028\\u0070\\u0072\\u006F\\u0076\\u0065\\u006E\\u007C\\u0070\\u0065\\u006E\\u0064\\u0069\\u006E\\u0067\\u005F\\u0065\\u0078\\u0074\\u0065\\u0072\\u006E\\u0061\\u006C\\u007C\\u006D\\u0069\\u0073\\u0073\\u0069\\u006E\\u0067\\u005F\\u006F\\u0072\\u005F\\u0066\\u0061\\u0069\\u006C\\u0065\\u0064\\u007C\\u006D\\u0069\\u0073\\u0073\\u0069\\u006E\\u0067\\u0029\\u0020\\u005C\\u007C\\u002F\\u0075",
+      "pass": true,
+      "sample": ""
+    },
+    {
+      "file": "docs/ops/PART1_EVIDENCE_ORDER_AUDIT.md",
+      "type": "raw_table_status",
+      "pattern": "\\u002F\\u005C\\u007C\\u0020\\u0028\\u0070\\u0061\\u0073\\u0073\\u007C\\u0074\\u0072\\u0061\\u0063\\u006B\\u0065\\u0064\\u007C\\u0066\\u0061\\u0069\\u006C\\u0029\\u0020\\u005C\\u007C\\u002F\\u0075",
+      "pass": true,
+      "sample": ""
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PROOF_READINESS_AUDIT.md",
+      "type": "raw_table_status",
+      "pattern": "\\u002F\\u005C\\u007C\\u0020\\u0028\\u0070\\u0061\\u0073\\u0073\\u007C\\u0074\\u0072\\u0061\\u0063\\u006B\\u0065\\u0064\\u007C\\u0066\\u0061\\u0069\\u006C\\u007C\\u0070\\u0065\\u006E\\u0064\\u0069\\u006E\\u0067\\u007C\\u006D\\u0069\\u0073\\u0073\\u0069\\u006E\\u0067\\u0029\\u0020\\u005C\\u007C\\u002F\\u0075",
+      "pass": true,
+      "sample": ""
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.md",
+      "type": "raw_table_status",
+      "pattern": "\\u002F\\u005C\\u007C\\u0020\\u0028\\u0070\\u0061\\u0073\\u0073\\u007C\\u0074\\u0072\\u0061\\u0063\\u006B\\u0065\\u0064\\u007C\\u0066\\u0061\\u0069\\u006C\\u0029\\u0020\\u005C\\u007C\\u002F\\u0075",
+      "pass": true,
+      "sample": ""
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.md",
+      "type": "raw_table_status",
+      "pattern": "\\u002F\\u005C\\u007C\\u0020\\u0028\\u0074\\u0072\\u0075\\u0065\\u007C\\u0066\\u0061\\u006C\\u0073\\u0065\\u007C\\u0070\\u0061\\u0073\\u0073\\u007C\\u0066\\u0061\\u0069\\u006C\\u0029\\u0020\\u005C\\u007C\\u002F\\u0075",
+      "pass": true,
+      "sample": ""
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.md",
+      "type": "raw_table_status",
+      "pattern": "\\u002F\\u005C\\u007C\\u0020\\u0028\\u0074\\u0072\\u0075\\u0065\\u007C\\u0066\\u0061\\u006C\\u0073\\u0065\\u007C\\u0070\\u0061\\u0073\\u0073\\u007C\\u0066\\u0061\\u0069\\u006C\\u007C\\u0072\\u0065\\u0076\\u0069\\u0065\\u0077\\u007C\\u006D\\u0069\\u0073\\u0073\\u0069\\u006E\\u0067\\u0029\\u0020\\u005C\\u007C\\u002F\\u0075",
+      "pass": true,
+      "sample": ""
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.md",
+      "type": "raw_table_status",
+      "pattern": "\\u002F\\u005C\\u007C\\u0020\\u0028\\u0074\\u0072\\u0075\\u0065\\u007C\\u0066\\u0061\\u006C\\u0073\\u0065\\u007C\\u0070\\u0061\\u0073\\u0073\\u007C\\u0066\\u0061\\u0069\\u006C\\u007C\\u0072\\u0065\\u0076\\u0069\\u0065\\u0077\\u007C\\u006D\\u0069\\u0073\\u0073\\u0069\\u006E\\u0067\\u0029\\u0020\\u005C\\u007C\\u002F\\u0075",
+      "pass": true,
+      "sample": ""
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_AUDIO_READINESS.md",
+      "type": "raw_table_status",
+      "pattern": "\\u002F\\u005C\\u007C\\u0020\\u0028\\u0070\\u0061\\u0073\\u0073\\u007C\\u0072\\u0065\\u0076\\u0069\\u0065\\u0077\\u007C\\u0066\\u0061\\u0069\\u006C\\u007C\\u006D\\u0069\\u0073\\u0073\\u0069\\u006E\\u0067\\u0029\\u0020\\u005C\\u007C\\u002F\\u0075",
+      "pass": true,
+      "sample": ""
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.md",
+      "type": "raw_table_status",
+      "pattern": "\\u002F\\u005C\\u007C\\u0020\\u0028\\u0074\\u0072\\u0075\\u0065\\u007C\\u0066\\u0061\\u006C\\u0073\\u0065\\u007C\\u0070\\u0061\\u0073\\u0073\\u007C\\u0066\\u0061\\u0069\\u006C\\u007C\\u0070\\u0065\\u006E\\u0064\\u0069\\u006E\\u0067\\u007C\\u006D\\u0069\\u0073\\u0073\\u0069\\u006E\\u0067\\u0029\\u0020\\u005C\\u007C\\u002F\\u0075",
+      "pass": true,
+      "sample": ""
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.md",
+      "type": "raw_table_status",
+      "pattern": "\\u002F\\u005C\\u007C\\u0020\\u0028\\u0074\\u0072\\u0075\\u0065\\u007C\\u0066\\u0061\\u006C\\u0073\\u0065\\u007C\\u0070\\u0061\\u0073\\u0073\\u007C\\u0066\\u0061\\u0069\\u006C\\u007C\\u0070\\u0065\\u006E\\u0064\\u0069\\u006E\\u0067\\u007C\\u006D\\u0069\\u0073\\u0073\\u0069\\u006E\\u0067\\u0029\\u0020\\u005C\\u007C\\u002F\\u0075",
+      "pass": true,
+      "sample": ""
+    }
+  ]
+}

@@ -1,0 +1,1120 @@
+{
+  "generated_by": "scripts/story/verify-canon-data-agreement.mjs",
+  "generated_at_utc": "2026-09-06T07:24:23.636Z",
+  "input_sha256": {
+    "private/story/world/story-bible/V1_CANON_MASTER.md": "0b17e3dde99cc1c8b1958c604d5c05eb570a38c6b1194544cd012167b1029279",
+    "private/story/world/story-bible/V1_STORYLINE_CH01_CH10.md": "e0063ed3e4196f16230d01ffab6e3b809313c4f016e8a8d241aa1743c79d3dbe",
+    "private/story/world/story-bible/V1_STORYLINE_CH11_CH20.md": "e7f96387098d013126c8ac2c56c83b74a20729ec62f1f8da7c481e4e3131973d",
+    "private/story/world/story-bible/V1_WORLD_BIBLE.md": "1382679e6bfbffe874e8a64a6d20b5c9788f41509d2c4752c3db96ecde9df581",
+    "private/story/world/story-bible/V1_CHARACTER_BIBLE.md": "3e9be836c244afec33eb4de6aeec3c553898c0a15a1c27fb429febe110d36be0",
+    "private/story/world/story-bible/V1_QUEST_ITEM_BIBLE.md": "7f17592c2c7f4f1a70e7c99beb30420ae8d502b6a40a7afca6769206cacc4890",
+    "private/story/world/story-bible/V1_KOREAN_VOICE_RULES.md": "058c5c72ad96ca5f17c40b2e4c2f679d59fc886639cbbd066e5df55e61d4371c",
+    "private/content/data/chapters/ch01.json": "1dc6c19f2656689d7fec65041cd55b9ce682f118ef8d3f83abcd57d249584ce3",
+    "private/content/data/chapters/ch02.json": "681c95fe2a2801bc131e0c30ac6ee3c58de787ab0f2f28f0f828a8f4cb160f69",
+    "private/content/data/chapters/ch03.json": "9614d0f3f4ae6be35858e2d4133a442ee50ea45509a8408bbbeacdfdc9d3b419",
+    "private/content/data/chapters/ch04.json": "7294e1e5c945e8cced558f8ac514f8aa245729c27226299582aab4beb9f5a67a",
+    "private/content/data/chapters/ch05.json": "f5c7825aaff6bb8130fc21c9f3ff6ea056b40dfc06909a19fefa533fedd1582a",
+    "private/content/data/chapters/ch06.json": "29166a1e35d3d8ef027166d4b5b8b3ec982ca9e3e97ea976f52649cd940e9c82",
+    "private/content/data/chapters/ch07.json": "17bb80718e629265ac4bd9eafa5e544af237ab8d9227737fc75609739327a127",
+    "private/content/data/chapters/ch08.json": "e5baab1593b6ba4897c1b05ebaba8be50c091c9d91a627741628b5484a8fc280",
+    "private/content/data/chapters/ch09.json": "be322c2ce4d8e2b8762be4b45e9088082809aa546ca9705222d33be9bb28489c",
+    "private/content/data/chapters/ch10.json": "6e20c88473d720e0f52e95fc061bde42cc606ec7aaa5af6f4dd0d2702359aeb3",
+    "private/content/data/chapters/ch11.json": "b33f5ab1c0657036cc7ec72ab1d0877351d4b01202276da7ac5d3611b04e959e",
+    "private/content/data/chapters/ch12.json": "8acdbc47dcea81c83ccb94cdc1f5cd96e85c7e12218fa6481b649c7133d373fc",
+    "private/content/data/chapters/ch13.json": "e5830c8f6ee8f9a9290d2a51c1da30132e653420ff6ccd6b06f64a6edbba05be",
+    "private/content/data/chapters/ch14.json": "6c3ed9b55cc8e3110cc7ae66ed183379a9193c54a847add1e1ef396e2922c35c",
+    "private/content/data/chapters/ch15.json": "9b4184d541a6c19c3a6f5bbbb76f381dfcaf7db05832f4423492b0c2f9d29568",
+    "private/content/data/chapters/ch16.json": "f24b227b4883232b528f36cecef2ff96565eefdd9ca155e3a8c73afe553de53a",
+    "private/content/data/chapters/ch17.json": "4b31f52b2232a278b8fa7903fdeb86ffea00dfe44127981ee92f0a87aa9c8c9a",
+    "private/content/data/chapters/ch18.json": "3b4c4dbfd8f68353b0e52cf8b529c0e27946cd8c9078c9b5c8828f0af020b6f7",
+    "private/content/data/chapters/ch19.json": "b1daa71e01c177427ab88ff2b53a6015fc5c91d75fa9de65d0a0f34a7b29f5e2",
+    "private/content/data/chapters/ch20.json": "144a43cc93179136a421bb2a00912b6380ceb8f76fb0ea98ccd82d06d853a68a",
+    "apps/part1/granite.config.ts": "71bd97f951b14a6026b8bd4534fa6595baa484bbbb1771b45733f6f1b74dbe5b",
+    "apps/part1/src/App.tsx": "cc28b79ca6a1925a924f5318da49e89b8acdb66cf320d73f69b29ee6d4188cb6",
+    "apps/part1/src/components/AmbientFX.tsx": "87697c9f7f93e51964a131df447cdb6945257972447610dc21703603eae3bfe5",
+    "apps/part1/src/components/CombatRewardReceiptPanel.tsx": "55acc9c78f3e9a2fd3466a3d4ccb44c85435be3dc3be353cae4a2b9fbd6655bb",
+    "apps/part1/src/components/EndingCodaPanel.tsx": "3db8f87ba61704fb9a10348c845a29025b74d70f80b1af9f100264b7069b3657",
+    "apps/part1/src/components/ErrorBoundary.tsx": "517fa8fff421ae20e4478ce5b88e0f2daceb7ad768e356c49ad4b8dea24e96d1",
+    "apps/part1/src/components/EvidenceArchive.tsx": "8f5c584e75ff1350465c6b0ff542eb5c624f0f15fa5246105a9466dd6537e5e6",
+    "apps/part1/src/components/HUD.tsx": "0c5862688358b95dd10864517f1720da55eeda0e05b3679a6c770126783ff0b9",
+    "apps/part1/src/components/InventoryModal.tsx": "283b262b16e5910704711a675b572a90022569d80f41130acb478c902a1f8657",
+    "apps/part1/src/components/LastChoiceReceiptPanel.tsx": "d22c90c5adbe1059415461783895d1675319e7fa43b8bcef93db15c35dbb01b1",
+    "apps/part1/src/components/ManualCaptureOverlay.tsx": "c55f1507acdb28d6fbf323e5054b099e9ad853275c4adae43eec16dc62de0453",
+    "apps/part1/src/components/OutcomePresentationControls.tsx": "8125d6dd740f719eff296e400d8490e520f83c7efcdab7425ce6c17881612396",
+    "apps/part1/src/components/QuestJournal.tsx": "2a0e7aadada5eafa17089de23a83546ce9c710874588974e77cd6a21c73c8e1a",
+    "apps/part1/src/components/RelationshipLedger.tsx": "822e5bce20e642d62b99d94de32a89d4ed02ea2317c1b73394169d6281e0692c",
+    "apps/part1/src/components/ReplayDiscoveryArchive.tsx": "434361e32749707c3ee667be878e57464f227ff89f9a761151b1d156e26266ff",
+    "apps/part1/src/components/RouteSummaryReceipt.tsx": "0e8648216bd8cdaca203f865a7fe53220f724694ef6f5c7f87eff9eeb767d66f",
+    "apps/part1/src/components/StatsModal.tsx": "87159fdca76eac63157e8833577a4337634d8e550ae6066b5b0b770d3b59a648",
+    "apps/part1/src/components/Typewriter.tsx": "995716a88e70e9fe5605a2f2b0219db3abc7a2bd8c028a43d2c68b1deaba67bd",
+    "apps/part1/src/content/approvedVoiceManifest.ts": "aabe6b6e2f891ea58e29257c5d88de2c133ace9ca42a50abec2d7ad3555f5507",
+    "apps/part1/src/content/outcomePresentationManifest.ts": "7fa4086866033dcae025a195cfc192f117c21046cc52630e621f31c7d9c083c6",
+    "apps/part1/src/content/part1EndingCoda.ts": "9519be1656ff07d5eac92baec8311cbd96e8cb4e7cd1cb0e4cfcc468ae1a5fc7",
+    "apps/part1/src/content/part1RelationGateAuthority.ts": "84159710568afde47d46b4f7c48cb05b1058ab493d6b140022052441edb4009c",
+    "apps/part1/src/content/prologueSequence.ts": "08b4515cf8d846c7873afe5ee57630474069d9bae3ec2ee066b63defbf4dd95f",
+    "apps/part1/src/engine/conditions.ts": "6c73d256ba5a91b8a1b3744193cbd61b8bd6a3f1422fbd243d1e8c606de0a48d",
+    "apps/part1/src/engine/effectConditions.ts": "1850357b3508908fe2a5515c3510e5a4370a54ff0ace2fa5c11f18a130682c53",
+    "apps/part1/src/engine/eventRunner.ts": "53720026bd832bde461b60e0d4416d16eabe31029d545c1e02d504f65c0b03a0",
+    "apps/part1/src/generated/manualCaptureChallenge.ts": "71e96f34605a3440a3e257bf49e1a4055868689d4720a5064b297d7a5ee547cd",
+    "apps/part1/src/loaders/contentLoader.ts": "ff524ddac1b3e69d6e0ee9ac5ee81de0f05745c7a1ee4e3374d50247996f1680",
+    "apps/part1/src/loaders/part1AssetBoundary.ts": "1bfb2e83236e815892d37fe97089550a8c4d902398b7acc67e6795409e94a019",
+    "apps/part1/src/loaders/runtimeClosure.ts": "093a288e398e25255ac1b49e36d65115bcdb7bc491480de4ae437bc766086f6c",
+    "apps/part1/src/loaders/runtimeLoadPolicy.ts": "92d4602abbe9544a282be104593a57e1866a25a59529f12d41dfa32da0b1255a",
+    "apps/part1/src/main.tsx": "4b69ba49adb8dc8290ffa75058b68f30f13a9a90f4f9f534523c2ff7904ed0f1",
+    "apps/part1/src/screens/BattleScreen.tsx": "c508b89ac6ae4f77264f25287de0fd869da99fa37b0a1452301275dcc6293828",
+    "apps/part1/src/screens/BriefingScreen.tsx": "85f52b6713dcec6291c820997e098c226a191018eba4248ce42f19484b2b5129",
+    "apps/part1/src/screens/ChapterMapScreen.tsx": "0a61fff71f49bdc5af21d660baf9b6e7a591f521012ec12631e54f860ee24c26",
+    "apps/part1/src/screens/DeadlineConsequenceScreen.tsx": "906e9e2fdd74814400e0b590c538cc2c3d49c13b9ee0ab4d41b32f3ead70d30a",
+    "apps/part1/src/screens/EventScreen.tsx": "1018c5aaaf881543e60bb1f89e57d9d4ffd9382e7fcef2803d0dafde184d7c19",
+    "apps/part1/src/screens/FailureScreen.tsx": "9282a25199c576d5764d99341f9f631755b3b137c9957144a0fcb57a518ebdd9",
+    "apps/part1/src/screens/NotFoundScreen.tsx": "f5d4b9678a48bf379a2f03187526eec7177cafd71cdf3c68b88ae85749046e2a",
+    "apps/part1/src/screens/PrologueScreen.tsx": "88fabf86ccdd9068bbe47f5c16260257d9c295edbe9b21340993a4c753c7bd64",
+    "apps/part1/src/screens/ResultScreen.tsx": "2961d223651af114ba911e314944b30d5df427cfec001fdcab9f565225b016fd",
+    "apps/part1/src/screens/SafehouseScreen.tsx": "a932f0ec61594004b3c1d529ec9ed905dde27e79f3ff1a92be19d0cfb4aab40a",
+    "apps/part1/src/store/gameStore.ts": "7368b08a1f867bd0b287bb73cd71211ae02df2065abde83f7b44b1653c32f1b3",
+    "apps/part1/src/store/part1SafeStorage.ts": "1187e303471079a4a4d1ecb54cdefe78d49c9039afecb4e44123e7030d607ec5",
+    "apps/part1/src/types/game.ts": "45084ebf8c5d47cd5a030baff9a2fedc0750a9cbc7141bdbe7e4a10bdf598ec5",
+    "apps/part1/src/utils/atmosphere.ts": "cbefc35aef13c4bec14fc535e52611937c356ed8e44eb72d41634155a984cf7b",
+    "apps/part1/src/utils/audio.ts": "d89cbf848ee460049709491127a1ca72af53c5ae1bf5204072da48fb2876897a",
+    "apps/part1/src/utils/bgm.ts": "29bcd39ab731e8b48d53c95c32877ac7913a1c6a89627d060b5bad335c187742",
+    "apps/part1/src/utils/campaignHandoff.ts": "15fae799af1031435c1105082ea1d8740288a6166658dc995c780626ed8ae1c0",
+    "apps/part1/src/utils/campaignHandoffAdvance.ts": "8dc6dba9bcb593d2cd5e66665d8b5bde5657ad8a164e1d838e17e9c02a45a404",
+    "apps/part1/src/utils/choiceEconomy.ts": "166917573dcc441000796bd3331bafb90e90b683073140631d308f8e6a5b7cba",
+    "apps/part1/src/utils/combatRewardReceipt.ts": "297bb7b894bbce96bc96697ba260663cc9e2c998aab7dd4870af1861741c55f5",
+    "apps/part1/src/utils/encounterPatterns.ts": "6d0750d3f5ac2b55dca7518ed6bafcbb30bfd7bfa2656b83eb6d6acf9be860ff",
+    "apps/part1/src/utils/encounterResolver.ts": "6f69811d0e4caa565d2f188ddbce6daf066a3072ac2d5ee0be1065b0ed4aa2fd",
+    "apps/part1/src/utils/endingReceipt.ts": "8040b81b842832e1ed309f0dbff196ead2df961756e97ef6b27d1a831d5acb8f",
+    "apps/part1/src/utils/evidenceArchive.ts": "7cbbad499ce7f59c4dcdd8d58b3d2f7b1a283b767c9ee21856572557407fda6f",
+    "apps/part1/src/utils/frameFx.ts": "34d48ecb84807e992c10ea118528be3f1221a51be8ca9fd26cc37acc77d4d821",
+    "apps/part1/src/utils/inventoryResourceSafety.ts": "0daa292665c4aca6100cde26450c754a9735f332a9edadac656ddc3db925156b",
+    "apps/part1/src/utils/itemSemantics.ts": "1461705c0cdb455178d945e7c4b4c1558932f94b53c8187dfc3f7a64eb1f618c",
+    "apps/part1/src/utils/koreanLabels.ts": "939d1d590216cd0bd85afdc984ef6201dc87c07b80f1de7a3341875f2ad0d46c",
+    "apps/part1/src/utils/lastChoiceReceipt.ts": "5b52d4f6ccce32139d265e92fbaeba22e375fc7f15072d1ebf89b794f8dfc4fc",
+    "apps/part1/src/utils/lastChoiceSelector.ts": "4ef8fc5a426b1a34fe740b227d4b439eb1ff6d05e35772209916301286d622ca",
+    "apps/part1/src/utils/narration.ts": "b45b593fb68d1e17d4298ba8ed7dbded1175107d660d6d8646af1e8ff1e58b45",
+    "apps/part1/src/utils/prologueVoice.ts": "2fc75f01e23003568346f155cb034c4e2f95430adf7fe50aa90f26c90ef3e039",
+    "apps/part1/src/utils/questJournalModel.ts": "fa593b1ee68cd5439babbfa9414f7d974b4c3f612307a57193c5893c4f02650b",
+    "apps/part1/src/utils/questLifecycle.ts": "5eecf6e31331533a92e5ebf439f5c6ac2bd08c470015d540b618915034e81bbd",
+    "apps/part1/src/utils/questReceipt.ts": "e41836ba2d57dbeaf0b7afefe5287a9c21edfa95257f7289f67a1d4c11ecc08b",
+    "apps/part1/src/utils/questState.ts": "3a880f36efd6550ee1a1280ede1fa11d4df183861b5b7f4dc616154b967b644a",
+    "apps/part1/src/utils/relationshipLedger.ts": "bba065dde688f034da876806ffe1bb8cb12ed200557b917aa7c2d2fd008f2112",
+    "apps/part1/src/utils/replayDiscovery.ts": "03f6735119c0001948c2a22b4651fe235ecabdeda5bd67cae40b57d1d00dca78",
+    "apps/part1/src/utils/resultReceipt.ts": "228a86f4faad027db625c42dca23ba024799e9ec11528d081d6ecd9921ab9438",
+    "apps/part1/src/utils/safehouseRest.ts": "cb99c3eaacaedb578d790d69ec3765b88be662f0bd6fa769d1794cb9634fa34d",
+    "apps/part1/src/utils/survival.ts": "536672b715010f25b4ea753656953a5a0a4bfceceb3c71f20f40d038739b0ded",
+    "apps/part1/src/utils/telemetry.ts": "36d9d545de25d5f1c393c61996b80f11c6c65237e0b210303295806450bf7bd1",
+    "apps/part1/src/utils/terminalFailure.ts": "4dadbcffbb4d7d1840759bdeea89dbcc4c64f29a523160a077543c139714632f",
+    "apps/part1/vite.config.ts": "538d780005ef778e0fae42d33b0ce229598adac247c50b8925d900b1f2cfc18b",
+    "apps/part2/granite.config.ts": "6b9e0ce161f848872520e268b5bf78228e3fd89dbcb7175a3f50b43c9e6720ac",
+    "apps/part2/src/main.tsx": "8edc6deeb71a2bc9aac646798d26a222f7ae793ac19c1975bf1b32d06794df4c",
+    "apps/part2/vite.config.ts": "fe967bd25ab766bfb3ef5ab2d3911d6b85b27837139806ffe9a40ce856595740",
+    "apps/part3/granite.config.ts": "9dd632e80850997ea4f005ff8cba8ba848033c7a2525732fe71e42b73b9a6be3",
+    "apps/part3/src/main.tsx": "8edc6deeb71a2bc9aac646798d26a222f7ae793ac19c1975bf1b32d06794df4c",
+    "apps/part3/vite.config.ts": "3b18c123fdb97bd87b90bcab480ae2354136c09d562bea18f9e1a249ebb0c778",
+    "apps/part4/granite.config.ts": "045d01e745547c188cfb7368a263d0761dccd5b4829f85aff2dad48e10a66969",
+    "apps/part4/src/main.tsx": "8edc6deeb71a2bc9aac646798d26a222f7ae793ac19c1975bf1b32d06794df4c",
+    "apps/part4/vite.config.ts": "00e5786642e2c1a718eaccf9b85f6518eb61c6064d0d81ece0b60d7be276b3a7",
+    "apps/shared/createGameViteConfig.ts": "81fcb33b5383a7543d506b063750b7a5ffea249279cab1d0a04134646fc79527",
+    "apps/toss/granite.config.ts": "e497ffd3c031c49f0539b040b570fdd16cad43501b096d32e4275aba75261134",
+    "apps/toss/src/main.tsx": "d3f7064da46fb43bd85eee0ffcdd6587180af9cd0e074d8a0ef75fddee038049",
+    "apps/toss/src/part-main.tsx": "1c96de975f0d4ee6535bb7be4addf6172498a437f41d549a4a119cbbdba92500",
+    "apps/toss/src/part1-main.tsx": "7cbf92c2b55d965e8a97c77657402b77d259fa1c65a7750f8fa75d6616b21133",
+    "apps/toss/src/part1TossAdPolicy.ts": "be412e8d0007ff75b1212d04cc350ca1ac2e8c19376b0ed25b6ffd466a8836da",
+    "apps/toss/src/Part1TossSurfaceBridge.tsx": "d4567e03b1dbc74187b7533f2298d0700a3b62615f358d3019516917bac6bafe",
+    "apps/toss/src/partRouting.ts": "cbfdba978e30234aba88adcc1d3ec196b10c4a9d54526e4787840ac6f6f844ef",
+    "apps/toss/src/TossCampaignShell.tsx": "2aabff2357d7bb1552eb5911750f76b1ecca209771d331d6beb0c1212f91d8de",
+    "apps/toss/src/tossContracts.ts": "c3a5c3b3c3e71aa4d4c88c56a31fc4d827a2f4703993734f6ec618e2eb978ef8",
+    "apps/toss/src/tossLifecycle.ts": "6d848956d2e163d6a7fe3ca32cfb7336a3a909a60069e1a2273ad56b5402aa33",
+    "apps/toss/src/TossPageFrame.tsx": "d20d4ba34203effebca83e578266aa8591d4fc1ffa750e6dff9228584256e23f",
+    "apps/toss/src/tossPartBackGuard.ts": "07db6d1d0f8c773397c3dd86f05973829c7b850d0da1ab9ac5c66958c5e486b4",
+    "apps/toss/src/TossPartPage.tsx": "a47d2d0338815a71bfb672315775006a89cd07c164bfe7f7aea7a1fe43664bf2",
+    "apps/toss/src/tossSdk.ts": "32066ac142451f02fd92a4b8e7d5a55906265407d3ce84b53e293f441f962427",
+    "apps/toss/vite.config.ts": "9632619788646bb8eda39e50bb574e68df0c514640e0c3664c736200dfeb0258",
+    "packages/app-runtime/src/app/appContext.ts": "009fe1d68ba11defbe1fe2fc89daaa727d8562892af796411860768c3acf78a4",
+    "packages/app-runtime/src/App.tsx": "01ac26dac9f305a8772177dec06e04467d95a7d060a42726d2d6b7ac79488da6",
+    "packages/app-runtime/src/assets/manifest.ts": "823fec996c1398ada62512625764c394c77c9230b80a5719940165a8eb3e7dbf",
+    "packages/app-runtime/src/assets/part1AssetBaseUrl.ts": "e52cc3250c28c1f61d762a40ff917552a2ffb0381795d2b227392ba51a285add",
+    "packages/app-runtime/src/assets/part1ImmutableMediaIndex.ts": "ba1ec0f6a12b569b23fd158198569e01983bf9cc9c4c495e8f32af6c31013e5f",
+    "packages/app-runtime/src/assets/part1RuntimeAssetUrls.ts": "ea144837d1cf9afd4baba40dc3287e657a4e97450b49902b5fb89115637f4be5",
+    "packages/app-runtime/src/assets/runtimeAssetUrls.ts": "d5e1cacf19bbf43a665f722a9de7bae0e8c997f678b29c98b4d424d006abdecd",
+    "packages/app-runtime/src/assets/runtimeMedia.tsx": "ba578bcca468d8bd551a3c391a66c5dffb3b26b41b87033810e4f0c0dcad785d",
+    "packages/app-runtime/src/audio/runtimeAudioManifest.ts": "19c4d3d4a590a2e1b04985a88dccf20d1a44259980bdfe4a9eac988eea22b0ff",
+    "packages/app-runtime/src/components/ChapterAtmosphere.tsx": "e33f5fe5c8de4f8d3db0c698ddefde8d8e9cf0d54ae7cca028550ee8553f7324",
+    "packages/app-runtime/src/components/RuntimeAudioController.tsx": "a4634212316fedd7c612f068cc9bb9617348662f802b3c10f1a61e5aeb660fda",
+    "packages/app-runtime/src/content/canonical.ts": "b2ed8dd1114f6001d93ea29df3cbfad9721805099c27afc19dc72dc12a41b30b",
+    "packages/app-runtime/src/content/docNotes.ts": "4ad874277850d91a2472e4e9ba46be89c4dc91128977d9bed7d86e6662de7caf",
+    "packages/app-runtime/src/content/imageMatrix.ts": "4da58a1777dc8cfc30031c80dd0d6169019f151e5531041816e23a1316c566fd",
+    "packages/app-runtime/src/content/index.ts": "2cfcea3b236f067623dc444225fdeb3ab4f5dea98e8670d198effc8cb46d9f06",
+    "packages/app-runtime/src/content/narrative.ts": "bc989478f0898254c79a78f33ee5c735ed91627edf2adffd57834aa6da3e0b63",
+    "packages/app-runtime/src/content/part1EndingResolver.ts": "233fc9b4c5a6b089cca854b5afce9223dc76a86282a10d0817ee925fa420698c",
+    "packages/app-runtime/src/content/part1Endings.ts": "c45d685063076ac513e684954dcbe083d38c74d0cb9e2a37de4f9b5a5a57fcfa",
+    "packages/app-runtime/src/content/part1Media.ts": "89ed65b7afbb4a6732f8b63104e6458683e7f9cc907399cb055c07fd95a3df5f",
+    "packages/app-runtime/src/content/placeholders.ts": "f1717e8f80851984d898bbc3eb52c852e6c9fbd07af708b5dad674db7e53ecc2",
+    "packages/app-runtime/src/content/runtimeEndings.ts": "f58c605e6ccb8a5cab8ee498e947ba36df174623a5662f8b1ca5eed74887c86e",
+    "packages/app-runtime/src/data/stories.ts": "e37a6bb1ff71518d8e4029b3ac1543f5a755cc8874e0b703e09d6d05fca6968d",
+    "packages/app-runtime/src/data/story1.ts": "f84e77e347ce303b907121b6e87ef90b8bb3c7f9f2bdb6c46f023683ebe78ee1",
+    "packages/app-runtime/src/data/story2.ts": "b04e775a2af2a8c3405e876785a342dee12552f661bc7e8e2f4c29721214c611",
+    "packages/app-runtime/src/engine/battleResolver.ts": "871a5dd1bc12f3895573f241cc24455901a4b3a431dea6ee21e3cb0e13f37856",
+    "packages/app-runtime/src/engine/contracts.ts": "e3b641b87ef936b0f881414c44653c82d33f3e60b23298c2d4d723ab1980d246",
+    "packages/app-runtime/src/engine/eventRunner.ts": "de14ea5726f1f0e3309f738c3a59ad90f17867e04edad92fab7b95830a8475c2",
+    "packages/app-runtime/src/engine/inventoryHelper.ts": "13706d8e50daf79e1f666a66bb9cc782d21d7efad60c42c110cd97d999ea3e4e",
+    "packages/app-runtime/src/engine/requirements.ts": "e4ae0a9f3694e2a702d30a1e8666e32d54cc065dbc8c5971e549b3cc3753c85c",
+    "packages/app-runtime/src/engine/rewards.ts": "41b46388aafcebaba1848101aee722c16b8b16aa8cb4bfc71116b958bccf0c3f",
+    "packages/app-runtime/src/engine/soundManager.ts": "a558a108183def7301c3f53b4187914bb0c6642010ea067d44d1d02a549e8540",
+    "packages/app-runtime/src/index.ts": "d8b16b3469989e01489c30b5f2c08736c65b3b15b81a2021d25d67b87ca17b09",
+    "packages/app-runtime/src/lib/storyEngine.ts": "02b422c5a1c9f77d4e0cea166f71edbaf14a3e1b4934e14b99563b9a529605a1",
+    "packages/app-runtime/src/lib/storyStorage.ts": "841724534a23414ec6a68e03b1fa60e29689d58bbf8ea9a9be146985bbe2d0e3",
+    "packages/app-runtime/src/lib/useStoryRun.ts": "3c751ecd3cd3c0108f1a6f26f5a0ee28743a2649f42b0cdba6c8eb4ec1f743b9",
+    "packages/app-runtime/src/loaders/assetResolver.ts": "9c3b66006e7d3db67c746324035cd5a6ee5b8a0e4f03aa139960229ad8e724db",
+    "packages/app-runtime/src/loaders/chapterLoader.ts": "381d221c1641f6d819437853fc3bbd2dcad0e9e10529c8a83e006c6cd356b2f0",
+    "packages/app-runtime/src/loaders/contentLoader.ts": "7f08556869aaef2aba9940bcf2b0ccc5bfb5deeb3cde400e306bb89f73d9ddcb",
+    "packages/app-runtime/src/main.tsx": "5838105734144344c2972a98e52ce4b13b5b81fc9f5557a26b4e41cf1e8f22db",
+    "packages/app-runtime/src/narrative/atmosphere.ts": "8f6d324fd5af20779cf723170ca3c96c2e4b557c3d177010e63ff7a24080f00d",
+    "packages/app-runtime/src/narrative/urgency.ts": "060c71a3e4e8afa8d8b7adb474dab9237764d2c73619b401d6831837dc38ba47",
+    "packages/app-runtime/src/services/campaignHandoff.ts": "83796bbbcad7c4fe5575de5b1307f35e7d25eb26c33f3856dcca6b1e7fa1a688",
+    "packages/app-runtime/src/services/campaignSaveV2.ts": "ec9245b30ad01dfec5aec5861627ec63dcfc904d51129674e17a6fddec6c3554",
+    "packages/app-runtime/src/services/mediaPackManifest.ts": "6b748fd55dda834a6aed40c0f8d4dffe1d83babbaef65da22495fe4b7f98e49c",
+    "packages/app-runtime/src/services/partCatalog.ts": "862222678a451b3cc00b8aea69f674cdae65563a55b9a4567b1e7e2054034736",
+    "packages/app-runtime/src/services/partSaveService.ts": "684b7e315b95af9f71ee138282cfd389bb045757662e4b75d8a20e542fd1caf8",
+    "packages/app-runtime/src/store/gameStore.ts": "4a4825bd67d9352a82af2018c46ad15fca100495bdfc25ec0ad1a84c834c4bc6",
+    "packages/app-runtime/src/toss/surfaceState.ts": "95aceed768ee39b3edde5913b8bc08c6c916f16df300e7ccfcb7df30252e5e10",
+    "packages/app-runtime/src/types/campaignSaveV2.ts": "f90353a43f59fd11224db6f954858a946f46cbb365d51f1aa9a7b88f001efd93",
+    "packages/app-runtime/src/types/game.ts": "22317670ba01715750ea04eb6679f170381e5bb57b69c8f33ff669feb2bfe239",
+    "packages/app-runtime/src/types/mediaPack.ts": "b8ed5dd98065218fd385f4c54809f076a67e4d23d642dcf5eda55e5f857f9917",
+    "packages/app-runtime/src/types/part.ts": "0f227d382be3158e1cd901c7a3dd67ae0d2931d37d85b4de8b742509099cea49",
+    "packages/app-runtime/src/types/partCatalog.ts": "c567dfe8a5cee5a0204c1340cd694f2078a629c68afcc9b996ee68f2014eadcb",
+    "packages/app-runtime/src/types/story.ts": "ed71045742b08e8a8fb0f524f47ed4c4c0a901e546a03aedaf1516c97ead66b0",
+    "packages/app-runtime/src/ui/nodeMapLayout.ts": "4990d2ce2d26119a459645acc52b950a321d8787c56b7c62f140b58a37dacf25",
+    "packages/app-runtime/src/vite-env.d.ts": "d628647805b3f26d872d6c4ae52864b579ade31cf07d4cfb6b9ee6673cad1847",
+    "packages/game-content-core/src/index.ts": "1d42a5fa53cd073a81691b567ada25aa152171f6df754af9186548eec0ede770",
+    "packages/game-engine/src/index.ts": "ca57bd7c1742b1306dbf01cd72d41a4cb0c079d7b022d1ea1d589bd8afeaaba6",
+    "packages/game-engine/src/save.ts": "6d2a9de91ea5abd18c18ab44b7d9e45208d2a12f0c6cb9cb5c2e64c7aedb8b7e",
+    "packages/ui-kit/src/index.tsx": "8feac560a9d4a2bb504530a774914fde539eca64ff8c844b14554547f9429916",
+    "packages/world-registry/src/catalog.ts": "7026c7d52b4ccfad3b12812720f12859a6f30013fc3caaac9ff6fabe18c384ed",
+    "packages/world-registry/src/deployment.ts": "98c221a938d8367f80051d82f8a587a70234adce20f59f7228eafc8a5d8bfbe7",
+    "packages/world-registry/src/index.ts": "088f110cb3a8adec4e3549fb1d7b8c457b9a599729f3b948b0085a2c550be7fd",
+    "private/story/world/story-bible/CLAUSE_CHECKABILITY_V1.json": "fe7ab601db10409e893bf0d8b43177e0e535c9d0c13ce72df77db731c25b98f2",
+    "docs/story/DEFECT_REGISTER.csv": "b84f5e0362d9dd644db7d7bfab44525528db8241af285610e2bc2044c1395b20",
+    "private/content/data/npc.registry.json": "5fc79a6c5f13d8bd0c43978d39aa39ca82a91dd3337c601b0a3624ed88991a6f",
+    "private/content/data/enemy.registry.json": "b098cdb9960f860928a98a4ca900b61993d0f0b503068162be2ad9396937aa8c",
+    "private/content/data/stats.registry.json": "86cd1c5579a19041819707f37c16c080899ed8bc334bb724e90d664abd8c95da",
+    "private/content/data/inventory.items.json": "4b2a342c6f2505253ad01372caec6fddfee11ce0ed28e25074bd3a3bf03fe172",
+    "private/content/data/loot_tables.json": "a058886e43c38b3bffa19c5eb950eee8c4404b9aaf4a566618881a62757e4f07",
+    "docs/story/dead-flags.json": "1ae9703536c53e5ffe3317f48901e361a5e5a993252eb6433ebb0a3557e84464",
+    "scripts/story/verify-choice-receipts.mjs": "3d7f3c5ff73cc05bcd36dd29d195185f9c3c2723f1772c2fe2c218e47dcce4c8",
+    "scripts/story/verify-lineage-consumption.mjs": "14f6256685157285a004c49a0fd856b50c0a5b78b3f316866018baec30b4e166",
+    "scripts/story/verify-theme-item-chains.mjs": "ec5a2fc92610456b3f10dfb277bd68aaaeebda45ff7e126152660d5d192df0ae",
+    "scripts/story/verify-v001-document-contracts.mjs": "e30f1ca19cbb9490d6fcd7ade3ce2e5413521f53157b64a9cb849a7a30c1a668",
+    "scripts/story/verify-canon-data-agreement.mjs": "21c06aab0fbe47f0c949d1fe923df99183aa87d3e38251e21c7d8bde0280bd6b"
+  },
+  "note": "A = 불일치이고 발주가 있음(진행 중) · B = 불일치인데 발주가 없음(진짜 발견) · C = canon 이 자기와 어긋나거나 인용한 수치가 더는 참이 아님",
+  "totals": {
+    "A": 5,
+    "B": 0,
+    "C": 0
+  },
+  "document_coverage": {
+    "read": [
+      "V1_CANON_MASTER.md",
+      "V1_STORYLINE_CH01_CH10.md",
+      "V1_STORYLINE_CH11_CH20.md",
+      "V1_CHARACTER_BIBLE.md",
+      "V1_WORLD_BIBLE.md",
+      "V1_QUEST_ITEM_BIBLE.md",
+      "V1_KOREAN_VOICE_RULES.md"
+    ],
+    "total": 7,
+    "unread": []
+  },
+  "clause_coverage": {
+    "checked_K": 28,
+    "total_K": 28,
+    "classified": 47,
+    "total_master": 47,
+    "kinds": {
+      "K": 28,
+      "D": 12,
+      "J": 2,
+      "M": 5
+    },
+    "unchecked": [
+      "1-3",
+      "1-4",
+      "7-1",
+      "7-2",
+      "7-5",
+      "8-19",
+      "8-21",
+      "8-24",
+      "8-25",
+      "8-26",
+      "8-27",
+      "8-28",
+      "8-29",
+      "9-1",
+      "9-2",
+      "9-3"
+    ],
+    "unchecked_K": [],
+    "unclassified": []
+  },
+  "terminal": {
+    "wi00_ready": true,
+    "issues": [],
+    "A_owner_problems": [],
+    "directive_owner_problems": []
+  },
+  "measured_clauses": [
+    {
+      "clause": "8-23",
+      "what": "노드 개명 진행",
+      "asserted": 71,
+      "now": 71,
+      "agrees": true
+    },
+    {
+      "clause": "8-12",
+      "what": "DEAD 플래그 수",
+      "status": "조항에서 수치를 찾지 못함"
+    },
+    {
+      "clause": "8-13",
+      "what": "p4.recall_* 종수",
+      "asserted": 24,
+      "now": 24,
+      "agrees": true
+    },
+    {
+      "clause": "8-14",
+      "what": "p4.hearing_* 종수 (이름 붙은 집합)",
+      "asserted": 5,
+      "status": "지금 셀 방법이 없음"
+    }
+  ],
+  "document_contracts": {
+    "generated_by": "scripts/story/verify-v001-document-contracts.mjs",
+    "documents_read": [
+      "V1_WORLD_BIBLE.md",
+      "V1_QUEST_ITEM_BIBLE.md",
+      "V1_KOREAN_VOICE_RULES.md"
+    ],
+    "master_k_checks": [
+      {
+        "id": "1-2",
+        "doc": "V1_WORLD_BIBLE.md",
+        "subject": "CH11·12·15 허용 실장소 slug",
+        "expected": "slug 9 · nodes 15 · 범위 이탈 0",
+        "actual": "slug 9 · nodes 15 · 이탈 0",
+        "pass": true,
+        "owner_terms": [
+          "무대 이식",
+          "slug"
+        ],
+        "evidence": {
+          "bad": []
+        }
+      },
+      {
+        "id": "4-2",
+        "doc": "V1_QUEST_ITEM_BIBLE.md",
+        "subject": "선택 영수증 구조·효과 정합",
+        "expected": "exit 0",
+        "actual": "exit 0",
+        "pass": true,
+        "owner_terms": [
+          "영수증",
+          "choice receipt"
+        ],
+        "evidence": {
+          "stdout": [
+            "ch13         46         13          0            0",
+            "ch14         58         16          0            0",
+            "ch15         65         20          0            0",
+            "ch16         57         10          0            0",
+            "ch17         49         13          0            0",
+            "ch18         74         11          0            0",
+            "ch19         80         11          0            0",
+            "ch20        113         12          0            0"
+          ]
+        }
+      },
+      {
+        "id": "8-5",
+        "doc": "V1_CANON_MASTER.md",
+        "subject": "P1 계보 12종 live 소비",
+        "expected": "DEAD 0 · 분류 12",
+        "actual": "exit 0",
+        "pass": true,
+        "owner_terms": [
+          "P1 계보",
+          "WI-96"
+        ],
+        "evidence": {
+          "stdout": [
+            "baek_ledger_seized                  6     1    1  CONSUMED (data + axis)",
+            "baek_forge_destroyed                2     0    1  CONSUMED (chapter data)",
+            "p2_selection_prefix_clue            4     1    0  CONSUMED (data + axis)",
+            "",
+            "DEAD past the P1 boundary : 0   (gate: must be 0)",
+            "read only by an axis term : 0   (not a defect)",
+            "degenerate / alias        : 3   (excused by design - see header)"
+          ]
+        }
+      },
+      {
+        "id": "8-6",
+        "doc": "V1_CANON_MASTER.md",
+        "subject": "백도형 축퇴·별칭 write-site 재계수",
+        "expected": "축퇴 2 · alias 1",
+        "actual": "network sites 3 · resolved sites 3 · alias false",
+        "pass": false,
+        "owner_terms": [
+          "축퇴",
+          "별칭"
+        ],
+        "evidence": {
+          "sites": {
+            "baek_forge_destroyed": [
+              "EV_CH02_PIER_BARGAIN:enter:!flag:baek_dohyeong_resolved_p1",
+              "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_skip:"
+            ],
+            "baek_dohyeong_network_disabled": [
+              "EV_CH02_PIER_BARGAIN:enter:!flag:baek_dohyeong_resolved_p1",
+              "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_take:",
+              "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_skip:"
+            ],
+            "baek_dohyeong_detained": [
+              "EV_CH02_PIER_BARGAIN:enter:!flag:baek_dohyeong_resolved_p1",
+              "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_take:",
+              "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_skip:"
+            ],
+            "baek_dohyeong_expelled": [
+              "EV_CH02_PIER_BARGAIN:enter:!flag:baek_dohyeong_resolved_p1",
+              "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_take:",
+              "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_skip:"
+            ],
+            "baek_dohyeong_resolved_p1": [
+              "EV_CH02_PIER_BARGAIN:enter:!flag:baek_dohyeong_resolved_p1",
+              "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_take:",
+              "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_skip:"
+            ],
+            "baek_ledger_seized": [
+              "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_take:"
+            ]
+          }
+        }
+      },
+      {
+        "id": "8-7",
+        "doc": "V1_CANON_MASTER.md",
+        "subject": "PENDING 3조건 또는 live 소비",
+        "expected": "표 6 · 미충족 0",
+        "actual": "표 6 · 미충족 0",
+        "pass": true,
+        "owner_terms": [
+          "FLAG_CITATION_INDEX",
+          "PENDING"
+        ],
+        "evidence": {
+          "flags": [
+            "p4.ch19_price_of_pass_named",
+            "p4.ch20_slot_prescreen_exposed",
+            "p4.ch20_band_count_read",
+            "p4.ch20_core_seal_broken",
+            "p2.ch06_guardian_found",
+            "p4.ch18_capsule_matched"
+          ],
+          "unresolved": []
+        }
+      },
+      {
+        "id": "8-8",
+        "doc": "V1_CANON_MASTER.md",
+        "subject": "LEDGER 등재 계열 전 챕터 계수",
+        "expected": "members 101 · effectless writers 0",
+        "actual": "members 101 · effectless 0",
+        "pass": true,
+        "owner_terms": [
+          "LEDGER",
+          "ledger family"
+        ],
+        "evidence": {
+          "effectless": []
+        }
+      },
+      {
+        "id": "8-11",
+        "doc": "V1_CANON_MASTER.md",
+        "subject": "U-1~U-9 UNIMPLEMENTED live 재검사",
+        "expected": "keys 17 · write/read 누락 0",
+        "actual": "keys 17 · write 누락 0 · read 누락 0",
+        "pass": true,
+        "owner_terms": [
+          "UNIMPLEMENTED",
+          "U-1"
+        ],
+        "evidence": {
+          "missingWrite": [],
+          "missingRead": []
+        }
+      },
+      {
+        "id": "8-16",
+        "doc": "V1_CANON_MASTER.md",
+        "subject": "만기 소유자의 실제 부채 상환",
+        "expected": "hearing 5 · unpaid 0",
+        "actual": "hearing 5 · unpaid 0",
+        "pass": true,
+        "owner_terms": [
+          "WI-60",
+          "만기"
+        ],
+        "evidence": {
+          "unpaid": []
+        }
+      },
+      {
+        "id": "8-18",
+        "doc": "V1_KOREAN_VOICE_RULES.md",
+        "subject": "공용 runtime 조건 fallback 식별자 노출",
+        "expected": "145 choices · 243 entries · raw identifiers 0",
+        "actual": "0/145 choices · 243 entries · bad entries 0 · occurrences 0",
+        "pass": true,
+        "owner_terms": [
+          "공용 app-runtime 조건",
+          "raw identifier",
+          "WI-100"
+        ],
+        "evidence": {
+          "samples": [],
+          "exactCoverage": true
+        }
+      },
+      {
+        "id": "8-20",
+        "doc": "V1_CANON_MASTER.md",
+        "subject": "P2~P4 emphasis 보유율과 블록 수 독립성",
+        "expected": "1블록율 = 3블록율",
+        "actual": "1블록 0/328 · 3블록 21/250 · emphasis 48",
+        "pass": false,
+        "owner_terms": [
+          "emphasis 보유율",
+          "WI-103"
+        ],
+        "evidence": {
+          "comparable": true,
+          "cross_products": [
+            0,
+            6888
+          ]
+        }
+      },
+      {
+        "id": "9-4",
+        "doc": "V1_QUEST_ITEM_BIBLE.md",
+        "subject": "아이템 아이콘 발주 대비 runtime 실파일",
+        "expected": "40/40",
+        "actual": "40/40",
+        "pass": true,
+        "owner_terms": [
+          "아이템 아이콘 40종",
+          "WI-101"
+        ],
+        "evidence": {
+          "missing": []
+        }
+      }
+    ],
+    "supplemental_document_checks": [
+      {
+        "id": "WORLD-2-2",
+        "doc": "V1_WORLD_BIBLE.md",
+        "subject": "consume_slot 현재 수치",
+        "expected": "49",
+        "actual": "49",
+        "pass": true,
+        "owner_terms": [
+          "consume_slot",
+          "WORLD 수치"
+        ],
+        "evidence": {}
+      },
+      {
+        "id": "WORLD-3-2",
+        "doc": "V1_WORLD_BIBLE.md",
+        "subject": "동일 챕터 노드 좌표 중복과 runtime 일치",
+        "expected": "source/runtime groups 0/0 · agreement true",
+        "actual": "source/runtime groups 0/0 · agreement true",
+        "pass": true,
+        "owner_terms": [
+          "노드 좌표 중복",
+          "source/runtime agreement",
+          "WI-104"
+        ],
+        "evidence": {
+          "sourceGroups": [],
+          "runtimeGroups": [],
+          "sourceRuntimeAgreement": true
+        }
+      },
+      {
+        "id": "QUEST-3",
+        "doc": "V1_QUEST_ITEM_BIBLE.md",
+        "subject": "주제·경계 아이템 7개 획득/소비 사슬",
+        "expected": "broken 0",
+        "actual": "exit 0",
+        "pass": true,
+        "owner_terms": [
+          "주제 아이템"
+        ],
+        "evidence": {
+          "stdout": [
+            "itm_witness_audio_capsule          no      2      2  ok",
+            "itm_quarantine_transfer_slip       no      2      2  ok",
+            "itm_relief_allocation_log          no      2      2  ok",
+            "itm_gate_priority_band             no      3      2  ok",
+            "itm_relay_core_seal                no      2      2  ok",
+            "itm_counterfeit_quarantine_pass    no      1      2  ok",
+            "",
+            "broken chains : 0   (gate: must be 0)"
+          ]
+        }
+      },
+      {
+        "id": "VOICE-2-1",
+        "doc": "V1_KOREAN_VOICE_RULES.md",
+        "subject": "대사 40자 상한·블록 2줄",
+        "expected": "위반 0",
+        "actual": "장문 17/728 · 3줄 이상 블록 7/384 · 짧은 줄 없는 블록(권장) 140",
+        "pass": false,
+        "owner_terms": [
+          "대사 길이 혼합",
+          "WI-105"
+        ],
+        "evidence": {}
+      },
+      {
+        "id": "VOICE-4",
+        "doc": "V1_KOREAN_VOICE_RULES.md",
+        "subject": "내레이션 20~60자",
+        "expected": "범위 밖 0",
+        "actual": "58/1695",
+        "pass": false,
+        "owner_terms": [
+          "내레이션 길이",
+          "WI-106"
+        ],
+        "evidence": {}
+      },
+      {
+        "id": "VOICE-2-SPEAKER",
+        "doc": "V1_KOREAN_VOICE_RULES.md",
+        "subject": "speaker_id 없는 dialogue",
+        "expected": "0 blocks / 0 lines",
+        "actual": "0 blocks / 0 lines",
+        "pass": true,
+        "owner_terms": [
+          "speaker_id 없는 dialogue",
+          "WI-107"
+        ],
+        "evidence": {}
+      },
+      {
+        "id": "VOICE-4-SELECTOR",
+        "doc": "V1_KOREAN_VOICE_RULES.md",
+        "subject": "narration selector는 dialogue→narration→body/empty이며 system/memory를 선택하지 않음",
+        "expected": "static order true · system candidates 75",
+        "actual": "static order true · system candidates 75",
+        "pass": true,
+        "owner_terms": [
+          "narration selector",
+          "system/memory 제외",
+          "WI-108"
+        ],
+        "evidence": {}
+      },
+      {
+        "id": "WORLD-5-3-ORG",
+        "doc": "V1_WORLD_BIBLE.md",
+        "subject": "CH08 조직명 노출 · CH12 가중치 규격 발신처 · CH19 승인 해시 소유 인정",
+        "expected": "source/runtime/events_by_id exact for 3 target events",
+        "actual": "fulfilled false · targets 3",
+        "pass": false,
+        "owner_terms": [
+          "봉쇄 행정국",
+          "차문식 승인 해시",
+          "WI-109"
+        ],
+        "evidence": {
+          "targets": [
+            {
+              "chapter": "ch08",
+              "event_id": "EV_CH08_ENTRY",
+              "body_index": 3,
+              "scene_index": 2,
+              "line_index": 1,
+              "text": "봉쇄 행정국이라는 이름이 봉쇄 제어실 뒷방에서 처음 입 밖에 나왔다.",
+              "source_text": false,
+              "runtime_events_exact": true,
+              "runtime_events_by_id_exact": true
+            },
+            {
+              "chapter": "ch12",
+              "event_id": "EV_CH12_ACTION_A_OUTCOME_OWNER",
+              "body_index": 2,
+              "scene_index": 0,
+              "line_index": 2,
+              "text": "가중치 산출 규격의 발신처가 봉쇄 행정국이다.",
+              "source_text": true,
+              "runtime_events_exact": true,
+              "runtime_events_by_id_exact": true
+            },
+            {
+              "chapter": "ch19",
+              "event_id": "EV_CH19_RESULT",
+              "body_index": 3,
+              "scene_index": 2,
+              "line_index": 1,
+              "text": "차문식이 자기가 그 승인 해시의 주인임을 인정한다.",
+              "source_text": true,
+              "runtime_events_exact": true,
+              "runtime_events_by_id_exact": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "WORLD-9-3-REPUTATION",
+        "doc": "V1_WORLD_BIBLE.md",
+        "subject": "P2~P4 신규 평판 6키와 P1 4축 초기화",
+        "expected": "6 source/runtime keys · mapper static true",
+        "actual": "keys 6 · source/runtime true · mapper true",
+        "pass": true,
+        "owner_terms": [
+          "신규 평판 6키",
+          "4축 초기값",
+          "WI-109"
+        ],
+        "evidence": {
+          "initializers": [
+            {
+              "part": "P2",
+              "key": "reputation.blockade_bureau",
+              "formula": "order-record",
+              "source_default_zero": true,
+              "source_runtime_exact": true
+            },
+            {
+              "part": "P2",
+              "key": "reputation.harbor_contract",
+              "formula": "debt+rescue",
+              "source_default_zero": true,
+              "source_runtime_exact": true
+            },
+            {
+              "part": "P3",
+              "key": "reputation.quarantine_line",
+              "formula": "order",
+              "source_default_zero": true,
+              "source_runtime_exact": true
+            },
+            {
+              "part": "P3",
+              "key": "reputation.disclosure_bloc",
+              "formula": "record",
+              "source_default_zero": true,
+              "source_runtime_exact": true
+            },
+            {
+              "part": "P4",
+              "key": "reputation.gate_control",
+              "formula": "order",
+              "source_default_zero": true,
+              "source_runtime_exact": true
+            },
+            {
+              "part": "P4",
+              "key": "reputation.salt_station",
+              "formula": "rescue",
+              "source_default_zero": true,
+              "source_runtime_exact": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "QUEST-4-6-ROUTE",
+        "doc": "V1_QUEST_ITEM_BIBLE.md",
+        "subject": "route marker 26개 영수증 표면",
+        "expected": "schema/store static true",
+        "actual": "static true",
+        "pass": true,
+        "owner_terms": [
+          "route_marker",
+          "WI-110"
+        ],
+        "evidence": {}
+      }
+    ],
+    "directives": [
+      {
+        "id": "WORLD-D-ORG",
+        "doc": "V1_WORLD_BIBLE.md",
+        "status": "unfulfilled",
+        "owner_terms": [
+          "봉쇄 행정국 CH08 CH12 CH19",
+          "WI-109"
+        ],
+        "evidence": [
+          {
+            "chapter": "ch08",
+            "event_id": "EV_CH08_ENTRY",
+            "body_index": 3,
+            "scene_index": 2,
+            "line_index": 1,
+            "text": "봉쇄 행정국이라는 이름이 봉쇄 제어실 뒷방에서 처음 입 밖에 나왔다.",
+            "source_text": false,
+            "runtime_events_exact": true,
+            "runtime_events_by_id_exact": true
+          },
+          {
+            "chapter": "ch12",
+            "event_id": "EV_CH12_ACTION_A_OUTCOME_OWNER",
+            "body_index": 2,
+            "scene_index": 0,
+            "line_index": 2,
+            "text": "가중치 산출 규격의 발신처가 봉쇄 행정국이다.",
+            "source_text": true,
+            "runtime_events_exact": true,
+            "runtime_events_by_id_exact": true
+          },
+          {
+            "chapter": "ch19",
+            "event_id": "EV_CH19_RESULT",
+            "body_index": 3,
+            "scene_index": 2,
+            "line_index": 1,
+            "text": "차문식이 자기가 그 승인 해시의 주인임을 인정한다.",
+            "source_text": true,
+            "runtime_events_exact": true,
+            "runtime_events_by_id_exact": true
+          }
+        ]
+      },
+      {
+        "id": "WORLD-D-REPUTATION",
+        "doc": "V1_WORLD_BIBLE.md",
+        "status": "fulfilled",
+        "owner_terms": [
+          "신규 평판 6키",
+          "WI-109"
+        ],
+        "evidence": [
+          {
+            "part": "P2",
+            "key": "reputation.blockade_bureau",
+            "formula": "order-record",
+            "source_default_zero": true,
+            "source_runtime_exact": true
+          },
+          {
+            "part": "P2",
+            "key": "reputation.harbor_contract",
+            "formula": "debt+rescue",
+            "source_default_zero": true,
+            "source_runtime_exact": true
+          },
+          {
+            "part": "P3",
+            "key": "reputation.quarantine_line",
+            "formula": "order",
+            "source_default_zero": true,
+            "source_runtime_exact": true
+          },
+          {
+            "part": "P3",
+            "key": "reputation.disclosure_bloc",
+            "formula": "record",
+            "source_default_zero": true,
+            "source_runtime_exact": true
+          },
+          {
+            "part": "P4",
+            "key": "reputation.gate_control",
+            "formula": "order",
+            "source_default_zero": true,
+            "source_runtime_exact": true
+          },
+          {
+            "part": "P4",
+            "key": "reputation.salt_station",
+            "formula": "rescue",
+            "source_default_zero": true,
+            "source_runtime_exact": true
+          }
+        ]
+      },
+      {
+        "id": "QUEST-D-ROUTE",
+        "doc": "V1_QUEST_ITEM_BIBLE.md",
+        "status": "fulfilled",
+        "owner_terms": [
+          "route marker 26개",
+          "WI-110"
+        ]
+      }
+    ],
+    "totals": {
+      "master_checked": 11,
+      "master_failed": 2,
+      "supplemental_checked": 10,
+      "supplemental_failed": 3
+    }
+  },
+  "directive_statuses": [
+    {
+      "id": "WORLD-D-ORG",
+      "doc": "V1_WORLD_BIBLE.md",
+      "status": "unfulfilled",
+      "owner_terms": [
+        "봉쇄 행정국 CH08 CH12 CH19",
+        "WI-109"
+      ],
+      "evidence": [
+        {
+          "chapter": "ch08",
+          "event_id": "EV_CH08_ENTRY",
+          "body_index": 3,
+          "scene_index": 2,
+          "line_index": 1,
+          "text": "봉쇄 행정국이라는 이름이 봉쇄 제어실 뒷방에서 처음 입 밖에 나왔다.",
+          "source_text": false,
+          "runtime_events_exact": true,
+          "runtime_events_by_id_exact": true
+        },
+        {
+          "chapter": "ch12",
+          "event_id": "EV_CH12_ACTION_A_OUTCOME_OWNER",
+          "body_index": 2,
+          "scene_index": 0,
+          "line_index": 2,
+          "text": "가중치 산출 규격의 발신처가 봉쇄 행정국이다.",
+          "source_text": true,
+          "runtime_events_exact": true,
+          "runtime_events_by_id_exact": true
+        },
+        {
+          "chapter": "ch19",
+          "event_id": "EV_CH19_RESULT",
+          "body_index": 3,
+          "scene_index": 2,
+          "line_index": 1,
+          "text": "차문식이 자기가 그 승인 해시의 주인임을 인정한다.",
+          "source_text": true,
+          "runtime_events_exact": true,
+          "runtime_events_by_id_exact": true
+        }
+      ],
+      "owned_by": [
+        "WI-109"
+      ]
+    },
+    {
+      "id": "WORLD-D-REPUTATION",
+      "doc": "V1_WORLD_BIBLE.md",
+      "status": "fulfilled",
+      "owner_terms": [
+        "신규 평판 6키",
+        "WI-109"
+      ],
+      "evidence": [
+        {
+          "part": "P2",
+          "key": "reputation.blockade_bureau",
+          "formula": "order-record",
+          "source_default_zero": true,
+          "source_runtime_exact": true
+        },
+        {
+          "part": "P2",
+          "key": "reputation.harbor_contract",
+          "formula": "debt+rescue",
+          "source_default_zero": true,
+          "source_runtime_exact": true
+        },
+        {
+          "part": "P3",
+          "key": "reputation.quarantine_line",
+          "formula": "order",
+          "source_default_zero": true,
+          "source_runtime_exact": true
+        },
+        {
+          "part": "P3",
+          "key": "reputation.disclosure_bloc",
+          "formula": "record",
+          "source_default_zero": true,
+          "source_runtime_exact": true
+        },
+        {
+          "part": "P4",
+          "key": "reputation.gate_control",
+          "formula": "order",
+          "source_default_zero": true,
+          "source_runtime_exact": true
+        },
+        {
+          "part": "P4",
+          "key": "reputation.salt_station",
+          "formula": "rescue",
+          "source_default_zero": true,
+          "source_runtime_exact": true
+        }
+      ],
+      "owned_by": [
+        "WI-109"
+      ]
+    },
+    {
+      "id": "QUEST-D-ROUTE",
+      "doc": "V1_QUEST_ITEM_BIBLE.md",
+      "status": "fulfilled",
+      "owner_terms": [
+        "route marker 26개",
+        "WI-110"
+      ],
+      "owned_by": [
+        "WI-110"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "bin": "A",
+      "clause": "8-6",
+      "subject": "백도형 축퇴·별칭 write-site 재계수",
+      "expected": "축퇴 2 · alias 1",
+      "actual": "network sites 3 · resolved sites 3 · alias false",
+      "owned_by": [
+        "WI-21"
+      ],
+      "sample": {
+        "sites": {
+          "baek_forge_destroyed": [
+            "EV_CH02_PIER_BARGAIN:enter:!flag:baek_dohyeong_resolved_p1",
+            "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_skip:"
+          ],
+          "baek_dohyeong_network_disabled": [
+            "EV_CH02_PIER_BARGAIN:enter:!flag:baek_dohyeong_resolved_p1",
+            "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_take:",
+            "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_skip:"
+          ],
+          "baek_dohyeong_detained": [
+            "EV_CH02_PIER_BARGAIN:enter:!flag:baek_dohyeong_resolved_p1",
+            "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_take:",
+            "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_skip:"
+          ],
+          "baek_dohyeong_expelled": [
+            "EV_CH02_PIER_BARGAIN:enter:!flag:baek_dohyeong_resolved_p1",
+            "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_take:",
+            "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_skip:"
+          ],
+          "baek_dohyeong_resolved_p1": [
+            "EV_CH02_PIER_BARGAIN:enter:!flag:baek_dohyeong_resolved_p1",
+            "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_take:",
+            "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_skip:"
+          ],
+          "baek_ledger_seized": [
+            "EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_take:"
+          ]
+        }
+      }
+    },
+    {
+      "bin": "A",
+      "clause": "8-20",
+      "subject": "P2~P4 emphasis 보유율과 블록 수 독립성",
+      "expected": "1블록율 = 3블록율",
+      "actual": "1블록 0/328 · 3블록 21/250 · emphasis 48",
+      "owned_by": [
+        "WI-103"
+      ],
+      "sample": {
+        "comparable": true,
+        "cross_products": [
+          0,
+          6888
+        ]
+      }
+    },
+    {
+      "bin": "A",
+      "clause": "VOICE-2-1",
+      "subject": "대사 40자 상한·블록 2줄",
+      "expected": "위반 0",
+      "actual": "장문 17/728 · 3줄 이상 블록 7/384 · 짧은 줄 없는 블록(권장) 140",
+      "owned_by": [
+        "WI-105"
+      ],
+      "sample": {}
+    },
+    {
+      "bin": "A",
+      "clause": "VOICE-4",
+      "subject": "내레이션 20~60자",
+      "expected": "범위 밖 0",
+      "actual": "58/1695",
+      "owned_by": [
+        "WI-106"
+      ],
+      "sample": {}
+    },
+    {
+      "bin": "A",
+      "clause": "WORLD-5-3-ORG",
+      "subject": "CH08 조직명 노출 · CH12 가중치 규격 발신처 · CH19 승인 해시 소유 인정",
+      "expected": "source/runtime/events_by_id exact for 3 target events",
+      "actual": "fulfilled false · targets 3",
+      "owned_by": [
+        "WI-109"
+      ],
+      "sample": {
+        "targets": [
+          {
+            "chapter": "ch08",
+            "event_id": "EV_CH08_ENTRY",
+            "body_index": 3,
+            "scene_index": 2,
+            "line_index": 1,
+            "text": "봉쇄 행정국이라는 이름이 봉쇄 제어실 뒷방에서 처음 입 밖에 나왔다.",
+            "source_text": false,
+            "runtime_events_exact": true,
+            "runtime_events_by_id_exact": true
+          },
+          {
+            "chapter": "ch12",
+            "event_id": "EV_CH12_ACTION_A_OUTCOME_OWNER",
+            "body_index": 2,
+            "scene_index": 0,
+            "line_index": 2,
+            "text": "가중치 산출 규격의 발신처가 봉쇄 행정국이다.",
+            "source_text": true,
+            "runtime_events_exact": true,
+            "runtime_events_by_id_exact": true
+          },
+          {
+            "chapter": "ch19",
+            "event_id": "EV_CH19_RESULT",
+            "body_index": 3,
+            "scene_index": 2,
+            "line_index": 1,
+            "text": "차문식이 자기가 그 승인 해시의 주인임을 인정한다.",
+            "source_text": true,
+            "runtime_events_exact": true,
+            "runtime_events_by_id_exact": true
+          }
+        ]
+      }
+    }
+  ]
+}

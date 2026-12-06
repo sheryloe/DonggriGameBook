@@ -1,0 +1,78 @@
+{
+  "schema": "donggrol.part4.ch20_finale_audit.v2",
+  "generated_at": "2026-07-27T22:15:44.168Z",
+  "pass": true,
+  "status": "automatic_finale_distinction_passed_human_review_pending",
+  "checks": [
+    {
+      "id": "P4-FINALE-001",
+      "pass": true,
+      "detail": "six CH20 route/result states have exact distinct art and music keys"
+    },
+    {
+      "id": "P4-FINALE-002",
+      "pass": true,
+      "detail": "route/result consequence summaries remain distinct"
+    },
+    {
+      "id": "P4-FINALE-003",
+      "pass": true,
+      "detail": "source/build SVG hash parity 6/6"
+    },
+    {
+      "id": "P4-FINALE-004",
+      "pass": true,
+      "detail": "six event-specific BGM prompts, SFX WAVs, and TTS prototype bindings resolve"
+    },
+    {
+      "id": "P4-FINALE-005",
+      "pass": true,
+      "detail": "CH19 execution lock selects matching CH20 route, state, and result"
+    },
+    {
+      "id": "P4-FINALE-006",
+      "pass": true,
+      "detail": "five explicit verdict choices and five ending definitions remain intact"
+    },
+    {
+      "id": "P4-FINALE-007",
+      "pass": true,
+      "detail": "generated assets and prototypes cannot fabricate human approval or release GO"
+    },
+    {
+      "id": "P4-FINALE-008",
+      "pass": true,
+      "detail": "CH16 horizon, CH19 draft, and CH20 verdict render a dynamic seed/execution-lock widget instead of a static ending count"
+    }
+  ],
+  "source_and_build_assets": [
+    {
+      "key": "ch20_route_order",
+      "pass": true
+    },
+    {
+      "key": "ch20_result_order",
+      "pass": true
+    },
+    {
+      "key": "ch20_route_witness",
+      "pass": true
+    },
+    {
+      "key": "ch20_result_witness",
+      "pass": true
+    },
+    {
+      "key": "ch20_route_solidarity",
+      "pass": true
+    },
+    {
+      "key": "ch20_result_solidarity",
+      "pass": true
+    }
+  ],
+  "finale_audio_cue_count": 6,
+  "human_visual_quality_proven": false,
+  "human_listening_proven": false,
+  "release_go_allowed": false
+}

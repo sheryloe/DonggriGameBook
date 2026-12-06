@@ -1,0 +1,136 @@
+{
+  "schema": "donggrol.part1.manual_evidence_workbench_audit.v1",
+  "generated_at": "2026-08-12T22:15:44.496Z",
+  "pass": true,
+  "checks": [
+    {
+      "id": "WORKBENCH-001",
+      "status": "pass",
+      "evidence": "schema=donggrol.part1.manual_evidence_workbench.v1"
+    },
+    {
+      "id": "WORKBENCH-002",
+      "status": "pass",
+      "evidence": "workbenchPacket=2026-08-12T22:15:39.709Z, currentPacket=2026-08-12T22:15:39.709Z, fingerprint=true"
+    },
+    {
+      "id": "WORKBENCH-003",
+      "status": "pass",
+      "evidence": "workbenchComparison=2026-08-12T22:15:39.419Z, currentComparison=2026-08-12T22:15:39.419Z"
+    },
+    {
+      "id": "WORKBENCH-004",
+      "status": "pass",
+      "evidence": "lines=20"
+    },
+    {
+      "id": "WORKBENCH-005",
+      "status": "pass",
+      "evidence": "audio=40, runtime=20, chatterbox=20"
+    },
+    {
+      "id": "WORKBENCH-006",
+      "status": "pass",
+      "evidence": "existing=40/40"
+    },
+    {
+      "id": "WORKBENCH-007",
+      "status": "pass",
+      "evidence": "runtime_score=20, chatterbox_score=20, acting=20, korean=20, scene=20, technical=20, runtime=20, decision=20, note=20"
+    },
+    {
+      "id": "WORKBENCH-008",
+      "status": "pass",
+      "evidence": "decisionOptions=4/4"
+    },
+    {
+      "id": "WORKBENCH-009",
+      "status": "pass",
+      "evidence": "all owner/mobile/export controls present"
+    },
+    {
+      "id": "WORKBENCH-010",
+      "status": "pass",
+      "evidence": "schema=donggrol.part1.manual_evidence_export.v1, htmlIncludes=true"
+    },
+    {
+      "id": "WORKBENCH-011",
+      "status": "pass",
+      "evidence": "export includes template_only=false, comparison buckets, and asset manifest field"
+    },
+    {
+      "id": "WORKBENCH-012",
+      "status": "pass",
+      "evidence": "follow-up commands present"
+    },
+    {
+      "id": "WORKBENCH-013",
+      "status": "pass",
+      "evidence": "inlineScripts=1, errors=0"
+    },
+    {
+      "id": "WORKBENCH-014",
+      "status": "pass",
+      "evidence": "HTML/MD/JSON generated surface has no mojibake codepoints"
+    },
+    {
+      "id": "WORKBENCH-015",
+      "status": "pass",
+      "evidence": "public_go_allowed=false"
+    },
+    {
+      "id": "WORKBENCH-016",
+      "status": "pass",
+      "evidence": "comparisonIds=20, workbenchIds=20, duplicate=0, missing=none, extra=none"
+    },
+    {
+      "id": "WORKBENCH-017",
+      "status": "pass",
+      "evidence": "importerAlignment=12/12"
+    },
+    {
+      "id": "WORKBENCH-018",
+      "status": "pass",
+      "evidence": "browserHash=8/8, markdown=true"
+    },
+    {
+      "id": "WORKBENCH-019",
+      "status": "pass",
+      "evidence": "workbench=f50b39a7dbdf132df11e3c5e2ddd892a1def802d3a161c353e013ecb12c0d86a, comparison=f50b39a7dbdf132df11e3c5e2ddd892a1def802d3a161c353e013ecb12c0d86a"
+    },
+    {
+      "id": "WORKBENCH-020",
+      "status": "pass",
+      "evidence": "runtimeHashes=20/20, exportHashField=true, exportFingerprint=true"
+    },
+    {
+      "id": "WORKBENCH-021",
+      "status": "pass",
+      "evidence": "listeningSession=10/10"
+    },
+    {
+      "id": "WORKBENCH-022",
+      "status": "pass",
+      "evidence": "mobileHelpers=13/13"
+    },
+    {
+      "id": "WORKBENCH-023",
+      "status": "pass",
+      "evidence": "firstThreeScoreAssignments=0, exportReadsHumanInput=true"
+    },
+    {
+      "id": "WORKBENCH-024",
+      "status": "pass",
+      "evidence": "proofPanel=10/10"
+    }
+  ],
+  "metrics": {
+    "lines": 20,
+    "audio_sources": 40,
+    "audio_tags": 40,
+    "existing_audio_files": 40,
+    "output_export_schema": "donggrol.part1.manual_evidence_export.v1",
+    "source_packet_generated_at": "2026-08-12T22:15:39.709Z",
+    "comparison_packet_generated_at": "2026-08-12T22:15:39.419Z"
+  }
+}

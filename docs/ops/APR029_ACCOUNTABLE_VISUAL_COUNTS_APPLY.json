@@ -1,0 +1,15 @@
+{
+  "schema": "donggrol.apr029.accountable_visual_counts_apply.v1",
+  "mode": "apply",
+  "pass": true,
+  "before_sha256": "99fd8ea56b04a6db9a49ba8bb206e487fb06569a3d08da0570c0d1f7aaa94e37",
+  "after_sha256": "3f1582d931b4438a15206bf92ae379bdf032955b65e7a5d6f90629273bb9f477",
+  "checks": {
+    "p2_visual_count_29": true,
+    "total_visual_count_112": true,
+    "audio_contract_unchanged": true,
+    "release_guards_unchanged": true
+  },
+  "human_evidence_created": false,
+  "release_go_allowed": false
+}

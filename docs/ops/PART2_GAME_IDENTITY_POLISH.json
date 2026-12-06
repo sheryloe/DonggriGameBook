@@ -1,0 +1,27 @@
+{
+  "schema": "donggrol.part2.game_identity_polish.v1",
+  "generated_at": "2026-07-14T15:00:15.635Z",
+  "chapters": [
+    "CH06",
+    "CH07",
+    "CH08",
+    "CH09",
+    "CH10"
+  ],
+  "changed_files": [
+    "private/content/data/chapters/ch06.json",
+    "private/content/data/chapters/ch07.json",
+    "private/content/data/chapters/ch08.json",
+    "private/content/data/chapters/ch09.json",
+    "private/content/data/chapters/ch10.json"
+  ],
+  "preserved_contract": [
+    "chapter IDs",
+    "event IDs",
+    "choice IDs",
+    "conditions",
+    "effects",
+    "next_event_id",
+    "chapter order"
+  ]
+}

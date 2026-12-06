@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": [
+    "src",
+    "../../packages/app-runtime/src/types",
+    "../../packages/app-runtime/src/services"
+  ]
+}

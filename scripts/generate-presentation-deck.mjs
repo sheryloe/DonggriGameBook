@@ -97,7 +97,7 @@ ${markdownTable(rows)}
 
 ## Generation
 \`\`\`powershell
-Set-Location D:\\Donggri_Platform\\DonggrolGameBook
+Set-Location G:\\Donggri_DevDrive\\repos\\DonggrolGameBook
 node scripts/generate-asset-prompt-pack.mjs
 node scripts/generate-presentation-deck.mjs
 \`\`\`

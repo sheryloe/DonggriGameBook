@@ -13,14 +13,39 @@ const GENERATED_IMAGE_ROOT = "public/generated/images";
 const GENERATED_IMAGE_INBOX_ROOT = `${GENERATED_IMAGE_ROOT}/inbox`;
 const PART1_VIDEO_PROMPT_DIR = "part1-video-prompts";
 const PART1_VIDEO_PROMPT_COUNT = 11;
+const PAINTERLY_STYLE = [
+  "painted key art",
+  "digital painting",
+  "visible brushwork",
+  "stylised realism",
+  "strong directional key light",
+  "rim light",
+  "limited palette with one accent",
+  "high contrast",
+  "readable silhouette",
+  "game splash art"
+].join(", ");
+const PHOTO_STYLE_GUARD = new RegExp(
+  ["docu" + "mentary", "photo" + "realistic", "realistic" + " proportions", "can" + "did", "edit" + "orial"].join("|"),
+  "iu"
+);
 const NEGATIVE_PROMPT = [
   "no superhero pose",
   "no cyberpunk neon city",
   "no glossy sci-fi armor",
   "no recognizable brands",
   "no excessive gore",
-  "no anime proportions"
+  "no anime proportions",
+  "no readable text",
+  "no watermark",
+  "not a photograph"
 ].join(", ");
+
+function painterlyPrompt(value) {
+  const text = String(value ?? "").replace(/\s+,/gu, ",").replace(/,{2,}/gu, ",").replace(/\s{2,}/gu, " ").trim();
+  if (PHOTO_STYLE_GUARD.test(text)) throw new Error("photo_style_directive_rejected");
+  return `${text.replace(/[.\s]+$/u, "")}, ${PAINTERLY_STYLE}, no readable text, no watermark, not a photograph`;
+}
 
 const PART_DROP_DIR_BY_PART = {
   P1: `${GENERATED_IMAGE_INBOX_ROOT}/P1`,
@@ -32,6 +57,7 @@ const PART_DROP_DIR_BY_PART = {
 const ASSET_LAYOUT = [
   { key: "bg_primary", asset_type: "background", folder: "background", file: "bg_primary.md", ratio: "16:10", sync_target_path: "private/generated/packaged/images/bg/" },
   { key: "bg_secondary", asset_type: "background", folder: "background", file: "bg_secondary.md", ratio: "16:10", sync_target_path: "private/generated/packaged/images/bg/" },
+  { key: "map_world", asset_type: "background", folder: "background", file: "map_world.md", ratio: "16:9", sync_target_path: "private/generated/packaged/images/bg/", part_id: "P1", filename_from_key: true },
   { key: "portrait_anchor", asset_type: "portrait", folder: "portrait", file: "portrait_anchor.md", ratio: "4:5", sync_target_path: "private/generated/packaged/images/portrait/" },
   { key: "portrait_support", asset_type: "portrait", folder: "portrait", file: "portrait_support.md", ratio: "4:5", sync_target_path: "private/generated/packaged/images/portrait/" },
   { key: "threat_signature", asset_type: "threat", folder: "threat", file: "threat_signature.md", ratio: "4:5", sync_target_path: "private/generated/packaged/images/threat/" },
@@ -47,10 +73,10 @@ const PART_CONFIG = {
     tone: "broadcast ruin, archive anxiety, wet paper, civic survival bureaucracy",
     palette: "ash gray, damp fluorescent white, faded signal red, dirty teal",
     materials: "wet paper, old tapes, broken studio glass, rusted office steel",
-    camera: "closer framing, practical handheld realism, anxious interiors",
+    camera: "closer framing, grounded handheld composition, anxious interiors",
     must_include: ["flooded archive", "broadcast station", "high-rise survival", "logbook texture"],
     avoid: ["clean luxury lighting", "heroic military framing"],
-    composition: "one grounded focal point, dense practical clutter, documentary realism",
+    composition: "one grounded focal point, dense practical clutter, painterly environmental storytelling",
     negative_prompt: NEGATIVE_PROMPT
   },
   P2: {
@@ -60,7 +86,7 @@ const PART_CONFIG = {
     materials: "barricade plastic, diesel grime, wet asphalt, queue cards, police tape",
     camera: "medium lens, forward pressure, linear escape framing, shoulder-height urgency",
     must_include: ["checkpoint corridor", "red warning lane", "diesel smoke", "crowd pressure", "manifest cards"],
-    avoid: ["spacious heroic skyline", "fashion editorial posing", "clean sci-fi staging"],
+    avoid: ["spacious heroic skyline", "fashion-magazine posing", "clean sci-fi staging"],
     composition: "narrow route, converging lines, survival bottleneck, visible route control hardware",
     negative_prompt: NEGATIVE_PROMPT
   },
@@ -251,7 +277,8 @@ function createOpeningVideoPrompt(chapter, enemyMap) {
     `Location mood: ${chapter.nodes.map((node) => node.name).slice(0, 3).join(", ")}.`,
     `Beat ladder: ${beats.join("; ")}.`,
     `Show route pressure, practical survival gear, crowd exclusion, and incoming threat ${boss.bossName}.`,
-    `Grounded realism, no fantasy.`
+    PAINTERLY_STYLE,
+    `No readable text, no watermark, not a photograph.`
   ].join(" ");
 
   return {
@@ -305,14 +332,14 @@ function createEndingVideoPrompt(partId, ending) {
     kind: "ending",
     duration: ending.duration,
     aspect_ratio: "16:9",
-    prompt_en: `${ending.prompt_en} ${PART_CONFIG[partId].tone}. ${ending.visual_anchor}. Grounded Korean apocalypse cinematic realism.`,
+    prompt_en: painterlyPrompt(`${ending.prompt_en} ${PART_CONFIG[partId].tone}. ${ending.visual_anchor}. Grounded Korean apocalypse.`),
     prompt_ko_context: safeText(ending.prompt_ko_context, ending.summary ?? ending.title),
     camera_notes: safeText(ending.camera_notes, `Keep the cost of ${ending.title} visible in every shot.`),
     audio_notes: safeText(ending.audio_notes, "Use restrained impact, civic ambience, and one unresolved cue."),
     source_art_key: ending.source_art_key,
     target_video_path: `public/generated/videos/${ending.ending_id}.mp4`,
     target_poster_path: `public/generated/images/${ending.source_art_key}.webp`,
-    stitch_prompt: `${ending.prompt_en} Match style pack ${partId}.ending.${slug(ending.ending_id)}.`,
+    stitch_prompt: `${painterlyPrompt(ending.prompt_en)} Match style pack ${partId}.ending.${slug(ending.ending_id)}.`,
     file: `${ending.ending_id}.json`
   };
 }
@@ -327,14 +354,14 @@ function createTrailerVideoPrompt(partId, trailer) {
     kind: "trailer",
     duration: trailer.duration,
     aspect_ratio: "16:9",
-    prompt_en: trailer.prompt_en,
+    prompt_en: painterlyPrompt(trailer.prompt_en),
     prompt_ko_context: safeText(trailer.prompt_ko_context, `${partId} trailer context`),
     camera_notes: safeText(trailer.camera_notes, `Use escalating public pressure beats for ${partId}.`),
     audio_notes: safeText(trailer.audio_notes, "Build from civic ambience into restrained impact percussion."),
     source_art_key: trailer.source_art_key,
     target_video_path: `public/generated/videos/${trailer.video_id}.mp4`,
     target_poster_path: `public/generated/images/${trailer.source_art_key}.webp`,
-    stitch_prompt: `${trailer.prompt_en} Match style pack ${partId}.trailer.main.`,
+    stitch_prompt: `${painterlyPrompt(trailer.prompt_en)} Match style pack ${partId}.trailer.main.`,
     file: `${trailer.video_id}.json`
   };
 }
@@ -358,7 +385,7 @@ function buildPosterPromptMarkdown(partId, poster) {
 
 ## English Prompt
 \`\`\`text
-${poster.prompt_en}
+${painterlyPrompt(poster.prompt_en)}
 \`\`\`
 
 ## Narrative Lens
@@ -553,9 +580,11 @@ function buildSourceRefs(chapter, partId) {
 function buildAssetKeys(chapter, portraits, boss) {
   const no = chapterNumber(chapter.chapter_id);
   const themeSlug = slug(chapter.ui_profile.theme);
+  const mapThemeSlug = themeSlug.replace(/_ash$/, "");
   return {
     bg_primary: `bg_ch${no}_${themeSlug}_primary`,
     bg_secondary: `bg_ch${no}_${themeSlug}_secondary`,
+    map_world: `map_ch${no}_${mapThemeSlug}_routes_v02`,
     portrait_anchor: `portrait_${portraits.anchorId}_ch${no}_anchor`,
     portrait_support: `portrait_${portraits.supportId}_ch${no}_support`,
     threat_signature: `threat_${boss.bossId}`,
@@ -590,30 +619,33 @@ function promptText(kind, ctx) {
   const theme = chapter.ui_profile.theme;
 
   if (kind === "bg_primary") {
-    return `primary background for ${chapter.title}, ${loc1}, ${part.tone}, ${part.must_include.join(", ")}, Korean urban apocalypse, documentary disaster realism, practical environmental storytelling, ${theme}, cinematic still, grounded materials`;
+    return painterlyPrompt(`primary background for ${chapter.title}, ${loc1}, ${part.tone}, ${part.must_include.join(", ")}, Korean urban apocalypse, practical environmental storytelling, ${theme}, grounded materials`);
   }
   if (kind === "bg_secondary") {
-    return `secondary background for ${chapter.title}, ${loc3} and ${loc4}, ${role}, ${part.tone}, realistic infrastructure decay, Korean civic survival mood, layered signage, cinematic environment concept art, grounded realism`;
+    return painterlyPrompt(`secondary background for ${chapter.title}, ${loc3} and ${loc4}, ${role}, ${part.tone}, weathered infrastructure, Korean civic survival mood, layered signage, environment concept art`);
+  }
+  if (kind === "map_world") {
+    return painterlyPrompt(`wide 16:9 tactical world-map plate for ${chapter.title}, distinct route landmarks from entry to exit, Korean post-collapse civic infrastructure, ${part.tone}, middle 56 percent mobile-safe visual spine, calm contrast behind runtime connections and node buttons, no baked route lines, labels, markers, text, UI, logos, portraits, or watermark`);
   }
   if (kind === "portrait_anchor") {
-    return `${ctx.portraits.anchorName}, Korean apocalypse survivor, ${ctx.portraits.anchorRole}, practical layered clothing, ${part.tone}, tired eyes, civic survival bureaucracy mood, realistic proportions, cinematic portrait, documentary lighting`;
+    return painterlyPrompt(`${ctx.portraits.anchorName}, Korean apocalypse survivor, ${ctx.portraits.anchorRole}, practical layered clothing, ${part.tone}, tired eyes, civic survival bureaucracy mood, expressive painted portrait`);
   }
   if (kind === "portrait_support") {
-    return `${ctx.portraits.supportName}, Korean apocalypse survivor, ${ctx.portraits.supportRole}, worn field gear, ${part.tone}, realistic portrait, expressive fatigue, grounded texture, cinematic close portrait`;
+    return painterlyPrompt(`${ctx.portraits.supportName}, Korean apocalypse survivor, ${ctx.portraits.supportRole}, worn field gear, ${part.tone}, expressive fatigue, grounded texture, close painted portrait`);
   }
   if (kind === "threat_signature") {
-    return `${boss.bossName}, Korean disaster setting infected, fused with ${loc4}, ${boss.bossBehavior}, ${part.tone}, industrial body horror, realistic anatomy distortion, cinematic threat portrait, grounded horror`;
+    return painterlyPrompt(`${boss.bossName}, Korean disaster setting infected, fused with ${loc4}, ${boss.bossBehavior}, ${part.tone}, industrial body horror, anatomy distortion, readable threat portrait, grounded horror`);
   }
   if (kind === "poster_keyart") {
-    return `poster for ${chapter.title}, Korean urban apocalypse, ${loc2}, ${storyHook}, one dominant silhouette, dramatic negative space, ${part.composition}, realistic cinematic color grading, distressed typography space`;
+    return painterlyPrompt(`poster for ${chapter.title}, Korean urban apocalypse, ${loc2}, ${storyHook}, one dominant silhouette, dramatic negative space, ${part.composition}, reserve a clean title area without generating letters`);
   }
   if (kind === "teaser_frame_01") {
-    return `cinematic teaser frame for ${chapter.title}, entry beat, ${loc1}, ${storyHook}, ${part.tone}, atmospheric realism, grounded disaster mood, strong opening image`;
+    return painterlyPrompt(`animated painted teaser frame for ${chapter.title}, entry beat, ${loc1}, ${storyHook}, ${part.tone}, grounded disaster mood, strong opening image`);
   }
   if (kind === "teaser_frame_02") {
-    return `cinematic teaser frame for ${chapter.title}, pressure beat, ${loc3}, escalating conflict, ${part.tone}, crowd pressure, layered survival detail, realistic cinematic tension`;
+    return painterlyPrompt(`animated painted teaser frame for ${chapter.title}, pressure beat, ${loc3}, escalating conflict, ${part.tone}, crowd pressure, layered survival detail`);
   }
-  return `cinematic teaser frame for ${chapter.title}, pre-climax beat, ${loc4}, ${boss.bossName} about to emerge, ${part.tone}, unresolved hope and dread, realistic cinematic still`;
+  return painterlyPrompt(`animated painted teaser frame for ${chapter.title}, pre-climax beat, ${loc4}, ${boss.bossName} about to emerge, ${part.tone}, unresolved hope and dread`);
 }
 
 function koreanContext(kind, ctx) {
@@ -621,6 +653,7 @@ function koreanContext(kind, ctx) {
   const [loc1, , loc3, loc4 = loc3] = chapter.nodes.map((node) => node.name);
   if (kind === "bg_primary") return `${chapter.chapter_id}의 첫 인상을 잡는 메인 배경이다. ${loc1}을 중심으로 챕터의 위기와 파트 분위기가 한 장면에 보여야 한다.`;
   if (kind === "bg_secondary") return `${chapter.chapter_id}의 진행 압박이 깊어지는 배경이다. ${loc3} 또는 ${loc4}를 중심으로 메인 갈등이 실제 공간처럼 느껴져야 한다.`;
+  if (kind === "map_world") return `${chapter.chapter_id}의 진입점부터 탈출점까지 장소 변화가 읽히는 지도판이다. 중앙 56%는 모바일 세로 크롭에서도 주요 지형과 런타임 노드가 겹치지 않아야 한다.`;
   if (kind === "portrait_anchor") return `${chapter.chapter_id}의 감정 중심 인물이다. 얼굴보다 역할과 피로, 생존 방식이 먼저 읽혀야 한다.`;
   if (kind === "portrait_support") return `${chapter.chapter_id}에서 서브 갈등을 받치는 인물 초상이다. 주연보다 덜 화려하지만 존재감은 분명해야 한다.`;
   if (kind === "threat_signature") return `${chapter.chapter_id}의 시그니처 위협이다. 장소 적응형 감염체라는 점과 공략 포인트가 동시에 느껴져야 한다.`;
@@ -702,6 +735,7 @@ function buildAssets(chapter, npcMap, enemyMap) {
   const subjectMap = {
     bg_primary: chapter.nodes[0]?.name ?? chapter.title,
     bg_secondary: chapter.nodes[2]?.name ?? chapter.nodes[1]?.name ?? chapter.title,
+    map_world: `${chapter.title} 작전 지도`,
     portrait_anchor: portraits.anchorName,
     portrait_support: portraits.supportName,
     threat_signature: boss.bossName,
@@ -712,7 +746,8 @@ function buildAssets(chapter, npcMap, enemyMap) {
   };
   const runtimeMap = {
     bg_primary: cinematic.still_art_key ?? runtime.bgPrimary,
-    bg_secondary: cinematic.world_map_art_key ?? runtime.bgSecondary,
+    bg_secondary: runtime.bgSecondary,
+    map_world: cinematic.world_map_art_key ?? `pending:${artKeys.map_world}`,
     portrait_anchor: cinematic.anchor_portrait_key ?? runtime.portraitAnchor,
     portrait_support: cinematic.support_portrait_key ?? runtime.portraitSupport,
     threat_signature: cinematic.boss_splash_key ?? runtime.threat,
@@ -721,8 +756,10 @@ function buildAssets(chapter, npcMap, enemyMap) {
     teaser_frame_02: `pending:${artKeys.teaser_frame_02}`,
     teaser_frame_03: `pending:${artKeys.teaser_frame_03}`
   };
-  return ASSET_LAYOUT.map((layout) => {
-    const filename = `${artKeys[layout.key]}_v01.webp`;
+  return ASSET_LAYOUT.filter((layout) => !layout.part_id || layout.part_id === partId).map((layout) => {
+    const filename = layout.filename_from_key
+      ? `${artKeys[layout.key]}.webp`
+      : `${artKeys[layout.key]}_v01.webp`;
     return {
       kind: layout.key,
       asset_id: `${slug(chapter.chapter_id)}_${layout.key}`,
@@ -758,8 +795,10 @@ function buildAliasMappings(chapter, assets) {
           : assetByKind.portrait_support;
     } else if (runtimeArtKey.startsWith("boss_") || runtimeArtKey.endsWith("_boss")) {
       target = assetByKind.threat_signature;
-    } else if (runtimeArtKey === chapter.chapter_cinematic?.world_map_art_key) {
+    } else if (runtimeArtKey === assetByKind.bg_secondary?.art_key_runtime) {
       target = assetByKind.bg_secondary;
+    } else if (runtimeArtKey === chapter.chapter_cinematic?.world_map_art_key) {
+      target = assetByKind.map_world ?? assetByKind.bg_secondary;
     } else if (runtimeArtKey === chapter.chapter_cinematic?.result_card_art_key) {
       target = assetByKind.poster_keyart;
     } else if (/route|side_a|side_b|security|sorting|server|market|pier|sluice|cooling|sky|rooftop|secondary/.test(runtimeArtKey)) {
@@ -979,13 +1018,17 @@ async function main() {
   if (isFullRun) {
     await writeText(path.join(OUT_ROOT, "README.md"), buildReadme());
   }
-  await writeText(path.join(OUT_ROOT, "master", "AUTO_SYNC_GUIDE.md"), buildAutoSyncGuide());
-  await fs.rm(path.join(OUT_ROOT, "master", "SYNC_CHECKLIST.md"), { force: true });
+  if (isFullRun) {
+    await writeText(path.join(OUT_ROOT, "master", "AUTO_SYNC_GUIDE.md"), buildAutoSyncGuide());
+    await fs.rm(path.join(OUT_ROOT, "master", "SYNC_CHECKLIST.md"), { force: true });
+  }
   const partGuideParts = isFullRun ? Object.keys(PART_CONFIG) : [...selectedParts];
   await Promise.all(partGuideParts.map((partId) => writeText(path.join(OUT_ROOT, "part-guides", `${partId}.md`), buildPartGuide(partId))));
-  await writeJson(path.join(OUT_ROOT, "master", "MASTER_ASSET_MANIFEST.json"), { version: PRESENTATION_PROMPT_VERSION, asset_count: masterAssets.length, assets: masterAssets });
-  await writeJson(path.join(OUT_ROOT, "master", "RUNTIME_ART_KEY_ALIAS.json"), { version: PRESENTATION_PROMPT_VERSION, mapping_count: aliasMappings.length, mappings: aliasMappings });
-  await writeJson(path.join(OUT_ROOT, "master", "STITCH_RENDER_QUEUE.json"), buildStitchRenderQueue(masterAssets, videoPromptsByPart));
+  if (isFullRun) {
+    await writeJson(path.join(OUT_ROOT, "master", "MASTER_ASSET_MANIFEST.json"), { version: PRESENTATION_PROMPT_VERSION, asset_count: masterAssets.length, assets: masterAssets });
+    await writeJson(path.join(OUT_ROOT, "master", "RUNTIME_ART_KEY_ALIAS.json"), { version: PRESENTATION_PROMPT_VERSION, mapping_count: aliasMappings.length, mappings: aliasMappings });
+    await writeJson(path.join(OUT_ROOT, "master", "STITCH_RENDER_QUEUE.json"), buildStitchRenderQueue(masterAssets, videoPromptsByPart));
+  }
 
   for (const partId of VIDEO_PROMPT_PARTS) {
     if (!shouldWritePart(selectedParts, partId)) {
@@ -1024,7 +1067,7 @@ async function main() {
 
   const artKeySet = new Set(masterAssets.map((asset) => asset.art_key_final));
   const fileSet = new Set(masterAssets.map((asset) => asset.filename_target));
-  if (masterAssets.length !== 180) throw new Error(`expected 180 assets, got ${masterAssets.length}`);
+  if (masterAssets.length !== 185) throw new Error(`expected 185 assets, got ${masterAssets.length}`);
   if (artKeySet.size !== masterAssets.length) throw new Error("art_key_final contains duplicates");
   if (fileSet.size !== masterAssets.length) throw new Error("filename_target contains duplicates");
 
@@ -1034,8 +1077,15 @@ async function main() {
   for (const promptFile of writtenPromptFiles) {
     await fs.access(promptFile);
   }
-  if (writtenPromptFiles.length !== expectedChapterCount * ASSET_LAYOUT.length) {
-    throw new Error(`expected ${expectedChapterCount * ASSET_LAYOUT.length} prompt files, got ${writtenPromptFiles.length}`);
+  const expectedPromptCount = chapters
+    .filter((chapter) => shouldWritePart(selectedParts, partFromChapter(chapter.chapter_id)))
+    .reduce(
+      (count, chapter) =>
+        count + ASSET_LAYOUT.filter((layout) => !layout.part_id || layout.part_id === partFromChapter(chapter.chapter_id)).length,
+      0
+    );
+  if (writtenPromptFiles.length !== expectedPromptCount) {
+    throw new Error(`expected ${expectedPromptCount} prompt files, got ${writtenPromptFiles.length}`);
   }
   if (writtenChapterManifestFiles.length !== expectedChapterCount) {
     throw new Error(`chapter manifest count mismatch: ${writtenChapterManifestFiles.length}`);

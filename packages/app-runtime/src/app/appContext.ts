@@ -29,9 +29,17 @@ function resolveAppId(partId: PartId, rawAppId: string | undefined): AppId {
   return partDefaultAppId;
 }
 
-const envPartId = resolvePartId(import.meta.env.VITE_PART_ID);
-const envAppId = resolveAppId(envPartId, import.meta.env.VITE_APP_ID);
-const envSlot = import.meta.env.VITE_SAVE_SLOT || "main";
+function readTossDevPartId(): string | undefined {
+  if (import.meta.env?.VITE_PART_ID || typeof window === "undefined") {
+    return undefined;
+  }
+
+  return new URLSearchParams(window.location.search).get("part") ?? undefined;
+}
+
+const envPartId = resolvePartId(import.meta.env?.VITE_PART_ID ?? readTossDevPartId());
+const envAppId = resolveAppId(envPartId, import.meta.env?.VITE_APP_ID);
+const envSlot = import.meta.env?.VITE_SAVE_SLOT || "main";
 
 export const CURRENT_PART_ID: PartId = envPartId;
 export const CURRENT_APP_ID: AppId = envAppId;

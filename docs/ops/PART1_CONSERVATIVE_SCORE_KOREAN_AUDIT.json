@@ -1,0 +1,131 @@
+{
+  "schema": "donggrol.part1.conservative_score_korean_audit.v1",
+  "generated_at": "2026-08-12T22:15:07.805Z",
+  "pass": false,
+  "summary_ko": "Part 1 보수 점수 산출물에 점수, 한국어 문구, 또는 GO 경계 문제가 있다.",
+  "score": 93.4,
+  "minCategory": 80,
+  "minReviewer": 80,
+  "automatic98EvidenceScore": 94.1,
+  "publicGoEvidenceScore": 94,
+  "publicGoEvidencePass": false,
+  "checks": [
+    {
+      "id": "CONSERVATIVE-KO-001",
+      "title": "score command exits successfully",
+      "status": "fail",
+      "evidence": {
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "CONSERVATIVE-KO-002",
+      "title": "overall conservative score stays at 98+",
+      "status": "fail",
+      "evidence": {
+        "score": 93.4
+      }
+    },
+    {
+      "id": "CONSERVATIVE-KO-003",
+      "title": "minimum category stays at 98+",
+      "status": "fail",
+      "evidence": {
+        "minCategory": 80
+      }
+    },
+    {
+      "id": "CONSERVATIVE-KO-004",
+      "title": "minimum reviewer stays at 98+",
+      "status": "fail",
+      "evidence": {
+        "minReviewer": 80
+      }
+    },
+    {
+      "id": "CONSERVATIVE-KO-005",
+      "title": "JSON category labels are Korean-first and exact",
+      "status": "pass",
+      "evidence": {
+        "actualLabels": [
+          "스토리 문장 자연스러움",
+          "한국어 P0 결함",
+          "선택지 agency",
+          "extraction/survival/loot/risk 루프",
+          "경로 안정성",
+          "same-next 체감 분기",
+          "TTS 텍스트 잠금",
+          "TTS 20-line 기술 준비",
+          "자동 readiness",
+          "수동 GO 경계 보존"
+        ]
+      }
+    },
+    {
+      "id": "CONSERVATIVE-KO-006",
+      "title": "JSON reviewer roles are Korean-first and exact",
+      "status": "pass",
+      "evidence": {
+        "actualReviewers": [
+          "스토리 리뷰",
+          "선택지/UX 리뷰",
+          "콘텐츠 QA",
+          "엔진/경로 리뷰",
+          "오디오 준비 리뷰",
+          "출시 게이트 리뷰"
+        ]
+      }
+    },
+    {
+      "id": "CONSERVATIVE-KO-007",
+      "title": "JSON note preserves manual GO boundary",
+      "status": "pass",
+      "evidence": {
+        "note": "이 점수는 자동 증거와 수동 GO 경계를 분리한다. TTS 기술 점수는 공개 테스트용 20-line 준비 상태를 본다. 전체 355개 TTS 제작 backlog는 evidence.fullTts144에 별도로 남기며, Public GO는 human TTS listening과 실제 모바일/audio 증거가 pass로 입력된 뒤에만 허용한다."
+      }
+    },
+    {
+      "id": "CONSERVATIVE-KO-008",
+      "title": "markdown heading and labels are Korean-first",
+      "status": "pass",
+      "evidence": {}
+    },
+    {
+      "id": "CONSERVATIVE-KO-009",
+      "title": "artifacts contain no replacement characters",
+      "status": "pass",
+      "evidence": {
+        "replacements": 0
+      }
+    },
+    {
+      "id": "CONSERVATIVE-KO-010",
+      "title": "artifacts contain no CJK compatibility mojibake",
+      "status": "pass",
+      "evidence": {
+        "cjkCompatibility": false
+      }
+    },
+    {
+      "id": "CONSERVATIVE-KO-011",
+      "title": "public GO score remains separated from automatic 98+ score",
+      "status": "pass",
+      "evidence": {
+        "publicGoEvidencePass": false,
+        "publicGoEvidenceScore": 94
+      }
+    }
+  ],
+  "failed": 4,
+  "score_command": {
+    "exit_code": 1,
+    "stdout_tail": "{\n  \"pass\": false,\n  \"score\": 93.4,\n  \"minCategory\": 80,\n  \"minReviewer\": 80,\n  \"automatic98EvidenceScore\": 94.1,\n  \"publicGoEvidenceScore\": 94,\n  \"sameNextMulti\": 26,\n  \"sameNextStatOnly\": 15,\n  \"badStyle\": 0,\n  \"blockers\": [\n    \"10개 항목 중 80점 항목 존재\",\n    \"6개 보수 리뷰 관점 중 80점 항목 존재\",\n    \"extraction audit P0/P1 또는 coverage 실패\"\n  ],\n  \"outputs\": {\n    \"json\": \"docs\\\\ops\\\\PART1_CONSERVATIVE_90_SCORE.json\",\n    \"markdown\": \"docs\\\\ops\\\\PART1_CONSERVATIVE_90_SCORE.md\"\n  }\n}",
+    "stderr_tail": ""
+  },
+  "artifacts": {
+    "score_json": "docs/ops/PART1_CONSERVATIVE_90_SCORE.json",
+    "score_markdown": "docs/ops/PART1_CONSERVATIVE_90_SCORE.md",
+    "audit_json": "docs/ops/PART1_CONSERVATIVE_SCORE_KOREAN_AUDIT.json",
+    "audit_markdown": "docs/ops/PART1_CONSERVATIVE_SCORE_KOREAN_AUDIT.md"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "donggrol.part2.stage_voice_cues_audit.v2",
+  "generated_at": "2026-08-02T02:44:52.441Z",
+  "pass": true,
+  "counts": {
+    "anchors": 54,
+    "p2_anchors": 12,
+    "stage_bindings": 15,
+    "anchor_reuse": 3,
+    "supplemental_scene_voice": 12
+  },
+  "generated": {
+    "anchors": 6,
+    "p2_stage_bindings": 0,
+    "supplemental_scene_voice": 0
+  },
+  "human_listening_approved": false,
+  "casting_approved": false,
+  "release_go_allowed": false,
+  "checks": [
+    {
+      "id": "P2VOICE-001",
+      "pass": true,
+      "detail": "stage v1 and runtime audio v3 accepted"
+    },
+    {
+      "id": "P2VOICE-002",
+      "pass": true,
+      "detail": "anchors=54/54 p2=12/12"
+    },
+    {
+      "id": "P2VOICE-003",
+      "pass": true,
+      "detail": "stage=15/15 reuse=3/3 supplemental=12/12"
+    },
+    {
+      "id": "P2VOICE-004",
+      "pass": true,
+      "detail": "15 unique chapter/event and cue IDs"
+    },
+    {
+      "id": "P2VOICE-005",
+      "pass": true,
+      "detail": "source block, canonical speaker, text, and SHA256 match"
+    },
+    {
+      "id": "P2VOICE-006",
+      "pass": true,
+      "detail": "three reused anchors preserve authored event/speaker/text/path identity"
+    },
+    {
+      "id": "P2VOICE-007",
+      "pass": true,
+      "detail": "runtime scene rows=12/12"
+    },
+    {
+      "id": "P2VOICE-008",
+      "pass": true,
+      "detail": "resolver covers 15/15 with state > scene > exact anchor > registry priority"
+    },
+    {
+      "id": "P2VOICE-009",
+      "pass": true,
+      "detail": "generated flags require exact present file facts"
+    },
+    {
+      "id": "P2VOICE-010",
+      "pass": true,
+      "detail": "technical production cannot fabricate listening, casting, release, or GO"
+    }
+  ]
+}

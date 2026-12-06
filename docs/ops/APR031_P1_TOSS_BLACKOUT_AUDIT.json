@@ -1,0 +1,65 @@
+{
+  "schema": "donggrol.apr031.p1_toss_blackout_audit.v1",
+  "generated_at": "2026-09-01T13:49:30.790Z",
+  "pass": true,
+  "stable_ad_surfaces": [
+    "CHAPTER_MAP",
+    "SAFEHOUSE"
+  ],
+  "blackout_surfaces": [
+    "PROLOGUE",
+    "BRIEFING",
+    "EVENT",
+    "BATTLE",
+    "DEADLINE_CONSEQUENCE",
+    "RESULT",
+    "FAILURE"
+  ],
+  "dynamic_blackouts": [
+    "blocking_modal",
+    "video_playback",
+    "authored_voice_playback"
+  ],
+  "physical_toss_webview_proven": false,
+  "release_go_allowed": false,
+  "checks_passed": 9,
+  "checks_total": 9,
+  "checks": [
+    {
+      "id": "stable-surfaces-only",
+      "pass": true
+    },
+    {
+      "id": "critical-screen-blackout",
+      "pass": true
+    },
+    {
+      "id": "authored-voice-blackout",
+      "pass": true
+    },
+    {
+      "id": "video-cutscene-blackout",
+      "pass": true
+    },
+    {
+      "id": "eligibility-consumes-blackout",
+      "pass": true
+    },
+    {
+      "id": "shell-fails-closed-on-blackout",
+      "pass": true
+    },
+    {
+      "id": "attached-banner-destroyed-on-transition",
+      "pass": true
+    },
+    {
+      "id": "rail-only-after-rendered",
+      "pass": true
+    },
+    {
+      "id": "rail-collapses-with-zero-height",
+      "pass": true
+    }
+  ]
+}

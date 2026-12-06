@@ -1,0 +1,5381 @@
+{
+  "schema": "donggrol.part1_4.visual_quality_workbench.v1",
+  "generated_at": "2026-08-02T06:53:55.856Z",
+  "status": "manual_visual_review_and_replacement_pending",
+  "path_resolution_proven": true,
+  "visual_quality_proven": false,
+  "release_go_allowed": false,
+  "runtime_override_count": 243,
+  "part_summary": [
+    {
+      "part_id": "P1",
+      "review_items": 37,
+      "risk_items": 0,
+      "production_copy_items": 0,
+      "replacement_required": 0,
+      "human_approved": 0
+    },
+    {
+      "part_id": "P2",
+      "review_items": 29,
+      "risk_items": 0,
+      "production_copy_items": 0,
+      "replacement_required": 0,
+      "human_approved": 0
+    },
+    {
+      "part_id": "P3",
+      "review_items": 38,
+      "risk_items": 0,
+      "production_copy_items": 0,
+      "replacement_required": 0,
+      "human_approved": 0
+    },
+    {
+      "part_id": "P4",
+      "review_items": 45,
+      "risk_items": 6,
+      "production_copy_items": 0,
+      "replacement_required": 0,
+      "human_approved": 3
+    }
+  ],
+  "items": [
+    {
+      "review_id": "visual:a5b8f1578a4a",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH16"
+      ],
+      "roles": [
+        "event_scene",
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH16:ch16_boss",
+        "CH16:boss_harbor_reclaimer"
+      ],
+      "resolved_file": "public/generated/images/ch16_fracture_boss_v2.svg",
+      "browser_src": "../../public/generated/images/ch16_fracture_boss_v2.svg",
+      "sha256": "3a9fb137aa2a338183a70f53030b1b7bb08aaefe72c55328b3a9e6b0eca3eb0c",
+      "bytes": 6125,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 61,
+      "embedded_text_preview": [],
+      "risk_flags": [
+        "wave02_human_visual_review_pending"
+      ],
+      "risk_score": 20,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:163e9832c253",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH16"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH16:ch16_broadcast",
+        "CH16:ch16_prep"
+      ],
+      "resolved_file": "public/generated/images/ch16_fracture_broadcast_v2.svg",
+      "browser_src": "../../public/generated/images/ch16_fracture_broadcast_v2.svg",
+      "sha256": "afcb57d4ea8b35972db1721f8f79ea19341442e720aef5b0dea1f9ad8e605436",
+      "bytes": 5374,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 52,
+      "embedded_text_preview": [],
+      "risk_flags": [
+        "wave02_human_visual_review_pending"
+      ],
+      "risk_score": 20,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:cce98d891c7e",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH16"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing"
+      ],
+      "runtime_keys": [
+        "CH16:ch16_entry",
+        "CH16:briefing_p4_ch16"
+      ],
+      "resolved_file": "public/generated/images/ch16_fracture_entry_v2.svg",
+      "browser_src": "../../public/generated/images/ch16_fracture_entry_v2.svg",
+      "sha256": "1b0ac8979316497737599fd4230d5902c8b19f4bef4a4573498e85e31eec1ed4",
+      "bytes": 6076,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 57,
+      "embedded_text_preview": [],
+      "risk_flags": [
+        "wave02_human_visual_review_pending"
+      ],
+      "risk_score": 20,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:afb14895ed36",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH16"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH16:ch16_field",
+        "CH16:ch16_queue",
+        "CH16:ch16_scavenge"
+      ],
+      "resolved_file": "public/generated/images/ch16_fracture_queue_v2.svg",
+      "browser_src": "../../public/generated/images/ch16_fracture_queue_v2.svg",
+      "sha256": "5c9510245fe8b9d9c860d2f5c6dbfee64b9d6f4d2d2cb52011bb2375cfe4cf21",
+      "bytes": 6198,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 3,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 63,
+      "embedded_text_preview": [],
+      "risk_flags": [
+        "wave02_human_visual_review_pending"
+      ],
+      "risk_score": 20,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:904894d046df",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH16"
+      ],
+      "roles": [
+        "event_scene",
+        "result"
+      ],
+      "runtime_keys": [
+        "CH16:ch16_result",
+        "CH16:result_p4_ch16"
+      ],
+      "resolved_file": "public/generated/images/ch16_fracture_result_v2.svg",
+      "browser_src": "../../public/generated/images/ch16_fracture_result_v2.svg",
+      "sha256": "84138964088dfdbe2f682886896357c88954d1f69cdce3ff8e8a1ee45648128a",
+      "bytes": 4853,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 46,
+      "embedded_text_preview": [],
+      "risk_flags": [
+        "wave02_human_visual_review_pending"
+      ],
+      "risk_score": 20,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:842ddcfce599",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH16"
+      ],
+      "roles": [
+        "event_scene",
+        "map"
+      ],
+      "runtime_keys": [
+        "CH16:ch16_route",
+        "CH16:ch16_approach",
+        "CH16:ch16_anchor",
+        "CH16:map_p4_ch16"
+      ],
+      "resolved_file": "public/generated/images/ch16_fracture_route_v2.svg",
+      "browser_src": "../../public/generated/images/ch16_fracture_route_v2.svg",
+      "sha256": "4a314a59793ae3cc2e6702b8fa810a85a764a93b2711c6077d1424a1799e1672",
+      "bytes": 5105,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 4,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 48,
+      "embedded_text_preview": [],
+      "risk_flags": [
+        "wave02_human_visual_review_pending"
+      ],
+      "risk_score": 20,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:d3155f1892fd",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH03"
+      ],
+      "roles": [
+        "event_scene",
+        "map"
+      ],
+      "runtime_keys": [
+        "CH03:bg_skybridge",
+        "CH03:bg_rooftop_escape",
+        "CH03:map_p1_ch03"
+      ],
+      "resolved_file": "public/generated/images/bg_ch03_jamsil_vertical_secondary.webp",
+      "browser_src": "../../public/generated/images/bg_ch03_jamsil_vertical_secondary.webp",
+      "sha256": "b7f722a4c6d2b5e0afde1bdd608bca3edea4ae92daa928233da1e53e205ef9f2",
+      "bytes": 36142,
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "reuse_count": 3,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:dddef62ab4ef",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH04"
+      ],
+      "roles": [
+        "event_scene",
+        "map"
+      ],
+      "runtime_keys": [
+        "CH04:bg_security_office",
+        "CH04:bg_sorting_hall",
+        "CH04:map_p1_ch04"
+      ],
+      "resolved_file": "public/generated/images/bg_ch04_munjeong_logistics_secondary.webp",
+      "browser_src": "../../public/generated/images/bg_ch04_munjeong_logistics_secondary.webp",
+      "sha256": "d846e54d84e2ace2e2d851581f609e5ec072784f5c3c67494585e08b31c3161e",
+      "bytes": 37182,
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "reuse_count": 3,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:b5b11349bb1e",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH05"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing"
+      ],
+      "runtime_keys": [
+        "CH05:bg_pangyo_interchange",
+        "CH05:bg_pangyo_lobby",
+        "CH05:bg_arkp_exit",
+        "CH05:briefing_p1_ch05"
+      ],
+      "resolved_file": "public/generated/images/bg_ch05_pangyo_server_primary.webp",
+      "browser_src": "../../public/generated/images/bg_ch05_pangyo_server_primary.webp",
+      "sha256": "a49d68b04280832046c34a18739bc96a2748c3da2dee2e7bcd924f864929b722",
+      "bytes": 36620,
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "reuse_count": 4,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:c941fd1d2d95",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH05"
+      ],
+      "roles": [
+        "event_scene",
+        "map"
+      ],
+      "runtime_keys": [
+        "CH05:bg_pangyo_skywalk",
+        "CH05:bg_cooling_room",
+        "CH05:bg_arkp_serverhall",
+        "CH05:bg_server_hall",
+        "CH05:map_p1_ch05"
+      ],
+      "resolved_file": "public/generated/images/bg_ch05_pangyo_server_secondary.webp",
+      "browser_src": "../../public/generated/images/bg_ch05_pangyo_server_secondary.webp",
+      "sha256": "b276b90f81cf2b990a264af56d451bd75aec36704bacbe80e9741ab5b84247fd",
+      "bytes": 36770,
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "reuse_count": 5,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:470f209ef946",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH07"
+      ],
+      "roles": [
+        "event_scene",
+        "map"
+      ],
+      "runtime_keys": [
+        "CH07:ch07_route"
+      ],
+      "resolved_file": "public/generated/images/bg_ch07_red_corridor_sprint_secondary.webp",
+      "browser_src": "../../public/generated/images/bg_ch07_red_corridor_sprint_secondary.webp",
+      "sha256": "1675d383e86b4b02637045af7df6b8e70ae65a6cb7e62f2c0b9d8cd5a96bd8f5",
+      "bytes": 41950,
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:11736bea0076",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH08"
+      ],
+      "roles": [
+        "event_scene",
+        "map"
+      ],
+      "runtime_keys": [
+        "CH08:ch08_route"
+      ],
+      "resolved_file": "public/generated/images/bg_ch08_broker_midnight_market_secondary.webp",
+      "browser_src": "../../public/generated/images/bg_ch08_broker_midnight_market_secondary.webp",
+      "sha256": "97f33a7bd5cf5a70d667ebeb31cdd5a385743d0249b708e11ced964132e233b0",
+      "bytes": 42562,
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:f88dbb72aaa1",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH09"
+      ],
+      "roles": [
+        "event_scene",
+        "map"
+      ],
+      "runtime_keys": [
+        "CH09:ch09_route"
+      ],
+      "resolved_file": "public/generated/images/bg_ch09_mooring_warehouse_pressure_secondary.webp",
+      "browser_src": "../../public/generated/images/bg_ch09_mooring_warehouse_pressure_secondary.webp",
+      "sha256": "1b9d2e0be6659737c40f58fb6e68735a4568910eca996043ece46bbe728400ef",
+      "bytes": 42822,
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:3790d84e823f",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH10"
+      ],
+      "roles": [
+        "event_scene",
+        "map"
+      ],
+      "runtime_keys": [
+        "CH10:ch10_route"
+      ],
+      "resolved_file": "public/generated/images/bg_ch10_sunken_harbor_contract_secondary.webp",
+      "browser_src": "../../public/generated/images/bg_ch10_sunken_harbor_contract_secondary.webp",
+      "sha256": "b80f2020cf345ef69c9be140c0d8ed57a18496da3a446382ddc27b336395ecae",
+      "bytes": 42210,
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:0c3ad1dc7425",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH11"
+      ],
+      "roles": [
+        "map"
+      ],
+      "runtime_keys": [
+        "CH11:map_p3_ch11"
+      ],
+      "resolved_file": "public/generated/images/bg_ch11_thousand_lane_relay_secondary.webp",
+      "browser_src": "../../public/generated/images/bg_ch11_thousand_lane_relay_secondary.webp",
+      "sha256": "226f069206948496628d0bad5cb67059b7ab213bdadc4a2098e67de0d230d760",
+      "bytes": 37028,
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:37ace6ddd742",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH12"
+      ],
+      "roles": [
+        "event_scene",
+        "map"
+      ],
+      "runtime_keys": [
+        "CH12:ch12_route",
+        "CH12:map_p3_ch12"
+      ],
+      "resolved_file": "public/generated/images/bg_ch12_bias_station_secondary.webp",
+      "browser_src": "../../public/generated/images/bg_ch12_bias_station_secondary.webp",
+      "sha256": "0f7d2c6b3d004bf5afaf528dd336a77ed041b4117b3d69e8ca982ec6f5ba00f0",
+      "bytes": 39966,
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:26dc63e07449",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH13"
+      ],
+      "roles": [
+        "event_scene",
+        "map"
+      ],
+      "runtime_keys": [
+        "CH13:ch13_route",
+        "CH13:map_p3_ch13"
+      ],
+      "resolved_file": "public/generated/images/bg_ch13_white_log_archive_secondary.webp",
+      "browser_src": "../../public/generated/images/bg_ch13_white_log_archive_secondary.webp",
+      "sha256": "82f5892fa82c19198469902d6a46ab8b6241652c0c9c7440533d380bb94c33a9",
+      "bytes": 39946,
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:e1b0f78079a8",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH14"
+      ],
+      "roles": [
+        "event_scene",
+        "map"
+      ],
+      "runtime_keys": [
+        "CH14:ch14_route",
+        "CH14:map_p3_ch14"
+      ],
+      "resolved_file": "public/generated/images/bg_ch14_medical_substation_secondary.webp",
+      "browser_src": "../../public/generated/images/bg_ch14_medical_substation_secondary.webp",
+      "sha256": "ded2e55310038f758cf3b76a8ef74e5590a25735ca9461470834d2dff814a48f",
+      "bytes": 35950,
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:0c3980a38ba7",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH15"
+      ],
+      "roles": [
+        "event_scene",
+        "map"
+      ],
+      "runtime_keys": [
+        "CH15:ch15_route",
+        "CH15:map_p3_ch15"
+      ],
+      "resolved_file": "public/generated/images/bg_ch15_sealed_relay_corridor_secondary.webp",
+      "browser_src": "../../public/generated/images/bg_ch15_sealed_relay_corridor_secondary.webp",
+      "sha256": "472b64391e7a8afb1c2dd6055a069d6e5c8d0fde7723d7e6cfe90855b5e9eb66",
+      "bytes": 33834,
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:b29d915057eb",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH17"
+      ],
+      "roles": [
+        "event_scene",
+        "map"
+      ],
+      "runtime_keys": [
+        "CH17:ch17_route",
+        "CH17:map_p4_ch17"
+      ],
+      "resolved_file": "public/generated/images/bg_ch17_sluice_corridor_secondary.webp",
+      "browser_src": "../../public/generated/images/bg_ch17_sluice_corridor_secondary.webp",
+      "sha256": "31b9325a1090b8e9994e3b4cac022d0c772e1bbfc5d4c662031f4fb3e6558f35",
+      "bytes": 56222,
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:37e4786468ba",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH18"
+      ],
+      "roles": [
+        "event_scene",
+        "map"
+      ],
+      "runtime_keys": [
+        "CH18:ch18_route",
+        "CH18:map_p4_ch18"
+      ],
+      "resolved_file": "public/generated/images/bg_ch18_salt_station_judgement_secondary.webp",
+      "browser_src": "../../public/generated/images/bg_ch18_salt_station_judgement_secondary.webp",
+      "sha256": "5295e05ee00927dad23e1f122650dfe4ca550a5e19ef7434c1993576b16d04ba",
+      "bytes": 59550,
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:76c72c41c0c1",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH19"
+      ],
+      "roles": [
+        "event_scene",
+        "map"
+      ],
+      "runtime_keys": [
+        "CH19:ch19_route",
+        "CH19:map_p4_ch19"
+      ],
+      "resolved_file": "public/generated/images/bg_ch19_east_sea_outpost_secondary.webp",
+      "browser_src": "../../public/generated/images/bg_ch19_east_sea_outpost_secondary.webp",
+      "sha256": "8ed391f29b8133329384802b982e9c3b17a42d5d14deaeffbb7e4cd2fc220b2b",
+      "bytes": 47678,
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:7d8cb35c6cc2",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH20"
+      ],
+      "roles": [
+        "event_scene",
+        "map"
+      ],
+      "runtime_keys": [
+        "CH20:ch20_route",
+        "CH20:map_p4_ch20"
+      ],
+      "resolved_file": "public/generated/images/bg_ch20_dokdo_gate_core_secondary.webp",
+      "browser_src": "../../public/generated/images/bg_ch20_dokdo_gate_core_secondary.webp",
+      "sha256": "f77f62fa05f9bad13e2e92874a1beb48915644cf852e4157c7b4fe9d531c5a4d",
+      "bytes": 52066,
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:c201a8f136ec",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH06"
+      ],
+      "roles": [
+        "event_scene",
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH06:ch06_boss"
+      ],
+      "resolved_file": "public/generated/images/ch06_boss.svg",
+      "browser_src": "../../public/generated/images/ch06_boss.svg",
+      "sha256": "3cec349c4471b5b4eb90af451f38021bef6dced150274d13c3d530c10fef3eda",
+      "bytes": 6453,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 59,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:3de7f596c3af",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH06"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing"
+      ],
+      "runtime_keys": [
+        "CH06:ch06_entry"
+      ],
+      "resolved_file": "public/generated/images/ch06_entry.svg",
+      "browser_src": "../../public/generated/images/ch06_entry.svg",
+      "sha256": "861a0d666cd4db90efec7f90a0c01d1b5e5a871c7855f70593ac1e4d96315ff3",
+      "bytes": 6893,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 60,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:50b8fb029432",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH06"
+      ],
+      "roles": [
+        "event_scene",
+        "map"
+      ],
+      "runtime_keys": [
+        "CH06:ch06_route"
+      ],
+      "resolved_file": "public/generated/images/ch06_route.svg",
+      "browser_src": "../../public/generated/images/ch06_route.svg",
+      "sha256": "1758d4a7f9489f6a5c174c3949c9e534b076c38dc0d681a3d8f3243528e1f917",
+      "bytes": 6114,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 55,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:512723681e96",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH11"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH11:ch11_boss"
+      ],
+      "resolved_file": "public/generated/images/ch11_boss.svg",
+      "browser_src": "../../public/generated/images/ch11_boss.svg",
+      "sha256": "5515dc05af664e0963a4e62a9ff6b514607251e00ec25cae2e2f38de3c796868",
+      "bytes": 6609,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 59,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:53c5f36c4c58",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH11"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH11:ch11_entry"
+      ],
+      "resolved_file": "public/generated/images/ch11_entry.svg",
+      "browser_src": "../../public/generated/images/ch11_entry.svg",
+      "sha256": "a9618e539930d2f6f8622e4ce3f89912f459897d63d4bef6862837bb61216bab",
+      "bytes": 6251,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 53,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:01ae826196c0",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH11"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH11:ch11_route"
+      ],
+      "resolved_file": "public/generated/images/ch11_route.svg",
+      "browser_src": "../../public/generated/images/ch11_route.svg",
+      "sha256": "fde29ec84e9142583fbd18825f9bb50a403d588412deafa3e26afc720228a3d6",
+      "bytes": 5711,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 50,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:46e855712500",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH20"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH20:ch20_recall_p1"
+      ],
+      "resolved_file": "public/generated/images/ch20_recall_p1.svg",
+      "browser_src": "../../public/generated/images/ch20_recall_p1.svg",
+      "sha256": "9e523d7f7cf1172b6c52b2e2e9728abac6d9fd278969cadbfde63ba562ba5aab",
+      "bytes": 4630,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 47,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:f48ada0b5cf9",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH20"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH20:ch20_recall_p2"
+      ],
+      "resolved_file": "public/generated/images/ch20_recall_p2.svg",
+      "browser_src": "../../public/generated/images/ch20_recall_p2.svg",
+      "sha256": "7066f34fa8ed1fd40042e316cc5097df21c105db00b8b7fb15dd9b35d6e6e6b9",
+      "bytes": 5986,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 49,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:3f0b90509617",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH20"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH20:ch20_recall_p3"
+      ],
+      "resolved_file": "public/generated/images/ch20_recall_p3.svg",
+      "browser_src": "../../public/generated/images/ch20_recall_p3.svg",
+      "sha256": "d77d0e968fd32baa434d2ea546b66492ab2aa12ed43923a9b7162a8dcf8ffbc7",
+      "bytes": 5875,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 52,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:185a063ab28f",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH20"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH20:ch20_result_order"
+      ],
+      "resolved_file": "public/generated/images/ch20_result_order.svg",
+      "browser_src": "../../public/generated/images/ch20_result_order.svg",
+      "sha256": "a4c996d090028de876c8e1e641563a2082bbade4f42ff243c14e37bfdc6f91b6",
+      "bytes": 5303,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 59,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:9f423eec2f62",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH20"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH20:ch20_result_solidarity"
+      ],
+      "resolved_file": "public/generated/images/ch20_result_solidarity.svg",
+      "browser_src": "../../public/generated/images/ch20_result_solidarity.svg",
+      "sha256": "b986e094c7f1c22a5a5902f98b35851038fb7ded813914d3a2ffd8513a2d0c63",
+      "bytes": 7621,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 84,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:812fec18d993",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH20"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH20:ch20_result_witness"
+      ],
+      "resolved_file": "public/generated/images/ch20_result_witness.svg",
+      "browser_src": "../../public/generated/images/ch20_result_witness.svg",
+      "sha256": "954654a75fd951ad781bade72dfc80deadbb2820e5f47a9bd608c8619df72827",
+      "bytes": 6036,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 63,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:76999f56da32",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH20"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH20:ch20_route_order"
+      ],
+      "resolved_file": "public/generated/images/ch20_route_order.svg",
+      "browser_src": "../../public/generated/images/ch20_route_order.svg",
+      "sha256": "344df3888aaa4b245077a52aafcac77dec6fc37e15340949123ab7e399566758",
+      "bytes": 5643,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 61,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:fc17d47403ed",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH20"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH20:ch20_route_solidarity"
+      ],
+      "resolved_file": "public/generated/images/ch20_route_solidarity.svg",
+      "browser_src": "../../public/generated/images/ch20_route_solidarity.svg",
+      "sha256": "2f2fcee935674f3fc7d434b2b93073a1115423208205a6219a47bd006ae4fbef",
+      "bytes": 6990,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 79,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:b656ea0015f6",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH20"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH20:ch20_route_witness"
+      ],
+      "resolved_file": "public/generated/images/ch20_route_witness.svg",
+      "browser_src": "../../public/generated/images/ch20_route_witness.svg",
+      "sha256": "029a68151779844788e6dfd5772861ae81ba072141be8b7c41528ccb8454b736",
+      "bytes": 5492,
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 55,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:9b5c98ec2192",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH01"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH01:p1_ch01_abandoned_broadcast_lobby"
+      ],
+      "resolved_file": "public/generated/images/p1_ch01_abandoned_broadcast_lobby.png",
+      "browser_src": "../../public/generated/images/p1_ch01_abandoned_broadcast_lobby.png",
+      "sha256": "db780976db81690b0ecb88d3d68731c801b1e0eb2f3792fd5df08db86b0ae8fb",
+      "bytes": 2297076,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:232781100853",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH01"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH01:p1_ch01_flooded_archive_room"
+      ],
+      "resolved_file": "public/generated/images/p1_ch01_flooded_archive_room.png",
+      "browser_src": "../../public/generated/images/p1_ch01_flooded_archive_room.png",
+      "sha256": "69966b0ee26d4a5c3a05771f7ccf6ca23a3f6e6a594bcc938e70487866c5cb3e",
+      "bytes": 2075201,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:c1f840e0edd0",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH01"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH01:p1_ch01_rooftop_transmitter"
+      ],
+      "resolved_file": "public/generated/images/p1_ch01_rooftop_transmitter.png",
+      "browser_src": "../../public/generated/images/p1_ch01_rooftop_transmitter.png",
+      "sha256": "44be469b68c3f6f1f1e2e707544e3498cb429959fe4cb0148ae403be7ffd0756",
+      "bytes": 2361944,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:06255e2a50f6",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH01"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH01:p1_ch01_yellow_radio_record_warning"
+      ],
+      "resolved_file": "public/generated/images/p1_ch01_yellow_radio_record_warning.png",
+      "browser_src": "../../public/generated/images/p1_ch01_yellow_radio_record_warning.png",
+      "sha256": "855f82d0152c499e9ccdc8e2fcf5c7e59fb4717adf52e2b3eae8c954a87be189",
+      "bytes": 2350238,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:645f5a99a8e3",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH01"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH01:bg_yeouido_ashroad",
+        "CH01:bg_emergency_stairs",
+        "CH01:bg_saetgang_entry"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_ch01_ashroad_exterior_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_ch01_ashroad_exterior_v01.png",
+      "sha256": "34096515342b8e4df34f73f736b2c86c326cf1cdaa754ac06dd9817c8c867e06",
+      "bytes": 2236010,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 3,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:f4e55c4ee449",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH01"
+      ],
+      "roles": [
+        "event_scene",
+        "map"
+      ],
+      "runtime_keys": [
+        "CH01:bg_security_office",
+        "CH01:bg_sorting_hall",
+        "CH01:map_p1_ch01"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_ch01_security_sorting_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_ch01_security_sorting_v01.png",
+      "sha256": "2b41fdbd1d196ecaf6e5fcf7a2f867c3c4884ff4c495f3cba60ce435f5efd1cc",
+      "bytes": 1990091,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 3,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:f4dfdcc2881a",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH01"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing"
+      ],
+      "runtime_keys": [
+        "CH01:bg_service_stair",
+        "CH01:bg_broadcast_corridor",
+        "CH01:briefing_p1_ch01"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_ch01_service_broadcast_interior_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_ch01_service_broadcast_interior_v01.png",
+      "sha256": "f12e3858a1bf602398d34eeed0add3334973e0a0f973547be2208a17065ddfb8",
+      "bytes": 2304862,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 3,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:d77071578c3b",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH02"
+      ],
+      "roles": [
+        "event_scene",
+        "map"
+      ],
+      "runtime_keys": [
+        "CH02:bg_noryangjin_market",
+        "CH02:bg_flooded_market",
+        "CH02:bg_flooded_pier",
+        "CH02:bg_sluice_control",
+        "CH02:map_p1_ch02"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_ch02_noryangjin_market_sluice_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_ch02_noryangjin_market_sluice_v01.png",
+      "sha256": "a93738b8b8998280791711dc9ff775176a9c8a3ec0728d51ef36e81ee3ea2c6c",
+      "bytes": 2735555,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 5,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:0e6bd847ffcb",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH02"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing"
+      ],
+      "runtime_keys": [
+        "CH02:bg_saetgang_entry",
+        "CH02:bg_cold_storage",
+        "CH02:bg_dongjak_culvert",
+        "CH02:briefing_p1_ch02"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_ch02_saetgang_culvert_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_ch02_saetgang_culvert_v01.png",
+      "sha256": "2a78c5dc219a02aabe982ce7b56f3fa415d3a8cea7f9ac3fa2ed9a76b6cdcac6",
+      "bytes": 2351792,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 4,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:0cd6e0c17d52",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH03"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing"
+      ],
+      "runtime_keys": [
+        "CH03:bg_jamsil_lobby",
+        "CH03:bg_jamsil_showroom",
+        "CH03:briefing_p1_ch03"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_ch03_jamsil_public_levels_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_ch03_jamsil_public_levels_v01.png",
+      "sha256": "44a311b3c417fbe05dab4837f908d4c5a1fe4940c42ce6cea35fdba35ba2e144",
+      "bytes": 2554410,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 3,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:80ed3e5ffaa4",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH03"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH03:bg_service_stair",
+        "CH03:bg_power_room",
+        "CH03:bg_basement_cache"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_ch03_jamsil_service_levels_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_ch03_jamsil_service_levels_v01.png",
+      "sha256": "98a7ea198006ecb4d49d88abdc40554f5f7369e594b1e15becad2fe123de439a",
+      "bytes": 2307066,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 3,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:b25a4f5b8d20",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH04"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH04:bg_cold_warehouse",
+        "CH04:bg_delivery_tunnel",
+        "CH04:bg_cold_storage",
+        "CH04:bg_logistics_main"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_ch04_cold_chain_interior_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_ch04_cold_chain_interior_v01.png",
+      "sha256": "659b6eb7c1f0eb5103550f198084ef392ff97b67ec9cbbe5560ca9de47636f99",
+      "bytes": 2302892,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 4,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:8a356e8eacc9",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH04"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing"
+      ],
+      "runtime_keys": [
+        "CH04:bg_tancheon_embankment",
+        "CH04:bg_rail_transfer",
+        "CH04:briefing_p1_ch04"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_ch04_tancheon_logistics_exterior_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_ch04_tancheon_logistics_exterior_v01.png",
+      "sha256": "d8c421d15435b140bf78e96df4b4576668530c02886a8066ffd2f7686a76bf8c",
+      "bytes": 2613537,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 3,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:b02396e91493",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH03"
+      ],
+      "roles": [
+        "event_scene",
+        "portrait_anchor"
+      ],
+      "runtime_keys": [
+        "CH03:portrait_ahn_bogyeong"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_portrait_ahn_bogyeong_ch03_anchor_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_portrait_ahn_bogyeong_ch03_anchor_v01.png",
+      "sha256": "c3d2043ce281bd6b1762aab8ed1402567eab13c2fc3727eb842cf51ad960d77e",
+      "bytes": 1984489,
+      "width": 1122,
+      "height": 1402,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:56c3a34663a3",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH04"
+      ],
+      "roles": [
+        "event_scene",
+        "portrait_anchor"
+      ],
+      "runtime_keys": [
+        "CH04:portrait_han_somyeong"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_portrait_han_somyeong_ch04_anchor_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_portrait_han_somyeong_ch04_anchor_v01.png",
+      "sha256": "b56572f2de71c562252d72c74b28f2af14524d6b40426ff559d195846df55a03",
+      "bytes": 2146987,
+      "width": 1122,
+      "height": 1402,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:24a267a4fa39",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH01"
+      ],
+      "roles": [
+        "event_scene",
+        "portrait_support"
+      ],
+      "runtime_keys": [
+        "CH01:npc_support_writer"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_portrait_jung_noah_ch01_support_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_portrait_jung_noah_ch01_support_v01.png",
+      "sha256": "9738a893a7890d6f49a8180f412144f506c783e04b57e35472f6d9c1071ede6d",
+      "bytes": 2206984,
+      "width": 1122,
+      "height": 1402,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:8671ce8013b2",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH02"
+      ],
+      "roles": [
+        "event_scene",
+        "portrait_anchor"
+      ],
+      "runtime_keys": [
+        "CH02:portrait_jung_noah"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_portrait_jung_noah_ch02_anchor_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_portrait_jung_noah_ch02_anchor_v01.png",
+      "sha256": "0c70c6c1d721789ce2c8837aadb4403faf923903216307d295fd97944d0c7561",
+      "bytes": 2260250,
+      "width": 941,
+      "height": 1672,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:081038a8b62e",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH05"
+      ],
+      "roles": [
+        "event_scene",
+        "portrait_anchor"
+      ],
+      "runtime_keys": [
+        "CH05:portrait_kim_ara"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_portrait_kim_ara_ch05_anchor_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_portrait_kim_ara_ch05_anchor_v01.png",
+      "sha256": "05735a7369d2c5168818413ea30dac49a8bd32ab2a88e2479d516f428645f788",
+      "bytes": 2319135,
+      "width": 972,
+      "height": 1619,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:f8e15b878b6d",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH03"
+      ],
+      "roles": [
+        "event_scene",
+        "portrait_support"
+      ],
+      "runtime_keys": [
+        "CH03:portrait_ryu_seon"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_portrait_ryu_seon_ch03_support_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_portrait_ryu_seon_ch03_support_v01.png",
+      "sha256": "fecf8cbcf4801c45681e719d22caf9cd9967a2df2cae1d7acec5a770d004f6a8",
+      "bytes": 2201637,
+      "width": 972,
+      "height": 1619,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:ed6becc6f378",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH02"
+      ],
+      "roles": [
+        "event_scene",
+        "portrait_support"
+      ],
+      "runtime_keys": [
+        "CH02:portrait_seo_jinseo"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_portrait_seo_jinseo_ch02_support_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_portrait_seo_jinseo_ch02_support_v01.png",
+      "sha256": "ebd0c32d3f1810ab9009d9e9fb2fcab9e0c0126896e4a02e63d7bc3ffdb467c1",
+      "bytes": 2449039,
+      "width": 972,
+      "height": 1619,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:f8ae940513f8",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH01"
+      ],
+      "roles": [
+        "event_cinematic",
+        "result"
+      ],
+      "runtime_keys": [
+        "CH01:result_p1_ch01"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_result_ch01_yeouido_ash_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_result_ch01_yeouido_ash_v01.png",
+      "sha256": "195abdb16cbd93d98bc3c41203b2c5f89c11dc3b2c17de27c66a42198b5e239d",
+      "bytes": 2412233,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:467293b9f5bc",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH02"
+      ],
+      "roles": [
+        "event_cinematic",
+        "result"
+      ],
+      "runtime_keys": [
+        "CH02:result_p1_ch02"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_result_ch02_flooded_market_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_result_ch02_flooded_market_v01.png",
+      "sha256": "8ba58552052e146476a2d629099f09c7debe98da4a8ef3dc79040ccc7065f142",
+      "bytes": 2568180,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:0b8e197fafd2",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH03"
+      ],
+      "roles": [
+        "event_cinematic",
+        "result"
+      ],
+      "runtime_keys": [
+        "CH03:result_p1_ch03"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_result_ch03_jamsil_vertical_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_result_ch03_jamsil_vertical_v01.png",
+      "sha256": "95981f44c08785919b2bc37b32e4988c99e87d6f3d03e0b5c3639024bd42057f",
+      "bytes": 2889173,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:a1dcb7d0904a",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH04"
+      ],
+      "roles": [
+        "event_cinematic",
+        "result"
+      ],
+      "runtime_keys": [
+        "CH04:result_p1_ch04"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_result_ch04_munjeong_logistics_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_result_ch04_munjeong_logistics_v01.png",
+      "sha256": "c59720070e61475e8e8ce6aeb7e50b71b3cf1a10a4c36716f897189d7dd613f0",
+      "bytes": 2360248,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:86626b11e3a5",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH05"
+      ],
+      "roles": [
+        "event_cinematic",
+        "result"
+      ],
+      "runtime_keys": [
+        "CH05:result_p1_ch05"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_result_ch05_pangyo_server_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_result_ch05_pangyo_server_v01.png",
+      "sha256": "1113518e72ce1629903ed7e9dd7113059438a98a5edf753ec7dbae41fee68b8a",
+      "bytes": 2337853,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:208e730abeb1",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH01"
+      ],
+      "roles": [
+        "event_scene",
+        "event_cinematic",
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH01:boss_editing_aberration"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_threat_editing_aberration_ch01_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_threat_editing_aberration_ch01_v01.png",
+      "sha256": "37cb9c3cd92562e61fe8b47cd84002e1921513fea3a55136ec9c44639e31d571",
+      "bytes": 2319701,
+      "width": 1122,
+      "height": 1402,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:6ddd8ca03181",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH05"
+      ],
+      "roles": [
+        "event_scene",
+        "event_cinematic",
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH05:boss_mirror_lines"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_threat_mirror_core_lines_ch05_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_threat_mirror_core_lines_ch05_v01.png",
+      "sha256": "17ec57d4f8dbc65b83d9786e58b3337a4c25010c96bc404d503070ece85e321e",
+      "bytes": 2666534,
+      "width": 1122,
+      "height": 1402,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:9a6917969289",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH04"
+      ],
+      "roles": [
+        "event_scene",
+        "event_cinematic",
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH04:boss_picker_prime"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_threat_picker_prime_ch04_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_threat_picker_prime_ch04_v01.png",
+      "sha256": "816819628d8beff59e0c15cce654142f2b6281fbb190c33667cb58d90366a7e2",
+      "bytes": 2571671,
+      "width": 1122,
+      "height": 1402,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:faf247591da6",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH02"
+      ],
+      "roles": [
+        "event_scene",
+        "event_cinematic",
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH02:boss_cheongeum"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_threat_sluice_sac_cheongeum_ch02_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_threat_sluice_sac_cheongeum_ch02_v01.png",
+      "sha256": "490e24e9ffeb97820322dacefc09bf381647431b0732e7ed31ba32040270cf92",
+      "bytes": 2940005,
+      "width": 1122,
+      "height": 1402,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:f0bb15758939",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH03"
+      ],
+      "roles": [
+        "event_scene",
+        "event_cinematic",
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH03:boss_glassgarden"
+      ],
+      "resolved_file": "public/generated/images/p1_wave12_threat_vista_amalgam_glassgarden_ch03_v01.png",
+      "browser_src": "../../public/generated/images/p1_wave12_threat_vista_amalgam_glassgarden_ch03_v01.png",
+      "sha256": "a9b4c56ce0eef31ccd312389f79a82234bcbbf41f056c003ff678184f80b0689",
+      "bytes": 2956412,
+      "width": 1122,
+      "height": 1402,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:7c272a2efee5",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH10"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH10:ch10_result_broker"
+      ],
+      "resolved_file": "public/generated/images/p2_apr027_ch10_harbor_result_broker_v01.png",
+      "browser_src": "../../public/generated/images/p2_apr027_ch10_harbor_result_broker_v01.png",
+      "sha256": "c78991d757fb2c68a90dc86db6aa60bbab723ba2aa1f19b2fea5d999a49e4c9d",
+      "bytes": 2573526,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:f69cd20c0175",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH10"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH10:ch10_result_official"
+      ],
+      "resolved_file": "public/generated/images/p2_apr027_ch10_harbor_result_official_v01.png",
+      "browser_src": "../../public/generated/images/p2_apr027_ch10_harbor_result_official_v01.png",
+      "sha256": "dcf224b561dc72647de8254ab90b9ac3dfbb45c9fe196bf8a233a53566aa23a2",
+      "bytes": 2420490,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:f264ae540549",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH10"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH10:ch10_result_witness"
+      ],
+      "resolved_file": "public/generated/images/p2_apr027_ch10_harbor_result_witness_v01.png",
+      "browser_src": "../../public/generated/images/p2_apr027_ch10_harbor_result_witness_v01.png",
+      "sha256": "1e996524fd8631b6efc0b7674950587a05474bfe57e2da1dbd1e0bd8cc405a13",
+      "bytes": 2161949,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:1620a011a651",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH06"
+      ],
+      "roles": [
+        "event_scene",
+        "portrait_anchor",
+        "portrait_support"
+      ],
+      "runtime_keys": [
+        "CH06:ch06_approach",
+        "CH06:ch06_anchor",
+        "CH06:ch06_field",
+        "CH06:ch06_stamp"
+      ],
+      "resolved_file": "public/generated/images/p2_wave12_ch06_gate_approach_bg_v01.png",
+      "browser_src": "../../public/generated/images/p2_wave12_ch06_gate_approach_bg_v01.png",
+      "sha256": "7c544cdcc3a47c6b3767f57e7cbb3d83a7314f73ab9b141a6657c7b8ad4ce7cf",
+      "bytes": 2392258,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 4,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:f8cbb177b73a",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH06"
+      ],
+      "roles": [
+        "event_scene",
+        "result"
+      ],
+      "runtime_keys": [
+        "CH06:ch06_result"
+      ],
+      "resolved_file": "public/generated/images/p2_wave12_ch06_gate_result_card_v01.png",
+      "browser_src": "../../public/generated/images/p2_wave12_ch06_gate_result_card_v01.png",
+      "sha256": "903cd7c19125f74ef2703a76d52abb65b452a0206f25d3887fd9e38163c7c1d7",
+      "bytes": 2316275,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:61d3ef88a036",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH06"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH06:ch06_sluice",
+        "CH06:ch06_scavenge",
+        "CH06:ch06_prep"
+      ],
+      "resolved_file": "public/generated/images/p2_wave12_ch06_sluice_service_bg_v01.png",
+      "browser_src": "../../public/generated/images/p2_wave12_ch06_sluice_service_bg_v01.png",
+      "sha256": "da12eb637203393eadda70864146c37fce5ca8d94a7e4039c16ceb1cee99b8c0",
+      "bytes": 2387834,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 3,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:02715a5e3613",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH07"
+      ],
+      "roles": [
+        "event_scene",
+        "result"
+      ],
+      "runtime_keys": [
+        "CH07:ch07_result"
+      ],
+      "resolved_file": "public/generated/images/p2_wave12_ch07_corridor_result_card_v01.png",
+      "browser_src": "../../public/generated/images/p2_wave12_ch07_corridor_result_card_v01.png",
+      "sha256": "6b6fe88792565352c7128ede415fcf4120d6258ad831e22ddc86a538daabb4a7",
+      "bytes": 2307034,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:c76d06f920ac",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH07"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing",
+        "portrait_anchor",
+        "portrait_support"
+      ],
+      "runtime_keys": [
+        "CH07:ch07_entry",
+        "CH07:ch07_approach",
+        "CH07:ch07_anchor",
+        "CH07:ch07_field"
+      ],
+      "resolved_file": "public/generated/images/p2_wave12_ch07_red_corridor_entry_bg_v01.png",
+      "browser_src": "../../public/generated/images/p2_wave12_ch07_red_corridor_entry_bg_v01.png",
+      "sha256": "b3dee88dbe36768fa3e91173467961576ee0dd3bd68ec5ae625e11978b3e990c",
+      "bytes": 2423708,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 4,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:d88bc3adc4ae",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH07"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH07:ch07_roster",
+        "CH07:ch07_escort",
+        "CH07:ch07_scavenge",
+        "CH07:ch07_prep"
+      ],
+      "resolved_file": "public/generated/images/p2_wave12_ch07_red_corridor_support_bg_v01.png",
+      "browser_src": "../../public/generated/images/p2_wave12_ch07_red_corridor_support_bg_v01.png",
+      "sha256": "67662694549ce9e95832b1d35798d42c2d88db3ea972e0cba30a298671e360ed",
+      "bytes": 2226822,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 4,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:f1881536a3a5",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH07"
+      ],
+      "roles": [
+        "event_scene",
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH07:ch07_boss"
+      ],
+      "resolved_file": "public/generated/images/p2_wave12_ch07_red_tracker_threat_v02.png",
+      "browser_src": "../../public/generated/images/p2_wave12_ch07_red_tracker_threat_v02.png",
+      "sha256": "ca0af0caf9852ba69223016a93bff352f75bf2f7380e6d650d25b795e1d1ed04",
+      "bytes": 2309921,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:cdfd755a5eb2",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH08"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH08:ch08_ledger",
+        "CH08:ch08_passes",
+        "CH08:ch08_scavenge",
+        "CH08:ch08_prep"
+      ],
+      "resolved_file": "public/generated/images/p2_wave12_ch08_ledger_passes_bg_v01.png",
+      "browser_src": "../../public/generated/images/p2_wave12_ch08_ledger_passes_bg_v01.png",
+      "sha256": "898a4457516be71800e3913bdea5510dd391a432602c14c267dfdc70d6edad45",
+      "bytes": 2520176,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 4,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:446a629ce84f",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH08"
+      ],
+      "roles": [
+        "event_scene",
+        "result"
+      ],
+      "runtime_keys": [
+        "CH08:ch08_result"
+      ],
+      "resolved_file": "public/generated/images/p2_wave12_ch08_market_result_card_v01.png",
+      "browser_src": "../../public/generated/images/p2_wave12_ch08_market_result_card_v01.png",
+      "sha256": "98f2f9e221fe75d20b5bd1697a60d04a76b601b1cf46af5ddaeb0f798d5af405",
+      "bytes": 2191168,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:6fdb189eede3",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH08"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing",
+        "portrait_anchor",
+        "portrait_support"
+      ],
+      "runtime_keys": [
+        "CH08:ch08_entry",
+        "CH08:ch08_approach",
+        "CH08:ch08_anchor",
+        "CH08:ch08_field"
+      ],
+      "resolved_file": "public/generated/images/p2_wave12_ch08_midnight_market_entry_bg_v01.png",
+      "browser_src": "../../public/generated/images/p2_wave12_ch08_midnight_market_entry_bg_v01.png",
+      "sha256": "51b78530cc52c5c2895af144e2e392e64fede68bd2076e9294cadd7dfcc551b5",
+      "bytes": 2168984,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 4,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:53d055cda77e",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH08"
+      ],
+      "roles": [
+        "event_scene",
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH08:ch08_boss"
+      ],
+      "resolved_file": "public/generated/images/p2_wave12_ch08_seal_guardian_threat_v01.png",
+      "browser_src": "../../public/generated/images/p2_wave12_ch08_seal_guardian_threat_v01.png",
+      "sha256": "ec9ce5d4e10b92d49cc9c70ead7c4ae4c41c611afda1cdf33dbed56f7551eb0e",
+      "bytes": 2393008,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:af4b45a92b86",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH09"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH09:ch09_manifest",
+        "CH09:ch09_supply",
+        "CH09:ch09_scavenge",
+        "CH09:ch09_prep"
+      ],
+      "resolved_file": "public/generated/images/p2_wave12_ch09_manifest_supply_bg_v01.png",
+      "browser_src": "../../public/generated/images/p2_wave12_ch09_manifest_supply_bg_v01.png",
+      "sha256": "b5b17c6811a1ede3f1be845ab3a85755ad2ff5d817d56b46f674f2cd4c8cf905",
+      "bytes": 2436925,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 4,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:2d8969db46a0",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH09"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing",
+        "portrait_anchor",
+        "portrait_support"
+      ],
+      "runtime_keys": [
+        "CH09:ch09_entry",
+        "CH09:ch09_approach",
+        "CH09:ch09_anchor",
+        "CH09:ch09_field"
+      ],
+      "resolved_file": "public/generated/images/p2_wave12_ch09_mooring_warehouse_entry_bg_v01.png",
+      "browser_src": "../../public/generated/images/p2_wave12_ch09_mooring_warehouse_entry_bg_v01.png",
+      "sha256": "c7ec77445052700894472bcda63a6136adc1de93045d5ed8a337969f34e76d98",
+      "bytes": 2074126,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 4,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:93cae3ef185f",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH09"
+      ],
+      "roles": [
+        "event_scene",
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH09:ch09_boss"
+      ],
+      "resolved_file": "public/generated/images/p2_wave12_ch09_smoke_warehouse_mass_threat_v01.png",
+      "browser_src": "../../public/generated/images/p2_wave12_ch09_smoke_warehouse_mass_threat_v01.png",
+      "sha256": "efb2ddbff8fec85051bde073738d5c36a05504ce6b9cd5251369167c5fab2a90",
+      "bytes": 2311132,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:b44790388a11",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH09"
+      ],
+      "roles": [
+        "event_scene",
+        "result"
+      ],
+      "runtime_keys": [
+        "CH09:ch09_result"
+      ],
+      "resolved_file": "public/generated/images/p2_wave12_ch09_warehouse_result_card_v01.png",
+      "browser_src": "../../public/generated/images/p2_wave12_ch09_warehouse_result_card_v01.png",
+      "sha256": "01dea5073877a1feac0765eeee60bacc258118c6e49a2f99e84372b065f214b2",
+      "bytes": 2434722,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:17665e4c18a0",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH10"
+      ],
+      "roles": [
+        "event_scene",
+        "result"
+      ],
+      "runtime_keys": [
+        "CH10:ch10_result"
+      ],
+      "resolved_file": "public/generated/images/p2_wave12_ch10_harbor_result_card_v01.png",
+      "browser_src": "../../public/generated/images/p2_wave12_ch10_harbor_result_card_v01.png",
+      "sha256": "c33d0fa6a47f6ae6cb659cfafdde1a652d5f3cc7e21202cd9da59342c33b213e",
+      "bytes": 2212698,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:44bd9e99fe48",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH10"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH10:ch10_notice",
+        "CH10:ch10_lifeline",
+        "CH10:ch10_scavenge",
+        "CH10:ch10_prep"
+      ],
+      "resolved_file": "public/generated/images/p2_wave12_ch10_notice_lifeline_bg_v01.png",
+      "browser_src": "../../public/generated/images/p2_wave12_ch10_notice_lifeline_bg_v01.png",
+      "sha256": "2aa540fb459ffeb0ad7490802a56b3968bc599d25c9306948d543293cbd40f79",
+      "bytes": 2405799,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 4,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:4a4d2961f516",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH10"
+      ],
+      "roles": [
+        "event_scene",
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH10:ch10_boss"
+      ],
+      "resolved_file": "public/generated/images/p2_wave12_ch10_sinking_dock_hauler_threat_v01.png",
+      "browser_src": "../../public/generated/images/p2_wave12_ch10_sinking_dock_hauler_threat_v01.png",
+      "sha256": "fa46c6de19f273c34fd623a43d9cf156c1699516f9a284dda4d67b35cb906aca",
+      "bytes": 2482539,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:39a9bdc262f9",
+      "parts": [
+        "P2"
+      ],
+      "chapters": [
+        "CH10"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing",
+        "portrait_anchor",
+        "portrait_support"
+      ],
+      "runtime_keys": [
+        "CH10:ch10_entry",
+        "CH10:ch10_approach",
+        "CH10:ch10_anchor",
+        "CH10:ch10_field"
+      ],
+      "resolved_file": "public/generated/images/p2_wave12_ch10_sunken_harbor_entry_bg_v01.png",
+      "browser_src": "../../public/generated/images/p2_wave12_ch10_sunken_harbor_entry_bg_v01.png",
+      "sha256": "17c3cec436ff9dada9c60a9a2013ae738e8a25d77dc7f650c1fb0a543a98f6a8",
+      "bytes": 2499105,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 4,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:2e26ecf0dcc3",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH11"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH11:ch11_approach",
+        "CH11:ch11_anchor",
+        "CH11:ch11_field",
+        "CH11:ch11_relay",
+        "CH11:ch11_triage"
+      ],
+      "resolved_file": "public/generated/images/p3_wave12_ch11_relay_approach_v01.png",
+      "browser_src": "../../public/generated/images/p3_wave12_ch11_relay_approach_v01.png",
+      "sha256": "a23cfa3b231edfbd5fa58476c291d497e96120221515e5df25428a18f4695ad8",
+      "bytes": 2513227,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 5,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:fb87691fade6",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH11"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing"
+      ],
+      "runtime_keys": [
+        "CH11:ch11_scavenge",
+        "CH11:ch11_prep",
+        "CH11:ch11_result",
+        "CH11:briefing_p3_ch11"
+      ],
+      "resolved_file": "public/generated/images/p3_wave12_ch11_relay_operations_v01.png",
+      "browser_src": "../../public/generated/images/p3_wave12_ch11_relay_operations_v01.png",
+      "sha256": "c07112d64745a38ce8eb1ec7a1b8a69b3fbb0179bd70a510f1f60e166c06c0ed",
+      "bytes": 2459356,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 4,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:e9191ac38329",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH11"
+      ],
+      "roles": [
+        "result"
+      ],
+      "runtime_keys": [
+        "CH11:result_p3_ch11"
+      ],
+      "resolved_file": "public/generated/images/p3_wave12_ch11_result_v01.png",
+      "browser_src": "../../public/generated/images/p3_wave12_ch11_result_v01.png",
+      "sha256": "1bc3d5ed48a8c6cc6c00415a7be94bbf1efecc588b148dd5414f1991377af682",
+      "bytes": 2474209,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:564430dce52c",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH12"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing"
+      ],
+      "runtime_keys": [
+        "CH12:ch12_callsign",
+        "CH12:ch12_scavenge",
+        "CH12:ch12_prep",
+        "CH12:ch12_result",
+        "CH12:briefing_p3_ch12"
+      ],
+      "resolved_file": "public/generated/images/p3_wave12_ch12_bias_audit_v01.png",
+      "browser_src": "../../public/generated/images/p3_wave12_ch12_bias_audit_v01.png",
+      "sha256": "37c7897c935511f8764f27f2e7a373ed481ec0c394312812cfd6fca30777817c",
+      "bytes": 2309070,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 5,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:e68f38f9932f",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH12"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH12:ch12_entry",
+        "CH12:ch12_approach",
+        "CH12:ch12_anchor",
+        "CH12:ch12_field",
+        "CH12:ch12_audit"
+      ],
+      "resolved_file": "public/generated/images/p3_wave12_ch12_bias_intake_v01.png",
+      "browser_src": "../../public/generated/images/p3_wave12_ch12_bias_intake_v01.png",
+      "sha256": "513445e29e0e3975f6c51e89cfe544a2077e5ee2c1a17a4095e837aa99a8a9e8",
+      "bytes": 2296295,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 5,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:3f181eaa55cd",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH12"
+      ],
+      "roles": [
+        "result"
+      ],
+      "runtime_keys": [
+        "CH12:result_p3_ch12"
+      ],
+      "resolved_file": "public/generated/images/p3_wave12_ch12_result_v01.png",
+      "browser_src": "../../public/generated/images/p3_wave12_ch12_result_v01.png",
+      "sha256": "6d07c4feb943c6bde8ca9b5fdce9a6d2e1d7fc30514a429ea672e08ec8e94620",
+      "bytes": 2484202,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:0de8b8f29443",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH12"
+      ],
+      "roles": [
+        "event_scene",
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH12:ch12_boss",
+        "CH12:boss_bias_marshal"
+      ],
+      "resolved_file": "public/generated/images/p3_wave12_ch12_threat_bias_marshal_v01.png",
+      "browser_src": "../../public/generated/images/p3_wave12_ch12_threat_bias_marshal_v01.png",
+      "sha256": "cd9414f02d3f5ddced2a25d34ea517815772d2d80121e714a4a3e247361d0ec4",
+      "bytes": 2166915,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:f7a680b8d522",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH13"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH13:ch13_entry",
+        "CH13:ch13_approach",
+        "CH13:ch13_anchor",
+        "CH13:ch13_field",
+        "CH13:ch13_freezer"
+      ],
+      "resolved_file": "public/generated/images/p3_wave12_ch13_archive_arrival_v01.png",
+      "browser_src": "../../public/generated/images/p3_wave12_ch13_archive_arrival_v01.png",
+      "sha256": "9081ea4f1fe8bafb2948aa7944eccfa9458429fa8dfa6b6c9f007539aa03ec1f",
+      "bytes": 2824772,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 5,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:21c3d448ff0f",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH13"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing"
+      ],
+      "runtime_keys": [
+        "CH13:ch13_slots",
+        "CH13:ch13_scavenge",
+        "CH13:ch13_prep",
+        "CH13:ch13_result",
+        "CH13:briefing_p3_ch13"
+      ],
+      "resolved_file": "public/generated/images/p3_wave12_ch13_archive_thaw_v01.png",
+      "browser_src": "../../public/generated/images/p3_wave12_ch13_archive_thaw_v01.png",
+      "sha256": "aa0a57dd076590b7de3f7fbdce1f68737bf89848854f6249b6e6cad5f43c5b1a",
+      "bytes": 2768472,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 5,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:fe5ff3d62a3c",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH13"
+      ],
+      "roles": [
+        "result"
+      ],
+      "runtime_keys": [
+        "CH13:result_p3_ch13"
+      ],
+      "resolved_file": "public/generated/images/p3_wave12_ch13_result_v01.png",
+      "browser_src": "../../public/generated/images/p3_wave12_ch13_result_v01.png",
+      "sha256": "463cdf88af6a9c59ef6187bd322356f1b7ac007a2a7fd35c0dd47c39fe15125b",
+      "bytes": 2159565,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:a77814f7995d",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH13"
+      ],
+      "roles": [
+        "event_scene",
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH13:ch13_boss",
+        "CH13:boss_archive_pursuer"
+      ],
+      "resolved_file": "public/generated/images/p3_wave12_ch13_threat_archive_pursuer_v01.png",
+      "browser_src": "../../public/generated/images/p3_wave12_ch13_threat_archive_pursuer_v01.png",
+      "sha256": "31f8885f5f14d64336715d45390c13961d79453071ca64adc18c7106e34a5423",
+      "bytes": 2709046,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:86754ade2a23",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH14"
+      ],
+      "roles": [
+        "result"
+      ],
+      "runtime_keys": [
+        "CH14:result_p3_ch14"
+      ],
+      "resolved_file": "public/generated/images/p3_wave12_ch14_result_v01.png",
+      "browser_src": "../../public/generated/images/p3_wave12_ch14_result_v01.png",
+      "sha256": "1fce57d7dca562d68f4245d94bb4b25549432f9758b31b90e738b2caeaca297d",
+      "bytes": 2364112,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:e41006c63de4",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH14"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH14:ch14_entry",
+        "CH14:ch14_approach",
+        "CH14:ch14_anchor",
+        "CH14:ch14_field",
+        "CH14:ch14_breaker"
+      ],
+      "resolved_file": "public/generated/images/p3_wave12_ch14_substation_approach_v01.png",
+      "browser_src": "../../public/generated/images/p3_wave12_ch14_substation_approach_v01.png",
+      "sha256": "d8014a581d14eeee96d50396d6d2849eeb9c660b6200b97d9afd7dc4cd744fa7",
+      "bytes": 2468373,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 5,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:92aab400d3ef",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH14"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing"
+      ],
+      "runtime_keys": [
+        "CH14:ch14_lines",
+        "CH14:ch14_scavenge",
+        "CH14:ch14_prep",
+        "CH14:ch14_result",
+        "CH14:briefing_p3_ch14"
+      ],
+      "resolved_file": "public/generated/images/p3_wave12_ch14_substation_breakers_v01.png",
+      "browser_src": "../../public/generated/images/p3_wave12_ch14_substation_breakers_v01.png",
+      "sha256": "456a38fdd34f1fb9c5e1ce44bbf171d17b88577985c505bc968e04a7114750fc",
+      "bytes": 2201711,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 5,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:3e956bf23e49",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH14"
+      ],
+      "roles": [
+        "event_scene",
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH14:ch14_boss",
+        "CH14:boss_substation_watcher"
+      ],
+      "resolved_file": "public/generated/images/p3_wave12_ch14_threat_substation_watcher_v01.png",
+      "browser_src": "../../public/generated/images/p3_wave12_ch14_threat_substation_watcher_v01.png",
+      "sha256": "345444153172ca588fb31ac452b1b670de2fecc530a8a24dc4570e69ab1f51a6",
+      "bytes": 2306586,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:939aa2436305",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH15"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH15:ch15_entry",
+        "CH15:ch15_approach",
+        "CH15:ch15_anchor",
+        "CH15:ch15_field",
+        "CH15:ch15_evac"
+      ],
+      "resolved_file": "public/generated/images/p3_wave12_ch15_corridor_arrival_v01.png",
+      "browser_src": "../../public/generated/images/p3_wave12_ch15_corridor_arrival_v01.png",
+      "sha256": "cc79eb0ff6cd410d3748e60477b39f3d5a1bbd647883f9b3f28f548ed84fb268",
+      "bytes": 2269906,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 5,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:965ecb4ccee9",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH15"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing"
+      ],
+      "runtime_keys": [
+        "CH15:ch15_handoff",
+        "CH15:ch15_scavenge",
+        "CH15:ch15_prep",
+        "CH15:ch15_result",
+        "CH15:briefing_p3_ch15"
+      ],
+      "resolved_file": "public/generated/images/p3_wave12_ch15_handoff_chamber_v01.png",
+      "browser_src": "../../public/generated/images/p3_wave12_ch15_handoff_chamber_v01.png",
+      "sha256": "908ad51c03d96948b7960195123155165d083f180cfdb5bf0effb93c7e9e8db4",
+      "bytes": 2389046,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 5,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:4fdbee01aaf0",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH15"
+      ],
+      "roles": [
+        "result"
+      ],
+      "runtime_keys": [
+        "CH15:result_p3_ch15"
+      ],
+      "resolved_file": "public/generated/images/p3_wave12_ch15_result_v01.png",
+      "browser_src": "../../public/generated/images/p3_wave12_ch15_result_v01.png",
+      "sha256": "23cdadc99d42b602f410cef6272c8521440cf4316dbd31e42630b67e2582b084",
+      "bytes": 2306458,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:c4b68cb739d0",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH15"
+      ],
+      "roles": [
+        "event_scene",
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH15:ch15_boss",
+        "CH15:boss_relay_judge"
+      ],
+      "resolved_file": "public/generated/images/p3_wave12_ch15_threat_relay_judge_v01.png",
+      "browser_src": "../../public/generated/images/p3_wave12_ch15_threat_relay_judge_v01.png",
+      "sha256": "69db449c8b3fb5899b254242d59065aa48c943600487e0c2e8e77a028ac4f12e",
+      "bytes": 2371235,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:04a92b9ebe9c",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH18"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH18:ch18_hearing"
+      ],
+      "resolved_file": "public/generated/images/p4_wave11_ch18_hearing_canary_v01.png",
+      "browser_src": "../../public/generated/images/p4_wave11_ch18_hearing_canary_v01.png",
+      "sha256": "aacf45ba1e81b02c7c04db525b2ed538c792ec8ebf318699f7f3663b2fa1fbb1",
+      "bytes": 2665587,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "human_accepted",
+      "human_visual_quality_proven": true,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:99e5ba243553",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH19",
+        "CH20"
+      ],
+      "roles": [
+        "portrait_support"
+      ],
+      "runtime_keys": [
+        "CH19:portrait_cha_munsik",
+        "CH20:portrait_cha_munsik"
+      ],
+      "resolved_file": "public/generated/images/p4_wave11_cha_munsik_portrait_canary_v01.png",
+      "browser_src": "../../public/generated/images/p4_wave11_cha_munsik_portrait_canary_v01.png",
+      "sha256": "76739a99a80d3890d726403a26507c932b10721dda7e9e6d526d2eab72b9ad80",
+      "bytes": 1912570,
+      "width": 1122,
+      "height": 1402,
+      "format": "png",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "human_accepted",
+      "human_visual_quality_proven": true,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:76ddb80626a9",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH20"
+      ],
+      "roles": [
+        "event_scene",
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH20:ch20_boss",
+        "CH20:boss_gate_executor"
+      ],
+      "resolved_file": "public/generated/images/p4_wave11_gate_warden_canary_v01.png",
+      "browser_src": "../../public/generated/images/p4_wave11_gate_warden_canary_v01.png",
+      "sha256": "161b64d29c77108f9f7ef8ac0fb854ead69dce4551ea9740510143a71d29b9de",
+      "bytes": 2461786,
+      "width": 1122,
+      "height": 1402,
+      "format": "png",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "human_accepted",
+      "human_visual_quality_proven": true,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:d73fdcdc614f",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH17"
+      ],
+      "roles": [
+        "event_scene",
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH17:ch17_boss",
+        "CH17:boss_sluice_breaker"
+      ],
+      "resolved_file": "public/generated/images/p4_wave12_ch17_sluice_breaker_threat_v01.png",
+      "browser_src": "../../public/generated/images/p4_wave12_ch17_sluice_breaker_threat_v01.png",
+      "sha256": "75df816767291da597c31cc06233178feddd1d5a913a235af7ed772f544cfc7b",
+      "bytes": 3000659,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:c21fe18a6667",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH17"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing"
+      ],
+      "runtime_keys": [
+        "CH17:ch17_entry",
+        "CH17:ch17_approach",
+        "CH17:ch17_anchor",
+        "CH17:ch17_field",
+        "CH17:briefing_p4_ch17"
+      ],
+      "resolved_file": "public/generated/images/p4_wave12_ch17_sluice_corridor_bg_v01.png",
+      "browser_src": "../../public/generated/images/p4_wave12_ch17_sluice_corridor_bg_v01.png",
+      "sha256": "b7f69f73635219af1b5c6710841699ef9eb4dfe6e7a801234fb9fccb6528f813",
+      "bytes": 2570327,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 5,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:e4bf04fe7b5d",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH17"
+      ],
+      "roles": [
+        "event_scene",
+        "result"
+      ],
+      "runtime_keys": [
+        "CH17:ch17_result",
+        "CH17:result_p4_ch17"
+      ],
+      "resolved_file": "public/generated/images/p4_wave12_ch17_sluice_result_card_v01.png",
+      "browser_src": "../../public/generated/images/p4_wave12_ch17_sluice_result_card_v01.png",
+      "sha256": "82de4eeb01cd9596425df4c9eb686da35c00f68ba60a3a6e4c166988dcf111dc",
+      "bytes": 2632395,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:d813493680de",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH17"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH17:ch17_queue",
+        "CH17:ch17_broadcast",
+        "CH17:ch17_scavenge",
+        "CH17:ch17_prep"
+      ],
+      "resolved_file": "public/generated/images/p4_wave12_ch17_sluice_service_bg_v01.png",
+      "browser_src": "../../public/generated/images/p4_wave12_ch17_sluice_service_bg_v01.png",
+      "sha256": "1163965726339549e068cdfc1631f2a7b9d9b239c7e5fcbea285f4bcf9cee332",
+      "bytes": 2626005,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 4,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:fcf1e7eb934a",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH18"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH18:ch18_queue",
+        "CH18:ch18_broadcast",
+        "CH18:ch18_scavenge",
+        "CH18:ch18_prep",
+        "CH18:ch18_vote"
+      ],
+      "resolved_file": "public/generated/images/p4_wave12_ch18_hearing_mezzanine_bg_v01.png",
+      "browser_src": "../../public/generated/images/p4_wave12_ch18_hearing_mezzanine_bg_v01.png",
+      "sha256": "0feaeb81cd0d9e53c9e15f4555e0a85cb20796e98bc2d96f88508ea9388d286a",
+      "bytes": 1994006,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 5,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:a2644e421cf2",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH18"
+      ],
+      "roles": [
+        "event_scene",
+        "result"
+      ],
+      "runtime_keys": [
+        "CH18:ch18_result",
+        "CH18:result_p4_ch18"
+      ],
+      "resolved_file": "public/generated/images/p4_wave12_ch18_hearing_result_card_v01.png",
+      "browser_src": "../../public/generated/images/p4_wave12_ch18_hearing_result_card_v01.png",
+      "sha256": "dd07718c9ff4b0a1c201a79592d8828f494fcc69efa51619976783dba88350c5",
+      "bytes": 2633518,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:fdcd9898caea",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH18"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing"
+      ],
+      "runtime_keys": [
+        "CH18:ch18_entry",
+        "CH18:ch18_approach",
+        "CH18:ch18_anchor",
+        "CH18:ch18_field",
+        "CH18:briefing_p4_ch18"
+      ],
+      "resolved_file": "public/generated/images/p4_wave12_ch18_salt_station_bg_v01.png",
+      "browser_src": "../../public/generated/images/p4_wave12_ch18_salt_station_bg_v01.png",
+      "sha256": "21af64b875c8a64158425c336274d43d1c8931d37e31cc1202f58cb992a31b80",
+      "bytes": 2268118,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 5,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:85c444e866ba",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH19"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing"
+      ],
+      "runtime_keys": [
+        "CH19:ch19_entry",
+        "CH19:ch19_approach",
+        "CH19:ch19_anchor",
+        "CH19:ch19_field",
+        "CH19:briefing_p4_ch19"
+      ],
+      "resolved_file": "public/generated/images/p4_wave12_ch19_east_sea_outpost_bg_v01.png",
+      "browser_src": "../../public/generated/images/p4_wave12_ch19_east_sea_outpost_bg_v01.png",
+      "sha256": "893753cf245ff42d611723b24c7409599dc71db7051ea881aca4fccc801bbe0c",
+      "bytes": 2097047,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 5,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:fc72625dadfc",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH19"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH19:ch19_queue",
+        "CH19:ch19_broadcast",
+        "CH19:ch19_scavenge",
+        "CH19:ch19_prep",
+        "CH19:ch19_verdict_draft"
+      ],
+      "resolved_file": "public/generated/images/p4_wave12_ch19_verdict_archive_bg_v01.png",
+      "browser_src": "../../public/generated/images/p4_wave12_ch19_verdict_archive_bg_v01.png",
+      "sha256": "08999ee60e3c333103ef29a46d89990641d88006398449bdefc1ba1249d1277e",
+      "bytes": 2243855,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 5,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:30abbe56fe22",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH19"
+      ],
+      "roles": [
+        "event_scene",
+        "result"
+      ],
+      "runtime_keys": [
+        "CH19:ch19_result",
+        "CH19:result_p4_ch19"
+      ],
+      "resolved_file": "public/generated/images/p4_wave12_ch19_verdict_lock_result_card_v01.png",
+      "browser_src": "../../public/generated/images/p4_wave12_ch19_verdict_lock_result_card_v01.png",
+      "sha256": "65a254ec081ea0ac12bfc0d9336421428481542fcffefd87b20a0dc9b7c0137d",
+      "bytes": 2539547,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:6e52dcbe2d40",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH20"
+      ],
+      "roles": [
+        "event_scene",
+        "briefing"
+      ],
+      "runtime_keys": [
+        "CH20:ch20_entry",
+        "CH20:ch20_approach",
+        "CH20:ch20_anchor",
+        "CH20:ch20_field",
+        "CH20:briefing_p4_ch20"
+      ],
+      "resolved_file": "public/generated/images/p4_wave12_ch20_dokdo_gate_core_bg_v01.png",
+      "browser_src": "../../public/generated/images/p4_wave12_ch20_dokdo_gate_core_bg_v01.png",
+      "sha256": "f92093acdf31f0d84efc8e1193bad1343bebf0f61d231acd0583998ac8722b4a",
+      "bytes": 2578040,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 5,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:df8b21c3fbbd",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH20"
+      ],
+      "roles": [
+        "event_scene",
+        "result"
+      ],
+      "runtime_keys": [
+        "CH20:ch20_result",
+        "CH20:result_p4_ch20"
+      ],
+      "resolved_file": "public/generated/images/p4_wave12_ch20_five_verdict_result_card_v01.png",
+      "browser_src": "../../public/generated/images/p4_wave12_ch20_five_verdict_result_card_v01.png",
+      "sha256": "12fbb2beb965854c6e9dcd30ccbe86e28e996291f5ce8ceff598d104b3955052",
+      "bytes": 2607129,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:328d90180984",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH20"
+      ],
+      "roles": [
+        "event_scene"
+      ],
+      "runtime_keys": [
+        "CH20:ch20_queue",
+        "CH20:ch20_broadcast",
+        "CH20:ch20_scavenge",
+        "CH20:ch20_prep",
+        "CH20:ch20_verdict"
+      ],
+      "resolved_file": "public/generated/images/p4_wave12_ch20_verdict_chamber_bg_v01.png",
+      "browser_src": "../../public/generated/images/p4_wave12_ch20_verdict_chamber_bg_v01.png",
+      "sha256": "b9cba9b9ba57f3d8c04f801de7908539c7e84be955d339c43c7e7b4e284dc7c5",
+      "bytes": 2104240,
+      "width": 1672,
+      "height": 941,
+      "format": "png",
+      "reuse_count": 5,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:5bb9becfd745",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH19"
+      ],
+      "roles": [
+        "portrait_anchor"
+      ],
+      "runtime_keys": [
+        "CH19:portrait_kim_ara"
+      ],
+      "resolved_file": "public/generated/images/p4_wave12_kim_ara_ch19_portrait_v01.png",
+      "browser_src": "../../public/generated/images/p4_wave12_kim_ara_ch19_portrait_v01.png",
+      "sha256": "99654a9c33bfe804922b1e09c08ee75a77cf6e84844f6ea48d36073926d17e5a",
+      "bytes": 2177029,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:5d2364f7229c",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH18"
+      ],
+      "roles": [
+        "portrait_support"
+      ],
+      "runtime_keys": [
+        "CH18:portrait_nam_suryeon"
+      ],
+      "resolved_file": "public/generated/images/p4_wave12_nam_suryeon_ch18_portrait_v01.png",
+      "browser_src": "../../public/generated/images/p4_wave12_nam_suryeon_ch18_portrait_v01.png",
+      "sha256": "b3cb6b0d19dac25f5c75eb74c8c29bbab25cd979ce5d7598bc14dc37dcff6c29",
+      "bytes": 2322173,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:9f2f191ae238",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH20"
+      ],
+      "roles": [
+        "portrait_anchor"
+      ],
+      "runtime_keys": [
+        "CH20:portrait_yoon_haein"
+      ],
+      "resolved_file": "public/generated/images/p4_wave12_yoon_haein_ch20_portrait_v01.png",
+      "browser_src": "../../public/generated/images/p4_wave12_yoon_haein_ch20_portrait_v01.png",
+      "sha256": "ad34ade8087610d33d3aed0042aa253b8170bcb9e6831a5e84d219879ce9c84a",
+      "bytes": 2108370,
+      "width": 1254,
+      "height": 1254,
+      "format": "png",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:73e4e2cb7ce1",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH14"
+      ],
+      "roles": [
+        "portrait_anchor"
+      ],
+      "runtime_keys": [
+        "CH14:portrait_ahn_bogyeong"
+      ],
+      "resolved_file": "public/generated/images/portrait_npc_ahn_bogyeong_ch14_anchor.webp",
+      "browser_src": "../../public/generated/images/portrait_npc_ahn_bogyeong_ch14_anchor.webp",
+      "sha256": "c4797bbf5bf30886a53b45dd42fd9a09e0fc1b373aaf7251aec6d62192b2530a",
+      "bytes": 812568,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:86147ad30925",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH15"
+      ],
+      "roles": [
+        "portrait_anchor"
+      ],
+      "runtime_keys": [
+        "CH15:portrait_ahn_bogyeong"
+      ],
+      "resolved_file": "public/generated/images/portrait_npc_ahn_bogyeong_ch15_anchor.webp",
+      "browser_src": "../../public/generated/images/portrait_npc_ahn_bogyeong_ch15_anchor.webp",
+      "sha256": "9f434d5f323deeef13cc74db17c09bbb342abc1a00a60d31a82907fe2621b7ab",
+      "bytes": 756919,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:a65e2324bbd7",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH13"
+      ],
+      "roles": [
+        "portrait_anchor"
+      ],
+      "runtime_keys": [
+        "CH13:portrait_han_somyeong"
+      ],
+      "resolved_file": "public/generated/images/portrait_npc_han_somyeong_ch13_anchor.webp",
+      "browser_src": "../../public/generated/images/portrait_npc_han_somyeong_ch13_anchor.webp",
+      "sha256": "b2fddeab67fa6f7e1ab56ac364aed7de54363e0bb7b57938b4d1de95869bed90",
+      "bytes": 776228,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:af46062124b7",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH17"
+      ],
+      "roles": [
+        "portrait_support"
+      ],
+      "runtime_keys": [
+        "CH17:portrait_moon_rahee"
+      ],
+      "resolved_file": "public/generated/images/portrait_npc_mo_eunjae_ch17_support.webp",
+      "browser_src": "../../public/generated/images/portrait_npc_mo_eunjae_ch17_support.webp",
+      "sha256": "06e8aef2d92623b2f8dbc096320b121e2490c9827479d36f8b3ca42865ef37d2",
+      "bytes": 787374,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:808f57fd19c2",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH12"
+      ],
+      "roles": [
+        "portrait_anchor"
+      ],
+      "runtime_keys": [
+        "CH12:portrait_nam_suryeon"
+      ],
+      "resolved_file": "public/generated/images/portrait_npc_nam_suryeon_ch12_anchor.webp",
+      "browser_src": "../../public/generated/images/portrait_npc_nam_suryeon_ch12_anchor.webp",
+      "sha256": "2c2b6bd1f5513057ad74122224c005031bc728fe0d6a99fe31e553d683a4e639",
+      "bytes": 798106,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:dc2e3009d36b",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH15"
+      ],
+      "roles": [
+        "portrait_support"
+      ],
+      "runtime_keys": [
+        "CH15:portrait_nam_suryeon"
+      ],
+      "resolved_file": "public/generated/images/portrait_npc_nam_suryeon_ch15_support.webp",
+      "browser_src": "../../public/generated/images/portrait_npc_nam_suryeon_ch15_support.webp",
+      "sha256": "29e651974a326196c5351af67530761423acd5d9a3df6d4fa07ed8cf587b35c6",
+      "bytes": 754815,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:d9b10f43d6dc",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH13"
+      ],
+      "roles": [
+        "portrait_support"
+      ],
+      "runtime_keys": [
+        "CH13:portrait_oh_gyeongtae"
+      ],
+      "resolved_file": "public/generated/images/portrait_npc_oh_gyeongtae_ch13_support.webp",
+      "browser_src": "../../public/generated/images/portrait_npc_oh_gyeongtae_ch13_support.webp",
+      "sha256": "f0c80ce0431245ef55f0ce79844213e93fd6a2e50616ba5051d95dab4f8ca7d0",
+      "bytes": 831981,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:9894346bfa01",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH11"
+      ],
+      "roles": [
+        "portrait_anchor"
+      ],
+      "runtime_keys": [
+        "CH11:portrait_park_isaac"
+      ],
+      "resolved_file": "public/generated/images/portrait_npc_park_isaac_ch11_anchor.webp",
+      "browser_src": "../../public/generated/images/portrait_npc_park_isaac_ch11_anchor.webp",
+      "sha256": "75e9010e6d576593d486df0fec2bdae3e973313bbcf71c44701f0cd8b8192ff3",
+      "bytes": 784563,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:c4f9c678d585",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH12"
+      ],
+      "roles": [
+        "portrait_support"
+      ],
+      "runtime_keys": [
+        "CH12:portrait_kim_ara"
+      ],
+      "resolved_file": "public/generated/images/portrait_npc_park_isaac_ch12_support.webp",
+      "browser_src": "../../public/generated/images/portrait_npc_park_isaac_ch12_support.webp",
+      "sha256": "697b719434e171deb17c10491ec2d3f4c084f1d21924670602d27955637582ea",
+      "bytes": 847781,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:457a2ba4b1b6",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH14"
+      ],
+      "roles": [
+        "portrait_support"
+      ],
+      "runtime_keys": [
+        "CH14:portrait_park_isaac"
+      ],
+      "resolved_file": "public/generated/images/portrait_npc_park_isaac_ch14_support.webp",
+      "browser_src": "../../public/generated/images/portrait_npc_park_isaac_ch14_support.webp",
+      "sha256": "2b8f9cbcab5b459a344b644a02dcbed0f5e9a44b0a948b1d92b379d93ba514bc",
+      "bytes": 841280,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:c5cb1b33b9f1",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH11"
+      ],
+      "roles": [
+        "portrait_support"
+      ],
+      "runtime_keys": [
+        "CH11:portrait_ryu_seon"
+      ],
+      "resolved_file": "public/generated/images/portrait_npc_ryu_seon_ch11_support.webp",
+      "browser_src": "../../public/generated/images/portrait_npc_ryu_seon_ch11_support.webp",
+      "sha256": "8d1e4c4e028ba7b2fda65f5c1dd35230e2ce8e6b2bda1f04715d835ee4693179",
+      "bytes": 861664,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:1e30bc50929c",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH16"
+      ],
+      "roles": [
+        "portrait_anchor"
+      ],
+      "runtime_keys": [
+        "CH16:portrait_seo_jinseo"
+      ],
+      "resolved_file": "public/generated/images/portrait_npc_seo_jinseo_ch16_anchor.webp",
+      "browser_src": "../../public/generated/images/portrait_npc_seo_jinseo_ch16_anchor.webp",
+      "sha256": "4ad368244d8e69944bab5d264cd93cbb6db27be501442f265114175f950c1de5",
+      "bytes": 912333,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:f715c6bd160e",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH16"
+      ],
+      "roles": [
+        "portrait_support"
+      ],
+      "runtime_keys": [
+        "CH16:portrait_shin_dogyeom"
+      ],
+      "resolved_file": "public/generated/images/portrait_npc_shin_dogyeom_ch16_support.webp",
+      "browser_src": "../../public/generated/images/portrait_npc_shin_dogyeom_ch16_support.webp",
+      "sha256": "ea5ca4029b0eb8226f63d812bb41dad3d49115e5cf566e2ff3da362ba9f11a48",
+      "bytes": 857037,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:3bc529da7c27",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH17"
+      ],
+      "roles": [
+        "portrait_anchor"
+      ],
+      "runtime_keys": [
+        "CH17:portrait_mo_eunjae"
+      ],
+      "resolved_file": "public/generated/images/portrait_npc_shin_dogyeom_ch17_anchor.webp",
+      "browser_src": "../../public/generated/images/portrait_npc_shin_dogyeom_ch17_anchor.webp",
+      "sha256": "9a87e14db37713edcf196f0511cc46512d2bbf26a1a63dbf1b1c13ae5c26f011",
+      "bytes": 851869,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:04ce8a5e7724",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH01"
+      ],
+      "roles": [
+        "portrait_anchor"
+      ],
+      "runtime_keys": [
+        "CH01:portrait_yoon_haein"
+      ],
+      "resolved_file": "public/generated/images/portrait_npc_yoon_haein_ch01_anchor.webp",
+      "browser_src": "../../public/generated/images/portrait_npc_yoon_haein_ch01_anchor.webp",
+      "sha256": "c9a0aa6f3b636915f2331a39ed834ba4cfdeb4274e5e19b402eb52da899cad93",
+      "bytes": 817857,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:12f91c18267a",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH04"
+      ],
+      "roles": [
+        "portrait_support"
+      ],
+      "runtime_keys": [
+        "CH04:portrait_jung_noah"
+      ],
+      "resolved_file": "public/generated/images/portrait_npc_yoon_haein_ch04_support.webp",
+      "browser_src": "../../public/generated/images/portrait_npc_yoon_haein_ch04_support.webp",
+      "sha256": "2807a1f2bb4d0bb32a079220a2626956446937e379adc64183a2b7641473b912",
+      "bytes": 901326,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:77fa0c0e0a3d",
+      "parts": [
+        "P1"
+      ],
+      "chapters": [
+        "CH05"
+      ],
+      "roles": [
+        "portrait_support"
+      ],
+      "runtime_keys": [
+        "CH05:portrait_yoon_haein"
+      ],
+      "resolved_file": "public/generated/images/portrait_npc_yoon_haein_ch05_support.webp",
+      "browser_src": "../../public/generated/images/portrait_npc_yoon_haein_ch05_support.webp",
+      "sha256": "ceca9bd81572d9c48b527c6f811c2128c7fe52a89980719c29228a3c5704aa9a",
+      "bytes": 900565,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:e81dab1a994e",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH18"
+      ],
+      "roles": [
+        "portrait_anchor"
+      ],
+      "runtime_keys": [
+        "CH18:portrait_yoon_haein"
+      ],
+      "resolved_file": "public/generated/images/portrait_npc_yoon_haein_ch18_anchor.webp",
+      "browser_src": "../../public/generated/images/portrait_npc_yoon_haein_ch18_anchor.webp",
+      "sha256": "ddbf11309b1d4bfd34d4d1bc1429d749514309482ea4aa9bbd3f8bb944be296b",
+      "bytes": 875244,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:8876d7fe8f1c",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH19"
+      ],
+      "roles": [
+        "event_scene",
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH19:ch19_boss",
+        "CH19:boss_outpost_lock"
+      ],
+      "resolved_file": "public/generated/images/threat_outer_wave_lord.svg",
+      "browser_src": "../../public/generated/images/threat_outer_wave_lord.svg",
+      "sha256": "063d4bb9f87d113feb81b3cc943753dfecaf4eb19da4763f0bc9791748c2191d",
+      "bytes": 6108,
+      "width": 1200,
+      "height": 1500,
+      "format": "svg",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 48,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:85ce5fb650ec",
+      "parts": [
+        "P3"
+      ],
+      "chapters": [
+        "CH11"
+      ],
+      "roles": [
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH11:boss_relay_sentinel"
+      ],
+      "resolved_file": "public/generated/images/threat_rail_guide.webp",
+      "browser_src": "../../public/generated/images/threat_rail_guide.webp",
+      "sha256": "7565104cb3478dedf68cf65dace745b55d7bb511a86834410ad6f1a691f4e815",
+      "bytes": 873826,
+      "width": 1024,
+      "height": 1024,
+      "format": "jpg",
+      "reuse_count": 1,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 0,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    },
+    {
+      "review_id": "visual:2ac07cc881a2",
+      "parts": [
+        "P4"
+      ],
+      "chapters": [
+        "CH18"
+      ],
+      "roles": [
+        "event_scene",
+        "boss"
+      ],
+      "runtime_keys": [
+        "CH18:ch18_boss",
+        "CH18:boss_station_custodian"
+      ],
+      "resolved_file": "public/generated/images/threat_salt_ration_wretch.svg",
+      "browser_src": "../../public/generated/images/threat_salt_ration_wretch.svg",
+      "sha256": "ff76d053b403ec911f8700957f4332605d2fd5b927e6aa8f9093a01f72a001eb",
+      "bytes": 6085,
+      "width": 1200,
+      "height": 1500,
+      "format": "svg",
+      "reuse_count": 2,
+      "runtime_fallback_count": 0,
+      "runtime_fallback_keys": [],
+      "embedded_text_nodes": 0,
+      "svg_shape_nodes": 55,
+      "embedded_text_preview": [],
+      "risk_flags": [],
+      "risk_score": 0,
+      "review_state": "manual_review_required",
+      "human_visual_quality_proven": false,
+      "replacement_required": false,
+      "release_go_allowed": false
+    }
+  ]
+}

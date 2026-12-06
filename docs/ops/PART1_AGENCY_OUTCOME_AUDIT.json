@@ -1,0 +1,490 @@
+{
+  "schema": "donggrol.part1.agency_outcome_audit.v1",
+  "generated_at": "2026-11-02T12:30:58.426Z",
+  "pass": true,
+  "public_go_allowed": false,
+  "thresholds": {
+    "minSplitChoices": 50,
+    "minSplitSourceEvents": 25,
+    "minPerChapterSplitChoices": 3
+  },
+  "totals": {
+    "outcomeEvents": 213,
+    "splitChoices": 213,
+    "splitSourceEvents": 96,
+    "thinOutcomes": 0,
+    "missingContinuations": 0,
+    "sameNextGroups": 3,
+    "resolvedSameNextGroups": 3,
+    "unresolvedSameNextGroups": 0
+  },
+  "checks": [
+    {
+      "id": "AGENCY-OUTCOME-001",
+      "requirement": "CH01~CH05에는 선택지를 짧은 결과 이벤트로 분리한 split choice가 충분해야 한다.",
+      "status": "pass",
+      "evidence": "splitChoices=213, splitSourceEvents=96, minimum=50/25"
+    },
+    {
+      "id": "AGENCY-OUTCOME-002",
+      "requirement": "각 챕터는 최소 split choice 수를 가져야 한다.",
+      "status": "pass",
+      "evidence": "CH01:63, CH02:48, CH03:41, CH04:27, CH05:34"
+    },
+    {
+      "id": "AGENCY-OUTCOME-003",
+      "requirement": "split choice가 가리키는 결과 이벤트는 runtime pack에 존재해야 한다.",
+      "status": "pass",
+      "evidence": "missingOutcomes=0"
+    },
+    {
+      "id": "AGENCY-OUTCOME-004",
+      "requirement": "결과 이벤트는 다시 본 루트로 이어지는 continuation을 가져야 한다.",
+      "status": "pass",
+      "evidence": "missingContinuations=0"
+    },
+    {
+      "id": "AGENCY-OUTCOME-005",
+      "requirement": "AGENCY_OUTCOME 결과 이벤트는 플레이어가 읽을 수 있는 충분한 결과 텍스트를 가져야 한다.",
+      "status": "pass",
+      "evidence": "thinOutcomes=0"
+    },
+    {
+      "id": "AGENCY-OUTCOME-006",
+      "requirement": "같은 next_event_id로 합류하는 선택지는 모두 서로 다른 정직한 consequence_text로 즉시 결과를 되읽어야 한다.",
+      "status": "pass",
+      "evidence": "sameNextGroups=3, resolved=3, unresolved=0"
+    }
+  ],
+  "findings": [],
+  "chapters": [
+    {
+      "chapterId": "CH01",
+      "events": 109,
+      "choices": 150,
+      "outcomeEvents": 63,
+      "splitChoices": 63,
+      "splitSourceEvents": 28,
+      "missingOutcomes": [],
+      "thinOutcomes": [],
+      "missingContinuations": [],
+      "sameNextGroups": [],
+      "resolvedSameNextGroups": 0,
+      "unresolvedSameNextGroups": [],
+      "sampleSplitChoices": [
+        {
+          "source_event_id": "EV_CH01_APPROACH",
+          "choice_id": "ch01_approach_careful",
+          "outcome_event_id": "EV_CH01_AGENCY_OUTCOME_CH01_APPROACH_CAREFUL",
+          "gain_label": "소음 -1·물자 수색",
+          "cost_label": "진입 시간 증가",
+          "risk_label": "구조 신호 지연"
+        },
+        {
+          "source_event_id": "EV_CH01_APPROACH",
+          "choice_id": "ch01_approach_force",
+          "outcome_event_id": "EV_CH01_AGENCY_OUTCOME_CH01_APPROACH_FORCE",
+          "gain_label": "즉시 돌파",
+          "cost_label": "9mm 탄 -4",
+          "risk_label": "소음 +4"
+        },
+        {
+          "source_event_id": "EV_CH01_LOBBY_SEARCH",
+          "choice_id": "ch01_lobby_archive",
+          "outcome_event_id": "EV_CH01_AGENCY_OUTCOME_CH01_LOBBY_ARCHIVE",
+          "gain_label": "",
+          "cost_label": "오염 2",
+          "risk_label": "편집실 구조 경로가 닫힌다"
+        },
+        {
+          "source_event_id": "EV_CH01_LOBBY_SEARCH",
+          "choice_id": "ch01_lobby_corridor",
+          "outcome_event_id": "EV_CH01_AGENCY_OUTCOME_CH01_LOBBY_CORRIDOR",
+          "gain_label": "복도 진입",
+          "risk_label": "방송 원본 미회수"
+        },
+        {
+          "source_event_id": "EV_CH01_ARCHIVE_DECISION",
+          "choice_id": "ch01_archive_open",
+          "outcome_event_id": "EV_CH01_AGENCY_OUTCOME_CH01_ARCHIVE_OPEN",
+          "gain_label": "방송 로그 1건",
+          "cost_label": "오염 +8",
+          "risk_label": "긴장 +1"
+        },
+        {
+          "source_event_id": "EV_CH01_ARCHIVE_DECISION",
+          "choice_id": "ch01_archive_skip",
+          "outcome_event_id": "EV_CH01_AGENCY_OUTCOME_CH01_ARCHIVE_SKIP",
+          "gain_label": "소음 -1",
+          "cost_label": "방송 로그 포기",
+          "risk_label": "진실 루트 침묵"
+        },
+        {
+          "source_event_id": "EV_CH01_WRITER_RESCUE",
+          "choice_id": "ch01_writer_rescue",
+          "outcome_event_id": "EV_CH01_AGENCY_OUTCOME_CH01_WRITER_RESCUE",
+          "gain_label": "생존자 1명·신뢰 +1",
+          "cost_label": "적재 무게 +2",
+          "risk_label": "이동 지연"
+        },
+        {
+          "source_event_id": "EV_CH01_WRITER_RESCUE",
+          "choice_id": "ch01_writer_leave",
+          "outcome_event_id": "EV_CH01_AGENCY_OUTCOME_CH01_WRITER_LEAVE",
+          "gain_label": "퇴로 속도 유지",
+          "cost_label": "기록국 평판 -1",
+          "risk_label": "긴장 +1"
+        }
+      ]
+    },
+    {
+      "chapterId": "CH02",
+      "events": 94,
+      "choices": 127,
+      "outcomeEvents": 48,
+      "splitChoices": 48,
+      "splitSourceEvents": 23,
+      "missingOutcomes": [],
+      "thinOutcomes": [],
+      "missingContinuations": [],
+      "sameNextGroups": [],
+      "resolvedSameNextGroups": 0,
+      "unresolvedSameNextGroups": [],
+      "sampleSplitChoices": [
+        {
+          "source_event_id": "EV_CH02_MARKET_SWEEP",
+          "choice_id": "ch02_market_storage",
+          "outcome_event_id": "EV_CH02_AGENCY_OUTCOME_CH02_MARKET_STORAGE",
+          "gain_label": "보급 수색 1회",
+          "cost_label": "오염 +4",
+          "risk_label": "천막 구조 지연"
+        },
+        {
+          "source_event_id": "EV_CH02_MARKET_SWEEP",
+          "choice_id": "ch02_market_tents",
+          "outcome_event_id": "EV_CH02_AGENCY_OUTCOME_CH02_MARKET_TENTS",
+          "gain_label": "지하시장 평판 +1",
+          "risk_label": "보급 손실 가능"
+        },
+        {
+          "source_event_id": "EV_CH02_COLD_STORAGE",
+          "choice_id": "ch02_cold_on",
+          "outcome_event_id": "EV_CH02_AGENCY_OUTCOME_CH02_COLD_ON",
+          "gain_label": "강변 중계배터리 1개와 보급 수색 1회",
+          "cost_label": "소음 6",
+          "risk_label": "냉각로 굉음이 다음 교전에 남는다"
+        },
+        {
+          "source_event_id": "EV_CH02_COLD_STORAGE",
+          "choice_id": "ch02_cold_off",
+          "outcome_event_id": "EV_CH02_AGENCY_OUTCOME_CH02_COLD_OFF",
+          "gain_label": "강변 중계배터리 1개와 소음 1 감소",
+          "cost_label": "",
+          "risk_label": ""
+        },
+        {
+          "source_event_id": "EV_CH02_BLACKMARKET",
+          "choice_id": "ch02_market_trade",
+          "outcome_event_id": "EV_CH02_AGENCY_OUTCOME_CH02_MARKET_TRADE",
+          "gain_label": "검역패스 1장",
+          "risk_label": "통행 기록 노출"
+        },
+        {
+          "source_event_id": "EV_CH02_BLACKMARKET",
+          "choice_id": "ch02_market_rob",
+          "outcome_event_id": "EV_CH02_AGENCY_OUTCOME_CH02_MARKET_ROB",
+          "gain_label": "시장 물자 1회",
+          "cost_label": "신뢰·평판 -2",
+          "risk_label": "소음 +5·긴장 +1"
+        },
+        {
+          "source_event_id": "EV_CH02_PIER_BARGAIN",
+          "choice_id": "ch02_pier_boat",
+          "outcome_event_id": "EV_CH02_AGENCY_OUTCOME_CH02_PIER_BOAT",
+          "gain_label": "수로 지도 1장·신뢰 +1",
+          "cost_label": "보트 연료 -1",
+          "risk_label": "선착장 빚"
+        },
+        {
+          "source_event_id": "EV_CH02_PIER_BARGAIN",
+          "choice_id": "ch02_pier_land",
+          "outcome_event_id": "EV_CH02_AGENCY_OUTCOME_CH02_PIER_LAND",
+          "gain_label": "수로 지도 1장",
+          "cost_label": "오염 +5",
+          "risk_label": "육로 매복"
+        }
+      ]
+    },
+    {
+      "chapterId": "CH03",
+      "events": 85,
+      "choices": 125,
+      "outcomeEvents": 41,
+      "splitChoices": 41,
+      "splitSourceEvents": 18,
+      "missingOutcomes": [],
+      "thinOutcomes": [],
+      "missingContinuations": [],
+      "sameNextGroups": [
+        {
+          "source_event_id": "EV_CH03_SKYBRIDGE",
+          "next_event_id": "EV_CH03_GLASS_PREP",
+          "choice_ids": [
+            "ch03_bridge_signal",
+            "ch03_bridge_silent"
+          ],
+          "consequence_texts": [
+            "신호탄을 올려 신호탄 1개와 진실 점수 1, 기록국 평판 1을 얻는 대신 소음 8과 긴장 2를 남겼다.",
+            "불빛을 끄고 건너 소음 1을 낮추고 잠실 상층 평판 1을 얻는 대신 진실 점수 1을 잃었다."
+          ],
+          "resolved": true
+        },
+        {
+          "source_event_id": "EV_CH03_STAIR_AMBUSH",
+          "next_event_id": "EV_CH03_SHOWROOM_SWEEP",
+          "choice_ids": [
+            "ch03_stair_continue",
+            "ch03_stair_pipe"
+          ],
+          "consequence_texts": [
+            "난간 안쪽을 장악해 상층 평판 1을 얻고 소음 1을 남기며 쇼룸 길을 열었다.",
+            "계단을 봉쇄하고 배관로로 돌아 지하시장 평판 1을 얻고 오염 2와 누적 부담 1을 남겼다."
+          ],
+          "resolved": true
+        },
+        {
+          "source_event_id": "EV_CH03_SERVICE_SPIRAL",
+          "next_event_id": "EV_CH03_SERVICE_AMBUSH",
+          "choice_ids": [
+            "ch03_service_clear",
+            "ch03_service_request"
+          ],
+          "consequence_texts": [
+            "방치 차량을 밀어 보급을 찾고 지하시장 평판 1을 얻는 대신 오염 1을 감수했다.",
+            "상층 배급선에 정식 요청해 상층 평판 2를 얻고 누적 부담 2를 남겼다."
+          ],
+          "resolved": true
+        }
+      ],
+      "resolvedSameNextGroups": 3,
+      "unresolvedSameNextGroups": [],
+      "sampleSplitChoices": [
+        {
+          "source_event_id": "EV_CH03_BASEMENT_MEET",
+          "choice_id": "ch03_basement_support",
+          "outcome_event_id": "EV_CH03_BASEMENT_MEET_OUTCOME_CH03_BASEMENT_SUPPORT",
+          "gain_label": "안보경 신뢰 +2·지하 평판 +2",
+          "risk_label": "공개 지지의 책임"
+        },
+        {
+          "source_event_id": "EV_CH03_BASEMENT_MEET",
+          "choice_id": "ch03_basement_neutral",
+          "outcome_event_id": "EV_CH03_BASEMENT_MEET_OUTCOME_CH03_BASEMENT_NEUTRAL",
+          "gain_label": "양쪽 협상 여지",
+          "risk_label": "우유부단 평가"
+        },
+        {
+          "source_event_id": "EV_CH03_VERTICAL_ROUTE",
+          "choice_id": "ch03_vertical_stairs",
+          "outcome_event_id": "EV_CH03_VERTICAL_ROUTE_OUTCOME_CH03_VERTICAL_STAIRS",
+          "gain_label": "안정적인 수직 이동",
+          "cost_label": "소음 +2",
+          "risk_label": "계단 매복"
+        },
+        {
+          "source_event_id": "EV_CH03_VERTICAL_ROUTE",
+          "choice_id": "ch03_vertical_elevator",
+          "outcome_event_id": "EV_CH03_VERTICAL_ROUTE_OUTCOME_CH03_VERTICAL_ELEVATOR",
+          "gain_label": "빠른 상층 진입",
+          "cost_label": "소음 +6",
+          "risk_label": "강제 가동 흔적"
+        },
+        {
+          "source_event_id": "EV_CH03_VERTICAL_ROUTE",
+          "choice_id": "ch03_vertical_outer",
+          "outcome_event_id": "EV_CH03_VERTICAL_ROUTE_OUTCOME_CH03_VERTICAL_OUTER",
+          "gain_label": "소음 -1",
+          "cost_label": "갈고리 필요",
+          "risk_label": "추락 위험"
+        },
+        {
+          "source_event_id": "EV_CH03_SHOWROOM_SWEEP",
+          "choice_id": "ch03_showroom_loot",
+          "outcome_event_id": "EV_CH03_SHOWROOM_SWEEP_OUTCOME_CH03_SHOWROOM_LOOT",
+          "gain_label": "보급 수색 1회",
+          "cost_label": "소음 4",
+          "risk_label": "진열장 소리가 다음 교전에 남는다"
+        },
+        {
+          "source_event_id": "EV_CH03_SHOWROOM_SWEEP",
+          "choice_id": "ch03_showroom_rush",
+          "outcome_event_id": "EV_CH03_SHOWROOM_SWEEP_OUTCOME_CH03_SHOWROOM_RUSH",
+          "gain_label": "휴대 충전기 1개",
+          "cost_label": "",
+          "risk_label": ""
+        },
+        {
+          "source_event_id": "EV_CH03_POWER_ROUTING",
+          "choice_id": "ch03_power_elevator",
+          "outcome_event_id": "EV_CH03_POWER_ROUTING_OUTCOME_CH03_POWER_ELEVATOR",
+          "gain_label": "승강기 이동선",
+          "cost_label": "소음 +7",
+          "risk_label": "양쪽 생활 전력 중단"
+        }
+      ]
+    },
+    {
+      "chapterId": "CH04",
+      "events": 84,
+      "choices": 115,
+      "outcomeEvents": 27,
+      "splitChoices": 27,
+      "splitSourceEvents": 12,
+      "missingOutcomes": [],
+      "thinOutcomes": [],
+      "missingContinuations": [],
+      "sameNextGroups": [],
+      "resolvedSameNextGroups": 0,
+      "unresolvedSameNextGroups": [],
+      "sampleSplitChoices": [
+        {
+          "source_event_id": "EV_CH04_COLD_ALLOC",
+          "choice_id": "ch04_cold_record",
+          "outcome_event_id": "EV_CH04_COLD_ALLOC_OUTCOME_CH04_COLD_RECORD",
+          "gain_label": "보급 1회·기록국 평판 +4",
+          "risk_label": "문정 생존자 반발"
+        },
+        {
+          "source_event_id": "EV_CH04_COLD_ALLOC",
+          "choice_id": "ch04_cold_locals",
+          "outcome_event_id": "EV_CH04_COLD_ALLOC_OUTCOME_CH04_COLD_LOCALS",
+          "gain_label": "문정 평판 +4·한소명 신뢰 +1",
+          "risk_label": "다음 배급 증명 약화"
+        },
+        {
+          "source_event_id": "EV_CH04_LOBBY_MEET",
+          "choice_id": "ch04_lobby_help",
+          "outcome_event_id": "EV_CH04_LOBBY_MEET_OUTCOME_CH04_LOBBY_HELP",
+          "gain_label": "한소명 신뢰 2와 문정 물류 평판 2",
+          "cost_label": "",
+          "risk_label": ""
+        },
+        {
+          "source_event_id": "EV_CH04_LOBBY_MEET",
+          "choice_id": "ch04_lobby_solo",
+          "outcome_event_id": "EV_CH04_LOBBY_MEET_OUTCOME_CH04_LOBBY_SOLO",
+          "gain_label": "소음 1 감소",
+          "cost_label": "",
+          "risk_label": ""
+        },
+        {
+          "source_event_id": "EV_CH04_ROUTE_SELECTION",
+          "choice_id": "ch04_route_rail",
+          "outcome_event_id": "EV_CH04_ROUTE_SELECTION_OUTCOME_CH04_ROUTE_RAIL",
+          "gain_label": "예측 가능한 철로",
+          "risk_label": "철로 매복"
+        },
+        {
+          "source_event_id": "EV_CH04_ROUTE_SELECTION",
+          "choice_id": "ch04_route_delivery",
+          "outcome_event_id": "EV_CH04_ROUTE_SELECTION_OUTCOME_CH04_ROUTE_DELIVERY",
+          "gain_label": "빠른 배송 터널",
+          "cost_label": "오염 +4",
+          "risk_label": "침수 구간"
+        },
+        {
+          "source_event_id": "EV_CH04_SECURITY_BADGES",
+          "choice_id": "ch04_badge_original",
+          "outcome_event_id": "EV_CH04_SECURITY_BADGES_OUTCOME_CH04_BADGE_ORIGINAL",
+          "gain_label": "배지 2개·보급 1회",
+          "risk_label": "공식 기록 노출"
+        },
+        {
+          "source_event_id": "EV_CH04_SECURITY_BADGES",
+          "choice_id": "ch04_badge_forge",
+          "outcome_event_id": "EV_CH04_SECURITY_BADGES_OUTCOME_CH04_BADGE_FORGE",
+          "gain_label": "위조 배지 2개",
+          "cost_label": "소음 +3·긴장 +1",
+          "risk_label": "암시장 점수 -2"
+        }
+      ]
+    },
+    {
+      "chapterId": "CH05",
+      "events": 91,
+      "choices": 126,
+      "outcomeEvents": 34,
+      "splitChoices": 34,
+      "splitSourceEvents": 15,
+      "missingOutcomes": [],
+      "thinOutcomes": [],
+      "missingContinuations": [],
+      "sameNextGroups": [],
+      "resolvedSameNextGroups": 0,
+      "unresolvedSameNextGroups": [],
+      "sampleSplitChoices": [
+        {
+          "source_event_id": "EV_CH05_LOBBY_MAPPING",
+          "choice_id": "ch05_lobby_map",
+          "outcome_event_id": "EV_CH05_LOBBY_MAPPING_OUTCOME_CH05_LOBBY_MAP",
+          "gain_label": "안전 지도·소음 -1",
+          "cost_label": "서버 로그 포기",
+          "risk_label": "삭제된 기록"
+        },
+        {
+          "source_event_id": "EV_CH05_LOBBY_MAPPING",
+          "choice_id": "ch05_lobby_logs",
+          "outcome_event_id": "EV_CH05_LOBBY_MAPPING_OUTCOME_CH05_LOBBY_LOGS",
+          "gain_label": "서버 물자 1회",
+          "cost_label": "소음 +4",
+          "risk_label": "경비 추적"
+        },
+        {
+          "source_event_id": "EV_CH05_SKYWALK",
+          "choice_id": "ch05_skywalk_fast",
+          "outcome_event_id": "EV_CH05_SKYWALK_OUTCOME_CH05_SKYWALK_FAST",
+          "gain_label": "",
+          "cost_label": "소음 5",
+          "risk_label": "하늘다리 소음이 교전에 남는다"
+        },
+        {
+          "source_event_id": "EV_CH05_SKYWALK",
+          "choice_id": "ch05_skywalk_down",
+          "outcome_event_id": "EV_CH05_SKYWALK_OUTCOME_CH05_SKYWALK_DOWN",
+          "gain_label": "",
+          "risk_label": ""
+        },
+        {
+          "source_event_id": "EV_CH05_COOLING_ROUTE",
+          "choice_id": "ch05_cooling_stable",
+          "outcome_event_id": "EV_CH05_COOLING_ROUTE_OUTCOME_CH05_COOLING_STABLE",
+          "gain_label": "냉각 젤 1개",
+          "risk_label": "김아라 도착 지연"
+        },
+        {
+          "source_event_id": "EV_CH05_COOLING_ROUTE",
+          "choice_id": "ch05_cooling_bypass",
+          "outcome_event_id": "EV_CH05_COOLING_ROUTE_OUTCOME_CH05_COOLING_BYPASS",
+          "gain_label": "빠른 우회",
+          "cost_label": "소음 +3",
+          "risk_label": "코어 경보"
+        },
+        {
+          "source_event_id": "EV_CH05_KIM_ARA",
+          "choice_id": "ch05_ara_first",
+          "outcome_event_id": "EV_CH05_KIM_ARA_OUTCOME_CH05_ARA_FIRST",
+          "gain_label": "김아라 신뢰 +2·접근 키 1개",
+          "risk_label": "격리문 개방"
+        },
+        {
+          "source_event_id": "EV_CH05_KIM_ARA",
+          "choice_id": "ch05_ara_wait",
+          "outcome_event_id": "EV_CH05_KIM_ARA_OUTCOME_CH05_ARA_WAIT",
+          "gain_label": "데이터 접근 시간",
+          "cost_label": "김아라 신뢰 -1·긴장 +2",
+          "risk_label": "생존 불확실"
+        }
+      ]
+    }
+  ]
+}

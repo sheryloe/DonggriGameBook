@@ -1,0 +1,11 @@
+﻿{
+    "run_id":  "part1-gemini-pro-full-evaluation-20260529",
+    "model_requested":  "gemini-3.1-pro-preview",
+    "model_used":  "gemini-3.1-pro-preview",
+    "started_at":  "2026-05-29T07:39:01.9392333Z",
+    "ended_at":  "2026-05-29T07:40:17.7188147Z",
+    "exit_code":  0,
+    "output_artifact":  "docs/ops/PART1_GEMINI_PRO_FULL_EVALUATION.md",
+    "stderr_artifact":  "docs/ops/PART1_GEMINI_PRO_FULL_EVALUATION.err.txt",
+    "cli_version":  "0.44.1"
+}

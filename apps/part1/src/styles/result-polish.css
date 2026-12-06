@@ -1,0 +1,338 @@
+/* Result (chapter settlement) and failure screen polish — 2026-10-03, gamer review rows 10/17/20/29/35/56/66/68/93.
+   Owned by the result/failure lane; overrides index.css with more specific selectors only. */
+
+/* ---------- chapter result ---------- */
+
+/* Row 66: six tiles in a 3×2 grid at every width (desktop wrapped them 4 + 2 with two orphans). */
+@media (min-width: 1100px) {
+  .result-screen:not(.result-screen--ending) .result-layout .result-stats { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+.result-screen .result-layout .result-stats > div { min-width: 0; }
+.result-screen .result-stat-delta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Row 29: one line under the tiles that says where the run ends. */
+.result-screen .result-stats-limit {
+  margin: -8px 0 0;
+  padding: 8px 12px;
+  border-left: 2px solid var(--line-strong);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.result-screen .result-stats-limit[data-risk="high"] {
+  border-left-color: var(--line-danger);
+  background: rgba(227, 75, 75, 0.08);
+  color: #ffc7c0;
+}
+
+/* Rows 35/56: the requests this chapter lost, inside the verdict panel. */
+.result-screen .result-verdict-losses {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+.result-screen .result-verdict-losses .panel-label { margin: 0 0 6px; }
+.result-screen .result-verdict-losses ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.result-screen .result-verdict-losses li { display: grid; gap: 2px; font-size: 0.86rem; line-height: 1.5; word-break: keep-all; }
+.result-screen .result-verdict-losses li b { color: #ffb0a8; font-weight: 800; }
+.result-screen .result-verdict-losses li[data-loss="missed"] b { color: #d6a66f; }
+.result-screen .result-verdict-losses li span { color: var(--text-muted); }
+
+/* CTA: a lone button spans the row and never wraps its label (desktop squeezed it into a 150px column on two lines). */
+.result-screen:not(.result-screen--ending) .result-layout .result-cta-row:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.result-screen:not(.result-screen--ending) .result-layout .result-cta-row .primary-action { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 641px) {
+  .result-screen:not(.result-screen--ending) .result-layout .result-cta-row:has(> :only-child) > * { justify-self: center; width: min(100%, 440px); }
+}
+
+/* Row 56: what the chapter brought in / used up. */
+.result-screen .result-loot-delta { display: grid; gap: 6px; margin-top: 8px; }
+.result-screen .result-loot-delta p { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 8px; margin: 0; font-size: 0.88rem; line-height: 1.5; word-break: keep-all; }
+.result-screen .result-loot-delta b { color: var(--accent-color); font-weight: 800; }
+.result-screen .result-loot-delta span { color: var(--text-main); }
+
+/* Rows 17: the lean of an unseen ending sits under its name. */
+.ending-compass-list .ending-compass-lean { color: var(--accent-color); font-weight: 700; }
+.ending-compass-list .ending-compass-lean::after { content: " · "; color: var(--muted-color, var(--text-muted)); font-weight: 400; }
+/* Forecast rows on a phone: title + dots on one line, lean and count on the next (was three lines a row). */
+@media (max-width: 720px) {
+  .result-screen .ending-compass[data-compass-mode="forecast"] .ending-compass-list { gap: 4px; }
+  .result-screen .ending-compass[data-compass-mode="forecast"] .ending-compass-list li { row-gap: 2px; padding-top: 6px; padding-bottom: 6px; }
+}
+
+/* Rows 20/68: request log and relationship ledger fold behind a one-line summary. */
+.result-record-fold {
+  margin-top: 0;
+  border: 1px solid var(--line-soft);
+  background: rgba(0, 0, 0, 0.36);
+}
+.result-record-fold > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "title mark" "meta mark";
+  align-items: center;
+  gap: 2px 12px;
+  min-height: 52px;
+  padding: 10px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+.result-record-fold > summary::-webkit-details-marker { display: none; }
+.result-record-fold > summary::after {
+  grid-area: mark;
+  content: "펼치기";
+  color: var(--accent-color);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.result-record-fold[open] > summary::after { content: "접기"; }
+.result-record-fold > summary:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.result-record-fold__title { grid-area: title; color: var(--text-main); font-weight: 800; font-size: 0.95rem; }
+.result-record-fold__meta { grid-area: meta; color: var(--text-muted); font-size: 0.8rem; line-height: 1.45; word-break: keep-all; }
+/* The receipt disclosure matches the folds above it instead of a taller framed box. */
+.result-screen:not(.result-screen--ending) [data-testid="part1-decision-receipt"] { margin-top: 0 !important; padding: 4px 14px !important; }
+.result-screen:not(.result-screen--ending) [data-testid="part1-decision-receipt"] .result-audit-detail > summary { display: flex; align-items: center; font-size: 0.95rem; }
+.result-record-fold > .quest-journal,
+.result-record-fold > .relationship-ledger { margin: 0 !important; border: 0 !important; border-top: 1px solid var(--line-soft) !important; }
+
+/* 2026-10-11 (rows 20/66): the chapter peak under the 부상/감염 tiles. */
+/* r128 review bug 2: at 375px the 3-column tiles clipped the value; wrap instead of ellipsis. */
+.result-screen .result-stat-peak { display: block; margin-top: 2px; color: var(--text-muted); font-family: var(--mono-family); font-size: 0.75rem; line-height: 1.3; white-space: normal; word-break: keep-all; }
+
+/* 2026-10-11 (rows 20/66): 회수 기록 folds behind a count until asked for. */
+.result-screen .result-evidence-fold { margin-top: 16px; border: 1px solid var(--line-soft); background: rgba(0, 0, 0, 0.36); }
+.result-screen .result-evidence-fold__toggle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  /* r128 review bug 1 (2026-10-11): the title/meta spans carry grid-area names; without areas they overlapped. */
+  grid-template-areas: "title meta";
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.result-screen .result-evidence-fold__toggle .result-record-fold__meta { grid-area: meta; color: var(--accent-color); font-weight: 700; font-size: 0.78rem; white-space: nowrap; }
+.result-screen .result-evidence-fold__toggle .result-record-fold__title { grid-area: title; }
+.result-screen .result-evidence-fold__toggle:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.result-screen .result-evidence-fold [data-testid="part1-evidence-archive-result"] { margin-top: 0 !important; border: 0 !important; border-top: 1px solid var(--line-soft) !important; }
+
+/* 2026-10-11 (row 75): the coda track named under the ending title, with 「다시 듣기」. */
+.result-screen .result-ending-coda-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 12px; margin: 10px 0 0; color: rgba(255, 210, 157, 0.82); font-family: var(--mono-family); font-size: 0.82rem; letter-spacing: 0.02em; word-break: keep-all; }
+.result-screen .result-ending-coda-replay { min-height: 44px; padding: 6px 14px; background: rgba(255, 176, 110, 0.1); border: 1px solid var(--line-soft); color: var(--gold-color); font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+.result-screen .result-ending-coda-replay:hover, .result-screen .result-ending-coda-replay:focus-visible { background: rgba(255, 176, 110, 0.2); outline: 2px solid var(--gold-color); outline-offset: 2px; }
+
+/* ---------- failure ---------- */
+
+/* Row 93: at 1280 the two-line title ran 7.5rem at line-height 0.88 and its lines overlapped (「끊긴」 into 「움직임이」). */
+.failure-screen .failure-card h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: 1.04; letter-spacing: -0.04em; }
+.failure-screen .failure-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; margin: 20px 0 14px; }
+.failure-screen .failure-readouts > div { padding: 12px 14px; }
+/* r216 (gap #17): the non-fatal readout used to be faded with opacity .55, which took the label to about 2.1:1. Emphasis now comes from the fatal one's red ground and ring; every label and value keeps its full colour. */
+.failure-screen .failure-readouts > div[data-fatal="false"] { background: rgba(255, 255, 255, 0.04); }
+.failure-screen .failure-readouts > div[data-fatal="false"] strong { color: #dfe5e2; font-weight: 600; }
+.failure-screen .failure-readouts > div > span { color: #d5dbd8; }
+.failure-screen .failure-readouts > div[data-fatal="true"] { background: rgba(227, 75, 75, 0.18); box-shadow: inset 0 0 0 1px rgba(255, 143, 134, 0.55); }
+.failure-screen .failure-readouts strong { margin-top: 4px; font-size: clamp(1.6rem, 6vw, 2rem); line-height: 1.1; }
+.failure-screen .failure-readouts small { display: block; margin-top: 2px; color: #ffb0a8; font-family: var(--mono-family); font-size: 0.72rem; }
+
+.failure-screen .failure-log {
+  gap: 10px;
+  margin-bottom: 18px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--text-main);
+}
+.failure-screen .failure-block {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  background: rgba(0, 0, 0, 0.42);
+  border-left: 3px solid var(--line-strong);
+}
+.failure-screen .failure-block p { margin: 0; line-height: 1.55; word-break: keep-all; }
+.failure-screen .failure-block__label {
+  color: var(--accent-color);
+  font-size: 0.78rem !important;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.failure-screen .failure-block--cause { border-left-color: var(--line-danger); }
+.failure-screen .failure-block--cause .failure-block__label { color: #ffb0a8; }
+.failure-screen .failure-cause-line { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.failure-screen .failure-cause-line b { color: #f3d9c7; font-size: 1.05rem; }
+.failure-screen .failure-cause-line span { color: #ffb0a8; font-family: var(--mono-family); font-weight: 700; }
+.failure-screen .failure-rule { color: var(--text-main); font-size: 0.86rem; }
+.failure-screen .failure-where { color: var(--text-muted); font-size: 0.82rem; }
+.failure-screen .failure-block--advice { border-left-color: var(--line-strong); background: rgba(212, 175, 55, 0.08); }
+.failure-screen .failure-block--advice .failure-block__label { color: var(--gold-color); }
+.failure-screen .failure-restart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.failure-screen .failure-block--restart { border-left-color: var(--line-strong); }
+.failure-screen .failure-block--wipe { border-left-color: var(--line-soft); }
+.failure-screen .failure-block--wipe .failure-block__label { color: var(--text-muted); }
+.failure-screen .failure-restart-grid p:not(.failure-block__label) { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 8px; font-size: 0.86rem; }
+.failure-screen .failure-restart-grid p b { color: var(--text-muted); font-weight: 700; }
+.failure-screen .failure-quest-fold { margin-top: 16px; }
+
+@media (max-width: 640px) {
+  .failure-screen .failure-card { padding: 20px 18px; }
+  .failure-screen .failure-card h1 { font-size: clamp(2.4rem, 11vw, 3rem); line-height: 1.02; margin: 10px 0 12px; }
+  .failure-screen .failure-body { font-size: 0.98rem; line-height: 1.7; }
+  .failure-screen .failure-restart-grid p:not(.failure-block__label) { grid-template-columns: 5.4em minmax(0, 1fr); }
+}
+
+/* r147 (rescore r142 row 68): on a phone the result stack put 20px (layout gap) plus a 12-16px margin between its panels — 32-36px
+   in nine places on a chapter result and in a dozen on an ending. 14px gap and no extra margin: the same panels, the same text, ~100px shorter. */
+@media (max-width: 560px) {
+  .result-screen .result-layout { gap: 14px; }
+  .result-screen .result-layout > .result-cta-row,
+  .result-screen .result-layout > .result-record-fold,
+  .result-screen .result-layout > .ending-compass--folded,
+  .result-screen .result-layout > .result-evidence-fold,
+  .result-screen .result-layout > [data-testid="part1-replay-discovery-archive"],
+  .result-screen .result-layout > details.result-audit-detail { margin-top: 0 !important; }
+}
+
+/* r159 (rescore r153 row 70): at 375 the driver counted 「손실 기록하고 다음 구역 이동」 / 「다음 구역으로 이동」 as cut (303 in 301px) although the text fits: the two corner brackets of
+   .tactical-frame sit 2px outside the button box and widen its scroll width. On these buttons the brackets sit on the box edge. The tile deltas (74px of text in 71px) were a real cut;
+   a little less tile padding on phones gives the pixels back (text, size and letter spacing unchanged). */
+.result-screen .result-cta-row .primary-action.tactical-frame::before { left: 0; }
+.result-screen .result-cta-row .primary-action.tactical-frame::after { right: 0; }
+@media (max-width: 560px) {
+  .result-layout .result-stats > div { padding-inline: 8px; }
+}
+
+/* r164 (rescore r163 defect 4): the visible 「결말 갤러리」 of the final screen (ResultScreen) gets the same one-line scene hint as the ending compass for endings not seen yet. */
+.ending-gallery-list .ending-gallery-scene { display: block; margin-top: 2px; color: var(--text-muted); font-size: 0.82rem; font-style: italic; line-height: 1.5; word-break: keep-all; }
+
+/* r166 (rescore r163 rows 20 / 68): the final screen was 4,272px at 375 (limit 3,200). The two meta lists, the ending gallery and the discovery record (570 + 282px), fold into a one-line summary on phones
+   (open from 721px up); their content is unchanged and 「최종 기록 전체 보기」 still opens every fold. */
+.ending-gallery-fold > summary, .replay-archive-fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: 2px 4px; min-height: 44px; margin: 0; }
+.ending-gallery-fold > summary::-webkit-details-marker, .replay-archive-fold > summary::-webkit-details-marker { display: none; }
+.ending-gallery-fold > summary::before, .replay-archive-fold > summary::before { content: "▸"; color: var(--accent-color); margin-right: 6px; }
+.ending-gallery-fold[open] > summary::before, .replay-archive-fold[open] > summary::before { content: "▾"; }
+.ending-gallery-fold > summary:focus-visible, .replay-archive-fold > summary:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.ending-gallery-fold__hint { color: var(--text-muted); font-weight: 400; font-size: 0.82rem; }
+.ending-gallery-fold:not([open]) .ending-gallery-fold__hint::after { content: " ▾"; }
+/* r166: the five record folds of the final screen live inside one parent fold (open from 721px up). */
+.ending-record-group__body { display: grid; gap: 10px; padding: 0 10px 10px; }
+.ending-record-group__body > .result-record-fold { margin: 0 !important; }
+
+/* r167 (rescore r163 rows 25/68): a chapter result at 375 was 1,881-2,028px (limit 1,800). Same panels, same sentences: the panel gap is 10px, the two halves of
+   「사람에게 남은 결과 / 지금 할 일」 lose padding and the second one reads as one line (heading and action side by side), the verdict panel and the limit note get tighter padding,
+   and a long chapter title (제4장 「상자들의 도시」) scales to one line instead of wrapping to two. */
+@media (max-width: 560px) {
+  .result-screen:not(.result-screen--ending) .result-layout { gap: 10px; }
+  .result-screen:not(.result-screen--ending) .result-layout h1 { font-size: min(3.05rem, 11.5vw) !important; }
+  .result-screen:not(.result-screen--ending) .result-human-next > div { padding: 12px 14px; }
+  .result-screen:not(.result-screen--ending) .result-human-next h2 { margin-bottom: 4px; }
+  .result-screen:not(.result-screen--ending) .result-human-next p { line-height: 1.5; }
+  .result-screen:not(.result-screen--ending) .result-human-next > div:last-child:not(:first-child) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+  .result-screen:not(.result-screen--ending) .result-human-next > div:last-child:not(:first-child) h2 { margin: 0; }
+  .result-screen:not(.result-screen--ending) .result-stats-limit { padding: 6px 12px; font-size: 0.8rem; line-height: 1.45; }
+  .result-screen:not(.result-screen--ending) .result-layout { padding-block: 16px !important; }  /* index.css sets this padding with !important (26px 22px), so the r167 line without it never applied */
+  .result-screen:not(.result-screen--ending) .result-readiness-panel { padding: 12px 14px; gap: 8px 12px; grid-template-columns: minmax(0, 1fr) auto; }
+  .result-screen:not(.result-screen--ending) .result-readiness-panel > p,
+  .result-screen:not(.result-screen--ending) .result-readiness-panel > ul,
+  .result-screen:not(.result-screen--ending) .result-readiness-panel > .result-verdict-losses { grid-column: 1 / -1; }
+  .result-screen:not(.result-screen--ending) .result-readiness-panel strong { margin-top: 2px; }
+  .result-screen:not(.result-screen--ending) .result-readiness-panel > p { font-size: 0.86rem; line-height: 1.5; }
+  .result-screen:not(.result-screen--ending) .ending-compass--folded { padding: 0 !important; background: none !important; border: 0 !important; }
+  .result-screen:not(.result-screen--ending) .result-verdict-losses { padding-top: 8px; }
+  .result-screen:not(.result-screen--ending) .result-verdict-losses li { font-size: 0.84rem; line-height: 1.45; }
+}
+/* r167: at 360 the long primary label 「손실 기록하고 다음 구역 이동」 is 240px of text in a 238px content box (24px side padding), which the nowrap/ellipsis rule cut by two pixels. */
+@media (max-width: 420px) {
+  .result-screen .result-layout .result-cta-row .primary-action.tactical-frame { padding-inline: 16px; }
+}
+@media (max-width: 340px) {
+  .result-screen:not(.result-screen--ending) .result-layout .result-cta-row .primary-action { white-space: normal; letter-spacing: 0.04em; line-height: 1.3; }
+}
+
+/* r168 (rescore r167 defect 4): at 360 the chapter results were 1,811-1,824px (limit 1,800). The layout panel kept 22px of side padding on a 332px panel; 14px gives the text
+   16px more width at 360 (and at 375), so fewer lines wrap. Chapter results only. */
+@media (max-width: 420px) {
+  .result-screen:not(.result-screen--ending) .result-layout { padding-inline: 14px !important; width: min(100vw - 20px, 100%); }
+}
+
+/* r183 (rescore r181 row 66): at 375 the first row of chapter-result tiles (value + 「이 장 +2」 + 「최고 52%」) was 102px, the second row 84px; the line is 90px. Same four lines, same sizes: less padding and tighter line spacing. */
+@media (max-width: 560px) {
+  .result-screen:not(.result-screen--ending) .result-layout .result-stats > div { padding-block: 7px; }
+  .result-screen:not(.result-screen--ending) .result-layout .result-stats strong { margin-top: 2px; line-height: 1.15; }
+  .result-screen:not(.result-screen--ending) .result-layout .result-stats .result-stat-delta,
+  .result-screen:not(.result-screen--ending) .result-layout .result-stats .result-stat-peak { margin-top: 0; line-height: 1.2; }
+}
+
+/* r193 (rescore r192 defect 1): at 375 the chapter-5 (ending-style) result tiles are 84px wide with 8px padding, a 68px line; 「이 장 그대로」 (12px mono, 74px) ended in an ellipsis in 3 of 6 runs.
+   The line now wraps instead of being cut (every width, every tile), and the ending tiles take 4px of side padding at phone width so the phrase still fits on one line at 375. At 360 (63px line) it wraps to two lines.
+   Chapter-result tiles (88px line at 375) are unchanged. */
+.result-screen .result-stat-delta { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .result-screen.result-screen--ending .result-layout .result-stats > div { padding-inline: 4px; }
+  .result-screen.result-screen--ending .result-stat-delta { letter-spacing: 0; }
+}
+
+/* r194 (rescore r193 row 66): the chapter-5 (ending-style) result tiles were 102px high at 375 (first row) and 116px at 360 (「이 장 그대로」 wrapped to two lines), over the 90px line.
+   Same compaction the chapter results got in r183 (7px block padding, tight line spacing), plus 2px of tile side padding and a narrower record frame at phone width so 「이 장 그대로」 (12px mono, ~74px) stays on one line at 360 as well. */
+@media (max-width: 560px) {
+  .result-screen.result-screen--ending .result-layout .result-stats > div { padding-block: 7px; }
+  .result-screen.result-screen--ending .result-layout .result-stats strong { margin-top: 2px; line-height: 1.15; }
+  .result-screen.result-screen--ending .result-layout .result-stats .result-stat-delta,
+  .result-screen.result-screen--ending .result-layout .result-stats .result-stat-peak { margin-top: 0; line-height: 1.2; }
+}
+@media (max-width: 420px) {
+  .result-screen.result-screen--ending .result-record-fold > .result-stats { padding-inline: 8px; gap: 6px !important; }
+  .result-screen.result-screen--ending .result-layout .result-stats > div { padding-inline: 2px; }
+  .result-screen.result-screen--ending .result-stat-delta { white-space: nowrap; }
+}
+
+/* r216 (gap #18): coda step / hold controls. */
+.ending-coda-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.ending-coda-controls .secondary-action { min-height: 44px; }
+.ending-coda-controls__note { color: var(--text-muted); font-size: 0.8rem; line-height: 1.5; }
+/* r218: paragraphs 2-4 of the coda sit behind this fold (closed on arrival). */
+.ending-coda-fold { margin-top: 12px; }
+.ending-coda-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 6px 12px; background: rgba(156, 207, 214, 0.1); border: 1px solid var(--line-soft); color: var(--accent-color); font-weight: 800; cursor: pointer; list-style: none; }
+.ending-coda-fold > summary::-webkit-details-marker { display: none; }
+.ending-coda-fold > summary::after { content: "펴기"; font-size: 0.78rem; font-weight: 800; white-space: nowrap; flex: none; } /* r241: at 320px the two letters broke into 「펴 / 기」; the label keeps its width and the title beside it wraps instead. */
+.ending-coda-fold[open] > summary::after { content: "접기"; }
+.ending-coda-fold > summary:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+
+/* r216 (gap #19): on a page narrower than 320px (a 375px phone at 200% zoom is 188px) the result column took its widest child's width and ran off the right edge. Only pages under 320px are affected. */
+@media (max-width: 319px) {
+  .result-screen .result-layout { grid-template-columns: minmax(0, 1fr); }
+  .result-screen .result-layout > * { min-width: 0; }
+  .result-screen .result-layout [style*="minmax(210px"], .result-screen .result-layout [style*="minmax(180px"], .result-screen .result-layout [style*="minmax(150px"], .failure-screen .failure-restart-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .result-screen .result-layout button, .result-screen .result-layout .secondary-action, .result-screen .result-layout .primary-action { white-space: normal; max-width: 100%; }
+}
+
+/* r216: the jump line under the ending title, and a flatter coda picture on phones (16:9 -> 2.6:1, about 55px less before the closing scene); the jump line is hidden from 900px up, where the action is already about two screens down. */
+.result-screen .result-jump-next { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 10px; padding: 6px 14px; background: rgba(156, 207, 214, 0.1); border: 1px solid var(--line-soft); color: var(--accent-color); font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+.result-screen .result-jump-next:hover, .result-screen .result-jump-next:focus-visible { background: rgba(156, 207, 214, 0.2); outline: 2px solid var(--accent-color); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .result-screen--ending .ending-coda-frame { aspect-ratio: 2.6 / 1; }
+}
+@media (min-width: 900px) {
+  .result-screen .result-jump-next { display: none; }
+}
+/* r231 (rubric 29): the first-window row under the ending title is two buttons side by side (「목표 확인 ↓」 scrolls to the goal line, 「다른 선택으로 새 게임」 opens the confirmation and scrolls to it); each is 44px+ and wraps its label instead of cutting it. */
+.result-screen .result-jump-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.result-screen .result-jump-row .result-jump-next { flex: 1 1 108px; margin-top: 0; padding: 6px 8px; line-height: 1.25; word-break: keep-all; }
+/* r234 (rubric 29): at 360 and 320 the two equal-width buttons cut 「다른 선택으로 새 게임」 into two lines (128 / 148px wide). 「목표 확인 ↓」 keeps its own width and the new-game button takes the rest on one line (13.6px text, 44px tall); if the two do not fit side by side (large text) the new-game button wraps to its own full-width row instead of breaking its label. */
+.result-screen .result-jump-row .result-jump-next { flex: 0 0 auto; white-space: nowrap; }
+.result-screen .result-jump-row .result-jump-new-game { flex: 1 1 auto; }
+@media (min-width: 900px) {
+  .result-screen .result-jump-row { display: none; }
+}
+
+/* r235 (rubric 29): the coda title was cut in the middle at 320 (「…읽는 / 밤」). The name is one unbroken piece (it moves to the next line as a whole when the label and the name do not fit together); text size stays 12px or more. */
+.result-screen .result-ending-coda-line .result-ending-coda-title { display: inline-block; white-space: nowrap; font-weight: inherit; }
+.result-screen .result-ending-coda-line .result-ending-coda-name { text-align: center; }

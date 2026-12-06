@@ -1,0 +1,593 @@
+{
+  "schema": "donggrol.part1_4.korean_review_ledger.v1",
+  "generated_at": "2026-07-13T01:06:53.636Z",
+  "scope": "CH01-CH20 player-facing Korean narrative, choices, summaries, quest copy, UI flow, and runtime integrity",
+  "audit_counts": {
+    "critical": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "public_release_go": false,
+  "chapters": [
+    {
+      "chapter_id": "CH01",
+      "part": "P1",
+      "title": "잿빛 개장",
+      "role": "초입 안내·첫 교신·첫 결전: 폐방송동 회수전",
+      "events": 99,
+      "choices": 134,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "죽은 주파수",
+        "route_event": null,
+        "field_hub": null,
+        "result_event_count": 28
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    },
+    {
+      "chapter_id": "CH02",
+      "part": "P1",
+      "title": "검은 수로",
+      "role": "첫 실전 원정, 수몰 지형, 암시장과 배수문 선택",
+      "events": 81,
+      "choices": 107,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "검은 수로 진입",
+        "route_event": null,
+        "field_hub": null,
+        "result_event_count": 48
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    },
+    {
+      "chapter_id": "CH03",
+      "part": "P1",
+      "title": "유리정원",
+      "role": "수직 탐색, 계층 갈등, 고층 공포 도입",
+      "events": 71,
+      "choices": 95,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "유리정원 진입",
+        "route_event": "계단 이동 결과",
+        "field_hub": null,
+        "result_event_count": 41
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    },
+    {
+      "chapter_id": "CH04",
+      "part": "P1",
+      "title": "상자들의 도시",
+      "role": "물류 복원, 이동 인프라 체감, 인간-시스템 갈등 심화",
+      "events": 47,
+      "choices": 61,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "상자들의 도시",
+        "route_event": "상자들의 도시 결과",
+        "field_hub": null,
+        "result_event_count": 29
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    },
+    {
+      "chapter_id": "CH05",
+      "part": "P1",
+      "title": "미러센터",
+      "role": "초반 아크 클라이맥스, 독도 신호 인증, 김아라 첫 합류",
+      "events": 57,
+      "choices": 76,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "미러센터 접근",
+        "route_event": "미러센터 결과",
+        "field_hub": null,
+        "result_event_count": 34
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    },
+    {
+      "chapter_id": "CH06",
+      "part": "P2",
+      "title": "하강 관문",
+      "role": "2부의 개막. 남부 관문 검문선이 붕괴하며 질서, 브로커, 증언이 첫 충돌을 시작한다.",
+      "events": 17,
+      "choices": 30,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "하강 관문 진입",
+        "route_event": "핵심 노선 선택",
+        "field_hub": "현장 갈림길",
+        "result_event_count": 7
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    },
+    {
+      "chapter_id": "CH07",
+      "part": "P2",
+      "title": "적색 회랑",
+      "role": "2부의 추격 구간. 붉은 통로에서 추격대, 밀수선, 증언선이 한 줄로 겹쳐 달린다.",
+      "events": 17,
+      "choices": 30,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "적색 회랑 진입",
+        "route_event": "적색 호송 기준 선택",
+        "field_hub": "현장 갈림길",
+        "result_event_count": 7
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    },
+    {
+      "chapter_id": "CH08",
+      "part": "P2",
+      "title": "봉쇄선의 방",
+      "role": "2부의 분기 중심 챕터. 죽은 행정실에서 장부, 위조 패스, 증언 사본 중 무엇을 우선할지 결정해 다음 항만의 기준을 고정한다.",
+      "events": 17,
+      "choices": 30,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "죽은 행정실 진입",
+        "route_event": "핵심 노선 선택",
+        "field_hub": "현장 갈림길",
+        "result_event_count": 7
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    },
+    {
+      "chapter_id": "CH09",
+      "part": "P2",
+      "title": "연기 저장고",
+      "role": "2부의 적재장 구간. 연기 저장고에서 적재 램프, 군중 파도, 승선 죄책감이 항만 직전까지 밀려온다.",
+      "events": 17,
+      "choices": 30,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "연기 저장고 진입",
+        "route_event": "핵심 노선 선택",
+        "field_hub": "현장 갈림길",
+        "result_event_count": 7
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    },
+    {
+      "chapter_id": "CH10",
+      "part": "P2",
+      "title": "침하 항만",
+      "role": "2부의 클라이맥스 챕터. 침수된 항만에서 검문, 거래, 증언이 마지막 승선 결정을 두고 충돌한다.",
+      "events": 17,
+      "choices": 36,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "침하 항만 진입",
+        "route_event": "핵심 노선 선택",
+        "field_hub": "현장 갈림길",
+        "result_event_count": 7
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    },
+    {
+      "chapter_id": "CH11",
+      "part": "P3",
+      "title": "천 개의 차선",
+      "role": "3부의 시작점. 천 갈래 차선에서 대기열, 안개, 기록이 동시에 거짓말을 시작한다.",
+      "events": 17,
+      "choices": 30,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "천 개의 차선 진입",
+        "route_event": "중계 차선 기준 선택",
+        "field_hub": "현장 갈림길",
+        "result_event_count": 7
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    },
+    {
+      "chapter_id": "CH12",
+      "part": "P3",
+      "title": "편향 기지",
+      "role": "편향 점수 조작이 살아남을 순서를 대신 정하는 기지. 거짓 점수가 제도가 되기 전에 부순다.",
+      "events": 17,
+      "choices": 30,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "편향 기지 진입",
+        "route_event": "핵심 노선 선택",
+        "field_hub": "현장 갈림길",
+        "result_event_count": 7
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    },
+    {
+      "chapter_id": "CH13",
+      "part": "P3",
+      "title": "백색 기록",
+      "role": "냉동 기록실 깊숙이 들어가 지워진 증언선을 되찾고, 구조와 은폐 중 무엇이 냉기 속에 남을지 결정한다.",
+      "events": 17,
+      "choices": 30,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "백색 기록 진입",
+        "route_event": "핵심 노선 선택",
+        "field_hub": "현장 갈림길",
+        "result_event_count": 7
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    },
+    {
+      "chapter_id": "CH14",
+      "part": "P3",
+      "title": "해무 변전소",
+      "role": "정전, 배급 공황, 검문 시선이 동시에 몰려드는 해무 변전소에서 의료 냉장망을 살려 낸다.",
+      "events": 17,
+      "choices": 30,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "해무 변전소 진입",
+        "route_event": "핵심 노선 선택",
+        "field_hub": "현장 갈림길",
+        "result_event_count": 7
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    },
+    {
+      "chapter_id": "CH15",
+      "part": "P3",
+      "title": "봉인 중계선",
+      "role": "3부에서 쌓인 희생이 닿은 봉인 중계선을 한계까지 밀어붙이고, 어떤 회랑이 살아남을지 결정한다.",
+      "events": 17,
+      "choices": 32,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "봉인 중계선 진입",
+        "route_event": "핵심 노선 선택",
+        "field_hub": "현장 갈림길",
+        "result_event_count": 7
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    },
+    {
+      "chapter_id": "CH16",
+      "part": "P4",
+      "title": "균열 사구",
+      "role": "4부의 개막. 균열 항만에서 무너지는 승선 대기열이 공개 심판대로 바뀐다.",
+      "events": 17,
+      "choices": 30,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "균열 항만 진입",
+        "route_event": "외해 구조 기준 선택",
+        "field_hub": "현장 갈림길",
+        "result_event_count": 7
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    },
+    {
+      "chapter_id": "CH17",
+      "part": "P4",
+      "title": "파편 수문",
+      "role": "4부의 압박 구간. 수문 검사와 문서 통제가 회랑 정리 작업으로 바뀌는 장면이다.",
+      "events": 17,
+      "choices": 30,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "파편 수문 진입",
+        "route_event": "수문 우회 기준 선택",
+        "field_hub": "현장 갈림길",
+        "result_event_count": 7
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    },
+    {
+      "chapter_id": "CH18",
+      "part": "P4",
+      "title": "소금 정거장",
+      "role": "4부의 공개 심판장. 소금 정거장에서 청문, 배급 정치, 생중계 증언이 정면 충돌한다.",
+      "events": 19,
+      "choices": 35,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "소금 정거장 진입",
+        "route_event": "공개 청문 기준 선택",
+        "field_hub": "현장 갈림길",
+        "result_event_count": 7
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    },
+    {
+      "chapter_id": "CH19",
+      "part": "P4",
+      "title": "외해 전초",
+      "role": "4부의 직전 장면. 외해 전초에서 승선 선별, 업링크 준비, 격리 병력이 마지막으로 충돌한다.",
+      "events": 18,
+      "choices": 33,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "외해 전초 진입",
+        "route_event": "외해 공개 기준 선택",
+        "field_hub": "현장 갈림길",
+        "result_event_count": 7
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    },
+    {
+      "chapter_id": "CH20",
+      "part": "P4",
+      "title": "독도의 문",
+      "role": "4부의 최종 결전. 마지막 승선, 공개 기록, 최종 판정이 한 장면 안에서 동시에 충돌한다.",
+      "events": 18,
+      "choices": 33,
+      "reviewed_surfaces": [
+        "chapter narrative body",
+        "scene_blocks lines/emphasis",
+        "choice label/preview/condition_hint",
+        "summary/carry_line",
+        "quest/objective copy",
+        "ui_flow/runtime integrity via audit"
+      ],
+      "focus_points": {
+        "entry_event": "독도의 문 진입",
+        "route_event": "집행 기준 확인",
+        "field_hub": "현장 갈림길",
+        "result_event_count": 7
+      },
+      "audit": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "verdict": "pass-objective-korean-context-gate",
+      "review_note": "Broken Korean, generic navigation copy, weak template preview, malformed particle patterns, and exact repetition backlog are cleared in the current audit."
+    }
+  ]
+}

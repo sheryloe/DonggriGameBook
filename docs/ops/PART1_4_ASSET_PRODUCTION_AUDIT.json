@@ -1,0 +1,61 @@
+{
+  "schema": "donggrol.part1_4.asset_production_audit.v1",
+  "generated_at": "2026-09-18T00:35:45.624Z",
+  "pass": false,
+  "status": "missing_runtime_art_requires_generation",
+  "visual_quality_proven": false,
+  "visual_quality_requirement": "Path resolution does not prove composition, readability, originality, or physical-device presentation quality.",
+  "release_go_allowed": false,
+  "parts": [
+    {
+      "part_id": "P1",
+      "runtime_art_keys": 62,
+      "mapped": 62,
+      "resolved": 62,
+      "missing": []
+    },
+    {
+      "part_id": "P2",
+      "runtime_art_keys": 58,
+      "mapped": 55,
+      "resolved": 55,
+      "missing": [
+        {
+          "runtime_key": "CH10:ch10_result_official",
+          "mapped": false,
+          "resolved": false,
+          "target": null,
+          "resolved_file": null
+        },
+        {
+          "runtime_key": "CH10:ch10_result_broker",
+          "mapped": false,
+          "resolved": false,
+          "target": null,
+          "resolved_file": null
+        },
+        {
+          "runtime_key": "CH10:ch10_result_witness",
+          "mapped": false,
+          "resolved": false,
+          "target": null,
+          "resolved_file": null
+        }
+      ]
+    },
+    {
+      "part_id": "P3",
+      "runtime_art_keys": 55,
+      "mapped": 55,
+      "resolved": 55,
+      "missing": []
+    },
+    {
+      "part_id": "P4",
+      "runtime_art_keys": 68,
+      "mapped": 68,
+      "resolved": 68,
+      "missing": []
+    }
+  ]
+}

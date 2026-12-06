@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "donggrol.toss_surface_state.v1",
+  "title": "DonggrolGameBook Toss Surface State",
+  "description": "Fail-closed runtime surface state used only to decide bottom-banner visibility.",
+  "x-event-name": "donggrol:toss-surface-state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "part_id",
+    "chapter_id",
+    "screen",
+    "phase",
+    "checkpoint_id",
+    "is_loading",
+    "is_cutscene",
+    "is_combat_critical",
+    "is_ad_blackout",
+    "has_blocking_modal",
+    "ad_eligible"
+  ],
+  "properties": {
+    "schema": {
+      "const": "donggrol.toss_surface_state.v1"
+    },
+    "part_id": {
+      "enum": ["P1", "P2", "P3", "P4"]
+    },
+    "chapter_id": {
+      "anyOf": [
+        { "type": "string", "pattern": "^CH(0[1-9]|1[0-9]|20)$" },
+        { "type": "null" }
+      ]
+    },
+    "screen": {
+      "enum": [
+        "boot",
+        "chapter_briefing",
+        "world_map",
+        "event_dialogue",
+        "loot_resolution",
+        "boss_intro",
+        "combat_arena",
+        "result_summary",
+        "route_select",
+        "safehouse",
+        "ending_gallery"
+      ]
+    },
+    "phase": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[a-z0-9][a-z0-9:_-]*$"
+    },
+    "checkpoint_id": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "is_loading": {
+      "type": "boolean",
+      "default": true
+    },
+    "is_cutscene": {
+      "type": "boolean",
+      "default": true
+    },
+    "is_combat_critical": {
+      "type": "boolean",
+      "default": true
+    },
+    "is_ad_blackout": {
+      "type": "boolean",
+      "default": true
+    },
+    "has_blocking_modal": {
+      "type": "boolean",
+      "default": true
+    },
+    "ad_eligible": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "screen": { "const": "boot" } },
+        "required": ["screen"]
+      },
+      "then": {
+        "properties": {
+          "chapter_id": { "type": "null" },
+          "phase": { "const": "boot" },
+          "checkpoint_id": { "type": "string", "pattern": "^boot:P[1-4]$" },
+          "is_loading": { "const": true },
+          "ad_eligible": { "const": false }
+        }
+      },
+      "else": {
+        "properties": {
+          "chapter_id": { "type": "string", "pattern": "^CH(0[1-9]|1[0-9]|20)$" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ad_eligible": { "const": true }
+        },
+        "required": ["ad_eligible"]
+      },
+      "then": {
+        "properties": {
+          "screen": {
+            "enum": [
+              "world_map",
+              "loot_resolution",
+              "result_summary",
+              "safehouse",
+              "ending_gallery"
+            ]
+          },
+          "is_loading": { "const": false },
+          "is_cutscene": { "const": false },
+          "is_combat_critical": { "const": false },
+          "is_ad_blackout": { "const": false },
+          "has_blocking_modal": { "const": false }
+        }
+      }
+    }
+  ]
+}

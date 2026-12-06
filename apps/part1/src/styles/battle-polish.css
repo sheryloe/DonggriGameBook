@@ -1,0 +1,719 @@
+/* P1 UI polish — battle (교전) screen, 2026-10-03.
+   Scorecard 31·32·33·34·36·37·38·39·40·63. Overrides only; index.css is left as it was.
+   Selectors start at `.encounter-screen` so nothing here leaks into other screens. */
+
+/* ---------- header ---------- */
+/* The app focuses the screen heading for screen readers (tabindex=-1). On a fresh load that painted a cyan box round
+   the enemy name. The heading is not an interactive control, so the ring is dropped for it only. */
+.encounter-screen .encounter-header h1[tabindex="-1"]:focus { outline: none; box-shadow: none; }
+.encounter-screen .encounter-header { position: relative; }
+.encounter-screen .encounter-header p,
+.encounter-screen .encounter-boss-card span { word-break: keep-all; overflow-wrap: anywhere; }
+.encounter-screen .encounter-boss-card span { max-width: 36ch; }
+
+/* ---------- action cards ---------- */
+/* An old battle rule tinted the 2nd card cyan and the 3rd card red by position, so a safe 「숨을 멈추고 벽에 붙는다」
+   looked like the dangerous one. Every card now shares one surface; the left edge carries the success tier. */
+.encounter-screen .encounter-buttons .encounter-action-card.bp-card,
+.encounter-screen .encounter-buttons .encounter-action-card.bp-recovery-card {
+  background: rgba(156, 207, 214, 0.07);
+  color: var(--text-main);
+  border: 1px solid var(--line-soft);
+  border-left-width: 3px;
+  min-height: 0;
+  gap: 5px;
+  padding: 11px 13px;
+  align-content: start;
+}
+.encounter-screen .encounter-buttons .bp-card[data-bp-chance="high"] { border-left-color: var(--line-strong); }
+.encounter-screen .encounter-buttons .bp-card[data-bp-chance="mid"] { border-left-color: var(--line-strong); }
+.encounter-screen .encounter-buttons .bp-card[data-bp-chance="low"] { border-left-color: var(--line-danger); }
+.encounter-screen .encounter-buttons .bp-card[data-affordable="false"] { border-left-color: var(--line-soft); }
+
+.encounter-screen .encounter-buttons .bp-card-title {
+  display: flex !important;
+  align-items: baseline;
+  gap: 2px;
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.encounter-screen .encounter-buttons .bp-card-title .encounter-action-icon { flex: 0 0 auto; }
+.encounter-screen .encounter-buttons .bp-card-num {
+  display: inline !important;
+  margin: 0 0 0 auto !important;
+  padding-left: 8px;
+  color: var(--text-muted);
+  font-family: var(--mono-family);
+  font-size: 0.7rem !important;
+  font-weight: 600;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+/* r228: the tags sit inside the chance line (BattleScreen cardTags); the wrapper is transparent so each tag is its own item of that flex-wrap row. */
+.encounter-screen .encounter-buttons .bp-card-tags {
+  display: contents !important;
+}
+.encounter-screen .encounter-buttons .bp-card-tags .encounter-slip-tag {
+  display: inline-block !important;
+  margin: 0 !important;
+  font-size: 0.68rem !important;
+  line-height: 1.5;
+}
+.encounter-screen .encounter-buttons .bp-tag-escape { border-color: var(--line-strong) !important; color: #9ee0c8 !important; background: rgba(127, 214, 182, 0.1); }
+.encounter-screen .encounter-buttons .bp-tag-observe { border-style: dashed !important; }
+
+.encounter-screen .encounter-buttons .bp-card-key {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  font-family: var(--body-font);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.encounter-screen .encounter-buttons .bp-chance { font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.encounter-screen .encounter-buttons .bp-card[data-bp-chance="high"] .bp-chance { color: #9ee0c8; }
+.encounter-screen .encounter-buttons .bp-card[data-bp-chance="mid"] .bp-chance { color: var(--gold-color); }
+.encounter-screen .encounter-buttons .bp-card[data-bp-chance="low"] .bp-chance { color: #ff9c92; }
+.encounter-screen .encounter-buttons .bp-chance-gain { color: #9ee0c8; }
+/* r219 (rubric 23): the partial-result chance sits right after the success chance (same function as the roll, encounterResolver.partialChancePercent). */
+.encounter-screen .encounter-buttons .bp-card-partial { color: var(--text-muted); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: auto; padding-left: 8px; font-size: 0.8rem; }
+.encounter-screen .encounter-buttons .bp-card-partial + .bp-card-num { margin-left: 6px !important; padding-left: 0; }
+.encounter-screen .encounter-settlement-tip { margin: 6px 0 0; font-size: max(0.8rem, 12.5px); line-height: 1.45; color: var(--gold-color); }
+.encounter-screen .encounter-buttons .bp-card-stamina { color: var(--gold-color); white-space: nowrap; }
+.encounter-screen .encounter-buttons .bp-card-costs { color: var(--text-muted); font-weight: 600; }
+.encounter-screen .encounter-buttons .bp-card-costs.encounter-locked-need { color: #ffb3ab; }
+.encounter-screen .encounter-buttons .bp-card-flavor { margin-top: 0 !important; font-size: 0.82rem !important; }
+.encounter-screen .encounter-buttons[data-detail="full"] .encounter-action-chip-row { margin-top: 2px; }
+
+/* The recovery card that can do nothing folds to one quiet line. */
+.encounter-screen .encounter-buttons .bp-recovery-card { border-left-color: var(--line-strong); }
+.encounter-screen .encounter-buttons .bp-recovery-card[data-bp-idle="true"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border-left-color: var(--line-soft);
+}
+.encounter-screen .encounter-buttons .bp-recovery-card[data-bp-idle="true"] .bp-card-title { font-size: 0.9rem; }
+.encounter-screen .encounter-buttons .bp-recovery-card[data-bp-idle="true"] .bp-card-num { display: none !important; }
+
+/* The fold toggle reads as a control, not a label. */
+.encounter-screen .encounter-detail-toggle { border-radius: 4px; color: var(--accent-color); font-weight: 800; }
+.encounter-screen .encounter-detail-toggle[aria-expanded="true"] { background: rgba(156, 207, 214, 0.1); }
+
+/* ---------- stage feedback ---------- */
+.encounter-screen .bp-popup-stack {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0;
+  pointer-events: none;
+}
+.encounter-screen .bp-popup-stack .damage-number {
+  position: static;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 #000, 0 0 10px rgba(0, 0, 0, 0.9);
+}
+
+/* ---------- settlement ---------- */
+/* The panel let the pressure label and readout behind it bleed through (rgba .9 over text). */
+.encounter-screen .encounter-settlement { background: rgba(5, 7, 8, 0.97); box-shadow: none; }
+.encounter-screen .bp-settlement-caption {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--mono-family);
+  font-size: 0.72rem;
+}
+.encounter-screen .encounter-settlement ul { font-weight: 800; }
+.encounter-screen .bp-settlement-timer { margin: 2px 0 0; height: 2px; animation-duration: 3.2s; opacity: 0.8; }
+:root[data-motion="reduced"] .encounter-screen .bp-settlement-timer { animation: none; opacity: 0.4; }
+
+/* ---------- desktop (≥1100px) ---------- */
+/* The near-square boss art ran 520px tall, which pushed the pressure gauge — the one number the fight is about — to
+   750–835px on a 1280×800 screen, under the fold. The art now yields to the viewport height. */
+@media (min-width: 1100px) {
+  .encounter-screen .battle-stage.encounter-stage img.encounter-threat { max-height: min(520px, 52vh); }
+}
+
+/* ---------- tablet & landscape phone (641–1099px) ---------- */
+/* The 200px stage cap only existed under 640px. From 641 to 1099px the stage grew to 491–637px and not one response
+   card was on the first screen (768×1024: first card at 979px; 844×390 landscape: 953px). Stage and responses now sit
+   side by side, and the threat art is capped to the viewport height. */
+@media (min-width: 641px) and (max-width: 1099px) {
+  .encounter-screen .encounter-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) !important; gap: 14px; align-items: start; }
+  .encounter-screen .battle-stage.encounter-stage { min-height: 0 !important; position: sticky; top: calc(var(--hud-height, 0px) + 8px); }
+  .encounter-screen .battle-stage.encounter-stage img.encounter-threat { max-height: min(46vh, 340px) !important; width: 100%; object-fit: cover; object-position: center 22%; }
+  .encounter-screen .encounter-actions { order: 0 !important; padding: 14px; }
+  .encounter-screen .encounter-header h1 { font-size: 2rem !important; }
+  .encounter-screen .survivor-panel .survivor-meter { display: none; }
+  .encounter-screen .survivor-panel { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+  .encounter-screen .survivor-vitals strong { font-size: 1.25rem; }
+}
+@media (min-width: 641px) and (max-width: 899px) {
+  .encounter-screen .encounter-buttons { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* Landscape phones: very little height, so the header gives way first. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .encounter-screen { padding-top: 8px; }
+  .encounter-screen .encounter-header h1 { font-size: 1.4rem !important; margin: 0; }
+  .encounter-screen .encounter-header .eyebrow { margin-bottom: 0; }
+  .encounter-screen .encounter-ambush-line,
+  .encounter-screen .encounter-hint,
+  .encounter-screen .encounter-boss-rule { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; }
+  .encounter-screen .battle-stage.encounter-stage img.encounter-threat { max-height: 52vh !important; }
+  .encounter-screen .encounter-readout { display: none; }
+}
+
+/* ---------- phones (≤640px) ---------- */
+@media (max-width: 640px) {
+  /* Header 184px → about 120: the alert chip joins the eyebrow row instead of taking its own 40px row. */
+  .encounter-screen .encounter-header .encounter-alert { position: absolute; top: -2px; right: 0; margin: 0; padding: 3px 8px; min-height: 0; font-size: 0.72rem; }
+  .encounter-screen .encounter-header .eyebrow { padding-right: 96px; margin-bottom: 2px; }
+  .encounter-screen .encounter-header h1 { font-size: 1.65rem !important; line-height: 1.2; margin: 0; }
+  .encounter-screen .encounter-ambush-line { margin: 4px 0 2px; font-size: 0.9rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .encounter-screen .encounter-hint { margin-top: 2px; font-size: 0.82rem; line-height: 1.5; -webkit-line-clamp: 1; }
+  .encounter-screen .encounter-boss-rule { margin-top: 4px; font-size: 0.8rem; line-height: 1.45; }
+  .encounter-screen { gap: 10px; }
+
+  /* The stage art keeps its 150px band, but frames the threat's head and shoulders instead of the middle of the image
+     (the CH01 boss showed only a torso). */
+  .encounter-screen .battle-stage.encounter-stage img.encounter-threat { object-position: center 18%; }
+  .encounter-screen[data-encounter-kind="boss"] .battle-stage.encounter-stage img.encounter-threat { object-position: center 8%; }
+  /* On a phone the stage is 171px tall and the stamp already spells out every change of the turn (「실패 · 거리 -4% ·
+     부상 +2 · 감염 +1」); the floating numbers only piled on top of it. While a stamp is up it carries the turn; the
+     column still shows on its own (숨 고르기 「기력 +15」 has no stamp). */
+  .encounter-screen .bp-popup-stack { top: 12px; right: 12px; }
+  .encounter-screen .bp-popup-stack .damage-number { font-size: 0.95rem; }
+  .encounter-screen .encounter-stamp ~ .bp-popup-stack { display: none; }
+  .encounter-screen .encounter-stamp { word-break: keep-all; overflow-wrap: anywhere; }
+
+  /* Exposure panel: one wrapped row instead of a labelled block. */
+  .encounter-screen .encounter-actions { padding: 10px 12px !important; }
+  .encounter-screen .survivor-panel { gap: 4px 10px !important; padding: 0 !important; }
+  .encounter-screen .survivor-panel > .panel-label { display: none; }
+  .encounter-screen .survivor-vitals { gap: 4px; }
+  .encounter-screen .survivor-vitals strong { font-size: 1.15rem !important; }
+  .encounter-screen .survivor-vitals span { font-size: 0.8rem; }
+  .encounter-screen .encounter-tags { gap: 4px; }
+  .encounter-screen .encounter-tags .status-chip { min-height: 24px; padding: 2px 7px; font-size: 0.74rem; }
+  .encounter-screen .encounter-buttons-head { margin-top: 2px; }
+
+  /* Folded cards: title + one key line. The number keys mean nothing on a touch screen. */
+  .encounter-screen .encounter-buttons { gap: 8px !important; }
+  .encounter-screen .encounter-buttons .encounter-action-card.bp-card,
+  .encounter-screen .encounter-buttons .encounter-action-card.bp-recovery-card { padding: 9px 12px; gap: 4px; }
+  .encounter-screen .encounter-buttons .bp-card-num { display: none !important; }
+  .encounter-screen .encounter-buttons .bp-card-key { font-size: 0.84rem; }
+  .encounter-screen .encounter-buttons .bp-card-tags .encounter-slip-tag { font-size: 0.75rem !important; }
+
+  /* The floating 설정·오디오 buttons sat on top of the last card; leave room to scroll it clear. */
+  .encounter-screen .encounter-log { padding-bottom: 56px; }
+}
+
+/* r159 (rescore r153 row 37): the idle 「숨 고르기」 line was 39px (375) / 38px (1280), the only target under 44px left in the driver's list. */
+.encounter-screen .encounter-buttons .bp-recovery-card[data-bp-idle="true"] { min-height: 44px; align-items: center; }
+
+/* r161 (rescore r159 row 32): the active 「✚ 상처를 묶고 버틴다」 card (the one with the 「성공 시 부상 11% → 3%」 line) was 131px at 375, one pixel over the 130px
+   readability line; the other 243 cards are 89px at the median. A little less padding on that card only. */
+@media (max-width: 560px) {
+  .encounter-screen .encounter-buttons .encounter-action-card.bp-recovery-card:not([data-bp-idle="true"]) { padding-block: 5px; gap: 3px; }
+}
+
+/* r168 (rescore r167 rows 32/40/63): the first-two-fights note (r165) was its own ~100px box between the 「대응」 row and the cards, so a 375x812 first fight showed 1.5 cards instead of 3.
+   It is now the second line of the 「대응」 label, in the free space left of the 수치 펼치기 button (the row height does not change). */
+.encounter-screen .encounter-buttons-head .panel-label { flex: 1 1 auto; min-width: 0; }
+/* r225: the threat's move under the 「대응」 label (inside the 44px the buttons already make) and the mark on the cards that answer it. r227 (rubric 16/17/30): that mark was a second ▲, the weapon/barrier kind glyph before the card name; it is now a bordered 「맞는 대응」 tag. */
+.encounter-screen .encounter-buttons-head .panel-label .encounter-threat-move { display: block; margin-top: 1px; color: var(--gold-color); font-size: max(0.75rem, 12px); font-weight: 700; letter-spacing: 0; line-height: 1.2; text-transform: none; white-space: nowrap; }
+.encounter-screen .encounter-buttons .bp-card .bp-card-move { display: inline-block; margin-left: 6px; padding: 0 5px; border: 1px solid rgba(218, 178, 92, 0.7); border-radius: 3px; color: var(--gold-color); font-size: max(0.75rem, 12px); font-style: normal; font-weight: 800; line-height: 1.3; white-space: nowrap; vertical-align: 1px; }
+.encounter-screen .encounter-buttons .bp-card[data-bp-move] { box-shadow: inset 0 0 0 1px rgba(218, 178, 92, 0.45); }
+.encounter-screen .encounter-head-note { display: block; margin: 0; color: var(--text-muted); font-size: max(0.75rem, 12px); font-weight: 500; letter-spacing: 0; line-height: 1.3; text-transform: none; word-break: keep-all; }
+
+/* r168 (rescore r167 row 32): the card with the 「성공 시 부상 → 감염」 recovery line was still 131px at 375 (limit 130; r164 only reached the idle and recovery-card variants). Same card, less padding and line height. */
+@media (max-width: 560px) {
+  .encounter-screen .encounter-buttons .encounter-action-card.bp-card:has([data-bp-recovery-after]) { padding-block: 6px; gap: 3px; }
+  .encounter-screen .encounter-buttons .encounter-action-card.bp-card:has([data-bp-recovery-after]) .bp-card-key { line-height: 1.35; }
+}
+.encounter-screen .encounter-buttons-head .encounter-detail-toggle { flex: 0 0 auto; white-space: nowrap; }
+
+/* r183 (rescore r181 rows 32/40/63): at 375x812 the first fight showed 3 cards from 2 of 3 first-choice variants; the variant whose 「방금 선택」 summary wraps to two lines and whose
+   fight opens with an ambush line put the first card at y=642 (+40 while the route-shift line is up), the third at 812. The threat picture is cropped 150 -> 128px (the pressure bar still
+   rides its bottom edge), the receipt summary stays on one line during a fight (the full list is behind 「자세히」), and the gaps above and inside the response panel are 8px (16px before). Cards, text and sizes are untouched. */
+@media (max-width: 560px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage img.enemy-sprite { max-height: 128px !important; }
+  .part1-app[data-screen-id="BATTLE"] .receipt-panel.last-choice-receipt .receipt-axis-summary { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-line-clamp: unset; }
+  .part1-app .encounter-screen .encounter-layout { gap: 8px; }
+  .part1-app .encounter-screen .battle-actions.encounter-actions { gap: 8px; }
+}
+
+/* r183 (rescore r181 row 39): the settlement card's 「획득」 line — what a victory grants (named items; loot-table draws are counted, their content is rolled afterwards). */
+.encounter-screen .encounter-settlement .encounter-settlement-gain { margin: 0; font-size: 0.84rem; line-height: 1.4; color: var(--text-main); word-break: keep-all; }
+.encounter-screen .encounter-settlement .encounter-settlement-gain b { margin-right: 6px; color: var(--gold-color); font-weight: 700; }
+/* r238: an escape gives a breath back; one line under the 획득 line (the 기력 row below already carries the number). */
+.encounter-screen .encounter-settlement .encounter-settlement-breather { margin: 0; font-size: max(0.75rem, 12px); line-height: 1.35; color: var(--text-muted); word-break: keep-all; }
+/* r183: the card grew by the 「획득」 line (166 -> 191-210px) and on a phone it is taller than the 149px stage it sits at the bottom of, so it covered the place line above. While it shows, the stage is as tall as the card. */
+@media (max-width: 560px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement) { min-height: 236px !important; }
+}
+
+/* r191 (rescore r190 row 70): the one-line receipt summary during a fight (r183) was cut by an ellipsis in every first-strategy 375 run (296-538px of text in a 229px line).
+   It wraps and shows the whole list; the 「자세히」 button stays. */
+@media (max-width: 560px) {
+  .part1-app[data-screen-id="BATTLE"] .receipt-panel.last-choice-receipt .receipt-axis-summary {
+    display: block;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+    line-height: 1.35;
+  }
+}
+
+/* r196 (row 31): an ordinary fight shows its enemy's registry line (behavior + weak points) under the place line, the way a boss shows its rule.
+   Cool tone, not gold, so it does not read as a boss. Wraps to at most two lines on a phone; the 12px floor holds. */
+.encounter-screen .encounter-kind-rule { margin: 4px 0 0; padding: 3px 10px; border-left: 2px solid var(--line-strong); color: #cfe3e6; font-size: 0.82rem; line-height: 1.45; background: rgba(156, 207, 214, 0.07); word-break: keep-all; max-width: 760px; }
+@media (max-width: 640px) {
+  .encounter-screen .encounter-kind-rule { font-size: 0.8rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .encounter-screen .encounter-kind-rule { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; }
+}
+
+/* r197 (rescore r194, row 47): the key-fight rule (a lost boss/extraction/priority>=70 fight does not close its event) as one unclamped line in the encounter header. */
+.encounter-screen .encounter-key-rule { margin: 4px 0 0; padding: 3px 10px; border-left: 2px solid var(--line-strong); color: #f0dcc0; font-size: 0.78rem; line-height: 1.4; background: rgba(227, 163, 75, 0.07); word-break: keep-all; max-width: 760px; }
+
+/* r198 (rescore r197 rows 32/40/63): the one-line rule labels r196/r197 added to the encounter header (kind rule 43+4px, key rule) pushed the third card of a 375x812 first fight (pick 0, with the ambush line)
+   from top 773 to 817, so only two card tops showed. The rule text, its 12px+ size and the 44px targets stay; padding, line height and gaps inside the header give back about 25px. */
+@media (max-width: 640px) {
+  .encounter-screen .encounter-header .eyebrow { margin-bottom: 0; }
+  .encounter-screen .encounter-header h1 { line-height: 1.1; }
+  .encounter-screen .encounter-header .encounter-ambush-line { margin: 3px 0 0; line-height: 1.4; }
+  .encounter-screen .encounter-header .encounter-hint { margin-top: 1px; line-height: 1.4; }
+  .encounter-screen .encounter-header .encounter-kind-rule { margin: 2px 0 0; padding: 1px 8px; line-height: 1.32; }
+  .encounter-screen .encounter-header .encounter-key-rule { margin: 2px 0 0; padding: 1px 8px; line-height: 1.32; }
+}
+
+/* r205 (user review of r204, item 3): on a phone the place line (「철도 인계장 — …하역 구역.」) sat 1-2px above the kind-rule box and read as one block, and the CH04 yard line (37 characters) was cut to one line with an ellipsis.
+   The place line takes up to two lines (no clamp beyond that) and 6px of air before the kind rule. The 12px text size is unchanged. */
+@media (max-width: 640px) {
+  .encounter-screen .encounter-header .encounter-hint { margin: 2px 0 6px; -webkit-line-clamp: 2; }
+  .encounter-screen .encounter-header .encounter-kind-rule { margin-top: 0; }
+}
+
+/* r205 (rescore r204, item 8): the r198 / r183 give-backs keep 3 card tops on a 375x812 first fight, but a 360x740 phone showed 2 (third card top 800 in a 740px screen).
+   Below 375px the picture band is 100px (the pressure bar still rides its bottom edge), the receipt summary, the screen padding and the response panel give back a few px; the item-3 air above stays. */
+@media (max-width: 374px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage img.enemy-sprite { max-height: 100px !important; }
+  .part1-app[data-screen-id="BATTLE"] .last-choice-receipt { padding-block: 4px; }
+  .part1-app .encounter-screen .battle-actions.encounter-actions { padding-top: 6px; padding-bottom: 8px; gap: 6px; }
+  .part1-app .encounter-screen { padding-top: 6px; gap: 6px; }
+}
+
+/* r206: the 100px band below 375px kept the middle of the picture, so the head sat under the pressure label and only the torso showed.
+   The band now keeps the upper part of the picture (heads and upper bodies). Band height and card count are unchanged. */
+@media (max-width: 374px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage img.enemy-sprite { object-position: 50% 22%; }
+}
+
+/* r207 (closeout A2): below 375px the boss entry card (absolute, inset 0) sat in the 121px stage with 133px of text, so the 「중대 감염체 · 제N장」 line and 「누르면 바로 시작」 were cut 6px each.
+   Only while that card is up, the stage is 9rem tall and the card gives back padding, gap and line height. An ordinary fight is untouched (the r205/r206 100px band and three card tops stay). */
+@media (max-width: 374px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-boss-card) { min-height: 9rem !important; }
+  .part1-app .encounter-screen .encounter-boss-card { padding: 6px 16px; gap: 5px; }
+  .part1-app .encounter-screen .encounter-boss-card span { line-height: 1.45; }
+}
+
+/* r234 (rubric 33): the 320x640 boss fight's first screen put the second card's bottom 12-60px under the window edge in the key-fight hand (card two inside the window: 5/6, 0/6, 0/6, 0/6, 0/6 over the five bosses).
+   Nothing is removed: the boss card keeps all four lines (kind + chapter, name, rule, 「누르면 바로 시작」) in a 7.5rem stage instead of 9rem (padding, gap and line height give back about 24px; its text stays 12px or more),
+   and in a boss fight the two header lines that only set the scene (the ambush line and the place line) are one line each with an ellipsis, the whole line in its tooltip (about 36px). The 100px ordinary-fight band and card tops are untouched. */
+@media (max-width: 374px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-boss-card) { min-height: 7.5rem !important; }
+  .part1-app .encounter-screen .encounter-boss-card { padding: 4px 12px; gap: 3px; }
+  .part1-app .encounter-screen .encounter-boss-card span { line-height: 1.35; font-size: 0.86rem; }
+  .part1-app .encounter-screen .encounter-boss-card strong { font-size: 1.1rem; line-height: 1.2; }
+  .part1-app .encounter-screen[data-encounter-kind="boss"] .encounter-header .encounter-ambush-line,
+  .part1-app .encounter-screen[data-encounter-kind="boss"] .encounter-header .encounter-hint { -webkit-line-clamp: 1; }
+  /* r238 (rubric 33, USER-20261204-P1-R238-STAMINA-BALANCE): the first ordinary fight of a chapter at 320x640 (header 144px: eyebrow, name, ambush line, two-line place line, two-line kind rule) put card two's bottom at 651px in the r237 and r238 runs (11px under the edge).
+     The place line is one line with an ellipsis like the boss's (its whole text is the tooltip); the ambush line and the kind rule (weakness, what answers it) keep their lines. Header 144 -> 127px in all 25 ordinary fights (DEV probe, card-two bottom 17px higher). */
+  .part1-app .encounter-screen .encounter-header .encounter-hint { -webkit-line-clamp: 1; }
+}
+
+/* r207 (closeout A4): on a phone the pressure bar rides the bottom 56px of the threat picture (index.css, gamer review 68). When the picture fails there is nothing to ride:
+   the stage folded to 21px and the bar, pulled 56px up, was cut away with the number the fight is about. Without a picture the bar sits in the stage on its own. */
+@media (max-width: 640px) {
+  .encounter-screen .battle-stage.encounter-stage:has(img.enemy-sprite[data-part1-img-failed]),
+  .encounter-screen .battle-stage.encounter-stage:has(.battle-placeholder) { min-height: 96px !important; }
+  .encounter-screen .battle-stage.encounter-stage:has(img.enemy-sprite[data-part1-img-failed]) .encounter-pressure,
+  .encounter-screen .battle-stage.encounter-stage:has(.battle-placeholder) .encounter-pressure { margin-top: 0; }
+}
+/* r207 (A4, measured): the bar is also lifted 20px by the desktop rule's `bottom` once it is position: relative; without a picture that put its label 11px above the stage. */
+@media (max-width: 640px) {
+  .encounter-screen .battle-stage.encounter-stage:has(img.enemy-sprite[data-part1-img-failed]) .encounter-pressure,
+  .encounter-screen .battle-stage.encounter-stage:has(.battle-placeholder) .encounter-pressure { bottom: auto; }
+}
+
+/* r214 (N1): the first-fight note is its own 16px line under the button row. Below 375px that line pushed the third card top from 739 to 757 on a 360x740 screen, so on the fights that show the note
+   (the first one of a browser) the picture band is 80px instead of 100px; the pressure bar still rides its bottom edge and every later fight keeps the 100px band. */
+@media (max-width: 374px) {
+  .part1-app .encounter-screen[data-first-note="true"] .battle-stage.encounter-stage img.enemy-sprite { max-height: 80px !important; }
+}
+
+/* r212: 「이 교전 자동 진행」 sits beside 「수치 펼치기」; the record of what it chose (one short line per round) and its stop reason sit in one panel under the header. */
+.encounter-screen .encounter-head-actions { display: flex; flex: 0 0 auto; gap: 6px; align-items: center; }
+.encounter-screen .encounter-auto-toggle { flex: 0 0 auto; white-space: nowrap; }
+.encounter-screen .encounter-auto-toggle[aria-pressed="true"] { background: rgba(219, 176, 92, 0.16); color: var(--gold-color); }
+.encounter-screen .encounter-auto-toggle:disabled { opacity: 0.5; cursor: default; }
+.encounter-screen .encounter-auto-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; margin: 4px 0 0; }
+.encounter-screen .encounter-auto-log { grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; color: var(--text-muted); font-size: max(0.75rem, 12px); line-height: 1.35; word-break: keep-all; }
+.encounter-screen .encounter-auto-log li { padding: 1px 0; }
+.encounter-screen .encounter-auto-log li:last-child { color: var(--text-color, #e8e4da); }
+.encounter-screen .encounter-auto-note { margin: 0; color: var(--text-muted); font-size: max(0.75rem, 12px); line-height: 1.3; word-break: keep-all; }
+/* r213: injury or infection at 80% or more no longer stops the run; this line above the log keeps that visible. */
+.encounter-screen .encounter-auto-vitals { grid-column: 1 / -1; margin: 0; color: var(--hf-danger, #e34b4b); font-size: max(0.75rem, 12px); font-weight: 700; line-height: 1.3; word-break: keep-all; }
+.encounter-screen .encounter-auto-skip { flex: 0 0 auto; white-space: nowrap; }
+
+/* r215 (first fight at the large text size): the first fights of a browser show the note under the button row, and at 112.5% text it took two lines and the picture band stayed 128px (375) / 80px (below 375),
+   so the third card top fell below the screen (375x812: 894, 360x740: 821). Only while that note shows and the text size is large: the note is 12px (one line) and the picture band is 60px; the pressure bar
+   still rides its bottom edge. The 375 / below-375 fixed-px blocks above and every later fight are unchanged. */
+@media (max-width: 560px) {
+  :root[data-font-scale="large"] .part1-app .encounter-screen[data-first-note="true"] .battle-stage.encounter-stage img.enemy-sprite { max-height: 60px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen[data-first-note="true"] .encounter-head-note { font-size: 12px; }
+}
+
+/* r218 (large text, 360x740, first fight): the third card top was 782, 42px under the screen (r215). Below 375px only, while the first-fight note shows and the text size is large: gaps, padding and line spacing of the header, the stage, the
+   exposure row and the first cards are tighter (the card list gap 8 -> 5px, card padding 9 -> 6px, picture band 60 -> 48px; line height only, no font size, colour or contrast changes). Third card top 782 -> 728. 375 and wider and every later fight are unchanged. */
+@media (max-width: 374px) {
+  :root[data-font-scale="large"] .part1-app .encounter-screen[data-first-note="true"] .encounter-actions { padding-block: 6px !important; gap: 4px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen[data-first-note="true"] .encounter-layout { gap: 4px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen[data-first-note="true"] .encounter-buttons { gap: 5px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen[data-first-note="true"] .encounter-buttons .encounter-action-card.bp-card { padding-block: 6px !important; gap: 3px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen[data-first-note="true"] .battle-stage.encounter-stage img.enemy-sprite { max-height: 48px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen[data-first-note="true"] .encounter-pressure { margin-top: -48px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen[data-first-note="true"] .survivor-panel { gap: 2px 10px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen[data-first-note="true"] .encounter-tags .status-chip { min-height: 22px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen[data-first-note="true"] .encounter-ambush-line { line-height: 1.3 !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen[data-first-note="true"] .encounter-hint { margin-top: 0 !important; line-height: 1.3 !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen[data-first-note="true"] .encounter-kind-rule { padding-block: 0 !important; line-height: 1.25 !important; }
+}
+
+/* r224 (USER-20261201-P1-R224-APP-SCREENS-STABILITY, rubric 34): at the large text size on a phone (360x740) a fight showed one whole card and the top of a second (the second card's bottom 63px (ordinary) to 91px (boss) below the screen).
+   The picture band is 60px like the first-fight rule above (the pressure bar still rides its bottom edge), the place line is one line, and the chip row, the vitals and the title give back a few px. Text sizes stay: the 12px floor and the 44px targets are not touched. */
+@media (max-width: 560px) {
+  :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage img.enemy-sprite { max-height: 60px !important; }
+  :root[data-font-scale="large"] .part1-app[data-screen-id="BATTLE"] .last-choice-receipt { padding-block: 4px; }
+  /* the 「방금 선택」 label keeps both its lines (a one-line cut with an ellipsis lost the end of the sentence); the room comes from the chip row, the vitals and the title below. */
+  :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-tags .status-chip { min-height: 22px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .survivor-panel { gap: 2px 10px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-header h1 { font-size: 1.45rem !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-header .encounter-hint { -webkit-line-clamp: 1; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-buttons { gap: 5px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-buttons .encounter-action-card.bp-card { padding-block: 6px !important; }
+}
+
+/* r227 (eval r226 rows 33/34): on a 320x640 phone no hand showed two cards on the first screen (the second card's bottom 42-110px under the fold, 0/16) and the large-text 360 boss showed two in 8/16.
+   The r224 large-text give-backs (picture band, card padding and gaps, chip row, vitals, title) now also apply below 341px at the normal text size; the 12px floor, the 44px targets and every line of text stay. */
+@media (max-width: 340px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage img.enemy-sprite,
+  .part1-app .encounter-screen[data-first-note="true"] .battle-stage.encounter-stage img.enemy-sprite { max-height: 64px !important; }
+  .part1-app .encounter-screen .encounter-buttons { gap: 5px !important; }
+  .part1-app .encounter-screen .encounter-buttons .encounter-action-card.bp-card { padding-block: 6px !important; gap: 3px !important; }
+  .part1-app .encounter-screen .survivor-panel { gap: 2px 10px !important; }
+  .part1-app .encounter-screen .encounter-tags .status-chip { min-height: 22px !important; }
+  .part1-app .encounter-screen .encounter-header h1 { font-size: 1.45rem !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage .encounter-pressure { padding-top: 14px !important; padding-bottom: 4px !important; gap: 4px !important; }
+}
+/* r227: the same compact pressure panel (14px above, 4px below, 4px gap; the bar still rides the bottom edge of the picture) for the large text size on a 360px phone, where the boss hand's second card ended up to 25px under the fold. */
+@media (max-width: 374px) {
+  :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage .encounter-pressure { padding-top: 14px !important; padding-bottom: 4px !important; gap: 4px !important; }
+}
+
+/* r228 (rubric 33): at 320 the exposure panel / 「대응」 row (label + 「이 교전 자동 진행」 + 「수치 펼치기」) needed 305px but the card is 272px wide, so the grid track grew to 305px and the whole response column (the first-round note, the cards,
+   「수치 펼치기」) ran 10px past the window edge (the r227 check measured the document width, which a clipped column does not change). The column is now exactly the card width (a track that may shrink to 0), and the auto button's text may take two lines
+   (the row stays 44px) so the row fits 272px. */
+@media (max-width: 640px) {
+  .part1-app .encounter-screen .encounter-actions { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 340px) {
+  .part1-app .encounter-screen .encounter-buttons-head .encounter-auto-toggle { flex: 0 1 auto; max-width: 88px; white-space: normal; line-height: 1.2; padding: 4px 8px; text-align: center; }
+}
+
+/* r228 (rubric 33/34): the overflow fix above gives the response column its true 272px (320) / 312px (360); the cards wrapped their title and chance line more and the second card fell back under the fold (320 ordinary 10/16 -> 6/16, large 360 boss 13/16 -> 5/16 on the layout probe).
+   Below 375px the screen and the response panel give back side padding (12 -> 8px each side, the cards' own 13 -> 9px), the card title is 0.95rem (15.2px, text floor 12px untouched), and the gaps between the stacked blocks are 6px / 4px.
+   Only paddings, gaps and the title size: every line of text, the 44px targets and the 12px floor stay. */
+@media (max-width: 374px) {
+  .part1-app .encounter-screen { padding-inline: 8px !important; gap: 6px !important; }
+  .part1-app .encounter-screen .encounter-actions { padding: 8px 8px !important; }
+  .part1-app .encounter-screen .encounter-layout { gap: 4px !important; }
+  .part1-app .encounter-screen .encounter-buttons .encounter-action-card.bp-card { padding-inline: 9px !important; }
+  .part1-app .encounter-screen .encounter-buttons .bp-card-title { font-size: 0.95rem !important; }
+}
+
+/* r228: the real first screen of a fight carries more than the layout probe's (the 「방금 선택」 strip, a two-line boss/ambush box, five exposure chips that wrap, a two-line read line in the pressure panel). Below 375px the exposure chips,
+   the header lines, the receipt strip and the pressure panel give back padding and line spacing (measured on the same real hands: -20 to -49px, mean -27, at 320; no text, size or target change). */
+@media (max-width: 374px) {
+  .part1-app .encounter-screen .encounter-tags { gap: 3px !important; }
+  .part1-app .encounter-screen .encounter-tags .status-chip { padding: 2px 3px !important; }
+  .part1-app .encounter-screen .survivor-panel { gap: 2px 8px !important; }
+  .part1-app .encounter-screen .encounter-boss-rule { margin-top: 2px !important; line-height: 1.3 !important; }
+  .part1-app .encounter-screen .encounter-header .encounter-hint,
+  .part1-app .encounter-screen .encounter-ambush-line { line-height: 1.3 !important; margin-top: 0 !important; }
+  .part1-app .encounter-screen .encounter-header h1 { font-size: 1.3rem !important; }
+  .part1-app[data-screen-id="BATTLE"] .last-choice-receipt { padding: 2px 8px !important; }
+  .part1-app[data-screen-id="BATTLE"] .part1-receipt-strip { margin-block: 0 !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage .encounter-pressure { padding-top: 10px !important; padding-bottom: 2px !important; gap: 2px !important; }
+}
+
+/* r228 (second pass, same real hands: second card bottom -29 to -37px, 1/10 -> 6/10 at 320): below 375px the cards give back vertical padding (6 -> 4px), row gap (3 -> 1px), line heights (chance line 1.45 -> 1.3, title 1.35 -> 1.25) and the gap between cards (5 -> 4px);
+   the response panel's top padding is 4px and its row gap 2px, the 「대응」 row has no top margin, the screen gap is 4px, the title line is 1.1. Same text, sizes (title 15.2px, 12px floor) and 44px targets. */
+@media (max-width: 374px) {
+  .part1-app .encounter-screen .encounter-buttons .encounter-action-card.bp-card { padding-block: 4px !important; gap: 1px !important; }
+  .part1-app .encounter-screen .encounter-buttons .bp-card-key { line-height: 1.3 !important; }
+  .part1-app .encounter-screen .encounter-buttons .bp-card-title { line-height: 1.25 !important; }
+  .part1-app .encounter-screen .encounter-buttons { gap: 4px !important; }
+  .part1-app .encounter-screen .encounter-actions { padding: 4px 8px 8px !important; gap: 2px !important; }
+  .part1-app .encounter-screen .encounter-buttons-head { margin-top: 0 !important; }
+  .part1-app .encounter-screen .survivor-panel { row-gap: 1px !important; }
+  .part1-app .encounter-screen { gap: 4px !important; }
+  .part1-app .encounter-screen .encounter-header h1 { line-height: 1.1 !important; }
+  .part1-app .encounter-screen .encounter-header .eyebrow { margin-bottom: 0 !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage .encounter-pressure { line-height: 1.25 !important; }
+}
+
+/* r228: the partial chance sits at the end of the cost line below 375px (BattleScreen bp-card-partial-key) so the card name gets the whole title row; from 375px up it stays in the title row. */
+.encounter-screen .encounter-buttons .bp-card-partial-key { display: none; }
+@media (max-width: 374px) {
+  .part1-app .encounter-screen .encounter-buttons .bp-card-partial-title { display: none !important; }
+  .part1-app .encounter-screen .encounter-buttons .bp-card-partial-key { display: inline; margin-left: auto; padding-left: 8px; }
+}
+
+/* r229 (rubric 22/23): a lost fight's settlement says what ended it (fatal roll) on its first line, and names the event's own defeat effects in one line under the numbers (the numbers are the total the HUD shows). */
+.encounter-screen .encounter-settlement .encounter-settlement-cause { margin: 0; font-size: max(0.84rem, 12.5px); line-height: 1.4; color: #ffb3ab; word-break: keep-all; }
+.encounter-screen .encounter-settlement .encounter-settlement-defeat { margin: 0; font-size: max(0.8rem, 12.5px); line-height: 1.4; color: var(--text-muted); word-break: keep-all; }
+
+/* r229: the settlement panel is taller than the 236px a phone stage keeps for it whenever it carries the cause line (a lost fight), the event-effects line, or the one-time auto-run tip (measured: lost 266-310px, escape with the effects line 224-235px,
+   with the tip 272-291px, lost with the tip 334-378px; large text +10..+30px), so the label on top was cut by the stage. The stage keeps room for the lines that are in it; more :has() terms = the more specific rule wins. */
+@media (max-width: 560px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-defeat) { min-height: 260px !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-tip) { min-height: 300px !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-cause) { min-height: 304px !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-tip):has(.encounter-settlement-defeat) { min-height: 328px !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-cause):has(.encounter-settlement-defeat) { min-height: 338px !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-cause):has(.encounter-settlement-tip) { min-height: 378px !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-cause):has(.encounter-settlement-defeat):has(.encounter-settlement-tip) { min-height: 416px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-defeat) { min-height: 276px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-tip) { min-height: 320px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-cause) { min-height: 326px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-tip):has(.encounter-settlement-defeat) { min-height: 352px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-cause):has(.encounter-settlement-defeat) { min-height: 360px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-cause):has(.encounter-settlement-tip) { min-height: 404px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement-cause):has(.encounter-settlement-defeat):has(.encounter-settlement-tip) { min-height: 452px !important; }
+}
+
+/* r230 (rubric 16/33): the first-fight note is one 44px line (it was a paragraph of 79px at 320, 58-68px at 375) that opens the full text under it. The line names the note's one number (the 「맞는 대응」 bonus);
+   the whole explanation is one tap away and is still the same <p> (data-part1-battle-note on the wrapper). */
+.encounter-screen .encounter-head-note-fold { display: grid; gap: 4px; margin: 0; }
+.encounter-screen .encounter-head-note-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 4px 10px; margin: 0;
+  border: 1px solid var(--line-soft); border-radius: 4px; background: rgba(156, 207, 214, 0.06); color: var(--text-muted);
+  font: inherit; font-size: max(0.75rem, 12px); font-weight: 700; line-height: 1.25; text-align: left; cursor: pointer;
+}
+.encounter-screen .encounter-head-note-toggle > span:first-child { min-width: 0; flex: 1 1 auto; word-break: keep-all; }
+.encounter-screen .encounter-head-note-toggle > span:last-child { flex: 0 0 auto; color: var(--accent-color); white-space: nowrap; }
+.encounter-screen .encounter-head-note-toggle[aria-expanded="true"] { background: rgba(156, 207, 214, 0.12); }
+/* r231 (rubric 36): the settlement panel sat absolutely at the bottom of a stage whose height was a guess per line combination (min-height above), so a long 「획득」 list (3 named items wrapping to 3 lines at 320) or large text made the panel taller than the stage and the stage cut its top 6-8px (4 of 84 real panels). While a panel shows, a phone stage is a one-cell grid and the panel is an ordinary item at its bottom: the stage is always as tall as the panel (the guessed min-heights stay as the floor). Measured by probe_settlement_fit_r231.mjs with the longest real wording: top clip +19..+66px -> -1 (320, large text). */
+@media (max-width: 720px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement) { display: grid !important; align-items: end; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement) > :not(.encounter-scanner):not(.encounter-stamp):not(.bp-popup-stack) { grid-area: 1 / 1; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage .encounter-settlement { position: relative !important; inset: auto !important; margin: 0 8px 2px; }
+}
+/* r231 (rubric 33): the 320 first fight showed the second card inside a 640px window in 7-11 of 16 real hands (r230 preview runs; the hand decides, a card is 68-96px). Below 375px the remaining padding and gaps give back 22-28px without touching any text, size or 44px target:
+   card block padding 4 -> 3px and card gap 4 -> 2px, the threat-kind and key-rule boxes lose their 1px padding, the place line keeps 2px (was 6px) before the kind rule, the pressure panel's top padding 10 -> 6px, the chip row's padding 2 -> 1px,
+   the collapsed 「방금 선택」 band has no block padding (its 44px button sets the height) and the response panel's top padding is 2px. Measured per rule on the same real hands (EXPERIMENTS, preview r230 320x640 first): hint margin -4, panel padding -2 (the rest on the DEV hand). */
+@media (max-width: 374px) {
+  .part1-app .encounter-screen .encounter-buttons .encounter-action-card.bp-card { padding-block: 3px !important; }
+  .part1-app .encounter-screen .encounter-buttons { gap: 2px !important; }
+  .part1-app .encounter-screen .encounter-header .encounter-kind-rule,
+  .part1-app .encounter-screen .encounter-header .encounter-key-rule { padding-block: 0 !important; }
+  .part1-app .encounter-screen .encounter-header .encounter-hint { margin-bottom: 2px !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage .encounter-pressure { padding-top: 6px !important; }
+  .part1-app .encounter-screen .encounter-tags .status-chip { padding-block: 1px !important; }
+  .part1-app[data-screen-id="BATTLE"] .last-choice-receipt { padding-block: 0 !important; }
+  .part1-app .encounter-screen .encounter-actions { padding-top: 2px !important; }
+}
+/* r231 (rubric 48): the battle log scrolls (max-height) so it is a keyboard stop (tabindex 0, axe scrollable-region-focusable); it shows where the focus is. */
+.encounter-screen .battle-log-list:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+/* r232 (rubric 48): the exposure panel's DOM reads 「부상 누적 0」 (name, then number); the number is still drawn first. */
+.encounter-screen .survivor-vitals strong { order: -1; }
+
+/* r232 (USER-20261203-P1-R232-NAMES-AXIS-375, rubric 33/32): at 375-430px (375x812 first) the first fight showed the second card whole in 11/16 real hands (r231 grading) and the automatic runs in 4/14; the second card's bottom stood 1-67px under the window.
+   The 100px picture band (the pressure bar still rides its bottom edge) and the padding / gap / line-height give-backs that already hold below 375px (r205, r228, r231) now hold from 375 to 430px as well. Same text, 12px floor, 44px targets and card order;
+   only the picture crop (128 -> 100px), paddings, gaps and line spacing. Measured on the same 16 real hands (DEV, driver EXPERIMENTS, 375x812 first): second card bottom -131..-144px, 13/16 -> 16/16 inside 812 (largest bottom 694). */
+@media (min-width: 375px) and (max-width: 430px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage img.enemy-sprite { max-height: 100px !important; }
+  .part1-app .encounter-screen .encounter-buttons .encounter-action-card.bp-card { padding-block: 3px !important; gap: 1px !important; }
+  .part1-app .encounter-screen .encounter-buttons { gap: 2px !important; }
+  .part1-app .encounter-screen .encounter-header .encounter-kind-rule,
+  .part1-app .encounter-screen .encounter-header .encounter-key-rule { padding-block: 0 !important; }
+  .part1-app .encounter-screen .encounter-header .encounter-hint { margin-top: 0 !important; margin-bottom: 2px !important; line-height: 1.3 !important; }
+  .part1-app .encounter-screen .encounter-ambush-line { margin-top: 0 !important; line-height: 1.3 !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage .encounter-pressure { padding-top: 6px !important; padding-bottom: 2px !important; gap: 2px !important; }
+  .part1-app .encounter-screen .encounter-tags { gap: 3px !important; }
+  .part1-app .encounter-screen .encounter-tags .status-chip { padding-block: 1px !important; }
+  .part1-app[data-screen-id="BATTLE"] .last-choice-receipt { padding-block: 0 !important; }
+  .part1-app[data-screen-id="BATTLE"] .part1-receipt-strip { margin-block: 0 !important; }
+  .part1-app .encounter-screen .encounter-actions { padding-top: 2px !important; gap: 4px !important; }
+  .part1-app .encounter-screen .encounter-layout { gap: 4px !important; }
+  .part1-app .encounter-screen { gap: 4px !important; }
+  .part1-app .encounter-screen .encounter-header h1 { line-height: 1.1 !important; }
+}
+
+
+/* r234 (rubric 22): one line under the hand when a card shows 「치명 N%」: what losing the fight does to the gauges from where they stand now (text built in BattleScreen from the event's defeat effects; not a button, not a press). */
+.encounter-screen .encounter-fatal-lose { margin: 6px 0 0; padding: 4px 8px; border-left: 2px solid var(--line-danger); background: rgba(255, 92, 79, 0.08); color: #ffb3ab; font-size: max(0.78rem, 12px); line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* r235 (rubric 33): the first key fight's rule is two sentences (two lines on a phone). Up to 400px the first time shows the one-line form with a ▾ that opens the full text (nothing removed); wider screens show the full text, no button. After the first key fight the one-line form is all there is (unchanged).
+   The ▾ is a 44px touch target laid over the right end of the one line (absolute, so the line stays 16px high; the text ends well before it); opened, the text takes two lines with room on the right for it. */
+.encounter-screen .encounter-key-rule .encounter-key-rule-short, .encounter-screen .encounter-key-rule .encounter-key-rule-more { display: none; }
+@media (max-width: 400px) {
+  .encounter-screen .encounter-key-rule[data-key-rule-open] { position: relative; }
+  .encounter-screen .encounter-key-rule[data-key-rule-open="false"] .encounter-key-rule-long { display: none; }
+  .encounter-screen .encounter-key-rule[data-key-rule-open="false"] .encounter-key-rule-short { display: inline; }
+  .encounter-screen .encounter-key-rule[data-key-rule-open="true"] { padding-right: 46px; }
+  .encounter-screen .encounter-key-rule .encounter-key-rule-more { display: flex; align-items: center; justify-content: center; position: absolute; z-index: 3; right: 0; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; color: var(--gold-color); font: inherit; font-weight: 800; cursor: pointer; }
+  .encounter-screen .encounter-key-rule[data-key-rule-open="true"] .encounter-key-rule-more { top: 0; transform: none; }
+  .encounter-screen .encounter-key-rule .encounter-key-rule-more:focus-visible { outline: 2px solid var(--gold-color); outline-offset: -2px; }
+}
+
+/* r235 (rubric 22/23): the fatal line is a head (what is added) and one block per card result, so the per-card numbers read as a list instead of one long sentence. */
+.encounter-screen .encounter-fatal-lose .encounter-fatal-lose-head { display: block; }
+.encounter-screen .encounter-fatal-lose .encounter-fatal-lose-row { display: block; margin-top: 2px; padding-left: 8px; text-indent: -8px; }
+
+/* r236 (USER-20261204-P1-R236-EVENT-CARDS-BATTLE-RULES, rubric 17/33): a card that pays for its sure success says so in the key row (「성공해도 기력 −N」), and with the first-card cap gone most first cards carry the 「성공하면 이탈 가능」 tag.
+   Both together made the 320 card a row taller (card two inside the first window 14/16 -> 8/16 in a DEV run). At 400px and under the tag reads 「이탈 가능」 (the long text stays for a screen reader) and the generic 「빠져나가기」 tag is kept for a screen reader only, so the price fits the tag row. */
+.encounter-screen .encounter-buttons .bp-card-price { color: var(--gold-color); white-space: nowrap; font-size: 0.8rem; font-weight: 700; }
+.encounter-screen .encounter-buttons .bp-tag-short { display: none; }
+@media (max-width: 400px) {
+  .encounter-screen .encounter-buttons .bp-tag-escape .bp-tag-long,
+  .encounter-screen .encounter-buttons .bp-card-tags .bp-tag-slip {
+    position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important;
+  }
+  .encounter-screen .encounter-buttons .bp-tag-escape .bp-tag-short { display: inline; }
+}
+
+/* r237 (USER-20261204-P1-R237-FOLD-VOICE-PRICE, rubric 23): the line under the hand is the head and the worst card at every fight; the per-card list opens behind 「다른 카드 보기 ▾」 (a 44px row under the line, in the flow: nothing is laid over text). */
+.encounter-screen .encounter-fatal-wrap { margin: 6px 0 0; }
+.encounter-screen .encounter-fatal-wrap .encounter-fatal-lose { margin: 0; }
+.encounter-screen .encounter-fatal-more { display: block; width: 100%; min-height: 44px; margin: 0; padding: 0 8px; border: 0; border-left: 2px solid var(--line-danger); background: rgba(255, 92, 79, 0.05); color: #ffb3ab; font: inherit; font-size: max(0.78rem, 12px); text-align: left; cursor: pointer; }
+.encounter-screen .encounter-fatal-more:focus-visible { outline: 2px solid var(--gold-color); outline-offset: -2px; }
+
+/* r243 (USER-20261206-P1-R243-NARROW-READING, rubric 34): at the large text size on a 360x740 phone the boss fight's first hand (entry card still up, first-fight note showing, the chip row on two lines: 「구조 라인」 + 「전원 보조」 + a kit)
+   ended its second card at 750-751px, 10px under the window (r242 grading: 748). While the entry card is up the stage was 7.5rem, which is 135px at 112.5 % text, around a text block of 87px (rule on one line) or 108px (two lines).
+   Below 375px at the large size the stage is 114px while the card is up and the card's block padding is 2px: the four lines (kind + chapter, name, rule, 「누르면 바로 시작」) keep their sizes and all of them stay inside (108 + 4).
+   Nothing else moves; once the card is tapped away the stage is the picture band as before. */
+@media (max-width: 374px) {
+  :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-boss-card) { min-height: 114px !important; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-boss-card { padding-block: 2px; }
+}
+
+/* r245 (USER-20261206-P1-R245-LARGE-TEXT-TERMS, rubric 34): the large-text 320x640 boss first hand had its first card end at 705px and the second at 834px (window 640px). In a boss fight under 375px at the large text size
+   (data-boss-head-fold on the screen, set by BattleScreen.tsx only at that size) the header is folded: while the boss entry card is up ("entry") it is the name on one line (the card repeats the kind, the chapter and the rule);
+   once the card is gone, by a press or by its own 3.2 s timer ("rule"), it is the name and the rule line, and 「설명 ▾」 draws the eyebrow, the kind chip, the ambush line, the place line and the key-fight line again (one press, nothing is removed).
+   The state chips of that fight are one line with a 「+N ▾」 button (tagChips). Normal text size, 375px and wider, ordinary fights: no attribute, nothing here applies.
+   (:root[data-font-scale] is in the selectors only to outrank the large-text title size above.) */
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-header .eyebrow,
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-header .encounter-alert,
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-header .encounter-ambush-line,
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-header .encounter-hint,
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-header .encounter-kind-rule,
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-header .encounter-key-rule { display: none !important; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-header h1 { font-size: 1.05rem !important; line-height: 1.25 !important; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-header h1 { padding-right: 76px; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-header .encounter-boss-rule { margin-top: 2px !important; }
+.part1-app .encounter-screen .encounter-head-more { appearance: none; display: inline-flex; align-items: center; justify-content: flex-end; min-width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.part1-app .encounter-screen .encounter-head-more .status-chip { pointer-events: none; white-space: nowrap; min-height: 22px; padding: 2px 7px; font-size: 0.74rem; }
+/* r246 (USER-20261206-P1-R246-FOLD-LINES, r245 report ⑥-3): when the entry card left, the hand moved 16px down (header 24 -> 90px with the rule on three lines, stage 114 -> 64px) and from the second hand on the second card's top stood on the
+   window's edge (639 of 640).
+   - 「설명 ▾」 is also drawn while the entry card is up (BattleScreen.tsx). The 44px button starts at the header's top (in r245 its upper 10px lay under the 「방금 선택」 strip) and reaches down over the entry card's corner or the rule's
+     first line; it is above both, its chip stays on the name line.
+   - The folded header shows two lines of the rule (「설명 ▾」 draws the whole rule with the other lines; the text stays in the page for a screen reader). In the second half only the 「후반: …」 clause is drawn there (the clause that
+     says what works now), not the first two lines of a three-line rule.
+   - Until the first card is played (data-boss-first-hand) the folded header is as tall as the room the entry state used (name 24px + stage 114px + 8px of padding the folded state gives up = header 94px + stage 48px + ... measured: the first card stays at 450px), so the hand stands still when the card leaves.
+   - The pressure box is drawn 12px above its place (top: -12px), which left 12px of empty stage under it; in the folded state the stage ends where the box ends. From the second hand on the header is as tall as its lines. */
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-head-more { position: absolute; top: 0; right: 0; z-index: 6; align-items: flex-start; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-header .encounter-boss-rule { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-header .encounter-boss-rule[data-boss-late="true"] .encounter-boss-rule__early { display: none; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"][data-boss-first-hand="true"] .encounter-header { min-height: 104px; box-sizing: border-box; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .battle-stage.encounter-stage .encounter-pressure { margin-bottom: -12px; }
+/* (first chain's preview 8d4933ba, eval probe from the chapter-4 save: with a three-line 「방금 선택」 strip, the second-half rule on two lines and a 200px first card, the second hand's second card still began at 653 of 640.
+   A new browser's first fight carries the 「첫 교전 안내」 row (44px) above the hand; once the first card has been played, the folded header keeps that row behind 「설명 ▾」 with the other lines, as the header's own lines are.) */
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"]:not([data-boss-first-hand]) .encounter-head-note-fold { display: none !important; }
+/* (the stage's 6px under the box and the 6px above the vitals are 2px each in the folded state; the line under the bar keeps its numbers on one line: a long card name is cut with 「…」 before 「94% / 치명 5%」 would wrap and push
+   the hand 19px down, the name is the card the player has just pressed) */
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .battle-stage.encounter-stage { padding-bottom: 2px !important; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-actions { padding-top: 2px !important; gap: 2px !important; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-layout { gap: 2px !important; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-readout[data-has-odds="true"] { display: flex; column-gap: 0.3em; min-width: 0; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-readout .encounter-readout__name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-readout .encounter-readout__odds { flex: none; white-space: nowrap; }
+.part1-app .encounter-screen .encounter-tags[data-tags-fold="on"] { flex-wrap: nowrap !important; }
+.part1-app .encounter-screen .encounter-tags-more { appearance: none; flex: none; display: inline-flex; align-items: flex-end; justify-content: flex-end; min-width: 44px; height: 44px; margin: -22px 0 0 auto; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.part1-app .encounter-screen .encounter-tags-more .status-chip { pointer-events: none; white-space: nowrap; }
+
+/* r247 (USER-20261206-P1-R247-SHORTCUT-BOSS, r246 report ⑥-3): in the same folded state (boss fight, large text, under 375px, 「설명 ▾」 not pressed) a first card of about 200px left 55px of the second card in a 640px window.
+   - BattleScreen.tsx groups the partial chance and the two notes (repeat, second half) in .bp-card-notes. Outside the fold the group is display: contents: its three children are flex items of the key block exactly as before.
+     In the fold it is one running text (「부분 18% · 후반 · … · 성공률 +12%p」) cut after two lines with 「…」; a card still taller than 170px gets one line (data-bp-tight="1"), then none and 「…」 after the cost line ("2").
+     Chance, price, tags and the failure cost stay whole; 「설명 ▾」 takes the fold off and every line is drawn again.
+   - The result stamp stood on the pressure box (the stage is only that box in the fold: 76px) and covered the number line and the readout for 1.2 s. In the fold it is drawn above the stage and above the box (which starts 12px over the stage's top), over the header's lines. */
+.encounter-screen .encounter-buttons .bp-card-notes { display: contents; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card-notes { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; flex: 0 0 100%; min-width: 0; font-size: 0.8rem; line-height: 1.35; text-align: left; word-break: keep-all; overflow-wrap: anywhere; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card-notes > * { display: inline !important; margin: 0 !important; padding: 0 !important; font-size: inherit !important; line-height: inherit !important; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card-notes > * + *::before { content: " · "; color: var(--text-muted); }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight] .bp-card-notes { -webkit-line-clamp: 1; line-clamp: 1; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight="2"] .bp-card-notes { display: none; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight="2"] .bp-card-costs::after { content: " …"; color: var(--text-muted); }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .battle-stage.encounter-stage { overflow: visible !important; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .battle-stage.encounter-stage > .encounter-stamp { top: auto; bottom: calc(100% + 14px); left: 0; right: 0; background: rgb(5, 7, 8); }
+
+/* r248 (USER-20261206-P1-R248-BOSS-STAMP, r247 report ⑥-1/3/4, r247 grading rows 34/36).
+   1. Large-text boss fight under 375px, first hand: the second card showed 14px of a 640px window (first card 471-621). Three things give room back, the same amount while the entry card is up and after it has left, so the hand
+      still stands still at that moment (r246):
+      - the entry card does not draw the boss's name a second time (the header's title right above it is that name; the card keeps kind + chapter, the rule and 「누르면 바로 시작」, and the name stays in the card for a screen reader),
+        so the stage under it and the first hand's header are that line shorter;
+      - 「보스전은 첫 라운드를 직접 고릅니다.」 is the disabled auto-run button's own label there (BattleScreen.tsx bossFirstFold), not a line above the hand.
+      The 「첫 교전 안내」 row is as it was (one 44px row that opens the whole note). Large text 360 keeps its header and stage numbers from r246 only where the fold does not apply (375px and wider); normal text is untouched.
+   2. Result stamp: on a phone the stage is hardly taller than the pressure box, and the stamp (drawn 10px under the stage's top) stood on the box's number for 1.2 s: 36-39px of overlap at normal text 320 and large text 375.
+      On every layout up to 720px the stamp is drawn above the stage (the box starts up to 12px over the stage's top), over the header's lines, as r247 did for the folded large-text boss fight; the stage lets it out only while it is up.
+   4. A card whose notes are all folded (data-bp-tight="2") keeps its partial chance on the face: the 「부분 N%」 stands right after 「성공 N%」 on the chance line; only the repeat and second-half notes wait behind 「설명 ▾」
+      (the 「…」 after the cost line is drawn only when such a note is folded). The 170px limit is r247's. */
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="entry"] .encounter-boss-card > strong { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 374px) {
+  :root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="entry"] .battle-stage.encounter-stage:has(.encounter-boss-card) { min-height: 90px !important; }
+}
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"][data-boss-first-hand="true"] .encounter-header { min-height: 77px; }
+@media (max-width: 720px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(> .encounter-stamp) { overflow: visible !important; z-index: 7; }
+  /* (a stamp of two or three lines is taller than a folded header: in the folded large-text boss fight its first line was cut by the screen's own overflow: hidden, 13px in the r247 layout too. While a stamp is up the screen clips
+     sideways only, so the stamp's upper lines stand over the 「방금 선택」 band above the screen.) */
+  .part1-app .encounter-screen:has(.battle-stage.encounter-stage > .encounter-stamp) { overflow-x: clip !important; overflow-y: visible !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage > .encounter-stamp { top: auto; bottom: calc(100% + 14px); left: 0; right: 0; background: rgb(5, 7, 8); }
+}
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight="2"] .bp-card-notes { display: contents; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight="2"] .bp-card-notes > .bp-card-repeat { display: none !important; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight="2"] .bp-card-key > .bp-chance:not(.bp-chance-gain) { order: -2; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight="2"] .bp-card-notes > .bp-card-partial-key { order: -1; font-size: 0.8rem !important; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight="2"]:not(:has(.bp-card-repeat)) .bp-card-costs::after { content: none; }

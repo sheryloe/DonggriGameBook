@@ -1,0 +1,27 @@
+
+> donggrolgamebook@0.1.0 dev:part1
+> vite --config apps/part1/vite.config.ts --host 127.0.0.1 --port 4192
+
+
+  [32m[1mVITE[22m v5.4.21[39m  [2mready in [0m[1m474[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m4192[22m/[39m
+[2mPM 6:34:46[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/screens/EventScreen.tsx[22m
+[2mPM 6:34:55[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/screens/BriefingScreen.tsx[22m
+[2mPM 6:48:03[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/screens/DeadlineConsequenceScreen.tsx, /src/screens/SafehouseScreen.tsx, /src/components/AmbientFX.tsx, /src/components/StatsModal.tsx, /src/screens/FailureScreen.tsx, /src/screens/ResultScreen.tsx, /src/screens/ChapterMapScreen.tsx, /src/screens/BriefingScreen.tsx, /src/screens/EventScreen.tsx, /src/screens/BattleScreen.tsx, /src/components/InventoryModal.tsx, /src/components/HUD.tsx[22m
+[2mPM 6:48:11[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2mPM 6:48:17[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/HUD.tsx[22m
+[2mPM 6:49:03[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2mPM 6:49:14[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2mPM 7:06:58[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2mPM 7:09:27[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2mPM 7:37:19[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2mPM 7:43:07[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2mPM 7:54:28[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2mPM 8:09:44[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mpart1-release-review.html[22m
+[2mPM 8:10:42[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mpart1-release-review.html[22m
+[2mPM 8:46:21[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/screens/BriefingScreen.tsx[22m
+[2mPM 8:46:21[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/screens/EventScreen.tsx[22m
+[2mPM 8:47:05[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2mPM 8:47:12[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2mPM 8:47:29[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m

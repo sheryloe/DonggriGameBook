@@ -1,0 +1,1981 @@
+{
+  "schema": "donggrol.part1.t112_media_evidence_packet.v1",
+  "generated_at": "2026-08-01T15:43:55.090Z",
+  "part_id": "P1",
+  "chapter_range": [
+    "CH01",
+    "CH05"
+  ],
+  "template_only": true,
+  "use_as_proof": false,
+  "importable_as_human_evidence": false,
+  "public_go_allowed": false,
+  "app_go_allowed": false,
+  "release_go_allowed": false,
+  "score_uplift_allowed": false,
+  "source_fingerprint": {
+    "algorithm": "sha256-stable-input-manifest-v1",
+    "sha256": "5c3fbf5f952095ef2f84112d2eb64463e6711295a008d626f55b52048bbce9b3",
+    "inputs": [
+      {
+        "path": "public/runtime-content/voice-profiles.json",
+        "bytes": 60227,
+        "sha256": "8a5572e3b151ec16eb6817623c0ea2171044b13e8f3ca2649ea6548b8304e094"
+      },
+      {
+        "path": "apps/part1/src/utils/bgm.ts",
+        "bytes": 6520,
+        "sha256": "10407554b9e64b1d2a1c24f49fc8dd7ec816ca2d1122f22f454642f51a280fc1"
+      },
+      {
+        "path": "docs/ops/PART1_BGM_SYSTEM_AUDIT.json",
+        "bytes": 10775,
+        "sha256": "99172beecf32b6a456e0baac9d4debd4e2a6cf15f8fae5511b68eaebac4778a5"
+      },
+      {
+        "path": "docs/ops/PART1_BGM_TECHNICAL_PREFLIGHT.json",
+        "bytes": 9733,
+        "sha256": "944cd4095492042a69f0ab906be90da60b2ed849798c69f6cbdb4ebd9b7a475e"
+      },
+      {
+        "path": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.json",
+        "bytes": 13876,
+        "sha256": "40d740cf009c18f99534354e7f8e9a5b1d2f11a3fb6dd9705410aa4f58403ad0"
+      },
+      {
+        "path": "docs/ops/PART1_BGM_EVIDENCE_CLOSEOUT_RUNNER_STATUS.json",
+        "bytes": 10088,
+        "sha256": "a4e95b03330cbe174f35b6785779d84b6d3fe8dc9729a1c100ceec02bf1f69f2"
+      },
+      {
+        "path": "docs/ops/WAVE12_P1_IMAGE_CANDIDATES.json",
+        "bytes": 38908,
+        "sha256": "ae64ed33ad170c0e798f4ce9d68de9ff844925615396680d4d3e1d1e369ad395"
+      },
+      {
+        "path": "docs/ops/PART1_950_SCORECARD_AUDIT.json",
+        "bytes": 23144,
+        "sha256": "b222e6c6308d04fe197731e4074b75178e9fa23ceb4715cc89b6af3c2315b9cd"
+      },
+      {
+        "path": "docs/ops/PART1_4_950_SCORECARD_AUDIT.json",
+        "bytes": 72847,
+        "sha256": "6419dcb9240c81663455b9dcd85f6babc568545b1ac4576b6e5fec657d9f517c"
+      },
+      {
+        "path": "docs/ops/PART1_4_COMPLETION_SEALS.json",
+        "bytes": 42774,
+        "sha256": "0ddcee310012ccd19c0ad6f5062a7390e6c0746ee0adbb33a14d84fcd2cdb166"
+      },
+      {
+        "path": "docs/ops/TOSS_FIRST_RELEASE_CONTRACT_CURRENT.json",
+        "bytes": 4897,
+        "sha256": "530b34095ca226515ba38b7316eddbc03422b7f15929c4d43351489f92fb7810"
+      }
+    ]
+  },
+  "operator": {
+    "operator_id": "",
+    "exported_at": ""
+  },
+  "evidence_assets": [],
+  "lanes": {
+    "voice_contract": {
+      "anchor_count": 14,
+      "generated_count": 0,
+      "runtime_file_count": 0,
+      "human_listening_approved": false,
+      "casting_approved": false,
+      "release_approved": false,
+      "canonical_manifest": "public/runtime-content/voice-profiles.json",
+      "existing_p1_comparison_contract": "docs/ops/PART1_950_SCORECARD_AUDIT.json",
+      "anchors": [
+        {
+          "sequence": 1,
+          "anchor_id": "tts_w11_001_yoon_haein_briefing",
+          "chapter_id": "CH01",
+          "event_id": "EV_CH01_BRIEFING",
+          "speaker_id": "npc_yoon_haein",
+          "speaker_label": "윤해인",
+          "text_sha256": "688912c2ece063b0131f0559237d7efa328de0e76a490e9e19c869f6ce0e87d2",
+          "runtime_path": "/generated/audio/tts/wave11/P1/CH01/tts_w11_001_yoon_haein_briefing.wav",
+          "runtime_file": "public/generated/audio/tts/wave11/P1/CH01/tts_w11_001_yoon_haein_briefing.wav",
+          "runtime_file_exists": false,
+          "runtime_file_bytes": 0,
+          "runtime_file_sha256": null,
+          "production_state": "queued",
+          "generated": false,
+          "human_listening_approved": false,
+          "casting_approved": false,
+          "release_approved": false
+        },
+        {
+          "sequence": 2,
+          "anchor_id": "tts_w11_002_jung_noah_entry",
+          "chapter_id": "CH02",
+          "event_id": "EV_CH02_ENTRY",
+          "speaker_id": "npc_jung_noah",
+          "speaker_label": "정노아",
+          "text_sha256": "f20045e56e26fa70e6f90be844c91ecaab5f8c2f559bfb4804ace5d1ae89304b",
+          "runtime_path": "/generated/audio/tts/wave11/P1/CH02/tts_w11_002_jung_noah_entry.wav",
+          "runtime_file": "public/generated/audio/tts/wave11/P1/CH02/tts_w11_002_jung_noah_entry.wav",
+          "runtime_file_exists": false,
+          "runtime_file_bytes": 0,
+          "runtime_file_sha256": null,
+          "production_state": "queued",
+          "generated": false,
+          "human_listening_approved": false,
+          "casting_approved": false,
+          "release_approved": false
+        },
+        {
+          "sequence": 4,
+          "anchor_id": "tts_w11_004_ahn_bogyeong_extraction_prep",
+          "chapter_id": "CH01",
+          "event_id": "EV_CH01_EXTRACTION_PREP",
+          "speaker_id": "npc_ahn_bogyeong",
+          "speaker_label": "안보경",
+          "text_sha256": "d9897459ced4d36190cccb9f3da756fdd3a2e90a3762565474d0fe633a1eb2ba",
+          "runtime_path": "/generated/audio/tts/wave11/P1/CH01/tts_w11_004_ahn_bogyeong_extraction_prep.wav",
+          "runtime_file": "public/generated/audio/tts/wave11/P1/CH01/tts_w11_004_ahn_bogyeong_extraction_prep.wav",
+          "runtime_file_exists": false,
+          "runtime_file_bytes": 0,
+          "runtime_file_sha256": null,
+          "production_state": "queued",
+          "generated": false,
+          "human_listening_approved": false,
+          "casting_approved": false,
+          "release_approved": false
+        },
+        {
+          "sequence": 5,
+          "anchor_id": "tts_w11_005_ryu_seon_entry",
+          "chapter_id": "CH03",
+          "event_id": "EV_CH03_ENTRY",
+          "speaker_id": "npc_ryu_seon",
+          "speaker_label": "류세온",
+          "text_sha256": "f11b73384cdc5c804f5a0e9ad0db619699dc84de3de12f04828afbfec46ca1e2",
+          "runtime_path": "/generated/audio/tts/wave11/P1/CH03/tts_w11_005_ryu_seon_entry.wav",
+          "runtime_file": "public/generated/audio/tts/wave11/P1/CH03/tts_w11_005_ryu_seon_entry.wav",
+          "runtime_file_exists": false,
+          "runtime_file_bytes": 0,
+          "runtime_file_sha256": null,
+          "production_state": "queued",
+          "generated": false,
+          "human_listening_approved": false,
+          "casting_approved": false,
+          "release_approved": false
+        },
+        {
+          "sequence": 6,
+          "anchor_id": "tts_w11_006_han_somyeong_line_decision",
+          "chapter_id": "CH04",
+          "event_id": "EV_CH04_LINE_DECISION",
+          "speaker_id": "npc_han_somyeong",
+          "speaker_label": "한소명",
+          "text_sha256": "2dc04018ab23754ee223bf1f678c8b1fce96b0a691a0bd5b5f107e1071cb5027",
+          "runtime_path": "/generated/audio/tts/wave11/P1/CH04/tts_w11_006_han_somyeong_line_decision.wav",
+          "runtime_file": "public/generated/audio/tts/wave11/P1/CH04/tts_w11_006_han_somyeong_line_decision.wav",
+          "runtime_file_exists": false,
+          "runtime_file_bytes": 0,
+          "runtime_file_sha256": null,
+          "production_state": "queued",
+          "generated": false,
+          "human_listening_approved": false,
+          "casting_approved": false,
+          "release_approved": false
+        },
+        {
+          "sequence": 7,
+          "anchor_id": "tts_w11_007_kim_ara_entry",
+          "chapter_id": "CH05",
+          "event_id": "EV_CH05_ENTRY",
+          "speaker_id": "npc_kim_ara",
+          "speaker_label": "김아라",
+          "text_sha256": "ff8a4830b756349681d16dd15756ea461a6aa8bf7dc2535d0b6171b87c100de9",
+          "runtime_path": "/generated/audio/tts/wave11/P1/CH05/tts_w11_007_kim_ara_entry.wav",
+          "runtime_file": "public/generated/audio/tts/wave11/P1/CH05/tts_w11_007_kim_ara_entry.wav",
+          "runtime_file_exists": false,
+          "runtime_file_bytes": 0,
+          "runtime_file_sha256": null,
+          "production_state": "queued",
+          "generated": false,
+          "human_listening_approved": false,
+          "casting_approved": false,
+          "release_approved": false
+        },
+        {
+          "sequence": 8,
+          "anchor_id": "tts_w11_008_oh_taesik_registry",
+          "chapter_id": "CH01",
+          "event_id": null,
+          "speaker_id": "npc_oh_taesik",
+          "speaker_label": "오태식",
+          "text_sha256": "9ac8d2c1695f82bdcf0678f5437dcba209693b53374483ccf4bd740da55d36ca",
+          "runtime_path": "/generated/audio/tts/wave11/P1/CH01/tts_w11_008_oh_taesik_registry.wav",
+          "runtime_file": "public/generated/audio/tts/wave11/P1/CH01/tts_w11_008_oh_taesik_registry.wav",
+          "runtime_file_exists": false,
+          "runtime_file_bytes": 0,
+          "runtime_file_sha256": null,
+          "production_state": "queued",
+          "generated": false,
+          "human_listening_approved": false,
+          "casting_approved": false,
+          "release_approved": false
+        },
+        {
+          "sequence": 9,
+          "anchor_id": "tts_w11_009_han_yeji_registry",
+          "chapter_id": "CH01",
+          "event_id": null,
+          "speaker_id": "npc_han_yeji",
+          "speaker_label": "한예지",
+          "text_sha256": "3af8b00a08467ed4ef53084a15083c9857f937ebb80cc4c4663ca664392478ab",
+          "runtime_path": "/generated/audio/tts/wave11/P1/CH01/tts_w11_009_han_yeji_registry.wav",
+          "runtime_file": "public/generated/audio/tts/wave11/P1/CH01/tts_w11_009_han_yeji_registry.wav",
+          "runtime_file_exists": false,
+          "runtime_file_bytes": 0,
+          "runtime_file_sha256": null,
+          "production_state": "queued",
+          "generated": false,
+          "human_listening_approved": false,
+          "casting_approved": false,
+          "release_approved": false
+        },
+        {
+          "sequence": 10,
+          "anchor_id": "tts_w11_010_baek_dohyeong_registry",
+          "chapter_id": "CH02",
+          "event_id": null,
+          "speaker_id": "npc_baek_dohyeong",
+          "speaker_label": "백도형",
+          "text_sha256": "c017eecfbdcb53fc8a6d32361f16f3e2713ca01be159acb9c06b467cf4dd6fcf",
+          "runtime_path": "/generated/audio/tts/wave11/P1/CH02/tts_w11_010_baek_dohyeong_registry.wav",
+          "runtime_file": "public/generated/audio/tts/wave11/P1/CH02/tts_w11_010_baek_dohyeong_registry.wav",
+          "runtime_file_exists": false,
+          "runtime_file_bytes": 0,
+          "runtime_file_sha256": null,
+          "production_state": "queued",
+          "generated": false,
+          "human_listening_approved": false,
+          "casting_approved": false,
+          "release_approved": false
+        },
+        {
+          "sequence": 25,
+          "anchor_id": "tts_w11_025_yoon_haein_approach",
+          "chapter_id": "CH01",
+          "event_id": "EV_CH01_APPROACH",
+          "speaker_id": "npc_yoon_haein",
+          "speaker_label": "윤해인",
+          "text_sha256": "99befb33d3eab73e170d91fc3a6e31f8dda9f372091d42543d95b8bb39d4d787",
+          "runtime_path": "/generated/audio/tts/wave11/P1/CH01/tts_w11_025_yoon_haein_approach.wav",
+          "runtime_file": "public/generated/audio/tts/wave11/P1/CH01/tts_w11_025_yoon_haein_approach.wav",
+          "runtime_file_exists": false,
+          "runtime_file_bytes": 0,
+          "runtime_file_sha256": null,
+          "production_state": "queued",
+          "generated": false,
+          "human_listening_approved": false,
+          "casting_approved": false,
+          "release_approved": false
+        },
+        {
+          "sequence": 26,
+          "anchor_id": "tts_w11_026_yoon_haein_archive_decision",
+          "chapter_id": "CH01",
+          "event_id": "EV_CH01_ARCHIVE_DECISION",
+          "speaker_id": "npc_yoon_haein",
+          "speaker_label": "윤해인",
+          "text_sha256": "8a7389719318445b1b28e6a0a6fb1fb28fb13a8da73cc5297ae58959eb9e135f",
+          "runtime_path": "/generated/audio/tts/wave11/P1/CH01/tts_w11_026_yoon_haein_archive_decision.wav",
+          "runtime_file": "public/generated/audio/tts/wave11/P1/CH01/tts_w11_026_yoon_haein_archive_decision.wav",
+          "runtime_file_exists": false,
+          "runtime_file_bytes": 0,
+          "runtime_file_sha256": null,
+          "production_state": "queued",
+          "generated": false,
+          "human_listening_approved": false,
+          "casting_approved": false,
+          "release_approved": false
+        },
+        {
+          "sequence": 29,
+          "anchor_id": "tts_w11_029_han_somyeong_boss_picker",
+          "chapter_id": "CH04",
+          "event_id": "EV_CH04_BOSS_PICKER",
+          "speaker_id": "npc_han_somyeong",
+          "speaker_label": "한소명",
+          "text_sha256": "c83596813b111e96895bd71b3f727c7b139c24ee0a9eb27d5e7f072826475deb",
+          "runtime_path": "/generated/audio/tts/wave11/P1/CH04/tts_w11_029_han_somyeong_boss_picker.wav",
+          "runtime_file": "public/generated/audio/tts/wave11/P1/CH04/tts_w11_029_han_somyeong_boss_picker.wav",
+          "runtime_file_exists": false,
+          "runtime_file_bytes": 0,
+          "runtime_file_sha256": null,
+          "production_state": "queued",
+          "generated": false,
+          "human_listening_approved": false,
+          "casting_approved": false,
+          "release_approved": false
+        },
+        {
+          "sequence": 30,
+          "anchor_id": "tts_w11_030_kim_ara_contact",
+          "chapter_id": "CH05",
+          "event_id": "EV_CH05_KIM_ARA",
+          "speaker_id": "npc_kim_ara",
+          "speaker_label": "김아라",
+          "text_sha256": "1e420cbfc43752ddc75f9b9a7c7da3dea95df90c80a6ad126506615a90fdf506",
+          "runtime_path": "/generated/audio/tts/wave11/P1/CH05/tts_w11_030_kim_ara_contact.wav",
+          "runtime_file": "public/generated/audio/tts/wave11/P1/CH05/tts_w11_030_kim_ara_contact.wav",
+          "runtime_file_exists": false,
+          "runtime_file_bytes": 0,
+          "runtime_file_sha256": null,
+          "production_state": "queued",
+          "generated": false,
+          "human_listening_approved": false,
+          "casting_approved": false,
+          "release_approved": false
+        },
+        {
+          "sequence": 31,
+          "anchor_id": "tts_w11_031_kim_ara_boss",
+          "chapter_id": "CH05",
+          "event_id": "EV_CH05_BOSS_LINES",
+          "speaker_id": "npc_kim_ara",
+          "speaker_label": "김아라",
+          "text_sha256": "8292c79f45a8ddb780bc369e4ebe0f0f410a2d0ffa2990d0a2e8f351c6892f80",
+          "runtime_path": "/generated/audio/tts/wave11/P1/CH05/tts_w11_031_kim_ara_boss.wav",
+          "runtime_file": "public/generated/audio/tts/wave11/P1/CH05/tts_w11_031_kim_ara_boss.wav",
+          "runtime_file_exists": false,
+          "runtime_file_bytes": 0,
+          "runtime_file_sha256": null,
+          "production_state": "queued",
+          "generated": false,
+          "human_listening_approved": false,
+          "casting_approved": false,
+          "release_approved": false
+        }
+      ]
+    },
+    "bgm_contract": {
+      "track_count": 8,
+      "runtime_binding_count": 9,
+      "technical_preflight_pass": true,
+      "listening_template_only": true,
+      "listening_export_present": false,
+      "confirm_real_listening": false,
+      "full_length_listening_complete": false,
+      "human_listening_approved": false,
+      "release_approved": false,
+      "canonical_system_audit": "docs/ops/PART1_BGM_SYSTEM_AUDIT.json",
+      "canonical_listening_console": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.json",
+      "tracks": [
+        {
+          "slot": 1,
+          "title": "Beneath The Concrete",
+          "file": "public/generated/audio/bgm/P1/system/P1_BGM_01_BENEATH_THE_CONCRETE.mp3",
+          "expected_bytes": 2148326,
+          "observed_bytes": 2148326,
+          "expected_sha256": "afd77a463ea7adc28b2c80a34ff8d8efc761db4333751c929f5345fdae7dfeab",
+          "observed_sha256": "afd77a463ea7adc28b2c80a34ff8d8efc761db4333751c929f5345fdae7dfeab",
+          "exists": true,
+          "byte_size_match": true,
+          "exact_hash_match": true,
+          "source_binding_present": true,
+          "full_length_listened": false,
+          "human_listening_approved": false,
+          "release_approved": false
+        },
+        {
+          "slot": 2,
+          "title": "Terminal Room",
+          "file": "public/generated/audio/bgm/P1/system/P1_BGM_02_TERMINAL_ROOM.mp3",
+          "expected_bytes": 1785329,
+          "observed_bytes": 1785329,
+          "expected_sha256": "191048a4ecec35e89824a208f2d7e18fae5d9c2d52bb9f9503d9e5f28ee89853",
+          "observed_sha256": "191048a4ecec35e89824a208f2d7e18fae5d9c2d52bb9f9503d9e5f28ee89853",
+          "exists": true,
+          "byte_size_match": true,
+          "exact_hash_match": true,
+          "source_binding_present": true,
+          "full_length_listened": false,
+          "human_listening_approved": false,
+          "release_approved": false
+        },
+        {
+          "slot": 3,
+          "title": "Under Observation",
+          "file": "public/generated/audio/bgm/P1/system/P1_BGM_03_UNDER_OBSERVATION.mp3",
+          "expected_bytes": 2847990,
+          "observed_bytes": 2847990,
+          "expected_sha256": "2bf2d81b91b148ea752a9656554ae697f54679036b37f7a9531f5690ca724667",
+          "observed_sha256": "2bf2d81b91b148ea752a9656554ae697f54679036b37f7a9531f5690ca724667",
+          "exists": true,
+          "byte_size_match": true,
+          "exact_hash_match": true,
+          "source_binding_present": true,
+          "full_length_listened": false,
+          "human_listening_approved": false,
+          "release_approved": false
+        },
+        {
+          "slot": 4,
+          "title": "Hydraulic Stalking",
+          "file": "public/generated/audio/bgm/P1/system/P1_BGM_04_HYDRAULIC_STALKING.mp3",
+          "expected_bytes": 2151461,
+          "observed_bytes": 2151461,
+          "expected_sha256": "cff13cfd5bb0238ab094707e6871d3c529813c8f6b868c772585fcda12d27e52",
+          "observed_sha256": "cff13cfd5bb0238ab094707e6871d3c529813c8f6b868c772585fcda12d27e52",
+          "exists": true,
+          "byte_size_match": true,
+          "exact_hash_match": true,
+          "source_binding_present": true,
+          "full_length_listened": false,
+          "human_listening_approved": false,
+          "release_approved": false
+        },
+        {
+          "slot": 5,
+          "title": "Quiet at Thirty Stories",
+          "file": "public/generated/audio/bgm/P1/system/P1_BGM_05_QUIET_AT_THIRTY_STORIES.mp3",
+          "expected_bytes": 2381548,
+          "observed_bytes": 2381548,
+          "expected_sha256": "92a6e70664a004102a8a4d87bb6f12ca8570ce0f2b3ef7f3ae1357f9d33235fe",
+          "observed_sha256": "92a6e70664a004102a8a4d87bb6f12ca8570ce0f2b3ef7f3ae1357f9d33235fe",
+          "exists": true,
+          "byte_size_match": true,
+          "exact_hash_match": true,
+          "source_binding_present": true,
+          "full_length_listened": false,
+          "human_listening_approved": false,
+          "release_approved": false
+        },
+        {
+          "slot": 6,
+          "title": "Beneath the Surface",
+          "file": "public/generated/audio/bgm/P1/system/P1_BGM_06_BENEATH_THE_SURFACE.mp3",
+          "expected_bytes": 2114472,
+          "observed_bytes": 2114472,
+          "expected_sha256": "e7a5117c27b067a4066947e7506298d5a3574bc89e786c0d3c0c98598e34263c",
+          "observed_sha256": "e7a5117c27b067a4066947e7506298d5a3574bc89e786c0d3c0c98598e34263c",
+          "exists": true,
+          "byte_size_match": true,
+          "exact_hash_match": true,
+          "source_binding_present": true,
+          "full_length_listened": false,
+          "human_listening_approved": false,
+          "release_approved": false
+        },
+        {
+          "slot": 7,
+          "title": "One Quiet Room",
+          "file": "public/generated/audio/bgm/P1/system/P1_BGM_07_ONE_QUIET_ROOM.mp3",
+          "expected_bytes": 2787804,
+          "observed_bytes": 2787804,
+          "expected_sha256": "444c6a8db81b564e039b8b2ed1a1e175e1263aad76f5ade27508a9ef3a17162a",
+          "observed_sha256": "444c6a8db81b564e039b8b2ed1a1e175e1263aad76f5ade27508a9ef3a17162a",
+          "exists": true,
+          "byte_size_match": true,
+          "exact_hash_match": true,
+          "source_binding_present": true,
+          "full_length_listened": false,
+          "human_listening_approved": false,
+          "release_approved": false
+        },
+        {
+          "slot": 8,
+          "title": "The Midnight Broadcast",
+          "file": "public/generated/audio/bgm/P1/system/P1_BGM_08_THE_MIDNIGHT_BROADCAST.mp3",
+          "expected_bytes": 2123876,
+          "observed_bytes": 2123876,
+          "expected_sha256": "082bbb89dd2902fd8bdb8a59ddece77a8a833be480a9a4a7dfda97975df70620",
+          "observed_sha256": "082bbb89dd2902fd8bdb8a59ddece77a8a833be480a9a4a7dfda97975df70620",
+          "exists": true,
+          "byte_size_match": true,
+          "exact_hash_match": true,
+          "source_binding_present": true,
+          "full_length_listened": false,
+          "human_listening_approved": false,
+          "release_approved": false
+        }
+      ],
+      "runtime_bindings": [
+        {
+          "binding_id": "screen:prologue",
+          "screen_file": "apps/part1/src/screens/PrologueScreen.tsx",
+          "source_sha256": "ade677123ff70e4769f0b414c727778eb42906d8f01256e96db164720f4bb2ce",
+          "imports_bgm": true,
+          "calls_start_part1_bgm": true
+        },
+        {
+          "binding_id": "screen:briefing",
+          "screen_file": "apps/part1/src/screens/BriefingScreen.tsx",
+          "source_sha256": "8a1ec920e5d2d0a77d612c4711e3fa016d35b80c21b7ade66eb25890a54b2bd6",
+          "imports_bgm": true,
+          "calls_start_part1_bgm": true
+        },
+        {
+          "binding_id": "screen:chapter_map",
+          "screen_file": "apps/part1/src/screens/ChapterMapScreen.tsx",
+          "source_sha256": "858170bb3ff3bf9e6c5677da3203ca436c9e536fc861c8e673a3d86618d59548",
+          "imports_bgm": true,
+          "calls_start_part1_bgm": true
+        },
+        {
+          "binding_id": "screen:event",
+          "screen_file": "apps/part1/src/screens/EventScreen.tsx",
+          "source_sha256": "3d8a72ca683341cc36f7ed8bdb084831a0e3f336a7b0f6b8785dc3db6c0f41e5",
+          "imports_bgm": true,
+          "calls_start_part1_bgm": true
+        },
+        {
+          "binding_id": "screen:battle",
+          "screen_file": "apps/part1/src/screens/BattleScreen.tsx",
+          "source_sha256": "3b9c973e5ccfadc009b1112e580e584701a26e2b8c60876feeaa69fb3bd59a7d",
+          "imports_bgm": true,
+          "calls_start_part1_bgm": true
+        },
+        {
+          "binding_id": "screen:safehouse",
+          "screen_file": "apps/part1/src/screens/SafehouseScreen.tsx",
+          "source_sha256": "64073e6bae5327135b0956c9ddaed8800ef4cea088952f10d44662119ce14fc3",
+          "imports_bgm": true,
+          "calls_start_part1_bgm": true
+        },
+        {
+          "binding_id": "screen:deadline_consequence",
+          "screen_file": "apps/part1/src/screens/DeadlineConsequenceScreen.tsx",
+          "source_sha256": "906e9e2fdd74814400e0b590c538cc2c3d49c13b9ee0ab4d41b32f3ead70d30a",
+          "imports_bgm": true,
+          "calls_start_part1_bgm": true
+        },
+        {
+          "binding_id": "screen:result",
+          "screen_file": "apps/part1/src/screens/ResultScreen.tsx",
+          "source_sha256": "629afbd979d88d0361fefd47341ffb2e9fffe2576d80248c753dc5b0fbf6955d",
+          "imports_bgm": true,
+          "calls_start_part1_bgm": true
+        },
+        {
+          "binding_id": "screen:failure",
+          "screen_file": "apps/part1/src/screens/FailureScreen.tsx",
+          "source_sha256": "3046b87a771bc120393da692eb875e5202700e95135572a2623eb729b7d23ec2",
+          "imports_bgm": true,
+          "calls_start_part1_bgm": true
+        }
+      ]
+    },
+    "visual_review": {
+      "completed": false,
+      "proof_eligible": false,
+      "exact_hash_required": true,
+      "candidate_count": 26,
+      "technical_exact_hash_ready": true,
+      "human_visual_approval": false,
+      "release_approved": false,
+      "canonical_candidate_manifest": "docs/ops/WAVE12_P1_IMAGE_CANDIDATES.json",
+      "rows": [
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-001",
+          "asset_id": "P1-W12-IMG-001",
+          "chapter_id": "CH01",
+          "asset_type": "background",
+          "resolved_file": "public/generated/images/p1_wave12_ch01_ashroad_exterior_v01.png",
+          "runtime_targets": [
+            "CH01:bg_yeouido_ashroad",
+            "CH01:bg_emergency_stairs",
+            "CH01:bg_saetgang_entry"
+          ],
+          "expected_bytes": 2236010,
+          "observed_bytes": 2236010,
+          "expected_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "observed_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "expected_sha256": "34096515342b8e4df34f73f736b2c86c326cf1cdaa754ac06dd9817c8c867e06",
+          "observed_sha256": "34096515342b8e4df34f73f736b2c86c326cf1cdaa754ac06dd9817c8c867e06",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-002",
+          "asset_id": "P1-W12-IMG-002",
+          "chapter_id": "CH01",
+          "asset_type": "background",
+          "resolved_file": "public/generated/images/p1_wave12_ch01_service_broadcast_interior_v01.png",
+          "runtime_targets": [
+            "CH01:bg_service_stair",
+            "CH01:bg_broadcast_corridor",
+            "CH01:briefing_p1_ch01"
+          ],
+          "expected_bytes": 2304862,
+          "observed_bytes": 2304862,
+          "expected_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "observed_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "expected_sha256": "f12e3858a1bf602398d34eeed0add3334973e0a0f973547be2208a17065ddfb8",
+          "observed_sha256": "f12e3858a1bf602398d34eeed0add3334973e0a0f973547be2208a17065ddfb8",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-003",
+          "asset_id": "P1-W12-IMG-003",
+          "chapter_id": "CH01",
+          "asset_type": "background",
+          "resolved_file": "public/generated/images/p1_wave12_ch01_security_sorting_v01.png",
+          "runtime_targets": [
+            "CH01:bg_security_office",
+            "CH01:bg_sorting_hall",
+            "CH01:map_p1_ch01"
+          ],
+          "expected_bytes": 1990091,
+          "observed_bytes": 1990091,
+          "expected_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "observed_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "expected_sha256": "2b41fdbd1d196ecaf6e5fcf7a2f867c3c4884ff4c495f3cba60ce435f5efd1cc",
+          "observed_sha256": "2b41fdbd1d196ecaf6e5fcf7a2f867c3c4884ff4c495f3cba60ce435f5efd1cc",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-004",
+          "asset_id": "P1-W12-IMG-004",
+          "chapter_id": "CH02",
+          "asset_type": "background",
+          "resolved_file": "public/generated/images/p1_wave12_ch02_saetgang_culvert_v01.png",
+          "runtime_targets": [
+            "CH02:bg_saetgang_entry",
+            "CH02:bg_cold_storage",
+            "CH02:bg_dongjak_culvert",
+            "CH02:briefing_p1_ch02"
+          ],
+          "expected_bytes": 2351792,
+          "observed_bytes": 2351792,
+          "expected_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "observed_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "expected_sha256": "2a78c5dc219a02aabe982ce7b56f3fa415d3a8cea7f9ac3fa2ed9a76b6cdcac6",
+          "observed_sha256": "2a78c5dc219a02aabe982ce7b56f3fa415d3a8cea7f9ac3fa2ed9a76b6cdcac6",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-005",
+          "asset_id": "P1-W12-IMG-005",
+          "chapter_id": "CH02",
+          "asset_type": "background",
+          "resolved_file": "public/generated/images/p1_wave12_ch02_noryangjin_market_sluice_v01.png",
+          "runtime_targets": [
+            "CH02:bg_noryangjin_market",
+            "CH02:bg_flooded_market",
+            "CH02:bg_flooded_pier",
+            "CH02:bg_sluice_control",
+            "CH02:map_p1_ch02"
+          ],
+          "expected_bytes": 2735555,
+          "observed_bytes": 2735555,
+          "expected_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "observed_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "expected_sha256": "a93738b8b8998280791711dc9ff775176a9c8a3ec0728d51ef36e81ee3ea2c6c",
+          "observed_sha256": "a93738b8b8998280791711dc9ff775176a9c8a3ec0728d51ef36e81ee3ea2c6c",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-006",
+          "asset_id": "P1-W12-IMG-006",
+          "chapter_id": "CH03",
+          "asset_type": "background",
+          "resolved_file": "public/generated/images/p1_wave12_ch03_jamsil_public_levels_v01.png",
+          "runtime_targets": [
+            "CH03:bg_jamsil_lobby",
+            "CH03:bg_jamsil_showroom",
+            "CH03:briefing_p1_ch03"
+          ],
+          "expected_bytes": 2554410,
+          "observed_bytes": 2554410,
+          "expected_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "observed_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "expected_sha256": "44a311b3c417fbe05dab4837f908d4c5a1fe4940c42ce6cea35fdba35ba2e144",
+          "observed_sha256": "44a311b3c417fbe05dab4837f908d4c5a1fe4940c42ce6cea35fdba35ba2e144",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-007",
+          "asset_id": "P1-W12-IMG-007",
+          "chapter_id": "CH03",
+          "asset_type": "background",
+          "resolved_file": "public/generated/images/p1_wave12_ch03_jamsil_service_levels_v01.png",
+          "runtime_targets": [
+            "CH03:bg_service_stair",
+            "CH03:bg_power_room",
+            "CH03:bg_basement_cache"
+          ],
+          "expected_bytes": 2307066,
+          "observed_bytes": 2307066,
+          "expected_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "observed_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "expected_sha256": "98a7ea198006ecb4d49d88abdc40554f5f7369e594b1e15becad2fe123de439a",
+          "observed_sha256": "98a7ea198006ecb4d49d88abdc40554f5f7369e594b1e15becad2fe123de439a",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-008",
+          "asset_id": "P1-W12-IMG-008",
+          "chapter_id": "CH04",
+          "asset_type": "background",
+          "resolved_file": "public/generated/images/p1_wave12_ch04_tancheon_logistics_exterior_v01.png",
+          "runtime_targets": [
+            "CH04:bg_tancheon_embankment",
+            "CH04:bg_rail_transfer",
+            "CH04:briefing_p1_ch04"
+          ],
+          "expected_bytes": 2613537,
+          "observed_bytes": 2613537,
+          "expected_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "observed_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "expected_sha256": "d8c421d15435b140bf78e96df4b4576668530c02886a8066ffd2f7686a76bf8c",
+          "observed_sha256": "d8c421d15435b140bf78e96df4b4576668530c02886a8066ffd2f7686a76bf8c",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-009",
+          "asset_id": "P1-W12-IMG-009",
+          "chapter_id": "CH04",
+          "asset_type": "background",
+          "resolved_file": "public/generated/images/p1_wave12_ch04_cold_chain_interior_v01.png",
+          "runtime_targets": [
+            "CH04:bg_cold_warehouse",
+            "CH04:bg_delivery_tunnel",
+            "CH04:bg_cold_storage",
+            "CH04:bg_logistics_main"
+          ],
+          "expected_bytes": 2302892,
+          "observed_bytes": 2302892,
+          "expected_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "observed_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "expected_sha256": "659b6eb7c1f0eb5103550f198084ef392ff97b67ec9cbbe5560ca9de47636f99",
+          "observed_sha256": "659b6eb7c1f0eb5103550f198084ef392ff97b67ec9cbbe5560ca9de47636f99",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-010",
+          "asset_id": "P1-W12-IMG-010",
+          "chapter_id": "CH03",
+          "asset_type": "portrait",
+          "resolved_file": "public/generated/images/p1_wave12_portrait_ahn_bogyeong_ch03_anchor_v01.png",
+          "runtime_targets": [
+            "CH03:portrait_ahn_bogyeong"
+          ],
+          "expected_bytes": 1984489,
+          "observed_bytes": 1984489,
+          "expected_dimensions": {
+            "width": 1122,
+            "height": 1402
+          },
+          "observed_dimensions": {
+            "width": 1122,
+            "height": 1402
+          },
+          "expected_sha256": "c3d2043ce281bd6b1762aab8ed1402567eab13c2fc3727eb842cf51ad960d77e",
+          "observed_sha256": "c3d2043ce281bd6b1762aab8ed1402567eab13c2fc3727eb842cf51ad960d77e",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-011",
+          "asset_id": "P1-W12-IMG-011",
+          "chapter_id": "CH04",
+          "asset_type": "portrait",
+          "resolved_file": "public/generated/images/p1_wave12_portrait_han_somyeong_ch04_anchor_v01.png",
+          "runtime_targets": [
+            "CH04:portrait_han_somyeong"
+          ],
+          "expected_bytes": 2146987,
+          "observed_bytes": 2146987,
+          "expected_dimensions": {
+            "width": 1122,
+            "height": 1402
+          },
+          "observed_dimensions": {
+            "width": 1122,
+            "height": 1402
+          },
+          "expected_sha256": "b56572f2de71c562252d72c74b28f2af14524d6b40426ff559d195846df55a03",
+          "observed_sha256": "b56572f2de71c562252d72c74b28f2af14524d6b40426ff559d195846df55a03",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-012",
+          "asset_id": "P1-W12-IMG-012",
+          "chapter_id": "CH01",
+          "asset_type": "portrait",
+          "resolved_file": "public/generated/images/p1_wave12_portrait_jung_noah_ch01_support_v01.png",
+          "runtime_targets": [
+            "CH01:npc_support_writer"
+          ],
+          "expected_bytes": 2206984,
+          "observed_bytes": 2206984,
+          "expected_dimensions": {
+            "width": 1122,
+            "height": 1402
+          },
+          "observed_dimensions": {
+            "width": 1122,
+            "height": 1402
+          },
+          "expected_sha256": "9738a893a7890d6f49a8180f412144f506c783e04b57e35472f6d9c1071ede6d",
+          "observed_sha256": "9738a893a7890d6f49a8180f412144f506c783e04b57e35472f6d9c1071ede6d",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-013",
+          "asset_id": "P1-W12-IMG-013",
+          "chapter_id": "CH02",
+          "asset_type": "portrait",
+          "resolved_file": "public/generated/images/p1_wave12_portrait_jung_noah_ch02_anchor_v01.png",
+          "runtime_targets": [
+            "CH02:portrait_jung_noah"
+          ],
+          "expected_bytes": 2260250,
+          "observed_bytes": 2260250,
+          "expected_dimensions": {
+            "width": 941,
+            "height": 1672
+          },
+          "observed_dimensions": {
+            "width": 941,
+            "height": 1672
+          },
+          "expected_sha256": "0c70c6c1d721789ce2c8837aadb4403faf923903216307d295fd97944d0c7561",
+          "observed_sha256": "0c70c6c1d721789ce2c8837aadb4403faf923903216307d295fd97944d0c7561",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-014",
+          "asset_id": "P1-W12-IMG-014",
+          "chapter_id": "CH05",
+          "asset_type": "portrait",
+          "resolved_file": "public/generated/images/p1_wave12_portrait_kim_ara_ch05_anchor_v01.png",
+          "runtime_targets": [
+            "CH05:portrait_kim_ara"
+          ],
+          "expected_bytes": 2319135,
+          "observed_bytes": 2319135,
+          "expected_dimensions": {
+            "width": 972,
+            "height": 1619
+          },
+          "observed_dimensions": {
+            "width": 972,
+            "height": 1619
+          },
+          "expected_sha256": "05735a7369d2c5168818413ea30dac49a8bd32ab2a88e2479d516f428645f788",
+          "observed_sha256": "05735a7369d2c5168818413ea30dac49a8bd32ab2a88e2479d516f428645f788",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-015",
+          "asset_id": "P1-W12-IMG-015",
+          "chapter_id": "CH03",
+          "asset_type": "portrait",
+          "resolved_file": "public/generated/images/p1_wave12_portrait_ryu_seon_ch03_support_v01.png",
+          "runtime_targets": [
+            "CH03:portrait_ryu_seon"
+          ],
+          "expected_bytes": 2201637,
+          "observed_bytes": 2201637,
+          "expected_dimensions": {
+            "width": 972,
+            "height": 1619
+          },
+          "observed_dimensions": {
+            "width": 972,
+            "height": 1619
+          },
+          "expected_sha256": "fecf8cbcf4801c45681e719d22caf9cd9967a2df2cae1d7acec5a770d004f6a8",
+          "observed_sha256": "fecf8cbcf4801c45681e719d22caf9cd9967a2df2cae1d7acec5a770d004f6a8",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-016",
+          "asset_id": "P1-W12-IMG-016",
+          "chapter_id": "CH02",
+          "asset_type": "portrait",
+          "resolved_file": "public/generated/images/p1_wave12_portrait_seo_jinseo_ch02_support_v01.png",
+          "runtime_targets": [
+            "CH02:portrait_seo_jinseo"
+          ],
+          "expected_bytes": 2449039,
+          "observed_bytes": 2449039,
+          "expected_dimensions": {
+            "width": 972,
+            "height": 1619
+          },
+          "observed_dimensions": {
+            "width": 972,
+            "height": 1619
+          },
+          "expected_sha256": "ebd0c32d3f1810ab9009d9e9fb2fcab9e0c0126896e4a02e63d7bc3ffdb467c1",
+          "observed_sha256": "ebd0c32d3f1810ab9009d9e9fb2fcab9e0c0126896e4a02e63d7bc3ffdb467c1",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-017",
+          "asset_id": "P1-W12-IMG-017",
+          "chapter_id": "CH01",
+          "asset_type": "result_card",
+          "resolved_file": "public/generated/images/p1_wave12_result_ch01_yeouido_ash_v01.png",
+          "runtime_targets": [
+            "CH01:result_p1_ch01"
+          ],
+          "expected_bytes": 2412233,
+          "observed_bytes": 2412233,
+          "expected_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "observed_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "expected_sha256": "195abdb16cbd93d98bc3c41203b2c5f89c11dc3b2c17de27c66a42198b5e239d",
+          "observed_sha256": "195abdb16cbd93d98bc3c41203b2c5f89c11dc3b2c17de27c66a42198b5e239d",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-018",
+          "asset_id": "P1-W12-IMG-018",
+          "chapter_id": "CH02",
+          "asset_type": "result_card",
+          "resolved_file": "public/generated/images/p1_wave12_result_ch02_flooded_market_v01.png",
+          "runtime_targets": [
+            "CH02:result_p1_ch02"
+          ],
+          "expected_bytes": 2568180,
+          "observed_bytes": 2568180,
+          "expected_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "observed_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "expected_sha256": "8ba58552052e146476a2d629099f09c7debe98da4a8ef3dc79040ccc7065f142",
+          "observed_sha256": "8ba58552052e146476a2d629099f09c7debe98da4a8ef3dc79040ccc7065f142",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-019",
+          "asset_id": "P1-W12-IMG-019",
+          "chapter_id": "CH03",
+          "asset_type": "result_card",
+          "resolved_file": "public/generated/images/p1_wave12_result_ch03_jamsil_vertical_v01.png",
+          "runtime_targets": [
+            "CH03:result_p1_ch03"
+          ],
+          "expected_bytes": 2889173,
+          "observed_bytes": 2889173,
+          "expected_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "observed_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "expected_sha256": "95981f44c08785919b2bc37b32e4988c99e87d6f3d03e0b5c3639024bd42057f",
+          "observed_sha256": "95981f44c08785919b2bc37b32e4988c99e87d6f3d03e0b5c3639024bd42057f",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-020",
+          "asset_id": "P1-W12-IMG-020",
+          "chapter_id": "CH04",
+          "asset_type": "result_card",
+          "resolved_file": "public/generated/images/p1_wave12_result_ch04_munjeong_logistics_v01.png",
+          "runtime_targets": [
+            "CH04:result_p1_ch04"
+          ],
+          "expected_bytes": 2360248,
+          "observed_bytes": 2360248,
+          "expected_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "observed_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "expected_sha256": "c59720070e61475e8e8ce6aeb7e50b71b3cf1a10a4c36716f897189d7dd613f0",
+          "observed_sha256": "c59720070e61475e8e8ce6aeb7e50b71b3cf1a10a4c36716f897189d7dd613f0",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-021",
+          "asset_id": "P1-W12-IMG-021",
+          "chapter_id": "CH05",
+          "asset_type": "result_card",
+          "resolved_file": "public/generated/images/p1_wave12_result_ch05_pangyo_server_v01.png",
+          "runtime_targets": [
+            "CH05:result_p1_ch05"
+          ],
+          "expected_bytes": 2337853,
+          "observed_bytes": 2337853,
+          "expected_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "observed_dimensions": {
+            "width": 1672,
+            "height": 941
+          },
+          "expected_sha256": "1113518e72ce1629903ed7e9dd7113059438a98a5edf753ec7dbae41fee68b8a",
+          "observed_sha256": "1113518e72ce1629903ed7e9dd7113059438a98a5edf753ec7dbae41fee68b8a",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-022",
+          "asset_id": "P1-W12-IMG-022",
+          "chapter_id": "CH01",
+          "asset_type": "threat",
+          "resolved_file": "public/generated/images/p1_wave12_threat_editing_aberration_ch01_v01.png",
+          "runtime_targets": [
+            "CH01:boss_editing_aberration"
+          ],
+          "expected_bytes": 2319701,
+          "observed_bytes": 2319701,
+          "expected_dimensions": {
+            "width": 1122,
+            "height": 1402
+          },
+          "observed_dimensions": {
+            "width": 1122,
+            "height": 1402
+          },
+          "expected_sha256": "37cb9c3cd92562e61fe8b47cd84002e1921513fea3a55136ec9c44639e31d571",
+          "observed_sha256": "37cb9c3cd92562e61fe8b47cd84002e1921513fea3a55136ec9c44639e31d571",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-023",
+          "asset_id": "P1-W12-IMG-023",
+          "chapter_id": "CH05",
+          "asset_type": "threat",
+          "resolved_file": "public/generated/images/p1_wave12_threat_mirror_core_lines_ch05_v01.png",
+          "runtime_targets": [
+            "CH05:boss_mirror_lines"
+          ],
+          "expected_bytes": 2666534,
+          "observed_bytes": 2666534,
+          "expected_dimensions": {
+            "width": 1122,
+            "height": 1402
+          },
+          "observed_dimensions": {
+            "width": 1122,
+            "height": 1402
+          },
+          "expected_sha256": "17ec57d4f8dbc65b83d9786e58b3337a4c25010c96bc404d503070ece85e321e",
+          "observed_sha256": "17ec57d4f8dbc65b83d9786e58b3337a4c25010c96bc404d503070ece85e321e",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-024",
+          "asset_id": "P1-W12-IMG-024",
+          "chapter_id": "CH04",
+          "asset_type": "threat",
+          "resolved_file": "public/generated/images/p1_wave12_threat_picker_prime_ch04_v01.png",
+          "runtime_targets": [
+            "CH04:boss_picker_prime"
+          ],
+          "expected_bytes": 2571671,
+          "observed_bytes": 2571671,
+          "expected_dimensions": {
+            "width": 1122,
+            "height": 1402
+          },
+          "observed_dimensions": {
+            "width": 1122,
+            "height": 1402
+          },
+          "expected_sha256": "816819628d8beff59e0c15cce654142f2b6281fbb190c33667cb58d90366a7e2",
+          "observed_sha256": "816819628d8beff59e0c15cce654142f2b6281fbb190c33667cb58d90366a7e2",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-025",
+          "asset_id": "P1-W12-IMG-025",
+          "chapter_id": "CH02",
+          "asset_type": "threat",
+          "resolved_file": "public/generated/images/p1_wave12_threat_sluice_sac_cheongeum_ch02_v01.png",
+          "runtime_targets": [
+            "CH02:boss_cheongeum"
+          ],
+          "expected_bytes": 2940005,
+          "observed_bytes": 2940005,
+          "expected_dimensions": {
+            "width": 1122,
+            "height": 1402
+          },
+          "observed_dimensions": {
+            "width": 1122,
+            "height": 1402
+          },
+          "expected_sha256": "490e24e9ffeb97820322dacefc09bf381647431b0732e7ed31ba32040270cf92",
+          "observed_sha256": "490e24e9ffeb97820322dacefc09bf381647431b0732e7ed31ba32040270cf92",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "P1-T112-VISUAL-P1-W12-IMG-026",
+          "asset_id": "P1-W12-IMG-026",
+          "chapter_id": "CH03",
+          "asset_type": "threat",
+          "resolved_file": "public/generated/images/p1_wave12_threat_vista_amalgam_glassgarden_ch03_v01.png",
+          "runtime_targets": [
+            "CH03:boss_glassgarden"
+          ],
+          "expected_bytes": 2956412,
+          "observed_bytes": 2956412,
+          "expected_dimensions": {
+            "width": 1122,
+            "height": 1402
+          },
+          "observed_dimensions": {
+            "width": 1122,
+            "height": 1402
+          },
+          "expected_sha256": "a9b4c56ce0eef31ccd312389f79a82234bcbbf41f056c003ff678184f80b0689",
+          "observed_sha256": "a9b4c56ce0eef31ccd312389f79a82234bcbbf41f056c003ff678184f80b0689",
+          "file_exists": true,
+          "byte_size_match": true,
+          "dimensions_match": true,
+          "exact_hash_match": true,
+          "reviewer_id": "",
+          "reviewed_at": "",
+          "full_resolution_inspected": false,
+          "mobile_360_430_inspected": false,
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "human_visual_approval": false,
+          "release_approved": false,
+          "evidence_asset_ids": []
+        }
+      ]
+    },
+    "blind_playtest": {
+      "completed": false,
+      "proof_eligible": false,
+      "collection_target_sessions": 3,
+      "collection_target_distinct_routes": 2,
+      "duration_policy": "T112 does not invent a P1 blind-session duration gate; the dedicated P1 fairness contract remains authoritative.",
+      "no_score_autofill": true,
+      "sessions": [
+        {
+          "session_id": "P1-T112-BLIND-01",
+          "completed": false,
+          "proof_eligible": false,
+          "participant_id": "",
+          "facilitator_id": "",
+          "independent_participant": false,
+          "no_coaching": false,
+          "facilitator_interventions": 0,
+          "started_at": "",
+          "ended_at": "",
+          "duration_seconds": 0,
+          "route_id": "",
+          "ending_or_result_id": "",
+          "fairness_and_trust_score": null,
+          "choice_clarity_score": null,
+          "consequence_readability_score": null,
+          "route_agency_score": null,
+          "critical_blockers": [],
+          "observation": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "session_id": "P1-T112-BLIND-02",
+          "completed": false,
+          "proof_eligible": false,
+          "participant_id": "",
+          "facilitator_id": "",
+          "independent_participant": false,
+          "no_coaching": false,
+          "facilitator_interventions": 0,
+          "started_at": "",
+          "ended_at": "",
+          "duration_seconds": 0,
+          "route_id": "",
+          "ending_or_result_id": "",
+          "fairness_and_trust_score": null,
+          "choice_clarity_score": null,
+          "consequence_readability_score": null,
+          "route_agency_score": null,
+          "critical_blockers": [],
+          "observation": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "session_id": "P1-T112-BLIND-03",
+          "completed": false,
+          "proof_eligible": false,
+          "participant_id": "",
+          "facilitator_id": "",
+          "independent_participant": false,
+          "no_coaching": false,
+          "facilitator_interventions": 0,
+          "started_at": "",
+          "ended_at": "",
+          "duration_seconds": 0,
+          "route_id": "",
+          "ending_or_result_id": "",
+          "fairness_and_trust_score": null,
+          "choice_clarity_score": null,
+          "consequence_readability_score": null,
+          "route_agency_score": null,
+          "critical_blockers": [],
+          "observation": "",
+          "evidence_asset_ids": []
+        }
+      ]
+    },
+    "physical_device": {
+      "completed": false,
+      "proof_eligible": false,
+      "physical_only": true,
+      "required_modes": [
+        "web_pwa",
+        "toss_webview"
+      ],
+      "minimum_duration_seconds_per_mode": 300,
+      "viewport_width_range": {
+        "minimum": 360,
+        "maximum": 430
+      },
+      "sessions": [
+        {
+          "session_id": "P1-T112-DEVICE-WEB-01",
+          "platform_mode": "web_pwa",
+          "completed": false,
+          "proof_eligible": false,
+          "is_physical_device": false,
+          "is_emulator": false,
+          "device_model": "",
+          "os_version": "",
+          "browser_or_container": "",
+          "viewport_width": 0,
+          "viewport_height": 0,
+          "started_at": "",
+          "ended_at": "",
+          "duration_seconds": 0,
+          "minimum_duration_seconds": 300,
+          "allowed_viewport_width": {
+            "minimum": 360,
+            "maximum": 430
+          },
+          "checks": [
+            {
+              "check_id": "mobile_layout",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "no_horizontal_overflow",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "bottom_ad_safe_area_reserved",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "primary_actions_above_ad_slot",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "hardware_back",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "background_audio_pause",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "resume_requires_gesture",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "save_restore",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "audio_unlock",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "container_exit",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            }
+          ],
+          "evidence_asset_ids": []
+        },
+        {
+          "session_id": "P1-T112-DEVICE-TOSS-01",
+          "platform_mode": "toss_webview",
+          "completed": false,
+          "proof_eligible": false,
+          "is_physical_device": false,
+          "is_emulator": false,
+          "device_model": "",
+          "os_version": "",
+          "browser_or_container": "",
+          "viewport_width": 0,
+          "viewport_height": 0,
+          "started_at": "",
+          "ended_at": "",
+          "duration_seconds": 0,
+          "minimum_duration_seconds": 300,
+          "allowed_viewport_width": {
+            "minimum": 360,
+            "maximum": 430
+          },
+          "checks": [
+            {
+              "check_id": "mobile_layout",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "no_horizontal_overflow",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "bottom_ad_safe_area_reserved",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "primary_actions_above_ad_slot",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "hardware_back",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "background_audio_pause",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "resume_requires_gesture",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "save_restore",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "audio_unlock",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "container_exit",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            }
+          ],
+          "evidence_asset_ids": []
+        }
+      ]
+    }
+  },
+  "score_recalculation": {
+    "row_count": 20,
+    "candidate_product_score": 954,
+    "release_evidence_score": 787,
+    "release_gap_to_950": 163,
+    "floor_proven_rows": 16,
+    "pending_item_ids": [
+      "950-05",
+      "950-14",
+      "950-17",
+      "950-20"
+    ],
+    "candidate_is_release_evidence": false,
+    "score_uplift_applied": false,
+    "source_scorecard": "docs/ops/PART1_950_SCORECARD_AUDIT.json",
+    "canonical_cross_part_scorecard": "docs/ops/PART1_4_950_SCORECARD_AUDIT.json"
+  },
+  "release_boundary": {
+    "human_evidence_ids": [],
+    "physical_device_evidence_ids": [],
+    "visual_human_approval": false,
+    "voice_human_listening_approved": false,
+    "bgm_human_listening_approved": false,
+    "completion_seal_state": "draft",
+    "completion_seal_go_status": "NO_GO",
+    "toss_part_included": false,
+    "toss_human_evidence_proven": false,
+    "toss_physical_device_proven": false,
+    "release_go": false
+  },
+  "safety_note": "This file is a technical preparation template. Empty, false, pending, or null operator fields must only be replaced by separately imported real human/listening/device evidence. It never authorizes score uplift, bundle, AIT, distribution, or GO."
+}

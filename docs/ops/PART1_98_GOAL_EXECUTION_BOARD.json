@@ -1,0 +1,171 @@
+{
+  "schema": "donggrol.part1.98_goal_execution_board.v1",
+  "generated_at": "2026-08-12T22:15:07.149Z",
+  "objective": "DonggrolGameBook Part 1 CH01-CH05 Gemini/20-year director 98+ hardening and public-test pre-GO boundary",
+  "verdict": "automatic_work_pending",
+  "automatic_done": false,
+  "public_go_done": false,
+  "pending_blocker_count": 5,
+  "pending_blockers": [
+    {
+      "id": "MANUAL-001",
+      "title": "TTS 20-line 사람 청취 평균 90+ 및 critical defect 0",
+      "status": "pending_external",
+      "tracked": true,
+      "evidence": "status=pending, scored=0/20, average=pending, critical=0",
+      "required_action": "20개 라인 사람 청취 점수, 평균 90+, critical defect 0을 기록한다.",
+      "artifacts": [
+        "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+        "docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json",
+        "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md",
+        "docs/ops/PART1_POST_MANUAL_CLOSEOUT_RUNBOOK.md"
+      ]
+    },
+    {
+      "id": "MANUAL-002",
+      "title": "TTS 재생성 후보 확정 또는 명시적 waiver",
+      "status": "pending_external",
+      "tracked": true,
+      "evidence": "status=pending",
+      "required_action": "청취 결과에 따른 재생성 후보를 확정하거나 waiver와 결정권자를 기록한다.",
+      "artifacts": [
+        "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+        "docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json",
+        "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.html; docs/ops/PART1_MANUAL_PUBLIC_TEST_CHECKLIST.md",
+        "docs/ops/PART1_POST_MANUAL_CLOSEOUT_RUNBOOK.md"
+      ]
+    },
+    {
+      "id": "MANUAL-003",
+      "title": "실제 모바일 390px 및 360-430px 첫 3분 체감/audio unlock 증거",
+      "status": "pending_external",
+      "tracked": true,
+      "evidence": "status=pending, public_test_ready=false, decision=pending",
+      "required_action": "실제 기기 360-430px에서 첫 3분 90+, audio unlock pass, timestamp, screenshot/video SHA-256을 기록한다.",
+      "artifacts": [
+        "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+        "docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json",
+        "docs/ops/PART1_MANUAL_PUBLIC_TEST_CHECKLIST.md",
+        "docs/ops/PART1_POST_MANUAL_CLOSEOUT_RUNBOOK.md"
+      ]
+    },
+    {
+      "id": "RELEASE-001",
+      "title": "수동 증거 이후 98+ 감독단/Gemini 상태",
+      "status": "pending_external",
+      "tracked": true,
+      "evidence": "pass=false, manual_pass=false, gate_ready=false, errors=3",
+      "required_action": "실제 수동 증거 입력 후 모든 렌즈 98+ 상태를 생성하고 qa:part1:post-manual-98로 검증한다.",
+      "artifacts": [
+        "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.json",
+        "docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json",
+        "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.json",
+        "docs/ops/PART1_POST_MANUAL_CLOSEOUT_RUNBOOK.md"
+      ]
+    },
+    {
+      "id": "GOAL-001",
+      "title": "최종 completion evidence와 goal audit 완료",
+      "status": "pending_external",
+      "tracked": true,
+      "evidence": "completion_proven=false, goal_achieved=false, completion_path=path_verified_real_evidence_pending",
+      "required_action": "MANUAL-001/002/003과 RELEASE-001이 닫힌 뒤 qa:part1:98-chain 및 qa:part1:completion-path를 재실행한다.",
+      "artifacts": [
+        "docs/ops/PART1_98_COMPLETION_EVIDENCE_AUDIT.json",
+        "docs/ops/PART1_GOAL_COMPLETION_AUDIT.json",
+        "docs/ops/PART1_COMPLETION_PATH_AUDIT.json",
+        "docs/ops/PART1_POST_MANUAL_CLOSEOUT_RUNBOOK.md"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "STEP-01",
+      "title": "자동 98+ 품질 경로",
+      "status": "pending",
+      "evidence": {
+        "automatic_path_pass": false,
+        "conservative_score": 98.4,
+        "min_category": 98,
+        "director_internal_all_lenses_98_plus": true,
+        "release_candidate_fresh": true
+      },
+      "next_action": "98-chain 실패 항목부터 수정한다."
+    },
+    {
+      "id": "STEP-02",
+      "title": "CH01 반복, same-next, 보스 aftermath, 잠금 조건 안내",
+      "status": "done",
+      "evidence": {
+        "ch01_first10_pass": true,
+        "agency_outcome_pass": true,
+        "boss_lock_teaching_pass": true,
+        "condition_safety_pass": true,
+        "goal_scope_coverage_pass": true
+      },
+      "next_action": "유지: scope negative self-test를 보존한다."
+    },
+    {
+      "id": "STEP-03",
+      "title": "자동 모바일 CDP/audio 증거 경계",
+      "status": "done",
+      "evidence": {
+        "mobile_cdp_pass": true,
+        "app_server_started_field": "boolean",
+        "chrome_started_field": "boolean",
+        "viewport_width": 390,
+        "audio_unlock_proven": true,
+        "audio_context_proven_running": true,
+        "release_mobile_cdp_semantic_fresh": true
+      },
+      "next_action": "자동 증거는 통과했다. 실제 기기 증거는 STEP-05에서 별도로 필요하다."
+    },
+    {
+      "id": "STEP-04",
+      "title": "Gemini/20년 감독단 98+ 내부 판정",
+      "status": "done",
+      "evidence": {
+        "internal_all_lenses_98_plus": true,
+        "readiness_score": null,
+        "automatic98EvidenceScore": null,
+        "publicGoEvidenceScore": null,
+        "public_go_proven": false
+      },
+      "next_action": "수동 증거 입력 뒤 post-manual 98+ 재평가가 필요하다."
+    },
+    {
+      "id": "STEP-05",
+      "title": "공개 GO 수동 증거",
+      "status": "blocked_external",
+      "evidence": {
+        "release_go_pass": false,
+        "public_test_ready": false,
+        "pending_blockers": null,
+        "tts_20line_template_ready": true,
+        "public_gate_ready": false,
+        "post_manual_98_pass": false
+      },
+      "next_action": "필수 외부 증거: TTS 20-line human listening 평균 90 이상/critical 0, 실제 모바일 360-430px 첫 3분 audio unlock, post-manual Gemini/감독단 98+ 재평가."
+    },
+    {
+      "id": "STEP-06",
+      "title": "최종 목표 완료 판정",
+      "status": "blocked_external",
+      "evidence": {
+        "real_goal_achieved": false,
+        "completion_proven": false,
+        "public_go_allowed": false,
+        "remaining": [
+          "SDD approval ledger와 implement-start 기록이 현재 /goals continuation과 일치하지 않는다.",
+          "MANUAL-001/002/003 실제 사람 청취/모바일 증거가 아직 pass/go가 아니다.",
+          "수동 증거가 통과하기 전까지 공개 테스트 게이트 감사는 NO-GO 상태다.",
+          "수동 증거 후 98+ 감독단/Gemini 상태가 아직 증명되지 않았다.",
+          "98+ 완료 증거 매트릭스가 실제 공개 테스트 GO 완료를 아직 증명하지 못했다.",
+          "현재 실제 상태에서 goal audit은 아직 완료가 아니다."
+        ]
+      },
+      "next_action": "STEP-05의 실제 증거가 들어오면 98-chain과 completion-path를 최종 재실행한다."
+    }
+  ],
+  "rule": "자동 98+ green과 공개 테스트 GO는 분리한다. 실제 사람 TTS 청취와 실제 모바일/audio 증거 없이 GO를 선언하지 않는다."
+}

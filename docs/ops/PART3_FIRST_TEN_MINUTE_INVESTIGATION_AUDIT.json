@@ -1,0 +1,85 @@
+{
+  "schema": "donggrol.part3.first_ten_minute_investigation_audit.v1",
+  "generated_at": "2026-07-27T22:15:43.598Z",
+  "pass": true,
+  "status": "automatic_investigation_structure_proven_human_retention_pending",
+  "checks": [
+    {
+      "id": "P3-INV-001",
+      "pass": true,
+      "detail": "opening states a deterministic overwrite deadline, the false scanner result, and the three-cell power budget"
+    },
+    {
+      "id": "P3-INV-002",
+      "pass": true,
+      "detail": "case-integrity widget has labels plus live and result bindings"
+    },
+    {
+      "id": "P3-INV-003",
+      "pass": true,
+      "detail": "caseWidgetEvents=10/10"
+    },
+    {
+      "id": "P3-INV-004",
+      "pass": true,
+      "detail": "three route baselines expose distinct power, evidence, and protection costs"
+    },
+    {
+      "id": "P3-INV-005",
+      "pass": true,
+      "detail": "approachChoices=3, distinctNext=3, distinctEffects=3"
+    },
+    {
+      "id": "P3-INV-006",
+      "pass": true,
+      "detail": "investigationCallbacks=3/3, distinctCopy=3/3"
+    },
+    {
+      "id": "P3-INV-007",
+      "pass": true,
+      "detail": "anchorRoutes=audit_lane,evidence_lane,reserve_lane"
+    },
+    {
+      "id": "P3-INV-008",
+      "pass": true,
+      "detail": "parkIsaacBoundDialogue=10/10"
+    },
+    {
+      "id": "P3-INV-009",
+      "pass": true,
+      "detail": "P2 pressure mutations inside CH11=0"
+    },
+    {
+      "id": "P3-INV-010",
+      "pass": true,
+      "detail": "guardedSubtractions=8/8"
+    },
+    {
+      "id": "P3-INV-011",
+      "pass": true,
+      "detail": "private/runtime CH11 investigation surfaces are hash-identical"
+    },
+    {
+      "id": "P3-INV-012",
+      "pass": true,
+      "detail": "caseIntegrityOutcomes=5,6,2; component breakdown and state styling are visible"
+    },
+    {
+      "id": "P3-INV-013",
+      "pass": true,
+      "detail": "approach outcomes separately implement verification, exposure, and witness protection"
+    },
+    {
+      "id": "P3-INV-014",
+      "pass": true,
+      "detail": "automatic investigation structure cannot assert blind retention, agency, fairness, physical-device proof, or release GO"
+    }
+  ],
+  "first_30_second_structure_proven": true,
+  "first_three_minute_divergence_proven": true,
+  "blind_retention_proven": false,
+  "felt_agency_proven": false,
+  "fairness_proven": false,
+  "physical_device_proven": false,
+  "release_go_allowed": false
+}

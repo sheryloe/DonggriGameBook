@@ -1,0 +1,57 @@
+{
+  "schema": "donggrol.part_completion_seal_audit.v3",
+  "generated_at": "2026-08-02T10:42:15.121Z",
+  "pass": true,
+  "checks": [
+    {
+      "id": "SEAL-001",
+      "pass": true,
+      "detail": "mode=three_state_guarded, parts=4"
+    },
+    {
+      "id": "SEAL-002",
+      "pass": true,
+      "detail": "registry exactly matches current private/runtime/media/QA inputs and verified bundle evidence"
+    },
+    {
+      "id": "SEAL-003",
+      "pass": true,
+      "detail": "draft, bundle_eligible, and sealed transitions enforce distinct blocker and bundle contracts"
+    },
+    {
+      "id": "SEAL-004",
+      "pass": true,
+      "detail": "each Part seals five private chapters plus content/image/voice/BGM/automatic-QA hashes"
+    },
+    {
+      "id": "SEAL-005",
+      "pass": true,
+      "detail": "campaign 970 is registry-only; terminal and bundle-eligible Part lists are derived"
+    },
+    {
+      "id": "SEAL-006",
+      "pass": true,
+      "detail": "integrated AIT requires four sealed Parts and campaign 970"
+    },
+    {
+      "id": "SEAL-007",
+      "pass": true,
+      "detail": "generation, listening, casting, and release state remain independently blocked"
+    },
+    {
+      "id": "SEAL-008",
+      "pass": true,
+      "detail": "Part media projection, runtime overrides, candidate provenance, and exact runtime image bytes are sealed"
+    }
+  ],
+  "seal_states": {
+    "P1": "draft",
+    "P2": "draft",
+    "P3": "draft",
+    "P4": "draft"
+  },
+  "terminal_parts": [],
+  "bundle_generation_allowed_parts": [],
+  "campaign_970_proven": false,
+  "integrated_ait_generation_allowed": false
+}

@@ -1,0 +1,80 @@
+// Gamer review 100: wall-clock length of the current record, kept per browser so a finished run can report it.
+const RUN_START_KEY = "donggri-part1-run-started-v1";
+// r94: wall-clock time also counted a tab left open overnight. Active time only accrues while the page is visible and
+// the player has touched it in the last two minutes; it is kept for the whole record and per chapter.
+const ACTIVE_KEY = "donggri-part1-active-ms-v1";
+const IDLE_CUTOFF_MS = 2 * 60 * 1000;
+const TICK_MS = 15 * 1000;
+
+type ActiveTotals = { run: number; chapters: Record<string, number> };
+
+function readActive(): ActiveTotals {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(ACTIVE_KEY) ?? "null");
+    if (parsed && typeof parsed.run === "number" && parsed.chapters && typeof parsed.chapters === "object") return parsed as ActiveTotals;
+  } catch { /* storage unavailable or corrupt */ }
+  return { run: 0, chapters: {} };
+}
+
+function writeActive(totals: ActiveTotals): void {
+  try { localStorage.setItem(ACTIVE_KEY, JSON.stringify(totals)); } catch { /* storage unavailable */ }
+}
+
+export function markRunStarted(restart = false): void {
+  try {
+    if (!restart && localStorage.getItem(RUN_START_KEY)) return;
+    localStorage.setItem(RUN_START_KEY, String(Date.now()));
+    writeActive({ run: 0, chapters: {} });
+  } catch { /* storage unavailable */ }
+}
+
+/** Minutes since this record started, or null when the clock never started or the stored value is unusable. */
+export function runMinutes(): number | null {
+  try {
+    const started = Number(localStorage.getItem(RUN_START_KEY) ?? "");
+    if (!Number.isFinite(started) || started <= 0) return null;
+    const minutes = Math.round((Date.now() - started) / 60000);
+    return minutes >= 0 && minutes < 60 * 24 * 30 ? minutes : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Minutes the player actually spent on this record (or on one chapter of it); null before any active time accrued. */
+export function activeMinutes(chapterId?: string | null): number | null {
+  const totals = readActive();
+  const ms = chapterId ? Number(totals.chapters[chapterId] ?? 0) : totals.run;
+  return ms > 0 ? Math.max(1, Math.round(ms / 60000)) : null;
+}
+
+/** Accrue active time while the page is visible and recently touched. Returns the cleanup. */
+export function startActiveClock(currentChapterId: () => string | null | undefined): () => void {
+  if (typeof window === "undefined" || typeof document === "undefined") return () => undefined;
+  let lastInput = Date.now();
+  let lastTick = Date.now();
+  const onInput = () => { lastInput = Date.now(); };
+  const tick = () => {
+    const now = Date.now();
+    const span = Math.min(now - lastTick, TICK_MS * 2);
+    lastTick = now;
+    if (document.visibilityState !== "visible" || now - lastInput > IDLE_CUTOFF_MS) return;
+    const totals = readActive();
+    totals.run += span;
+    const chapterId = currentChapterId();
+    if (chapterId) totals.chapters[chapterId] = Number(totals.chapters[chapterId] ?? 0) + span;
+    writeActive(totals);
+  };
+  const interval = window.setInterval(tick, TICK_MS);
+  const onVisibility = () => { lastTick = Date.now(); };
+  for (const type of ["pointerdown", "keydown", "wheel", "touchstart"]) window.addEventListener(type, onInput, { passive: true });
+  document.addEventListener("visibilitychange", onVisibility);
+  return () => {
+    window.clearInterval(interval);
+    for (const type of ["pointerdown", "keydown", "wheel", "touchstart"]) window.removeEventListener(type, onInput);
+    document.removeEventListener("visibilitychange", onVisibility);
+  };
+}
+
+export function formatMinutes(minutes: number): string {
+  return minutes < 60 ? `${minutes}분` : `${Math.floor(minutes / 60)}시간 ${minutes % 60}분`;
+}

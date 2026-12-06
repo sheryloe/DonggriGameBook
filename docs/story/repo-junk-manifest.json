@@ -1,0 +1,455 @@
+{
+  "generated_by": "scripts/story/repo-junk-manifest.mjs",
+  "status": "preflight",
+  "note": "삭제 후보의 증거다. 삭제 제안도 승인 요청서도 아니다. CLAUDE.md 4항은 E: 독립 사본과 SHA-256 검증까지 요구하고 승인은 사용자가 정확한 범위로 준다.",
+  "detection": "이름 목록이 아니라 모양으로 찾는다 - 환경변수 리터럴($CODEX_HOME %TASK_BACKUP%) · 맨 숫자 디렉터리(리다이렉트가 연산자를 잃은 흔적) · .tmp-*.log/.err",
+  "what_is_not_covered": "private/ 안쪽, node_modules, dist, 그리고 리포 밖(F: E:) 은 이 파일의 대상이 아니다. 드라이브 감사는 WI-30 이다.",
+  "recovery": "git_tracked 가 false 인 것은 히스토리에서 되살릴 수 없다. 되살릴 경로가 없다는 사실 자체가 승인 요청서에 들어가야 한다.",
+  "totals": {
+    "candidates": 30,
+    "files": 32,
+    "bytes": 1272529
+  },
+  "rows": [
+    {
+      "kind": "env_literal",
+      "name": "%TASK_BACKUP%",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\%TASK_BACKUP%",
+      "is_directory": true,
+      "files": 3,
+      "bytes": 1244160,
+      "sha256": null,
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "env_literal",
+      "name": "$CODEX_HOME",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\$CODEX_HOME",
+      "is_directory": true,
+      "files": 1,
+      "bytes": 7146,
+      "sha256": null,
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": []
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-qa.log",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-qa.log",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 4396,
+      "sha256": "f91bbae79f4bbdd21637c61fc135b0445e4ace3b1e8e43d184baae8b9f7c1a49",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/QUALITY_LOG.md (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/QUALITY_LOG.md (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-p1-user-web.log",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-p1-user-web.log",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 3507,
+      "sha256": "3144166d862b7dfad7b701521e0b8190112c57739c0316da5f59c46feeeea0a0",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": []
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-user-dev.log",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-user-dev.log",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 3448,
+      "sha256": "23405fa33068cfdef7f76eada35f3fa5bc6be4f7099a65f73366f447f6fee0f2",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-chatterbox-dev.log",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-chatterbox-dev.log",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 2482,
+      "sha256": "82aef298dbab3bd3d6abea8397df40d012e3913abee5286cb37b7862c00b0b04",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-qa.log.err",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-qa.log.err",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 2362,
+      "sha256": "081803aa61c29d98c45d3d6e6e288294fff429af1d3a615edc5e256cdde72298",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-user-dev.log.err",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-user-dev.log.err",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 1916,
+      "sha256": "f7f714c7d3d122a4b016a1bc53f5b8b0ba7dc630a9e79682b8f6b676d1a4c21e",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-cdp-dev.log",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-cdp-dev.log",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 474,
+      "sha256": "9887ac1cd04e80e6a7a43f146793112c58dbd2c384d2fee2fcb3633048d3e549",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-apr030-p1-browser.log",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-apr030-p1-browser.log",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 436,
+      "sha256": "f8829c56c3df6f469592e7ebdd07d410811fc8f941cc68bbd762b17f18a636c5",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-manual-go-dev.log",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-manual-go-dev.log",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 417,
+      "sha256": "69d0acfc4157da0dd7905d9429c010d75f512f02fc5faa671de852c99ac83434",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-apr030-p1-browser.log.err",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-apr030-p1-browser.log.err",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 389,
+      "sha256": "e926bfa3242c320ffaa263e221e00e720778366c362d752515621f70e94bf113",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-dev.log",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-dev.log",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 311,
+      "sha256": "5b26ef50d41ebde2de7902087c41b991f3ab15577b52225ead8e0a16ba31154a",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-cdp-dev-current.log",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-cdp-dev-current.log",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 269,
+      "sha256": "cfc08f9bfe2ce66c0235464564af4a78ce3f9f889c7692136b1f4fb1fcbef95f",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-cdp-dev-rerun.log",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-cdp-dev-rerun.log",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 269,
+      "sha256": "68fb7e396ef52f5eb1c64206d47d1f89142af47826716634de18dee9c1de06af",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-bgm-dev.log",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-bgm-dev.log",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 268,
+      "sha256": "d271eaf63fb133fa92aca6404fb62d65e3568483f994ab0d0fb21f2abb42fea8",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-dev-current.log",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-dev-current.log",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 257,
+      "sha256": "3c34a8fbd0f530a5a2c2797ba0c0a830fe81369c1850a41f078eb40729fe9bb3",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "bare_numeral",
+      "name": "18004",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\18004",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 7,
+      "sha256": "76e037528d4c2cccd5701f6c37263c3bde1c860c26912d35ad56d8208f28b52c",
+      "git_tracked": true,
+      "reparse_point": null,
+      "referenced_by": [
+        "(순수 숫자 이름 - 해시·바이트 수·포트와 충돌해 부분 문자열로 판정할 수 없다)"
+      ]
+    },
+    {
+      "kind": "bare_numeral",
+      "name": "25888",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\25888",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 7,
+      "sha256": "885b92e43cb543cd7d721813d68a0eacb49404fef928cdcb1ea13cd66d2deb29",
+      "git_tracked": true,
+      "reparse_point": null,
+      "referenced_by": [
+        "(순수 숫자 이름 - 해시·바이트 수·포트와 충돌해 부분 문자열로 판정할 수 없다)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".codex-apr029-patch-probe.tmp",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.codex-apr029-patch-probe.tmp",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 6,
+      "sha256": "25be323556dad377abb57fe7ec8c4b99a6527f488dda28d0c9b686528659c909",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-dev.log.err",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-dev.log.err",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 2,
+      "sha256": "8c14fdf5c613f56ef1755248a9d0c3a739ed5f3ba13746aa8315ee569cabec17",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-p1-user-web.log.err",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-p1-user-web.log.err",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": []
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-bgm-dev.log.err",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-bgm-dev.log.err",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-cdp-dev-current.log.err",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-cdp-dev-current.log.err",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-cdp-dev-rerun.log.err",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-cdp-dev-rerun.log.err",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-cdp-dev.log.err",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-cdp-dev.log.err",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-chatterbox-dev.log.err",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-chatterbox-dev.log.err",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-dev-current.log.err",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-dev-current.log.err",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "temp_file",
+      "name": ".tmp-part1-manual-go-dev.log.err",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\.tmp-part1-manual-go-dev.log.err",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json (git status 스냅샷 - 의존 아님)"
+      ]
+    },
+    {
+      "kind": "bare_numeral",
+      "name": "1",
+      "absolute_path": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\1",
+      "is_directory": false,
+      "files": 1,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_tracked": false,
+      "reparse_point": null,
+      "referenced_by": [
+        "(이름이 너무 짧아 부분 문자열로는 참조를 판정할 수 없다)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3778 @@
+{
+  "schema": "donggrol.part1.release_candidate_manifest.v1",
+  "generated_at": "2026-08-12T22:17:25.094Z",
+  "scope": "Part 1 CH01-CH05 director 98+ candidate",
+  "repo": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook",
+  "branch_status": [
+    "## main...origin/main",
+    " M README.md",
+    " M apps/part1/src/App.tsx",
+    " M apps/part1/src/components/AmbientFX.tsx",
+    " M apps/part1/src/components/InventoryModal.tsx",
+    " M apps/part1/src/components/StatsModal.tsx",
+    " M apps/part1/src/engine/eventRunner.ts",
+    " M apps/part1/src/loaders/contentLoader.ts",
+    " M apps/part1/src/screens/BattleScreen.tsx",
+    " M apps/part1/src/screens/BriefingScreen.tsx",
+    " M apps/part1/src/screens/DeadlineConsequenceScreen.tsx",
+    " M apps/part1/src/screens/EventScreen.tsx",
+    " M apps/part1/src/screens/FailureScreen.tsx",
+    " M apps/part1/src/screens/ResultScreen.tsx",
+    " M apps/part1/src/utils/audio.ts",
+    " M apps/part1/src/utils/encounterPatterns.ts",
+    " M apps/part1/src/utils/encounterResolver.ts",
+    " M apps/part1/src/utils/narration.ts",
+    " M apps/shared/createGameViteConfig.ts",
+    " M docs/Antigravity.md",
+    " M docs/ops/PART1_950_SCORECARD_AUDIT.json",
+    " M docs/ops/PART1_950_SCORECARD_AUDIT.md",
+    " M docs/ops/PART1_CHAPTER_QUALITY.json",
+    " M docs/ops/PART1_CHOICE_TRUTH.json",
+    " M docs/ops/PART1_SURVIVAL_LOOP.md",
+    " M docs/ops/PART1_TTS_144_EVALUATION.json",
+    " M docs/ops/PART1_TTS_144_EVALUATION.md",
+    " M docs/ops/PART1_TTS_SCRIPT_DRIFT.json",
+    " M docs/ops/STORY_STRUCTURE_AUDIT.json",
+    " M docs/project-prn/donggrolgamebook-rebuild-prn.md",
+    " M package-lock.json",
+    " M package.json",
+    " M packages/app-runtime/src/App.tsx",
+    " M packages/app-runtime/src/app/appContext.ts",
+    " M packages/app-runtime/src/assets/manifest.ts",
+    " M packages/app-runtime/src/assets/runtimeArtOverrides.json",
+    " M packages/app-runtime/src/assets/runtimeAssetUrls.ts",
+    " M packages/app-runtime/src/engine/rewards.ts",
+    " M packages/app-runtime/src/engine/soundManager.ts",
+    " M packages/app-runtime/src/index.ts",
+    " M packages/app-runtime/src/store/gameStore.ts",
+    " M packages/app-runtime/src/styles/index.css",
+    " M packages/app-runtime/src/types/game.ts",
+    " M progress.md",
+    " M public/ch01-story-pipeline.html",
+    " M schemas/chapter_event.schema.json",
+    " M scripts/audit-part1-flow.mjs",
+    " M scripts/audit-part1-tts-144.mjs",
+    " M scripts/generate-asset-prompt-pack.mjs",
+    " M scripts/generate-presentation-deck.mjs",
+    " M scripts/generate-vibevoice-part1-queue.mjs",
+    " M scripts/generate-vibevoice-part1.mjs",
+    " M scripts/make-bust-cutout.ps1",
+    " M scripts/private-validation.mjs",
+    " M scripts/qa-part1-long-route.mjs",
+    " M scripts/qa-part1-playtest.mjs",
+    " M scripts/qa-part1-representative.mjs",
+    " M scripts/repair-part1-shortcuts.mjs",
+    " M scripts/setup-vibevoice-local.ps1",
+    " M scripts/sync-part1-tts-assets.mjs",
+    " M scripts/update-part1-choice-previews.mjs",
+    "?? %TASK_BACKUP%/",
+    "?? .codex-apr029-patch-probe.tmp",
+    "?? .tmp-apr030-p1-browser.log",
+    "?? .tmp-apr030-p1-browser.log.err",
+    "?? .tmp-part1-bgm-dev.log",
+    "?? .tmp-part1-bgm-dev.log.err",
+    "?? .tmp-part1-cdp-dev-current.log",
+    "?? .tmp-part1-cdp-dev-current.log.err",
+    "?? .tmp-part1-cdp-dev-rerun.log",
+    "?? .tmp-part1-cdp-dev-rerun.log.err",
+    "?? .tmp-part1-cdp-dev.log",
+    "?? .tmp-part1-cdp-dev.log.err",
+    "?? .tmp-part1-chatterbox-dev.log",
+    "?? .tmp-part1-chatterbox-dev.log.err",
+    "?? .tmp-part1-dev-current.log",
+    "?? .tmp-part1-dev-current.log.err",
+    "?? .tmp-part1-dev.log",
+    "?? .tmp-part1-dev.log.err",
+    "?? .tmp-part1-manual-go-dev.log",
+    "?? .tmp-part1-manual-go-dev.log.err",
+    "?? .tmp-part1-qa.log",
+    "?? .tmp-part1-qa.log.err",
+    "?? .tmp-part1-user-dev.log",
+    "?? .tmp-part1-user-dev.log.err",
+    "?? CHANGELOG.md",
+    "?? \"Music Making/\"",
+    "?? PERSONA.md",
+    "?? apps/part1/part1-release-review.html",
+    "?? apps/part1/src/components/ManualCaptureOverlay.tsx",
+    "?? apps/part1/src/components/RouteSummaryReceipt.tsx",
+    "?? apps/part1/src/engine/conditions.ts",
+    "?? apps/part1/src/engine/effectConditions.ts",
+    "?? apps/part1/src/generated/",
+    "?? apps/part1/src/screens/PrologueScreen.tsx",
+    "?? apps/part1/src/utils/atmosphere.ts",
+    "?? apps/part1/src/utils/bgm.ts",
+    "?? apps/part1/src/utils/campaignHandoff.ts",
+    "?? apps/part1/src/utils/resultReceipt.ts",
+    "?? apps/part1/src/utils/telemetry.ts",
+    "?? apps/toss/",
+    "?? docs/QUALITY_LOG.md",
+    "?? docs/ops/APR027_CH02_SPEAKER_INTEGRITY.json",
+    "?? docs/ops/APR027_CH02_SPEAKER_INTEGRITY.md",
+    "?? docs/ops/APR027_CH10_ROUTE_IMAGE_CANDIDATES.json",
+    "?? docs/ops/APR027_CH10_ROUTE_MEDIA_AUDIT.json",
+    "?? docs/ops/APR027_CH10_ROUTE_MEDIA_AUDIT.md",
+    "?? docs/ops/APR028_PREFLIGHT.md",
+    "?? docs/ops/APR028_TOSS_EVIDENCE_BUILD_CONTRACT.json",
+    "?? docs/ops/APR028_TOSS_EVIDENCE_BUILD_CONTRACT.md",
+    "?? docs/ops/APR028_VOICEBOX_PRODUCTION_PLAN.json",
+    "?? docs/ops/APR028_VOICEBOX_PRODUCTION_PLAN.md",
+    "?? docs/ops/APR029_ACCOUNTABLE_VISUAL_COUNTS_APPLY.json",
+    "?? docs/ops/APR029_EXECUTION_BOARD_AUDIO_CURRENTNESS_APPLY.json",
+    "?? docs/ops/APR029_FULL_CAMPAIGN_AUDIO_CURRENTNESS_APPLY.json",
+    "?? docs/ops/APR029_OPERATOR_SURFACE_APPLY.json",
+    "?? docs/ops/APR029_ROADMAP_CURRENTNESS_APPLY.json",
+    "?? docs/ops/APR029_VISUAL_CURRENTNESS_APPLY.json",
+    "?? docs/ops/APR029_VOICEBOX_BATCH_ACOUSTIC_APPLY.json",
+    "?? docs/ops/APR030_ATMOSPHERE_TECHNICAL_SELF_EVALUATION.json",
+    "?? docs/ops/APR030_ATMOSPHERE_TECHNICAL_SELF_EVALUATION.md",
+    "?? docs/ops/APR031_AGY_PRO_LYRIA_CONTRACT_REVIEW.json",
+    "?? docs/ops/APR031_AGY_PRO_LYRIA_CONTRACT_REVIEW.md",
+    "?? docs/ops/APR031_GEMINI_MUSIC_BGM01A_BROWSER_OBSERVATION.json",
+    "?? docs/ops/APR031_INPUT_CONTENT_FREEZE.json",
+    "?? docs/ops/APR031_INPUT_CONTENT_FREEZE.md",
+    "?? docs/ops/APR031_P1_CHAPTER_PAYOFF_AUDIT.json",
+    "?? docs/ops/APR031_P1_CHAPTER_PAYOFF_AUDIT.md",
+    "?? docs/ops/APR031_P1_TOSS_BLACKOUT_AUDIT.json",
+    "?? docs/ops/APR031_P1_TOSS_BLACKOUT_AUDIT.md",
+    "?? docs/ops/APR031_P1_VOICEBOX_CANARY.json",
+    "?? docs/ops/APR031_P1_VOICEBOX_CANARY.md",
+    "?? docs/ops/APR031_P1_VOICEBOX_CANARY_LISTENING_EXPORT.template.json",
+    "?? docs/ops/APR031_P2_P4_POST_P1_DIRECTION.json",
+    "?? docs/ops/APR031_P2_P4_POST_P1_DIRECTION.md",
+    "?? docs/ops/APR031_PART1_AUDIO_URGENCY_AUDIT.json",
+    "?? docs/ops/APR031_PART1_AUDIO_URGENCY_AUDIT.md",
+    "?? docs/ops/APR031_PART1_LYRIA_BGM_ACOUSTIC_AUDIT.json",
+    "?? docs/ops/APR031_PART1_LYRIA_BGM_ACOUSTIC_AUDIT.md",
+    "?? docs/ops/APR031_PART1_LYRIA_BGM_KIT_AUDIT.json",
+    "?? docs/ops/APR031_PART1_LYRIA_BGM_KIT_AUDIT.md",
+    "?? docs/ops/APR031_PART1_LYRIA_BGM_REVIEW_SURFACE.json",
+    "?? docs/ops/APR031_PART1_LYRIA_BGM_REVIEW_SURFACE.md",
+    "?? docs/ops/P4_VOICEBOX_SIX_LINE_CANARY_ACOUSTIC_AUDIT.json",
+    "?? docs/ops/P4_VOICEBOX_SIX_LINE_CANARY_LISTENING_AUDIT.json",
+    "?? docs/ops/P4_VOICEBOX_SIX_LINE_CANARY_LISTENING_AUDIT.md",
+    "?? docs/ops/P4_VOICEBOX_SIX_LINE_CANARY_LISTENING_CONSOLE.html",
+    "?? docs/ops/P4_VOICEBOX_SIX_LINE_CANARY_LISTENING_EXPORT.template.json",
+    "?? docs/ops/PART1_20YEAR_GAME_DIRECTOR_COUNCIL_REVIEW.json",
+    "?? docs/ops/PART1_20YEAR_GAME_DIRECTOR_COUNCIL_REVIEW.md",
+    "?? docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.json",
+    "?? docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.md",
+    "?? docs/ops/PART1_4_950_EXECUTION_BOARD.json",
+    "?? docs/ops/PART1_4_950_EXECUTION_BOARD.md",
+    "?? docs/ops/PART1_4_950_SCORECARD_AUDIT.json",
+    "?? docs/ops/PART1_4_950_SCORECARD_AUDIT.md",
+    "?? docs/ops/PART1_4_950_STRATEGY_AND_TOSS_ANALYSIS.md",
+    "?? docs/ops/PART1_4_AGY_PROMPT_03_CHOICE_UX.md",
+    "?? docs/ops/PART1_4_AGY_PROMPT_04_10STEP.md",
+    "?? docs/ops/PART1_4_AGY_PROMPT_05_TOSS.md",
+    "?? docs/ops/PART1_4_AGY_REVIEW_01_PROSE.err.txt",
+    "?? docs/ops/PART1_4_AGY_REVIEW_01_PROSE.md",
+    "?? docs/ops/PART1_4_AGY_REVIEW_02_SCORE.err.txt",
+    "?? docs/ops/PART1_4_AGY_REVIEW_02_SCORE.md",
+    "?? docs/ops/PART1_4_AGY_REVIEW_03_CHOICE_UX.err.txt",
+    "?? docs/ops/PART1_4_AGY_REVIEW_03_CHOICE_UX.md",
+    "?? docs/ops/PART1_4_AGY_REVIEW_04_10STEP.err.txt",
+    "?? docs/ops/PART1_4_AGY_REVIEW_04_10STEP.md",
+    "?? docs/ops/PART1_4_AGY_REVIEW_05_TOSS.err.txt",
+    "?? docs/ops/PART1_4_AGY_REVIEW_05_TOSS.md",
+    "?? docs/ops/PART1_4_ASSET_PRODUCTION_AUDIT.json",
+    "?? docs/ops/PART1_4_ASSET_PRODUCTION_AUDIT.md",
+    "?? docs/ops/PART1_4_CAMPAIGN_HANDOFF_AUDIT.json",
+    "?? docs/ops/PART1_4_CAMPAIGN_HANDOFF_AUDIT.md",
+    "?? docs/ops/PART1_4_COMPLETION_SEALS.json",
+    "?? docs/ops/PART1_4_COMPLETION_SEAL_AUDIT.json",
+    "?? docs/ops/PART1_4_COMPLETION_SEAL_AUDIT.md",
+    "?? docs/ops/PART1_4_DETAILED_40_STEP_ROADMAP.json",
+    "?? docs/ops/PART1_4_DETAILED_40_STEP_ROADMAP.md",
+    "?? docs/ops/PART1_4_DETAILED_40_STEP_ROADMAP_AUDIT.json",
+    "?? docs/ops/PART1_4_DETAILED_40_STEP_ROADMAP_AUDIT.md",
+    "?? docs/ops/PART1_4_FULL_CAMPAIGN_REGRESSION.json",
+    "?? docs/ops/PART1_4_FULL_CAMPAIGN_REGRESSION.md",
+    "?? docs/ops/PART1_4_KOREAN_CONTEXT_AUDIT.json",
+    "?? docs/ops/PART1_4_KOREAN_CONTEXT_AUDIT.md",
+    "?? docs/ops/PART1_4_KOREAN_REVIEW_LEDGER.json",
+    "?? docs/ops/PART1_4_KOREAN_REVIEW_LEDGER.md",
+    "?? docs/ops/PART1_4_MISSING_VISUAL_ASSET_QUEUE.json",
+    "?? docs/ops/PART1_4_MISSING_VISUAL_ASSET_QUEUE.md",
+    "?? docs/ops/PART1_4_QA_SPINE_AUDIT.json",
+    "?? docs/ops/PART1_4_QA_SPINE_AUDIT.md",
+    "?? docs/ops/PART1_4_REPEAT_COPY_POLISH.json",
+    "?? docs/ops/PART1_4_REPEAT_COPY_POLISH.md",
+    "?? docs/ops/PART1_4_SCORE_GAP_MATRIX.json",
+    "?? docs/ops/PART1_4_SCORE_GAP_MATRIX.md",
+    "?? docs/ops/PART1_4_TYPESCRIPT_AUDIT.json",
+    "?? docs/ops/PART1_4_TYPESCRIPT_AUDIT.md",
+    "?? docs/ops/PART1_4_VISUAL_QUALITY_WORKBENCH.html",
+    "?? docs/ops/PART1_4_VISUAL_QUALITY_WORKBENCH.json",
+    "?? docs/ops/PART1_4_VISUAL_QUALITY_WORKBENCH.md",
+    "?? docs/ops/PART1_4_VISUAL_QUALITY_WORKBENCH_AUDIT.json",
+    "?? docs/ops/PART1_950_ASSUMPTION_CLOSURE_STRATEGY.json",
+    "?? docs/ops/PART1_950_ASSUMPTION_CLOSURE_STRATEGY.md",
+    "?? docs/ops/PART1_950_ASSUMPTION_CLOSURE_STRATEGY_AUDIT.json",
+    "?? docs/ops/PART1_950_ASSUMPTION_CLOSURE_STRATEGY_AUDIT.md",
+    "?? docs/ops/PART1_950_CLOSEOUT_BOARD.json",
+    "?? docs/ops/PART1_950_CLOSEOUT_BOARD.md",
+    "?? docs/ops/PART1_950_CLOSEOUT_BOARD_AUDIT.json",
+    "?? docs/ops/PART1_950_CLOSEOUT_BOARD_AUDIT.md",
+    "?? docs/ops/PART1_950_MANUAL_EXECUTION_PREFLIGHT.json",
+    "?? docs/ops/PART1_950_MANUAL_EXECUTION_PREFLIGHT.md",
+    "?? docs/ops/PART1_950_MANUAL_SESSION_PACKET.html",
+    "?? docs/ops/PART1_950_MANUAL_SESSION_PACKET.json",
+    "?? docs/ops/PART1_950_MANUAL_SESSION_PACKET.md",
+    "?? docs/ops/PART1_950_MANUAL_SESSION_PACKET_AUDIT.json",
+    "?? docs/ops/PART1_950_MANUAL_SESSION_PACKET_AUDIT.md",
+    "?? docs/ops/PART1_95_AGENT_REVIEW.json",
+    "?? docs/ops/PART1_95_AGENT_REVIEW.md",
+    "?? docs/ops/PART1_95_CHIP_POLISH.json",
+    "?? docs/ops/PART1_95_CHIP_POLISH.md",
+    "?? docs/ops/PART1_95_COPY_POLISH.json",
+    "?? docs/ops/PART1_95_COPY_POLISH.md",
+    "?? docs/ops/PART1_95_IMMERSION_UPGRADE.json",
+    "?? docs/ops/PART1_95_IMMERSION_UPGRADE.md",
+    "?? docs/ops/PART1_95_READINESS_SCORE.json",
+    "?? docs/ops/PART1_95_REPEAT_POLISH.json",
+    "?? docs/ops/PART1_95_REPEAT_POLISH.md",
+    "?? docs/ops/PART1_95_REPEAT_POLISH_PASS2.json",
+    "?? docs/ops/PART1_95_REPEAT_POLISH_PASS2.md",
+    "?? docs/ops/PART1_970_EVIDENCE_STRATEGY.json",
+    "?? docs/ops/PART1_970_EVIDENCE_STRATEGY.md",
+    "?? docs/ops/PART1_970_EVIDENCE_STRATEGY_AUDIT.json",
+    "?? docs/ops/PART1_970_EVIDENCE_STRATEGY_AUDIT.md",
+    "?? docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF.html",
+    "?? docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF.json",
+    "?? docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF.md",
+    "?? docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF_AUDIT.json",
+    "?? docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF_AUDIT.md",
+    "?? docs/ops/PART1_970_REAL_EVIDENCE_DOCTOR.json",
+    "?? docs/ops/PART1_970_REAL_EVIDENCE_DOCTOR.md",
+    "?? docs/ops/PART1_970_REAL_EVIDENCE_DOCTOR_AUDIT.json",
+    "?? docs/ops/PART1_970_REAL_EVIDENCE_DOCTOR_AUDIT.md",
+    "?? docs/ops/PART1_98_COMPLETION_EVIDENCE_AUDIT.json",
+    "?? docs/ops/PART1_98_COMPLETION_EVIDENCE_AUDIT.md",
+    "?? docs/ops/PART1_98_GOAL_EXECUTION_BOARD.json",
+    "?? docs/ops/PART1_98_GOAL_EXECUTION_BOARD.md",
+    "?? docs/ops/PART1_98_RELEASE_READINESS_PLAN.md",
+    "?? docs/ops/PART1_AGENCY_OUTCOME_AUDIT.json",
+    "?? docs/ops/PART1_AGENCY_OUTCOME_AUDIT.md",
+    "?? docs/ops/PART1_AGY_950_STRATEGY_REVIEW_01.md",
+    "?? docs/ops/PART1_AGY_950_STRATEGY_REVIEW_02_AUDIO.md",
+    "?? docs/ops/PART1_AGY_950_STRATEGY_REVIEW_03_MOBILE_TOSS.md",
+    "?? docs/ops/PART1_AGY_950_STRATEGY_REVIEW_04_NO_FALSE_GO.md",
+    "?? docs/ops/PART1_AGY_950_STRATEGY_REVIEW_05_STORY_VALUE.md",
+    "?? docs/ops/PART1_AGY_T026_ASSET_BINDING_PROMPT.md",
+    "?? docs/ops/PART1_AGY_T026_ASSET_BINDING_REVIEW.err.txt",
+    "?? docs/ops/PART1_AGY_T026_ASSET_BINDING_REVIEW.md",
+    "?? docs/ops/PART1_AGY_T028_INTAKE_BOARD_REVIEW.md",
+    "?? docs/ops/PART1_AGY_T028_INTAKE_BOARD_REVIEW_PROMPT.md",
+    "?? docs/ops/PART1_AGY_T029_TOSS_FEASIBILITY_REVIEW.md",
+    "?? docs/ops/PART1_AGY_T030_5REVIEW_SYNTHESIS.md",
+    "?? docs/ops/PART1_AGY_T030_REVIEW_01_RELEASE_QA.err.txt",
+    "?? docs/ops/PART1_AGY_T030_REVIEW_01_RELEASE_QA.md",
+    "?? docs/ops/PART1_AGY_T030_REVIEW_01_RELEASE_QA_PROMPT.md",
+    "?? docs/ops/PART1_AGY_T030_REVIEW_02_TTS_BGM.err.txt",
+    "?? docs/ops/PART1_AGY_T030_REVIEW_02_TTS_BGM.md",
+    "?? docs/ops/PART1_AGY_T030_REVIEW_02_TTS_BGM_PROMPT.md",
+    "?? docs/ops/PART1_AGY_T030_REVIEW_03_TOSS_WEBVIEW.err.txt",
+    "?? docs/ops/PART1_AGY_T030_REVIEW_03_TOSS_WEBVIEW.md",
+    "?? docs/ops/PART1_AGY_T030_REVIEW_03_TOSS_WEBVIEW_PROMPT.md",
+    "?? docs/ops/PART1_AGY_T030_REVIEW_04_GAME_VALUE.err.txt",
+    "?? docs/ops/PART1_AGY_T030_REVIEW_04_GAME_VALUE.md",
+    "?? docs/ops/PART1_AGY_T030_REVIEW_04_GAME_VALUE_PROMPT.md",
+    "?? docs/ops/PART1_AGY_T030_REVIEW_05_OPERATOR_EVIDENCE.err.txt",
+    "?? docs/ops/PART1_AGY_T030_REVIEW_05_OPERATOR_EVIDENCE.md",
+    "?? docs/ops/PART1_AGY_T030_REVIEW_05_OPERATOR_EVIDENCE_PROMPT.md",
+    "?? docs/ops/PART1_AGY_T031_PROOF_BINDER_REVIEW.md",
+    "?? docs/ops/PART1_AGY_T031_PROOF_BINDER_REVIEW_PROMPT.md",
+    "?? docs/ops/PART1_AGY_T032_EVIDENCE_PERMISSION_STRATEGY_REVIEW.md",
+    "?? docs/ops/PART1_AGY_T032_EVIDENCE_PERMISSION_STRATEGY_REVIEW_PROMPT.md",
+    "?? docs/ops/PART1_AGY_T034_CAPTURE_OVERLAY_REVIEW.md",
+    "?? docs/ops/PART1_AGY_T034_CAPTURE_OVERLAY_REVIEW_PROMPT.md",
+    "?? docs/ops/PART1_AGY_T035_TTS_CONSOLE_REVIEW.md",
+    "?? docs/ops/PART1_AGY_T035_TTS_CONSOLE_REVIEW_PROMPT.md",
+    "?? docs/ops/PART1_AGY_T036_MOBILE_TOSS_CONSOLE_REVIEW.md",
+    "?? docs/ops/PART1_AGY_T036_MOBILE_TOSS_CONSOLE_REVIEW_PROMPT.md",
+    "?? docs/ops/PART1_AGY_T043_BGM_RUN_SHEET_REVIEW.md",
+    "?? docs/ops/PART1_AGY_T045_EVIDENCE_IMPORTER_REVIEW.md",
+    "?? docs/ops/PART1_AGY_T049_SCORECARD_ROUTING_REVIEW_PROMPT.md",
+    "?? docs/ops/PART1_AGY_T053_FOLLOWUP_REVIEW.md",
+    "?? docs/ops/PART1_AGY_T057_5REVIEW_SYNTHESIS.md",
+    "?? docs/ops/PART1_AGY_T061_MOBILE_TOSS_CLOSEOUT_REVIEW.md",
+    "?? docs/ops/PART1_AGY_T061_MOBILE_TOSS_CLOSEOUT_REVIEW_PROMPT.md",
+    "?? docs/ops/PART1_AGY_T065_950_STRATEGY_REVIEW.md",
+    "?? docs/ops/PART1_AGY_T065_950_STRATEGY_REVIEW_PROMPT.md",
+    "?? docs/ops/PART1_AGY_T070_BGM_CLOSEOUT_ROUTING_REVIEW_PROMPT.md",
+    "?? docs/ops/PART1_AGY_T070_CLOSEOUT_ROUTING_REVIEW.md",
+    "?? docs/ops/PART1_AGY_T072_ASSUMPTION_STRATEGY_REVIEW.md",
+    "?? docs/ops/PART1_AGY_T076_BGM_NOTE_QUALITY_REVIEW.md",
+    "?? docs/ops/PART1_AGY_T077_TTS_MOBILE_NOTE_QUALITY_REVIEW.md",
+    "?? docs/ops/PART1_AGY_T078_NEAR_DUPLICATE_GUARD_REVIEW.md",
+    "?? docs/ops/PART1_AGY_T078_NEAR_DUPLICATE_GUARD_REVIEW_PROMPT.md",
+    "?? docs/ops/PART1_AGY_T082_950_ASSUMPTION_REVIEW.md",
+    "?? docs/ops/PART1_AWKWARDNESS_AGENT_AUDIT.json",
+    "?? docs/ops/PART1_AWKWARDNESS_AGENT_AUDIT.md",
+    "?? docs/ops/PART1_AWKWARDNESS_AGENT_RUBRIC.md",
+    "?? docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.html",
+    "?? docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.json",
+    "?? docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.md",
+    "?? docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE_AUDIT.json",
+    "?? docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE_AUDIT.md",
+    "?? docs/ops/PART1_BGM_CONTEXT_EXPORT_IMPORTER_STATUS.json",
+    "?? docs/ops/PART1_BGM_CONTEXT_EXPORT_IMPORTER_STATUS.md",
+    "?? docs/ops/PART1_BGM_CONTEXT_RUN_SHEET.html",
+    "?? docs/ops/PART1_BGM_CONTEXT_RUN_SHEET.json",
+    "?? docs/ops/PART1_BGM_CONTEXT_RUN_SHEET.md",
+    "?? docs/ops/PART1_BGM_CONTEXT_RUN_SHEET_AUDIT.json",
+    "?? docs/ops/PART1_BGM_CONTEXT_RUN_SHEET_AUDIT.md",
+    "?? docs/ops/PART1_BGM_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.json",
+    "?? docs/ops/PART1_BGM_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.md",
+    "?? docs/ops/PART1_BGM_EVIDENCE_CLOSEOUT_RUNNER_STATUS.json",
+    "?? docs/ops/PART1_BGM_EVIDENCE_CLOSEOUT_RUNNER_STATUS.md",
+    "?? docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER.html",
+    "?? docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER.json",
+    "?? docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER.md",
+    "?? docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER_AUDIT.json",
+    "?? docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER_AUDIT.md",
+    "?? docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET.html",
+    "?? docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET.json",
+    "?? docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET.md",
+    "?? docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET_AUDIT.json",
+    "?? docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET_AUDIT.md",
+    "?? docs/ops/PART1_BGM_SYSTEM_AUDIT.json",
+    "?? docs/ops/PART1_BGM_SYSTEM_AUDIT.md",
+    "?? docs/ops/PART1_BGM_TECHNICAL_PREFLIGHT.json",
+    "?? docs/ops/PART1_BGM_TECHNICAL_PREFLIGHT.md",
+    "?? docs/ops/PART1_BOSS_LOCK_TEACHING_AUDIT.json",
+    "?? docs/ops/PART1_BOSS_LOCK_TEACHING_AUDIT.md",
+    "?? docs/ops/PART1_BROWSER_ROUTE_balanced.json",
+    "?? docs/ops/PART1_BROWSER_USE_QA.json",
+    "?? docs/ops/PART1_BROWSER_USE_QA.md",
+    "?? docs/ops/PART1_CH01_FIRST10_AUDIT.json",
+    "?? docs/ops/PART1_CH01_FIRST10_AUDIT.md",
+    "?? docs/ops/PART1_CHOICE_COPY_DIVERSIFY.json",
+    "?? docs/ops/PART1_CHOICE_COPY_DIVERSIFY.md",
+    "?? docs/ops/PART1_CLOUDFLARE_R2_PLAN.json",
+    "?? docs/ops/PART1_CLOUDFLARE_R2_PLAN.md",
+    "?? docs/ops/PART1_COMPLETION_PATH_AUDIT.json",
+    "?? docs/ops/PART1_COMPLETION_PATH_AUDIT.md",
+    "?? docs/ops/PART1_CONDITION_SAFETY_AUDIT.json",
+    "?? docs/ops/PART1_CONDITION_SAFETY_AUDIT.md",
+    "?? docs/ops/PART1_CONSERVATIVE_90_SCORE.json",
+    "?? docs/ops/PART1_CONSERVATIVE_90_SCORE.md",
+    "?? docs/ops/PART1_CONSERVATIVE_90_UPGRADE.json",
+    "?? docs/ops/PART1_CONSERVATIVE_90_UPGRADE.md",
+    "?? docs/ops/PART1_CONSERVATIVE_NATURAL_POLISH.json",
+    "?? docs/ops/PART1_CONSERVATIVE_NATURAL_POLISH.md",
+    "?? docs/ops/PART1_CONSERVATIVE_SCORE_KOREAN_AUDIT.json",
+    "?? docs/ops/PART1_CONSERVATIVE_SCORE_KOREAN_AUDIT.md",
+    "?? docs/ops/PART1_COPY_RENEWAL_REPORT.json",
+    "?? docs/ops/PART1_COPY_RENEWAL_REPORT.md",
+    "?? docs/ops/PART1_DIRECTOR_98_POLISH.json",
+    "?? docs/ops/PART1_DIRECTOR_98_POLISH.md",
+    "?? docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS_TEMPLATE.json",
+    "?? docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS_TEMPLATE.md",
+    "?? docs/ops/PART1_DIRECTOR_98_POST_POLISH_STATUS.json",
+    "?? docs/ops/PART1_DIRECTOR_98_POST_POLISH_STATUS.md",
+    "?? docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.json",
+    "?? docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.md",
+    "?? docs/ops/PART1_EVIDENCE_ORDER_AUDIT.json",
+    "?? docs/ops/PART1_EVIDENCE_ORDER_AUDIT.md",
+    "?? docs/ops/PART1_EXTRACTION_QUALITY_AUDIT.json",
+    "?? docs/ops/PART1_EXTRACTION_QUALITY_AUDIT.md",
+    "?? docs/ops/PART1_EXTRACTION_QUALITY_POLISH.json",
+    "?? docs/ops/PART1_EXTRACTION_QUALITY_POLISH.md",
+    "?? docs/ops/PART1_FINAL_EVALUATION_REPORT.md",
+    "?? docs/ops/PART1_FINAL_EVIDENCE_CLOSURE_AUDIT.json",
+    "?? docs/ops/PART1_FINAL_EVIDENCE_CLOSURE_AUDIT.md",
+    "?? docs/ops/PART1_GEMINI_CLI_EVALUATION.md",
+    "?? docs/ops/PART1_GEMINI_CODEX_10STEP_ACTION_REPORT.md",
+    "?? docs/ops/PART1_GEMINI_CODEX_95_SCORE_REPORT.md",
+    "?? docs/ops/PART1_GEMINI_CURRENT_RECHECK_PROMPT.md",
+    "?? docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.json",
+    "?? docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.md",
+    "?? docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260602.err.txt",
+    "?? docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260602.md",
+    "?? docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260602.meta.json",
+    "?? docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260603.err.txt",
+    "?? docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260603.md",
+    "?? docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260603.meta.json",
+    "?? docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_CDP_RECHECK.err.txt",
+    "?? docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_CDP_RECHECK.md",
+    "?? docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_CDP_RECHECK.meta.json",
+    "?? docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_MANUAL_GATE_V2.err.txt",
+    "?? docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_MANUAL_GATE_V2.md",
+    "?? docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_MANUAL_GATE_V2.meta.json",
+    "?? docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_POST_POLISH.err.txt",
+    "?? docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_POST_POLISH.md",
+    "?? docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_POST_POLISH.meta.json",
+    "?? docs/ops/PART1_GEMINI_FLASH_FULL_EVALUATION.err.txt",
+    "?? docs/ops/PART1_GEMINI_FLASH_FULL_EVALUATION.md",
+    "?? docs/ops/PART1_GEMINI_FLASH_FULL_EVALUATION.meta.json",
+    "?? docs/ops/PART1_GEMINI_FLASH_STORYLINE_98_RECHECK_20260530.err.txt",
+    "?? docs/ops/PART1_GEMINI_FLASH_STORYLINE_98_RECHECK_20260530.md",
+    "?? docs/ops/PART1_GEMINI_FLASH_STORYLINE_98_RECHECK_20260530.meta.json",
+    "?? docs/ops/PART1_GEMINI_FLASH_STORYLINE_REVIEW.err.txt",
+    "?? docs/ops/PART1_GEMINI_FLASH_STORYLINE_REVIEW.md",
+    "?? docs/ops/PART1_GEMINI_FLASH_STORYLINE_REVIEW.meta.json",
+    "?? docs/ops/PART1_GEMINI_FULL_EVALUATION_SYNTHESIS.md",
+    "?? docs/ops/PART1_GEMINI_LITERARY_EVALUATION.md",
+    "?? docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260602.err.txt",
+    "?? docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260602.md",
+    "?? docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260602.meta.json",
+    "?? docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260603.err.txt",
+    "?? docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260603.md",
+    "?? docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260603.meta.json",
+    "?? docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_CDP_RECHECK.err.txt",
+    "?? docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_CDP_RECHECK.md",
+    "?? docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_CDP_RECHECK.meta.json",
+    "?? docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_MANUAL_GATE_V2.err.txt",
+    "?? docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_MANUAL_GATE_V2.md",
+    "?? docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_MANUAL_GATE_V2.meta.json",
+    "?? docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_POST_POLISH.err.txt",
+    "?? docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_POST_POLISH.md",
+    "?? docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_POST_POLISH.meta.json",
+    "?? docs/ops/PART1_GEMINI_PRO_FULL_EVALUATION.err.txt",
+    "?? docs/ops/PART1_GEMINI_PRO_FULL_EVALUATION.md",
+    "?? docs/ops/PART1_GEMINI_PRO_FULL_EVALUATION.meta.json",
+    "?? docs/ops/PART1_GEMINI_PRO_STORYLINE_98_RECHECK_20260530.err.txt",
+    "?? docs/ops/PART1_GEMINI_PRO_STORYLINE_98_RECHECK_20260530.md",
+    "?? docs/ops/PART1_GEMINI_PRO_STORYLINE_98_RECHECK_20260530.meta.json",
+    "?? docs/ops/PART1_GEMINI_PRO_STORYLINE_REVIEW.err.txt",
+    "?? docs/ops/PART1_GEMINI_PRO_STORYLINE_REVIEW.md",
+    "?? docs/ops/PART1_GEMINI_PRO_STORYLINE_REVIEW.meta.json",
+    "?? docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.json",
+    "?? docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.md",
+    "?? docs/ops/PART1_GEMINI_USAGE_LOG.json",
+    "?? docs/ops/PART1_GOAL_BLOCKER_AUDIT.json",
+    "?? docs/ops/PART1_GOAL_BLOCKER_AUDIT.md",
+    "?? docs/ops/PART1_GOAL_COMPLETION_AUDIT.json",
+    "?? docs/ops/PART1_GOAL_COMPLETION_AUDIT.md",
+    "?? docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.json",
+    "?? docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.md",
+    "?? docs/ops/PART1_KOREAN_OPS_TEXT_AUDIT.json",
+    "?? docs/ops/PART1_KOREAN_OPS_TEXT_AUDIT.md",
+    "?? docs/ops/PART1_KOREAN_SURFACE_AUDIT.json",
+    "?? docs/ops/PART1_KOREAN_SURFACE_AUDIT.md",
+    "?? docs/ops/PART1_LITERARY_ATMOSPHERE_AUDIT.json",
+    "?? docs/ops/PART1_LITERARY_ATMOSPHERE_AUDIT.md",
+    "?? docs/ops/PART1_MANUAL_CAPTURE_OVERLAY_AUDIT.json",
+    "?? docs/ops/PART1_MANUAL_CAPTURE_OVERLAY_AUDIT.md",
+    "?? docs/ops/PART1_MANUAL_CAPTURE_OVERLAY_DATA.json",
+    "?? docs/ops/PART1_MANUAL_CAPTURE_OVERLAY_DATA.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER_AUDIT.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER_AUDIT.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_TEMPLATES.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_TEMPLATES.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_TEMPLATES_AUDIT.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_TEMPLATES_AUDIT.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_DOCTOR.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_DOCTOR.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_FILLED.template.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_IMPORT_AUDIT.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_IMPORT_AUDIT.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_BOARD.html",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_BOARD.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_BOARD.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_BOARD_AUDIT.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_BOARD_AUDIT.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_STATUS.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_STATUS.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_STATUS_AUDIT.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_STATUS_AUDIT.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_PACKET.html",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_PACKET.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_PACKET.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_SESSION_RUNBOOK.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_SESSION_RUNBOOK.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_SESSION_RUNBOOK_AUDIT.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_SESSION_RUNBOOK_AUDIT.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.html",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH_AUDIT.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH_AUDIT.md",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH_SESSION_AUDIT.json",
+    "?? docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH_SESSION_AUDIT.md",
+    "?? docs/ops/PART1_MANUAL_GO_KIT.html",
+    "?? docs/ops/PART1_MANUAL_GO_KIT.json",
+    "?? docs/ops/PART1_MANUAL_GO_KIT.md",
+    "?? docs/ops/PART1_MANUAL_GO_KIT_AUDIT.json",
+    "?? docs/ops/PART1_MANUAL_GO_KIT_AUDIT.md",
+    "?? docs/ops/PART1_MANUAL_PROOF_READINESS_AUDIT.json",
+    "?? docs/ops/PART1_MANUAL_PROOF_READINESS_AUDIT.md",
+    "?? docs/ops/PART1_MANUAL_PUBLIC_TEST_CHECKLIST.md",
+    "?? docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+    "?? docs/ops/PART1_MANUAL_SESSION_CHALLENGE.json",
+    "?? docs/ops/PART1_MANUAL_SESSION_CHALLENGE.md",
+    "?? docs/ops/PART1_MANUAL_SESSION_CHALLENGE_AUDIT.json",
+    "?? docs/ops/PART1_MANUAL_SESSION_CHALLENGE_AUDIT.md",
+    "?? docs/ops/PART1_MOBILE_LIFECYCLE_AUDIT.json",
+    "?? docs/ops/PART1_MOBILE_LIFECYCLE_AUDIT.md",
+    "?? docs/ops/PART1_MOBILE_TOSS_CAPTURE_APPLY_AUDIT.json",
+    "?? docs/ops/PART1_MOBILE_TOSS_CAPTURE_APPLY_AUDIT.md",
+    "?? docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.html",
+    "?? docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.json",
+    "?? docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.md",
+    "?? docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE_AUDIT.json",
+    "?? docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE_AUDIT.md",
+    "?? docs/ops/PART1_MOBILE_TOSS_CAPTURE_EXPORT_AUDIT.json",
+    "?? docs/ops/PART1_MOBILE_TOSS_CAPTURE_EXPORT_AUDIT.md",
+    "?? docs/ops/PART1_MOBILE_TOSS_CAPTURE_IMPORTER_STATUS.json",
+    "?? docs/ops/PART1_MOBILE_TOSS_CAPTURE_IMPORTER_STATUS.md",
+    "?? docs/ops/PART1_MOBILE_TOSS_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.json",
+    "?? docs/ops/PART1_MOBILE_TOSS_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.md",
+    "?? docs/ops/PART1_MOBILE_TOSS_EVIDENCE_CLOSEOUT_RUNNER_STATUS.json",
+    "?? docs/ops/PART1_MOBILE_TOSS_EVIDENCE_CLOSEOUT_RUNNER_STATUS.md",
+    "?? docs/ops/PART1_NARRATIVE_FORMULA_950_AUDIT.json",
+    "?? docs/ops/PART1_NARRATIVE_FORMULA_950_AUDIT.md",
+    "?? docs/ops/PART1_NARRATIVE_REPEAT_POLISH.json",
+    "?? docs/ops/PART1_NARRATIVE_REPEAT_POLISH.md",
+    "?? docs/ops/PART1_NATURAL_CHOICE_AGENCY_POLISH.json",
+    "?? docs/ops/PART1_NATURAL_CHOICE_AGENCY_POLISH.md",
+    "?? docs/ops/PART1_OBJECTIVE_KOREAN_READBACK_AUDIT.json",
+    "?? docs/ops/PART1_OBJECTIVE_KOREAN_READBACK_AUDIT.md",
+    "?? docs/ops/PART1_OBJECTIVE_REQUIREMENTS_AUDIT.json",
+    "?? docs/ops/PART1_OBJECTIVE_REQUIREMENTS_AUDIT.md",
+    "?? docs/ops/PART1_OPEN_SOURCE_TTS_SELECTION_20260605.md",
+    "?? docs/ops/PART1_OPEN_SOURCE_VOICE_PIPELINE.md",
+    "?? docs/ops/PART1_P0_KOREAN_PATTERN_FIX.json",
+    "?? docs/ops/PART1_P0_KOREAN_PATTERN_FIX.md",
+    "?? docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.json",
+    "?? docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.md",
+    "?? docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.json",
+    "?? docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.md",
+    "?? docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.json",
+    "?? docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.md",
+    "?? docs/ops/PART1_POST_MANUAL_CLOSEOUT_CHAIN.json",
+    "?? docs/ops/PART1_POST_MANUAL_CLOSEOUT_CHAIN.md",
+    "?? docs/ops/PART1_POST_MANUAL_CLOSEOUT_RUNBOOK.md",
+    "?? docs/ops/PART1_POST_MANUAL_CLOSEOUT_RUNBOOK_AUDIT.json",
+    "?? docs/ops/PART1_POST_MANUAL_CLOSEOUT_RUNBOOK_AUDIT.md",
+    "?? docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.json",
+    "?? docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.md",
+    "?? docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT_AUDIT.json",
+    "?? docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT_AUDIT.md",
+    "?? docs/ops/PART1_POST_MANUAL_GEMINI_REVIEW_RUNNER_AUDIT.json",
+    "?? docs/ops/PART1_POST_MANUAL_GEMINI_REVIEW_RUNNER_AUDIT.md",
+    "?? docs/ops/PART1_POST_MANUAL_GEMINI_REVIEW_RUN_AUDIT.json",
+    "?? docs/ops/PART1_POST_MANUAL_GEMINI_REVIEW_RUN_AUDIT.md",
+    "?? docs/ops/PART1_POST_MANUAL_STATUS_TEMPLATE_AUDIT.json",
+    "?? docs/ops/PART1_POST_MANUAL_STATUS_TEMPLATE_AUDIT.md",
+    "?? docs/ops/PART1_PRIORITY_TEXT_POLISH.json",
+    "?? docs/ops/PART1_PRIORITY_TEXT_POLISH.md",
+    "?? docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json",
+    "?? docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.md",
+    "?? docs/ops/PART1_REAL_EVIDENCE_CURRENT_ACTION.html",
+    "?? docs/ops/PART1_REAL_EVIDENCE_CURRENT_ACTION.json",
+    "?? docs/ops/PART1_REAL_EVIDENCE_CURRENT_ACTION.md",
+    "?? docs/ops/PART1_REAL_EVIDENCE_CURRENT_ACTION_AUDIT.json",
+    "?? docs/ops/PART1_REAL_EVIDENCE_CURRENT_ACTION_AUDIT.md",
+    "?? docs/ops/PART1_REAL_EVIDENCE_SESSION_RUNWAY.html",
+    "?? docs/ops/PART1_REAL_EVIDENCE_SESSION_RUNWAY.json",
+    "?? docs/ops/PART1_REAL_EVIDENCE_SESSION_RUNWAY.md",
+    "?? docs/ops/PART1_REAL_EVIDENCE_SESSION_RUNWAY_AUDIT.json",
+    "?? docs/ops/PART1_REAL_EVIDENCE_SESSION_RUNWAY_AUDIT.md",
+    "?? docs/ops/PART1_RELEASE_CANDIDATE_FRESHNESS_AUDIT.json",
+    "?? docs/ops/PART1_RELEASE_CANDIDATE_FRESHNESS_AUDIT.md",
+    "?? docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json",
+    "?? docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.md",
+    "?? docs/ops/PART1_RELEASE_REVIEW_RESULTS.example.json",
+    "?? docs/ops/PART1_RELEASE_REVIEW_SURFACE_AUDIT.json",
+    "?? docs/ops/PART1_RELEASE_REVIEW_SURFACE_AUDIT.md",
+    "?? docs/ops/PART1_SDD_APPROVAL_LEDGER_AUDIT.json",
+    "?? docs/ops/PART1_SDD_APPROVAL_LEDGER_AUDIT.md",
+    "?? docs/ops/PART1_SOURCE_RUNTIME_SYNC_AUDIT.json",
+    "?? docs/ops/PART1_SOURCE_RUNTIME_SYNC_AUDIT.md",
+    "?? docs/ops/PART1_STORYLINE_REVIEW_INPUT.md",
+    "?? docs/ops/PART1_STORYLINE_REVIEW_INPUT_AUDIT.json",
+    "?? docs/ops/PART1_STORYLINE_REVIEW_INPUT_AUDIT.md",
+    "?? docs/ops/PART1_T112_MEDIA_EVIDENCE_PACKET.template.json",
+    "?? docs/ops/PART1_T112_MEDIA_EVIDENCE_READINESS.json",
+    "?? docs/ops/PART1_T112_MEDIA_EVIDENCE_READINESS.md",
+    "?? docs/ops/PART1_TOP_AWKWARDNESS_FIX.json",
+    "?? docs/ops/PART1_TOP_AWKWARDNESS_FIX.md",
+    "?? docs/ops/PART1_TOSS_INAPP_FEASIBILITY_AUDIT.json",
+    "?? docs/ops/PART1_TOSS_INAPP_FEASIBILITY_AUDIT.md",
+    "?? docs/ops/PART1_TOSS_THREE_STAGE_AUDIT.json",
+    "?? docs/ops/PART1_TOSS_THREE_STAGE_AUDIT.md",
+    "?? docs/ops/PART1_TOSS_THREE_STAGE_HARDENING.json",
+    "?? docs/ops/PART1_TOSS_THREE_STAGE_HARDENING.md",
+    "?? docs/ops/PART1_TTS_20LINE_AUDIO_READINESS.json",
+    "?? docs/ops/PART1_TTS_20LINE_AUDIO_READINESS.md",
+    "?? docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT.template.json",
+    "?? docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT_TEMPLATE.md",
+    "?? docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT_TEMPLATE_AUDIT.json",
+    "?? docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT_TEMPLATE_AUDIT.md",
+    "?? docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.html",
+    "?? docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.json",
+    "?? docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.md",
+    "?? docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET_AUDIT.json",
+    "?? docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET_AUDIT.md",
+    "?? docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.html",
+    "?? docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.json",
+    "?? docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.md",
+    "?? docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE_AUDIT.json",
+    "?? docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE_AUDIT.md",
+    "?? docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md",
+    "?? docs/ops/PART1_TTS_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.json",
+    "?? docs/ops/PART1_TTS_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.md",
+    "?? docs/ops/PART1_TTS_EVIDENCE_CLOSEOUT_RUNNER_STATUS.json",
+    "?? docs/ops/PART1_TTS_EVIDENCE_CLOSEOUT_RUNNER_STATUS.md",
+    "?? docs/ops/PART1_TTS_HUMAN_LISTENING_EXPORT_AUDIT.json",
+    "?? docs/ops/PART1_TTS_HUMAN_LISTENING_EXPORT_AUDIT.md",
+    "?? docs/ops/PART1_TTS_LISTENING_EXPORT_IMPORTER_STATUS.json",
+    "?? docs/ops/PART1_TTS_LISTENING_EXPORT_IMPORTER_STATUS.md",
+    "?? docs/ops/PART1_TTS_TEXT_LOCK.md",
+    "?? docs/ops/PART1_ZERO_AWKWARDNESS_PASS.json",
+    "?? docs/ops/PART1_ZERO_AWKWARDNESS_PASS.md",
+    "?? docs/ops/PART2_3_GAMEPLAY_RULES_AUDIT.json",
+    "?? docs/ops/PART2_3_GAMEPLAY_RULES_AUDIT.md",
+    "?? docs/ops/PART2_3_VISUAL_REPLACEMENTS.json",
+    "?? docs/ops/PART2_3_VISUAL_REPLACEMENTS.md",
+    "?? docs/ops/PART2_4_ACCOUNTABLE_EVIDENCE_V2_AUDIT.json",
+    "?? docs/ops/PART2_4_ACCOUNTABLE_EVIDENCE_V2_AUDIT.md",
+    "?? docs/ops/PART2_4_ACCOUNTABLE_EVIDENCE_V2_KIT.json",
+    "?? docs/ops/PART2_4_ACCOUNTABLE_EVIDENCE_V2_KIT.md",
+    "?? docs/ops/PART2_4_AUDIO_PRODUCTION_PACK.json",
+    "?? docs/ops/PART2_4_AUDIO_PRODUCTION_PACK.md",
+    "?? docs/ops/PART2_4_AUDIO_PRODUCTION_PACK_AUDIT.json",
+    "?? docs/ops/PART2_4_AUDIO_RUNTIME_AUDIT.json",
+    "?? docs/ops/PART2_4_AUDIO_RUNTIME_AUDIT.md",
+    "?? docs/ops/PART2_4_BGM_CANDIDATE_IMPORT.json",
+    "?? docs/ops/PART2_4_BGM_CANDIDATE_IMPORT.md",
+    "?? docs/ops/PART2_4_CHOICE_CONSEQUENCE_HORIZON.json",
+    "?? docs/ops/PART2_4_CHOICE_CONSEQUENCE_HORIZON.md",
+    "?? docs/ops/PART2_4_CHOICE_READABILITY_HARDENING.json",
+    "?? docs/ops/PART2_4_CURRENT_PRODUCT_SCORE_AUDIT.json",
+    "?? docs/ops/PART2_4_CURRENT_PRODUCT_SCORE_AUDIT.md",
+    "?? docs/ops/PART2_4_GEMINI_BGM_BATCH_KIT.json",
+    "?? docs/ops/PART2_4_GEMINI_BGM_BATCH_KIT.md",
+    "?? docs/ops/PART2_4_HUMAN_EVIDENCE_KIT.json",
+    "?? docs/ops/PART2_4_HUMAN_EVIDENCE_KIT.md",
+    "?? docs/ops/PART2_4_HUMAN_EVIDENCE_SPINE_AUDIT.json",
+    "?? docs/ops/PART2_4_HUMAN_EVIDENCE_SPINE_AUDIT.md",
+    "?? docs/ops/PART2_4_NODE_MAP_LAYOUT_AUDIT.json",
+    "?? docs/ops/PART2_4_NODE_MAP_LAYOUT_AUDIT.md",
+    "?? docs/ops/PART2_4_NPC_VOICE_INTEGRITY.json",
+    "?? docs/ops/PART2_4_NPC_VOICE_INTEGRITY.md",
+    "?? docs/ops/PART2_4_PROCEDURAL_SFX_CANDIDATES.json",
+    "?? docs/ops/PART2_4_PROCEDURAL_SFX_CANDIDATES.md",
+    "?? docs/ops/PART2_4_TOSS_HUMAN_EVIDENCE_READINESS.json",
+    "?? docs/ops/PART2_4_TOSS_HUMAN_EVIDENCE_READINESS.md",
+    "?? docs/ops/PART2_4_TOSS_HUMAN_EVIDENCE_TEMPLATE.json",
+    "?? docs/ops/PART2_4_TTS_CANDIDATES.json",
+    "?? docs/ops/PART2_4_TTS_CANDIDATES.md",
+    "?? docs/ops/PART2_ACCOUNTABLE_EVIDENCE_V2.template.json",
+    "?? docs/ops/PART2_CHAPTER_THREE_STAGE_AUDIT.json",
+    "?? docs/ops/PART2_CHAPTER_THREE_STAGE_AUDIT.md",
+    "?? docs/ops/PART2_FIRST_TEN_MINUTE_RETENTION_AUDIT.json",
+    "?? docs/ops/PART2_FIRST_TEN_MINUTE_RETENTION_AUDIT.md",
+    "?? docs/ops/PART2_GAME_IDENTITY_AUDIT.json",
+    "?? docs/ops/PART2_GAME_IDENTITY_AUDIT.md",
+    "?? docs/ops/PART2_GAME_IDENTITY_POLISH.json",
+    "?? docs/ops/PART2_HUMAN_EVIDENCE_FILLED.template.json",
+    "?? docs/ops/PART2_STAGE_VOICE_CUES_AUDIT.json",
+    "?? docs/ops/PART2_WAVE12_CLOSEOUT.md",
+    "?? docs/ops/PART2_WAVE12_CLOSEOUT_AUDIT.json",
+    "?? docs/ops/PART2_WAVE12_CLOSEOUT_AUDIT.md",
+    "?? docs/ops/PART3_4_IDENTITY_COPY_POLISH.json",
+    "?? docs/ops/PART3_ACCOUNTABLE_EVIDENCE_V2.template.json",
+    "?? docs/ops/PART3_CHAPTER_THREE_STAGE_AUDIT.json",
+    "?? docs/ops/PART3_CHAPTER_THREE_STAGE_AUDIT.md",
+    "?? docs/ops/PART3_FIRST_TEN_MINUTE_INVESTIGATION_AUDIT.json",
+    "?? docs/ops/PART3_FIRST_TEN_MINUTE_INVESTIGATION_AUDIT.md",
+    "?? docs/ops/PART3_GAME_IDENTITY_AUDIT.json",
+    "?? docs/ops/PART3_GAME_IDENTITY_AUDIT.md",
+    "?? docs/ops/PART3_HUMAN_EVIDENCE_FILLED.template.json",
+    "?? docs/ops/PART3_WAVE12_CLOSEOUT_AUDIT.json",
+    "?? docs/ops/PART3_WAVE12_CLOSEOUT_AUDIT.md",
+    "?? docs/ops/PART4_ACCOUNTABLE_EVIDENCE_V2.template.json",
+    "?? docs/ops/PART4_CAMPAIGN_RECALL_ASSETS.json",
+    "?? docs/ops/PART4_CAMPAIGN_RECALL_ASSETS.md",
+    "?? docs/ops/PART4_CH16_VISUAL_REPLACEMENTS.json",
+    "?? docs/ops/PART4_CH16_VISUAL_REPLACEMENTS.md",
+    "?? docs/ops/PART4_CH20_FINALE_ASSETS.json",
+    "?? docs/ops/PART4_CH20_FINALE_ASSETS.md",
+    "?? docs/ops/PART4_CH20_FINALE_AUDIT.json",
+    "?? docs/ops/PART4_CH20_FINALE_AUDIT.md",
+    "?? docs/ops/PART4_CHAPTER_THREE_STAGE_AUDIT.json",
+    "?? docs/ops/PART4_CHAPTER_THREE_STAGE_AUDIT.md",
+    "?? docs/ops/PART4_GAME_IDENTITY_AUDIT.json",
+    "?? docs/ops/PART4_GAME_IDENTITY_AUDIT.md",
+    "?? docs/ops/PART4_HUMAN_EVIDENCE_FILLED.template.json",
+    "?? docs/ops/PART4_WAVE12_CLOSEOUT.json",
+    "?? docs/ops/PART4_WAVE12_CLOSEOUT.md",
+    "?? docs/ops/TOSS_FIRST_RELEASE_CONTRACT_AUDIT.json",
+    "?? docs/ops/TOSS_FIRST_RELEASE_CONTRACT_AUDIT.md",
+    "?? docs/ops/TOSS_FIRST_RELEASE_CONTRACT_CURRENT.json",
+    "?? docs/ops/TOSS_FIRST_RUNTIME_SURFACE_AUDIT.json",
+    "?? docs/ops/TOSS_FIRST_RUNTIME_SURFACE_AUDIT.md",
+    "?? docs/ops/WAVE11_IMAGE_CANARY_MANIFEST.json",
+    "?? docs/ops/WAVE11_IMAGE_CANARY_MANIFEST.md",
+    "?? docs/ops/WAVE11_MEDIA_AUDIT.md",
+    "?? docs/ops/WAVE11_MEDIA_PIPELINE.md",
+    "?? docs/ops/WAVE11_P4_IMMERSION_HARDENING.md",
+    "?? docs/ops/WAVE11_TOSS_LOCAL_BROWSER_QA.md",
+    "?? docs/ops/WAVE11_TOSS_SAVE_ARCHITECTURE.md",
+    "?? docs/ops/WAVE11_TOSS_SAVE_AUDIT.json",
+    "?? docs/ops/WAVE11_TOSS_SAVE_AUDIT.md",
+    "?? docs/ops/WAVE11_TOSS_SAVE_BUILD.md",
+    "?? docs/ops/WAVE12_P1_IMAGE_CANDIDATES.json",
+    "?? docs/ops/WAVE12_P1_IMAGE_CANDIDATES.md",
+    "?? docs/ops/WAVE12_P2_IMAGE_CANDIDATES.json",
+    "?? docs/ops/WAVE12_P2_IMAGE_CANDIDATES.md",
+    "?? docs/ops/WAVE12_P3_IMAGE_CANDIDATES.json",
+    "?? docs/ops/WAVE12_P3_IMAGE_CANDIDATES.md",
+    "?? docs/ops/attempts/p1-lyria-bgm/apr031-lyria-bgm01-a-20260806t0702510900/",
+    "?? docs/ops/attempts/p1-lyria-bgm/apr031-lyria-bgm01-a-v02-20260808t1056400900/",
+    "?? docs/ops/gemini-part1-flash-review.err.txt",
+    "?? docs/ops/gemini-part1-flash-review.txt",
+    "?? docs/ops/gemini-part1-pro-review.err.txt",
+    "?? docs/ops/gemini-part1-pro-review.txt",
+    "?? packages/app-runtime/src/assets/part1RuntimeAssetUrls.ts",
+    "?? packages/app-runtime/src/audio/",
+    "?? packages/app-runtime/src/components/",
+    "?? packages/app-runtime/src/narrative/",
+    "?? packages/app-runtime/src/services/campaignHandoff.ts",
+    "?? packages/app-runtime/src/services/campaignSaveV2.ts",
+    "?? packages/app-runtime/src/services/mediaPackManifest.ts",
+    "?? packages/app-runtime/src/services/partCatalog.ts",
+    "?? packages/app-runtime/src/toss/",
+    "?? packages/app-runtime/src/types/campaignSaveV2.ts",
+    "?? packages/app-runtime/src/types/mediaPack.ts",
+    "?? packages/app-runtime/src/types/partCatalog.ts",
+    "?? packages/app-runtime/src/ui/",
+    "?? schemas/part-completion-seal.schema.json",
+    "?? schemas/part1-lyria-bgm-candidate.schema.json",
+    "?? schemas/part1-lyria-bgm-human-review.schema.json",
+    "?? schemas/part2-4-human-evidence.schema.json",
+    "?? schemas/toss-release-manifest.schema.json",
+    "?? schemas/toss-surface-state.schema.json",
+    "?? scratch/",
+    "?? scripts/apply-apr028-audio-audits-v3.mjs",
+    "?? scripts/apply-apr028-audio-generator-v3.mjs",
+    "?? scripts/apply-apr028-completion-human-lanes.mjs",
+    "?? scripts/apply-apr028-evidence-build-binding.mjs",
+    "?? scripts/apply-apr028-human-evidence-audio-v3.mjs",
+    "?? scripts/apply-apr028-package-and-audit-spine.mjs",
+    "?? scripts/apply-apr028-runtime-audio-v3.mjs",
+    "?? scripts/apply-apr028-toss-back-guard.mjs",
+    "?? scripts/apply-apr028-toss-evidence-build-mode.mjs",
+    "?? scripts/apply-apr028-toss-evidence-build-tests.mjs",
+    "?? scripts/apply-apr028-toss-evidence-package.mjs",
+    "?? scripts/apply-apr028-toss-runtime-media-v3.mjs",
+    "?? scripts/apply-apr028-voicebox-batch-package.mjs",
+    "?? scripts/apply-apr029-accountable-visual-counts.mjs",
+    "?? scripts/apply-apr029-aggregate-gate-ordering.mjs",
+    "?? scripts/apply-apr029-ch20-audio-runner-fix.mjs",
+    "?? scripts/apply-apr029-defeat-lifetime-and-p3-boot-v3.mjs",
+    "?? scripts/apply-apr029-defeat-urgency-lifetime-v2.mjs",
+    "?? scripts/apply-apr029-defeat-urgency-lifetime.mjs",
+    "?? scripts/apply-apr029-execution-board-audio-currentness.mjs",
+    "?? scripts/apply-apr029-final-fingerprint-reconcile.mjs",
+    "?? scripts/apply-apr029-full-campaign-audio-currentness.mjs",
+    "?? scripts/apply-apr029-operator-surface.mjs",
+    "?? scripts/apply-apr029-p1-consequence-readback-v2.mjs",
+    "?? scripts/apply-apr029-p1-consequence-readback.mjs",
+    "?? scripts/apply-apr029-p1-extraction-outcome-copy-v3.mjs",
+    "?? scripts/apply-apr029-p1-readback-grounded-copy.mjs",
+    "?? scripts/apply-apr029-p1-readback-runtime-fix.mjs",
+    "?? scripts/apply-apr029-p1-toss-cdp-identity-fix.mjs",
+    "?? scripts/apply-apr029-p1-toss-mobile-evidence-hardening.mjs",
+    "?? scripts/apply-apr029-p3-entry-initialization-gate-v4.mjs",
+    "?? scripts/apply-apr029-package-qa-integration.mjs",
+    "?? scripts/apply-apr029-part1-three-stage-gameplay-refreeze.mjs",
+    "?? scripts/apply-apr029-release-score-authority-hardening.mjs",
+    "?? scripts/apply-apr029-roadmap-currentness.mjs",
+    "?? scripts/apply-apr029-runtime-urgency-actual-only.mjs",
+    "?? scripts/apply-apr029-runtime-urgency-p2-threshold-v2.mjs",
+    "?? scripts/apply-apr029-runtime-urgency-p2-threshold.mjs",
+    "?? scripts/apply-apr029-runtime-urgency-surface.mjs",
+    "?? scripts/apply-apr029-toss-entry-source-fix.mjs",
+    "?? scripts/apply-apr029-toss-source-target-hardening.mjs",
+    "?? scripts/apply-apr029-urgency-failstate-input-compat.mjs",
+    "?? scripts/apply-apr029-urgency-gameplay-state-v2-contract-fix.mjs",
+    "?? scripts/apply-apr029-urgency-toss-sdd-closeout.mjs",
+    "?? scripts/apply-apr029-visual-currentness.mjs",
+    "?? scripts/apply-apr029-voicebox-batch-acoustics.mjs",
+    "?? scripts/apply-part1-mobile-toss-capture-export.mjs",
+    "?? scripts/apply-part1-release-review.mjs",
+    "?? scripts/apply-part1-tts-comparison-export.mjs",
+    "?? scripts/audit-apr027-ch02-speaker-integrity.mjs",
+    "?? scripts/audit-apr028-toss-evidence-build-contract.mjs",
+    "?? scripts/audit-apr029-defeat-lifetime-and-p3-boot-v3.mjs",
+    "?? scripts/audit-apr029-defeat-lifetime-v5.mjs",
+    "?? scripts/audit-apr029-defeat-urgency-lifetime-v2.mjs",
+    "?? scripts/audit-apr029-defeat-urgency-lifetime.mjs",
+    "?? scripts/audit-apr029-executable-command-contract.mjs",
+    "?? scripts/audit-apr029-p1-consequence-readback-v2.mjs",
+    "?? scripts/audit-apr029-p1-consequence-readback.mjs",
+    "?? scripts/audit-apr029-p1-extraction-outcome-copy-v3.mjs",
+    "?? scripts/audit-apr029-p1-extraction-outcome-copy-v4.mjs",
+    "?? scripts/audit-apr029-p3-entry-initialization-gate-v4.mjs",
+    "?? scripts/audit-apr029-toss-evidence-build-contract.mjs",
+    "?? scripts/audit-apr029-urgency-gameplay-state-b.mjs",
+    "?? scripts/audit-apr029-urgency-gameplay-state-v2.mjs",
+    "?? scripts/audit-apr029-voicebox-batch-acoustic-contract.mjs",
+    "?? scripts/audit-apr030-chapter-atmosphere.mjs",
+    "?? scripts/audit-apr031-p1-three-stage-payoff.mjs",
+    "?? scripts/audit-apr031-p1-toss-blackout.mjs",
+    "?? scripts/audit-apr031-part1-audio-urgency.mjs",
+    "?? scripts/audit-apr031-part1-lyria-bgm-acoustics.mjs",
+    "?? scripts/audit-apr031-part1-lyria-bgm-kit.mjs",
+    "?? scripts/audit-chatterbox-tts.mjs",
+    "?? scripts/audit-p4-voicebox-six-line-acoustics.mjs",
+    "?? scripts/audit-p4-voicebox-six-line-canary-listening.mjs",
+    "?? scripts/audit-part1-4-950-scorecards.mjs",
+    "?? scripts/audit-part1-4-asset-production.mjs",
+    "?? scripts/audit-part1-4-campaign-handoff.mjs",
+    "?? scripts/audit-part1-4-detailed-roadmap.mjs",
+    "?? scripts/audit-part1-4-full-campaign-regression.mjs",
+    "?? scripts/audit-part1-4-korean-context.mjs",
+    "?? scripts/audit-part1-4-master-execution.mjs",
+    "?? scripts/audit-part1-4-qa-spine.mjs",
+    "?? scripts/audit-part1-4-score-gap-matrix.mjs",
+    "?? scripts/audit-part1-4-typescript.mjs",
+    "?? scripts/audit-part1-4-visual-quality-workbench.mjs",
+    "?? scripts/audit-part1-950-assumption-closure-strategy.mjs",
+    "?? scripts/audit-part1-950-closeout-board.mjs",
+    "?? scripts/audit-part1-950-manual-execution-preflight.mjs",
+    "?? scripts/audit-part1-950-manual-session-packet.mjs",
+    "?? scripts/audit-part1-950-scorecard.mjs",
+    "?? scripts/audit-part1-970-evidence-strategy.mjs",
+    "?? scripts/audit-part1-970-manual-kickoff-pack.mjs",
+    "?? scripts/audit-part1-970-real-evidence-doctor.mjs",
+    "?? scripts/audit-part1-98-completion-evidence.mjs",
+    "?? scripts/audit-part1-agency-outcomes.mjs",
+    "?? scripts/audit-part1-awkwardness-agent.mjs",
+    "?? scripts/audit-part1-bgm-context-run-sheet.mjs",
+    "?? scripts/audit-part1-bgm-evidence-closeout-runner.mjs",
+    "?? scripts/audit-part1-bgm-evidence-session-launcher.mjs",
+    "?? scripts/audit-part1-bgm-listening-console.mjs",
+    "?? scripts/audit-part1-bgm-operator-open-packet.mjs",
+    "?? scripts/audit-part1-bgm-system.mjs",
+    "?? scripts/audit-part1-bgm-technical-preflight.mjs",
+    "?? scripts/audit-part1-boss-lock-teaching.mjs",
+    "?? scripts/audit-part1-ch01-first10.mjs",
+    "?? scripts/audit-part1-condition-safety.mjs",
+    "?? scripts/audit-part1-conservative-score-korean.mjs",
+    "?? scripts/audit-part1-evaluation-currentness.mjs",
+    "?? scripts/audit-part1-evidence-order.mjs",
+    "?? scripts/audit-part1-extraction-quality.mjs",
+    "?? scripts/audit-part1-gemini-director-evidence.mjs",
+    "?? scripts/audit-part1-gemini-usage-evidence.mjs",
+    "?? scripts/audit-part1-goal-blockers.mjs",
+    "?? scripts/audit-part1-goal-scope-coverage.mjs",
+    "?? scripts/audit-part1-korean-ops-text.mjs",
+    "?? scripts/audit-part1-korean-surface.mjs",
+    "?? scripts/audit-part1-manual-capture-overlay.mjs",
+    "?? scripts/audit-part1-manual-evidence-asset-proof-binder.mjs",
+    "?? scripts/audit-part1-manual-evidence-asset-proof-templates.mjs",
+    "?? scripts/audit-part1-manual-evidence-assets.mjs",
+    "?? scripts/audit-part1-manual-evidence-doctor.mjs",
+    "?? scripts/audit-part1-manual-evidence-importer-contract.mjs",
+    "?? scripts/audit-part1-manual-evidence-intake-board.mjs",
+    "?? scripts/audit-part1-manual-evidence-intake-status.mjs",
+    "?? scripts/audit-part1-manual-evidence-packet.mjs",
+    "?? scripts/audit-part1-manual-evidence-workbench-session.mjs",
+    "?? scripts/audit-part1-manual-evidence-workbench.mjs",
+    "?? scripts/audit-part1-manual-filled-template.mjs",
+    "?? scripts/audit-part1-manual-go-kit.mjs",
+    "?? scripts/audit-part1-manual-proof-readiness.mjs",
+    "?? scripts/audit-part1-manual-session-challenge.mjs",
+    "?? scripts/audit-part1-manual-session-runbook.mjs",
+    "?? scripts/audit-part1-mobile-lifecycle.mjs",
+    "?? scripts/audit-part1-mobile-toss-capture-console.mjs",
+    "?? scripts/audit-part1-mobile-toss-capture-export.mjs",
+    "?? scripts/audit-part1-mobile-toss-evidence-closeout-runner.mjs",
+    "?? scripts/audit-part1-narrative-950.mjs",
+    "?? scripts/audit-part1-objective-korean-readback.mjs",
+    "?? scripts/audit-part1-objective-requirements.mjs",
+    "?? scripts/audit-part1-post-manual-closeout-runbook.mjs",
+    "?? scripts/audit-part1-post-manual-gemini-prompt.mjs",
+    "?? scripts/audit-part1-post-manual-gemini-review-runner.mjs",
+    "?? scripts/audit-part1-post-manual-review-packet.mjs",
+    "?? scripts/audit-part1-post-manual-status-template.mjs",
+    "?? scripts/audit-part1-real-evidence-current-action.mjs",
+    "?? scripts/audit-part1-real-evidence-session-runway.mjs",
+    "?? scripts/audit-part1-release-review-surface.mjs",
+    "?? scripts/audit-part1-sdd-approval-ledger.mjs",
+    "?? scripts/audit-part1-source-runtime-sync.mjs",
+    "?? scripts/audit-part1-storyline-review-input.mjs",
+    "?? scripts/audit-part1-t112-media-evidence-readiness.mjs",
+    "?? scripts/audit-part1-toss-inapp-feasibility.mjs",
+    "?? scripts/audit-part1-toss-three-stage.mjs",
+    "?? scripts/audit-part1-tts-20line-readiness.mjs",
+    "?? scripts/audit-part1-tts-comparison-export-template.mjs",
+    "?? scripts/audit-part1-tts-comparison-packet.mjs",
+    "?? scripts/audit-part1-tts-evidence-closeout-runner.mjs",
+    "?? scripts/audit-part1-tts-human-listening-export.mjs",
+    "?? scripts/audit-part1-tts-listening-console.mjs",
+    "?? scripts/audit-part2-3-gameplay-rules.mjs",
+    "?? scripts/audit-part2-4-accountable-evidence-v2.mjs",
+    "?? scripts/audit-part2-4-audio-production-pack.mjs",
+    "?? scripts/audit-part2-4-audio-runtime.mjs",
+    "?? scripts/audit-part2-4-choice-consequence-horizon.mjs",
+    "?? scripts/audit-part2-4-current-product-score.mjs",
+    "?? scripts/audit-part2-4-human-evidence-spine.mjs",
+    "?? scripts/audit-part2-4-node-map-layout.mjs",
+    "?? scripts/audit-part2-4-npc-voice-integrity.mjs",
+    "?? scripts/audit-part2-4-toss-human-evidence-readiness.mjs",
+    "?? scripts/audit-part2-chapter-three-stage.mjs",
+    "?? scripts/audit-part2-first-ten-minute-retention.mjs",
+    "?? scripts/audit-part2-game-identity.mjs",
+    "?? scripts/audit-part2-stage-voice-cues.mjs",
+    "?? scripts/audit-part2-wave12-closeout.mjs",
+    "?? scripts/audit-part3-4-game-identity.mjs",
+    "?? scripts/audit-part3-chapter-three-stage.mjs",
+    "?? scripts/audit-part3-first-ten-minute-investigation.mjs",
+    "?? scripts/audit-part3-wave12-closeout.mjs",
+    "?? scripts/audit-part4-ch20-finale.mjs",
+    "?? scripts/audit-part4-chapter-three-stage.mjs",
+    "?? scripts/audit-part4-pre-verdict-wave11.mjs",
+    "?? scripts/audit-part4-wave12-closeout.mjs",
+    "?? scripts/audit-toss-first-release-contract.mjs",
+    "?? scripts/audit-toss-first-runtime-surface.mjs",
+    "?? scripts/audit-wave11-image-canaries.mjs",
+    "?? scripts/audit-wave11-media-contracts.mjs",
+    "?? scripts/audit-wave11-toss-save.mjs",
+    "?? scripts/audit-wave12-p4-image-runtime.mjs",
+    "?? scripts/audit-wave12-part-completion-seals.mjs",
+    "?? scripts/audit-wave12-part1-3-image-runtime.mjs",
+    "?? scripts/bind-apr029-toss-evidence-build.mjs",
+    "?? scripts/bind-part1-manual-evidence-asset-proof.mjs",
+    "?? scripts/diversify-part1-choice-copy.mjs",
+    "?? scripts/fix-apr029-toss-hardening-transformer-v1.mjs",
+    "?? scripts/fix-apr029-toss-target-tree-selftest-path-v1.mjs",
+    "?? scripts/fix-part1-p0-korean-patterns.mjs",
+    "?? scripts/fix-part1-top-awkwardness.mjs",
+    "?? scripts/format-apr029-toss-evidence-build-bat.mjs",
+    "?? scripts/generate-apr028-voicebox-batch.mjs",
+    "?? scripts/generate-apr031-p1-voicebox-canary.mjs",
+    "?? scripts/generate-chatterbox-part1-queue.mjs",
+    "?? scripts/generate-chatterbox-part1.mjs",
+    "?? scripts/generate-part1-release-review.mjs",
+    "?? scripts/generate-part2-3-asset-replacements.mjs",
+    "?? scripts/generate-part2-4-audio-production-pack.mjs",
+    "?? scripts/generate-part2-4-procedural-sfx.mjs",
+    "?? scripts/generate-part2-4-tts-candidates.ps1",
+    "?? scripts/generate-part4-campaign-recall-assets.mjs",
+    "?? scripts/generate-part4-ch16-visual-replacements.mjs",
+    "?? scripts/generate-part4-ch20-finale-assets.mjs",
+    "?? scripts/generate-wave12-p4-voicebox-canary.mjs",
+    "?? scripts/harden-apr027-ch10-route-media.mjs",
+    "?? scripts/harden-part1-98-content.mjs",
+    "?? scripts/harden-part1-toss-three-stage.mjs",
+    "?? scripts/harden-part2-3-gameplay-rules.mjs",
+    "?? scripts/harden-part2-4-choice-readability.mjs",
+    "?? scripts/harden-part2-4-wave08-product-floors.mjs",
+    "?? scripts/harden-part2-chapter-three-stage.mjs",
+    "?? scripts/harden-part2-dialogue-speaker-ids-apr028.mjs",
+    "?? scripts/harden-part2-wave09-retention.mjs",
+    "?? scripts/harden-part2-wave12-closeout.mjs",
+    "?? scripts/harden-part3-wave10-investigation.mjs",
+    "?? scripts/harden-part3-wave12-closeout.mjs",
+    "?? scripts/harden-part4-campaign-recall.mjs",
+    "?? scripts/harden-part4-ch20-finale.mjs",
+    "?? scripts/harden-part4-wave12-closeout.mjs",
+    "?? scripts/harden-wave12-media-contracts.mjs",
+    "?? scripts/harden-wave12-p4-image-runtime.mjs",
+    "?? scripts/harden-wave12-part1-3-image-runtime.mjs",
+    "?? scripts/hash-part1-manual-evidence-assets.mjs",
+    "?? scripts/import-apr031-p1-voicebox-canary-review.mjs",
+    "?? scripts/import-apr031-part1-lyria-bgm-candidate.mjs",
+    "?? scripts/import-apr031-part1-lyria-bgm-review.mjs",
+    "?? scripts/import-p4-voicebox-six-line-acceptance.mjs",
+    "?? scripts/import-p4-voicebox-six-line-listening-export.mjs",
+    "?? scripts/import-part1-bgm-context-export.mjs",
+    "?? scripts/import-part1-manual-evidence.mjs",
+    "?? scripts/import-part1-mobile-toss-capture-export.mjs",
+    "?? scripts/import-part1-tts-listening-export.mjs",
+    "?? scripts/import-part2-4-accountable-evidence-v2.mjs",
+    "?? scripts/import-part2-4-bgm-candidates.mjs",
+    "?? scripts/import-part2-4-human-evidence.mjs",
+    "?? scripts/import-wave12-p2-ch07-image-v02.mjs",
+    "?? scripts/lib/apr029-toss-evidence-contract.mjs",
+    "?? scripts/lib/apr031-p1-lyria-stored-evidence.mjs",
+    "?? scripts/lib/apr031-p1-voicebox-canary-authority.mjs",
+    "?? scripts/lib/apr031_bgm_acoustic_audit.py",
+    "?? scripts/lib/part2-4-release-score-promotion.mjs",
+    "?? scripts/lib/pcm16-wav-audit.mjs",
+    "?? scripts/lib/toss-first-release-contract.mjs",
+    "?? scripts/lib/wave12-part-completion-seals.mjs",
+    "?? scripts/literary-polish-part1-copy.mjs",
+    "?? scripts/lock-part1-tts-text.mjs",
+    "?? scripts/ops-part1-bust-promote.mjs",
+    "?? scripts/ops-part1-bust-stage.mjs",
+    "?? scripts/ops-part1-bust.bat",
+    "?? scripts/ops-part1-bust.mjs",
+    "?? scripts/ops-part1-cloudflare-handoff.mjs",
+    "?? scripts/ops-part1-cloudflare-r2.bat",
+    "?? scripts/ops-part1-cloudflare-r2.mjs",
+    "?? scripts/ops-part1-media-promote.mjs",
+    "?? scripts/ops-part1-media.bat",
+    "?? scripts/ops-part1-media.mjs",
+    "?? scripts/ops-part1-outcome-previews.mjs",
+    "?? scripts/ops-part1-portraits.mjs",
+    "?? scripts/part1-accountable-identity.mjs",
+    "?? scripts/part1-manual-evidence-substance.mjs",
+    "?? scripts/part1-manual-session-challenge.mjs",
+    "?? scripts/part1-no-playwright-qa.mjs",
+    "?? scripts/part2-4-accountable-evidence-v2.mjs",
+    "?? scripts/part2-4-human-evidence.mjs",
+    "?? scripts/polish-part1-4-entry-copy.mjs",
+    "?? scripts/polish-part1-4-repeat-copy.mjs",
+    "?? scripts/polish-part1-95-copy.mjs",
+    "?? scripts/polish-part1-choice-chips.mjs",
+    "?? scripts/polish-part1-conservative-natural.mjs",
+    "?? scripts/polish-part1-extraction-quality.mjs",
+    "?? scripts/polish-part1-narrative-950.mjs",
+    "?? scripts/polish-part1-narrative-repeats.mjs",
+    "?? scripts/polish-part1-natural-choice-agency.mjs",
+    "?? scripts/polish-part1-priority-fixes.mjs",
+    "?? scripts/polish-part1-repeat-lines-pass2.mjs",
+    "?? scripts/polish-part1-repeat-lines.mjs",
+    "?? scripts/polish-part1-storyline-dedupe.mjs",
+    "?? scripts/polish-part1-storyline-immersion.mjs",
+    "?? scripts/polish-part1-zero-awkwardness-pass.mjs",
+    "?? scripts/polish-part2-game-identity.mjs",
+    "?? scripts/polish-part3-4-identity-copy.mjs",
+    "?? scripts/prepare-chatterbox-part1-references.mjs",
+    "?? scripts/promote-apr031-part1-lyria-bgm-runtime.mjs",
+    "?? scripts/promote-part2-4-accountable-human-state.mjs",
+    "?? scripts/qa-apr029-p1-toss-readback-mobile.mjs",
+    "?? scripts/qa-part1-cdp-mobile-audio.mjs",
+    "?? scripts/reconcile-runtime-art-aliases.mjs",
+    "?? scripts/refresh-part1-final-evidence-closure.mjs",
+    "?? scripts/renew-part1-copy.mjs",
+    "?? scripts/repair-chatterbox-queue-status.mjs",
+    "?? scripts/run-apr028-toss-evidence-build.bat",
+    "?? scripts/run-apr028-toss-evidence-build.mjs",
+    "?? scripts/run-apr028-voicebox-batch.bat",
+    "?? scripts/run-apr029-p4-listening-console.bat",
+    "?? scripts/run-apr029-toss-evidence-build.bat",
+    "?? scripts/run-apr029-toss-evidence-build.mjs",
+    "?? scripts/run-apr031-p1-web-qa-bundle.mjs",
+    "?? scripts/run-part1-bgm-evidence-closeout.mjs",
+    "?? scripts/run-part1-mobile-toss-evidence-closeout.mjs",
+    "?? scripts/run-part1-post-manual-closeout-chain.mjs",
+    "?? scripts/run-part1-post-manual-gemini-review.mjs",
+    "?? scripts/run-part1-tts-evidence-closeout.mjs",
+    "?? scripts/score-part1-conservative.mjs",
+    "?? scripts/score-part1-readiness.mjs",
+    "?? scripts/self-test-part2-4-release-score-promotion.mjs",
+    "?? scripts/serve-apr029-p4-listening-console.mjs",
+    "?? scripts/serve-apr031-p1-voicebox-canary-review.mjs",
+    "?? scripts/serve-apr031-part1-lyria-bgm-review.mjs",
+    "?? scripts/setup-chatterbox-local.ps1",
+    "?? scripts/setup-chatterbox-windows.ps1",
+    "?? scripts/setup-wave11-voicebox-deps.bat",
+    "?? scripts/setup-wave11-voicebox-deps.mjs",
+    "?? scripts/setup-wave11-voicebox.mjs",
+    "?? scripts/setup-wave12-voicebox-cuda.bat",
+    "?? scripts/setup-wave12-voicebox-cuda.mjs",
+    "?? scripts/sync-chatterbox-tts-assets.mjs",
+    "?? scripts/sync-part1-manual-status-v2.mjs",
+    "?? scripts/sync-part1-manual-status.mjs",
+    "?? scripts/test-apr029-narrative-urgency.ts",
+    "?? scripts/test-apr029-p1-readback-runtime.tsx",
+    "?? scripts/test-apr030-chapter-atmosphere.ts",
+    "?? scripts/test-apr030-runtime-audio-recovery.ts",
+    "?? scripts/test-apr031-p1-atmosphere-stages.ts",
+    "?? scripts/test-apr031-p1-audio-urgency.ts",
+    "?? scripts/test-apr031-p1-result-receipt.ts",
+    "?? scripts/test-apr031-p1-toss-blackout-policy.ts",
+    "?? scripts/test-ch20-ending-audio-determinism.mjs",
+    "?? scripts/test-runtime-audio-approval-gate.mjs",
+    "?? scripts/transform-apr029-toss-decision-cue-correction.mjs",
+    "?? scripts/transform-apr029-toss-decision-cue.mjs",
+    "?? scripts/upgrade-part1-95-immersion.mjs",
+    "?? scripts/upgrade-part1-conservative-90.mjs",
+    "?? scripts/verify-part1-completion-path.mjs",
+    "?? scripts/verify-part1-goal-completion-v2.mjs",
+    "?? scripts/verify-part1-goal-completion.mjs",
+    "?? scripts/verify-part1-post-manual-98-status.mjs",
+    "?? scripts/verify-part1-public-gates-v2.mjs",
+    "?? scripts/verify-part1-public-gates.mjs",
+    "?? scripts/verify-part1-release-candidate-freshness.mjs",
+    "?? scripts/write-apr028-toss-evidence-build-contract.mjs",
+    "?? scripts/write-apr028-voicebox-production-plan.mjs",
+    "?? scripts/write-apr029-toss-evidence-build-contract.mjs",
+    "?? scripts/write-apr029-web-pwa-physical-manifest.mjs",
+    "?? scripts/write-apr030-technical-self-evaluation.mjs",
+    "?? scripts/write-apr031-input-content-freeze.mjs",
+    "?? scripts/write-apr031-part1-lyria-bgm-kit.mjs",
+    "?? scripts/write-missing-visual-asset-queue.mjs",
+    "?? scripts/write-part1-4-950-execution-board.mjs",
+    "?? scripts/write-part1-4-detailed-roadmap.mjs",
+    "?? scripts/write-part1-4-korean-review-ledger.mjs",
+    "?? scripts/write-part1-4-visual-quality-workbench.mjs",
+    "?? scripts/write-part1-950-assumption-closure-strategy.mjs",
+    "?? scripts/write-part1-950-closeout-board.mjs",
+    "?? scripts/write-part1-950-manual-session-packet.mjs",
+    "?? scripts/write-part1-970-evidence-strategy.mjs",
+    "?? scripts/write-part1-970-manual-kickoff-pack.mjs",
+    "?? scripts/write-part1-970-real-evidence-doctor.mjs",
+    "?? scripts/write-part1-98-goal-execution-board.mjs",
+    "?? scripts/write-part1-agent-review-refresh.mjs",
+    "?? scripts/write-part1-bgm-context-run-sheet.mjs",
+    "?? scripts/write-part1-bgm-evidence-session-launcher.mjs",
+    "?? scripts/write-part1-bgm-listening-console.mjs",
+    "?? scripts/write-part1-bgm-operator-open-packet.mjs",
+    "?? scripts/write-part1-director-98-internal-status.mjs",
+    "?? scripts/write-part1-manual-capture-overlay-data.mjs",
+    "?? scripts/write-part1-manual-evidence-asset-proof-templates.mjs",
+    "?? scripts/write-part1-manual-evidence-intake-board.mjs",
+    "?? scripts/write-part1-manual-evidence-intake-status.mjs",
+    "?? scripts/write-part1-manual-evidence-packet.mjs",
+    "?? scripts/write-part1-manual-evidence-workbench.mjs",
+    "?? scripts/write-part1-manual-filled-template.mjs",
+    "?? scripts/write-part1-manual-go-kit.mjs",
+    "?? scripts/write-part1-manual-public-test-docs.mjs",
+    "?? scripts/write-part1-manual-session-challenge.mjs",
+    "?? scripts/write-part1-manual-session-runbook.mjs",
+    "?? scripts/write-part1-mobile-toss-capture-console.mjs",
+    "?? scripts/write-part1-post-manual-gemini-prompt.mjs",
+    "?? scripts/write-part1-post-manual-review-packet.mjs",
+    "?? scripts/write-part1-post-manual-status-template.mjs",
+    "?? scripts/write-part1-real-evidence-current-action.mjs",
+    "?? scripts/write-part1-real-evidence-session-runway.mjs",
+    "?? scripts/write-part1-release-candidate-manifest.mjs",
+    "?? scripts/write-part1-storyline-review-input.mjs",
+    "?? scripts/write-part1-tts-comparison-export-template.mjs",
+    "?? scripts/write-part1-tts-comparison-packet.mjs",
+    "?? scripts/write-part1-tts-listening-console.mjs",
+    "?? scripts/write-part2-4-accountable-evidence-v2.mjs",
+    "?? scripts/write-part2-4-gemini-bgm-batch-kit.mjs",
+    "?? scripts/write-part2-4-human-evidence-kit.mjs",
+    "?? scripts/write-part2-stage-voice-cues.mjs",
+    "?? scripts/write-wave12-p1-image-candidates.mjs",
+    "?? scripts/write-wave12-part-completion-seals.mjs",
+    "?? tools/chatterbox/"
+  ],
+  "head": "20fc51fd680a0346a6c5cc40b71bf12a83f2ce3b",
+  "note": "이 manifest는 Git commit, stash, reset, clean, 삭제 없이 후보 산출물 집합만 고정한다. Public GO에는 여전히 수동 TTS/mobile/audio 증거가 필요하다.",
+  "files": [
+    {
+      "file": "package.json",
+      "exists": true,
+      "bytes": 126397,
+      "sha256": "7e34d47bdb75994f9237d2fc44024c511243fe07ef1df054d23a355ee6437969"
+    },
+    {
+      "file": "private/content/data/chapters/ch01.json",
+      "exists": true,
+      "bytes": 268898,
+      "sha256": "81287c14e563f68a70e6c69b1eb99b299bdc3f20e69b635dc9b3d1e7d5192198"
+    },
+    {
+      "file": "private/content/data/chapters/ch02.json",
+      "exists": true,
+      "bytes": 229481,
+      "sha256": "e0ece85850bddec2b5f36b769fe9437c77fa0247ac44011913b7df61af40083a"
+    },
+    {
+      "file": "private/content/data/chapters/ch03.json",
+      "exists": true,
+      "bytes": 222610,
+      "sha256": "f12dd34303f93edae7fd5ef5c272fac9ea83003930bbbfca7cc02c4e9be4ba75"
+    },
+    {
+      "file": "private/content/data/chapters/ch04.json",
+      "exists": true,
+      "bytes": 180475,
+      "sha256": "0577997d08e55d84038a17e119851354a319bae567da5484f96a023ffcb2a08c"
+    },
+    {
+      "file": "private/content/data/chapters/ch05.json",
+      "exists": true,
+      "bytes": 206730,
+      "sha256": "a20c5534cd8837ff40f0dae377673a46936db3e6cdea1b4eb16d002bf4131d33"
+    },
+    {
+      "file": "public/runtime-content/game-content-pack.json",
+      "exists": true,
+      "bytes": 5846256,
+      "sha256": "a041527cefe391a3be9b29b8f638c60a1aceaf42ac8fac480bbec9d8609eaf1b"
+    },
+    {
+      "file": "docs/ops/PART1_AWKWARDNESS_AGENT_AUDIT.json",
+      "exists": true,
+      "bytes": 1718,
+      "sha256": "bd3a7b68c3a104a6070ac2373560aa39b055727757a33d19cb061934dcf9e497"
+    },
+    {
+      "file": "docs/ops/PART1_EXTRACTION_QUALITY_AUDIT.json",
+      "exists": true,
+      "bytes": 1981,
+      "sha256": "42e816708d0271f4cd5a6a9715a5b7c0143af2a6ea986c0f7dc8b3bbe957038b"
+    },
+    {
+      "file": "docs/ops/PART1_CONDITION_SAFETY_AUDIT.json",
+      "exists": true,
+      "bytes": 1773,
+      "sha256": "51bd7f2805e34f2a0d637e0956c8162f0514182632b94a4443805f6f868e99c5"
+    },
+    {
+      "file": "docs/ops/PART1_CONDITION_SAFETY_AUDIT.md",
+      "exists": true,
+      "bytes": 950,
+      "sha256": "6b468acbbd58ea70a728dbd6b2fc8763a5319d207ade70f677143d69be2388d9"
+    },
+    {
+      "file": "docs/ops/PART1_CONSERVATIVE_90_SCORE.json",
+      "exists": true,
+      "bytes": 3218,
+      "sha256": "d064864810efead29ea1ceb807ff1f24a2358fe133820da11018ba17e732119b"
+    },
+    {
+      "file": "docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json",
+      "exists": true,
+      "bytes": 6711,
+      "sha256": "18573994e2b360b5f2f6bf7504c9f180a4896a7b23d1d784e34ea5139d1b9a38"
+    },
+    {
+      "file": "docs/ops/PART1_STORYLINE_REVIEW_INPUT.md",
+      "exists": true,
+      "bytes": 81144,
+      "sha256": "f0961d92218a878123629548b9635cb4b79df6b62e011c84fb5b0e4e3dcfde38"
+    },
+    {
+      "file": "docs/ops/PART1_STORYLINE_REVIEW_INPUT_AUDIT.json",
+      "exists": true,
+      "bytes": 1972,
+      "sha256": "7c87165ed5da3560e3a07a33de8546e58ce7dfab2c998b0572cc17f44ba3b78a"
+    },
+    {
+      "file": "docs/ops/PART1_CH01_FIRST10_AUDIT.json",
+      "exists": true,
+      "bytes": 7559,
+      "sha256": "912f81a3ecadfdbadf7de0629d038e6015b8138ae9b23e6d608402504029cfed"
+    },
+    {
+      "file": "docs/ops/PART1_CH01_FIRST10_AUDIT.md",
+      "exists": true,
+      "bytes": 1537,
+      "sha256": "63fc9bf70e440e4680366bd6a396619a4744e4ebc85592956d0f1def4be60dff"
+    },
+    {
+      "file": "docs/ops/PART1_AGENCY_OUTCOME_AUDIT.json",
+      "exists": true,
+      "bytes": 30510,
+      "sha256": "e67630a03a8cf1ed41b8048754b6886450aded9bcd6218747f10964d2d90d13e"
+    },
+    {
+      "file": "docs/ops/PART1_AGENCY_OUTCOME_AUDIT.md",
+      "exists": true,
+      "bytes": 2712,
+      "sha256": "f2e30c642a8e5c068646896d06682e7aebb9c1b76f5c28bb9298aa42cb1a65ca"
+    },
+    {
+      "file": "docs/ops/PART1_BOSS_LOCK_TEACHING_AUDIT.json",
+      "exists": true,
+      "bytes": 5451,
+      "sha256": "2f7300f658af238c1a29659aa8bbd4da9377a92df1b1cada07ef5041115eb285"
+    },
+    {
+      "file": "docs/ops/PART1_BOSS_LOCK_TEACHING_AUDIT.md",
+      "exists": true,
+      "bytes": 2382,
+      "sha256": "911acf64f5e63a7bff616d6c0668e496be8008610e92fa61cd49fc00b52b27d9"
+    },
+    {
+      "file": "docs/ops/PART1_GOAL_SCOPE_COVERAGE_AUDIT.json",
+      "exists": true,
+      "bytes": 6873,
+      "sha256": "83eaa73d5f2ba6162e22a979aa2849ac4fbfa226f6c0a4f17baeae2d299b76c1"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_SYSTEM_AUDIT.json",
+      "exists": true,
+      "bytes": 10775,
+      "sha256": "99172beecf32b6a456e0baac9d4debd4e2a6cf15f8fae5511b68eaebac4778a5"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_SYSTEM_AUDIT.md",
+      "exists": true,
+      "bytes": 2861,
+      "sha256": "39521f8274d651cdfade8d05959b8ddb7ab49121ec554cbed65f244be7a419f5"
+    },
+    {
+      "file": "scripts/audit-part1-bgm-technical-preflight.mjs",
+      "exists": true,
+      "bytes": 14779,
+      "sha256": "273a20e3c40a7165b186135b14915642e7799afa284b40a1fc9b66ef81443f34"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_TECHNICAL_PREFLIGHT.json",
+      "exists": true,
+      "bytes": 9733,
+      "sha256": "944cd4095492042a69f0ab906be90da60b2ed849798c69f6cbdb4ebd9b7a475e"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_TECHNICAL_PREFLIGHT.md",
+      "exists": true,
+      "bytes": 1158,
+      "sha256": "55e94cbc22858d34b3f4a0de5314588eac3ebe09cb3a16c0a0251736314d53a7"
+    },
+    {
+      "file": "scripts/write-part1-bgm-listening-console.mjs",
+      "exists": true,
+      "bytes": 39371,
+      "sha256": "f6bee0a1d9ce230d92960221a9205fcb0d11ddefe12ce6ff6b3b1d51f643f5de"
+    },
+    {
+      "file": "scripts/audit-part1-bgm-listening-console.mjs",
+      "exists": true,
+      "bytes": 61616,
+      "sha256": "277a151f3d77c9829319f362931a3e90626d4189c1b50ab269cc794ef09b6a55"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.html",
+      "exists": true,
+      "bytes": 54378,
+      "sha256": "63dd68fdc2052930fbc242d4bdbbc73c44fe9e9789fa8e7c182bdcff95553350"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.json",
+      "exists": true,
+      "bytes": 13876,
+      "sha256": "40d740cf009c18f99534354e7f8e9a5b1d2f11a3fb6dd9705410aa4f58403ad0"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.md",
+      "exists": true,
+      "bytes": 4206,
+      "sha256": "8d1119cb31588a35a08d125954e57cbf6cf7226addddfe65ea6dd222283a5d3d"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE_AUDIT.json",
+      "exists": true,
+      "bytes": 5577,
+      "sha256": "b974da605ce2e5dd664e73011b1033e15d748825f50b0d291aa2494cd8189b9d"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE_AUDIT.md",
+      "exists": true,
+      "bytes": 1674,
+      "sha256": "88ea33888e3cc4c66ce88863eaf51ee4a048266cd160fa992f386019110b29e4"
+    },
+    {
+      "file": "scripts/write-part1-bgm-context-run-sheet.mjs",
+      "exists": true,
+      "bytes": 16643,
+      "sha256": "779c396614aaedc6e5b6209d1828b68ff4b9ff1c62a83ebd295c681c60012147"
+    },
+    {
+      "file": "scripts/audit-part1-bgm-context-run-sheet.mjs",
+      "exists": true,
+      "bytes": 19065,
+      "sha256": "4a179f9e57fde0c7d0fcba44e3ebfebd86f8a49fedfc66f4661150220cdd6fd3"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CONTEXT_RUN_SHEET.html",
+      "exists": true,
+      "bytes": 10580,
+      "sha256": "681160b81d54f027679f104ecf8df4c25dbf33a4856339a4716866fd060a6c6d"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CONTEXT_RUN_SHEET.json",
+      "exists": true,
+      "bytes": 18326,
+      "sha256": "b950ccddbbf5a607f97b6bda93b33d1f13bbd6ee19600d271e72ff10f06eb122"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CONTEXT_RUN_SHEET.md",
+      "exists": true,
+      "bytes": 4635,
+      "sha256": "abac5d2001a25afb3690de8b153933c64d96b92deedd05128e330d11304984a4"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CONTEXT_RUN_SHEET_AUDIT.json",
+      "exists": true,
+      "bytes": 2889,
+      "sha256": "948bfaec7414504ab0948c98c2808567d5d6e4c65beba39e769ce3d5c110b5e8"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CONTEXT_RUN_SHEET_AUDIT.md",
+      "exists": true,
+      "bytes": 1160,
+      "sha256": "dd5b052b67d585b3f8e7bb02af32417ce25e793091b7dd5c022f110d8c706775"
+    },
+    {
+      "file": "scripts/write-part1-bgm-evidence-session-launcher.mjs",
+      "exists": true,
+      "bytes": 17156,
+      "sha256": "514ce273d85df28ecee2c7b814c63b5f77a690b19b296364183ac89d8895e728"
+    },
+    {
+      "file": "scripts/audit-part1-bgm-evidence-session-launcher.mjs",
+      "exists": true,
+      "bytes": 19560,
+      "sha256": "33bfc5eb37d64723a7ce686f3dcd192be782f8314de17189a6c088b305d3e042"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER.html",
+      "exists": true,
+      "bytes": 5603,
+      "sha256": "e7f123d3710f03a9f45e724f6a823fff8bbd1364d2a5c203df10900546e7311b"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER.json",
+      "exists": true,
+      "bytes": 7302,
+      "sha256": "a00958fc9ddd0bb35c218993f1472dc645d2526cbac1dbc35fda1e792f6a6914"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER.md",
+      "exists": true,
+      "bytes": 3165,
+      "sha256": "4018982c506172aa60712c26fedc62dbdf7184453c95cfcb153400f89ea9146e"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER_AUDIT.json",
+      "exists": true,
+      "bytes": 3105,
+      "sha256": "1fe95ee2a9c3c17202174c73299f1340e45c2cd897d52074da55c4212d127863"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER_AUDIT.md",
+      "exists": true,
+      "bytes": 1247,
+      "sha256": "e634f3b508a3130acc00d30184652b0cbe4e533498c20a5b126a7ba21003a65f"
+    },
+    {
+      "file": "scripts/write-part1-bgm-operator-open-packet.mjs",
+      "exists": true,
+      "bytes": 17464,
+      "sha256": "9949da85ad91f420ab99dbb6c259969d8a9bee1f4fc59ca1605dd600f284f2e1"
+    },
+    {
+      "file": "scripts/audit-part1-bgm-operator-open-packet.mjs",
+      "exists": true,
+      "bytes": 11622,
+      "sha256": "ff69c44df6f0a45e22269d1a18547e8e35994372230f2f556b4b7995bec62dd8"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET.html",
+      "exists": true,
+      "bytes": 4749,
+      "sha256": "8cd9ab12ad888435db900082326f9ca9d31503e9bd982b41bcd27e8093041cb1"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET.json",
+      "exists": true,
+      "bytes": 8981,
+      "sha256": "c2e4288506ed8409e572f8bd25838991d582e18355dc139c3e331b5faad40aa3"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET.md",
+      "exists": true,
+      "bytes": 3111,
+      "sha256": "4549b14308e90db81019b44070deefec4f158b9cf670cbef5e09a688d0a968d2"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET_AUDIT.json",
+      "exists": true,
+      "bytes": 3805,
+      "sha256": "d3c13c3b79dd065ce9b123fa580cbefc086599324d98ed0aacc9653289c48737"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET_AUDIT.md",
+      "exists": true,
+      "bytes": 1674,
+      "sha256": "2be99dbbc9eb0069ac0ed3744bdf369d8da9170247b11a9a9f6fa1efc8fbb92e"
+    },
+    {
+      "file": "scripts/run-part1-bgm-evidence-closeout.mjs",
+      "exists": true,
+      "bytes": 20354,
+      "sha256": "3714949803bc23167ed78ac3823913802acb9ddd073a3e355291de1eafd35e3c"
+    },
+    {
+      "file": "scripts/audit-part1-bgm-evidence-closeout-runner.mjs",
+      "exists": true,
+      "bytes": 9314,
+      "sha256": "0ea3661c6519c2e223375b042ae6da17462fa2f9e410c3b23990ff3bba008536"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_EVIDENCE_CLOSEOUT_RUNNER_STATUS.json",
+      "exists": true,
+      "bytes": 10088,
+      "sha256": "a4e95b03330cbe174f35b6785779d84b6d3fe8dc9729a1c100ceec02bf1f69f2"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_EVIDENCE_CLOSEOUT_RUNNER_STATUS.md",
+      "exists": true,
+      "bytes": 1417,
+      "sha256": "890344ab25e00ad17e2694443c8c48193dc309de45d1bb2e69c25936ac14da8f"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.json",
+      "exists": true,
+      "bytes": 2773,
+      "sha256": "c215b7b7b9ea79b0802ee129cef23402f8186ccd253722ee81999fa4d0f98c5e"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.md",
+      "exists": true,
+      "bytes": 1305,
+      "sha256": "abe55ceb4d9c7891c39a52c0812cb7accdbadd73779da2ceeb93aa91ebe08f50"
+    },
+    {
+      "file": "scripts/import-part1-bgm-context-export.mjs",
+      "exists": true,
+      "bytes": 36612,
+      "sha256": "03ef8aee4f0363c14331c0de08581d07065127b6560352f871e5d56088e06bca"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CONTEXT_EXPORT_IMPORTER_STATUS.json",
+      "exists": true,
+      "bytes": 2195,
+      "sha256": "a8ab606ca6a6876156ffd5467d662d5c563b58b57c9bbcb506cee15caaba50b1"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CONTEXT_EXPORT_IMPORTER_STATUS.md",
+      "exists": true,
+      "bytes": 740,
+      "sha256": "17d38334f9fd20c52ca8c15caec82c465ee5dd772e50540de8ff3fe273d6e282"
+    },
+    {
+      "file": "scripts/write-part1-970-manual-kickoff-pack.mjs",
+      "exists": true,
+      "bytes": 16255,
+      "sha256": "6aa3a8efa7c35a2005ce358da533131461f6a580b11f0162f8c5cca1ce55e4f8"
+    },
+    {
+      "file": "scripts/audit-part1-970-manual-kickoff-pack.mjs",
+      "exists": true,
+      "bytes": 8842,
+      "sha256": "5d62805c7f7956c514e0a0db22fac609a723f92a7c495b97c13e7f95ccd9e2b3"
+    },
+    {
+      "file": "docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF.html",
+      "exists": true,
+      "bytes": 4479,
+      "sha256": "2903b6df2696e7981a828e43058da713e1d10aef8ea561432413455d11139c69"
+    },
+    {
+      "file": "docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF.json",
+      "exists": true,
+      "bytes": 23469,
+      "sha256": "40cb59bc76abbb70e175c25600ab288dfa749d09e1141620b97bd1d0601b6bf8"
+    },
+    {
+      "file": "docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF.md",
+      "exists": true,
+      "bytes": 3133,
+      "sha256": "b42f263cc0c900a44c6441abfaa53561ac0fa69a6610ff6133f3bcc9a40c2196"
+    },
+    {
+      "file": "docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF_AUDIT.json",
+      "exists": true,
+      "bytes": 2539,
+      "sha256": "ec574f5b64c78d498ad35361bea27deac6551c3a5c464fb27c2f3ce7d701a63b"
+    },
+    {
+      "file": "docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF_AUDIT.md",
+      "exists": true,
+      "bytes": 807,
+      "sha256": "c3165ab240928822b858892c1c9123bee32e9893f031c8b3a5d0fc43c90f58a5"
+    },
+    {
+      "file": "scripts/write-part1-970-real-evidence-doctor.mjs",
+      "exists": true,
+      "bytes": 17299,
+      "sha256": "921fa21f8a7511edd7cee84c88dc1fb3d7d4977fcb929058a87bb48b084a3925"
+    },
+    {
+      "file": "scripts/audit-part1-970-real-evidence-doctor.mjs",
+      "exists": true,
+      "bytes": 18299,
+      "sha256": "87fb5c487bbb24d0dd59792d611452a6441783e8d25469fc7b4cbf1e5669967a"
+    },
+    {
+      "file": "docs/ops/PART1_970_REAL_EVIDENCE_DOCTOR.json",
+      "exists": true,
+      "bytes": 8096,
+      "sha256": "744363ccfc53ad8278eeefc26f3db0ceb70854bfbe3bcba94b059da3eba98878"
+    },
+    {
+      "file": "docs/ops/PART1_970_REAL_EVIDENCE_DOCTOR.md",
+      "exists": true,
+      "bytes": 4835,
+      "sha256": "6624346a7cef28c37c94fafe147c67eeb6e5f243c5f6716a083cb9445f9cbcd2"
+    },
+    {
+      "file": "docs/ops/PART1_970_REAL_EVIDENCE_DOCTOR_AUDIT.json",
+      "exists": true,
+      "bytes": 6664,
+      "sha256": "bf4629911039685fbc42aaaf37b49608a46c669345ff5443763e125a2ecaa9a3"
+    },
+    {
+      "file": "docs/ops/PART1_970_REAL_EVIDENCE_DOCTOR_AUDIT.md",
+      "exists": true,
+      "bytes": 4352,
+      "sha256": "343be60c055bd442bc3311ce2f73c67f1afaa468dd1d7ab0103985cb44cc4145"
+    },
+    {
+      "file": "docs/ops/PART1_950_SCORECARD_AUDIT.json",
+      "exists": true,
+      "bytes": 23144,
+      "sha256": "80c629f54d810f8f51cc0557643e73f4db4e9b6415d62c36dc487dbbbef53835"
+    },
+    {
+      "file": "docs/ops/PART1_950_SCORECARD_AUDIT.md",
+      "exists": true,
+      "bytes": 9045,
+      "sha256": "7dfd4432a453d9757ce62fcfa780979350d5504c974a2a56885678924fffb7bd"
+    },
+    {
+      "file": "scripts/write-part1-950-assumption-closure-strategy.mjs",
+      "exists": true,
+      "bytes": 14257,
+      "sha256": "fa462b9bd650fb10edc91cb2e260c0870ac8ebeb6a699a477c1f2576c7bf661d"
+    },
+    {
+      "file": "scripts/audit-part1-950-assumption-closure-strategy.mjs",
+      "exists": true,
+      "bytes": 12692,
+      "sha256": "889b59d65ca444f57633fec4108e40172701c06d3d22ebfcde1991b69afb5ecb"
+    },
+    {
+      "file": "docs/ops/PART1_950_ASSUMPTION_CLOSURE_STRATEGY.json",
+      "exists": true,
+      "bytes": 9103,
+      "sha256": "1c1fe020523eb47d8408a123813bf14fa8b3f16b14837b73b44745aeb0db53d2"
+    },
+    {
+      "file": "docs/ops/PART1_950_ASSUMPTION_CLOSURE_STRATEGY.md",
+      "exists": true,
+      "bytes": 5000,
+      "sha256": "628ab1b82dbf4a082d7eafc95813cecd62c8717090cd74491adb6687621d41d9"
+    },
+    {
+      "file": "docs/ops/PART1_950_ASSUMPTION_CLOSURE_STRATEGY_AUDIT.json",
+      "exists": true,
+      "bytes": 3130,
+      "sha256": "cad53787ccb2a757fadbbd7d23d2e5a931bf56514baec5947c92dbf28b88f8d3"
+    },
+    {
+      "file": "docs/ops/PART1_950_ASSUMPTION_CLOSURE_STRATEGY_AUDIT.md",
+      "exists": true,
+      "bytes": 2358,
+      "sha256": "bb9552dbf8e2fd7a13a2fc27a95fe8f7e7171b588c41bfa150784cdea47c8832"
+    },
+    {
+      "file": "docs/ops/PART1_950_CLOSEOUT_BOARD.json",
+      "exists": true,
+      "bytes": 9619,
+      "sha256": "3beda2f28edee753dfe82231b2e43089f77601b20c9427c0489a69493c187192"
+    },
+    {
+      "file": "docs/ops/PART1_950_CLOSEOUT_BOARD.md",
+      "exists": true,
+      "bytes": 2384,
+      "sha256": "ff20b1ec0a39d65de8423da7ba251abd563d08722f4bd8ee3af4b057b21886d8"
+    },
+    {
+      "file": "docs/ops/PART1_950_CLOSEOUT_BOARD_AUDIT.json",
+      "exists": true,
+      "bytes": 2311,
+      "sha256": "67efeb379f5268397da4c6c3d8981ff08c3a0e5e2d260ac1b7bc794efe864359"
+    },
+    {
+      "file": "docs/ops/PART1_950_CLOSEOUT_BOARD_AUDIT.md",
+      "exists": true,
+      "bytes": 1490,
+      "sha256": "501d0730fb05368832509a7f4a565d5e9ef30727a937d7a84e5fe375dca10488"
+    },
+    {
+      "file": "docs/ops/PART1_950_MANUAL_SESSION_PACKET.html",
+      "exists": true,
+      "bytes": 14665,
+      "sha256": "da6f0c4613de6bc73e980f487e7ae4c7e95b0be02dbaea77cfe468478d145396"
+    },
+    {
+      "file": "docs/ops/PART1_950_MANUAL_SESSION_PACKET.json",
+      "exists": true,
+      "bytes": 31665,
+      "sha256": "b08059876375ae2008c1298aed2481eb0880d9f88e71deee4874a1d1f8000558"
+    },
+    {
+      "file": "docs/ops/PART1_950_MANUAL_SESSION_PACKET.md",
+      "exists": true,
+      "bytes": 10059,
+      "sha256": "7174f5e770e73d2705783dfc26c8cf9514ab50f55e6ee6612fe857bcf498eaab"
+    },
+    {
+      "file": "docs/ops/PART1_950_MANUAL_SESSION_PACKET_AUDIT.json",
+      "exists": true,
+      "bytes": 5082,
+      "sha256": "5055b72eff05afc68b01307ee58aaae49409e28ac8fd32362377460beed30cdf"
+    },
+    {
+      "file": "docs/ops/PART1_950_MANUAL_SESSION_PACKET_AUDIT.md",
+      "exists": true,
+      "bytes": 3536,
+      "sha256": "404d6da31224f67fbdd7a45b3c4e01463425012f4639fee2b60540b859fd0a12"
+    },
+    {
+      "file": "docs/ops/PART1_950_MANUAL_EXECUTION_PREFLIGHT.json",
+      "exists": true,
+      "bytes": 18838,
+      "sha256": "0b203550b02e0e98b0fb96d470ed2fe42fbfc448136d6e6da436071af1bb49f9"
+    },
+    {
+      "file": "docs/ops/PART1_950_MANUAL_EXECUTION_PREFLIGHT.md",
+      "exists": true,
+      "bytes": 6485,
+      "sha256": "02dfb85ed5cf08cec8b76a9b0789d5eb824481b2f8cd7345df2297cf32b74e08"
+    },
+    {
+      "file": "scripts/write-part1-98-goal-execution-board.mjs",
+      "exists": true,
+      "bytes": 10907,
+      "sha256": "95760a83b1b1907f47ad319ed72cff31b25b1114bff32b8859a965fe82d3e831"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PROOF_READINESS_AUDIT.json",
+      "exists": true,
+      "bytes": 93992,
+      "sha256": "c703cbd06924449fcc2ed563d2672ed454ef5b23831e6e9e934a3724f7669bcf"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md",
+      "exists": true,
+      "bytes": 4778,
+      "sha256": "a14cbc565339a4605ceb6400a0d2e7ff65fcfdbc4bcd83f74b7819b8b39bb3f7"
+    },
+    {
+      "file": "output/part1-mobile-cdp/summary.json",
+      "exists": true,
+      "bytes": 6523,
+      "sha256": "b3e5c3a6ded3a97f80b239c22a346f75c865e54a650df143e91463fca423feb1"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PUBLIC_TEST_CHECKLIST.md",
+      "exists": true,
+      "bytes": 2813,
+      "sha256": "a745d6d9c3313d15ea570ef2de39d56242a9c5897ea46bfd86d4a72e54e9053c"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+      "exists": true,
+      "bytes": 2844,
+      "sha256": "767f6254d343a11c4456409912ac76cbf0643651e12a8f996a7a4ee213f03419"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED.template.json",
+      "exists": true,
+      "bytes": 11676,
+      "sha256": "d8910fde8f311b0c60c4447601c31acd9e02d99ab89e3dd651a252d1b93ead5c"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE.md",
+      "exists": true,
+      "bytes": 3618,
+      "sha256": "5f22b16bd0d27c11dfe241e5ac4af5d381e32374f54b6407fcba354135f69f20"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.json",
+      "exists": true,
+      "bytes": 3236,
+      "sha256": "1ddf3614c302544febce4335b7c28fbfc053fa35221c5a292e353467ab9124a2"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.md",
+      "exists": true,
+      "bytes": 2479,
+      "sha256": "714e1fa0ac519d5e62e059f287a39db4fa126cf3884b580f4d77fcaeb36d614d"
+    },
+    {
+      "file": "scripts/part1-manual-evidence-substance.mjs",
+      "exists": true,
+      "bytes": 9166,
+      "sha256": "cf310f0be726e9d26c306a61fcd600c0b395261e00050e1a1a92dae5e3d1e893"
+    },
+    {
+      "file": "scripts/part1-manual-session-challenge.mjs",
+      "exists": true,
+      "bytes": 15902,
+      "sha256": "089f53f9f8a64ea9b483421a8de1f18d9b0d3fe4529f1eed2a85d86d0c707aa8"
+    },
+    {
+      "file": "scripts/write-part1-manual-session-challenge.mjs",
+      "exists": true,
+      "bytes": 2179,
+      "sha256": "b8c30cfa8f1a1fe80aa15b00eb98cb2675d7d23550f047c8a9f84f326c27c01a"
+    },
+    {
+      "file": "scripts/audit-part1-manual-session-challenge.mjs",
+      "exists": true,
+      "bytes": 6859,
+      "sha256": "96433c4c979575df43b2622af111bfcccac193b3c44bc148d5f7bfa8bdeb8832"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_SESSION_CHALLENGE.json",
+      "exists": true,
+      "bytes": 2422,
+      "sha256": "96d3514fc026a6c154f03b20416f0dacf60f415527012d256f9593e736455759"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_SESSION_CHALLENGE.md",
+      "exists": true,
+      "bytes": 1115,
+      "sha256": "4f98638716c8ed044822ca5bf4216c990a7a482a3dfa74d187a7458fe7bd50b6"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_SESSION_CHALLENGE_AUDIT.json",
+      "exists": true,
+      "bytes": 2132,
+      "sha256": "00acc7ee075efae337b486a77d05bf040957b7b21c88df5cb446d58faad6e3fe"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_SESSION_CHALLENGE_AUDIT.md",
+      "exists": true,
+      "bytes": 1038,
+      "sha256": "94c217f13e57e2550ddce161c4a4091f2fce0268a4007877771868662239306d"
+    },
+    {
+      "file": "scripts/write-part1-manual-capture-overlay-data.mjs",
+      "exists": true,
+      "bytes": 5392,
+      "sha256": "d463ec0ad9fbef777c5a57fa4e644c801f6374b1e85c25b371eb141203d3993d"
+    },
+    {
+      "file": "scripts/audit-part1-manual-capture-overlay.mjs",
+      "exists": true,
+      "bytes": 10136,
+      "sha256": "89a30d10dd2553219cfa63df7275db7dea7e6719cfd3b76476882e41872b3d63"
+    },
+    {
+      "file": "apps/part1/src/App.tsx",
+      "exists": true,
+      "bytes": 14885,
+      "sha256": "cd4217e6640e8381781ff6bd2273ad37c08f3c54cbeee42ca1326e9496f423e6"
+    },
+    {
+      "file": "apps/part1/src/components/ManualCaptureOverlay.tsx",
+      "exists": true,
+      "bytes": 2366,
+      "sha256": "c55f1507acdb28d6fbf323e5054b099e9ad853275c4adae43eec16dc62de0453"
+    },
+    {
+      "file": "apps/part1/src/generated/manualCaptureChallenge.ts",
+      "exists": true,
+      "bytes": 1180,
+      "sha256": "0f590a260c75968c41ab97bf378c3a8ca88e023d308d85d7d142a043ef74e99a"
+    },
+    {
+      "file": "apps/part1/src/index.css",
+      "exists": true,
+      "bytes": 76003,
+      "sha256": "4d575ec1c2569755f64ea30e52c5519accfebbf462284b8231acd3c4d24b82e6"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_CAPTURE_OVERLAY_DATA.json",
+      "exists": true,
+      "bytes": 1232,
+      "sha256": "6e046b5a38f090f29a0e3fa18bf72b7830643630c4701fb3e4a3d7a6c13391f8"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_CAPTURE_OVERLAY_DATA.md",
+      "exists": true,
+      "bytes": 546,
+      "sha256": "95b6111de61dc69b5733c774f5978daf1ada37cdc1c9c0fde0774e2c57710b30"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_CAPTURE_OVERLAY_AUDIT.json",
+      "exists": true,
+      "bytes": 2642,
+      "sha256": "03d8c5a0e241053eecd68d8d60365898aad7182df87beef43a73e6f225eae6cc"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_CAPTURE_OVERLAY_AUDIT.md",
+      "exists": true,
+      "bytes": 1353,
+      "sha256": "6e30bffe4200141c87fa26bb1bba16440f4e10340a515c463efba6b6615f664e"
+    },
+    {
+      "file": "scripts/write-part1-mobile-toss-capture-console.mjs",
+      "exists": true,
+      "bytes": 27877,
+      "sha256": "a847c3acb0017f36b3112365432a49d3d4bf298300d91629ac7652ccf76f878f"
+    },
+    {
+      "file": "scripts/audit-part1-mobile-toss-capture-console.mjs",
+      "exists": true,
+      "bytes": 29175,
+      "sha256": "c601e8e16b69d038076942882ef3244950426553d4051398449368998e7047da"
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.html",
+      "exists": true,
+      "bytes": 22268,
+      "sha256": "b6f59d1a583b70f8f5154d94991b4da7b1cb0b88b3b27b1dc5792d435796a439"
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.json",
+      "exists": true,
+      "bytes": 6016,
+      "sha256": "debf5cdbcede5d9eca13e9ecac9ac31fc6c8eb03443c6cbbdd6df157dc215f3c"
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.md",
+      "exists": true,
+      "bytes": 3289,
+      "sha256": "93372db94d5cb71478a43c8d8f25787f3445dc89418c21b0d9a6459308d86d7d"
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE_AUDIT.json",
+      "exists": true,
+      "bytes": 4080,
+      "sha256": "4bdeb6bc53d904673cf784eef80f5c2bbe35dac3ccf54d2c52786bbd91b80af9"
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE_AUDIT.md",
+      "exists": true,
+      "bytes": 1616,
+      "sha256": "ac157ecbeb2ac416b65a963ba4d10846215d21b8825a47f21182415e5db38847"
+    },
+    {
+      "file": "scripts/import-part1-mobile-toss-capture-export.mjs",
+      "exists": true,
+      "bytes": 39467,
+      "sha256": "cdd47de08e8f2537324001ee1009e10d6cca4bd91caa43b833ddfc2531e47ef6"
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_IMPORTER_STATUS.json",
+      "exists": true,
+      "bytes": 2742,
+      "sha256": "4c487c102b05a164454f573eff6d80d1f37450ae4645aba46bec3bc26ef04707"
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_IMPORTER_STATUS.md",
+      "exists": true,
+      "bytes": 1164,
+      "sha256": "6a3692f462168181bd5a7dc8fdfd04038bdd4016c74de2a474b0014a90792979"
+    },
+    {
+      "file": "scripts/audit-part1-mobile-toss-capture-export.mjs",
+      "exists": true,
+      "bytes": 28128,
+      "sha256": "618c4bb935acfe7980dfd97b62b874d4a638c58ccfb6e2bec8f304844f03aecc"
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_EXPORT_AUDIT.json",
+      "exists": true,
+      "bytes": 3272,
+      "sha256": "6c7b9b46ca5ab2eb389d9448758162b215b08cd5121bdded83ecfb23676c063a"
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_EXPORT_AUDIT.md",
+      "exists": true,
+      "bytes": 1360,
+      "sha256": "47c455ccf74dbf90f1ff7ebe1d648298bcfdb666b220f8704d99b54428a8ff6a"
+    },
+    {
+      "file": "scripts/apply-part1-mobile-toss-capture-export.mjs",
+      "exists": true,
+      "bytes": 21039,
+      "sha256": "9b225cb78aba2eb9dca0b8b425b7085b6778ce0cf1f8880f46e456c3b8a623be"
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_APPLY_AUDIT.json",
+      "exists": true,
+      "bytes": 1203,
+      "sha256": "33fa257033554c476f519704c2a98b351761d545d87f3c430dc442b2bf440730"
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_APPLY_AUDIT.md",
+      "exists": true,
+      "bytes": 616,
+      "sha256": "842183cbf973d205d816bf414e3fb4beb6344dfb821dddddb416f7c6aec830ba"
+    },
+    {
+      "file": "scripts/run-part1-mobile-toss-evidence-closeout.mjs",
+      "exists": true,
+      "bytes": 22286,
+      "sha256": "c2dc257c3f302304e6b04414a0a97a9952db292e59b43f2878d726067624b4cb"
+    },
+    {
+      "file": "scripts/audit-part1-mobile-toss-evidence-closeout-runner.mjs",
+      "exists": true,
+      "bytes": 9324,
+      "sha256": "84f0ddc234aa6e45cdb3d962176643d51e517ca44d9a0748a8a6ad8f966c7b1b"
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_EVIDENCE_CLOSEOUT_RUNNER_STATUS.json",
+      "exists": true,
+      "bytes": 14662,
+      "sha256": "227eb0c6b79d72cb586138400ab57c083d6e7f1452d58829b50ffb695b8e9bff"
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_EVIDENCE_CLOSEOUT_RUNNER_STATUS.md",
+      "exists": true,
+      "bytes": 1590,
+      "sha256": "5930f04e34a9a85a808e7578356ce4186739c58a532b9a84d6fc0f14ac9aac58"
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.json",
+      "exists": true,
+      "bytes": 3063,
+      "sha256": "aed0e5e10805c933d3381f49b8e0955b50f1635f23e0b073f938353d52edb423"
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.md",
+      "exists": true,
+      "bytes": 1495,
+      "sha256": "9977db58783ab776b6eb08a58ebaa4142913b1afdaffcd3a3bbfefffacada2f8"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.json",
+      "exists": true,
+      "bytes": 68578,
+      "sha256": "36c28b3f460c3ba4dc195d9c7d71b644be74e562e42fd75c67fed44c6a2422ad"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORTER_CONTRACT_AUDIT.md",
+      "exists": true,
+      "bytes": 2367,
+      "sha256": "3a0dd6ee372487c8488dda20f051bb5fe52b518a19c61881bca2820118759526"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORT_AUDIT.json",
+      "exists": true,
+      "bytes": 1047,
+      "sha256": "c80da05193ee44667ed69b1c8b87ae3395fcff30aa0495d8e0c4522f276b5f4c"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_IMPORT_AUDIT.md",
+      "exists": true,
+      "bytes": 595,
+      "sha256": "a2bbdf39230c8d9dad41d90d13ec3e0ce6ece3d4fd19250e73c6b7830c2cc673"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json",
+      "exists": true,
+      "bytes": 1389,
+      "sha256": "fcb52c754db291a559834d6073c29336a0fc020167464b2b70556af15c0fdc56"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.md",
+      "exists": true,
+      "bytes": 1003,
+      "sha256": "2ad8510bfe18e42d855800c3c941cbd836718d5ad601a2b282918b9e7d095fd9"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.json",
+      "exists": true,
+      "bytes": 1416,
+      "sha256": "86aab63934f7bfe589be9d40787a5149fc315aa72f93eda951ef18ff85dab9c7"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.md",
+      "exists": true,
+      "bytes": 1098,
+      "sha256": "9a464bcb5f05f96bd869e2425685f9a22398a471abf550407ef726edbc3ae6e6"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_TEMPLATES.json",
+      "exists": true,
+      "bytes": 834,
+      "sha256": "f38bb265b261c10f9b21e1d2fabaeb61cdb4f80658125212836f8341f30f59f2"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_TEMPLATES.md",
+      "exists": true,
+      "bytes": 1028,
+      "sha256": "722a0abc20f82588f8e57b13c071d3cf07f1713ddf12bceb498649dc7cb4098e"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_TEMPLATES_AUDIT.json",
+      "exists": true,
+      "bytes": 2117,
+      "sha256": "39fcdd6228f06612e0d07b9dfb47fca34b345f125d427f438d884fcc2c50647c"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_TEMPLATES_AUDIT.md",
+      "exists": true,
+      "bytes": 1451,
+      "sha256": "6ebf1f09675f63e104b66dad373474e613e3dd2d20b71eea374e5a0ed77e9cce"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER.json",
+      "exists": true,
+      "bytes": 1291,
+      "sha256": "2a86e1c25c374301ec350ac7b3309cb6a6aabdebb191bd397415030409748ada"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER.md",
+      "exists": true,
+      "bytes": 1186,
+      "sha256": "89378ca40bc212f9ee8220609c1d89d7d62f86499c6898db317b4351bcb49b3f"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER_AUDIT.json",
+      "exists": true,
+      "bytes": 2296,
+      "sha256": "eab495075967135afe1f7f066cf3bf9fb889f8a96e38c7e56cb0c232ccb73f5c"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER_AUDIT.md",
+      "exists": true,
+      "bytes": 1559,
+      "sha256": "6115e97f3f940c609cb839a6132ecacbcea36a27b4e6b53def1f61de17d46c2a"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.html",
+      "exists": true,
+      "bytes": 33003,
+      "sha256": "27d7901c7537eca7ace4cecd2ae219e211a4a175fa4a337b25507fb8802f3e81"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.json",
+      "exists": true,
+      "bytes": 16371,
+      "sha256": "bc4ba257069ee9130855fe56c6da3834f8902823f993e677979bf8ad2b070525"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.md",
+      "exists": true,
+      "bytes": 1321,
+      "sha256": "ff30559758c08dc1fec53fa1f7a2aefcf44c11a8dcbada50d391625117010b3a"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.json",
+      "exists": true,
+      "bytes": 2832,
+      "sha256": "71aa25a0c5d928fb52d756355d17e051f492711ad8a0e47e96cb4da39a46c6e6"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.md",
+      "exists": true,
+      "bytes": 1732,
+      "sha256": "5d67fe1bce19832b0e1a24574acc36407a93c19b0138c9d50bb09ebb97d2e084"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.html",
+      "exists": true,
+      "bytes": 100907,
+      "sha256": "c502a00d3b71a84782cff54611842c5f85c3165a7e4e5d6f76b3dbfead7367df"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.json",
+      "exists": true,
+      "bytes": 22959,
+      "sha256": "d5a06aa6da52efb4c88129d61ab5cca7b6612801bba21f4f6f03d7b108b6bf38"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.md",
+      "exists": true,
+      "bytes": 1798,
+      "sha256": "1e5f93a4d825cb06e10d824b601e2264ec1303d5e23f646adb1c4e713aca4ee1"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH_AUDIT.json",
+      "exists": true,
+      "bytes": 3752,
+      "sha256": "920dbc4ba4dbd3a8a180052470f5dbe70d0069a236497ff6394b28f853151245"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH_AUDIT.md",
+      "exists": true,
+      "bytes": 2391,
+      "sha256": "2c1e4a285ae3edc64f9ec0051e6aa28e1b23a8ac6d8b303a12a2839e1f5f65f6"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH_SESSION_AUDIT.json",
+      "exists": true,
+      "bytes": 1915,
+      "sha256": "3ed9594b76b4127bb4f834d4e41f9ac44fee4f649944f3c75de79825865d2c24"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH_SESSION_AUDIT.md",
+      "exists": true,
+      "bytes": 1261,
+      "sha256": "aa81db87b56c9baf085ac9409764a7c2353b530a6ef67d54eff18746e80b588a"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_DOCTOR.json",
+      "exists": true,
+      "bytes": 8131,
+      "sha256": "9be2f4a7d9e7a961367d9d7c81aeadda96040cd16f99403a1ef965f8a77da308"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_DOCTOR.md",
+      "exists": true,
+      "bytes": 5657,
+      "sha256": "d06e68517ca2448652f3e163c3a364417dcc0cb671a9de297bf9af054ae2477f"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_STATUS.json",
+      "exists": true,
+      "bytes": 8183,
+      "sha256": "86128f7eaa9134225adbcb09b8408bf0a472774967889d2498a324f7e33dbed4"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_STATUS.md",
+      "exists": true,
+      "bytes": 4894,
+      "sha256": "915a3efe27bebf923e44eacd6d5072feb888e8b5c4f522c9ea9aee00963a04c1"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_STATUS_AUDIT.json",
+      "exists": true,
+      "bytes": 3567,
+      "sha256": "4f4e59def143d6deeeecf5181dc20e493cc6f276f66ef3c14e928c9b6f2efd7e"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_STATUS_AUDIT.md",
+      "exists": true,
+      "bytes": 2321,
+      "sha256": "4c3fd9aa621197d04ec5b4a74b0092d9d56141d167f519fdbdafd74e9c426aa9"
+    },
+    {
+      "file": "scripts/write-part1-manual-evidence-intake-board.mjs",
+      "exists": true,
+      "bytes": 24318,
+      "sha256": "92a81cf73fee5d94b193b1155b300b9aef35d7ca9b0f965e9ef9d2c451deaa31"
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-intake-board.mjs",
+      "exists": true,
+      "bytes": 17565,
+      "sha256": "3a42bb027446c6ebc2b94e92d509543aea50bb78485db71003de25838ef46efc"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_BOARD.html",
+      "exists": true,
+      "bytes": 8349,
+      "sha256": "321234c02f3fdd331ebe4f16dba436723084e603a1eb4554cc04b60373c0faea"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_BOARD.json",
+      "exists": true,
+      "bytes": 23466,
+      "sha256": "e2f83f5c203f493137546debd8f08af6f73bd3ac58ba6e4042127da4cafe49d3"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_BOARD.md",
+      "exists": true,
+      "bytes": 11138,
+      "sha256": "2cb5755a08fe8c2a09241216a7960a6d507e6e69ab9164bc5ccf771f8c23704e"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_BOARD_AUDIT.json",
+      "exists": true,
+      "bytes": 4563,
+      "sha256": "da7abc1e58738fa4055f67b3a6ac2f3f1814862cce3ee520245bb66eb0391a46"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_BOARD_AUDIT.md",
+      "exists": true,
+      "bytes": 3210,
+      "sha256": "75ffc592cd139acfaca9058cc9b0b182de7f843ad0bffe0f3f07680fd7969cda"
+    },
+    {
+      "file": "scripts/audit-part1-toss-inapp-feasibility.mjs",
+      "exists": true,
+      "bytes": 16771,
+      "sha256": "3f89f491072167c39f0d3875491d2a21112e1dd5ad2be31fde95354651e79986"
+    },
+    {
+      "file": "docs/ops/PART1_TOSS_INAPP_FEASIBILITY_AUDIT.json",
+      "exists": true,
+      "bytes": 6726,
+      "sha256": "00b5ecd11d812c711100026bcf1dd5734c47ed92f8dc8202cd077f458dcad60e"
+    },
+    {
+      "file": "docs/ops/PART1_TOSS_INAPP_FEASIBILITY_AUDIT.md",
+      "exists": true,
+      "bytes": 3036,
+      "sha256": "484b986cc45cc2472b0b34c24f6be8946c6b88b03cb1892c1da9bca6b2870b44"
+    },
+    {
+      "file": "scripts/audit-part1-mobile-lifecycle.mjs",
+      "exists": true,
+      "bytes": 8112,
+      "sha256": "f586e2b414909387a1e1e1da31c2c457052608e93284554c9d538b75cef17f7c"
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_LIFECYCLE_AUDIT.json",
+      "exists": true,
+      "bytes": 3061,
+      "sha256": "174e84fbe26f959e4982988d0af75e1bdf2b6a34883aa13464744d6d7a11698d"
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_LIFECYCLE_AUDIT.md",
+      "exists": true,
+      "bytes": 1976,
+      "sha256": "f62e376dd9fdcc361b67b31f2acf0f5ac13e3f76c3f6c295ec77c43fdd6d88f8"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_SESSION_RUNBOOK.json",
+      "exists": true,
+      "bytes": 21012,
+      "sha256": "e7aa21cfd06923bcffdbdc7eff203f2099e8fde8515c32852454da3a42f67d35"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_SESSION_RUNBOOK.md",
+      "exists": true,
+      "bytes": 11908,
+      "sha256": "fe71c6e37882c53dcf6d8ea74d87283787c355659cbf00449967414d020cd6e9"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_SESSION_RUNBOOK_AUDIT.json",
+      "exists": true,
+      "bytes": 4326,
+      "sha256": "29efb28e0b36bbe202b22dd11b9dd695f8610a6e51e008b8aa98baa95c4277d3"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_SESSION_RUNBOOK_AUDIT.md",
+      "exists": true,
+      "bytes": 2622,
+      "sha256": "4e7c82e012c92724dd9b92f02b9b17b9a0617112230b23544a969a862dd6cf90"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_GO_KIT.html",
+      "exists": true,
+      "bytes": 24405,
+      "sha256": "eb3c61ccf1a59728783960615492512a60da5e2f259d20750aebf6306f48f4e3"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_GO_KIT.json",
+      "exists": true,
+      "bytes": 33330,
+      "sha256": "fab435f40aaa76e1e8c07b99336bf7e0156f306357e4eb6e32b39e97dc60df7c"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_GO_KIT.md",
+      "exists": true,
+      "bytes": 17910,
+      "sha256": "af8a9170614ba4c6a37ccee87f4502fd63f671fecfbc6d8bd98b3fe4e1b8f0fc"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_GO_KIT_AUDIT.json",
+      "exists": true,
+      "bytes": 12383,
+      "sha256": "7f5cafec2972accb74eb3040322eda72435f4b7385f7bef62640e5d6cf7877c9"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_GO_KIT_AUDIT.md",
+      "exists": true,
+      "bytes": 9882,
+      "sha256": "72bf34249734aad71cd2ddce2647b479d4439c7c129c4f7b3a18c9c8a617d763"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.html",
+      "exists": true,
+      "bytes": 37270,
+      "sha256": "bc2e7de6565b7b27975c7882ad1ef505fafdf396ef3ef5ce213df9c06795f05e"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.json",
+      "exists": true,
+      "bytes": 17856,
+      "sha256": "2219b7cea284d539fa85bea9a7efbf7e89b43dcabc21ad2ebbd3ed0d8edb8651"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.md",
+      "exists": true,
+      "bytes": 5741,
+      "sha256": "cf157ee1713bfbb38f2ca696b20abe9b3c046f796d8be6c51cc8cba656331eb5"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET_AUDIT.json",
+      "exists": true,
+      "bytes": 1981,
+      "sha256": "40d935ed7382a3fffd1c78d62e48170203bd38472b468b51d62333b8c4a1d3c1"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET_AUDIT.md",
+      "exists": true,
+      "bytes": 1199,
+      "sha256": "330521a449fa1ca83579eb7416e035e9a566cd4d0f643c554f420d0dc0f9f414"
+    },
+    {
+      "file": "scripts/write-part1-tts-comparison-export-template.mjs",
+      "exists": true,
+      "bytes": 5843,
+      "sha256": "4e724250bf11ea8eb519f3fe28956813e17ace87a04bc7b65282656f8987d4e6"
+    },
+    {
+      "file": "scripts/audit-part1-tts-comparison-export-template.mjs",
+      "exists": true,
+      "bytes": 15500,
+      "sha256": "0d0efe9dc7cb354dca616217eb98d17f5e58c94b9f12324a78a0c1a73940fb8a"
+    },
+    {
+      "file": "scripts/write-part1-tts-listening-console.mjs",
+      "exists": true,
+      "bytes": 29654,
+      "sha256": "536eb721c37f913815094e7a6e9de0054949a5522bf4cbb7a14148eb602020c5"
+    },
+    {
+      "file": "scripts/audit-part1-tts-listening-console.mjs",
+      "exists": true,
+      "bytes": 44474,
+      "sha256": "077b09856d21c97e7c46104a75b1bfb8e367d286fa747e0dcbaa10c707183a85"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT.template.json",
+      "exists": true,
+      "bytes": 19552,
+      "sha256": "c12d51979bbc67107c9137c240ad1b88a1cac3e84d02c0af61f8faaf8b184031"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT_TEMPLATE.md",
+      "exists": true,
+      "bytes": 5663,
+      "sha256": "caa3bbae5dd4f2556420399e6295643ceb878686c7aeab36f07d5119cea4efce"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT_TEMPLATE_AUDIT.json",
+      "exists": true,
+      "bytes": 2695,
+      "sha256": "60ea8a442a961ca6faa523fd7f904d0aa40033cfce97f87aa6220be623b6b401"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT_TEMPLATE_AUDIT.md",
+      "exists": true,
+      "bytes": 1190,
+      "sha256": "5c9a7ca4eccbf55b2b37119797c4b8f946269f1575e6a885807fb9e0ad7950d0"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.html",
+      "exists": true,
+      "bytes": 70524,
+      "sha256": "1f76bac081c839c1bbbad379ed2d540c5e36effa9b691b4839c7324d5067efd4"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.json",
+      "exists": true,
+      "bytes": 30852,
+      "sha256": "7b874b589b5d68fe2e9237a5948fe338a6c580b3901ad37209997ef4dddc0bbe"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.md",
+      "exists": true,
+      "bytes": 6994,
+      "sha256": "19dc02028dca8ca112cc23a82142f9bf5082935506051dad10cf47087aa65030"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE_AUDIT.json",
+      "exists": true,
+      "bytes": 4816,
+      "sha256": "f27d7f6c7f7beb6d858dc098092a047d2bbae3639b7641b58848dac4b30186e9"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE_AUDIT.md",
+      "exists": true,
+      "bytes": 1766,
+      "sha256": "ba489d411e7d973ee50a0bb7637a92d9d38789c1d269bff2c2cfc9bbcaf33cae"
+    },
+    {
+      "file": "scripts/audit-part1-tts-human-listening-export.mjs",
+      "exists": true,
+      "bytes": 16824,
+      "sha256": "caafd09b1a3d62c330590902702f79e223ecec2ca9c536daccabf9598f4af946"
+    },
+    {
+      "file": "scripts/import-part1-tts-listening-export.mjs",
+      "exists": true,
+      "bytes": 39598,
+      "sha256": "c6efb8d95eb5fb5fcc2a04254c107c16d54d7cafd6c5c2d967b4e1a5b4784ed0"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_HUMAN_LISTENING_EXPORT_AUDIT.json",
+      "exists": true,
+      "bytes": 2568,
+      "sha256": "af5f1fe8f815b38528d656c6d73bf9d928c4f71d749cdd1210da4f0c575c361d"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_HUMAN_LISTENING_EXPORT_AUDIT.md",
+      "exists": true,
+      "bytes": 1178,
+      "sha256": "b6ababf98d7fd553e87def591998d633ffea396144584f0aa06fb85d85c6232f"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_LISTENING_EXPORT_IMPORTER_STATUS.json",
+      "exists": true,
+      "bytes": 2366,
+      "sha256": "b6a5c14523fa365b355165d82d41d535facb1514658ed41ff7f69cd7a57f9ed6"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_LISTENING_EXPORT_IMPORTER_STATUS.md",
+      "exists": true,
+      "bytes": 804,
+      "sha256": "2cabe4db62c54f9e0a23e8545611f6b26fdaee9de3e0ed5a2e438689c3bfb34d"
+    },
+    {
+      "file": "scripts/run-part1-tts-evidence-closeout.mjs",
+      "exists": true,
+      "bytes": 20172,
+      "sha256": "93401970637810a71337c5d62e488a35cce89700a7b72186b84f80ae82f105c3"
+    },
+    {
+      "file": "scripts/audit-part1-tts-evidence-closeout-runner.mjs",
+      "exists": true,
+      "bytes": 8237,
+      "sha256": "7fb121a42fba9c102357254ec65b7b6233461fb7c31f1a3c5be1b98a1bebb190"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_EVIDENCE_CLOSEOUT_RUNNER_STATUS.json",
+      "exists": true,
+      "bytes": 9420,
+      "sha256": "836669e3e87df68cfce17f36c78b36de5bd3aa276de33922e7767628cd2e8529"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_EVIDENCE_CLOSEOUT_RUNNER_STATUS.md",
+      "exists": true,
+      "bytes": 1182,
+      "sha256": "20343cbdd79c9de238362bbe67c575826b753f36f9cc4eb5fb21f9a6c9e3a0a0"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.json",
+      "exists": true,
+      "bytes": 2476,
+      "sha256": "2d62d01a21dc54fc6fcb006f6212e108a25ac54587db2bc051763b1f91736e10"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.md",
+      "exists": true,
+      "bytes": 1148,
+      "sha256": "0a5018145abcc8b74e8c03ca8a2195c55430eb5ccfe183ebb391bad72e7e14c6"
+    },
+    {
+      "file": "scripts/write-part1-real-evidence-current-action.mjs",
+      "exists": true,
+      "bytes": 15125,
+      "sha256": "ac4cb92a414de571bdf4e7532b97ac38dcfe40480fc4b5835e36e9edae59196d"
+    },
+    {
+      "file": "scripts/audit-part1-real-evidence-current-action.mjs",
+      "exists": true,
+      "bytes": 9107,
+      "sha256": "3972cd3bb9768cac23118ae94aa0c30aabc076071b1ab485bde4711168abe6a2"
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_CURRENT_ACTION.json",
+      "exists": true,
+      "bytes": 3838,
+      "sha256": "826cfcae2f80f2cee8d119f6af3ab518d4c138c79d96820e73598817e4d7180b"
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_CURRENT_ACTION.md",
+      "exists": true,
+      "bytes": 2002,
+      "sha256": "5384e03fdc649c33ff79b4f65e9cc281a5f7b792c4ac14dab94100683a8524ef"
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_CURRENT_ACTION.html",
+      "exists": true,
+      "bytes": 2764,
+      "sha256": "f84aaf00893fc2a64123365e18f40b9e573306f5d4a50cfdfecaa58a45be2fef"
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_CURRENT_ACTION_AUDIT.json",
+      "exists": true,
+      "bytes": 3366,
+      "sha256": "4c21df69f3f75eb26136dac44e0d25a10cf66c5c0e6aae33f4f2b53183059cfa"
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_CURRENT_ACTION_AUDIT.md",
+      "exists": true,
+      "bytes": 1791,
+      "sha256": "463790bb1dc0c5c460f813e6165c2f3cc33d1c9ffe77fbf4c87f4f570087a856"
+    },
+    {
+      "file": "scripts/write-part1-real-evidence-session-runway.mjs",
+      "exists": true,
+      "bytes": 18198,
+      "sha256": "53740b17335f3bb89df8a8aca6c51c85f06a9848d8aacf9976c125fd70b4dbcb"
+    },
+    {
+      "file": "scripts/audit-part1-real-evidence-session-runway.mjs",
+      "exists": true,
+      "bytes": 10752,
+      "sha256": "fb5341b7a24a3e43c9d2a9064b0126bb6fd09825780cd4efaf230646ae0f2195"
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_SESSION_RUNWAY.json",
+      "exists": true,
+      "bytes": 8068,
+      "sha256": "fc33cda4b078482cf38c1c75ec3cc221d5fbd935e4d2428953a7c4148c67ced9"
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_SESSION_RUNWAY.md",
+      "exists": true,
+      "bytes": 2572,
+      "sha256": "92fec385812ee93f7ec760f46c84297d1cd66e6048f99bf1bd595e69ba4d9284"
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_SESSION_RUNWAY.html",
+      "exists": true,
+      "bytes": 6370,
+      "sha256": "b8be7fde89038fe147df43ca269a7dde0b720e15f83af789d3a0563cbe87c208"
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_SESSION_RUNWAY_AUDIT.json",
+      "exists": true,
+      "bytes": 2674,
+      "sha256": "a28753503d0204e49b1141635af1be2add229ee3cf6ae179c378441a2dc19ec3"
+    },
+    {
+      "file": "docs/ops/PART1_REAL_EVIDENCE_SESSION_RUNWAY_AUDIT.md",
+      "exists": true,
+      "bytes": 1909,
+      "sha256": "38c3677e452edcdfbb05840bd3339b9133d748e75851dfd1033c07052f24be35"
+    },
+    {
+      "file": "docs/ops/PART1_SDD_APPROVAL_LEDGER_AUDIT.json",
+      "exists": true,
+      "bytes": 2255,
+      "sha256": "14c72f83456d0f8bf58ebdff27cddec29c8c2ea2e744b3f5aab1c9307b34698d"
+    },
+    {
+      "file": "docs/ops/PART1_SDD_APPROVAL_LEDGER_AUDIT.md",
+      "exists": true,
+      "bytes": 1672,
+      "sha256": "9f16cc5d7795dacd7d57105da70f789fc039af4322ab34ce61317999ee8122f4"
+    },
+    {
+      "file": "../../storage/codex-control/specs/20260529-donggrolgamebook-part1-extraction-quality-v1/approvals.md",
+      "exists": true,
+      "bytes": 260575,
+      "sha256": "3c9e0a4be581f8fd02d626128771bb4430654e1dd5d86487d0837c0684755c9b"
+    },
+    {
+      "file": "../../storage/codex-control/specs/20260529-donggrolgamebook-part1-extraction-quality-v1/tasks.md",
+      "exists": true,
+      "bytes": 139984,
+      "sha256": "5693d567f00e9677233a37093dac4ea04ec63659273a36103737bfb6513ca1cb"
+    },
+    {
+      "file": "../../storage/codex-control/specs/20260529-donggrolgamebook-part1-extraction-quality-v1/implement-start.md",
+      "exists": true,
+      "bytes": 32195,
+      "sha256": "4135c6e93fb9724d796d0a4bf535ddc7570bd9d3e0ce920eb0a09550da7b3400"
+    },
+    {
+      "file": "../../storage/codex-control/specs/20260529-donggrolgamebook-part1-extraction-quality-v1/repo-map.md",
+      "exists": true,
+      "bytes": 19139,
+      "sha256": "265b334a758f95ee72a48908fc9961e172e8153e25cbc3ad92edffb50e7d817c"
+    },
+    {
+      "file": "../../storage/codex-control/specs/20260529-donggrolgamebook-part1-extraction-quality-v1/evidence.md",
+      "exists": true,
+      "bytes": 868302,
+      "sha256": "f39e7471104e16c2600251522e2546fcc18abf4d5c147d77e0f40c57d582ad65"
+    },
+    {
+      "file": "../../storage/codex-control/specs/20260529-donggrolgamebook-part1-extraction-quality-v1/handoff.md",
+      "exists": true,
+      "bytes": 620396,
+      "sha256": "319e94846fa3979cbb656d014336f68d49800205413811dd258f09f1148ce067"
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T028_INTAKE_BOARD_REVIEW_PROMPT.md",
+      "exists": true,
+      "bytes": 3195,
+      "sha256": "e91222862226ae67794fbc71d5eeba71ef720783a443c303f47fff5a2a79c5d9"
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T028_INTAKE_BOARD_REVIEW.md",
+      "exists": true,
+      "bytes": 1786,
+      "sha256": "0f4a0906d55e1b23c1b3ddf13626fea79fd904f68f31d5afa4b22afef56f1994"
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T029_TOSS_FEASIBILITY_REVIEW.md",
+      "exists": true,
+      "bytes": 2054,
+      "sha256": "4070f9d49e82389c885e90348fe22fc8d4a58e1e50a7ed0b8505a7f7ccb6f10a"
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T031_PROOF_BINDER_REVIEW_PROMPT.md",
+      "exists": true,
+      "bytes": 3321,
+      "sha256": "05f5b37d3e79865619395d5518e911643556b058259bae21d57785efa0fbe777"
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T031_PROOF_BINDER_REVIEW.md",
+      "exists": true,
+      "bytes": 11756,
+      "sha256": "52aa571453cecce9ef17a6ea1f961abd8e2dee96df1efb7ef80f0c238bd79e19"
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T032_EVIDENCE_PERMISSION_STRATEGY_REVIEW_PROMPT.md",
+      "exists": true,
+      "bytes": 2749,
+      "sha256": "212fd1f1d1246d710c6be9a2d4057c0c003c6dc65ea71d0d79116d472d416813"
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T032_EVIDENCE_PERMISSION_STRATEGY_REVIEW.md",
+      "exists": true,
+      "bytes": 7832,
+      "sha256": "c2e170e7fd175ca363a68c8e5b6a5ef765110d4fc3b3bef41d84261f07c8215f"
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T034_CAPTURE_OVERLAY_REVIEW_PROMPT.md",
+      "exists": true,
+      "bytes": 2517,
+      "sha256": "76f8c5615f572a657b7cabd2fd8443b3816f9a2c7593eee63b1eab613134680d"
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T034_CAPTURE_OVERLAY_REVIEW.md",
+      "exists": true,
+      "bytes": 1672,
+      "sha256": "1c4003bfbc41a6333a61b733b5ef8b62f8e034fb080cb0a92e8ab1688ec28c23"
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T035_TTS_CONSOLE_REVIEW_PROMPT.md",
+      "exists": true,
+      "bytes": 2827,
+      "sha256": "568358392f208f2888d26e3b064552e5630d50168e23838f6c602d8d588d4138"
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T035_TTS_CONSOLE_REVIEW.md",
+      "exists": true,
+      "bytes": 8058,
+      "sha256": "919eeb75cbea0170b878b9423fe15f8befef32818520bf997802e4e19dbe2d0a"
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T043_BGM_RUN_SHEET_REVIEW.md",
+      "exists": true,
+      "bytes": 1057,
+      "sha256": "f96c511b5a8e9d5daebabd0a5e81187eec9f8ca991051bc021ce1a767cc140d1"
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T061_MOBILE_TOSS_CLOSEOUT_REVIEW_PROMPT.md",
+      "exists": true,
+      "bytes": 3425,
+      "sha256": "47528f8c5193c840b78d369a16a07675e7454cdf495036e0c6767acca3fc7c40"
+    },
+    {
+      "file": "docs/ops/PART1_AGY_T061_MOBILE_TOSS_CLOSEOUT_REVIEW.md",
+      "exists": true,
+      "bytes": 10702,
+      "sha256": "abac3bcd1278a8ae699eabf03d1ad13061bab5baeff6fc8ebf03daaaa197dbe4"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.json",
+      "exists": true,
+      "bytes": 10708,
+      "sha256": "4332c7142213174873a7737857ae0e4709d02acc2e12f5e972086f29397cf9d2"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.json",
+      "exists": true,
+      "bytes": 11065,
+      "sha256": "8453b3632e82c2cb46d2aef605dd3c76bf66a987469932c0982bac1db5bd7df1"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_USAGE_LOG.json",
+      "exists": true,
+      "bytes": 20450,
+      "sha256": "3cee7000779f199643ccaceb92809a6ef9c636b3fa063008ff0bf5cf13c02c2d"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_CURRENT_RECHECK_PROMPT.md",
+      "exists": true,
+      "bytes": 2779,
+      "sha256": "4a013b07b76155b67975d73c77b4a02595cbbc5214b8fe06b503e937f6422cf5"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_MANUAL_GATE_V2.md",
+      "exists": true,
+      "bytes": 3870,
+      "sha256": "f0f0a3fb019b6fca40695c86e9d9d89f026cfc1d543278e1ac3528809b7db008"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_MANUAL_GATE_V2.meta.json",
+      "exists": true,
+      "bytes": 857,
+      "sha256": "328248bd0b13e3d4702d5c2269d90ffc3cab6573f3048865fffa9ea45be3829d"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_MANUAL_GATE_V2.err.txt",
+      "exists": true,
+      "bytes": 1152,
+      "sha256": "09db20e97096aec1c5468b632ed7288cb3c1848c1a7c85740255ea9b4b21cfeb"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_MANUAL_GATE_V2.md",
+      "exists": true,
+      "bytes": 6638,
+      "sha256": "a5d1668e3d7812ad199261134341463d2b71ee1bcc3dc0e4e78efa8893b5e616"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_MANUAL_GATE_V2.meta.json",
+      "exists": true,
+      "bytes": 873,
+      "sha256": "174376e1d3db920eb93f947b4886a3d34edbca6e29333e39a42a14faef108529"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_MANUAL_GATE_V2.err.txt",
+      "exists": true,
+      "bytes": 1490,
+      "sha256": "5ae0afd01be8a075c3dc55a2a9ae52a8996f591218467845ec5f01a11eb9afeb"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_CDP_RECHECK.md",
+      "exists": true,
+      "bytes": 5526,
+      "sha256": "4cf4e0666c9e328a8fddbdcea004fcde8fade4c1a3c3021de9575d6f51a8288b"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_CDP_RECHECK.meta.json",
+      "exists": true,
+      "bytes": 840,
+      "sha256": "7c0aa30a6c5c4f32889d341916dce9411509b2437ae7612f1ba6cc1aa93c97f2"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_CDP_RECHECK.err.txt",
+      "exists": true,
+      "bytes": 2530,
+      "sha256": "fea6b25a6cbbcbc82bb42b545ea196b1e4570b64431f8966db92734ebad33690"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_CDP_RECHECK.md",
+      "exists": true,
+      "bytes": 6014,
+      "sha256": "9f296fde95f35b2b1d6acc257d3b51c8fee57522b6ce26eb0b80c444eaadeca4"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_CDP_RECHECK.meta.json",
+      "exists": true,
+      "bytes": 837,
+      "sha256": "d753ae88d48ed73c5eb80fbea4c8b68ad55ed34aede5506a89561ef4826f834c"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_CDP_RECHECK.err.txt",
+      "exists": true,
+      "bytes": 11666,
+      "sha256": "dbc2df4a0586c4fadbdf9e8ad06465bfae760eb6267a794ca0fee405663007c4"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_POST_POLISH.md",
+      "exists": true,
+      "bytes": 4674,
+      "sha256": "e8eb652b615ac33192fc06aa6fe706a54565edf6ade2fa7d6c3cef42baf66517"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_POST_POLISH.meta.json",
+      "exists": true,
+      "bytes": 607,
+      "sha256": "71778476e1b2901742aa28a3f86a1790acdb2ce9d759375822406b61a6ae0037"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_POST_POLISH.err.txt",
+      "exists": true,
+      "bytes": 1152,
+      "sha256": "09db20e97096aec1c5468b632ed7288cb3c1848c1a7c85740255ea9b4b21cfeb"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_POST_POLISH.md",
+      "exists": true,
+      "bytes": 5794,
+      "sha256": "f5e48e40cdf15dc3ae1c3ed0cf352746de884575ab2afc917511b207cb4efd56"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_POST_POLISH.meta.json",
+      "exists": true,
+      "bytes": 606,
+      "sha256": "ec388594e9e3a18f206f3d6a86afdb5a7c1086dec021f1f2b5b79937358b3b12"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_POST_POLISH.err.txt",
+      "exists": true,
+      "bytes": 1152,
+      "sha256": "09db20e97096aec1c5468b632ed7288cb3c1848c1a7c85740255ea9b4b21cfeb"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_STORYLINE_REVIEW.md",
+      "exists": true,
+      "bytes": 3414,
+      "sha256": "e2f1b22487690bb82337f74aaae57b5de87ac1728b79e09623d3d758fbc9f835"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_STORYLINE_REVIEW.meta.json",
+      "exists": true,
+      "bytes": 562,
+      "sha256": "04e47ba7105b734fb1889914e95041ec4aece4d4913540d90ed8e2081b3fefa1"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_STORYLINE_REVIEW.err.txt",
+      "exists": true,
+      "bytes": 1152,
+      "sha256": "09db20e97096aec1c5468b632ed7288cb3c1848c1a7c85740255ea9b4b21cfeb"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_STORYLINE_REVIEW.md",
+      "exists": true,
+      "bytes": 9174,
+      "sha256": "24a7f91447e7dc7729247dd70a356dc9535fac63650b650d10dc84fc95f8aea6"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_STORYLINE_REVIEW.meta.json",
+      "exists": true,
+      "bytes": 582,
+      "sha256": "6518a2f7efefc238295bba9e03b8fffe5f8efb9d09dbc48d4f6c8f0467cc674c"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_STORYLINE_REVIEW.err.txt",
+      "exists": true,
+      "bytes": 11666,
+      "sha256": "5b6778f077408ace49c2a1c3c507ca5dceb209725d0318fb0c465af58c32a39d"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_STORYLINE_98_RECHECK_20260530.md",
+      "exists": true,
+      "bytes": 4586,
+      "sha256": "1b5a80fba90a9f34ce7de7aa74456f37591364967a59205eab788f8c110e42c0"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_STORYLINE_98_RECHECK_20260530.meta.json",
+      "exists": true,
+      "bytes": 1291,
+      "sha256": "d669788cf14c3cd748432f9ee322f23cb36f4fd3516f41151f2bb5e1d2186c30"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_STORYLINE_98_RECHECK_20260530.err.txt",
+      "exists": true,
+      "bytes": 2592,
+      "sha256": "3ae43d7c90962f8f2c028dea785692fd2df9e1038bf511fed45da5ebf1b60087"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_STORYLINE_98_RECHECK_20260530.md",
+      "exists": true,
+      "bytes": 3566,
+      "sha256": "dddd561251747425512210c89b78433285f0d1163e3f06580534ab5b62a0a35f"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_STORYLINE_98_RECHECK_20260530.meta.json",
+      "exists": true,
+      "bytes": 1375,
+      "sha256": "f89e9bc9491deb88bb4898587b8fb7837198d401f732e4dadc0dee42c6f7eb34"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_STORYLINE_98_RECHECK_20260530.err.txt",
+      "exists": true,
+      "bytes": 1488,
+      "sha256": "488b4821a73e6e97c418478f79c9d902628770fef37ff06e38355e8ea58316de"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260602.md",
+      "exists": true,
+      "bytes": 4334,
+      "sha256": "1dafc886d0c766e655600daee9a1b1ae784dec2bad4c62b07ad74049268b3f12"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260602.meta.json",
+      "exists": true,
+      "bytes": 1428,
+      "sha256": "e0f70c6cd0ce4c271450feb456c8863f5312d6de7f9d37b64cd57c85161ba692"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260602.err.txt",
+      "exists": true,
+      "bytes": 1846,
+      "sha256": "8acfd3d584a9ea93e0cdb6c4f463aea3c6009fcd8ae294376d2fd251bc06cd59"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260602.md",
+      "exists": true,
+      "bytes": 5800,
+      "sha256": "e5783fccea577fb9aa791b3b744f51178b471e485120f9237044d31b8602322b"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260602.meta.json",
+      "exists": true,
+      "bytes": 1517,
+      "sha256": "95b9b969981fe8accd3400880c7d40e420a8c7caf04aed549dc61ad2b9ecf1a7"
+    },
+    {
+      "file": "docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260602.err.txt",
+      "exists": true,
+      "bytes": 1152,
+      "sha256": "09db20e97096aec1c5468b632ed7288cb3c1848c1a7c85740255ea9b4b21cfeb"
+    },
+    {
+      "file": "docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.json",
+      "exists": true,
+      "bytes": 3482,
+      "sha256": "091ff1064bf7d4d7155925d51437cd430beae89e0a957edd7256d0c7d82f6c49"
+    },
+    {
+      "file": "docs/ops/PART1_KOREAN_SURFACE_AUDIT.json",
+      "exists": true,
+      "bytes": 75174,
+      "sha256": "b43dc6c419a3eecdc1cd70126540dea21616952662ebbc84bc42fe3b16a5371c"
+    },
+    {
+      "file": "docs/ops/PART1_KOREAN_OPS_TEXT_AUDIT.json",
+      "exists": true,
+      "bytes": 74394,
+      "sha256": "9f1bd2369def3f402a643f0f712063571756e199843be5f562381e4be31686bf"
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_REVIEW_SURFACE_AUDIT.json",
+      "exists": true,
+      "bytes": 1604,
+      "sha256": "d5afb4f95efc605463567ce73ddafa6c2f8ca20b2957ef2da5f726c9802b7905"
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_REVIEW_RESULTS.example.json",
+      "exists": true,
+      "bytes": 5196,
+      "sha256": "88b7efa7e7e55c4c2dbb1c3a6729b454d753ad23f6ff718706d763bdc267e6f1"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_TEXT_LOCK.json",
+      "exists": true,
+      "bytes": 232194,
+      "sha256": "7d800ca8b4fe373cbee7079b0e790bd254508ec5ee23d739ce1de99c2664c4f3"
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS_TEMPLATE.json",
+      "exists": true,
+      "bytes": 9367,
+      "sha256": "8186f11713c1afa026d624803ddeb3276c66bd10631c5428155c85fd07e57a42"
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS_TEMPLATE.md",
+      "exists": true,
+      "bytes": 7685,
+      "sha256": "f632d0302041c12a57bca976b47f3c6bac2bb9a7de2393eb6b71dbb5b248c648"
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_STATUS_TEMPLATE_AUDIT.json",
+      "exists": true,
+      "bytes": 17916,
+      "sha256": "6cf9851b21f7c9ec63431a81489a928915f071862c852482ed3ee2ee05c87763"
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.json",
+      "exists": true,
+      "bytes": 8971,
+      "sha256": "07e80cd4e89ae99229c5fa2ebc06362d63fccf83229c02c4ab04fae484a30aa4"
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.md",
+      "exists": true,
+      "bytes": 7777,
+      "sha256": "c0753fbd4cedec467e33f8d679662841e35a203fa039ca3af328861b9b4ecbb5"
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.json",
+      "exists": true,
+      "bytes": 4377,
+      "sha256": "1ef08990b092b1690f08e87e99dd7ebc7f25f33ff5f8375839e4405806d788dd"
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.md",
+      "exists": true,
+      "bytes": 3059,
+      "sha256": "c0408466ae3fc93b7aae705d3d2afdb1c866f5553aea93ed0cde5103b09061c7"
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.json",
+      "exists": true,
+      "bytes": 8324,
+      "sha256": "8cc3b30f42cbdaf4221aaa11a5ad1caac391cc02517cdb323a7b5c5fe40dfddb"
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.md",
+      "exists": true,
+      "bytes": 7897,
+      "sha256": "c51f8f287fdbda199fbbfbd52ec5cc13bd82884fc453969025d0ea8b964e2979"
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT_AUDIT.json",
+      "exists": true,
+      "bytes": 3405,
+      "sha256": "6ada39e20b675e6d16b06ced8e3cb9ad987f57d5ee9c8dbcbca96a4ef45969d1"
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT_AUDIT.md",
+      "exists": true,
+      "bytes": 2277,
+      "sha256": "0baada148d03cf492348fb66552de3895244a4d8a5333f4fb4624fb2e64cc06e"
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_GEMINI_REVIEW_RUN_AUDIT.json",
+      "exists": true,
+      "bytes": 1762,
+      "sha256": "5dac0a87428e81a35864cbaa294b3070391a37fe356cbb0b51d3cc02561ec17f"
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_GEMINI_REVIEW_RUN_AUDIT.md",
+      "exists": true,
+      "bytes": 655,
+      "sha256": "07a1be0a7973822df4fc724d3ca9f7454cb60604aaa6178b2b90d2aac1389413"
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_GEMINI_REVIEW_RUNNER_AUDIT.json",
+      "exists": true,
+      "bytes": 2310,
+      "sha256": "92c4fb41e1da82e801990a89812ebdd5192174a1fe69a66a95dccca4d7111d62"
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_GEMINI_REVIEW_RUNNER_AUDIT.md",
+      "exists": true,
+      "bytes": 1561,
+      "sha256": "cc4aff74bf0f3ac00112bb2828e28371794c4afce056efa2012ef8c89f4b9da4"
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.json",
+      "exists": true,
+      "bytes": 1906,
+      "sha256": "f2af8d8875f406dc21e1b7e66000a7bec59b0b486dd37fcb74dfef970a6ef0a3"
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_CLOSEOUT_RUNBOOK.md",
+      "exists": true,
+      "bytes": 7233,
+      "sha256": "869745bfd5519742aae3377018b379c3fd4c8a221d8bcbabb9254738b88a2bd8"
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_CLOSEOUT_RUNBOOK_AUDIT.json",
+      "exists": true,
+      "bytes": 5760,
+      "sha256": "a01e8d171c0cd44a977bd803b6d172ead580191ac65423fa7bb6940c5a17fbb6"
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_CLOSEOUT_CHAIN.json",
+      "exists": true,
+      "bytes": 14220,
+      "sha256": "8fa7e563eacb49b5b3f21a0c8220faa9fc39f4c1a9919ea63e17369736685ad6"
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_CLOSEOUT_CHAIN.md",
+      "exists": true,
+      "bytes": 3683,
+      "sha256": "8e3bdb416bd74bd68679e2756a29e2d3abf14429f49d26485a22d6ffe62311d1"
+    },
+    {
+      "file": "scripts/write-part1-storyline-review-input.mjs",
+      "exists": true,
+      "bytes": 6601,
+      "sha256": "5f8564fe575c22b06eb7c888143fa5ae53f3525ab48b07d571c1a26ea9d89ac0"
+    },
+    {
+      "file": "scripts/audit-part1-storyline-review-input.mjs",
+      "exists": true,
+      "bytes": 5974,
+      "sha256": "a711ace3e549131a035997135af09f6ea3f5e3a9f6056699ff8c258371a74cfc"
+    },
+    {
+      "file": "scripts/polish-part1-storyline-immersion.mjs",
+      "exists": true,
+      "bytes": 4443,
+      "sha256": "7a1e718b925d8062a5621f26b737f6aa093c4bff62ea9ee97354d59c17cf1fdd"
+    },
+    {
+      "file": "scripts/polish-part1-storyline-dedupe.mjs",
+      "exists": true,
+      "bytes": 9322,
+      "sha256": "3c6d33252cc3863520956adb081856aacbfd6bcae7f9dda4e3748274754bc0bb"
+    },
+    {
+      "file": "scripts/audit-part1-gemini-usage-evidence.mjs",
+      "exists": true,
+      "bytes": 16168,
+      "sha256": "38bf56b713f4e860b37ab0454c5123311e8417f8d67bd31b41592be325a059b1"
+    },
+    {
+      "file": "scripts/audit-part1-gemini-director-evidence.mjs",
+      "exists": true,
+      "bytes": 13890,
+      "sha256": "0fc3735475dd48b0779ee1e8667f4aa1e3bdbbe54e0f5148efbd86bda9d4f10b"
+    },
+    {
+      "file": "scripts/audit-part1-evaluation-currentness.mjs",
+      "exists": true,
+      "bytes": 11750,
+      "sha256": "db589445cf35dfc647b5405758e5ebac443928caeb79f21abd3458c8cf808976"
+    },
+    {
+      "file": "scripts/write-part1-director-98-internal-status.mjs",
+      "exists": true,
+      "bytes": 16159,
+      "sha256": "ff5f242bf2bd222eaa7e33794d7aceead73fb6c68c806186d86838664b74b91b"
+    },
+    {
+      "file": "scripts/audit-part1-extraction-quality.mjs",
+      "exists": true,
+      "bytes": 7882,
+      "sha256": "f2963dcabed5108b728af774a4fb495c1524ebe201a689822e65b970df888cf8"
+    },
+    {
+      "file": "scripts/audit-part1-condition-safety.mjs",
+      "exists": true,
+      "bytes": 12877,
+      "sha256": "efbffc6727960c9dd57e9a8aee70a8565185d71f5d36a3a8dc46215d2becd2d8"
+    },
+    {
+      "file": "scripts/audit-part1-ch01-first10.mjs",
+      "exists": true,
+      "bytes": 11890,
+      "sha256": "01bb4e0f93c1af9ff7bf4a090418ed8ec04028fe134eb186551bb970f4eafdcb"
+    },
+    {
+      "file": "scripts/audit-part1-agency-outcomes.mjs",
+      "exists": true,
+      "bytes": 13208,
+      "sha256": "ce06ad081648b7b938460dd81e1c46ac02ab188386069494c986648edecf8928"
+    },
+    {
+      "file": "scripts/audit-part1-boss-lock-teaching.mjs",
+      "exists": true,
+      "bytes": 16785,
+      "sha256": "af23664c88f560097f3bcf20dcccbbaa1075b82060a7cfba7eb92fcd6e0270cc"
+    },
+    {
+      "file": "scripts/audit-part1-korean-surface.mjs",
+      "exists": true,
+      "bytes": 6048,
+      "sha256": "f44a31ba7f15f4e039543458948b7e94801ae10b9fcb92eae2c2b766fa152201"
+    },
+    {
+      "file": "scripts/audit-part1-korean-ops-text.mjs",
+      "exists": true,
+      "bytes": 25926,
+      "sha256": "230a606004e6ce11db342d50acdaf4bb5c5f3b3026e8c44fad5eb868a9d5db6c"
+    },
+    {
+      "file": "scripts/audit-part1-release-review-surface.mjs",
+      "exists": true,
+      "bytes": 5039,
+      "sha256": "63f6c5b92e15bf1874f839f39b1476718968c0bffd82665fe24b30051d28bc95"
+    },
+    {
+      "file": "scripts/generate-part1-release-review.mjs",
+      "exists": true,
+      "bytes": 14978,
+      "sha256": "ee5a4d64e40d5c0943f72ee735f1d655e8d28bd633e6ad23777dec13fe08b7bc"
+    },
+    {
+      "file": "scripts/apply-part1-release-review.mjs",
+      "exists": true,
+      "bytes": 20040,
+      "sha256": "cc1f6d02b07299356847d3a6fdad93b6ca98dfa956a2fad0306cb630e35742be"
+    },
+    {
+      "file": "scripts/audit-part1-98-completion-evidence.mjs",
+      "exists": true,
+      "bytes": 26818,
+      "sha256": "d1bb0ea70394b0bed3bad01ffbed3d81ab34e67941ab6408cdb9596c84dfc8d0"
+    },
+    {
+      "file": "scripts/qa-part1-cdp-mobile-audio.mjs",
+      "exists": true,
+      "bytes": 25130,
+      "sha256": "efa2c836ba5bea68e1c02538b13666460765f846952bf8c59c8bf078cb2dcc13"
+    },
+    {
+      "file": "scripts/audit-part1-sdd-approval-ledger.mjs",
+      "exists": true,
+      "bytes": 27147,
+      "sha256": "ec6aff5e8b1372a39539541ca388133b744a1b059efb9fa3f148201252dc3b8f"
+    },
+    {
+      "file": "scripts/audit-part1-bgm-system.mjs",
+      "exists": true,
+      "bytes": 11374,
+      "sha256": "f05de1b79df3b1e32b5c8a3a745654943e9cbf11c08584643a7bb7641f3100d2"
+    },
+    {
+      "file": "scripts/audit-part1-950-scorecard.mjs",
+      "exists": true,
+      "bytes": 39030,
+      "sha256": "97dffa819e720654a9811bbd962a0fdfec727dc8125e6bc64488ff7bb0108c33"
+    },
+    {
+      "file": "scripts/write-part1-950-closeout-board.mjs",
+      "exists": true,
+      "bytes": 15895,
+      "sha256": "8626009c79d6b9d115bb1c0d43bb385383d989849ba485d27b6d2077b69ea39d"
+    },
+    {
+      "file": "scripts/audit-part1-950-closeout-board.mjs",
+      "exists": true,
+      "bytes": 7696,
+      "sha256": "4f91421e9ff8ed0d9ea75c59c3ebc05eda594ccf52436865a02753fa4cec0cef"
+    },
+    {
+      "file": "scripts/write-part1-950-manual-session-packet.mjs",
+      "exists": true,
+      "bytes": 45944,
+      "sha256": "bd72c8b2bd38f816d5e1ffb2cecc454cad3813abed2c52d081fa9d72098f4b47"
+    },
+    {
+      "file": "scripts/audit-part1-950-manual-session-packet.mjs",
+      "exists": true,
+      "bytes": 21574,
+      "sha256": "f377fc061d8b7c540899e67b02bd77288dc9b8cd77e4cb03136462cfe43dc26e"
+    },
+    {
+      "file": "scripts/audit-part1-950-manual-execution-preflight.mjs",
+      "exists": true,
+      "bytes": 43801,
+      "sha256": "0b2532c54322da7046484ccab6dd9b7acbc2e3c6cacfeb5d1700431e8c2c1421"
+    },
+    {
+      "file": "scripts/verify-part1-completion-path.mjs",
+      "exists": true,
+      "bytes": 106753,
+      "sha256": "54434ee3dbd7c0e0e29b38bc71563fbfc5c1e8633ea78dbd4801931d261a65af"
+    },
+    {
+      "file": "scripts/write-part1-release-candidate-manifest.mjs",
+      "exists": true,
+      "bytes": 26482,
+      "sha256": "002c94cf60d194d74b5b2ae2aab3bc548e58914a87a0967c26735e01f0a3612f"
+    },
+    {
+      "file": "scripts/verify-part1-release-candidate-freshness.mjs",
+      "exists": true,
+      "bytes": 45483,
+      "sha256": "1c12468b533f63e4cbca233db3cb6b25e548e6428720e05e7dabd2f4b32993ac"
+    },
+    {
+      "file": "scripts/verify-part1-public-gates-v2.mjs",
+      "exists": true,
+      "bytes": 28247,
+      "sha256": "9600774595592047b900de895ba4d3bd4702b1c376703d4d559259195f4c3ce1"
+    },
+    {
+      "file": "scripts/verify-part1-goal-completion-v2.mjs",
+      "exists": true,
+      "bytes": 30827,
+      "sha256": "c82db6e149d2bfb1ae589ebb7fa3819ae33b1c60dcb8b7924a838f359b6ea362"
+    },
+    {
+      "file": "scripts/verify-part1-post-manual-98-status.mjs",
+      "exists": true,
+      "bytes": 25749,
+      "sha256": "f896a2306f0f9e2f3897ac3b4a45bace8972662aad3f6505e98d6a664141b88b"
+    },
+    {
+      "file": "scripts/write-part1-manual-public-test-docs.mjs",
+      "exists": true,
+      "bytes": 13273,
+      "sha256": "0ec1d8c52b688d7665a52b93d00378658f92fec642d405cbea3fcf2a2d7f57bc"
+    },
+    {
+      "file": "scripts/import-part1-manual-evidence.mjs",
+      "exists": true,
+      "bytes": 66839,
+      "sha256": "f5cb8aa6191df74f52d7b02c8371175b424591acff7bfbeedae32dc5dc12e202"
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-doctor.mjs",
+      "exists": true,
+      "bytes": 38218,
+      "sha256": "5db92e593b153a80252b67ae3074337595451cf58b54801d5500016b8061b9d8"
+    },
+    {
+      "file": "scripts/write-part1-manual-evidence-intake-status.mjs",
+      "exists": true,
+      "bytes": 12521,
+      "sha256": "f312204b2a33ce2bb0cb3a8f3674de801f74f3f4799fcda4ec748c13362824ee"
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-intake-status.mjs",
+      "exists": true,
+      "bytes": 11718,
+      "sha256": "beb20e7a0ecbb81111ba10656e3f69b74d12b7084d4193881e46263225aea473"
+    },
+    {
+      "file": "scripts/write-part1-manual-evidence-intake-board.mjs",
+      "exists": true,
+      "bytes": 24318,
+      "sha256": "92a81cf73fee5d94b193b1155b300b9aef35d7ca9b0f965e9ef9d2c451deaa31"
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-intake-board.mjs",
+      "exists": true,
+      "bytes": 17565,
+      "sha256": "3a42bb027446c6ebc2b94e92d509543aea50bb78485db71003de25838ef46efc"
+    },
+    {
+      "file": "scripts/audit-part1-toss-inapp-feasibility.mjs",
+      "exists": true,
+      "bytes": 16771,
+      "sha256": "3f89f491072167c39f0d3875491d2a21112e1dd5ad2be31fde95354651e79986"
+    },
+    {
+      "file": "scripts/sync-part1-manual-status-v2.mjs",
+      "exists": true,
+      "bytes": 5633,
+      "sha256": "e5ffeed232ae9d9332428c5e2bd47c4d919c9b262d8945645bda904c29c4f5a2"
+    },
+    {
+      "file": "scripts/audit-part1-goal-scope-coverage.mjs",
+      "exists": true,
+      "bytes": 33153,
+      "sha256": "42534e544d29e58121296e87cb6e2d5e70ecd985291990f168c047f6f6940361"
+    },
+    {
+      "file": "scripts/audit-part1-goal-blockers.mjs",
+      "exists": true,
+      "bytes": 14231,
+      "sha256": "97bbc5a8728b1401f316a43f29ba68ff90715120f5e32d52f10ede457ecfb63b"
+    },
+    {
+      "file": "scripts/audit-part1-objective-requirements.mjs",
+      "exists": true,
+      "bytes": 20870,
+      "sha256": "0cbf663c662f452c19bac2336b3399a281914effbaad79162e00a81c4ab8d019"
+    },
+    {
+      "file": "scripts/audit-part1-objective-korean-readback.mjs",
+      "exists": true,
+      "bytes": 10104,
+      "sha256": "e5232cd7cbf760f146561d6f17fc4cd8894d4d46546e959d3110a9459ebadcb0"
+    },
+    {
+      "file": "scripts/audit-part1-evidence-order.mjs",
+      "exists": true,
+      "bytes": 14371,
+      "sha256": "ddd88425973647aecad4f0bef8a05406e7e232b90c7338eb7319f93c16febdf5"
+    },
+    {
+      "file": "scripts/refresh-part1-final-evidence-closure.mjs",
+      "exists": true,
+      "bytes": 59885,
+      "sha256": "0393c769c511a5d0b322b66628e58680482e641bb24be71861a6e726911fa099"
+    },
+    {
+      "file": "scripts/write-part1-manual-evidence-packet.mjs",
+      "exists": true,
+      "bytes": 19156,
+      "sha256": "d413920b97b66799284ee6cfe36061b9f3cc115d82fb4d70ca68a551bc95333b"
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-packet.mjs",
+      "exists": true,
+      "bytes": 12592,
+      "sha256": "6157d3087ad26c03837cdac25fe955edc869b7aa895e2fa274e5c81e2026e8fa"
+    },
+    {
+      "file": "scripts/write-part1-manual-evidence-workbench.mjs",
+      "exists": true,
+      "bytes": 39779,
+      "sha256": "f1fa7e82c56b3b0e39605bdf2c80310e6112de8c4759b6425da07d21d6c4d12b"
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-workbench.mjs",
+      "exists": true,
+      "bytes": 17049,
+      "sha256": "862176361f3527da5f4f36fe1160caee71377b37b435f746d8d6f2498d34fed7"
+    },
+    {
+      "file": "scripts/write-part1-manual-session-runbook.mjs",
+      "exists": true,
+      "bytes": 16916,
+      "sha256": "0cdd55ecb856e1f4f3d23f7be66ce85c5347defaa894811c7d38abbab4be4314"
+    },
+    {
+      "file": "scripts/audit-part1-manual-session-runbook.mjs",
+      "exists": true,
+      "bytes": 13242,
+      "sha256": "fdbb8df0195b4190eb9230c6b1dee3c5813e7bbb451c4cfd4016b2d1452a7859"
+    },
+    {
+      "file": "scripts/write-part1-manual-go-kit.mjs",
+      "exists": true,
+      "bytes": 68322,
+      "sha256": "dd52eb8eb13f9af669f41c1a8577ab9434d1d0ede91213020c6645841ad7257a"
+    },
+    {
+      "file": "scripts/audit-part1-manual-go-kit.mjs",
+      "exists": true,
+      "bytes": 38830,
+      "sha256": "656a58f8f7b02665b3f74c4a6b6dd1fbb71b28bd42836d3d4d4a36d3b69c44b2"
+    },
+    {
+      "file": "scripts/audit-part1-manual-proof-readiness.mjs",
+      "exists": true,
+      "bytes": 34201,
+      "sha256": "013420f6688603be7ce4a2d48b2d287514337a6edea62b556cf195dfa72ba38f"
+    },
+    {
+      "file": "scripts/write-part1-manual-filled-template.mjs",
+      "exists": true,
+      "bytes": 8005,
+      "sha256": "f912412b050988dac1a67b3018796973f5b027cfcfa8f29cb5bca53344ec078d"
+    },
+    {
+      "file": "scripts/audit-part1-manual-filled-template.mjs",
+      "exists": true,
+      "bytes": 10582,
+      "sha256": "f9267dfbe75db9b93cdb504f7f1542196c0b887e10748e9aec68ab91530ec852"
+    },
+    {
+      "file": "scripts/write-part1-tts-comparison-packet.mjs",
+      "exists": true,
+      "bytes": 12557,
+      "sha256": "96c68eed040b1b3a6f7bd14c4afb42e93e75b5334da262c8343851c4a7154080"
+    },
+    {
+      "file": "scripts/audit-part1-tts-comparison-packet.mjs",
+      "exists": true,
+      "bytes": 7335,
+      "sha256": "8651e40db172354267aa4adf8fc80b0dfa177cd18fefb11c556c51153f9a9752"
+    },
+    {
+      "file": "scripts/write-part1-tts-comparison-export-template.mjs",
+      "exists": true,
+      "bytes": 5843,
+      "sha256": "4e724250bf11ea8eb519f3fe28956813e17ace87a04bc7b65282656f8987d4e6"
+    },
+    {
+      "file": "scripts/audit-part1-tts-comparison-export-template.mjs",
+      "exists": true,
+      "bytes": 15500,
+      "sha256": "0d0efe9dc7cb354dca616217eb98d17f5e58c94b9f12324a78a0c1a73940fb8a"
+    },
+    {
+      "file": "scripts/write-part1-tts-listening-console.mjs",
+      "exists": true,
+      "bytes": 29654,
+      "sha256": "536eb721c37f913815094e7a6e9de0054949a5522bf4cbb7a14148eb602020c5"
+    },
+    {
+      "file": "scripts/audit-part1-tts-listening-console.mjs",
+      "exists": true,
+      "bytes": 44474,
+      "sha256": "077b09856d21c97e7c46104a75b1bfb8e367d286fa747e0dcbaa10c707183a85"
+    },
+    {
+      "file": "scripts/audit-part1-tts-human-listening-export.mjs",
+      "exists": true,
+      "bytes": 16824,
+      "sha256": "caafd09b1a3d62c330590902702f79e223ecec2ca9c536daccabf9598f4af946"
+    },
+    {
+      "file": "scripts/apply-part1-tts-comparison-export.mjs",
+      "exists": true,
+      "bytes": 17605,
+      "sha256": "9c43cfe8bab631677bf0b615c775be4bd00f4dc670e69db1091ad53fbedf42d7"
+    },
+    {
+      "file": "scripts/apply-part1-mobile-toss-capture-export.mjs",
+      "exists": true,
+      "bytes": 21039,
+      "sha256": "9b225cb78aba2eb9dca0b8b425b7085b6778ce0cf1f8880f46e456c3b8a623be"
+    },
+    {
+      "file": "scripts/run-part1-mobile-toss-evidence-closeout.mjs",
+      "exists": true,
+      "bytes": 22286,
+      "sha256": "c2dc257c3f302304e6b04414a0a97a9952db292e59b43f2878d726067624b4cb"
+    },
+    {
+      "file": "scripts/audit-part1-mobile-toss-evidence-closeout-runner.mjs",
+      "exists": true,
+      "bytes": 9324,
+      "sha256": "84f0ddc234aa6e45cdb3d962176643d51e517ca44d9a0748a8a6ad8f966c7b1b"
+    },
+    {
+      "file": "scripts/write-part1-real-evidence-current-action.mjs",
+      "exists": true,
+      "bytes": 15125,
+      "sha256": "ac4cb92a414de571bdf4e7532b97ac38dcfe40480fc4b5835e36e9edae59196d"
+    },
+    {
+      "file": "scripts/audit-part1-real-evidence-current-action.mjs",
+      "exists": true,
+      "bytes": 9107,
+      "sha256": "3972cd3bb9768cac23118ae94aa0c30aabc076071b1ab485bde4711168abe6a2"
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-importer-contract.mjs",
+      "exists": true,
+      "bytes": 10601,
+      "sha256": "42f6dfbb0ded9f82819d05e4c995681c1abb91288596aef982111e8db760ed7b"
+    },
+    {
+      "file": "scripts/hash-part1-manual-evidence-assets.mjs",
+      "exists": true,
+      "bytes": 8573,
+      "sha256": "4bb15bc0a933b319ffc257764dbe66f2eec053ba6f17b7c567f5732734bdb424"
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-assets.mjs",
+      "exists": true,
+      "bytes": 7447,
+      "sha256": "af0ef29e9fba810e6a975d723ae2a4f96cb0440176e152c3ff4e8365dc0743a9"
+    },
+    {
+      "file": "scripts/write-part1-manual-evidence-asset-proof-templates.mjs",
+      "exists": true,
+      "bytes": 6196,
+      "sha256": "f9d163d4dc4bb93cea41944150468b9af99562c68afae2e1e9c9832ad128d038"
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-asset-proof-templates.mjs",
+      "exists": true,
+      "bytes": 9328,
+      "sha256": "e979f2e71587c463297a6074bbb1e11c353b5982e281d51223e2ace6a6c0cf8b"
+    },
+    {
+      "file": "scripts/bind-part1-manual-evidence-asset-proof.mjs",
+      "exists": true,
+      "bytes": 15024,
+      "sha256": "4b4b71b93f7ed4cd02fb49c701435b3f249e3b763af57a06f31116f6c5851543"
+    },
+    {
+      "file": "scripts/audit-part1-manual-evidence-asset-proof-binder.mjs",
+      "exists": true,
+      "bytes": 9175,
+      "sha256": "e3a2bc46493d3900e289745c275c18735a50d171826d0b55a714cddab48a5e7d"
+    },
+    {
+      "file": "scripts/write-part1-post-manual-review-packet.mjs",
+      "exists": true,
+      "bytes": 14517,
+      "sha256": "ff3e21cd8fe562c02b832b317287db8e5ea4752a2e548ce7ae00f953cae05a65"
+    },
+    {
+      "file": "scripts/audit-part1-post-manual-review-packet.mjs",
+      "exists": true,
+      "bytes": 15896,
+      "sha256": "31bc10ba6d19a10b71e57bf7f33011aed3f1944f068bb5b156ef10bc7d5af073"
+    },
+    {
+      "file": "scripts/write-part1-post-manual-gemini-prompt.mjs",
+      "exists": true,
+      "bytes": 6018,
+      "sha256": "6189c90414796258b62903cf13f0f7f45181533db0a43c36180049f534a3025d"
+    },
+    {
+      "file": "scripts/audit-part1-post-manual-gemini-prompt.mjs",
+      "exists": true,
+      "bytes": 8896,
+      "sha256": "5b2ffd3020e32cfa22c4cca18e7fa00f497bcf08a87fcc2c6433485cbd18fd8b"
+    },
+    {
+      "file": "scripts/run-part1-post-manual-gemini-review.mjs",
+      "exists": true,
+      "bytes": 8655,
+      "sha256": "0d6d7544896d57599b0e3f11ca565890f9c3bcedc3c6c10a8d1eee9560ad4f12"
+    },
+    {
+      "file": "scripts/audit-part1-post-manual-gemini-review-runner.mjs",
+      "exists": true,
+      "bytes": 6323,
+      "sha256": "b2e9a53186afd680d29b91fce4dbc28c9d8d641a4bae49c927b3e19f414c5d12"
+    },
+    {
+      "file": "scripts/audit-part1-post-manual-closeout-runbook.mjs",
+      "exists": true,
+      "bytes": 7607,
+      "sha256": "51ceb20790a842a9e3f7b5c6d09d5bf2308564aae87a430927ac587c8c4e2615"
+    },
+    {
+      "file": "scripts/run-part1-post-manual-closeout-chain.mjs",
+      "exists": true,
+      "bytes": 16481,
+      "sha256": "61324fd90bc1e8e548fb73e259f4b0b399469282af8cc8ffbd2ee0471dc6543d"
+    },
+    {
+      "file": "scripts/write-part1-post-manual-status-template.mjs",
+      "exists": true,
+      "bytes": 8477,
+      "sha256": "e049dd20d5ed833eb0a0a0121de5e134a2e5e0ffbbdd9bd2d36ed33d4d326385"
+    },
+    {
+      "file": "scripts/audit-part1-post-manual-status-template.mjs",
+      "exists": true,
+      "bytes": 13603,
+      "sha256": "f483755189b8e5cbf111feb476c2a146ac265a41e9217e0bc8e999429cdc4051"
+    },
+    {
+      "file": "apps/part1/src/utils/bgm.ts",
+      "exists": true,
+      "bytes": 6520,
+      "sha256": "10407554b9e64b1d2a1c24f49fc8dd7ec816ca2d1122f22f454642f51a280fc1"
+    },
+    {
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_01_BENEATH_THE_CONCRETE.mp3",
+      "exists": true,
+      "bytes": 1071796,
+      "sha256": "a5d2f0441d69004f758d3493b3cfbed25b891640df8b8278ec170896b0305cf7"
+    },
+    {
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_02_TERMINAL_ROOM.mp3",
+      "exists": true,
+      "bytes": 890298,
+      "sha256": "dad1a9ba08f4884c59896fcfc2912f557c41e4a4f621d726d873bfe0aea06acf"
+    },
+    {
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_03_UNDER_OBSERVATION.mp3",
+      "exists": true,
+      "bytes": 1421628,
+      "sha256": "2ca2398da6769a7531512a3b7e0d840b257d256ab79755900dec712c1b5e35ac"
+    },
+    {
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_04_HYDRAULIC_STALKING.mp3",
+      "exists": true,
+      "bytes": 1073364,
+      "sha256": "c5b7d7c4294a6049b6d0b5395b0dec6d6438a08426c5b779622c9d055c3e299f"
+    },
+    {
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_05_QUIET_AT_THIRTY_STORIES.mp3",
+      "exists": true,
+      "bytes": 1188407,
+      "sha256": "edb76ad72fbdba966cb87e1010ce23246383209d72ad8b0a175216479cf4fbd4"
+    },
+    {
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_06_BENEATH_THE_SURFACE.mp3",
+      "exists": true,
+      "bytes": 1054869,
+      "sha256": "ed27a83ac6227e624e2010c70d4898cbbe9b31bc4ab2aed4bc12569c09a5e607"
+    },
+    {
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_07_ONE_QUIET_ROOM.mp3",
+      "exists": true,
+      "bytes": 1391535,
+      "sha256": "522def18f25a672459ea8d563df6d172e3faa9afba39fb0438e66258ef983688"
+    },
+    {
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_08_THE_MIDNIGHT_BROADCAST.mp3",
+      "exists": true,
+      "bytes": 1059571,
+      "sha256": "4a4f40bac1d19f73514eea3e6ac7de7a49d48a3e49ec49b5ec503a82c2b138e7"
+    },
+    {
+      "file": "apps/part1/part1-release-review.html",
+      "exists": true,
+      "bytes": 41472,
+      "sha256": "46e2ebdb6a0f66941e3d5e64839ddd65fa972418ce950453b4dad7e2bb0004e1"
+    },
+    {
+      "file": "dist/part1/index.html",
+      "exists": true,
+      "bytes": 1847,
+      "sha256": "fee7170d5a6e473cfcc96dda85f076c743835585d7d6c22769dfa3daa87e3d2b"
+    }
+  ]
+}

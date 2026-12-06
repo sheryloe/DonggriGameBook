@@ -1,0 +1,50 @@
+#!/usr/bin/env node
+import crypto from "node:crypto";
+import fs from "node:fs";
+import { spawnSync } from "node:child_process";
+import path from "node:path";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const TARGET = "apps/part1/src/content/runtimeClosure.json";
+const BACKUP_ROOT = "E:\\DonggriPlatform_Asset\\backups\\DonggrolGameBook\\2026-08-19\\p1-runtime-closure-content-refresh-002";
+const CONFIRM = "--confirm-part1-runtime-closure-content-refresh-002";
+const EXPECTED_BEFORE_SHA = "6e7cd3056dc2a1a953378938031dcc0fb731699aed3c757629112e1c769b62da";
+const args = new Set(process.argv.slice(2));
+for (const arg of args) if (!["--apply", CONFIRM, "--self-test"].includes(arg)) throw new Error(`unknown_argument:${arg}`);
+const apply = args.has("--apply"), confirmed = args.has(CONFIRM), selfTest = args.has("--self-test");
+if (confirmed && !apply) throw new Error("confirmation_without_apply");
+if (selfTest && (apply || confirmed)) throw new Error("self_test_must_be_read_only");
+const abs = (relative) => path.join(ROOT, relative), read = (relative) => fs.readFileSync(abs(relative));
+const sha = (value) => crypto.createHash("sha256").update(value).digest("hex"), json = (value) => Buffer.from(`${JSON.stringify(value, null, 2)}\n`);
+const fullPack = read("public/runtime-content/game-content-pack.json"), index = read("public/runtime-content/part1/content-index.json");
+const parsedIndex = JSON.parse(index.toString("utf8"));
+if (parsedIndex.source_full_pack.bytes !== fullPack.length || parsedIndex.source_full_pack.sha256 !== sha(fullPack)) throw new Error("content_index_full_pack_drift");
+const before = read(TARGET);
+if (sha(before) !== EXPECTED_BEFORE_SHA) throw new Error(`runtime_closure_preimage_drift:${sha(before)}`);
+const closure = JSON.parse(before.toString("utf8")), mediaBefore = JSON.stringify(closure.media);
+closure.source_full_pack_sha256 = sha(fullPack);
+closure.content_index.bytes = index.length;
+closure.content_index.sha256 = sha(index);
+closure.content_version = `p1-${sha(fullPack).slice(0, 16)}-${closure.media.closure_sha256.slice(0, 16)}`;
+if (JSON.stringify(closure.media) !== mediaBefore) throw new Error("media_authority_changed");
+const after = json(closure), changed = !before.equals(after);
+if (!changed) throw new Error("expected_closure_refresh_missing");
+const report = { schema: "donggrol.p1_runtime_closure_content_refresh_002_ops.v1", approval: "APR-P1-RUNTIME-CLOSURE-CONTENT-REFRESH-002", mode: selfTest ? "self-test" : apply ? "apply" : "plan", status: selfTest ? "self-test-passed" : apply ? "committed-preverification" : "planned", target: { relative: TARGET, before_bytes: before.length, before_sha256: sha(before), after_bytes: after.length, after_sha256: sha(after) }, source_full_pack: { bytes: fullPack.length, sha256: sha(fullPack) }, content_index: { bytes: index.length, sha256: sha(index) }, media_unchanged: true, required_apply_flags: ["--apply", CONFIRM], writes_performed: false, recovery: null };
+if (apply) {
+  if (!confirmed) throw new Error(`missing_confirmation:${CONFIRM}`);
+  const id = `${new Date().toISOString().replace(/[-:.]/gu, "")}-${crypto.randomUUID().slice(0, 8)}`, dir = path.join(BACKUP_ROOT, id), backup = path.join(dir, "files", TARGET);
+  if (fs.existsSync(dir)) throw new Error(`backup_exists:${dir}`);
+  fs.mkdirSync(path.dirname(backup), { recursive: true }); fs.copyFileSync(abs(TARGET), backup);
+  if (!fs.readFileSync(backup).equals(before)) throw new Error("backup_readback_mismatch");
+  const manifest = json({ schema: "donggrol.p1_runtime_closure_content_refresh_002_backup.v1", attempt_id: id, created_at_utc: new Date().toISOString(), target: { relative: TARGET, absolute: abs(TARGET), backup, bytes: before.length, sha256: sha(before) } });
+  fs.writeFileSync(path.join(dir, "prechange-manifest.json"), manifest);
+  if (!fs.readFileSync(path.join(dir, "prechange-manifest.json")).equals(manifest)) throw new Error("manifest_readback_mismatch");
+  fs.writeFileSync(abs(TARGET), after); if (!read(TARGET).equals(after)) throw new Error("target_readback_mismatch");
+  const endingGate = spawnSync("cmd.exe", ["/d", "/c", "npm", "run", "qa:part1:ending-closing-scenes"], { cwd: ROOT, encoding: "utf8", maxBuffer: 30_000_000 });
+  const atomicGate = spawnSync("cmd.exe", ["/d", "/c", "npm", "run", "qa:part1:runtime-atomic-closure"], { cwd: ROOT, encoding: "utf8", maxBuffer: 30_000_000 });
+  report.writes_performed = true; report.recovery = { backup_dir: dir, manifest_sha256: sha(manifest) }; report.focused_gates = { ending_closing_scenes: endingGate.status, runtime_atomic_closure: atomicGate.status };
+  report.status = endingGate.status === 0 && atomicGate.status === 0 ? "terminal-verified" : "failed-closed-committed";
+  fs.writeFileSync(path.join(dir, "result.json"), json(report));
+  if (endingGate.status !== 0 || atomicGate.status !== 0) throw new Error(`focused_gate_failed:${endingGate.stderr || endingGate.stdout || atomicGate.stderr || atomicGate.stdout}`);
+}
+console.log(JSON.stringify(report, null, 2));

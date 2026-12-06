@@ -1,0 +1,109 @@
+{
+  "schema": "donggrol.part1.mobile_toss_capture_console_audit.v1",
+  "generated_at": "2026-09-02T03:43:00.410Z",
+  "pass": true,
+  "status": "console_ready_for_operator_capture",
+  "console_path": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.json",
+  "html_path": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.html",
+  "challenge_phrase": "DGB-P1-B984E97145B90D1B",
+  "primary_capture_url": "http://192.168.219.105:5173/?manualCapture=1",
+  "target_export_path": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_EXPORT.json",
+  "public_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "ready_for_manual_import": false,
+  "physical_toss_proven": false,
+  "scorecard_950_17_status": "pending_manual",
+  "scorecard_950_17_floor_proven": false,
+  "scorecard_950_20_status": "pending_manual",
+  "scorecard_950_20_floor_proven": false,
+  "metrics": {
+    "capture_urls": 3,
+    "capture_urls_with_manual_capture": 3,
+    "blank_text_defaults": 14,
+    "non_blank_text_defaults": 0,
+    "numeric_defaults_present": 0,
+    "boolean_defaults_true": 0,
+    "html_field_count": 23,
+    "html_has_challenge": true,
+    "html_has_build": true,
+    "html_has_copy": true,
+    "html_has_download": true,
+    "html_note_quality_guard": true,
+    "html_accountability_guard": true,
+    "operator_rules_require_substantive_notes": true,
+    "operator_rules_require_accountable_operator": true,
+    "accountability_guard_enabled": true,
+    "closeout_routing": true,
+    "direct_import_routing": false,
+    "html_network_write_surface": false,
+    "html_autofill_surface": false,
+    "asset_count": 0,
+    "screenshot_count": 0,
+    "video_count": 0
+  },
+  "errors": [],
+  "warnings": [],
+  "checks": [
+    {
+      "id": "MOBILE-CONSOLE-001",
+      "title": "Console must stay non-proof, non-GO, and non-autofill by default.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "template=true, proof=false, ready=false, physical=false, go=false, autofill=false"
+    },
+    {
+      "id": "MOBILE-CONSOLE-002",
+      "title": "Capture URLs must include manualCapture=1 and current challenge phrase.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "urls=3/3, primary=http://192.168.219.105:5173/?manualCapture=1, challenge=DGB-P1-B984E97145B90D1B"
+    },
+    {
+      "id": "MOBILE-CONSOLE-003",
+      "title": "Operator fields must start blank/pending/false.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "nonBlank=0, numeric=0, booleanTrue=0"
+    },
+    {
+      "id": "MOBILE-CONSOLE-004",
+      "title": "HTML must expose a draft export workflow without network/storage writes.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "challenge=true, build=true, copy=true, download=true, network=false, autofill=false"
+    },
+    {
+      "id": "MOBILE-CONSOLE-005",
+      "title": "Scorecard must keep 950-17 and 950-20 pending until real mobile evidence is imported.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "950-17=pending_manual/false, 950-20=pending_manual/false"
+    },
+    {
+      "id": "MOBILE-CONSOLE-006",
+      "title": "Operator guidance routes through the Mobile/Toss evidence closeout runner, not the direct importer.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "closeout=true, directImport=false"
+    },
+    {
+      "id": "MOBILE-CONSOLE-007",
+      "title": "Mobile/Toss export download remains locked behind substantive distinct notes.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "contract=true, duplicateRequired=0, similarRequired=0, rules=true, html=true"
+    },
+    {
+      "id": "MOBILE-CONSOLE-008",
+      "title": "Mobile/Toss export download remains locked behind an accountable non-placeholder operator.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "contract=true, guard=true, rules=true, html=true"
+    }
+  ],
+  "failed": [],
+  "artifacts": {
+    "json": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE_AUDIT.json",
+    "markdown": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE_AUDIT.md"
+  }
+}

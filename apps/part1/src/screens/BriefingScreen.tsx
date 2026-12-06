@@ -3,8 +3,13 @@ import { useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
 import { chapterLabel } from "../utils/koreanLabels";
-import { playSignalBurst, startEmergencyHum, startStoryBgm, unlockAudio } from "../utils/audio";
+import { PART1_DEADLINES } from "../utils/survival";
+import { playSignalBurst, startEmergencyHum, unlockAudio } from "../utils/audio";
+import { startPart1Bgm } from "../utils/bgm";
 import { runFrameCue, SIGNAL_CUT_MS } from "../utils/frameFx";
+import { CarryOverPanel } from "../components/CarryOverPanel";
+import { closestEndingBriefingLine, endingIfEndedNowLine, settledFinalChapterFlags } from "../components/EndingCompass";
+import { P1_RELATION_AXES } from "../utils/relationshipLedger";
 
 const CH_POSTER: Record<string, string> = {
   CH01: "/generated/images/poster_ch01_yeouido_ash.webp",
@@ -12,6 +17,13 @@ const CH_POSTER: Record<string, string> = {
   CH03: "/generated/images/poster_ch03_jamsil_vertical.webp",
   CH04: "/generated/images/poster_ch04_munjeong_logistics.webp",
   CH05: "/generated/images/poster_ch05_pangyo_server.webp",
+};
+
+// Gamer review 90: the CH01-03 posters are now 16:9 (widened around the original square so the same file can be a
+// full-screen scene backdrop). The 4:5 card still shows the original square; CH01's square sits at the left of the
+// wide file (its props touch that edge), so the card looks there instead of at the centre.
+const CH_POSTER_FOCUS: Record<string, string> = {
+  CH01: "20% 50%",
 };
 
 const CH_TEASER: Record<string, string> = {
@@ -22,14 +34,35 @@ const CH_TEASER: Record<string, string> = {
   CH05: "/generated/images/teaser_ch05_entry.webp",
 };
 
-const CH_BGM: Record<string, string> = {
-  CH01: "/generated/audio/bgm/P1/CH01/P1_CH01_ABANDONED_BROADCAST_BGM.mp3",
-};
+// Gamer review 67 (2026-10-11): on a phone the briefing ran 1,650–2,023px; the deadline and loss-condition lines fold
+// behind one summary below 721px and stay open on wider screens.
+const BRIEFING_FOLD_QUERY = "(max-width: 720px)";
+
+function useBriefingConditionsFolded(): boolean {
+  const [folded, setFolded] = React.useState(() => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(BRIEFING_FOLD_QUERY).matches);
+  React.useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const media = window.matchMedia(BRIEFING_FOLD_QUERY);
+    const refresh = () => setFolded(media.matches);
+    refresh();
+    media.addEventListener?.("change", refresh);
+    return () => media.removeEventListener?.("change", refresh);
+  }, []);
+  return folded;
+}
 
 export const BriefingScreen: React.FC = () => {
-  const { currentChapterId } = useGameStore();
+  const { currentChapterId, stats, flags, inventory, completedEvents } = useGameStore();
   const [isEntering, setIsEntering] = React.useState(false);
+  const foldedByWidth = useBriefingConditionsFolded();
+  // A user's own toggle overrides the width default until the width class changes again.
+  const [conditionsToggled, setConditionsToggled] = React.useState<boolean | null>(null);
+  React.useEffect(() => { setConditionsToggled(null); }, [foldedByWidth]);
+  const conditionsOpen = conditionsToggled ?? !foldedByWidth;
   const chapter = contentLoader.getChapter(currentChapterId ?? "");
+  const briefingChapterId = chapter?.chapter_id ?? null;
+  // The briefing has its own track; it used to start only on 「작전 지역 진입」 and was replaced 180 ms later, unheard.
+  React.useEffect(() => { if (briefingChapterId) void startPart1Bgm({ chapterId: briefingChapterId, screen: "briefing" }); }, [briefingChapterId]);
 
   if (!chapter) {
     return (
@@ -40,6 +73,23 @@ export const BriefingScreen: React.FC = () => {
   }
 
   const requiredObjectives = chapter.objectives.filter((objective) => objective.required);
+  // Rows 67/12: 「승인 상태: 진입 허가 · 보안 등급: 현장 지휘」 was the same filler on all five briefings. Name the person
+  // this chapter turns on (its anchor portrait) and tease the chapter's first fork (the cinematic's hook beat).
+  const cinematic = chapter.chapter_cinematic as { anchor_portrait_key?: string; beats?: Array<{ beat?: string; title?: string }> } | undefined;
+  const anchorKey = String(cinematic?.anchor_portrait_key ?? "").replace(/^portrait_/u, "");
+  const anchor = P1_RELATION_AXES.find((axis) => axis.key === `trust.npc_${anchorKey}`) ?? null;
+  const hookTitle = cinematic?.beats?.find((beat) => beat.beat === "hook")?.title ?? null;
+  // WI-176: say up front which clocks start when this chapter begins.
+  const currentInjury = Math.round(Number(stats.injury ?? 0));
+  const maxInjury = Math.round(Number(stats.maxInjury ?? 100));
+  const currentInfection = Math.round(Number(stats.infection ?? stats.contamination ?? 0));
+  const maxInfection = Math.round(Number(stats.maxInfection ?? 100));
+  const chapterDeadlines = PART1_DEADLINES.filter((deadline) => deadline.chapterId === chapter.chapter_id);
+  // r208 (C1): the last chapter's briefing says which ending the record leans to now and one condition it still lacks.
+  const settledEndingFlags = chapter.chapter_id === "CH05" ? settledFinalChapterFlags(chapter.ending_matrix, chapter.events, completedEvents, flags) : undefined;
+  const closestEndingLine = chapter.chapter_id === "CH05" ? closestEndingBriefingLine(chapter.ending_matrix, stats, flags, inventory, settledEndingFlags) : null;
+  // r215 (decision 2-2): under it, the ending the result screen would pick if the run ended with the record as it is (the default ending is named as it is).
+  const endedNowLine = chapter.chapter_id === "CH05" ? endingIfEndedNowLine(chapter.ending_matrix, stats, flags, inventory) : null;
   const poster = contentLoader.resolveImageUrl(chapter.chapter_id, `poster_${chapter.chapter_id.toLowerCase()}`, CH_POSTER[chapter.chapter_id]);
   const teaser = contentLoader.resolveImageUrl(chapter.chapter_id, `teaser_${chapter.chapter_id.toLowerCase()}_entry`, CH_TEASER[chapter.chapter_id]);
 
@@ -47,7 +97,7 @@ export const BriefingScreen: React.FC = () => {
     if (isEntering) return;
     setIsEntering(true);
     void unlockAudio();
-    void startStoryBgm(CH_BGM[chapter.chapter_id] ?? "/audio/story1.mp3");
+    void startPart1Bgm({ chapterId: chapter.chapter_id, screen: "briefing" });
     void startEmergencyHum();
     playSignalBurst();
     runFrameCue("briefing-boot", chapter.chapter_id);
@@ -62,52 +112,85 @@ export const BriefingScreen: React.FC = () => {
     <main className="screen-container briefing-screen" style={{ backgroundImage: teaser ? `linear-gradient(90deg, rgba(5,7,8,0.98) 35%, rgba(5,7,8,0.7) 100%), url('${teaser}')` : undefined }}>
       <div className="scanline-overlay" />
 
-      <section className="briefing-layout" style={{ position: "relative", zIndex: 10 }}>
+      <section className="briefing-layout" style={{ position: "relative", zIndex: 10 }} role="region" aria-label={`${chapter.title} 브리핑`}>
         <div className="briefing-copy">
           <header>
             <p className="eyebrow" data-text={`작전 기록: ${chapter.chapter_id}`}>{chapterLabel(chapter.chapter_id)} // {chapter.title}</p>
             <h1 style={{ fontFamily: "var(--heading-font)", fontSize: "3.5rem", letterSpacing: "-0.02em" }}>{chapter.title}</h1>
-            <p className="chapter-role" style={{ fontSize: "1.1rem", borderLeft: "2px solid var(--accent-color)", paddingLeft: "16px", marginTop: "12px" }}>{chapter.role}</p>
+            <p className="chapter-role" style={{ fontSize: "1.1rem", borderLeft: "2px solid var(--accent-color)", paddingLeft: "16px", marginTop: "12px" }}>{chapter.quest_tracks?.find((quest) => quest.kind === "main")?.summary ?? ""}</p>
+            {hookTitle ? <p className="briefing-hook" data-briefing-hook="true">첫 갈림길 — 「{hookTitle}」</p> : null}
           </header>
+          {closestEndingLine ? <p className="briefing-closest-ending" data-briefing-closest-ending="true" style={{ margin: endedNowLine ? "0 0 4px" : "0 0 14px", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--gold-color)" }}>{closestEndingLine}</p> : null}
+          {closestEndingLine && endedNowLine ? <p className="briefing-ended-now" data-briefing-ended-now="true" style={{ margin: "0 0 14px", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)" }}>{endedNowLine}</p> : null}
 
           <div style={{ display: "flex", gap: "16px", alignItems: "center", flexWrap: "wrap" }}>
             <button className="primary-action tactical-frame" type="button" onClick={enterChapter} disabled={isEntering} style={{ padding: "18px 54px", fontSize: "1.2rem", fontWeight: "bold" }}>작전 지역 진입</button>
             <div style={{ fontFamily: "var(--mono-family)", fontSize: "0.75rem", opacity: 0.72, lineHeight: "1.5" }}>
-              승인 상태: 진입 허가
+              시점: 서지훈 / 기록국 회수대원
               <br />
-              보안 등급: 현장 지휘
+              교신 담당: 윤해인
+              {anchor && anchor.label !== "윤해인" ? (
+                <>
+                  <br />
+                  이 장의 사람: {anchor.label} · {anchor.affiliation}
+                </>
+              ) : null}
             </div>
           </div>
 
+          <CarryOverPanel chapterId={chapter.chapter_id} />
           <div className="objective-panel tactical-frame" style={{ border: "none", background: "rgba(156, 207, 214, 0.05)" }}>
             <p className="panel-label">주요 작전 목표</p>
-            <ul className="objective-list required" style={{ fontSize: "1.05rem" }}>
+            <ul className="objective-list required" style={{ fontSize: "1.05rem" }} aria-label="필수 목표">
               {requiredObjectives.map((objective) => (
                 <li key={objective.objective_id}>{objective.text}</li>
               ))}
             </ul>
+            <details className="briefing-conditions-fold" data-briefing-conditions-fold={conditionsOpen ? "open" : "closed"} open={conditionsOpen}>
+              <summary aria-expanded={conditionsOpen} onClick={(event) => { event.preventDefault(); setConditionsToggled(!conditionsOpen); }}>
+                <span>{conditionsOpen ? "기한·끊김 조건 접기" : "기한·끊김 조건 보기"}</span>
+                <span className="briefing-conditions-fold__meta">{chapterDeadlines.length > 0 ? `기한 ${chapterDeadlines.length}건 · ` : ""}부상 {currentInjury}% · 감염 {currentInfection}%</span>
+              </summary>
+            {chapterDeadlines.length > 0 ? (
+              <p className="briefing-deadline-note" data-briefing-deadlines={chapterDeadlines.length} style={{ marginTop: "12px", color: "var(--gold-color)", fontSize: "0.9rem", lineHeight: 1.6 }}>
+                {/* Panels review 11: the deadline's own label differed from the quest title the journal and the deadline screen use
+                    (「수몰시장 조류 기록」 vs 「수위 지표 측정」); name the quest so the two read as one thing. */}
+                기한: {chapterDeadlines.map((deadline) => {
+                  const questTitle = chapter.quest_tracks?.find((quest) => quest.quest_track_id === deadline.questId)?.title;
+                  return `${questTitle && !deadline.label.includes(questTitle) && !questTitle.includes(deadline.label) ? `${questTitle}(${deadline.label})` : deadline.label} — 진입 뒤 ${deadline.hoursAfterChapterEntry}시간 안`;
+                }).join(" · ")}. 휴식과 이동에도 시간이 흐른다.
+              </p>
+            ) : null}
+            {/* Gamer review 29/10: the two ways a record ends, with where the player stands right now. */}
+            <p className="briefing-loss-note" data-briefing-loss-conditions="true" style={{ marginTop: "10px", color: "var(--text-muted)", fontSize: "0.86rem", lineHeight: 1.6 }}>
+              기록이 끝나는 조건: 부상 누적 {maxInjury}%(현재 {currentInjury}%) 또는 감염 위험 {maxInfection}%(현재 {currentInfection}%)
+              {chapterDeadlines.length > 0 ? " · 기한을 넘기면 그 의뢰는 실패로 닫힙니다" : ""}.
+            </p>
+            </details>
           </div>
 
+          {/* Gamer review 67: 「권장 등급」 compared against a level the game never shows, and 「행동 가능치」 was the map's
+              「추가 탐색」 under another name (the map now says 「추가 탐색」 in both of its places too). The tiles now use the words the rest of the chapter uses. */}
           <dl className="chapter-meta" style={{ marginTop: "24px" }}>
-            <div className="tactical-frame" style={{ border: "none", background: "rgba(255,255,255,0.03)" }}>
-              <dt className="eyebrow">권장 등급</dt>
-              <dd style={{ fontFamily: "var(--heading-font)", fontWeight: 900 }}>{chapter.recommended_level}</dd>
-            </div>
             <div className="tactical-frame" style={{ border: "none", background: "rgba(255,255,255,0.03)" }}>
               <dt className="eyebrow">예상 시간</dt>
               <dd style={{ fontFamily: "var(--heading-font)", fontWeight: 900 }}>{chapter.estimated_first_run_minutes}분</dd>
             </div>
             <div className="tactical-frame" style={{ border: "none", background: "rgba(255,255,255,0.03)" }}>
-              <dt className="eyebrow">행동 가능치</dt>
-              <dd style={{ fontFamily: "var(--heading-font)", fontWeight: 900 }}>{chapter.field_action_budget}</dd>
+              <dt className="eyebrow">작전 구역</dt>
+              <dd style={{ fontFamily: "var(--heading-font)", fontWeight: 900 }}>{chapter.nodes.length}곳</dd>
+            </div>
+            <div className="tactical-frame" style={{ border: "none", background: "rgba(255,255,255,0.03)" }} title="수색을 마친 구역을 다시 탐색할 수 있는 횟수">
+              <dt className="eyebrow">추가 탐색</dt>
+              <dd style={{ fontFamily: "var(--heading-font)", fontWeight: 900 }}>{chapter.field_action_budget}회</dd>
             </div>
           </dl>
         </div>
 
         {poster ? (
           <figure className="chapter-poster tactical-frame" style={{ boxShadow: "0 0 40px rgba(0,0,0,0.5)" }}>
-            <img src={poster} alt={`${chapter.title} 포스터`} />
-            <figcaption className="eyebrow" style={{ position: "absolute", left: 16, bottom: 14, color: "var(--text-main)" }}>챕터 포스터</figcaption>
+            <img src={poster} alt={`${chapter.title} 포스터`} style={{ objectPosition: CH_POSTER_FOCUS[chapter.chapter_id] ?? "50% 50%" }} />
+            <figcaption className="eyebrow" style={{ position: "absolute", left: 16, bottom: 14, color: "var(--text-main)" }}>장 포스터</figcaption>
             <div style={{ position: "absolute", inset: 0, border: "1px solid rgba(156, 207, 214, 0.2)", pointerEvents: "none" }} />
           </figure>
         ) : null}

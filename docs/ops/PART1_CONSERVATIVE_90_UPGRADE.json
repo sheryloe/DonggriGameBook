@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-05-19T16:22:35.763Z",
+  "changedChoices": 262,
+  "convertedSameNextEvents": 59,
+  "addedOutcomeEvents": 131,
+  "keptSameNextEvents": 35,
+  "chapters": {
+    "CH01": {
+      "choices": 73,
+      "convertedSameNextEvents": 0,
+      "addedOutcomeEvents": 0
+    },
+    "CH02": {
+      "choices": 59,
+      "convertedSameNextEvents": 15,
+      "addedOutcomeEvents": 32
+    },
+    "CH03": {
+      "choices": 54,
+      "convertedSameNextEvents": 18,
+      "addedOutcomeEvents": 41
+    },
+    "CH04": {
+      "choices": 34,
+      "convertedSameNextEvents": 12,
+      "addedOutcomeEvents": 27
+    },
+    "CH05": {
+      "choices": 42,
+      "convertedSameNextEvents": 14,
+      "addedOutcomeEvents": 31
+    }
+  }
+}

@@ -1,0 +1,5665 @@
+{
+  "note": "WI-57 selection. Events where every sibling choice leads to the same next event, the siblings produce different flags/stats, and at least one of those outputs is read later. The consequence already diverges; only the presentation hides it.",
+  "rule": [
+    "siblings share next_event_id",
+    "siblings produce different outputs",
+    "at least one output is read later"
+  ],
+  "regenerate": "node scripts/story/measure-invisible-consequence.mjs --write",
+  "not_a_gate": "Adding scenes here is a content programme, not remediation. Nothing is created until the user approves the scale.",
+  "count": 147,
+  "events": [
+    {
+      "cid": "ch01",
+      "event_id": "EV_CH01_BOSS_BROADCAST",
+      "title": "편집괴",
+      "choices": [
+        {
+          "id": "ch01_boss_fight",
+          "label": "스피커를 끊고 편집괴를 밀어낸다",
+          "produces": [
+            "set_flag chapter_01_escape_ready",
+            "set_flag ch01_boss_route_direct"
+          ]
+        },
+        {
+          "id": "ch01_boss_broadcast_live",
+          "label": "방송을 켠 채로 편집괴를 계단으로 몬다",
+          "produces": [
+            "set_flag chapter_01_escape_ready",
+            "add_stat noise=3",
+            "add_stat injury=2",
+            "set_value route.truth",
+            "add_stat route.truth_score=1",
+            "add_reputation reputation.record_bureau",
+            "set_flag ch01_boss_route_live"
+          ]
+        }
+      ],
+      "readKeys": [
+        "chapter_01_escape_ready",
+        "ch01_boss_route_direct",
+        "noise",
+        "injury",
+        "route.truth",
+        "route.truth_score",
+        "reputation.record_bureau",
+        "ch01_boss_route_live"
+      ]
+    },
+    {
+      "cid": "ch01",
+      "event_id": "EV_CH01_SIGNAL_RELAY_DEFENSE",
+      "title": "중계기 방어",
+      "choices": [
+        {
+          "id": "ch01_signal_defense_hold",
+          "label": "안테나 뒤에 붙어 중계 주기를 끝까지 읽는다",
+          "produces": [
+            "add_trust trust.npc_yoon_haein",
+            "set_route route.control",
+            "add_stat noise=1"
+          ]
+        },
+        {
+          "id": "ch01_signal_relay_cut",
+          "label": "송신기를 끄고 흔적만 지운다",
+          "produces": [
+            "sub_stat noise",
+            "set_value route.truth",
+            "add_reputation reputation.jamsil_upper"
+          ]
+        }
+      ],
+      "readKeys": [
+        "trust.npc_yoon_haein",
+        "route.control",
+        "noise",
+        "route.truth",
+        "reputation.jamsil_upper"
+      ]
+    },
+    {
+      "cid": "ch01",
+      "event_id": "EV_CH01_ARCHIVE_AMBUSH",
+      "title": "기록 보관함 매복",
+      "choices": [
+        {
+          "id": "ch01_archive_fight",
+          "label": "침수 자료실에서 기록을 회수한다",
+          "produces": [
+            "add_stat injury=2",
+            "add_reputation reputation.record_bureau",
+            "set_flag ch01_archive_fight"
+          ]
+        },
+        {
+          "id": "ch01_archive_wade",
+          "label": "허리까지 잠긴 채 서류함만 끌어낸다",
+          "produces": [
+            "add_stat contamination=3",
+            "grant_loot_table loot:lt_ch01_archive",
+            "add_reputation reputation.under_market"
+          ]
+        }
+      ],
+      "readKeys": [
+        "injury",
+        "reputation.record_bureau",
+        "contamination",
+        "reputation.under_market"
+      ]
+    },
+    {
+      "cid": "ch01",
+      "event_id": "EV_CH01_STAIRWELL_AMBUSH",
+      "title": "계단실 매복",
+      "choices": [
+        {
+          "id": "ch01_corridor_break",
+          "label": "편집실 복도를 가로질러 생존자 방까지 밀고 들어간다",
+          "produces": [
+            "set_flag ch01_corridor_cleared",
+            "add_stat noise=3"
+          ]
+        },
+        {
+          "id": "ch01_stairwell_dark",
+          "label": "불을 끄고 계단참에서 하나씩 처리한다",
+          "produces": [
+            "set_flag ch01_corridor_cleared",
+            "add_stat injury=2",
+            "sub_stat noise",
+            "set_value route.control",
+            "add_reputation reputation.jamsil_upper"
+          ]
+        }
+      ],
+      "readKeys": [
+        "noise",
+        "injury",
+        "route.control",
+        "reputation.jamsil_upper"
+      ]
+    },
+    {
+      "cid": "ch02",
+      "event_id": "EV_CH02_ENTRY",
+      "title": "검은 수로 진입",
+      "choices": [
+        {
+          "id": "ch02_entry_go",
+          "label": "검은 수로로 내려간다",
+          "produces": [
+            "set_flag ch02_started",
+            "add_stat contamination=2"
+          ]
+        },
+        {
+          "id": "ch02_entry_writer_first",
+          "label": "데려온 기록자를 앞세워 사람부터 본다",
+          "produces": [
+            "add_stat route.compassion_score=1"
+          ]
+        },
+        {
+          "id": "ch02_entry_broadcast_carried",
+          "label": "켜 둔 방송을 증폭기로 이어 붙인다",
+          "produces": [
+            "add_stat route.truth_score=1",
+            "add_stat noise=2"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch02_started",
+        "contamination",
+        "route.compassion_score",
+        "route.truth_score",
+        "noise"
+      ]
+    },
+    {
+      "cid": "ch02",
+      "event_id": "EV_CH02_WATERLOGGED_AMBUSH",
+      "title": "수몰 골목 매복",
+      "choices": [
+        {
+          "id": "ch02_ambush_clear",
+          "label": "천막 지지대를 걷어 수몰 골목의 매복선을 무너뜨린다",
+          "produces": [
+            "add_stat injury=2",
+            "add_reputation reputation.under_market",
+            "set_flag ch02_ambush_clear"
+          ]
+        },
+        {
+          "id": "ch02_waterlogged_detour",
+          "label": "천막을 돌아 물길로 크게 우회한다",
+          "produces": [
+            "add_stat contamination=2",
+            "add_stat route.strain=1",
+            "set_value route.compassion",
+            "add_reputation reputation.jamsil_lower"
+          ]
+        }
+      ],
+      "readKeys": [
+        "injury",
+        "reputation.under_market",
+        "contamination",
+        "route.strain",
+        "route.compassion",
+        "reputation.jamsil_lower"
+      ]
+    },
+    {
+      "cid": "ch02",
+      "event_id": "EV_CH02_SUBMERGED_AMBUSH",
+      "title": "수중 매복",
+      "choices": [
+        {
+          "id": "ch02_ambush_fight",
+          "label": "잠긴 문을 조용히 연다",
+          "produces": [
+            "add_stat injury=3",
+            "set_route route.control",
+            "set_flag ch02_submerged_fight",
+            "add_reputation reputation.munjeong_logistics"
+          ]
+        },
+        {
+          "id": "ch02_submerged_force",
+          "label": "문을 부수고 소리로 밀어낸다",
+          "produces": [
+            "add_stat noise=4",
+            "set_value route.control",
+            "add_reputation reputation.jamsil_upper"
+          ]
+        }
+      ],
+      "readKeys": [
+        "injury",
+        "route.control",
+        "reputation.munjeong_logistics",
+        "noise",
+        "reputation.jamsil_upper"
+      ]
+    },
+    {
+      "cid": "ch02",
+      "event_id": "EV_CH02_GATE_ASSAULT",
+      "title": "수문 통제실 돌파",
+      "choices": [
+        {
+          "id": "ch02_gate_assault",
+          "label": "통제실 측문을 부수고 수문 제어반을 선점한다",
+          "produces": [
+            "add_stat noise=3",
+            "set_route route.control",
+            "add_reputation reputation.under_market"
+          ]
+        },
+        {
+          "id": "ch02_gate_negotiate",
+          "label": "통제실 인원과 수문 순번을 협상한다",
+          "produces": [
+            "add_stat route.strain=2",
+            "set_value route.control",
+            "add_reputation reputation.under_market",
+            "add_reputation reputation.jamsil_lower"
+          ]
+        }
+      ],
+      "readKeys": [
+        "noise",
+        "route.control",
+        "reputation.under_market",
+        "route.strain",
+        "reputation.jamsil_lower"
+      ]
+    },
+    {
+      "cid": "ch02",
+      "event_id": "EV_CH02_PIER_AMBUSH",
+      "title": "폐선착장 매복",
+      "choices": [
+        {
+          "id": "ch02_pier_break",
+          "label": "선착장 조명을 끄고 계류줄 뒤에서 매복을 끊는다",
+          "produces": [
+            "set_flag ch02_pier_cleared",
+            "add_stat noise=3"
+          ]
+        },
+        {
+          "id": "ch02_pier_lit",
+          "label": "조명을 살려 두고 선착장을 빠르게 훑는다",
+          "produces": [
+            "set_flag ch02_pier_cleared",
+            "add_stat injury=2",
+            "grant_loot_table loot:lt_ch02_market_water",
+            "add_reputation reputation.under_market"
+          ]
+        }
+      ],
+      "readKeys": [
+        "noise",
+        "injury",
+        "reputation.under_market"
+      ]
+    },
+    {
+      "cid": "ch02",
+      "event_id": "EV_CH02_DROWNED_AMBUSH",
+      "title": "침수 매복",
+      "choices": [
+        {
+          "id": "ch02_ambush_push",
+          "label": "부서진 부교를 방패 삼아 침수 매복을 밀어낸다",
+          "produces": [
+            "add_stat noise=2",
+            "add_stat injury=2",
+            "set_flag ch02_drowned_push"
+          ]
+        },
+        {
+          "id": "ch02_drowned_wait",
+          "label": "물러서서 조수가 빠지기를 기다린다",
+          "produces": [
+            "add_stat route.strain=2",
+            "sub_stat noise",
+            "set_value route.compassion",
+            "add_reputation reputation.jamsil_lower"
+          ]
+        }
+      ],
+      "readKeys": [
+        "noise",
+        "injury",
+        "route.strain",
+        "route.compassion",
+        "reputation.jamsil_lower"
+      ]
+    },
+    {
+      "cid": "ch03",
+      "event_id": "EV_CH03_ENTRY",
+      "title": "유리정원 진입",
+      "choices": [
+        {
+          "id": "ch03_start",
+          "label": "아래층 대피소와 먼저 마주한다",
+          "produces": [
+            "set_flag ch03_started",
+            "sub_stat reputation.jamsil_upper"
+          ]
+        },
+        {
+          "id": "ch03_entry_from_boat",
+          "label": "보트로 붙인 자리에서 위로 오른다",
+          "produces": [
+            "add_stat route.control_score=1"
+          ]
+        },
+        {
+          "id": "ch03_entry_from_land",
+          "label": "육로로 돌아온 발로 진입한다",
+          "produces": [
+            "add_stat route.strain=1"
+          ]
+        },
+        {
+          "id": "ch03_entry_with_map",
+          "label": "수로 지도로 배관층을 먼저 짚는다",
+          "produces": [
+            "add_stat route.control_score=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "reputation.jamsil_upper",
+        "route.control_score",
+        "route.strain"
+      ]
+    },
+    {
+      "cid": "ch03",
+      "event_id": "EV_CH03_BOSS_GARDEN",
+      "title": "유리정원",
+      "choices": [
+        {
+          "id": "ch03_boss_clear",
+          "label": "군락체를 밀어내고 중계 렌즈를 회수한다",
+          "produces": [
+            "set_flag chapter_03_escape_ready",
+            "set_flag ch03_boss_route_lens"
+          ]
+        },
+        {
+          "id": "ch03_boss_garden_people",
+          "label": "사람부터 끌어낸 뒤 중계 렌즈를 회수한다",
+          "produces": [
+            "set_flag chapter_03_escape_ready",
+            "add_stat injury=2",
+            "set_value route.compassion",
+            "add_stat route.compassion_score=1",
+            "add_reputation reputation.jamsil_lower",
+            "set_flag ch03_boss_route_people"
+          ]
+        }
+      ],
+      "readKeys": [
+        "chapter_03_escape_ready",
+        "ch03_boss_route_lens",
+        "injury",
+        "route.compassion",
+        "route.compassion_score",
+        "reputation.jamsil_lower",
+        "ch03_boss_route_people"
+      ]
+    },
+    {
+      "cid": "ch03",
+      "event_id": "EV_CH03_SHOWROOM_AMBUSH",
+      "title": "쇼룸 매복",
+      "choices": [
+        {
+          "id": "ch03_showroom_clear",
+          "label": "진열대를 엎어 쇼룸의 매복선을 둘로 가른다",
+          "produces": [
+            "add_stat injury=2",
+            "add_reputation reputation.jamsil_lower",
+            "set_flag ch03_showroom_clear_direct"
+          ]
+        },
+        {
+          "id": "ch03_showroom_glass",
+          "label": "쇼룸 유리를 깨고 단숨에 지난다",
+          "produces": [
+            "add_stat noise=4",
+            "set_value route.control",
+            "add_reputation reputation.jamsil_upper"
+          ]
+        }
+      ],
+      "readKeys": [
+        "injury",
+        "reputation.jamsil_lower",
+        "noise",
+        "route.control",
+        "reputation.jamsil_upper"
+      ]
+    },
+    {
+      "cid": "ch03",
+      "event_id": "EV_CH03_BASEMENT_SURVEY",
+      "title": "지하 구역 정찰",
+      "choices": [
+        {
+          "id": "ch03_basement_scout",
+          "label": "지하로 내려간다",
+          "produces": [
+            "set_flag ch03_basement_scouted"
+          ]
+        },
+        {
+          "id": "ch03_basement_announce",
+          "label": "내려가기 전에 위층 사람들에게 알린다",
+          "produces": [
+            "add_stat route.strain=1",
+            "set_value route.truth",
+            "add_stat route.truth_score=1",
+            "add_reputation reputation.jamsil_upper"
+          ]
+        }
+      ],
+      "readKeys": [
+        "route.strain",
+        "route.truth",
+        "route.truth_score",
+        "reputation.jamsil_upper"
+      ]
+    },
+    {
+      "cid": "ch03",
+      "event_id": "EV_CH03_UPPER_SECURITY_SWEEP",
+      "title": "상층 경계 정리",
+      "choices": [
+        {
+          "id": "ch03_upper_clear",
+          "label": "라운지 경보등을 미끼로 경비를 유리벽 쪽에 묶는다",
+          "produces": [
+            "add_reputation reputation.jamsil_upper",
+            "add_stat noise=1",
+            "set_flag ch03_upper_clear_direct"
+          ]
+        },
+        {
+          "id": "ch03_upper_divert",
+          "label": "경비를 피해 아래층으로 물자를 돌린다",
+          "produces": [
+            "add_stat injury=2",
+            "set_value route.compassion",
+            "add_reputation reputation.jamsil_lower"
+          ]
+        }
+      ],
+      "readKeys": [
+        "reputation.jamsil_upper",
+        "noise",
+        "injury",
+        "route.compassion",
+        "reputation.jamsil_lower"
+      ]
+    },
+    {
+      "cid": "ch03",
+      "event_id": "EV_CH03_GARDEN_APPROACH",
+      "title": "유리정원 접근",
+      "choices": [
+        {
+          "id": "ch03_garden_enter",
+          "label": "무전 기록을 대조한다",
+          "produces": [
+            "add_stat route.strain=1",
+            "set_route route.control",
+            "add_stat noise=2",
+            "add_reputation reputation.jamsil_upper"
+          ]
+        },
+        {
+          "id": "ch03_garden_record",
+          "label": "기록을 남기고 정원을 열어 둔다",
+          "produces": [
+            "add_stat contamination=2",
+            "set_value route.truth",
+            "add_stat route.truth_score=1",
+            "add_reputation reputation.record_bureau"
+          ]
+        }
+      ],
+      "readKeys": [
+        "route.strain",
+        "route.control",
+        "noise",
+        "reputation.jamsil_upper",
+        "contamination",
+        "route.truth",
+        "route.truth_score",
+        "reputation.record_bureau"
+      ]
+    },
+    {
+      "cid": "ch04",
+      "event_id": "EV_CH04_ENTRY",
+      "title": "상자들의 도시",
+      "choices": [
+        {
+          "id": "ch04_start",
+          "label": "수송 터널로 들어가 냉장 상자를 지킨다",
+          "produces": [
+            "set_flag ch04_started"
+          ]
+        },
+        {
+          "id": "ch04_entry_with_capacitor",
+          "label": "축전지를 물려 냉장 회선을 먼저 살린다",
+          "produces": [
+            "add_stat route.control_score=1"
+          ]
+        },
+        {
+          "id": "ch04_entry_with_lens",
+          "label": "릴레이 렌즈로 적재 표를 읽는다",
+          "produces": [
+            "add_stat route.truth_score=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch04_started",
+        "route.control_score",
+        "route.truth_score"
+      ]
+    },
+    {
+      "cid": "ch04",
+      "event_id": "EV_CH04_BOSS_PICKER",
+      "title": "분류 라인 '피커'",
+      "choices": [
+        {
+          "id": "ch04_boss_clear",
+          "label": "순서 센서를 끊어 피커 라인을 강제로 멈춘다",
+          "produces": [
+            "set_flag chapter_04_escape_ready",
+            "set_flag ch04_boss_route_stop"
+          ]
+        },
+        {
+          "id": "ch04_boss_picker_keep_line",
+          "label": "분류 라인을 살려 두고 물자를 먼저 뺀다",
+          "produces": [
+            "set_flag chapter_04_escape_ready",
+            "add_stat noise=3",
+            "add_stat injury=2",
+            "set_value route.control",
+            "add_stat route.control_score=2",
+            "add_reputation reputation.munjeong_logistics",
+            "set_flag ch04_boss_route_keep_line"
+          ]
+        }
+      ],
+      "readKeys": [
+        "chapter_04_escape_ready",
+        "ch04_boss_route_stop",
+        "noise",
+        "injury",
+        "route.control",
+        "route.control_score",
+        "reputation.munjeong_logistics",
+        "ch04_boss_route_keep_line"
+      ]
+    },
+    {
+      "cid": "ch04",
+      "event_id": "EV_CH04_RAIL_JAM",
+      "title": "의료 상자 선로",
+      "choices": [
+        {
+          "id": "ch04_rail_continue",
+          "label": "의료 상자 사이의 연결쇠를 풀어 인계 선로를 연다",
+          "produces": [
+            "add_stat noise=1",
+            "set_route route.control",
+            "set_flag ch04_rail_continue",
+            "add_reputation reputation.munjeong_logistics",
+            "set_flag quest_ch04_medical_rail_resolved"
+          ]
+        },
+        {
+          "id": "ch04_rail_walk",
+          "label": "선로를 끊고 걸어서 넘어간다",
+          "produces": [
+            "add_stat route.strain=2",
+            "add_stat injury=2",
+            "set_value route.compassion",
+            "add_reputation reputation.jamsil_lower",
+            "set_flag quest_ch04_medical_rail_resolved"
+          ]
+        }
+      ],
+      "readKeys": [
+        "noise",
+        "route.control",
+        "reputation.munjeong_logistics",
+        "quest_ch04_medical_rail_resolved",
+        "route.strain",
+        "injury",
+        "route.compassion",
+        "reputation.jamsil_lower"
+      ]
+    },
+    {
+      "cid": "ch04",
+      "event_id": "EV_CH04_SECURITY_SWEEP",
+      "title": "한소명 기록",
+      "choices": [
+        {
+          "id": "ch04_security_clear",
+          "label": "보안 셔터를 내려 경비를 사무실 안에 가둔다",
+          "produces": [
+            "add_reputation reputation.munjeong_logistics",
+            "add_stat noise=1",
+            "set_flag ch04_security_clear_direct",
+            "set_flag quest_ch04_han_record_resolved"
+          ]
+        },
+        {
+          "id": "ch04_security_copy",
+          "label": "보안 기록을 통째로 복사한다",
+          "produces": [
+            "add_stat contamination=1",
+            "add_stat route.strain=1",
+            "set_value route.truth",
+            "add_stat route.truth_score=2",
+            "add_reputation reputation.record_bureau",
+            "set_flag quest_ch04_han_record_resolved"
+          ]
+        }
+      ],
+      "readKeys": [
+        "reputation.munjeong_logistics",
+        "noise",
+        "quest_ch04_han_record_resolved",
+        "contamination",
+        "route.strain",
+        "route.truth",
+        "route.truth_score",
+        "reputation.record_bureau"
+      ]
+    },
+    {
+      "cid": "ch04",
+      "event_id": "EV_CH04_LOADING_AMBUSH",
+      "title": "하역 구역 매복",
+      "choices": [
+        {
+          "id": "ch04_loading_clear",
+          "label": "고장 난 컨베이어를 돌려 로비 매복을 밀어낸다",
+          "produces": [
+            "add_stat injury=2",
+            "add_stat contamination=1",
+            "set_flag ch04_loading_clear_direct"
+          ]
+        },
+        {
+          "id": "ch04_loading_block",
+          "label": "지게차를 밀어 길을 막고 돌아간다",
+          "produces": [
+            "add_stat noise=4",
+            "add_stat route.strain=1",
+            "set_value route.control",
+            "add_reputation reputation.under_market"
+          ]
+        }
+      ],
+      "readKeys": [
+        "injury",
+        "contamination",
+        "noise",
+        "route.strain",
+        "route.control",
+        "reputation.under_market"
+      ]
+    },
+    {
+      "cid": "ch04",
+      "event_id": "EV_CH04_LINE_PREP",
+      "title": "라인 준비",
+      "choices": [
+        {
+          "id": "ch04_line_ready",
+          "label": "선로를 살핀다",
+          "produces": [
+            "set_flag ch04_line_ready",
+            "add_stat noise=2"
+          ]
+        },
+        {
+          "id": "ch04_line_people_first",
+          "label": "선로보다 사람 배치를 먼저 정한다",
+          "produces": [
+            "set_flag ch04_line_ready",
+            "add_stat route.strain=2",
+            "set_value route.compassion",
+            "add_reputation reputation.jamsil_lower"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch04_line_ready",
+        "noise",
+        "route.strain",
+        "route.compassion",
+        "reputation.jamsil_lower"
+      ]
+    },
+    {
+      "cid": "ch04",
+      "event_id": "EV_CH04_EMBANKMENT_SWEEP",
+      "title": "둑길 적재물",
+      "choices": [
+        {
+          "id": "ch04_embankment_haul",
+          "label": "둑 아래로 내려가 적재함을 연다",
+          "produces": [
+            "grant_loot_table loot:lt_global_basic_office",
+            "add_stat carry_weight=2",
+            "add_reputation reputation.munjeong_logistics"
+          ]
+        },
+        {
+          "id": "ch04_embankment_mark",
+          "label": "위치만 표시하고 둑길을 지난다",
+          "produces": [
+            "sub_stat noise",
+            "set_value route.truth",
+            "add_stat route.truth_score=2"
+          ]
+        }
+      ],
+      "readKeys": [
+        "carry_weight",
+        "reputation.munjeong_logistics",
+        "noise",
+        "route.truth",
+        "route.truth_score"
+      ]
+    },
+    {
+      "cid": "ch04",
+      "event_id": "EV_CH04_EMBANKMENT_WATCH",
+      "title": "둑길 관측",
+      "choices": [
+        {
+          "id": "ch04_embankment_survey",
+          "label": "환기구가 도는 쪽을 끝까지 센다",
+          "produces": [
+            "add_stat route.strain=1",
+            "set_value route.control",
+            "add_stat route.control_score=2"
+          ]
+        },
+        {
+          "id": "ch04_embankment_move",
+          "label": "바람이 멎기 전에 둑을 건넌다",
+          "produces": [
+            "add_stat noise=2",
+            "add_reputation reputation.under_market"
+          ]
+        }
+      ],
+      "readKeys": [
+        "route.strain",
+        "route.control",
+        "route.control_score",
+        "noise",
+        "reputation.under_market"
+      ]
+    },
+    {
+      "cid": "ch04",
+      "event_id": "EV_CH04_RAIL_MANIFEST",
+      "title": "인계장 장부",
+      "choices": [
+        {
+          "id": "ch04_rail_copy_manifest",
+          "label": "명단을 베껴 기록국으로 넘긴다",
+          "produces": [
+            "add_stat route.strain=1",
+            "set_value route.truth",
+            "add_stat route.truth_score=2",
+            "add_reputation reputation.record_bureau"
+          ]
+        },
+        {
+          "id": "ch04_rail_take_stock",
+          "label": "장부는 두고 남은 수령품만 챙긴다",
+          "produces": [
+            "grant_loot_table loot:lt_global_basic_office",
+            "add_stat noise=2",
+            "add_reputation reputation.under_market"
+          ]
+        }
+      ],
+      "readKeys": [
+        "route.strain",
+        "route.truth",
+        "route.truth_score",
+        "reputation.record_bureau",
+        "noise",
+        "reputation.under_market"
+      ]
+    },
+    {
+      "cid": "ch04",
+      "event_id": "EV_CH04_SECURITY_LOCKERS",
+      "title": "보안실 사물함",
+      "choices": [
+        {
+          "id": "ch04_lockers_force",
+          "label": "잠긴 칸을 부수고 안을 확인한다",
+          "produces": [
+            "grant_loot_table loot:lt_global_basic_office",
+            "add_stat noise=3",
+            "set_value route.control"
+          ]
+        },
+        {
+          "id": "ch04_lockers_names",
+          "label": "이름표만 옮겨 적고 닫아 둔다",
+          "produces": [
+            "add_stat route.strain=1",
+            "add_reputation reputation.record_bureau",
+            "add_reputation reputation.jamsil_lower"
+          ]
+        }
+      ],
+      "readKeys": [
+        "noise",
+        "route.control",
+        "route.strain",
+        "reputation.record_bureau",
+        "reputation.jamsil_lower"
+      ]
+    },
+    {
+      "cid": "ch04",
+      "event_id": "EV_CH04_TUNNEL_SIDING",
+      "title": "터널 대피선",
+      "choices": [
+        {
+          "id": "ch04_siding_enter",
+          "label": "카트를 밀어내고 대피선으로 들어간다",
+          "produces": [
+            "add_stat contamination=2",
+            "grant_loot_table loot:lt_global_basic_office",
+            "set_value route.underworld",
+            "add_reputation reputation.under_market"
+          ]
+        },
+        {
+          "id": "ch04_siding_seal",
+          "label": "카트를 더 쌓아 대피선을 막는다",
+          "produces": [
+            "add_stat route.strain=2",
+            "set_value route.control",
+            "add_stat route.control_score=2",
+            "add_reputation reputation.jamsil_upper"
+          ]
+        }
+      ],
+      "readKeys": [
+        "contamination",
+        "route.underworld",
+        "reputation.under_market",
+        "route.strain",
+        "route.control",
+        "route.control_score",
+        "reputation.jamsil_upper"
+      ]
+    },
+    {
+      "cid": "ch04",
+      "event_id": "EV_CH04_COLD_ROOM_TALLY",
+      "title": "냉장창고 재고",
+      "choices": [
+        {
+          "id": "ch04_cold_take_all",
+          "label": "이름표를 떼고 약품을 전부 싣는다",
+          "produces": [
+            "grant_loot_table loot:lt_global_basic_office",
+            "add_stat carry_weight=2",
+            "set_value route.compassion",
+            "add_reputation reputation.munjeong_logistics"
+          ]
+        },
+        {
+          "id": "ch04_cold_keep_names",
+          "label": "이름표대로만 나누어 싣는다",
+          "produces": [
+            "add_stat route.strain=2",
+            "set_value route.compassion",
+            "add_stat route.compassion_score=2",
+            "add_reputation reputation.jamsil_lower"
+          ]
+        }
+      ],
+      "readKeys": [
+        "carry_weight",
+        "route.compassion",
+        "reputation.munjeong_logistics",
+        "route.strain",
+        "route.compassion_score",
+        "reputation.jamsil_lower"
+      ]
+    },
+    {
+      "cid": "ch04",
+      "event_id": "EV_CH04_LOBBY_BOARD",
+      "title": "로비 게시판",
+      "choices": [
+        {
+          "id": "ch04_board_photograph",
+          "label": "쪽지를 전부 촬영해 남긴다",
+          "produces": [
+            "add_stat route.strain=1",
+            "set_value route.truth",
+            "add_stat route.truth_score=2",
+            "add_reputation reputation.record_bureau"
+          ]
+        },
+        {
+          "id": "ch04_board_wait",
+          "label": "게시판 옆에서 다녀간 사람을 기다린다",
+          "produces": [
+            "add_stat route.strain=2",
+            "sub_stat noise",
+            "add_reputation reputation.jamsil_lower"
+          ]
+        }
+      ],
+      "readKeys": [
+        "route.strain",
+        "route.truth",
+        "route.truth_score",
+        "reputation.record_bureau",
+        "noise",
+        "reputation.jamsil_lower"
+      ]
+    },
+    {
+      "cid": "ch04",
+      "event_id": "EV_CH04_MAINHALL_CHUTE",
+      "title": "메인홀 낙하 슈트",
+      "choices": [
+        {
+          "id": "ch04_chute_descend",
+          "label": "슈트를 타고 아래층으로 내려간다",
+          "produces": [
+            "add_stat injury=2",
+            "set_value route.compassion",
+            "add_stat route.compassion_score=2",
+            "add_reputation reputation.jamsil_lower"
+          ]
+        },
+        {
+          "id": "ch04_chute_signal",
+          "label": "슈트에 대고 신호만 내려보낸다",
+          "produces": [
+            "add_stat noise=2",
+            "set_value route.control",
+            "add_reputation reputation.munjeong_logistics"
+          ]
+        }
+      ],
+      "readKeys": [
+        "injury",
+        "route.compassion",
+        "route.compassion_score",
+        "reputation.jamsil_lower",
+        "noise",
+        "route.control",
+        "reputation.munjeong_logistics"
+      ]
+    },
+    {
+      "cid": "ch05",
+      "event_id": "EV_CH05_ENTRY",
+      "title": "미러센터 접근",
+      "choices": [
+        {
+          "id": "ch05_start",
+          "label": "배지와 진입권으로 미러센터에 들어간다",
+          "produces": [
+            "set_flag ch05_started"
+          ]
+        },
+        {
+          "id": "ch05_contingency_entry",
+          "label": "꺼진 판독기 옆 정비 덕트로 몸을 밀어 넣는다",
+          "produces": [
+            "set_flag ch05_started",
+            "set_flag ch05_contingency_entry",
+            "add_stat injury=12",
+            "add_stat noise=8",
+            "add_stat contamination=8",
+            "add_stat route.strain=3"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch05_started",
+        "injury",
+        "noise",
+        "contamination",
+        "route.strain"
+      ]
+    },
+    {
+      "cid": "ch05",
+      "event_id": "EV_CH05_CONTAINMENT_BREACH",
+      "title": "공개 범위",
+      "choices": [
+        {
+          "id": "ch05_breach_clear",
+          "label": "서버 랙 격벽을 세워 격리 구역을 둘로 자른다",
+          "produces": [
+            "add_stat injury=2",
+            "add_reputation reputation.pangyo_survivors",
+            "set_flag ch05_breach_clear_direct"
+          ]
+        },
+        {
+          "id": "ch05_breach_bypass",
+          "label": "격벽을 닫고 우회로를 뚫는다",
+          "produces": [
+            "add_stat contamination=3",
+            "add_stat noise=2",
+            "set_value route.control",
+            "add_reputation reputation.under_market"
+          ]
+        }
+      ],
+      "readKeys": [
+        "injury",
+        "reputation.pangyo_survivors",
+        "contamination",
+        "noise",
+        "route.control",
+        "reputation.under_market"
+      ]
+    },
+    {
+      "cid": "ch05",
+      "event_id": "EV_CH05_COOLING_AMBUSH",
+      "title": "냉각실 매복",
+      "choices": [
+        {
+          "id": "ch05_cooling_clear",
+          "label": "냉각수 밸브를 열어 매복선을 통로 밖으로 밀어낸다",
+          "produces": [
+            "add_stat contamination=1",
+            "add_reputation reputation.pangyo_survivors",
+            "set_flag ch05_cooling_clear_direct"
+          ]
+        },
+        {
+          "id": "ch05_cooling_cut_water",
+          "label": "냉각수를 끊고 열이 오르기 전에 지난다",
+          "produces": [
+            "add_stat noise=3",
+            "add_stat route.strain=2",
+            "set_value route.control",
+            "add_reputation reputation.jamsil_upper"
+          ]
+        }
+      ],
+      "readKeys": [
+        "contamination",
+        "reputation.pangyo_survivors",
+        "noise",
+        "route.strain",
+        "route.control",
+        "reputation.jamsil_upper"
+      ]
+    },
+    {
+      "cid": "ch05",
+      "event_id": "EV_CH05_COOLING_BREACH",
+      "title": "냉각설비 과열",
+      "choices": [
+        {
+          "id": "ch05_cooling_break",
+          "label": "젖은 랙 아래 케이블을 끊고 낮게 빠져나간다",
+          "produces": [
+            "set_flag ch05_cooling_breach",
+            "add_stat noise=3"
+          ]
+        },
+        {
+          "id": "ch05_cooling_topple",
+          "label": "랙을 넘어뜨려 길을 만든다",
+          "produces": [
+            "set_flag ch05_cooling_breach",
+            "add_stat injury=3",
+            "set_value route.control",
+            "add_reputation reputation.munjeong_logistics"
+          ]
+        }
+      ],
+      "readKeys": [
+        "noise",
+        "injury",
+        "route.control",
+        "reputation.munjeong_logistics"
+      ]
+    },
+    {
+      "cid": "ch05",
+      "event_id": "EV_CH05_DATA_SANITIZE",
+      "title": "자료 정리",
+      "choices": [
+        {
+          "id": "ch05_data_sanitize",
+          "label": "뜨거운 드라이브를 천으로 감싸 회수한다",
+          "produces": [
+            "set_flag ch05_data_sanitized",
+            "grant_loot_table loot:lt_ch05_server",
+            "add_stat noise=3"
+          ]
+        },
+        {
+          "id": "ch05_data_photograph",
+          "label": "드라이브를 두고 목록만 촬영한다",
+          "produces": [
+            "set_flag ch05_data_sanitized",
+            "add_stat route.strain=2",
+            "set_value route.truth",
+            "add_stat route.truth_score=3",
+            "add_reputation reputation.record_bureau"
+          ]
+        }
+      ],
+      "readKeys": [
+        "noise",
+        "route.strain",
+        "route.truth",
+        "route.truth_score",
+        "reputation.record_bureau"
+      ]
+    },
+    {
+      "cid": "ch05",
+      "event_id": "EV_CH05_COOLING_BREAK",
+      "title": "냉각 구간 폭주",
+      "choices": [
+        {
+          "id": "ch05_cooling_continue",
+          "label": "증기 배출판을 뜯어 서버실로 가는 틈을 연다",
+          "produces": [
+            "add_stat noise=1",
+            "set_route route.control",
+            "set_flag ch05_cooling_continue",
+            "add_reputation reputation.under_market"
+          ]
+        },
+        {
+          "id": "ch05_cooling_mark",
+          "label": "설비실에 표식을 남기고 정면으로 나간다",
+          "produces": [
+            "set_flag ch05_cooling_continue",
+            "add_stat injury=2",
+            "add_stat route.strain=1",
+            "set_value route.truth",
+            "add_reputation reputation.record_bureau"
+          ]
+        }
+      ],
+      "readKeys": [
+        "noise",
+        "route.control",
+        "reputation.under_market",
+        "injury",
+        "route.strain",
+        "route.truth",
+        "reputation.record_bureau"
+      ]
+    },
+    {
+      "cid": "ch05",
+      "event_id": "EV_CH05_INTERCHANGE_WRECK",
+      "title": "인터체인지 정체",
+      "choices": [
+        {
+          "id": "ch05_interchange_check_van",
+          "label": "닫힌 승합차를 열어 안을 확인한다",
+          "produces": [
+            "add_stat injury=2",
+            "set_value route.compassion",
+            "add_stat route.compassion_score=3",
+            "add_reputation reputation.jamsil_lower"
+          ]
+        },
+        {
+          "id": "ch05_interchange_slip",
+          "label": "차 사이로 몸을 세워 조용히 지난다",
+          "produces": [
+            "sub_stat noise",
+            "add_stat route.strain=1",
+            "set_value route.compassion"
+          ]
+        }
+      ],
+      "readKeys": [
+        "injury",
+        "route.compassion",
+        "route.compassion_score",
+        "reputation.jamsil_lower",
+        "noise",
+        "route.strain"
+      ]
+    },
+    {
+      "cid": "ch05",
+      "event_id": "EV_CH05_INTERCHANGE_SIGN",
+      "title": "무너진 안내판",
+      "choices": [
+        {
+          "id": "ch05_sign_tap_cable",
+          "label": "따뜻한 케이블을 따라 전원을 되짚는다",
+          "produces": [
+            "add_stat route.strain=2",
+            "set_value route.control",
+            "add_stat route.control_score=3"
+          ]
+        },
+        {
+          "id": "ch05_sign_read_notes",
+          "label": "덧쓰인 손글씨를 날짜순으로 읽는다",
+          "produces": [
+            "add_stat route.strain=1",
+            "set_value route.truth",
+            "add_stat route.truth_score=3",
+            "add_reputation reputation.record_bureau"
+          ]
+        }
+      ],
+      "readKeys": [
+        "route.strain",
+        "route.control",
+        "route.control_score",
+        "route.truth",
+        "route.truth_score",
+        "reputation.record_bureau"
+      ]
+    },
+    {
+      "cid": "ch05",
+      "event_id": "EV_CH05_SKYWALK_CACHE",
+      "title": "보행로 은닉물",
+      "choices": [
+        {
+          "id": "ch05_skywalk_take",
+          "label": "방수포를 풀어 짐을 가져간다",
+          "produces": [
+            "grant_loot_table loot:lt_ch05_server",
+            "add_stat noise=2",
+            "add_reputation reputation.under_market"
+          ]
+        },
+        {
+          "id": "ch05_skywalk_leave",
+          "label": "발자국 방향만 기록하고 그대로 둔다",
+          "produces": [
+            "add_stat route.strain=1",
+            "set_value route.compassion",
+            "add_reputation reputation.pangyo_survivors"
+          ]
+        }
+      ],
+      "readKeys": [
+        "noise",
+        "reputation.under_market",
+        "route.strain",
+        "route.compassion",
+        "reputation.pangyo_survivors"
+      ]
+    },
+    {
+      "cid": "ch05",
+      "event_id": "EV_CH05_ISOLATION_LOGBOOK",
+      "title": "격리실 관찰지",
+      "choices": [
+        {
+          "id": "ch05_isolation_take_log",
+          "label": "관찰지를 떼어 증거로 챙긴다",
+          "produces": [
+            "add_stat contamination=2",
+            "set_value route.truth",
+            "add_stat route.truth_score=3",
+            "add_reputation reputation.record_bureau"
+          ]
+        },
+        {
+          "id": "ch05_isolation_seal_door",
+          "label": "문을 다시 봉하고 표식을 남긴다",
+          "produces": [
+            "add_stat route.strain=2",
+            "set_value route.control",
+            "add_stat route.control_score=3",
+            "add_reputation reputation.jamsil_upper"
+          ]
+        },
+        {
+          "id": "ch05_isolation_name_bureau",
+          "label": "관찰지 서식의 발신 기관을 특정한다",
+          "produces": [
+            "set_flag p1_blockade_bureau_named",
+            "add_stat route.truth_score=1",
+            "add_stat contamination=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "contamination",
+        "route.truth",
+        "route.truth_score",
+        "reputation.record_bureau",
+        "route.strain",
+        "route.control",
+        "route.control_score",
+        "reputation.jamsil_upper",
+        "p1_blockade_bureau_named"
+      ]
+    },
+    {
+      "cid": "ch05",
+      "event_id": "EV_CH05_COOLING_MANIFOLD",
+      "title": "냉각 분배관",
+      "choices": [
+        {
+          "id": "ch05_manifold_open_all",
+          "label": "잠긴 밸브를 모두 다시 연다",
+          "produces": [
+            "add_stat noise=3",
+            "add_stat route.strain=1",
+            "set_value route.compassion",
+            "add_reputation reputation.pangyo_survivors"
+          ]
+        },
+        {
+          "id": "ch05_manifold_keep_two",
+          "label": "두 개만 남기고 나머지를 잠근다",
+          "produces": [
+            "add_stat route.strain=2",
+            "set_value route.control",
+            "add_stat route.control_score=3",
+            "add_reputation reputation.munjeong_logistics"
+          ]
+        }
+      ],
+      "readKeys": [
+        "noise",
+        "route.strain",
+        "route.compassion",
+        "reputation.pangyo_survivors",
+        "route.control",
+        "route.control_score",
+        "reputation.munjeong_logistics"
+      ]
+    },
+    {
+      "cid": "ch05",
+      "event_id": "EV_CH05_LOBBY_RECEPTION",
+      "title": "로비 접수대",
+      "choices": [
+        {
+          "id": "ch05_reception_drawer",
+          "label": "서랍을 끝까지 열어 확인한다",
+          "produces": [
+            "grant_loot_table loot:lt_ch05_server",
+            "add_stat noise=2",
+            "add_reputation reputation.under_market"
+          ]
+        },
+        {
+          "id": "ch05_reception_ledger",
+          "label": "남은 명부를 통째로 챙긴다",
+          "produces": [
+            "add_stat route.strain=1",
+            "set_value route.truth",
+            "add_stat route.truth_score=3",
+            "add_reputation reputation.record_bureau"
+          ]
+        }
+      ],
+      "readKeys": [
+        "noise",
+        "reputation.under_market",
+        "route.strain",
+        "route.truth",
+        "route.truth_score",
+        "reputation.record_bureau"
+      ]
+    },
+    {
+      "cid": "ch05",
+      "event_id": "EV_CH05_BUNKER_RATIONS",
+      "title": "벙커 배급대",
+      "choices": [
+        {
+          "id": "ch05_bunker_respect_line",
+          "label": "분필선을 지키고 내 몫만 가져간다",
+          "produces": [
+            "add_stat route.strain=1",
+            "set_value route.control",
+            "add_reputation reputation.pangyo_survivors"
+          ]
+        },
+        {
+          "id": "ch05_bunker_cross_line",
+          "label": "선을 넘어 남은 쪽까지 챙긴다",
+          "produces": [
+            "grant_loot_table loot:lt_ch05_server",
+            "add_stat carry_weight=2",
+            "set_value route.underworld",
+            "add_reputation reputation.under_market"
+          ]
+        }
+      ],
+      "readKeys": [
+        "route.strain",
+        "route.control",
+        "reputation.pangyo_survivors",
+        "carry_weight",
+        "route.underworld",
+        "reputation.under_market"
+      ]
+    },
+    {
+      "cid": "ch06",
+      "event_id": "EV_CH06_ENTRY",
+      "title": "하강 관문 진입",
+      "choices": [
+        {
+          "id": "ch06_entry_from_truth",
+          "label": "검증 기록을 공식 검문대에 건다",
+          "produces": [
+            "add_stat official_lane=1",
+            "add_stat stamp_auth=1",
+            "set_flag p2.handoff_truth",
+            "add_stat queue_pressure=1"
+          ]
+        },
+        {
+          "id": "ch06_entry_from_compassion",
+          "label": "구조 명단을 증언선에 건다",
+          "produces": [
+            "add_stat witness_chain=1",
+            "add_stat capacity_ethics=1",
+            "set_flag p2.handoff_compassion",
+            "add_stat queue_pressure=1"
+          ]
+        },
+        {
+          "id": "ch06_entry_from_underworld",
+          "label": "지하 약속을 배수 우회로에 건다",
+          "produces": [
+            "add_stat broker_lane=1",
+            "add_stat pursuit_meter=1",
+            "set_flag p2.handoff_underworld"
+          ]
+        },
+        {
+          "id": "ch06_entry_standalone",
+          "label": "빈 신분표로 검문을 시작한다",
+          "produces": [
+            "set_flag p2.handoff_standalone",
+            "add_stat stamp_auth=1",
+            "add_stat capacity_ethics=1"
+          ]
+        },
+        {
+          "id": "ch06_entry_handoff_neutral",
+          "label": "이전 기록을 봉인하고 빈 신분표로 들어간다",
+          "produces": [
+            "set_flag p2.handoff_neutral",
+            "add_stat queue_pressure=1",
+            "add_stat stamp_auth=1"
+          ]
+        },
+        {
+          "id": "ch06_entry_kim_ara_alive",
+          "label": "살아 나온 김아라의 진술로 문을 연다",
+          "produces": [
+            "add_stat witness_chain=1"
+          ]
+        },
+        {
+          "id": "ch06_entry_core_preserved",
+          "label": "보존한 코어 기록을 관문 단말에 건다",
+          "produces": [
+            "add_stat stamp_auth=1"
+          ]
+        },
+        {
+          "id": "ch06_entry_core_damaged",
+          "label": "부순 코어의 빈자리부터 설명한다",
+          "produces": [
+            "add_stat queue_pressure=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "official_lane",
+        "stamp_auth",
+        "p2.handoff_truth",
+        "queue_pressure",
+        "witness_chain",
+        "capacity_ethics",
+        "p2.handoff_compassion",
+        "broker_lane",
+        "pursuit_meter",
+        "p2.handoff_underworld",
+        "p2.handoff_standalone",
+        "p2.handoff_neutral"
+      ]
+    },
+    {
+      "cid": "ch06",
+      "event_id": "EV_CH06_APPROACH_REGISTER",
+      "title": "이름표 결속",
+      "choices": [
+        {
+          "id": "ch06_approach_register_continue",
+          "label": "기록 묶음을 들고 그대로 이동한다",
+          "produces": [
+            "grant_item itm_family_registry_stub"
+          ]
+        },
+        {
+          "id": "ch06_approach_register_seek",
+          "label": "17번 아이의 보호자를 찾는다",
+          "produces": [
+            "grant_item itm_family_registry_stub",
+            "set_flag p2.ch06_guardian_found",
+            "add_stat queue_pressure=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "itm_family_registry_stub",
+        "p2.ch06_guardian_found",
+        "queue_pressure"
+      ]
+    },
+    {
+      "cid": "ch06",
+      "event_id": "EV_CH06_ANCHOR",
+      "title": "검문 앵커",
+      "choices": [
+        {
+          "id": "ch06_anchor_order",
+          "label": "도장 기준선을 앵커에 건다",
+          "produces": [
+            "set_flag ch06_anchor_secured",
+            "set_flag p2.anchor_order",
+            "add_stat official_lane=1",
+            "add_stat queue_pressure=1"
+          ]
+        },
+        {
+          "id": "ch06_anchor_witness",
+          "label": "사람과 이름표를 함께 묶는다",
+          "produces": [
+            "set_flag ch06_anchor_secured",
+            "set_flag p2.anchor_witness",
+            "add_stat witness_chain=1",
+            "add_stat flood_pressure=1"
+          ]
+        },
+        {
+          "id": "ch06_anchor_broker",
+          "label": "배수관 우회선을 앵커에 숨긴다",
+          "produces": [
+            "set_flag ch06_anchor_secured",
+            "set_flag p2.anchor_broker",
+            "add_stat broker_lane=1",
+            "add_stat pursuit_meter=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch06_anchor_secured",
+        "official_lane",
+        "queue_pressure",
+        "witness_chain",
+        "flood_pressure",
+        "broker_lane",
+        "pursuit_meter"
+      ]
+    },
+    {
+      "cid": "ch06",
+      "event_id": "EV_CH06_ACTION_A",
+      "title": "검문 스탬프 회수",
+      "choices": [
+        {
+          "id": "ch06_stamp_1",
+          "label": "낡은 스탬프를 먼저 살린다",
+          "produces": [
+            "set_flag ch06_stamp_done",
+            "clear_flag ch06_stamp_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat checkpoint_auth=1"
+          ]
+        },
+        {
+          "id": "ch06_stamp_2",
+          "label": "아이를 안은 줄부터 찍는다",
+          "produces": [
+            "set_flag ch06_stamp_done",
+            "clear_flag ch06_stamp_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat queue_pressure=1",
+            "add_stat capacity_ethics=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch06_stamp_done",
+        "ch06_stamp_pending",
+        "checkpoint_auth",
+        "queue_pressure",
+        "capacity_ethics"
+      ]
+    },
+    {
+      "cid": "ch06",
+      "event_id": "EV_CH06_ACTION_B",
+      "title": "배수 우회 개방",
+      "choices": [
+        {
+          "id": "ch06_sluice_1",
+          "label": "배수판을 강제로 젖힌다",
+          "produces": [
+            "set_flag ch06_sluice_done",
+            "clear_flag ch06_sluice_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat pursuit_meter=1",
+            "sub_stat flood_pressure"
+          ]
+        },
+        {
+          "id": "ch06_sluice_2",
+          "label": "사람이 많은 쪽에 우회선을 붙인다",
+          "produces": [
+            "set_flag ch06_sluice_done",
+            "clear_flag ch06_sluice_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat queue_pressure=1",
+            "add_stat flood_pressure=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch06_sluice_done",
+        "ch06_sluice_pending",
+        "pursuit_meter",
+        "flood_pressure",
+        "queue_pressure"
+      ]
+    },
+    {
+      "cid": "ch06",
+      "event_id": "EV_CH06_PREP",
+      "title": "최종 준비",
+      "choices": [
+        {
+          "id": "ch06_prep_1",
+          "label": "줄 번호를 다시 고정한다",
+          "produces": [
+            "set_flag ch06_prep_1",
+            "add_stat checkpoint_auth=1"
+          ]
+        },
+        {
+          "id": "ch06_prep_2",
+          "label": "문밖 대기열을 재배치한다",
+          "produces": [
+            "set_flag ch06_prep_2",
+            "add_stat stamp_auth=1",
+            "add_stat flood_pressure=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "checkpoint_auth",
+        "stamp_auth",
+        "flood_pressure"
+      ]
+    },
+    {
+      "cid": "ch06",
+      "event_id": "EV_CH06_BOSS",
+      "title": "하강 관문 결전",
+      "choices": [
+        {
+          "id": "ch06_boss_forward",
+          "label": "앞줄을 도장으로 묶는다",
+          "produces": [
+            "set_flag ch06_boss_clear",
+            "add_stat official_lane=1",
+            "add_stat queue_pressure=1"
+          ]
+        },
+        {
+          "id": "ch06_boss_record",
+          "label": "탈락자 이름을 벽에 남긴다",
+          "produces": [
+            "set_flag ch06_boss_clear",
+            "add_stat witness_chain=1",
+            "add_stat pursuit_meter=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch06_boss_clear",
+        "official_lane",
+        "queue_pressure",
+        "witness_chain",
+        "pursuit_meter"
+      ]
+    },
+    {
+      "cid": "ch07",
+      "event_id": "EV_CH07_APPROACH",
+      "title": "회랑 압박선 정리",
+      "choices": [
+        {
+          "id": "ch07_approach_a",
+          "label": "환기 셔터를 내려 발소리를 끊는다",
+          "produces": [
+            "sub_stat pursuit_meter",
+            "add_stat queue_pressure=1",
+            "set_flag p2.ch07_chase_quiet"
+          ]
+        },
+        {
+          "id": "ch07_approach_b",
+          "label": "호송차 틈으로 전력 질주한다",
+          "produces": [
+            "add_stat stamp_auth=1",
+            "add_stat pursuit_meter=1",
+            "set_flag p2.ch07_chase_hot"
+          ]
+        }
+      ],
+      "readKeys": [
+        "pursuit_meter",
+        "queue_pressure",
+        "stamp_auth"
+      ]
+    },
+    {
+      "cid": "ch07",
+      "event_id": "EV_CH07_ANCHOR",
+      "title": "명단 앵커",
+      "choices": [
+        {
+          "id": "ch07_anchor_hold",
+          "label": "기준선을 먼저 고정한다",
+          "produces": [
+            "set_flag ch07_anchor_secured",
+            "add_stat official_lane=1"
+          ]
+        },
+        {
+          "id": "ch07_anchor_people",
+          "label": "사람 흐름부터 붙든다",
+          "produces": [
+            "set_flag ch07_anchor_secured",
+            "add_stat witness_chain=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch07_anchor_secured",
+        "official_lane",
+        "witness_chain"
+      ]
+    },
+    {
+      "cid": "ch07",
+      "event_id": "EV_CH07_ACTION_A",
+      "title": "명단 봉인 유지",
+      "choices": [
+        {
+          "id": "ch07_roster_1",
+          "label": "번호표를 다시 정렬한다",
+          "produces": [
+            "set_flag ch07_roster_done",
+            "clear_flag ch07_roster_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat checkpoint_auth=1"
+          ]
+        },
+        {
+          "id": "ch07_roster_2",
+          "label": "가족 묶음을 먼저 고정한다",
+          "produces": [
+            "set_flag ch07_roster_done",
+            "clear_flag ch07_roster_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat stamp_auth=1",
+            "add_stat queue_pressure=1"
+          ]
+        },
+        {
+          "id": "ch07_side_match_stub_named",
+          "label": "반쪽 등록표에 보호자 이름을 채운다",
+          "produces": [
+            "set_flag p2.ch07_roster_name_filled",
+            "set_flag p2.family_stub_matched"
+          ]
+        },
+        {
+          "id": "ch07_side_match_stub_blank",
+          "label": "이름 없이 반쪽만 맞춘다",
+          "produces": [
+            "set_flag p2.ch07_roster_name_blank",
+            "set_flag p2.family_stub_matched"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch07_roster_done",
+        "ch07_roster_pending",
+        "checkpoint_auth",
+        "stamp_auth",
+        "queue_pressure"
+      ]
+    },
+    {
+      "cid": "ch07",
+      "event_id": "EV_CH07_ACTION_B",
+      "title": "호송 라인 확보",
+      "choices": [
+        {
+          "id": "ch07_escort_1",
+          "label": "앞줄부터 밀어 낸다",
+          "produces": [
+            "set_flag ch07_escort_done",
+            "clear_flag ch07_escort_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat pursuit_meter=1",
+            "sub_stat flood_pressure"
+          ]
+        },
+        {
+          "id": "ch07_escort_2",
+          "label": "느린 줄을 보호한다",
+          "produces": [
+            "set_flag ch07_escort_done",
+            "clear_flag ch07_escort_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat queue_pressure=1",
+            "add_stat flood_pressure=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch07_escort_done",
+        "ch07_escort_pending",
+        "pursuit_meter",
+        "flood_pressure",
+        "queue_pressure"
+      ]
+    },
+    {
+      "cid": "ch07",
+      "event_id": "EV_CH07_PREP",
+      "title": "최종 준비",
+      "choices": [
+        {
+          "id": "ch07_prep_1",
+          "label": "이름표 묶음을 다시 잠근다",
+          "produces": [
+            "set_flag ch07_prep_1",
+            "add_stat checkpoint_auth=1"
+          ]
+        },
+        {
+          "id": "ch07_prep_2",
+          "label": "호송 속도를 유지한다",
+          "produces": [
+            "set_flag ch07_prep_2",
+            "add_stat stamp_auth=1",
+            "add_stat flood_pressure=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "checkpoint_auth",
+        "stamp_auth",
+        "flood_pressure"
+      ]
+    },
+    {
+      "cid": "ch07",
+      "event_id": "EV_CH07_BOSS",
+      "title": "적색 회랑 결전",
+      "choices": [
+        {
+          "id": "ch07_boss_forward",
+          "label": "경광등 사이 박자에 맞춰 정면을 돌파한다",
+          "produces": [
+            "set_flag ch07_boss_clear",
+            "set_flag p2.ch07_chase_controlled",
+            "add_stat official_lane=1",
+            "add_stat queue_pressure=1"
+          ]
+        },
+        {
+          "id": "ch07_boss_record",
+          "label": "닫힌 회랑에서 추적 기록을 역송신한다",
+          "produces": [
+            "set_flag ch07_boss_clear",
+            "set_flag p2.ch07_chase_overrun",
+            "add_stat witness_chain=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch07_boss_clear",
+        "official_lane",
+        "queue_pressure",
+        "witness_chain"
+      ]
+    },
+    {
+      "cid": "ch08",
+      "event_id": "EV_CH08_APPROACH",
+      "title": "접근선 정리",
+      "choices": [
+        {
+          "id": "ch08_approach_a",
+          "label": "앞줄부터 밀어 정리한다",
+          "produces": [
+            "add_stat queue_pressure=1",
+            "add_stat flood_pressure=1"
+          ]
+        },
+        {
+          "id": "ch08_approach_b",
+          "label": "약한 줄부터 붙든다",
+          "produces": [
+            "add_stat stamp_auth=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "queue_pressure",
+        "flood_pressure",
+        "stamp_auth"
+      ]
+    },
+    {
+      "cid": "ch08",
+      "event_id": "EV_CH08_ANCHOR",
+      "title": "장부 앵커",
+      "choices": [
+        {
+          "id": "ch08_anchor_hold",
+          "label": "기준선을 먼저 고정한다",
+          "produces": [
+            "set_flag ch08_anchor_secured",
+            "add_stat official_lane=1"
+          ]
+        },
+        {
+          "id": "ch08_anchor_people",
+          "label": "사람 흐름부터 붙든다",
+          "produces": [
+            "set_flag ch08_anchor_secured",
+            "add_stat witness_chain=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch08_anchor_secured",
+        "official_lane",
+        "witness_chain"
+      ]
+    },
+    {
+      "cid": "ch08",
+      "event_id": "EV_CH08_ACTION_A",
+      "title": "배신 장부 확보",
+      "choices": [
+        {
+          "id": "ch08_ledger_1",
+          "label": "장부 원본 봉인을 유지한다",
+          "produces": [
+            "set_flag ch08_ledger_done",
+            "clear_flag ch08_ledger_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat evidence_balance=1",
+            "set_flag p2.ch08_ledger_preserved"
+          ]
+        },
+        {
+          "id": "ch08_ledger_2",
+          "label": "장부를 찢어 배제된 이름을 공개한다",
+          "produces": [
+            "set_flag ch08_ledger_done",
+            "clear_flag ch08_ledger_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat witness_chain=1",
+            "add_stat queue_pressure=1",
+            "set_flag p2.ch08_ledger_damaged"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch08_ledger_done",
+        "ch08_ledger_pending",
+        "evidence_balance",
+        "p2.ch08_ledger_preserved",
+        "witness_chain",
+        "queue_pressure",
+        "p2.ch08_ledger_damaged"
+      ]
+    },
+    {
+      "cid": "ch08",
+      "event_id": "EV_CH08_ACTION_B",
+      "title": "위조 패스 확장",
+      "choices": [
+        {
+          "id": "ch08_passes_1",
+          "label": "위조 패스 발급선을 유지한다",
+          "produces": [
+            "set_flag ch08_passes_done",
+            "clear_flag ch08_passes_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat stamp_auth=1",
+            "sub_stat flood_pressure",
+            "set_flag p2.ch08_forged_pass_intact"
+          ]
+        },
+        {
+          "id": "ch08_passes_2",
+          "label": "위조 패스 원판을 태운다",
+          "produces": [
+            "set_flag ch08_passes_done",
+            "clear_flag ch08_passes_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat queue_pressure=1",
+            "add_stat smoke_density=1",
+            "set_flag p2.ch08_forged_pass_burned"
+          ]
+        },
+        {
+          "id": "ch08_seal_crosscheck",
+          "label": "정식 도장 세트와 위조 패스를 대조한다",
+          "produces": [
+            "set_flag ch08_passes_done",
+            "clear_flag ch08_passes_pending",
+            "remove_item itm_counterfeit_quarantine_pass",
+            "set_flag p2.ch08_seal_crosscheck",
+            "add_stat witness_chain=1"
+          ]
+        },
+        {
+          "id": "ch08_seal_crosscheck_full",
+          "label": "접두부와 발신 기관을 한 서식에서 맞춘다",
+          "produces": [
+            "set_flag ch08_passes_done",
+            "clear_flag ch08_passes_pending",
+            "remove_item itm_counterfeit_quarantine_pass",
+            "set_flag p2.ch08_seal_crosscheck",
+            "set_flag p2.ch08_prefix_owner_traced",
+            "add_stat witness_chain=2"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch08_passes_done",
+        "ch08_passes_pending",
+        "stamp_auth",
+        "flood_pressure",
+        "p2.ch08_forged_pass_intact",
+        "queue_pressure",
+        "smoke_density",
+        "itm_counterfeit_quarantine_pass",
+        "p2.ch08_seal_crosscheck",
+        "witness_chain",
+        "p2.ch08_prefix_owner_traced"
+      ]
+    },
+    {
+      "cid": "ch08",
+      "event_id": "EV_CH08_PREP",
+      "title": "최종 준비",
+      "choices": [
+        {
+          "id": "ch08_prep_1",
+          "label": "장부 묶음을 봉인한다",
+          "produces": [
+            "set_flag ch08_prep_1",
+            "add_stat evidence_balance=1"
+          ]
+        },
+        {
+          "id": "ch08_prep_2",
+          "label": "패스 더미를 정리한다",
+          "produces": [
+            "set_flag ch08_prep_2",
+            "add_stat checkpoint_auth=1",
+            "add_stat flood_pressure=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "evidence_balance",
+        "checkpoint_auth",
+        "flood_pressure"
+      ]
+    },
+    {
+      "cid": "ch08",
+      "event_id": "EV_CH08_BOSS",
+      "title": "봉쇄 제어실 충돌",
+      "choices": [
+        {
+          "id": "ch08_boss_forward",
+          "label": "원본 장부와 패스를 대조해 제어실을 연다",
+          "produces": [
+            "set_flag ch08_boss_clear",
+            "set_flag p2.ch08_clean_access",
+            "add_stat official_lane=1",
+            "add_stat evidence_balance=1"
+          ]
+        },
+        {
+          "id": "ch08_boss_record",
+          "label": "불완전한 기록으로 봉쇄 제어를 우회한다",
+          "produces": [
+            "set_flag ch08_boss_clear",
+            "set_flag p2.ch08_compromised_access",
+            "add_stat witness_chain=1",
+            "add_stat pursuit_meter=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch08_boss_clear",
+        "official_lane",
+        "evidence_balance",
+        "witness_chain",
+        "pursuit_meter"
+      ]
+    },
+    {
+      "cid": "ch09",
+      "event_id": "EV_CH09_APPROACH",
+      "title": "접근선 정리",
+      "choices": [
+        {
+          "id": "ch09_approach_a",
+          "label": "배출 팬을 돌려 연기를 한 칸 뺀다",
+          "produces": [
+            "sub_stat smoke_density",
+            "add_stat queue_pressure=1",
+            "set_flag p2.ch09_vented_smoke"
+          ]
+        },
+        {
+          "id": "ch09_approach_b",
+          "label": "좌석문을 열어 승선 여력을 늘린다",
+          "produces": [
+            "add_stat boarding_capacity=1",
+            "add_stat smoke_density=1",
+            "set_flag p2.ch09_opened_seats"
+          ]
+        }
+      ],
+      "readKeys": [
+        "smoke_density",
+        "queue_pressure",
+        "boarding_capacity"
+      ]
+    },
+    {
+      "cid": "ch09",
+      "event_id": "EV_CH09_ANCHOR",
+      "title": "연기 앵커",
+      "choices": [
+        {
+          "id": "ch09_anchor_hold",
+          "label": "좌석 표식을 배출 앵커에 건다",
+          "produces": [
+            "set_flag ch09_anchor_secured",
+            "set_flag p2.ch09_anchor_seats",
+            "add_stat official_lane=1",
+            "add_stat boarding_capacity=1"
+          ]
+        },
+        {
+          "id": "ch09_anchor_people",
+          "label": "보급 봉인을 배출 앵커에 건다",
+          "produces": [
+            "set_flag ch09_anchor_secured",
+            "set_flag p2.ch09_anchor_supply",
+            "add_stat broker_lane=1",
+            "add_stat harbor_force=1",
+            "add_stat smoke_density=1"
+          ]
+        },
+        {
+          "id": "ch09_anchor_from_truth",
+          "label": "기록을 앞세워 앵커를 건다",
+          "produces": [
+            "add_stat official_lane=1"
+          ]
+        },
+        {
+          "id": "ch09_anchor_from_compassion",
+          "label": "사람을 먼저 세우고 앵커를 건다",
+          "produces": [
+            "add_stat capacity_ethics=1"
+          ]
+        },
+        {
+          "id": "ch09_anchor_from_underworld",
+          "label": "뒷길 연줄로 앵커를 건다",
+          "produces": [
+            "add_stat broker_lane=1"
+          ]
+        },
+        {
+          "id": "ch09_anchor_from_neutral",
+          "label": "받은 도장만으로 앵커를 건다",
+          "produces": [
+            "add_stat stamp_auth=1"
+          ]
+        },
+        {
+          "id": "ch09_anchor_standalone",
+          "label": "앞 회선 없이 앵커를 건다",
+          "produces": [
+            "add_stat queue_pressure=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch09_anchor_secured",
+        "official_lane",
+        "boarding_capacity",
+        "broker_lane",
+        "harbor_force",
+        "smoke_density",
+        "capacity_ethics",
+        "stamp_auth",
+        "queue_pressure"
+      ]
+    },
+    {
+      "cid": "ch09",
+      "event_id": "EV_CH09_ACTION_A",
+      "title": "승선 손목띠 재배분",
+      "choices": [
+        {
+          "id": "ch09_manifest_1",
+          "label": "비어 있는 좌석을 명단에 먼저 붙인다",
+          "produces": [
+            "set_flag ch09_manifest_done",
+            "clear_flag ch09_manifest_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat stamp_auth=1"
+          ]
+        },
+        {
+          "id": "ch09_manifest_2",
+          "label": "아이와 보호자 줄을 먼저 묶는다",
+          "produces": [
+            "set_flag ch09_manifest_done",
+            "clear_flag ch09_manifest_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat queue_pressure=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch09_manifest_done",
+        "ch09_manifest_pending",
+        "stamp_auth",
+        "queue_pressure"
+      ]
+    },
+    {
+      "cid": "ch09",
+      "event_id": "EV_CH09_ACTION_B",
+      "title": "필수 보급 묶음",
+      "choices": [
+        {
+          "id": "ch09_supply_1",
+          "label": "정수 상자를 먼저 묶는다",
+          "produces": [
+            "set_flag ch09_supply_done",
+            "clear_flag ch09_supply_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat smoke_density=1",
+            "sub_stat flood_pressure"
+          ]
+        },
+        {
+          "id": "ch09_supply_2",
+          "label": "응급 상자를 앞줄에 둔다",
+          "produces": [
+            "set_flag ch09_supply_done",
+            "clear_flag ch09_supply_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat queue_pressure=1",
+            "add_stat flood_pressure=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch09_supply_done",
+        "ch09_supply_pending",
+        "smoke_density",
+        "flood_pressure",
+        "queue_pressure"
+      ]
+    },
+    {
+      "cid": "ch09",
+      "event_id": "EV_CH09_PREP",
+      "title": "최종 준비",
+      "choices": [
+        {
+          "id": "ch09_prep_1",
+          "label": "좌석선을 다시 당긴다",
+          "produces": [
+            "set_flag ch09_prep_1",
+            "add_stat queue_pressure=1"
+          ]
+        },
+        {
+          "id": "ch09_prep_2",
+          "label": "보급 동선을 고정한다",
+          "produces": [
+            "set_flag ch09_prep_2",
+            "add_stat checkpoint_auth=1",
+            "add_stat flood_pressure=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "queue_pressure",
+        "checkpoint_auth",
+        "flood_pressure"
+      ]
+    },
+    {
+      "cid": "ch09",
+      "event_id": "EV_CH09_BOSS",
+      "title": "적재 붕괴 억제",
+      "choices": [
+        {
+          "id": "ch09_boss_forward",
+          "label": "연기와 좌석 수치를 맞춰 정면 배출한다",
+          "produces": [
+            "set_flag ch09_boss_clear",
+            "set_flag p2.ch09_triage_controlled",
+            "add_stat official_lane=1",
+            "add_stat boarding_capacity=1"
+          ]
+        },
+        {
+          "id": "ch09_boss_record",
+          "label": "붕괴 전 마지막 배송표를 역송신한다",
+          "produces": [
+            "set_flag ch09_boss_clear",
+            "set_flag p2.ch09_triage_compromised",
+            "add_stat witness_chain=1",
+            "add_stat pursuit_meter=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch09_boss_clear",
+        "official_lane",
+        "boarding_capacity",
+        "witness_chain",
+        "pursuit_meter"
+      ]
+    },
+    {
+      "cid": "ch10",
+      "event_id": "EV_CH10_ENTRY",
+      "title": "침하 항만 진입",
+      "choices": [
+        {
+          "id": "ch10_entry_balanced",
+          "label": "공개 기준을 우선 고정한다",
+          "produces": [
+            "set_flag ch10_access_balanced",
+            "add_stat checkpoint_auth=1",
+            "add_stat stamp_auth=1",
+            "set_flag p2.ch10_receipts_loaded"
+          ]
+        },
+        {
+          "id": "ch10_entry_manifest_only",
+          "label": "계약선 이동량을 우선한다",
+          "produces": [
+            "set_flag ch10_access_manifest_only",
+            "add_stat checkpoint_auth=1",
+            "add_stat smoke_density=1",
+            "set_flag p2.ch10_receipts_loaded"
+          ]
+        },
+        {
+          "id": "ch10_entry_supply_only",
+          "label": "증언 탈출선을 우선한다",
+          "produces": [
+            "set_flag ch10_access_supply_only",
+            "add_stat queue_pressure=1",
+            "add_stat stamp_auth=1",
+            "set_flag p2.ch10_receipts_loaded"
+          ]
+        },
+        {
+          "id": "ch10_entry_unprepared",
+          "label": "빈 적재표를 들고 마지막 관문에 선다",
+          "produces": [
+            "set_flag ch10_access_unprepared",
+            "add_stat queue_pressure=2",
+            "add_stat flood_pressure=1",
+            "set_flag p2.ch10_receipts_loaded"
+          ]
+        }
+      ],
+      "readKeys": [
+        "checkpoint_auth",
+        "stamp_auth",
+        "smoke_density",
+        "queue_pressure",
+        "flood_pressure"
+      ]
+    },
+    {
+      "cid": "ch10",
+      "event_id": "EV_CH10_APPROACH",
+      "title": "접근선 정리",
+      "choices": [
+        {
+          "id": "ch10_approach_a",
+          "label": "앞줄부터 밀어 정리한다",
+          "produces": [
+            "add_stat queue_pressure=1",
+            "add_stat flood_pressure=1"
+          ]
+        },
+        {
+          "id": "ch10_approach_b",
+          "label": "약한 줄부터 붙든다",
+          "produces": [
+            "add_stat stamp_auth=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "queue_pressure",
+        "flood_pressure",
+        "stamp_auth"
+      ]
+    },
+    {
+      "cid": "ch10",
+      "event_id": "EV_CH10_ACTION_A",
+      "title": "최종 공표문 수정",
+      "choices": [
+        {
+          "id": "ch10_notice_1",
+          "label": "승인 기준을 그대로 남긴다",
+          "produces": [
+            "set_flag ch10_notice_done",
+            "clear_flag ch10_notice_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat checkpoint_auth=1"
+          ]
+        },
+        {
+          "id": "ch10_notice_2",
+          "label": "현장 사정을 공표문에 적어 넣는다",
+          "produces": [
+            "set_flag ch10_notice_done",
+            "clear_flag ch10_notice_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat queue_pressure=1"
+          ]
+        },
+        {
+          "id": "ch10_notice_reader_ledger",
+          "label": "압수한 장부를 판독기에 건다",
+          "produces": [
+            "set_flag ch10_notice_done",
+            "clear_flag ch10_notice_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "set_flag ch10_four_slot_verified",
+            "set_flag ch10_seller_named",
+            "add_stat witness_chain=1"
+          ]
+        },
+        {
+          "id": "ch10_notice_reader_pass_only",
+          "label": "위조 패스만 판독기에 건다",
+          "produces": [
+            "set_flag ch10_notice_done",
+            "clear_flag ch10_notice_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "set_flag ch10_four_slot_verified",
+            "add_stat queue_pressure=1"
+          ]
+        },
+        {
+          "id": "ch10_notice_reader_forge_cold",
+          "label": "불탄 공방의 구형 패스를 대조한다",
+          "produces": [
+            "set_flag ch10_notice_done",
+            "clear_flag ch10_notice_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "set_flag ch10_four_slot_verified",
+            "add_stat checkpoint_auth=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch10_notice_done",
+        "ch10_notice_pending",
+        "checkpoint_auth",
+        "queue_pressure",
+        "witness_chain"
+      ]
+    },
+    {
+      "cid": "ch10",
+      "event_id": "EV_CH10_ACTION_B",
+      "title": "탈출선 생존 묶음",
+      "choices": [
+        {
+          "id": "ch10_lifeline_1",
+          "label": "증언 장비를 먼저 싣는다",
+          "produces": [
+            "set_flag ch10_lifeline_done",
+            "clear_flag ch10_lifeline_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat stamp_auth=1",
+            "sub_stat flood_pressure"
+          ]
+        },
+        {
+          "id": "ch10_lifeline_2",
+          "label": "응급 상자를 먼저 싣는다",
+          "produces": [
+            "set_flag ch10_lifeline_done",
+            "clear_flag ch10_lifeline_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat smoke_density=1",
+            "add_stat flood_pressure=1"
+          ]
+        },
+        {
+          "id": "ch10_lifeline_manifest_crosscheck",
+          "label": "인장실 대조 결과를 선적 명부에 겹친다",
+          "produces": [
+            "set_flag ch10_lifeline_done",
+            "clear_flag ch10_lifeline_pending",
+            "grant_loot_table loot:lt_p2_logistics",
+            "add_stat witness_chain=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch10_lifeline_done",
+        "ch10_lifeline_pending",
+        "stamp_auth",
+        "flood_pressure",
+        "smoke_density",
+        "witness_chain"
+      ]
+    },
+    {
+      "cid": "ch10",
+      "event_id": "EV_CH10_PREP",
+      "title": "최종 준비",
+      "choices": [
+        {
+          "id": "ch10_prep_1",
+          "label": "공표문을 잠근다",
+          "produces": [
+            "set_flag ch10_prep_1",
+            "add_stat checkpoint_auth=1"
+          ]
+        },
+        {
+          "id": "ch10_prep_2",
+          "label": "탈출선 적재를 고정한다",
+          "produces": [
+            "set_flag ch10_prep_2",
+            "add_stat witness_chain=1",
+            "add_stat flood_pressure=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "checkpoint_auth",
+        "witness_chain",
+        "flood_pressure"
+      ]
+    },
+    {
+      "cid": "ch10",
+      "event_id": "EV_CH10_BOSS",
+      "title": "부두 붕괴 억제",
+      "choices": [
+        {
+          "id": "ch10_boss_forward",
+          "label": "붕괴선을 몸으로 막는다",
+          "produces": [
+            "set_flag ch10_boss_clear",
+            "add_stat official_lane=1",
+            "add_stat queue_pressure=1"
+          ]
+        },
+        {
+          "id": "ch10_boss_record",
+          "label": "증언표를 끝까지 붙든다",
+          "produces": [
+            "set_flag ch10_boss_clear",
+            "add_stat witness_chain=1",
+            "add_stat pursuit_meter=1"
+          ]
+        },
+        {
+          "id": "ch10_boss_broker",
+          "label": "배수관 우회로 부두 하부를 연다",
+          "produces": [
+            "set_flag ch10_boss_clear",
+            "add_stat broker_lane=1",
+            "add_stat pursuit_meter=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch10_boss_clear",
+        "official_lane",
+        "queue_pressure",
+        "witness_chain",
+        "pursuit_meter",
+        "broker_lane"
+      ]
+    },
+    {
+      "cid": "ch10",
+      "event_id": "EV_CH10_RESULT_OFFICIAL",
+      "title": "공개 질서 장악",
+      "choices": [
+        {
+          "id": "ch10_close_official_convoy",
+          "label": "공개 호송 체계로 마감한다",
+          "produces": [
+            "set_flag ch10_ending_a",
+            "set_flag ch10_chapter_closed",
+            "add_stat official_lane=1",
+            "add_stat capacity_ethics=1",
+            "add_stat queue_pressure=1"
+          ]
+        },
+        {
+          "id": "ch10_close_official_seizure",
+          "label": "통제형 수송선으로 마감한다",
+          "produces": [
+            "set_flag ch10_ending_d",
+            "set_flag ch10_chapter_closed",
+            "add_stat official_lane=1",
+            "add_stat capacity_ethics=1",
+            "add_stat harbor_force=1",
+            "add_stat queue_pressure=1"
+          ]
+        },
+        {
+          "id": "ch10_close_official_sunken",
+          "label": "침하 기록 봉인으로 마감한다",
+          "produces": [
+            "set_flag ch10_ending_e",
+            "set_flag ch10_chapter_closed",
+            "add_stat official_lane=1",
+            "add_stat capacity_ethics=1",
+            "add_stat queue_pressure=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch10_ending_a",
+        "ch10_chapter_closed",
+        "official_lane",
+        "capacity_ethics",
+        "queue_pressure",
+        "ch10_ending_d",
+        "harbor_force",
+        "ch10_ending_e"
+      ]
+    },
+    {
+      "cid": "ch10",
+      "event_id": "EV_CH10_RESULT_BROKER",
+      "title": "계약선 조정",
+      "choices": [
+        {
+          "id": "ch10_close_broker_red",
+          "label": "브로커 이동선 확장으로 마감한다",
+          "produces": [
+            "set_flag ch10_ending_c",
+            "set_flag ch10_chapter_closed",
+            "add_stat broker_lane=1",
+            "add_stat harbor_force=1",
+            "add_stat pursuit_meter=1"
+          ]
+        },
+        {
+          "id": "ch10_close_broker_sunken",
+          "label": "침하 구역 잔류 통제로 마감한다",
+          "produces": [
+            "set_flag ch10_ending_e",
+            "set_flag ch10_chapter_closed",
+            "add_stat broker_lane=1",
+            "add_stat harbor_force=1",
+            "add_stat pursuit_meter=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch10_ending_c",
+        "ch10_chapter_closed",
+        "broker_lane",
+        "harbor_force",
+        "pursuit_meter",
+        "ch10_ending_e"
+      ]
+    },
+    {
+      "cid": "ch10",
+      "event_id": "EV_CH10_RESULT_WITNESS",
+      "title": "증언 탈출선 고정",
+      "choices": [
+        {
+          "id": "ch10_close_witness_ferry",
+          "label": "증언 탈출선 유지로 마감한다",
+          "produces": [
+            "set_flag ch10_ending_b",
+            "set_flag ch10_chapter_closed",
+            "add_stat witness_chain=1",
+            "add_stat capacity_ethics=1",
+            "add_stat stamp_auth=1",
+            "sub_stat witness_chain"
+          ]
+        },
+        {
+          "id": "ch10_close_witness_sunken",
+          "label": "침하 잔류 기록 보존으로 마감한다",
+          "produces": [
+            "set_flag ch10_ending_e",
+            "set_flag ch10_chapter_closed",
+            "add_stat witness_chain=1",
+            "add_stat capacity_ethics=1",
+            "add_stat stamp_auth=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch10_ending_b",
+        "ch10_chapter_closed",
+        "witness_chain",
+        "capacity_ethics",
+        "stamp_auth",
+        "ch10_ending_e"
+      ]
+    },
+    {
+      "cid": "ch11",
+      "event_id": "EV_CH11_ENTRY",
+      "title": "천 개의 차선 진입",
+      "choices": [
+        {
+          "id": "ch11_entry_from_official",
+          "label": "공개 통제 명단을 감사선에 건다",
+          "produces": [
+            "add_stat p3.route_access=1",
+            "add_stat audit_lane=1",
+            "set_flag p3.handoff_official"
+          ]
+        },
+        {
+          "id": "ch11_entry_from_broker",
+          "label": "계약선 장부를 예비 퇴로에 건다",
+          "produces": [
+            "add_stat p3.route_access=1",
+            "add_stat reserve_lane=1",
+            "add_stat p3.sacrifice_load=1",
+            "set_flag p3.handoff_broker"
+          ]
+        },
+        {
+          "id": "ch11_entry_from_witness",
+          "label": "증언 기록을 공개 증거함에 넣는다",
+          "produces": [
+            "add_stat p3.public_evidence=2",
+            "add_stat evidence_lane=1",
+            "add_stat p3.medical_reserve=1",
+            "set_flag p3.handoff_witness"
+          ]
+        },
+        {
+          "id": "ch11_entry_standalone",
+          "label": "빈 인계 칸부터 공개한다",
+          "produces": [
+            "set_flag p3.handoff_standalone"
+          ]
+        }
+      ],
+      "readKeys": [
+        "p3.route_access",
+        "audit_lane",
+        "p3.handoff_official",
+        "reserve_lane",
+        "p3.sacrifice_load",
+        "p3.handoff_broker",
+        "p3.public_evidence",
+        "evidence_lane",
+        "p3.medical_reserve",
+        "p3.handoff_witness",
+        "p3.handoff_standalone"
+      ]
+    },
+    {
+      "cid": "ch11",
+      "event_id": "EV_CH11_ANCHOR",
+      "title": "중계 앵커",
+      "choices": [
+        {
+          "id": "ch11_anchor_audit_finding",
+          "label": "17초 차이를 감사 원본으로 잠근다",
+          "produces": [
+            "set_flag ch11_anchor_secured",
+            "set_flag p3.ch11_anchor_audit",
+            "add_stat audit_lane=1",
+            "add_stat signal_decoder=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1"
+          ]
+        },
+        {
+          "id": "ch11_anchor_public_finding",
+          "label": "삭제 명단을 공개 증거로 배포한다",
+          "produces": [
+            "set_flag ch11_anchor_secured",
+            "set_flag p3.ch11_anchor_public",
+            "add_stat evidence_lane=1",
+            "add_stat p3.sacrifice_load=1"
+          ]
+        },
+        {
+          "id": "ch11_anchor_reserve_finding",
+          "label": "입증되지 않은 생존 신호를 예비선으로 보낸다",
+          "produces": [
+            "set_flag ch11_anchor_secured",
+            "set_flag p3.ch11_anchor_reserve",
+            "add_stat reserve_lane=1",
+            "add_stat p3.medical_reserve=1",
+            "add_stat p3.sacrifice_load=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch11_anchor_secured",
+        "audit_lane",
+        "signal_decoder",
+        "power_router",
+        "p3.power_margin",
+        "evidence_lane",
+        "p3.sacrifice_load",
+        "reserve_lane",
+        "p3.medical_reserve"
+      ]
+    },
+    {
+      "cid": "ch11",
+      "event_id": "EV_CH11_ACTION_A",
+      "title": "중계 척추 복구",
+      "choices": [
+        {
+          "id": "ch11_relay_1",
+          "label": "우선 케이블만 잇는다",
+          "produces": [
+            "set_flag ch11_relay_done",
+            "clear_flag ch11_relay_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "add_stat signal_decoder=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1"
+          ]
+        },
+        {
+          "id": "ch11_relay_2",
+          "label": "차선 태그까지 다시 단다",
+          "produces": [
+            "set_flag ch11_relay_done",
+            "clear_flag ch11_relay_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "add_stat p3.sacrifice_load=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch11_relay_done",
+        "ch11_relay_pending",
+        "signal_decoder",
+        "power_router",
+        "p3.power_margin",
+        "p3.sacrifice_load"
+      ]
+    },
+    {
+      "cid": "ch11",
+      "event_id": "EV_CH11_ACTION_B",
+      "title": "분류 태그 재정렬",
+      "choices": [
+        {
+          "id": "ch11_triage_1",
+          "label": "빠른 차선부터 묶는다",
+          "produces": [
+            "set_flag ch11_triage_done",
+            "clear_flag ch11_triage_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1"
+          ]
+        },
+        {
+          "id": "ch11_triage_2",
+          "label": "느린 차선부터 돌본다",
+          "produces": [
+            "set_flag ch11_triage_done",
+            "clear_flag ch11_triage_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "add_stat signal_decoder=1",
+            "add_stat p3.sacrifice_load=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch11_triage_done",
+        "ch11_triage_pending",
+        "power_router",
+        "p3.power_margin",
+        "signal_decoder",
+        "p3.sacrifice_load"
+      ]
+    },
+    {
+      "cid": "ch11",
+      "event_id": "EV_CH11_PREP",
+      "title": "최종 준비",
+      "choices": [
+        {
+          "id": "ch11_prep_1",
+          "label": "중계 태그를 잠근다",
+          "produces": [
+            "set_flag ch11_prep_1",
+            "add_stat signal_decoder=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1"
+          ]
+        },
+        {
+          "id": "ch11_prep_2",
+          "label": "예비선을 넓힌다",
+          "produces": [
+            "set_flag ch11_prep_2",
+            "add_stat p3.sacrifice_load=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "signal_decoder",
+        "power_router",
+        "p3.power_margin",
+        "p3.sacrifice_load"
+      ]
+    },
+    {
+      "cid": "ch11",
+      "event_id": "EV_CH11_BOSS",
+      "title": "천 개의 차선 결전",
+      "choices": [
+        {
+          "id": "ch11_boss_forward",
+          "label": "중계기 코어에 전력을 넣는다",
+          "produces": [
+            "set_flag ch11_boss_clear",
+            "add_stat audit_lane=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1"
+          ]
+        },
+        {
+          "id": "ch11_boss_record",
+          "label": "코어를 끄고 태그를 붙든다",
+          "produces": [
+            "set_flag ch11_boss_clear",
+            "add_stat reserve_lane=1",
+            "add_stat p3.sacrifice_load=1",
+            "add_stat p3.public_evidence=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch11_boss_clear",
+        "audit_lane",
+        "power_router",
+        "p3.power_margin",
+        "reserve_lane",
+        "p3.sacrifice_load",
+        "p3.public_evidence"
+      ]
+    },
+    {
+      "cid": "ch12",
+      "event_id": "EV_CH12_APPROACH",
+      "title": "접근선 정리",
+      "choices": [
+        {
+          "id": "ch12_approach_a",
+          "label": "가중 점수 상위 줄부터 통과시킨다",
+          "produces": [
+            "add_stat queue_pressure=2",
+            "add_stat p3.sacrifice_load=1",
+            "set_flag p3.ch12_weighted_queue"
+          ]
+        },
+        {
+          "id": "ch12_approach_b",
+          "label": "원점수와 재난 가중치를 공개 대조한다",
+          "produces": [
+            "add_stat signal_decoder=1",
+            "add_stat p3.public_evidence=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1",
+            "set_flag p3.ch12_raw_scores_open"
+          ]
+        }
+      ],
+      "readKeys": [
+        "queue_pressure",
+        "p3.sacrifice_load",
+        "signal_decoder",
+        "p3.public_evidence",
+        "power_router",
+        "p3.power_margin"
+      ]
+    },
+    {
+      "cid": "ch12",
+      "event_id": "EV_CH12_ANCHOR",
+      "title": "허브 앵커",
+      "choices": [
+        {
+          "id": "ch12_anchor_hold",
+          "label": "기준선을 먼저 고정한다",
+          "produces": [
+            "set_flag ch12_anchor_secured",
+            "add_stat audit_lane=1"
+          ]
+        },
+        {
+          "id": "ch12_anchor_people",
+          "label": "사람 흐름부터 붙든다",
+          "produces": [
+            "set_flag ch12_anchor_secured",
+            "add_stat reserve_lane=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch12_anchor_secured",
+        "audit_lane",
+        "reserve_lane"
+      ]
+    },
+    {
+      "cid": "ch12",
+      "event_id": "EV_CH12_ACTION_A",
+      "title": "감사 표식 정렬",
+      "choices": [
+        {
+          "id": "ch12_audit_1",
+          "label": "원점수 기준으로 대기열을 다시 세운다",
+          "produces": [
+            "set_flag ch12_audit_done",
+            "clear_flag ch12_audit_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "add_stat audit_lane=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1",
+            "sub_stat queue_pressure",
+            "add_stat p3.public_evidence=1",
+            "set_flag p3.ch12_bias_exposed"
+          ]
+        },
+        {
+          "id": "ch12_audit_2",
+          "label": "현장 재량 점수로 컷을 덮어쓴다",
+          "produces": [
+            "set_flag ch12_audit_done",
+            "clear_flag ch12_audit_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "add_stat signal_decoder=1",
+            "add_stat p3.sacrifice_load=1",
+            "add_stat queue_pressure=2",
+            "set_flag p3.ch12_score_override"
+          ]
+        },
+        {
+          "id": "ch12_audit_name_owner",
+          "label": "가중치를 넣은 사람을 표에서 짚는다",
+          "produces": [
+            "set_flag p3.ch12_weighting_owner_named",
+            "add_stat audit_lane=1",
+            "add_stat capacity_pressure=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch12_audit_done",
+        "ch12_audit_pending",
+        "audit_lane",
+        "power_router",
+        "p3.power_margin",
+        "queue_pressure",
+        "p3.public_evidence",
+        "signal_decoder",
+        "p3.sacrifice_load",
+        "p3.ch12_weighting_owner_named",
+        "capacity_pressure"
+      ]
+    },
+    {
+      "cid": "ch12",
+      "event_id": "EV_CH12_ACTION_B",
+      "title": "호출부호 복원",
+      "choices": [
+        {
+          "id": "ch12_callsign_1",
+          "label": "삭제 호출부호를 원점수표에 복원한다",
+          "produces": [
+            "set_flag ch12_callsign_done",
+            "clear_flag ch12_callsign_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "add_stat signal_decoder=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1",
+            "sub_stat queue_pressure",
+            "add_stat p3.public_evidence=1",
+            "set_flag p3.ch12_callsign_restored",
+            "grant_item itm_witness_audio_capsule"
+          ]
+        },
+        {
+          "id": "ch12_callsign_2",
+          "label": "새 호출부호로 누락자를 합친다",
+          "produces": [
+            "set_flag ch12_callsign_done",
+            "clear_flag ch12_callsign_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "add_stat reserve_lane=1",
+            "add_stat p3.sacrifice_load=1",
+            "add_stat queue_pressure=1",
+            "set_flag p3.ch12_callsign_merged",
+            "grant_item itm_witness_audio_capsule"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch12_callsign_done",
+        "ch12_callsign_pending",
+        "signal_decoder",
+        "power_router",
+        "p3.power_margin",
+        "queue_pressure",
+        "p3.public_evidence",
+        "itm_witness_audio_capsule",
+        "reserve_lane",
+        "p3.sacrifice_load"
+      ]
+    },
+    {
+      "cid": "ch12",
+      "event_id": "EV_CH12_PREP",
+      "title": "최종 준비",
+      "choices": [
+        {
+          "id": "ch12_prep_1",
+          "label": "감사 바인더를 닫는다",
+          "produces": [
+            "set_flag ch12_prep_1",
+            "add_stat audit_lane=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1"
+          ]
+        },
+        {
+          "id": "ch12_prep_2",
+          "label": "호출부호판을 남긴다",
+          "produces": [
+            "set_flag ch12_prep_2",
+            "add_stat reserve_lane=1",
+            "add_stat p3.sacrifice_load=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "audit_lane",
+        "power_router",
+        "p3.power_margin",
+        "reserve_lane",
+        "p3.sacrifice_load"
+      ]
+    },
+    {
+      "cid": "ch12",
+      "event_id": "EV_CH12_BOSS",
+      "title": "편향 기지 결전",
+      "choices": [
+        {
+          "id": "ch12_boss_forward",
+          "label": "조작 전후 점수표를 같은 화면에 고정한다",
+          "produces": [
+            "set_flag ch12_boss_clear",
+            "add_stat audit_lane=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1",
+            "set_flag p3.ch12_bias_exposed"
+          ]
+        },
+        {
+          "id": "ch12_boss_record",
+          "label": "가중 점수표를 봉인한 채 대기열을 넘긴다",
+          "produces": [
+            "set_flag ch12_boss_clear",
+            "add_stat reserve_lane=1",
+            "add_stat p3.sacrifice_load=1",
+            "add_stat p3.public_evidence=1",
+            "set_flag p3.ch12_bias_carried"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch12_boss_clear",
+        "audit_lane",
+        "power_router",
+        "p3.power_margin",
+        "reserve_lane",
+        "p3.sacrifice_load",
+        "p3.public_evidence"
+      ]
+    },
+    {
+      "cid": "ch13",
+      "event_id": "EV_CH13_APPROACH",
+      "title": "접근선 정리",
+      "choices": [
+        {
+          "id": "ch13_approach_a",
+          "label": "원본 증거 슬롯의 봉인을 유지한다",
+          "produces": [
+            "add_stat queue_pressure=1",
+            "set_flag p3.ch13_evidence_locked",
+            "add_stat p3.public_evidence=1",
+            "add_stat contamination=1"
+          ]
+        },
+        {
+          "id": "ch13_approach_b",
+          "label": "봉인을 깨고 생존자를 먼저 꺼낸다",
+          "produces": [
+            "add_stat signal_decoder=1",
+            "set_flag p3.ch13_survivor_rescued",
+            "add_stat p3.medical_reserve=1",
+            "add_stat contamination=2",
+            "add_stat p3.sacrifice_load=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "queue_pressure",
+        "p3.ch13_evidence_locked",
+        "p3.public_evidence",
+        "contamination",
+        "signal_decoder",
+        "p3.medical_reserve",
+        "p3.sacrifice_load"
+      ]
+    },
+    {
+      "cid": "ch13",
+      "event_id": "EV_CH13_ANCHOR",
+      "title": "백색 앵커",
+      "choices": [
+        {
+          "id": "ch13_anchor_hold",
+          "label": "기준선을 먼저 고정한다",
+          "produces": [
+            "set_flag ch13_anchor_secured",
+            "add_stat audit_lane=1"
+          ]
+        },
+        {
+          "id": "ch13_anchor_people",
+          "label": "사람 흐름부터 붙든다",
+          "produces": [
+            "set_flag ch13_anchor_secured",
+            "add_stat reserve_lane=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch13_anchor_secured",
+        "audit_lane",
+        "reserve_lane"
+      ]
+    },
+    {
+      "cid": "ch13",
+      "event_id": "EV_CH13_ACTION_A",
+      "title": "냉동 선반 확인",
+      "choices": [
+        {
+          "id": "ch13_freezer_1",
+          "label": "봉인 슬롯을 저온 스캐너로 검증한다",
+          "produces": [
+            "set_flag ch13_freezer_done",
+            "clear_flag ch13_freezer_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "add_stat evidence_lane=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1",
+            "add_stat p3.public_evidence=1",
+            "add_stat contamination=1"
+          ]
+        },
+        {
+          "id": "ch13_freezer_2",
+          "label": "녹기 전에 환자 약품부터 꺼낸다",
+          "produces": [
+            "set_flag ch13_freezer_done",
+            "clear_flag ch13_freezer_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "add_stat signal_decoder=1",
+            "add_stat p3.sacrifice_load=1",
+            "add_stat p3.medical_reserve=1",
+            "add_stat contamination=2",
+            "set_flag p3.ch13_survivor_rescued"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch13_freezer_done",
+        "ch13_freezer_pending",
+        "evidence_lane",
+        "power_router",
+        "p3.power_margin",
+        "p3.public_evidence",
+        "contamination",
+        "signal_decoder",
+        "p3.sacrifice_load",
+        "p3.medical_reserve"
+      ]
+    },
+    {
+      "cid": "ch13",
+      "event_id": "EV_CH13_ACTION_B",
+      "title": "보관 슬롯 선택",
+      "choices": [
+        {
+          "id": "ch13_slots_1",
+          "label": "원본 슬롯을 냉각 전력선에 고정한다",
+          "produces": [
+            "set_flag ch13_slots_done",
+            "clear_flag ch13_slots_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "add_stat reserve_lane=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1",
+            "add_stat p3.public_evidence=1",
+            "add_stat contamination=1"
+          ]
+        },
+        {
+          "id": "ch13_slots_2",
+          "label": "구조 들것에 냉각 슬롯을 양보한다",
+          "produces": [
+            "set_flag ch13_slots_done",
+            "clear_flag ch13_slots_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "add_stat queue_pressure=1",
+            "add_stat p3.sacrifice_load=1",
+            "add_stat p3.medical_reserve=1",
+            "add_stat contamination=2",
+            "set_flag p3.ch13_survivor_rescued"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch13_slots_done",
+        "ch13_slots_pending",
+        "reserve_lane",
+        "power_router",
+        "p3.power_margin",
+        "p3.public_evidence",
+        "contamination",
+        "queue_pressure",
+        "p3.sacrifice_load",
+        "p3.medical_reserve"
+      ]
+    },
+    {
+      "cid": "ch13",
+      "event_id": "EV_CH13_PREP",
+      "title": "최종 준비",
+      "choices": [
+        {
+          "id": "ch13_prep_1",
+          "label": "약품 상자를 봉인한다",
+          "produces": [
+            "set_flag ch13_prep_1",
+            "add_stat audit_lane=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1"
+          ]
+        },
+        {
+          "id": "ch13_prep_2",
+          "label": "기록 장치를 남긴다",
+          "produces": [
+            "set_flag ch13_prep_2",
+            "add_stat reserve_lane=1",
+            "add_stat p3.sacrifice_load=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "audit_lane",
+        "power_router",
+        "p3.power_margin",
+        "reserve_lane",
+        "p3.sacrifice_load"
+      ]
+    },
+    {
+      "cid": "ch13",
+      "event_id": "EV_CH13_BOSS",
+      "title": "백색 기록 결전",
+      "choices": [
+        {
+          "id": "ch13_boss_forward",
+          "label": "해동 경보 전에 원본 해시를 송출한다",
+          "produces": [
+            "set_flag ch13_boss_clear",
+            "add_stat audit_lane=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1",
+            "add_stat p3.public_evidence=1",
+            "set_flag p3.ch13_archive_preserved"
+          ]
+        },
+        {
+          "id": "ch13_boss_record",
+          "label": "원본을 포기하고 마지막 환자를 운반한다",
+          "produces": [
+            "set_flag ch13_boss_clear",
+            "add_stat reserve_lane=1",
+            "add_stat p3.sacrifice_load=1",
+            "add_stat p3.public_evidence=1",
+            "add_stat p3.medical_reserve=1",
+            "set_flag p3.ch13_archive_abandoned"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch13_boss_clear",
+        "audit_lane",
+        "power_router",
+        "p3.power_margin",
+        "p3.public_evidence",
+        "p3.ch13_archive_preserved",
+        "reserve_lane",
+        "p3.sacrifice_load",
+        "p3.medical_reserve"
+      ]
+    },
+    {
+      "cid": "ch14",
+      "event_id": "EV_CH14_APPROACH",
+      "title": "접근선 정리",
+      "choices": [
+        {
+          "id": "ch14_approach_a",
+          "label": "응급 병상과 증거 냉동고를 같은 회선에 묶는다",
+          "produces": [
+            "add_stat queue_pressure=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1",
+            "set_flag p3.ch14_clinic_archive_grid"
+          ]
+        },
+        {
+          "id": "ch14_approach_b",
+          "label": "통신 복도를 살리고 병상을 수동 호흡으로 돌린다",
+          "produces": [
+            "add_stat signal_decoder=1",
+            "add_stat p3.sacrifice_load=1",
+            "set_flag p3.ch14_relay_over_clinic"
+          ]
+        }
+      ],
+      "readKeys": [
+        "queue_pressure",
+        "power_router",
+        "p3.power_margin",
+        "signal_decoder",
+        "p3.sacrifice_load"
+      ]
+    },
+    {
+      "cid": "ch14",
+      "event_id": "EV_CH14_ANCHOR",
+      "title": "전력 앵커",
+      "choices": [
+        {
+          "id": "ch14_anchor_hold",
+          "label": "기준선을 먼저 고정한다",
+          "produces": [
+            "set_flag ch14_anchor_secured",
+            "add_stat audit_lane=1"
+          ]
+        },
+        {
+          "id": "ch14_anchor_people",
+          "label": "사람 흐름부터 붙든다",
+          "produces": [
+            "set_flag ch14_anchor_secured",
+            "add_stat reserve_lane=1"
+          ]
+        },
+        {
+          "id": "ch14_anchor_from_official",
+          "label": "검문 기준으로 앵커를 건다",
+          "produces": [
+            "add_stat audit_lane=1"
+          ]
+        },
+        {
+          "id": "ch14_anchor_from_broker",
+          "label": "예비 회선을 끌어 앵커를 건다",
+          "produces": [
+            "add_stat reserve_lane=1"
+          ]
+        },
+        {
+          "id": "ch14_anchor_from_witness",
+          "label": "증언 묶음으로 앵커를 건다",
+          "produces": [
+            "add_stat evidence_lane=1"
+          ]
+        },
+        {
+          "id": "ch14_anchor_standalone",
+          "label": "앞 회선 없이 앵커를 건다",
+          "produces": [
+            "add_stat p3.power_margin=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch14_anchor_secured",
+        "audit_lane",
+        "reserve_lane",
+        "evidence_lane",
+        "p3.power_margin"
+      ]
+    },
+    {
+      "cid": "ch14",
+      "event_id": "EV_CH14_ACTION_A",
+      "title": "스위치 앞 우선순위",
+      "choices": [
+        {
+          "id": "ch14_breaker_1",
+          "label": "응급 병상 차단기를 먼저 올린다",
+          "produces": [
+            "set_flag ch14_breaker_done",
+            "clear_flag ch14_breaker_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "add_stat p3.power_margin=1",
+            "sub_stat power_router",
+            "set_flag p3.ch14_clinic_powered"
+          ]
+        },
+        {
+          "id": "ch14_breaker_2",
+          "label": "병상을 수동 호흡으로 전환한다",
+          "produces": [
+            "set_flag ch14_breaker_done",
+            "clear_flag ch14_breaker_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "add_stat p3.sacrifice_load=1",
+            "set_flag p3.ch14_clinic_manual"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch14_breaker_done",
+        "ch14_breaker_pending",
+        "p3.power_margin",
+        "power_router",
+        "p3.sacrifice_load"
+      ]
+    },
+    {
+      "cid": "ch14",
+      "event_id": "EV_CH14_ACTION_B",
+      "title": "희생 구간 표식",
+      "choices": [
+        {
+          "id": "ch14_lines_1",
+          "label": "증거 냉동고 라인을 통신선과 분리한다",
+          "produces": [
+            "set_flag ch14_lines_done",
+            "clear_flag ch14_lines_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "add_stat p3.sacrifice_load=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1",
+            "set_flag p3.ch14_archive_powered"
+          ]
+        },
+        {
+          "id": "ch14_lines_2",
+          "label": "증거 냉동고를 끄고 통신선을 살린다",
+          "produces": [
+            "set_flag ch14_lines_done",
+            "clear_flag ch14_lines_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "add_stat p3.power_margin=1",
+            "add_stat p3.sacrifice_load=1",
+            "set_flag p3.ch14_archive_dark"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch14_lines_done",
+        "ch14_lines_pending",
+        "p3.sacrifice_load",
+        "power_router",
+        "p3.power_margin"
+      ]
+    },
+    {
+      "cid": "ch14",
+      "event_id": "EV_CH14_PREP",
+      "title": "최종 준비",
+      "choices": [
+        {
+          "id": "ch14_prep_1",
+          "label": "차단기를 잠근다",
+          "produces": [
+            "set_flag ch14_prep_1",
+            "add_stat p3.power_margin=1",
+            "sub_stat power_router"
+          ]
+        },
+        {
+          "id": "ch14_prep_2",
+          "label": "희생 구간을 공표한다",
+          "produces": [
+            "set_flag ch14_prep_2",
+            "add_stat reserve_lane=1",
+            "add_stat p3.sacrifice_load=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "p3.power_margin",
+        "power_router",
+        "reserve_lane",
+        "p3.sacrifice_load"
+      ]
+    },
+    {
+      "cid": "ch14",
+      "event_id": "EV_CH14_BOSS",
+      "title": "스위치 앞의 희생",
+      "choices": [
+        {
+          "id": "ch14_boss_forward",
+          "label": "스위치 앞을 지킨다",
+          "produces": [
+            "set_flag ch14_boss_clear",
+            "add_stat audit_lane=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1"
+          ]
+        },
+        {
+          "id": "ch14_boss_record",
+          "label": "기록을 켠 채 버틴다",
+          "produces": [
+            "set_flag ch14_boss_clear",
+            "add_stat reserve_lane=1",
+            "add_stat p3.sacrifice_load=1",
+            "add_stat p3.public_evidence=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch14_boss_clear",
+        "audit_lane",
+        "power_router",
+        "p3.power_margin",
+        "reserve_lane",
+        "p3.sacrifice_load",
+        "p3.public_evidence"
+      ]
+    },
+    {
+      "cid": "ch15",
+      "event_id": "EV_CH15_APPROACH",
+      "title": "접근선 정리",
+      "choices": [
+        {
+          "id": "ch15_approach_a",
+          "label": "CH12 조작 전후표로 대피 순번을 재심한다",
+          "produces": [
+            "add_stat queue_pressure=1",
+            "add_stat p3.route_access=1",
+            "set_flag p3.ch15_audit_callback"
+          ]
+        },
+        {
+          "id": "ch15_approach_b",
+          "label": "CH13 구조 명단과 의료 예비로 사람부터 넘긴다",
+          "produces": [
+            "add_stat signal_decoder=1",
+            "add_stat p3.medical_reserve=1",
+            "add_stat p3.sacrifice_load=1",
+            "set_flag p3.ch15_rescue_callback"
+          ]
+        }
+      ],
+      "readKeys": [
+        "queue_pressure",
+        "p3.route_access",
+        "signal_decoder",
+        "p3.medical_reserve",
+        "p3.sacrifice_load"
+      ]
+    },
+    {
+      "cid": "ch15",
+      "event_id": "EV_CH15_ANCHOR",
+      "title": "중계 앵커",
+      "choices": [
+        {
+          "id": "ch15_anchor_hold",
+          "label": "CH14 전력 여유로 봉인 송신기를 고정한다",
+          "produces": [
+            "set_flag ch15_anchor_secured",
+            "add_stat audit_lane=1",
+            "add_stat p3.route_access=1",
+            "set_flag p3.ch15_power_callback"
+          ]
+        },
+        {
+          "id": "ch15_anchor_people",
+          "label": "CH14 잔류조가 사람 손으로 중계를 잇는다",
+          "produces": [
+            "set_flag ch15_anchor_secured",
+            "add_stat reserve_lane=1",
+            "add_stat p3.medical_reserve=1",
+            "add_stat p3.sacrifice_load=1",
+            "set_flag p3.ch15_human_relay"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch15_anchor_secured",
+        "audit_lane",
+        "p3.route_access",
+        "reserve_lane",
+        "p3.medical_reserve",
+        "p3.sacrifice_load"
+      ]
+    },
+    {
+      "cid": "ch15",
+      "event_id": "EV_CH15_ACTION_A",
+      "title": "대피 순번 고정",
+      "choices": [
+        {
+          "id": "ch15_evac_1",
+          "label": "부상자 우선 순번을 적는다",
+          "produces": [
+            "set_flag ch15_evac_done",
+            "clear_flag ch15_evac_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "add_stat audit_lane=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1",
+            "grant_item itm_quarantine_transfer_slip"
+          ]
+        },
+        {
+          "id": "ch15_evac_2",
+          "label": "중계 인력 우선 순번을 적는다",
+          "produces": [
+            "set_flag ch15_evac_done",
+            "clear_flag ch15_evac_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "add_stat queue_pressure=1",
+            "add_stat p3.sacrifice_load=1",
+            "grant_item itm_quarantine_transfer_slip"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch15_evac_done",
+        "ch15_evac_pending",
+        "audit_lane",
+        "power_router",
+        "p3.power_margin",
+        "itm_quarantine_transfer_slip",
+        "queue_pressure",
+        "p3.sacrifice_load"
+      ]
+    },
+    {
+      "cid": "ch15",
+      "event_id": "EV_CH15_ACTION_B",
+      "title": "잔류 인수 정리",
+      "choices": [
+        {
+          "id": "ch15_handoff_1",
+          "label": "책임자 한 명에게 몰아준다",
+          "produces": [
+            "set_flag ch15_handoff_done",
+            "clear_flag ch15_handoff_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "add_stat reserve_lane=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1"
+          ]
+        },
+        {
+          "id": "ch15_handoff_2",
+          "label": "인수를 나눠 맡긴다",
+          "produces": [
+            "set_flag ch15_handoff_done",
+            "clear_flag ch15_handoff_pending",
+            "grant_loot_table loot:lt_p3_server",
+            "add_stat p3.sacrifice_load=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch15_handoff_done",
+        "ch15_handoff_pending",
+        "reserve_lane",
+        "power_router",
+        "p3.power_margin",
+        "p3.sacrifice_load"
+      ]
+    },
+    {
+      "cid": "ch15",
+      "event_id": "EV_CH15_PREP",
+      "title": "최종 준비",
+      "choices": [
+        {
+          "id": "ch15_prep_1",
+          "label": "순번판을 봉인한다",
+          "produces": [
+            "set_flag ch15_prep_1",
+            "add_stat audit_lane=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1"
+          ]
+        },
+        {
+          "id": "ch15_prep_2",
+          "label": "잔류 표식을 남긴다",
+          "produces": [
+            "set_flag ch15_prep_2",
+            "add_stat reserve_lane=1",
+            "add_stat p3.sacrifice_load=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "audit_lane",
+        "power_router",
+        "p3.power_margin",
+        "reserve_lane",
+        "p3.sacrifice_load"
+      ]
+    },
+    {
+      "cid": "ch15",
+      "event_id": "EV_CH15_BOSS",
+      "title": "봉인 중계선 결전",
+      "choices": [
+        {
+          "id": "ch15_boss_forward",
+          "label": "누적 접근권과 전력으로 봉인 절차를 통과한다",
+          "produces": [
+            "set_flag ch15_boss_clear",
+            "add_stat audit_lane=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1",
+            "set_flag p3.ch15_audit_payoff"
+          ]
+        },
+        {
+          "id": "ch15_boss_record",
+          "label": "의료 예비와 잔류조로 기록을 직접 운반한다",
+          "produces": [
+            "set_flag ch15_boss_clear",
+            "add_stat reserve_lane=1",
+            "add_stat p3.sacrifice_load=1",
+            "add_stat p3.public_evidence=1",
+            "add_stat p3.medical_reserve=1",
+            "set_flag p3.ch15_rescue_payoff"
+          ]
+        },
+        {
+          "id": "ch15_boss_reveal",
+          "label": "증거·전력·희생 명단을 함께 공개한다",
+          "produces": [
+            "set_flag ch15_boss_clear",
+            "set_flag p3.archive_revealed",
+            "add_stat evidence_lane=1",
+            "sub_stat power_router",
+            "add_stat p3.power_margin=1",
+            "add_stat p3.sacrifice_load=1",
+            "set_flag p3.ch15_full_payoff"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch15_boss_clear",
+        "audit_lane",
+        "power_router",
+        "p3.power_margin",
+        "reserve_lane",
+        "p3.sacrifice_load",
+        "p3.public_evidence",
+        "p3.medical_reserve",
+        "evidence_lane"
+      ]
+    },
+    {
+      "cid": "ch15",
+      "event_id": "EV_CH15_RESULT_EVIDENCE",
+      "title": "잔류 인수",
+      "choices": [
+        {
+          "id": "ch15_close_evidence_public",
+          "label": "공개 파열로 정리한다",
+          "produces": [
+            "set_flag ch15_ending_b",
+            "set_flag ch15_chapter_closed",
+            "add_stat evidence_lane=1",
+            "add_stat p3.public_evidence=1",
+            "add_stat p3.sacrifice_load=1"
+          ]
+        },
+        {
+          "id": "ch15_close_evidence_sacrifice",
+          "label": "희생 회랑으로 넘긴다",
+          "produces": [
+            "set_flag ch15_ending_e",
+            "set_flag ch15_chapter_closed",
+            "add_stat evidence_lane=1",
+            "add_stat p3.public_evidence=1",
+            "add_stat p3.sacrifice_load=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch15_ending_b",
+        "ch15_chapter_closed",
+        "evidence_lane",
+        "p3.public_evidence",
+        "p3.sacrifice_load",
+        "ch15_ending_e"
+      ]
+    },
+    {
+      "cid": "ch15",
+      "event_id": "EV_CH15_RESULT_RESERVE",
+      "title": "중계선 잔류",
+      "choices": [
+        {
+          "id": "ch15_close_reserve_cold",
+          "label": "냉정한 자비로 남긴다",
+          "produces": [
+            "set_flag ch15_ending_c",
+            "set_flag ch15_chapter_closed",
+            "add_stat reserve_lane=1",
+            "add_stat p3.medical_reserve=1",
+            "add_stat p3.power_margin=1"
+          ]
+        },
+        {
+          "id": "ch15_close_reserve_sealed",
+          "label": "봉인 중계선을 남긴다",
+          "produces": [
+            "set_flag ch15_ending_d",
+            "set_flag ch15_chapter_closed",
+            "add_stat reserve_lane=1",
+            "add_stat p3.medical_reserve=1",
+            "add_stat p3.power_margin=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch15_ending_c",
+        "ch15_chapter_closed",
+        "reserve_lane",
+        "p3.medical_reserve",
+        "p3.power_margin",
+        "ch15_ending_d"
+      ]
+    },
+    {
+      "cid": "ch16",
+      "event_id": "EV_CH16_ENTRY",
+      "title": "균열 항만 진입",
+      "choices": [
+        {
+          "id": "ch16_entry_from_evidence",
+          "label": "공개 증거를 증언 부표에 묶는다",
+          "produces": [
+            "add_stat witness_score=2",
+            "add_stat public_support=1",
+            "set_flag p4.handoff_evidence"
+          ]
+        },
+        {
+          "id": "ch16_entry_from_reserve",
+          "label": "의료 예비를 구조 사다리에 싣는다",
+          "produces": [
+            "add_stat solidarity_score=2",
+            "add_stat capacity_pressure=1",
+            "set_flag p4.handoff_reserve"
+          ]
+        },
+        {
+          "id": "ch16_entry_from_sacrifice",
+          "label": "희생 부하를 질서표에 공개한다",
+          "produces": [
+            "add_stat order_score=1",
+            "add_stat broadcast_ready=1",
+            "add_stat capacity_pressure=1",
+            "set_flag p4.handoff_sacrifice"
+          ]
+        },
+        {
+          "id": "ch16_entry_standalone",
+          "label": "빈 부표에 첫 이름을 적는다",
+          "produces": [
+            "set_flag p4.handoff_standalone"
+          ]
+        }
+      ],
+      "readKeys": [
+        "witness_score",
+        "public_support",
+        "p4.handoff_evidence",
+        "solidarity_score",
+        "capacity_pressure",
+        "p4.handoff_reserve",
+        "order_score",
+        "broadcast_ready",
+        "p4.handoff_sacrifice",
+        "p4.handoff_standalone"
+      ]
+    },
+    {
+      "cid": "ch16",
+      "event_id": "EV_CH16_APPROACH",
+      "title": "부두 압박선 정리",
+      "choices": [
+        {
+          "id": "ch16_approach_a",
+          "label": "앞줄부터 밀어 정리한다",
+          "produces": [
+            "add_stat capacity_pressure=1"
+          ]
+        },
+        {
+          "id": "ch16_approach_b",
+          "label": "약한 줄부터 붙든다",
+          "produces": [
+            "add_stat public_support=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "capacity_pressure",
+        "public_support"
+      ]
+    },
+    {
+      "cid": "ch16",
+      "event_id": "EV_CH16_ANCHOR",
+      "title": "방파제 앵커",
+      "choices": [
+        {
+          "id": "ch16_anchor_hold",
+          "label": "기준선을 먼저 고정한다",
+          "produces": [
+            "set_flag ch16_anchor_secured",
+            "add_stat order_score=1"
+          ]
+        },
+        {
+          "id": "ch16_anchor_people",
+          "label": "사람 흐름부터 붙든다",
+          "produces": [
+            "set_flag ch16_anchor_secured",
+            "add_stat solidarity_score=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch16_anchor_secured",
+        "order_score",
+        "solidarity_score"
+      ]
+    },
+    {
+      "cid": "ch16",
+      "event_id": "EV_CH16_ACTION_B",
+      "title": "증언 부표 고정",
+      "choices": [
+        {
+          "id": "ch16_broadcast_1",
+          "label": "이름을 먼저 띄운다",
+          "produces": [
+            "sub_stat field_actions_remaining",
+            "set_flag ch16_broadcast_done",
+            "clear_flag ch16_broadcast_pending",
+            "grant_loot_table loot:lt_p4_office",
+            "add_stat witness_score=1"
+          ]
+        },
+        {
+          "id": "ch16_broadcast_2",
+          "label": "상황을 먼저 띄운다",
+          "produces": [
+            "sub_stat field_actions_remaining",
+            "set_flag ch16_broadcast_done",
+            "clear_flag ch16_broadcast_pending",
+            "grant_loot_table loot:lt_p4_office",
+            "add_stat public_support=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch16_broadcast_done",
+        "ch16_broadcast_pending",
+        "witness_score",
+        "public_support"
+      ]
+    },
+    {
+      "cid": "ch16",
+      "event_id": "EV_CH16_PREP",
+      "title": "최종 준비",
+      "choices": [
+        {
+          "id": "ch16_prep_1",
+          "label": "질서표를 묶는다",
+          "produces": [
+            "set_flag ch16_prep_1",
+            "add_stat capacity_pressure=1"
+          ]
+        },
+        {
+          "id": "ch16_prep_2",
+          "label": "사다리를 열어 둔다",
+          "produces": [
+            "set_flag ch16_prep_2",
+            "add_stat broadcast_ready=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "capacity_pressure",
+        "broadcast_ready"
+      ]
+    },
+    {
+      "cid": "ch16",
+      "event_id": "EV_CH16_BOSS",
+      "title": "균열 항만 결전",
+      "choices": [
+        {
+          "id": "ch16_boss_forward",
+          "label": "인수대에 순서를 넘긴다",
+          "produces": [
+            "set_flag ch16_boss_clear",
+            "add_stat order_score=1"
+          ]
+        },
+        {
+          "id": "ch16_boss_record",
+          "label": "부표에 이름을 묶는다",
+          "produces": [
+            "set_flag ch16_boss_clear",
+            "add_stat witness_score=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch16_boss_clear",
+        "order_score",
+        "witness_score"
+      ]
+    },
+    {
+      "cid": "ch17",
+      "event_id": "EV_CH17_ENTRY",
+      "title": "파편 수문 진입",
+      "choices": [
+        {
+          "id": "ch17_entry_go",
+          "label": "녹슨 수문 틈을 벌린다",
+          "produces": []
+        },
+        {
+          "id": "ch17_entry_succession_carried",
+          "label": "인수한 완장을 차고 수문에 선다",
+          "produces": [
+            "add_stat order_score=1",
+            "add_stat capacity_pressure=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "order_score",
+        "capacity_pressure"
+      ]
+    },
+    {
+      "cid": "ch17",
+      "event_id": "EV_CH17_APPROACH",
+      "title": "수문 압박선 정리",
+      "choices": [
+        {
+          "id": "ch17_approach_a",
+          "label": "앞줄부터 밀어 정리한다",
+          "produces": [
+            "add_stat capacity_pressure=1"
+          ]
+        },
+        {
+          "id": "ch17_approach_b",
+          "label": "약한 줄부터 붙든다",
+          "produces": [
+            "add_stat public_support=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "capacity_pressure",
+        "public_support"
+      ]
+    },
+    {
+      "cid": "ch17",
+      "event_id": "EV_CH17_ANCHOR",
+      "title": "수문 앵커",
+      "choices": [
+        {
+          "id": "ch17_anchor_hold",
+          "label": "기준선을 먼저 고정한다",
+          "produces": [
+            "set_flag ch17_anchor_secured",
+            "add_stat order_score=1"
+          ]
+        },
+        {
+          "id": "ch17_anchor_people",
+          "label": "사람 흐름부터 붙든다",
+          "produces": [
+            "set_flag ch17_anchor_secured",
+            "add_stat solidarity_score=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch17_anchor_secured",
+        "order_score",
+        "solidarity_score"
+      ]
+    },
+    {
+      "cid": "ch17",
+      "event_id": "EV_CH17_ACTION_A",
+      "title": "수문 우선순위 고정",
+      "choices": [
+        {
+          "id": "ch17_queue_1",
+          "label": "메인 수문을 먼저 살린다",
+          "produces": [
+            "sub_stat field_actions_remaining",
+            "set_flag ch17_queue_done",
+            "clear_flag ch17_queue_pending",
+            "grant_loot_table loot:lt_p4_office",
+            "add_stat order_score=1"
+          ]
+        },
+        {
+          "id": "ch17_queue_2",
+          "label": "외곽 수문도 같이 살린다",
+          "produces": [
+            "sub_stat field_actions_remaining",
+            "set_flag ch17_queue_done",
+            "clear_flag ch17_queue_pending",
+            "grant_loot_table loot:lt_p4_office",
+            "add_stat capacity_pressure=1"
+          ]
+        },
+        {
+          "id": "ch17_queue_sign_open_order",
+          "label": "개방 순서에 직접 서명한다",
+          "produces": [
+            "set_flag p4.ch17_signed_open_order",
+            "add_stat order_score=1",
+            "add_stat capacity_pressure=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch17_queue_done",
+        "ch17_queue_pending",
+        "order_score",
+        "capacity_pressure",
+        "p4.ch17_signed_open_order"
+      ]
+    },
+    {
+      "cid": "ch17",
+      "event_id": "EV_CH17_ACTION_B",
+      "title": "부식 기록 공개",
+      "choices": [
+        {
+          "id": "ch17_broadcast_1",
+          "label": "고장 원인을 먼저 띄운다",
+          "produces": [
+            "sub_stat field_actions_remaining",
+            "set_flag ch17_broadcast_done",
+            "clear_flag ch17_broadcast_pending",
+            "grant_loot_table loot:lt_p4_office",
+            "add_stat witness_score=1"
+          ]
+        },
+        {
+          "id": "ch17_broadcast_2",
+          "label": "버릴 구간을 먼저 밝힌다",
+          "produces": [
+            "sub_stat field_actions_remaining",
+            "set_flag ch17_broadcast_done",
+            "clear_flag ch17_broadcast_pending",
+            "grant_loot_table loot:lt_p4_office",
+            "add_stat public_support=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch17_broadcast_done",
+        "ch17_broadcast_pending",
+        "witness_score",
+        "public_support"
+      ]
+    },
+    {
+      "cid": "ch17",
+      "event_id": "EV_CH17_PREP",
+      "title": "최종 준비",
+      "choices": [
+        {
+          "id": "ch17_prep_1",
+          "label": "우선순위를 잠근다",
+          "produces": [
+            "set_flag ch17_prep_1",
+            "add_stat capacity_pressure=1"
+          ]
+        },
+        {
+          "id": "ch17_prep_2",
+          "label": "우회 밧줄을 남긴다",
+          "produces": [
+            "set_flag ch17_prep_2",
+            "add_stat broadcast_ready=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "capacity_pressure",
+        "broadcast_ready"
+      ]
+    },
+    {
+      "cid": "ch17",
+      "event_id": "EV_CH17_BOSS",
+      "title": "파편 수문 결전",
+      "choices": [
+        {
+          "id": "ch17_boss_forward",
+          "label": "수문을 순서대로 연다",
+          "produces": [
+            "set_flag ch17_boss_clear",
+            "add_stat order_score=2",
+            "add_stat capacity_pressure=1"
+          ]
+        },
+        {
+          "id": "ch17_boss_record",
+          "label": "태그를 사람 수에 맞춘다",
+          "produces": [
+            "set_flag ch17_boss_clear",
+            "add_stat witness_score=2",
+            "add_stat capacity_pressure=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch17_boss_clear",
+        "order_score",
+        "capacity_pressure",
+        "witness_score"
+      ]
+    },
+    {
+      "cid": "ch18",
+      "event_id": "EV_CH18_APPROACH",
+      "title": "청문 압박선 정리",
+      "choices": [
+        {
+          "id": "ch18_approach_a",
+          "label": "앞줄부터 밀어 정리한다",
+          "produces": [
+            "add_stat capacity_pressure=1"
+          ]
+        },
+        {
+          "id": "ch18_approach_b",
+          "label": "약한 줄부터 붙든다",
+          "produces": [
+            "add_stat public_support=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "capacity_pressure",
+        "public_support"
+      ]
+    },
+    {
+      "cid": "ch18",
+      "event_id": "EV_CH18_ANCHOR",
+      "title": "청문 앵커",
+      "choices": [
+        {
+          "id": "ch18_anchor_hold",
+          "label": "기준선을 먼저 고정한다",
+          "produces": [
+            "set_flag ch18_anchor_secured",
+            "add_stat order_score=1"
+          ]
+        },
+        {
+          "id": "ch18_anchor_people",
+          "label": "사람 흐름부터 붙든다",
+          "produces": [
+            "set_flag ch18_anchor_secured",
+            "add_stat solidarity_score=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch18_anchor_secured",
+        "order_score",
+        "solidarity_score"
+      ]
+    },
+    {
+      "cid": "ch18",
+      "event_id": "EV_CH18_ACTION_A",
+      "title": "청문 밴드 재배열",
+      "choices": [
+        {
+          "id": "ch18_queue_1",
+          "label": "질문 순서를 기준으로 세운다",
+          "produces": [
+            "sub_stat field_actions_remaining",
+            "set_flag ch18_queue_done",
+            "clear_flag ch18_queue_pending",
+            "grant_loot_table loot:lt_p4_office",
+            "add_stat order_score=1",
+            "grant_item itm_relief_allocation_log"
+          ]
+        },
+        {
+          "id": "ch18_queue_2",
+          "label": "가장 약한 줄을 앞세운다",
+          "produces": [
+            "sub_stat field_actions_remaining",
+            "set_flag ch18_queue_done",
+            "clear_flag ch18_queue_pending",
+            "grant_loot_table loot:lt_p4_office",
+            "add_stat capacity_pressure=1",
+            "grant_item itm_relief_allocation_log"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch18_queue_done",
+        "ch18_queue_pending",
+        "order_score",
+        "itm_relief_allocation_log",
+        "capacity_pressure"
+      ]
+    },
+    {
+      "cid": "ch18",
+      "event_id": "EV_CH18_ACTION_B",
+      "title": "증언 화면 유지",
+      "choices": [
+        {
+          "id": "ch18_broadcast_1",
+          "label": "얼굴을 그대로 비춘다",
+          "produces": [
+            "sub_stat field_actions_remaining",
+            "set_flag ch18_broadcast_done",
+            "clear_flag ch18_broadcast_pending",
+            "grant_loot_table loot:lt_p4_office",
+            "add_stat witness_score=1"
+          ]
+        },
+        {
+          "id": "ch18_broadcast_2",
+          "label": "이름만 남긴다",
+          "produces": [
+            "sub_stat field_actions_remaining",
+            "set_flag ch18_broadcast_done",
+            "clear_flag ch18_broadcast_pending",
+            "grant_loot_table loot:lt_p4_office",
+            "add_stat public_support=1"
+          ]
+        },
+        {
+          "id": "ch18_side_match_capsule",
+          "label": "캡슐 음성을 반송 기록과 대조한다",
+          "produces": [
+            "set_flag p4.ch18_capsule_matched"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch18_broadcast_done",
+        "ch18_broadcast_pending",
+        "witness_score",
+        "public_support"
+      ]
+    },
+    {
+      "cid": "ch18",
+      "event_id": "EV_CH18_PREP",
+      "title": "최종 준비",
+      "choices": [
+        {
+          "id": "ch18_prep_1",
+          "label": "마이크 순서를 잠근다",
+          "produces": [
+            "set_flag ch18_prep_1",
+            "add_stat capacity_pressure=1"
+          ]
+        },
+        {
+          "id": "ch18_prep_2",
+          "label": "카메라 각도를 고정한다",
+          "produces": [
+            "set_flag ch18_prep_2",
+            "add_stat broadcast_ready=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "capacity_pressure",
+        "broadcast_ready"
+      ]
+    },
+    {
+      "cid": "ch18",
+      "event_id": "EV_CH18_HEARING",
+      "title": "공개 청문",
+      "choices": [
+        {
+          "id": "ch18_hearing_order",
+          "label": "질문 순서를 지킨다",
+          "produces": [
+            "add_stat order_score=1",
+            "set_flag p4.hearing_procedure_kept",
+            "set_value p4.hearing_procedure_choice",
+            "set_flag p4.hearing_order_readback_order",
+            "set_flag p4.hearing_order_readback_witness",
+            "set_flag p4.hearing_order_readback_solidarity"
+          ]
+        },
+        {
+          "id": "ch18_hearing_open",
+          "label": "밀린 목소리를 끌어올린다",
+          "produces": [
+            "add_stat solidarity_score=1",
+            "add_stat public_support=1",
+            "set_flag p4.hearing_floor_opened",
+            "set_value p4.hearing_procedure_choice"
+          ]
+        },
+        {
+          "id": "ch18_hearing_witness_backed",
+          "label": "강민재를 세우고 관제 묶음을 함께 편다",
+          "produces": [
+            "set_flag p4.hearing_witness_backed",
+            "add_stat witness_score=2",
+            "add_stat broadcast_ready=1"
+          ]
+        },
+        {
+          "id": "ch18_hearing_witness_alone",
+          "label": "강민재의 말만으로 청문을 연다",
+          "produces": [
+            "set_flag p4.hearing_witness_alone",
+            "add_stat witness_score=1"
+          ]
+        },
+        {
+          "id": "ch18_hearing_paper_alone",
+          "label": "대조 원고만 청문대에 올린다",
+          "produces": [
+            "set_flag p4.hearing_paper_alone",
+            "add_stat witness_score=1",
+            "add_stat order_score=1"
+          ]
+        },
+        {
+          "id": "ch18_hearing_alone",
+          "label": "서지훈 혼자 청문대에 선다",
+          "produces": [
+            "set_flag p4.hearing_alone",
+            "add_stat order_score=1"
+          ]
+        },
+        {
+          "id": "ch18_hearing_hidden_ledger",
+          "label": "미러센터 은닉 증거를 꺼낸다",
+          "produces": [
+            "set_flag p4.hearing_hidden_ledger",
+            "add_stat witness_score=1",
+            "add_stat broadcast_ready=1",
+            "add_stat capacity_pressure=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "order_score",
+        "p4.hearing_procedure_kept",
+        "p4.hearing_procedure_choice",
+        "solidarity_score",
+        "public_support",
+        "p4.hearing_floor_opened",
+        "witness_score",
+        "broadcast_ready",
+        "capacity_pressure"
+      ]
+    },
+    {
+      "cid": "ch18",
+      "event_id": "EV_CH18_VOTE",
+      "title": "정거장 판결 씨앗",
+      "choices": [
+        {
+          "id": "ch18_vote_hold",
+          "label": "질서선을 택한다",
+          "produces": [
+            "set_flag p4.verdict_seed_order",
+            "add_stat order_score=1",
+            "set_value p4.hearing_verdict_seed"
+          ]
+        },
+        {
+          "id": "ch18_vote_record",
+          "label": "증언선을 택한다",
+          "produces": [
+            "set_flag p4.verdict_seed_witness",
+            "add_stat witness_score=1",
+            "add_stat broadcast_ready=1",
+            "set_value p4.hearing_verdict_seed"
+          ]
+        },
+        {
+          "id": "ch18_vote_open",
+          "label": "대기열선을 택한다",
+          "produces": [
+            "set_flag p4.verdict_seed_solidarity",
+            "add_stat solidarity_score=1",
+            "add_stat public_support=1",
+            "set_value p4.hearing_verdict_seed"
+          ]
+        }
+      ],
+      "readKeys": [
+        "p4.verdict_seed_order",
+        "order_score",
+        "p4.verdict_seed_witness",
+        "witness_score",
+        "broadcast_ready",
+        "p4.verdict_seed_solidarity",
+        "solidarity_score",
+        "public_support"
+      ]
+    },
+    {
+      "cid": "ch18",
+      "event_id": "EV_CH18_BOSS",
+      "title": "소금 정거장 공개 심판",
+      "choices": [
+        {
+          "id": "ch18_boss_forward",
+          "label": "청문 질서를 붙든다",
+          "produces": [
+            "set_flag ch18_boss_clear",
+            "add_stat order_score=1",
+            "set_flag p4.emotional_midboss_cleared"
+          ]
+        },
+        {
+          "id": "ch18_boss_record",
+          "label": "증언 화면을 붙든다",
+          "produces": [
+            "set_flag ch18_boss_clear",
+            "add_stat witness_score=1",
+            "set_flag p4.emotional_midboss_cleared"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch18_boss_clear",
+        "order_score",
+        "p4.emotional_midboss_cleared",
+        "witness_score"
+      ]
+    },
+    {
+      "cid": "ch19",
+      "event_id": "EV_CH19_APPROACH",
+      "title": "전초 압박선 정리",
+      "choices": [
+        {
+          "id": "ch19_approach_a",
+          "label": "앞줄부터 밀어 정리한다",
+          "produces": [
+            "add_stat capacity_pressure=1"
+          ]
+        },
+        {
+          "id": "ch19_approach_b",
+          "label": "약한 줄부터 붙든다",
+          "produces": [
+            "add_stat public_support=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "capacity_pressure",
+        "public_support"
+      ]
+    },
+    {
+      "cid": "ch19",
+      "event_id": "EV_CH19_ANCHOR",
+      "title": "검역 앵커",
+      "choices": [
+        {
+          "id": "ch19_anchor_hold",
+          "label": "기준선을 먼저 고정한다",
+          "produces": [
+            "set_flag ch19_anchor_secured",
+            "add_stat order_score=1"
+          ]
+        },
+        {
+          "id": "ch19_anchor_people",
+          "label": "사람 흐름부터 붙든다",
+          "produces": [
+            "set_flag ch19_anchor_secured",
+            "add_stat solidarity_score=1"
+          ]
+        },
+        {
+          "id": "ch19_anchor_from_evidence",
+          "label": "공개 증거로 앵커를 건다",
+          "produces": [
+            "add_stat witness_score=1"
+          ]
+        },
+        {
+          "id": "ch19_anchor_from_reserve",
+          "label": "의료 예비선으로 앵커를 건다",
+          "produces": [
+            "add_stat solidarity_score=1"
+          ]
+        },
+        {
+          "id": "ch19_anchor_from_sacrifice",
+          "label": "치른 대가로 앵커를 건다",
+          "produces": [
+            "add_stat order_score=1"
+          ]
+        },
+        {
+          "id": "ch19_anchor_standalone",
+          "label": "앞 회선 없이 앵커를 건다",
+          "produces": [
+            "add_stat capacity_pressure=1"
+          ]
+        },
+        {
+          "id": "ch19_anchor_name_the_owner",
+          "label": "가중치의 주인을 앵커에 건다",
+          "produces": [
+            "add_stat witness_score=1"
+          ]
+        },
+        {
+          "id": "ch19_anchor_show_signature",
+          "label": "서명한 개방 순서를 마주 놓는다",
+          "produces": [
+            "add_stat order_score=1"
+          ]
+        },
+        {
+          "id": "ch19_anchor_price_named",
+          "label": "두 이름을 겹쳐 인증권의 가격을 부른다",
+          "produces": [
+            "set_flag p4.ch19_price_of_pass_named",
+            "add_stat witness_score=1",
+            "add_stat order_score=1"
+          ]
+        },
+        {
+          "id": "ch19_anchor_prefix_owner",
+          "label": "서식의 주인까지 추적한 기록을 건다",
+          "produces": [
+            "add_stat witness_score=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch19_anchor_secured",
+        "order_score",
+        "solidarity_score",
+        "witness_score",
+        "capacity_pressure"
+      ]
+    },
+    {
+      "cid": "ch19",
+      "event_id": "EV_CH19_ACTION_A",
+      "title": "검역 밴드 정렬",
+      "choices": [
+        {
+          "id": "ch19_queue_1",
+          "label": "검역 우선 기준을 유지한다",
+          "produces": [
+            "sub_stat field_actions_remaining",
+            "set_flag ch19_queue_done",
+            "clear_flag ch19_queue_pending",
+            "grant_loot_table loot:lt_p4_office",
+            "add_stat order_score=1",
+            "grant_item itm_gate_priority_band"
+          ]
+        },
+        {
+          "id": "ch19_queue_2",
+          "label": "현장 교정선을 섞는다",
+          "produces": [
+            "sub_stat field_actions_remaining",
+            "set_flag ch19_queue_done",
+            "clear_flag ch19_queue_pending",
+            "grant_loot_table loot:lt_p4_office",
+            "add_stat capacity_pressure=1",
+            "grant_item itm_gate_priority_band"
+          ]
+        },
+        {
+          "id": "ch19_side_price_exact",
+          "label": "전표 29건을 숫자로 내민다",
+          "produces": [
+            "set_flag p4.ch19_price_of_pass_named",
+            "grant_item itm_gate_priority_band"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch19_queue_done",
+        "ch19_queue_pending",
+        "order_score",
+        "itm_gate_priority_band",
+        "capacity_pressure"
+      ]
+    },
+    {
+      "cid": "ch19",
+      "event_id": "EV_CH19_ACTION_B",
+      "title": "방송 릴 정비",
+      "choices": [
+        {
+          "id": "ch19_broadcast_1",
+          "label": "실시간 공개를 택한다",
+          "produces": [
+            "sub_stat field_actions_remaining",
+            "set_flag ch19_broadcast_done",
+            "clear_flag ch19_broadcast_pending",
+            "grant_loot_table loot:lt_p4_office",
+            "add_stat witness_score=1"
+          ]
+        },
+        {
+          "id": "ch19_broadcast_2",
+          "label": "기록 저장을 우선한다",
+          "produces": [
+            "sub_stat field_actions_remaining",
+            "set_flag ch19_broadcast_done",
+            "clear_flag ch19_broadcast_pending",
+            "grant_loot_table loot:lt_p4_office",
+            "add_stat public_support=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch19_broadcast_done",
+        "ch19_broadcast_pending",
+        "witness_score",
+        "public_support"
+      ]
+    },
+    {
+      "cid": "ch19",
+      "event_id": "EV_CH19_PREP",
+      "title": "집행 초안 준비",
+      "choices": [
+        {
+          "id": "ch19_prep_1",
+          "label": "검역 밴드를 봉인한다",
+          "produces": [
+            "set_flag ch19_prep_1",
+            "add_stat capacity_pressure=1"
+          ]
+        },
+        {
+          "id": "ch19_prep_2",
+          "label": "방송 릴을 마지막까지 남긴다",
+          "produces": [
+            "set_flag ch19_prep_2",
+            "add_stat broadcast_ready=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "capacity_pressure",
+        "broadcast_ready"
+      ]
+    },
+    {
+      "cid": "ch19",
+      "event_id": "EV_CH19_VERDICT_DRAFT",
+      "title": "최종 판결문 초안",
+      "choices": [
+        {
+          "id": "ch19_draft_order",
+          "label": "질서 판결문을 잠근다",
+          "produces": [
+            "set_flag p4.execution_lock_order",
+            "set_flag ch19_verdict_draft_done",
+            "add_stat capacity_pressure=1",
+            "set_value p4.locked_verdict_key",
+            "set_flag p4.hearing_callback_procedure",
+            "set_flag p4.hearing_callback_floor"
+          ]
+        },
+        {
+          "id": "ch19_draft_witness",
+          "label": "증언 판결문을 잠근다",
+          "produces": [
+            "set_flag p4.execution_lock_witness",
+            "set_flag ch19_verdict_draft_done",
+            "add_stat broadcast_ready=1",
+            "add_stat public_support=1",
+            "set_value p4.locked_verdict_key",
+            "set_flag p4.hearing_callback_procedure",
+            "set_flag p4.hearing_callback_floor"
+          ]
+        },
+        {
+          "id": "ch19_draft_solidarity",
+          "label": "연대 판결문을 잠근다",
+          "produces": [
+            "set_flag p4.execution_lock_solidarity",
+            "set_flag ch19_verdict_draft_done",
+            "add_stat capacity_pressure=1",
+            "set_value p4.locked_verdict_key",
+            "set_flag p4.hearing_callback_procedure",
+            "set_flag p4.hearing_callback_floor"
+          ]
+        }
+      ],
+      "readKeys": [
+        "p4.execution_lock_order",
+        "ch19_verdict_draft_done",
+        "capacity_pressure",
+        "p4.locked_verdict_key",
+        "p4.execution_lock_witness",
+        "broadcast_ready",
+        "public_support",
+        "p4.execution_lock_solidarity"
+      ]
+    },
+    {
+      "cid": "ch19",
+      "event_id": "EV_CH19_BOSS",
+      "title": "외해 전초 집행 충돌",
+      "choices": [
+        {
+          "id": "ch19_boss_forward",
+          "label": "검역선을 붙든다",
+          "produces": [
+            "set_flag ch19_boss_clear",
+            "add_stat order_score=1"
+          ]
+        },
+        {
+          "id": "ch19_boss_record",
+          "label": "방송 릴을 붙든다",
+          "produces": [
+            "set_flag ch19_boss_clear",
+            "add_stat witness_score=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch19_boss_clear",
+        "order_score",
+        "witness_score"
+      ]
+    },
+    {
+      "cid": "ch20",
+      "event_id": "EV_CH20_RECALL_P1",
+      "title": "재 속의 첫 증언",
+      "choices": [
+        {
+          "id": "ch20_recall_p1_mirror_witness",
+          "label": "거울의 증언을 판결문 첫 줄에 세운다",
+          "produces": [
+            "set_flag p4.recall_p1_mirror_witness",
+            "add_stat witness_score=1",
+            "add_stat broadcast_ready=1",
+            "set_flag p4.recall_p1_trusted_alive",
+            "set_flag p4.recall_p1_distant_alive",
+            "set_flag p4.recall_p1_absent"
+          ]
+        },
+        {
+          "id": "ch20_recall_p1_signal_keepers",
+          "label": "신호를 지킨 사람들의 이름을 증인석에 넣는다",
+          "produces": [
+            "set_flag p4.recall_p1_signal_keepers",
+            "add_stat public_support=1",
+            "add_stat witness_score=1",
+            "set_flag p4.recall_p1_trusted_alive",
+            "set_flag p4.recall_p1_distant_alive",
+            "set_flag p4.recall_p1_absent"
+          ]
+        },
+        {
+          "id": "ch20_recall_p1_controlled_passage",
+          "label": "통제된 통로의 기준을 최종 선별표에 붙인다",
+          "produces": [
+            "set_flag p4.recall_p1_controlled_passage",
+            "add_stat order_score=1",
+            "set_flag p4.recall_p1_trusted_alive",
+            "set_flag p4.recall_p1_distant_alive",
+            "set_flag p4.recall_p1_absent"
+          ]
+        },
+        {
+          "id": "ch20_recall_p1_smuggler_tide",
+          "label": "위조로 연 문을 공동 개방 기록으로 남긴다",
+          "produces": [
+            "set_flag p4.recall_p1_smuggler_tide",
+            "add_stat solidarity_score=1",
+            "add_stat capacity_pressure=1",
+            "set_flag p4.recall_p1_trusted_alive",
+            "set_flag p4.recall_p1_distant_alive",
+            "set_flag p4.recall_p1_absent"
+          ]
+        },
+        {
+          "id": "ch20_recall_p1_ashen_escape",
+          "label": "잿빛 계단에 두고 온 이름을 먼저 읽는다",
+          "produces": [
+            "set_flag p4.recall_p1_ashen_escape",
+            "add_stat capacity_pressure=1",
+            "set_flag p4.recall_p1_trusted_alive",
+            "set_flag p4.recall_p1_distant_alive",
+            "set_flag p4.recall_p1_absent"
+          ]
+        },
+        {
+          "id": "ch20_recall_p1_lineage_without_ending",
+          "label": "손상된 첫 회선 코드를 미확정 기록으로 격리한다",
+          "produces": [
+            "set_flag p4.recall_p1_unknown"
+          ]
+        },
+        {
+          "id": "ch20_recall_p1_standalone",
+          "label": "복구되지 않은 첫 회선을 빈칸으로 봉인한다",
+          "produces": [
+            "set_flag p4.recall_p1_standalone"
+          ]
+        }
+      ],
+      "readKeys": [
+        "witness_score",
+        "broadcast_ready",
+        "public_support",
+        "order_score",
+        "solidarity_score",
+        "capacity_pressure"
+      ]
+    },
+    {
+      "cid": "ch20",
+      "event_id": "EV_CH20_RECALL_P2",
+      "title": "남쪽 항만의 젖은 명단",
+      "choices": [
+        {
+          "id": "ch20_recall_p2_controlled_convoy",
+          "label": "통제된 수송선의 명단 기준을 다시 건다",
+          "produces": [
+            "set_flag p4.recall_p2_controlled_convoy",
+            "add_stat order_score=1"
+          ]
+        },
+        {
+          "id": "ch20_recall_p2_witness_ferry",
+          "label": "증언 도선의 젖은 기록을 방송 코어에 잇는다",
+          "produces": [
+            "set_flag p4.recall_p2_witness_ferry",
+            "add_stat witness_score=1"
+          ]
+        },
+        {
+          "id": "ch20_recall_p2_red_corridor",
+          "label": "붉은 회랑의 계약선을 공동 개방 기록으로 남긴다",
+          "produces": [
+            "set_flag p4.recall_p2_red_corridor",
+            "add_stat solidarity_score=1"
+          ]
+        },
+        {
+          "id": "ch20_recall_p2_harbor_seizure",
+          "label": "항만 압류의 처리 기준을 최종 선별표에 붙인다",
+          "produces": [
+            "set_flag p4.recall_p2_harbor_seizure",
+            "add_stat order_score=1"
+          ]
+        },
+        {
+          "id": "ch20_recall_p2_sunken_list",
+          "label": "가라앉은 명단을 부재자 보관열에 올린다",
+          "produces": [
+            "set_flag p4.recall_p2_sunken_list",
+            "add_stat capacity_pressure=1"
+          ]
+        },
+        {
+          "id": "ch20_recall_p2_lineage_without_ending",
+          "label": "손상된 항만 결말 코드를 미확정 기록으로 격리한다",
+          "produces": [
+            "set_flag p4.recall_p2_unknown"
+          ]
+        },
+        {
+          "id": "ch20_recall_p2_standalone",
+          "label": "항만 회선이 없는 독립 판결을 유지한다",
+          "produces": [
+            "set_flag p4.recall_p2_standalone"
+          ]
+        }
+      ],
+      "readKeys": [
+        "order_score",
+        "witness_score",
+        "solidarity_score",
+        "capacity_pressure"
+      ]
+    },
+    {
+      "cid": "ch20",
+      "event_id": "EV_CH20_RECALL_P3",
+      "title": "얼어붙은 중계선의 대가",
+      "choices": [
+        {
+          "id": "ch20_recall_p3_certified",
+          "label": "인증 통과선의 감사 기준을 최종 선별표에 붙인다",
+          "produces": [
+            "set_flag p4.recall_p3_certified",
+            "add_stat order_score=1"
+          ]
+        },
+        {
+          "id": "ch20_recall_p3_public_breach",
+          "label": "공개 파열의 증거 묶음을 게이트 방송에 싣는다",
+          "produces": [
+            "set_flag p4.recall_p3_public_breach",
+            "add_stat witness_score=1"
+          ]
+        },
+        {
+          "id": "ch20_recall_p3_cold_mercy",
+          "label": "냉정한 자비의 의료 예비선을 공동 개방에 잇는다",
+          "produces": [
+            "set_flag p4.recall_p3_cold_mercy",
+            "add_stat solidarity_score=1"
+          ]
+        },
+        {
+          "id": "ch20_recall_p3_sealed_relay",
+          "label": "봉인 중계선의 전력 여유를 질서 유지에 돌린다",
+          "produces": [
+            "set_flag p4.recall_p3_sealed_relay",
+            "add_stat order_score=1"
+          ]
+        },
+        {
+          "id": "ch20_recall_p3_sacrifice",
+          "label": "희생 회랑의 이름을 증언선 앞에 세운다",
+          "produces": [
+            "set_flag p4.recall_p3_sacrifice",
+            "add_stat witness_score=1"
+          ]
+        },
+        {
+          "id": "ch20_recall_p3_lineage_without_ending",
+          "label": "손상된 중계 결말 코드를 미확정 기록으로 격리한다",
+          "produces": [
+            "set_flag p4.recall_p3_unknown"
+          ]
+        },
+        {
+          "id": "ch20_recall_p3_standalone",
+          "label": "중계선 기록이 없는 독립 판결을 유지한다",
+          "produces": [
+            "set_flag p4.recall_p3_standalone"
+          ]
+        }
+      ],
+      "readKeys": [
+        "order_score",
+        "witness_score",
+        "solidarity_score"
+      ]
+    },
+    {
+      "cid": "ch20",
+      "event_id": "EV_CH20_APPROACH",
+      "title": "접근선 정리",
+      "choices": [
+        {
+          "id": "ch20_approach_a",
+          "label": "앞줄부터 밀어 정리한다",
+          "produces": [
+            "add_stat capacity_pressure=1"
+          ]
+        },
+        {
+          "id": "ch20_approach_b",
+          "label": "약한 줄부터 붙든다",
+          "produces": [
+            "add_stat public_support=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "capacity_pressure",
+        "public_support"
+      ]
+    },
+    {
+      "cid": "ch20",
+      "event_id": "EV_CH20_ANCHOR",
+      "title": "게이트 앵커",
+      "choices": [
+        {
+          "id": "ch20_anchor_hold",
+          "label": "기준선을 먼저 고정한다",
+          "produces": [
+            "set_flag ch20_anchor_secured",
+            "add_stat order_score=1",
+            "grant_item itm_relay_core_seal"
+          ]
+        },
+        {
+          "id": "ch20_anchor_people",
+          "label": "사람 흐름부터 붙든다",
+          "produces": [
+            "set_flag ch20_anchor_secured",
+            "add_stat solidarity_score=1",
+            "grant_item itm_relay_core_seal"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch20_anchor_secured",
+        "order_score",
+        "itm_relay_core_seal",
+        "solidarity_score"
+      ]
+    },
+    {
+      "cid": "ch20",
+      "event_id": "EV_CH20_ACTION_A",
+      "title": "최종 명단 절단선 정리",
+      "choices": [
+        {
+          "id": "ch20_queue_1",
+          "label": "처리량 기준으로 자른다",
+          "produces": [
+            "sub_stat field_actions_remaining",
+            "set_flag ch20_queue_done",
+            "clear_flag ch20_queue_pending",
+            "grant_loot_table loot:lt_p4_office",
+            "add_stat order_score=1"
+          ]
+        },
+        {
+          "id": "ch20_queue_2",
+          "label": "가장 약한 줄을 남긴다",
+          "produces": [
+            "sub_stat field_actions_remaining",
+            "set_flag ch20_queue_done",
+            "clear_flag ch20_queue_pending",
+            "grant_loot_table loot:lt_p4_office",
+            "add_stat capacity_pressure=1"
+          ]
+        },
+        {
+          "id": "ch20_side_prescreen_names",
+          "label": "배분 로그를 사전 선별 명단과 대조한다",
+          "produces": [
+            "set_flag p4.ch20_slot_prescreen_exposed"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch20_queue_done",
+        "ch20_queue_pending",
+        "order_score",
+        "capacity_pressure"
+      ]
+    },
+    {
+      "cid": "ch20",
+      "event_id": "EV_CH20_ACTION_B",
+      "title": "최종 카메라 라인 유지",
+      "choices": [
+        {
+          "id": "ch20_broadcast_1",
+          "label": "이름과 얼굴을 함께 남긴다",
+          "produces": [
+            "sub_stat field_actions_remaining",
+            "set_flag ch20_broadcast_done",
+            "clear_flag ch20_broadcast_pending",
+            "grant_loot_table loot:lt_p4_office",
+            "add_stat witness_score=1"
+          ]
+        },
+        {
+          "id": "ch20_broadcast_2",
+          "label": "이름만 남긴다",
+          "produces": [
+            "sub_stat field_actions_remaining",
+            "set_flag ch20_broadcast_done",
+            "clear_flag ch20_broadcast_pending",
+            "grant_loot_table loot:lt_p4_office",
+            "add_stat public_support=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "field_actions_remaining",
+        "ch20_broadcast_done",
+        "ch20_broadcast_pending",
+        "witness_score",
+        "public_support"
+      ]
+    },
+    {
+      "cid": "ch20",
+      "event_id": "EV_CH20_PREP",
+      "title": "최종 준비",
+      "choices": [
+        {
+          "id": "ch20_prep_1",
+          "label": "검역 키를 잠근다",
+          "produces": [
+            "set_flag ch20_prep_1",
+            "add_stat capacity_pressure=1"
+          ]
+        },
+        {
+          "id": "ch20_prep_2",
+          "label": "방송 코어를 끝까지 켠다",
+          "produces": [
+            "set_flag ch20_prep_2",
+            "add_stat broadcast_ready=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "capacity_pressure",
+        "broadcast_ready"
+      ]
+    },
+    {
+      "cid": "ch20",
+      "event_id": "EV_CH20_BOSS",
+      "title": "독도의 문 집행 충돌",
+      "choices": [
+        {
+          "id": "ch20_boss_forward",
+          "label": "게이트를 몸으로 붙든다",
+          "produces": [
+            "set_flag ch20_boss_clear",
+            "add_stat order_score=1"
+          ]
+        },
+        {
+          "id": "ch20_boss_record",
+          "label": "기록 코어를 끝까지 켠다",
+          "produces": [
+            "set_flag ch20_boss_clear",
+            "add_stat witness_score=1"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch20_boss_clear",
+        "order_score",
+        "witness_score"
+      ]
+    },
+    {
+      "cid": "ch20",
+      "event_id": "EV_CH20_VERDICT",
+      "title": "누적 판결 집행",
+      "choices": [
+        {
+          "id": "ch20_verdict_order",
+          "label": "질서의 선별을 집행한다",
+          "produces": [
+            "set_flag ch20_ending_a",
+            "set_flag ch20_chapter_closed",
+            "set_value p4.ending_epilogue_key",
+            "set_value p4.ending_audio_key",
+            "set_value p4.ending_voice_anchor"
+          ]
+        },
+        {
+          "id": "ch20_verdict_gate",
+          "label": "무너진 게이트를 집행한다",
+          "produces": [
+            "set_flag ch20_ending_b",
+            "set_flag ch20_chapter_closed",
+            "set_value p4.ending_epilogue_key",
+            "set_value p4.ending_audio_key",
+            "set_value p4.ending_voice_anchor"
+          ]
+        },
+        {
+          "id": "ch20_verdict_witness",
+          "label": "목격된 재설계를 집행한다",
+          "produces": [
+            "set_flag ch20_ending_c",
+            "set_flag ch20_chapter_closed",
+            "set_value p4.ending_epilogue_key",
+            "set_value p4.ending_audio_key",
+            "set_value p4.ending_voice_anchor"
+          ]
+        },
+        {
+          "id": "ch20_verdict_archive",
+          "label": "부재자 보관실을 연다",
+          "produces": [
+            "set_flag ch20_ending_d",
+            "set_flag ch20_chapter_closed",
+            "set_value p4.ending_epilogue_key",
+            "set_value p4.ending_audio_key",
+            "set_value p4.ending_voice_anchor"
+          ]
+        },
+        {
+          "id": "ch20_verdict_receiver",
+          "label": "마지막 수신자에게 전부 보낸다",
+          "produces": [
+            "set_flag ch20_ending_e",
+            "set_flag p4.last_receiver_transmission",
+            "set_flag ch20_chapter_closed",
+            "set_value p4.ending_epilogue_key",
+            "set_value p4.ending_audio_key",
+            "set_value p4.ending_voice_anchor"
+          ]
+        },
+        {
+          "id": "ch20_verdict_break_seal",
+          "label": "봉인을 뜯고 코어를 연다",
+          "produces": [
+            "set_flag p4.ch20_core_seal_broken"
+          ]
+        }
+      ],
+      "readKeys": [
+        "ch20_ending_a",
+        "ch20_chapter_closed",
+        "p4.ending_epilogue_key",
+        "p4.ending_audio_key",
+        "p4.ending_voice_anchor",
+        "ch20_ending_b",
+        "ch20_ending_c",
+        "ch20_ending_d",
+        "ch20_ending_e"
+      ]
+    }
+  ]
+}

@@ -4,7 +4,8 @@
 
 .DESCRIPTION
   Portrait overlays sit on top of whatever background the scene uses, so the
-  generated backdrop has to go. The generator is asked for a flat seamless grey
+  generated backdrop has to go. The generator is asked for flat seamless
+  #00ff00 chroma-key green
   precisely so this step is reliable.
 
   Background removal is a flood fill seeded from the image border, not a global
@@ -32,6 +33,13 @@ param(
 Add-Type -AssemblyName System.Drawing
 
 if (-not (Test-Path -LiteralPath $InputPath)) { throw "input not found: $InputPath" }
+if ([System.IO.Path]::GetExtension($OutputPath) -ine ".png") { throw "output must be a PNG: $OutputPath" }
+
+$inFull = (Resolve-Path -LiteralPath $InputPath).Path
+$outFull = if ([System.IO.Path]::IsPathRooted($OutputPath)) { [System.IO.Path]::GetFullPath($OutputPath) }
+           else { [System.IO.Path]::GetFullPath((Join-Path (Get-Location).ProviderPath $OutputPath)) }
+if ([StringComparer]::OrdinalIgnoreCase.Equals($inFull, $outFull)) { throw "input and output must be different files" }
+if (Test-Path -LiteralPath $outFull) { throw "refusing to overwrite existing output: $outFull" }
 
 $cs = @'
 using System;
@@ -138,35 +146,22 @@ public static class BustCutout
             for (int x = 0; x < W; x++)
                 alpha[y*W + x] = px[y*stride + x*4 + 3];
 
-        // A chroma-key backdrop bounces onto the subject, leaving a green rim that
-        // survives the fill because those pixels are part of the subject. Clamp the
-        // green channel back to the red/blue average, but only near the cutout edge
-        // where spill actually lives, so genuinely green pixels further in are safe.
-        // Only for a green backdrop; the grey-backdrop renders have no spill to fix.
+        // A chroma-key backdrop can bounce well into hair and translucent fabric.
+        // P1 bust prompts explicitly forbid green subject details, so clamp every
+        // strongly green opaque pixel instead of limiting cleanup to the outer edge.
+        // Grey-backdrop renders bypass this block.
         int despilled = 0;
         if (bgG > bgR + 60 && bgG > bgB + 60)
         {
-            const int reach = 3;
             for (int y = 0; y < H; y++)
             {
                 for (int x = 0; x < W; x++)
                 {
                     int p = y*W + x;
                     if (alpha[p] == 0) continue;
-                    bool nearEdge = false;
-                    for (int dy = -reach; dy <= reach && !nearEdge; dy++)
-                    {
-                        int ny = y + dy; if (ny < 0 || ny >= H) continue;
-                        for (int dx = -reach; dx <= reach; dx++)
-                        {
-                            int nx = x + dx; if (nx < 0 || nx >= W) continue;
-                            if (alpha[ny*W + nx] == 0) { nearEdge = true; break; }
-                        }
-                    }
-                    if (!nearEdge) continue;
                     int i = y*stride + x*4;
-                    int cap = (px[i] + px[i+2]) / 2;
-                    if (px[i+1] > cap) { px[i+1] = (byte)cap; despilled++; }
+                    int cap = Math.Max(px[i], px[i+2]);
+                    if (px[i+1] > cap + 18) { px[i+1] = (byte)cap; despilled++; }
                 }
             }
         }
@@ -205,11 +200,8 @@ if (-not ([System.Management.Automation.PSTypeName]'BustCutout').Type) {
   Add-Type -TypeDefinition $cs -ReferencedAssemblies System.Drawing
 }
 
-$inFull = (Resolve-Path -LiteralPath $InputPath).Path
 $outDir = Split-Path -Parent $OutputPath
 if ($outDir -and -not (Test-Path -LiteralPath $outDir)) { New-Item -ItemType Directory -Force -Path $outDir | Out-Null }
-$outFull = if ([System.IO.Path]::IsPathRooted($OutputPath)) { [System.IO.Path]::GetFullPath($OutputPath) }
-           else { [System.IO.Path]::GetFullPath((Join-Path (Get-Location).ProviderPath $OutputPath)) }
 
 $r = [BustCutout]::Run($inFull, $outFull, $MaxWidth, $Tolerance)
 
@@ -223,5 +215,3 @@ $r = [BustCutout]::Run($inFull, $outFull, $MaxWidth, $Tolerance)
   despilled       = $r.Despilled
   bytes           = $r.Bytes
 } | Format-List
-
-

@@ -1,0 +1,38 @@
+{
+  "schema": "donggrol.part1.post_manual_gemini_review_runner_audit.v1",
+  "generated_at": "2026-08-12T22:17:19.636Z",
+  "pass": true,
+  "execute": false,
+  "ready_for_post_manual_review": false,
+  "runner_status": "hard_stopped_manual_evidence_pending",
+  "public_go_allowed": false,
+  "plan": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.json",
+  "prompt": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.md",
+  "usage_log_artifact": "docs/ops/PART1_GEMINI_USAGE_LOG.json",
+  "required_output_artifact": "docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json",
+  "planned_runs": [
+    {
+      "role": "flash_preferred",
+      "model": "gemini-3-flash-preview",
+      "output_artifact": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_POST_MANUAL.md",
+      "error_artifact": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_POST_MANUAL.err.txt",
+      "meta_artifact": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_POST_MANUAL.meta.json"
+    },
+    {
+      "role": "flash_fallback",
+      "model": "gemini-2.5-flash",
+      "output_artifact": "docs/ops/PART1_GEMINI_FLASH_FALLBACK_DIRECTOR_98_POST_MANUAL.md",
+      "error_artifact": "docs/ops/PART1_GEMINI_FLASH_FALLBACK_DIRECTOR_98_POST_MANUAL.err.txt",
+      "meta_artifact": "docs/ops/PART1_GEMINI_FLASH_FALLBACK_DIRECTOR_98_POST_MANUAL.meta.json"
+    },
+    {
+      "role": "pro_final",
+      "model": "gemini-3.1-pro-preview",
+      "output_artifact": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_POST_MANUAL.md",
+      "error_artifact": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_POST_MANUAL.err.txt",
+      "meta_artifact": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_POST_MANUAL.meta.json"
+    }
+  ],
+  "executed_runs": [],
+  "note": "ready_for_post_manual_review=false, so the runner did not call Gemini and did not create Public GO evidence."
+}
