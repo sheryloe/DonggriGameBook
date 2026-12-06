@@ -629,3 +629,24 @@
   :root[data-font-scale="large"] .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-boss-card) { min-height: 114px !important; }
   :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-boss-card { padding-block: 2px; }
 }
+
+/* r245 (USER-20261206-P1-R245-LARGE-TEXT-TERMS, rubric 34): the large-text 320x640 boss first hand had its first card end at 705px and the second at 834px (window 640px). In a boss fight under 375px at the large text size
+   (data-boss-head-fold on the screen, set by BattleScreen.tsx only at that size) the header is folded: while the boss entry card is up ("entry") it is the name on one line (the card repeats the kind, the chapter and the rule);
+   once the card is gone, by a press or by its own 3.2 s timer ("rule"), it is the name and the rule line, and 「설명 ▾」 draws the eyebrow, the kind chip, the ambush line, the place line and the key-fight line again (one press, nothing is removed).
+   The state chips of that fight are one line with a 「+N ▾」 button (tagChips). Normal text size, 375px and wider, ordinary fights: no attribute, nothing here applies.
+   (:root[data-font-scale] is in the selectors only to outrank the large-text title size above.) */
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-header .eyebrow,
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-header .encounter-alert,
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-header .encounter-ambush-line,
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-header .encounter-hint,
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-header .encounter-kind-rule,
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-header .encounter-key-rule { display: none !important; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-header h1 { font-size: 1.05rem !important; line-height: 1.25 !important; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-header h1 { padding-right: 76px; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-header .encounter-boss-rule { margin-top: 2px !important; }
+.part1-app .encounter-screen .encounter-head-more { appearance: none; display: inline-flex; align-items: center; justify-content: flex-end; min-width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.part1-app .encounter-screen .encounter-head-more .status-chip { pointer-events: none; white-space: nowrap; min-height: 22px; padding: 2px 7px; font-size: 0.74rem; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-head-more { position: absolute; top: -10px; right: 0; }
+.part1-app .encounter-screen .encounter-tags[data-tags-fold="on"] { flex-wrap: nowrap !important; }
+.part1-app .encounter-screen .encounter-tags-more { appearance: none; flex: none; display: inline-flex; align-items: flex-end; justify-content: flex-end; min-width: 44px; height: 44px; margin: -22px 0 0 auto; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.part1-app .encounter-screen .encounter-tags-more .status-chip { pointer-events: none; white-space: nowrap; }

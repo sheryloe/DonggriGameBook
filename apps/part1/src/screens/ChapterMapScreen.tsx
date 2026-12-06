@@ -6,6 +6,7 @@ import type { MapNode } from "../types/game";
 import { contentLoader } from "../loaders/contentLoader";
 import { AXIS_VS_STAT_FIRST_MOVE_TAIL, AXIS_VS_STAT_SHORT, chapterLabel, routeValueLabel, strainThresholdFromEndingTable, withTopicParticle } from "../utils/koreanLabels";
 import { AxisStatNote } from "../components/HUD";
+import { routeMoveEndingLine } from "../components/EndingCompass";
 import { eventRunner } from "../engine/eventRunner";
 import { playChoiceSelect, playMapLocked, playMapTravel, unlockAudio } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
@@ -352,6 +353,13 @@ const AxisExplainedMarker: React.FC = () => {
   return null;
 };
 
+// r245: the same kind of flag for the line that names the endings a route move brought closer or pushed away (written after the commit that drew the line; this browser only, nothing in the save).
+const AXIS_ENDING_SHOWN_KEY = "donggri-part1-axis-ending-v1";
+const AxisEndingMarker: React.FC = () => {
+  useEffect(() => { try { localStorage.setItem(AXIS_ENDING_SHOWN_KEY, "1"); } catch { /* the line just shows again at the next move */ } }, []);
+  return null;
+};
+
 export const ChapterMapScreen: React.FC = () => {
   const store = useGameStore();
   const mapNote = useFirstVisitsNote("donggri-part1-map-note-v1", 1);
@@ -359,6 +367,7 @@ export const ChapterMapScreen: React.FC = () => {
   const [helpFoldOpens, setHelpFoldOpens] = useState(0);
   // r231 (rubric 10): the first time a route axis value moves, the map bar says what the axis is (one sentence); from then on the 「방금」 line only carries the short tail 「결말이 읽는 값」. Read once per mount, written at the first arrival that shows a move (this browser only, nothing in the save).
   const [axisExplainedBefore] = useState(() => { try { return localStorage.getItem("donggri-part1-axis-explained-v1") === "1"; } catch { return false; } });
+  const [axisEndingShownBefore] = useState(() => { try { return localStorage.getItem(AXIS_ENDING_SHOWN_KEY) === "1"; } catch { return false; } });
   const { currentChapterId, currentNodeId, visitedNodes, day, timeBlock, elapsedHours, fieldActionBudget, pendingTravel } = store;
   const chapter = contentLoader.getChapter(currentChapterId ?? "");
   const travelPath = chapter && pendingTravel?.chapterId === chapter.chapter_id
@@ -645,12 +654,14 @@ export const ChapterMapScreen: React.FC = () => {
   // r212 (item 3): the 「누적 부담 N / 기준」 line reads its threshold from the chapter 5 ending table, which a run loads only when chapter 4 ends. Once any strain has built up the table is fetched here (a failed fetch changes nothing: the line just stays out).
   const [, setEndingTableReady] = useState(false);
   const strainBuilt = Number(store.stats["route.strain"] ?? 0) > 0;
+  // r245: the ending table is also read for the line that names the endings a route move brought closer (lastAxisEnding below), so it is loaded when the choice just made moved a route value and that line has not been shown in this browser yet.
+  const routeJustMoved = !axisEndingShownBefore && Boolean(store.lastChoiceReceipt?.axisMutations?.some((mutation) => mutation.kind === "route" && mutation.before !== mutation.after && typeof mutation.after === "string"));
   useEffect(() => {
-    if (!strainBuilt || contentLoader.getChapter("CH05")) return undefined;
+    if ((!strainBuilt && !routeJustMoved) || contentLoader.getChapter("CH05")) return undefined;
     let cancelled = false;
     contentLoader.ensureChapter("CH05").then(() => { if (!cancelled) setEndingTableReady(true); }).catch(() => undefined);
     return () => { cancelled = true; };
-  }, [strainBuilt]);
+  }, [strainBuilt, routeJustMoved]);
 
   if (!chapter) {
     return <main className="screen-container screen-center"><p className="muted-copy glitch-text" data-text="지도 자료가 손상되었습니다.">지도 자료가 손상되었습니다.</p></main>;
@@ -857,6 +868,13 @@ export const ChapterMapScreen: React.FC = () => {
   const lastAxisWhat = lastAxisMoves.length > 0 && !axisExplainedBefore
     ? `${lastAxisMoves.map((mutation) => String(routeAxes.find(([, key]) => key === mutation.key)?.[0] ?? "").replace(/ 경로$/u, "")).join("·")} 경로는 결말 조건이 읽는 값이며, 뒤의 선택이 덮어씁니다. ${AXIS_VS_STAT_FIRST_MOVE_TAIL}`
     : null;
+  // r245 (USER-20261206-P1-R245-LARGE-TEXT-TERMS, rubric 10): the first time a route move changes how near an ending is, the line names the endings it brought closer or pushed away (EndingCompass.routeMoveEndingLine: the compass's own names,
+  // no condition text). Once per browser, with a flag of its own: a first move that no ending reads (거래 경로 강행→대피 통로: only 「위조」 is a condition) draws no line and does not use the turn up. Afterwards the chapter result's
+  // 「기록이 기울어 가는 쪽」 is where it is read. In the bar it takes the place of the first-move sentence's 「…결말 조건과 별개입니다」 tail (that tail stays in the route line under the head), so the bar is no taller than in r244 when both fall on one arrival.
+  const lastAxisEnding = lastAxisMoves.length > 0 && !axisEndingShownBefore
+    ? routeMoveEndingLine(contentLoader.getChapter("CH05")?.ending_matrix, lastAxisMoves, store.stats as Record<string, unknown>, store.flags, store.inventory)
+    : null;
+  const lastAxisWhatBar = lastAxisWhat && lastAxisEnding ? `${lastAxisWhat.slice(0, lastAxisWhat.length - AXIS_VS_STAT_FIRST_MOVE_TAIL.length)}${lastAxisEnding}.` : lastAxisWhat ?? (lastAxisEnding ? `${lastAxisEnding}.` : null);
   const nextActionTitle = requiredHere ? "이곳에 필수 사건이 남음 · 「이곳 사건 열기」"
     : leaveClosedCount > 0 && suggestedNode ? `가면 필수 목표 ${leaveClosedCount}개를 못 챙김 · ${suggestedNode.name}`
     : travelTarget
@@ -998,7 +1016,7 @@ export const ChapterMapScreen: React.FC = () => {
               <div ref={headFoldRowRef} className="map-head-fold-row" data-map-head-fold-row="true">
                 <p className="map-head-fold-line" data-map-head-fold-line="true" data-map-head-fold-moved={!headOpen && lastAxisFoldText ? "true" : undefined}>{headOpen
                   ? "이동 규칙 · 다음 행동 · 경로 값"
-                  : <><span className="map-head-fold-line__label">다음 행동</span>{` ${nextActionTitle}`}{suggestedDeadlineNote && suggestedHoursLeft !== null && suggestedHoursLeft <= 2 && !(travelTarget && !suggestedNode) ? <span className="map-head-fold-line__tight" data-map-head-fold-deadline="true">{` · ${suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft)} 남음`}`}</span> : null}{lastAxisFoldText ? <span className="map-head-fold-line__moved" data-map-head-fold-axis="true"><span className="map-head-fold-line__label">방금</span>{` ${lastAxisFoldText}`}</span> : null}</>}</p>
+                  : <><span className="map-head-fold-line__label">다음 행동</span>{` ${nextActionTitle}`}{suggestedDeadlineNote && suggestedHoursLeft !== null && suggestedHoursLeft <= 2 && !(travelTarget && !suggestedNode) ? <span className="map-head-fold-line__tight" data-map-head-fold-deadline="true">{` · ${suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft)} 남음`}`}</span> : null}{lastAxisFoldText ? <span className="map-head-fold-line__moved" data-map-head-fold-axis="true"><span className="map-head-fold-line__label">방금</span>{` ${lastAxisFoldText}`}</span> : null}{lastAxisFoldText && lastAxisEnding ? <span className="map-head-fold-line__moved" data-map-head-fold-ending="true">{lastAxisEnding}</span> : null}</>}</p>
                 <button type="button" className="secondary-action tactical-frame" data-map-head-fold-toggle="true" aria-expanded={headOpen} aria-controls={`map-route-help map-help-fold map-next-action${showRouteAxes ? " map-route-axes" : ""}`} aria-label={headOpen ? "이동 규칙·다음 행동·경로 값 접기" : "이동 규칙·다음 행동·경로 값 펼치기"} onClick={() => setHeadOpen((value) => !value)}>{headOpen ? "접기" : "펼치기"}</button>
               </div>
             ) : null}
@@ -1029,7 +1047,7 @@ export const ChapterMapScreen: React.FC = () => {
               </div>
             </section>
             {/* r223 (rubric 10): the four route axes sit right under the 「다음 행동」 summary, above the warnings, so they are on the first screen with it. */}
-            {showRouteAxes ? <p id="map-route-axes" className="map-route-axes tactical-frame" data-map-route-axes="true" role="note" title="결말 조건은 이 네 경로 값을 읽습니다. 「…성향」 점수는 읽지 않습니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다." aria-label={`결말이 읽는 경로 값. ${routeAxesText}.${lastAxisText ? ` ${lastAxisText}.` : ""}${lastAxisWhat ? ` ${lastAxisWhat}` : ""} 성향 점수는 결말 조건에 쓰이지 않습니다.`}>{routeAxesText}{lastAxisText ? <span className="map-route-axes__last" data-map-axis-last="true">{` · ${lastAxisText}`}</span> : null}{lastAxisWhat ? <span className="map-route-axes__what" data-map-axis-what="true">{` ${lastAxisWhat}`}</span> : null}{lastAxisWhat ? <AxisExplainedMarker /> : null}</p> : null}
+            {showRouteAxes ? <p id="map-route-axes" className="map-route-axes tactical-frame" data-map-route-axes="true" role="note" title="결말 조건은 이 네 경로 값을 읽습니다. 「…성향」 점수는 읽지 않습니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다." aria-label={`결말이 읽는 경로 값. ${routeAxesText}.${lastAxisText ? ` ${lastAxisText}.` : ""}${lastAxisWhat ? ` ${lastAxisWhat}` : ""}${lastAxisEnding ? ` ${lastAxisEnding}.` : ""} 성향 점수는 결말 조건에 쓰이지 않습니다.`}>{routeAxesText}{lastAxisText ? <span className="map-route-axes__last" data-map-axis-last="true">{` · ${lastAxisText}`}</span> : null}{lastAxisWhat ? <span className="map-route-axes__what" data-map-axis-what="true">{` ${lastAxisWhat}`}</span> : null}{lastAxisEnding ? <span className="map-route-axes__what" data-map-axis-ending="true">{` ${lastAxisEnding}. 다음부터는 장 정산의 「기록이 기울어 가는 쪽」에서 봅니다.`}</span> : null}{lastAxisWhat ? <AxisExplainedMarker /> : null}{lastAxisEnding ? <AxisEndingMarker /> : null}</p> : null}
             {recoveryWarning ? <p className="map-recovery-warning tactical-frame" data-map-recovery-warning="true" role="note" style={{ color: "var(--primary-color)" }}>{recoveryWarning}</p> : null}
             {interruptedFightNote ? <p className="map-recovery-warning tactical-frame" data-map-battle-resume-note="true" data-part1-battle-resume-note="true" role="note">{interruptedFightNote}</p> : null}
             {strainLine ? <p className="map-recovery-warning map-strain-line tactical-frame" data-map-strain-line="true" role="note" style={{ color: "var(--gold-color)" }}>{strainLine}</p> : null}
@@ -1219,7 +1237,7 @@ export const ChapterMapScreen: React.FC = () => {
                 {suggestedCost ? <small>이동 {suggestedCost.time}시간{suggestedDeadlineNote ? ` · ${suggestedHoursLeft !== null && suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft!)} 남음`}` : ""}</small> : null}
               </button>
               <button type="button" className="secondary-action map-mobile-next-locate" tabIndex={summaryOutOfView ? 0 : -1} onClick={() => focusMapNode(suggestedNode && suggestedNode.node_id !== currentNodeId ? suggestedNode.node_id : currentNodeId ?? chapter.entry_node_id)}>{suggestedNode && suggestedNode.node_id !== currentNodeId ? "위치 보기" : "현재 위치"}</button>
-              {showRouteAxes ? <p className="map-mobile-next-axes" data-map-bar-axes="true" title={`결말이 읽는 경로 값. ${routeAxesText}${lastAxisText ? `. ${lastAxisText}` : ""}. ${AXIS_VS_STAT_SHORT}`}><span className="map-mobile-next-axes__label">경로</span> {routeAxesShort}{lastAxisText ? <span className="map-mobile-next-axes__last" data-map-bar-axis-last="true">{` · ${lastAxisText}`}</span> : null}{lastAxisWhat ? <span className="map-mobile-next-axes__what" data-map-bar-axis-what="true">{lastAxisWhat}</span> : null}</p> : null}
+              {showRouteAxes ? <p className="map-mobile-next-axes" data-map-bar-axes="true" title={`결말이 읽는 경로 값. ${routeAxesText}${lastAxisText ? `. ${lastAxisText}` : ""}. ${AXIS_VS_STAT_SHORT}`}><span className="map-mobile-next-axes__label">경로</span> {routeAxesShort}{lastAxisText ? <span className="map-mobile-next-axes__last" data-map-bar-axis-last="true">{` · ${lastAxisText}`}</span> : null}{lastAxisWhatBar ? <span className="map-mobile-next-axes__what" data-map-bar-axis-what="true" data-map-bar-axis-ending={lastAxisEnding ? "true" : undefined}>{lastAxisWhatBar}</span> : null}</p> : null}
             </div>,
         document.body,
       ) : null}

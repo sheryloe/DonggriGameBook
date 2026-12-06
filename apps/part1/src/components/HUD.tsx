@@ -1,7 +1,7 @@
 import React from "react";
 import { useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
-import { AXIS_VS_STAT_LONG, AXIS_VS_STAT_SHORT, chapterLabel } from "../utils/koreanLabels";
+import { AXIS_VS_STAT_LONG, AXIS_VS_STAT_SHORT, chapterLabel, STAT_CAUSE_EXAMPLES } from "../utils/koreanLabels";
 import { getActiveDeadlines, getItemUseEffect, isRestEligibleNode } from "../utils/survival";
 import { itemUseHelpsNow } from "../utils/itemUseAvailability";
 import { getSafehouseRestAvailability } from "../utils/safehouseRest";
@@ -18,7 +18,7 @@ export const AxisStatNote: React.FC<{ className?: string; dataName: string; reop
   const [firstTime] = React.useState(() => { try { return localStorage.getItem(AXIS_STAT_NOTE_KEY) !== "1"; } catch { return true; } });
   React.useEffect(() => { if (firstTime) { try { localStorage.setItem(AXIS_STAT_NOTE_KEY, "1"); } catch { /* the long text just shows again next time */ } } }, [firstTime]);
   const long = firstTime && !reopened;
-  return <p className={className} role="note" {...{ [dataName]: long ? "long" : "short" }}>{long ? AXIS_VS_STAT_LONG : AXIS_VS_STAT_SHORT}</p>;
+  return <p className={className} role="note" {...{ [dataName]: long ? "long" : "short" }}>{long ? AXIS_VS_STAT_LONG : AXIS_VS_STAT_SHORT}<span className="axis-stat-examples" data-part1-stat-examples="true">{` ${STAT_CAUSE_EXAMPLES}`}</span></p>;
 };
 
 const DANGER_ACKED = new Set<string>();
@@ -169,7 +169,7 @@ export const HUD: React.FC = () => {
             <span className="stat-bar-fill" style={{ width: `${clampPercent(injury, maxInjury)}%`, background: isHighInjury ? "var(--primary-color)" : "var(--gold-color)", boxShadow: isHighInjury ? "0 0 10px var(--primary-color)" : "none" }} />
           </span>
           {/* r185 (row 51): 기력 is the second line of the body card (it was its own card) — same data-hud-stamina states as before. */}
-          {showStamina ? <span className={`hud-stat-sub ${stamina <= 0 ? "flicker-anim" : ""}`} data-hud-stamina={stamina <= 0 ? "exhausted" : isLowStamina ? "low" : "ok"} title="교전에서 대응을 고를 때 쓰고, 은신처 휴식으로 회복합니다. 0이면 탈진 — 성공률이 내려갑니다." style={{ color: isLowStamina ? "var(--primary-color)" : undefined }}>기력 {Math.floor(stamina)}</span> : null}
+          {showStamina ? <span className={`hud-stat-sub ${stamina <= 0 ? "flicker-anim" : ""}`} data-hud-stamina={stamina <= 0 ? "exhausted" : isLowStamina ? "low" : "ok"} title="교전에서 대응을 고를 때 쓰고, 은신처 휴식으로 회복합니다. 0이면 탈진 — 교전 성공률이 10%p 내려가고 기력이 드는 카드는 잠깁니다." style={{ color: isLowStamina ? "var(--primary-color)" : undefined }}>기력 {Math.floor(stamina)}</span> : null}
         </button>
 
         <div className="hud-mini-stats" style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
@@ -188,11 +188,11 @@ export const HUD: React.FC = () => {
               <span className="sr-only">{`${showContamination ? `오염 ${contamination} ` : ""}— 눌러서 규칙 보기`}</span>
               {/* r222 (rubric 27): the chip carried two numbers (「감염 위험 9% · 오염 12」). It now reads one: 감염 위험 %. 오염 is the gauge on the bottom edge (its number is in the tooltip, the screen-reader name and 내 정보), so the player is not asked to tell two numbers apart in one chip. */}
               {/* r185 (row 51): 오염 is a gauge on the bottom edge of the card (no extra width or height); 100 is the scale of the stat. */}
-              {showContamination ? <span className="hud-gauge" aria-hidden="true" role="progressbar" aria-label={`오염 ${contamination} — 오염이 오르면 그 4분의 1만큼 감염 위험도 오릅니다`} title={`오염 ${contamination} · 이동·전투에서 쌓입니다. 오염이 오르면 그 4분의 1만큼 감염 위험도 오릅니다. 눌러서 규칙 보기`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, contamination)} data-hud-explain="contamination" data-hud-gauge="contamination"><span className="hud-gauge-fill" style={{ width: `${clampPercent(contamination, 100)}%`, background: isHighContamination ? "var(--primary-color)" : "var(--gold-color)" }} /></span> : null}
+              {showContamination ? <span className="hud-gauge" aria-hidden="true" role="progressbar" aria-label={`오염 ${contamination} — 오염이 오르면 그 4분의 1만큼 감염 위험도 오릅니다`} title={`오염 ${contamination} · 이동·전투에서 쌓입니다. 오염이 오르면 그 4분의 1만큼 감염 위험도 오릅니다(오염 +4 → 감염 위험 +1). 눌러서 규칙 보기`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, contamination)} data-hud-explain="contamination" data-hud-gauge="contamination"><span className="hud-gauge-fill" style={{ width: `${clampPercent(contamination, 100)}%`, background: isHighContamination ? "var(--primary-color)" : "var(--gold-color)" }} /></span> : null}
             </button>
           ) : null}
           <div className="tactical-frame" role="group" aria-label={`시간 Day ${day} ${timeBlock}`} style={{ padding: "10px 14px", background: "rgba(156,207,214,0.06)", border: "none", minWidth: "112px", textAlign: "center" }}>
-            <div className="hud-mini-label" aria-hidden="true" title="이동·선택 1~4시간, 휴식 2~10시간이 흐릅니다. 기한은 이 시계로 셉니다.">시간</div>
+            <div className="hud-mini-label" aria-hidden="true" title="이동·선택 1~4시간, 휴식 2~10시간이 흐릅니다. 기한은 이 시계로 셉니다. 기한이 0시간이 되면 그 의뢰는 실패로 남습니다.">시간</div>
             {/* r161: on a phone the clock reads 「D2 · 오후」 so the five cards stay on one row (the group's aria-label keeps 「Day 2」). */}
             <div className="hud-mini-value hud-time-value" aria-hidden="true"><span className="hud-day-long">Day </span><span className="hud-day-short" aria-hidden="true">D</span>{day} · {timeBlock}</div>
           </div>

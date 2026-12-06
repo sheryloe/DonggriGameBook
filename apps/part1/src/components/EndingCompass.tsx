@@ -267,6 +267,34 @@ export function choiceEndingShiftLine(matrix: readonly EndingMatrixRule[] | null
   };
 }
 
+/** r245 (USER-20261206-P1-R245-LARGE-TEXT-TERMS, rubric 10): which endings the route values a choice just moved brought closer or pushed away, for the map's first 「방금」 line (shown once per browser; the chapter result's compass shows it from then on).
+ *  Only the conditions that read a moved axis are compared, before against after, with the engine's own condition check. An ending is named the way the compass names it (endingNameFor): its title once this browser has seen it, the route words it
+ *  leans on otherwise, the default ending as it is. No condition string and no count is printed, so the line says nothing the compass's 「다른 결말 N곳의 조건 보기」 does not already list. */
+export function routeMoveEndingLine(matrix: readonly EndingMatrixRule[] | null | undefined, moves: ReadonlyArray<{ key: string; before: unknown; after: unknown }>, stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown): string | null {
+  if (!matrix || matrix.length === 0 || moves.length === 0) return null;
+  const keys = new Set(moves.map((move) => move.key));
+  const beforeStats: Record<string, unknown> = { ...stats };
+  const afterStats: Record<string, unknown> = { ...stats };
+  for (const move of moves) { beforeStats[move.key] = move.before; afterStats[move.key] = move.after; }
+  const before = stateOf(beforeStats, flags, inventory);
+  const after = stateOf(afterStats, flags, inventory);
+  const rows = buildEndingRows(matrix, afterStats, flags, inventory);
+  const closer: string[] = [];
+  const farther: string[] = [];
+  for (const rule of matrix) {
+    const conditions = (rule.conditions ?? []).map((condition: unknown) => String(condition)).filter((condition: string) => condition.split("|").some((part) => keys.has(/^!?(route\.[a-z_]+)(?:=|>=|<=|>|<)/u.exec(part.trim())?.[1] ?? "")));
+    if (conditions.length === 0) continue;
+    const was = conditions.filter((condition: string) => checkConditions([condition], before)).length;
+    const now = conditions.filter((condition: string) => checkConditions([condition], after)).length;
+    const row = rows.find((entry) => entry.id === rule.ending_id);
+    if (now === was || !row) continue;
+    const name = endingNameFor(matrix, row);
+    (now > was ? closer : farther).push(/쪽$/u.test(name) ? `${name} 결말` : name);
+  }
+  if (closer.length === 0 && farther.length === 0) return null;
+  return `이 변화로 ${[closer.length ? `가까워진 결말: ${closer.join(", ")}` : null, farther.length ? `멀어진 결말: ${farther.join(", ")}` : null].filter(Boolean).join(" · ")}`;
+}
+
 /** Chapter 5 briefing line (r208, C1): the ending the record leans to now and one condition it still lacks. Ending rules are untouched. */
 export function closestEndingBriefingLine(matrix: readonly EndingMatrixRule[] | null | undefined, stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown, settledFlags?: ReadonlySet<string>): string | null {
   if (!matrix || matrix.length === 0) return null;

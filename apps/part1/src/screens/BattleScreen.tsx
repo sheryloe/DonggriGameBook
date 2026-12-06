@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 // r219 (rubric 18): the one-time 「자동 진행」 offer after the first hand-played fight is remembered in the term-notes list EventScreen already keeps in localStorage (no new storage item).
 const AUTO_RUN_TIP_STORAGE = "donggri-part1-term-notes-v1";
@@ -377,6 +377,16 @@ const AUTO_RUN_DELAY_MS = 1100;
 const AUTO_RUN_FAST_DELAY_MS = 200;
 const AUTO_RUN_LOG_LINES = 4;
 
+// r245: the 「+N ▾」 button of the folded chip row is at least 44px wide; the row keeps this much room for it and the gap before it.
+const TAGS_MORE_RESERVE_PX = 50;
+function bossTagsFoldWanted(): boolean {
+  try {
+    return typeof window !== "undefined" && document.documentElement.dataset.fontScale === "large" && window.matchMedia("(max-width: 374px)").matches;
+  } catch {
+    return false;
+  }
+}
+
 export const BattleScreen: React.FC = () => {
   const battleState = useGameStore((state) => state.battleState);
   return battleState ? <BattleEncounter key={battleState.instanceId} /> : null;
@@ -387,6 +397,40 @@ const BattleEncounter: React.FC = () => {
   const [isProcessing, setIsProcessing] = useState(false);
   const battleNote = useFirstVisitsNote("donggri-part1-battle-note-v1", 1);
   const [battleNoteOpen, setBattleNoteOpen] = useState(false);
+  // r245: the folded state-chip row of a boss fight at the large text size under 375px (see tagChips below)
+  const tagsRef = useRef<HTMLDivElement>(null);
+  const tagsMeasuredKeyRef = useRef<string | null>(null);
+  const tagsFoldOnRef = useRef(false);
+  const [tagsFit, setTagsFit] = useState<number | null>(null);
+  const [tagsOpen, setTagsOpen] = useState(false);
+  const [tagsTick, setTagsTick] = useState(0);
+  // r245: the boss header at that size keeps the name and the rule line; 「설명 ▾」 draws the other lines (kind, chapter, ambush line, place line, key-fight line) and 「설명 접기 ▴」 takes them back.
+  const [headOpen, setHeadOpen] = useState(false);
+  // Counts how many chips stand on the first line beside the button. It runs after every render (the row is five or six spans) and only writes when the chips or the window changed:
+  // tagsFit null = every chip is drawn so the row can be measured, a number = the chips from that index on are folded.
+  useLayoutEffect(() => {
+    const box = tagsRef.current;
+    if (!box || !tagsFoldOnRef.current || tagsOpen) return;
+    const chips = [...box.querySelectorAll<HTMLElement>(":scope > span.status-chip")];
+    if (chips.length === 0) return;
+    // (the row's own width is not part of the key: the row is as wide as its chips, so folding them would change the key and count for ever)
+    const key = `${chips.map((chip) => chip.textContent).join("|")}#${tagsTick}#${window.innerWidth}`;
+    if (tagsMeasuredKeyRef.current !== key) {
+      tagsMeasuredKeyRef.current = key;
+      if (tagsFit !== null) { setTagsFit(null); return; }
+    }
+    if (tagsFit !== null) return;
+    const firstTop = chips[0].offsetTop, half = chips[0].offsetHeight / 2;
+    const onFirstRow = (chip: HTMLElement) => chip.offsetTop < firstTop + half;
+    if (chips.every(onFirstRow)) { setTagsFit(chips.length); return; }
+    const right = box.getBoundingClientRect().right - TAGS_MORE_RESERVE_PX;
+    setTagsFit(Math.max(1, chips.filter((chip) => onFirstRow(chip) && chip.getBoundingClientRect().right <= right).length));
+  });
+  useEffect(() => {
+    const onResize = () => setTagsTick((value) => value + 1);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
   // r224 (rubric 43): a fight reopened after a reload carries its round state in the battle record (`progress`): cards used and how often, the read, the breath, rounds, the tally and the stats it began with.
   const resumed = battleState?.progress;
   const [recoveryUsed, setRecoveryUsed] = useState(() => resumed?.recovery === true);
@@ -843,7 +887,7 @@ const BattleEncounter: React.FC = () => {
     if (pattern.tags.includes("observe")) playFrameCue("encounter-watch");
 
     const resolution = resolveEncounterPattern(pattern, resolutionContext, { outcome: Math.random(), relief: Math.random(), fatal: Math.random() });
-    setLastOdds(`${pattern.label} ${chancePercent(resolution.chance)}%${resolution.fatalChance > 0 ? ` / ${isHumanThreat ? "치명상" : "감염 위기"} ${fatalPercent(resolution.fatalChance)}%` : ""}`);
+    setLastOdds(`${pattern.label} ${chancePercent(resolution.chance)}%${resolution.fatalChance > 0 ? ` / 치명 ${fatalPercent(resolution.fatalChance)}%` : ""}`);
     markInteraction("battle_pattern_select", startedAt, {
       chapterId: currentChapterId,
       patternId: pattern.id,
@@ -890,9 +934,11 @@ const BattleEncounter: React.FC = () => {
     else if (reliefPct > 0) addPopup(`${resolution.outcome === "success" ? "거리" : resolution.outcome === "partial" ? "부분 거리" : "비틀린 거리"} -${reliefPct}%`, "distance");
 
     if (resolution.fatal) {
-      addBattleLog(isHumanThreat ? "[중상] 상처가 깊다. 이 조우는 잃었고, 빠져나갈 시간부터 사라진다." : "[감염 위기] 상처 안쪽의 열이 번진다. 더 버티지 못하고 이 조우에서 밀려난다.");
+      addBattleLog(isHumanThreat ? "[치명] 상처가 깊다. 이 조우는 잃었고, 빠져나갈 시간부터 사라진다." : "[치명] 상처 안쪽의 열이 번진다. 더 버티지 못하고 이 조우에서 밀려난다.");
       // r229 (rubric 22/23): the fatal roll is checked before the pressure (a card at 6% pressure that clears it still loses the fight when its fatal roll lands); the settlement says which one ended it instead of 「이탈 실패」.
-      const fatalWord = isHumanThreat ? "치명상" : "감염 위기";
+      // r245 (USER-20261206-P1-R245-LARGE-TEXT-TERMS, rubric 30): the roll that ends the fight here is the one the card face calls 「치명 N%」 (resolveEncounterPattern: fatal = roll < fatalChance, the same fatalChance the preview shows),
+      // so the settlement, the readout under the bar and the log tag say 「치명」 too (they said 「감염 위기」 for an infected threat and 「치명상」 for a human one).
+      const fatalWord = "치명";
       const fatalOutcome = resolution.outcome === "partial" ? "부분 성공" : "실패";
       const pressureLeft = Math.round(Math.max(0, Math.min(100, (pressureAfter / maxThreatPressure) * 100)));
       finishEncounter(false, 1100, pressureAfter <= 0
@@ -1069,6 +1115,18 @@ const BattleEncounter: React.FC = () => {
   };
 
   const recoveryUrgent = recoveryGain > 0 && (isExhausted(stamina) || stamina < minPatternCost || stamina < 30);
+  // r245 (USER-20261206-P1-R245-LARGE-TEXT-TERMS, rubric 34): the state chips under the two gauges. In a boss fight on a phone under 375px at the large text size the row is one line: the chips that do not fit beside a 「+N ▾」 button
+  // are folded behind it (one press shows every chip, a second press folds them again; the button is 44px tall and stands 22px into the gauge row above it, which has nothing to press). Every other width, text size and fight draws the row as before.
+  const tagChips: Array<{ label: string; exhausted?: boolean }> = [
+    ...(isObserved ? [{ label: "동선 확인" }] : []),
+    { label: `소음 ${noise}` },
+    { label: `기력 ${Math.ceil(stamina)}/${Math.ceil(maxStamina)}` },
+    ...(isExhausted(stamina) ? [{ label: "탈진", exhausted: true }] : []),
+    ...(loadout.labels.length > 0 ? loadout.labels.map((label) => ({ label })) : [{ label: "맨몸 대응" }]),
+  ];
+  const tagsFoldOn = isBoss && bossTagsFoldWanted();
+  tagsFoldOnRef.current = tagsFoldOn;
+  const tagsFolded = tagsFoldOn && !tagsOpen && tagsFit !== null && tagsFit < tagChips.length;
   // Gamer review 37 (UI polish): the folded line said 「기력 +15 / 압박 그대로」 — the player still had to add. It now says
   // where the bar lands and what it costs, and an idle card (full bar / already used) folds to a single line.
   const recoveryIdle = recoveryGain <= 0;
@@ -1108,6 +1166,8 @@ const BattleEncounter: React.FC = () => {
       data-frame-tone={frameTone}
       data-encounter-kind={isBoss ? "boss" : "threat"}
       data-first-note={battleNote ? "true" : undefined}
+      data-boss-entry={isBoss && !bossCardSeen && !settlement ? "true" : undefined}
+      data-boss-head-fold={tagsFoldOn && !headOpen && !settlement ? (bossCardSeen ? "rule" : "entry") : undefined}
       style={{ backgroundImage: enemyInfo?.bgImage ? `linear-gradient(rgba(5,7,8,0.8), rgba(5,7,8,0.96)), url('${enemyInfo.bgImage}')` : undefined, overflow: "hidden" }}
     >
       <div className="scanline-overlay" />
@@ -1130,6 +1190,13 @@ const BattleEncounter: React.FC = () => {
           ) : <p className="encounter-key-rule" data-part1-key-rule="true">핵심 교전 · 져도 그 사건은 닫히지 않습니다.</p>) : null}
         </div>
         <div className="status-chip tactical-frame encounter-alert">{isHumanThreat ? "인간 위협" : isBoss ? "중대 감염체" : "감염체 접근"}</div>
+        {/* r245 (rubric 34): large text under 375px, boss fight. While the entry card is up the header is the name alone (the card repeats kind, chapter and rule; pressing it, or its 3.2 s timer, starts the fight). After that the header keeps the name and
+            the rule line, and this button draws the other lines. It is 44px tall and reaches 10px above and below the name line (the gap under the 「방금 선택」 band, the first rule line), where nothing can be pressed. */}
+        {tagsFoldOn && bossCardSeen && !settlement ? (
+          <button type="button" className="encounter-head-more" data-part1-head-more={headOpen ? "open" : "folded"} aria-expanded={headOpen} aria-label={headOpen ? "설명 접기 ▴ 위협 설명을 이름과 규칙만 남기고 접기" : "설명 ▾ 위협 설명 더 보기: 위협 종류와 장, 첫 장면 줄, 장소 줄, 핵심 교전 안내"} onClick={() => setHeadOpen((value) => !value)}>
+            <span className="status-chip" aria-hidden="true">{headOpen ? "설명 접기 ▴" : "설명 ▾"}</span>
+          </button>
+        ) : null}
       </header>
 
       <div className="battle-layout encounter-layout">
@@ -1216,12 +1283,15 @@ const BattleEncounter: React.FC = () => {
             <span className="meter survivor-meter infection-meter">
               <span style={{ width: `${infectionPercent}%` }} />
             </span>
-            <div className="encounter-tags">
-              {isObserved ? <span className="status-chip">동선 확인</span> : null}
-              <span className="status-chip">소음 {noise}</span>
-              <span className="status-chip">기력 {Math.ceil(stamina)}/{Math.ceil(maxStamina)}</span>
-              {isExhausted(stamina) ? <span className="status-chip tactical-frame flicker-anim" data-battle-exhausted="true" title="기력 0: 성공률 -10%, 실패·부분 성공 시 부상·감염 위험 1.5배" style={{ color: "var(--danger-color, #e06a5a)" }}>탈진</span> : null}
-              {loadout.labels.length > 0 ? loadout.labels.map((label) => <span key={label} className="status-chip">{label}</span>) : <span className="status-chip">맨몸 대응</span>}
+            <div className="encounter-tags" ref={tagsRef} data-tags-fold={tagsFolded ? "on" : undefined}>
+              {tagChips.map((chip, index) => (
+                <span key={chip.label} className={chip.exhausted ? "status-chip tactical-frame flicker-anim" : "status-chip"} data-battle-exhausted={chip.exhausted ? "true" : undefined} title={chip.exhausted ? "기력 0: 성공률 -10%, 실패·부분 성공 시 부상·감염 위험 1.5배" : undefined} data-tag-folded={tagsFolded && index >= (tagsFit ?? 0) ? "true" : undefined} style={tagsFolded && index >= (tagsFit ?? 0) ? { display: "none" } : chip.exhausted ? { color: "var(--danger-color, #e06a5a)" } : undefined}>{chip.label}</span>
+              ))}
+              {tagsFoldOn && (tagsOpen || tagsFolded) ? (
+                <button type="button" className="encounter-tags-more" data-part1-tags-more={tagsOpen ? "open" : "folded"} aria-expanded={tagsOpen} aria-label={tagsOpen ? "접기 ▴ 상태 칩 한 줄로" : `+${tagChips.length - (tagsFit ?? 0)} ▾ 상태 칩 더 보기: ${tagChips.slice(tagsFit ?? 0).map((chip) => chip.label).join(", ")}`} onClick={() => setTagsOpen((value) => !value)}>
+                  <span className="status-chip" aria-hidden="true">{tagsOpen ? "접기 ▴" : `+${tagChips.length - (tagsFit ?? 0)} ▾`}</span>
+                </button>
+              ) : null}
             </div>
           </div>
 

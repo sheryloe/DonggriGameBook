@@ -154,7 +154,9 @@ export function withDirectionParticle(noun: string): string {
  * and the stored text (chapter JSON, saved log lines) is not rewritten.
  */
 export function strainDisplayName(text: string): string {
-  return text.replace(/긴장(?=(?:이|가|은|는)?\s*[+-]?\d)/gu, "누적 부담");
+  // r245 (rubric 30): two chapter-3 previews call reputation.jamsil_lower 「지하층 평판」 while every card chip, 내 정보 and the other 20 chapter lines call it 「(잠실) 아래층 평판」 (PART1_NAME_CONCORDANCE_R220.md: 화면 표기 「아래층」).
+  // Display only, like the line above: the stored text is not rewritten, and 「지하층」 as the name of a floor (without 「평판」) is left alone.
+  return text.replace(/긴장(?=(?:이|가|은|는)?\s*[+-]?\d)/gu, "누적 부담").replace(/지하층 평판/gu, "아래층 평판");
 }
 
 /**
@@ -164,6 +166,12 @@ export function strainDisplayName(text: string): string {
 export const AXIS_VS_STAT_LONG = "경로 축(진실·통제·구조·거래)은 결말 조건이 읽는 값입니다. 부상·감염 위험·오염·시간은 기록의 끝과 기한을 정하는 수치이고, 결말 조건에는 쓰이지 않습니다.";
 export const AXIS_VS_STAT_SHORT = "결말이 읽는 값은 경로 축입니다. 부상·감염 위험·오염·시간은 따로 움직이는 수치입니다.";
 export const AXIS_VS_STAT_FIRST_MOVE_TAIL = "부상·감염 위험·오염·시간은 결말 조건과 별개입니다.";
+/**
+ * r245 (USER-20261206-P1-R245-LARGE-TEXT-TERMS, rubric 27): three short cause -> effect examples that follow the note above wherever it is opened (the phone HUD's opened bar, the map's 「이동 규칙 더 보기」). Engine facts:
+ * contamination +N raises 감염 위험 by ceil(N x 0.25) (eventRunner.applyEffect add_stat contamination; the travel cost does the same), stamina 0 is 탈진: -10%p success (EXHAUSTION_CHANCE_PENALTY) and a card whose stamina cost is above
+ * the stamina left cannot be pressed (canAffordEncounterPattern), and a deadline that runs out marks its quest failed (survival.expireDeadlinesForState: deadline flag "expired", fail flag, failedQuestIds, 「기한 실패」 log line).
+ */
+export const STAT_CAUSE_EXAMPLES = "예: 오염 +4 → 감염 위험 +1 · 기력 0 → 탈진(교전 성공률 −10%p, 기력이 드는 카드는 잠김) · 기한 0시간 → 그 기한의 의뢰는 실패로 남음";
 
 /** r216: the smallest 「route.strain>=N」 an ending of the chapter 5 table asks for (one calculation for the map bar and the 용어 풀이); null while the table is not loaded. */
 export function strainThresholdFromEndingTable(matrix: ReadonlyArray<{ conditions?: ReadonlyArray<unknown> }> | null | undefined): number | null {
@@ -220,8 +228,8 @@ export const TERM_GUIDE: readonly TermGuideEntry[] = [
     key: "contamination",
     label: "오염과 감염 위험",
     chips: ["오염"],
-    short: "「오염」이 오르면 그 4분의 1만큼 감염 위험도 따라 오릅니다. 감염 위험이 100%가 되면 기록이 끝납니다.",
-    body: () => "카드의 「오염 +N」만큼 오염이 오르고, 오를 때마다 그 4분의 1만큼 감염 위험도 오릅니다. 감염 위험이 100%가 되면 부상 100%와 같이 기록이 끝납니다. 은신처에 처음 도착하면 줄어들고, 휴식으로도 회복할 수 있지만 기한을 씁니다.",
+    short: "「오염」이 오르면 그 4분의 1만큼 감염 위험도 따라 오릅니다(오염 +4 → 감염 위험 +1). 감염 위험이 100%가 되면 기록이 끝납니다.",
+    body: () => "카드의 「오염 +N」만큼 오염이 오르고, 오를 때마다 그 4분의 1만큼 감염 위험도 오릅니다(오염 +4 → 감염 위험 +1). 감염 위험이 100%가 되면 부상 100%와 같이 기록이 끝납니다. 은신처에 처음 도착하면 줄어들고, 휴식으로도 회복할 수 있지만 기한을 씁니다.",
   },
   {
     key: "fatal",
