@@ -583,8 +583,35 @@ export const ChapterMapScreen: React.FC = () => {
         if (cards.some((entry) => seen(entry.card, shift) >= 0.6)) return candidateTop;
         return search((by) => cards.some((entry) => seen(entry.card, by) >= 0.62) && ownWhole(by) && controlsClear(by)) ?? candidateTop;
       };
+      // r246 (USER-20261206-P1-R246-FOLD-LINES, r245 report ⑥-1): a folded row with the 「방금」 line (73-139px with the ending line in r245) was scrolled behind the HUD at six chapter-5 arrivals (360 and 375), because the arrival scroll
+      // keeps room for the bar under the window, and the bar is taller on exactly those arrivals. While that row is in the window the bar is not drawn, so the cards have the window down to its bottom edge. When the position the rules above
+      // chose would put the row behind the HUD, the nearest position that keeps the whole row under the HUD is taken instead, if there the span the rules wanted, the own card (whole) and at least as many named reachable cards as before all
+      // stand between the HUD and the window's bottom edge. Otherwise the chosen position stays and the bar says the same lines (see the observer below). Rows without a 「방금」 line are never moved by this.
+      const keepMovedLinesInView = (candidateTop: number): number => {
+        const row = document.querySelector<HTMLElement>('.map-board-heading[data-map-head-fold="closed"] [data-map-head-fold-row="true"]');
+        if (!row || !row.querySelector('[data-map-head-fold-axis="true"]')) return candidateTop;
+        const rowRect = row.getBoundingClientRect();
+        const shift = candidateTop - window.scrollY;
+        if (rowRect.height <= 0 || rowRect.top - shift >= hudHeight + 2) return candidateTop;
+        const wantedTop = Math.max(0, Math.floor(window.scrollY + rowRect.top - hudHeight - 4));
+        if (wantedTop >= candidateTop) return candidateTop;
+        const by = wantedTop - window.scrollY;
+        const bandTop = hudHeight;
+        const bandBottom = window.innerHeight - 4;
+        const barTop = nextBar && nextBarHeight > 0 ? window.innerHeight - nextBar.offsetHeight - (parseFloat(getComputedStyle(nextBar).bottom) || 0) : window.innerHeight;
+        const cards = Array.from(canvasRef.current?.querySelectorAll<HTMLButtonElement>("button[data-map-node-id].reachable:not(.current):not(:disabled)") ?? []).map((element) => ({ card: element.getBoundingClientRect(), name: element.querySelector<HTMLElement>(".map-node-name")?.getBoundingClientRect() })).filter((entry) => entry.card.height > 0);
+        const namedCount = (offset: number, bottom: number) => cards.filter((entry) => (Math.min(entry.card.bottom - offset, bottom) - Math.max(entry.card.top - offset, bandTop)) / entry.card.height >= 0.6 && (!entry.name || entry.name.height <= 0 || (entry.name.top - offset >= bandTop + 1 && entry.name.bottom - offset <= bottom - 1))).length;
+        const own = currentRect ?? (autoFocusNodeId === currentNodeId ? rect : undefined);
+        if (own && (own.top - by < bandTop + 4 || own.bottom - by > bandBottom)) return candidateTop;
+        if (spanOk && (spanTop - by < bandTop + 4 || spanBottom - by > bandBottom)) return candidateTop;
+        const namedHere = namedCount(by, bandBottom);
+        if (cards.length > 0 && (namedHere === 0 || namedHere < namedCount(shift, barTop))) return candidateTop;
+        const toolRect = document.querySelector<HTMLElement>(".map-board-tools button")?.getBoundingClientRect();
+        if (toolRect && cutByHudOrWindowTop(toolRect, by)) return candidateTop;
+        return wantedTop;
+      };
       if (spanTop >= visibleTop && spanBottom <= visibleBottom) {
-        const keptTop = keepReachableInView(clearOfToolbarStraddle(window.scrollY));
+        const keptTop = keepMovedLinesInView(keepReachableInView(clearOfToolbarStraddle(window.scrollY)));
         if (Math.abs(keptTop - window.scrollY) >= 1) { window.scrollTo({ top: keptTop, behavior: "auto" }); firstScrollY = window.scrollY; }
         if (attempt < 2) settleTimer = window.setTimeout(() => settle(attempt + 1), 420);
         return;
@@ -596,7 +623,7 @@ export const ChapterMapScreen: React.FC = () => {
           ? Math.max(0, window.scrollY + (spanBottom > visibleBottom ? spanBottom - visibleBottom : spanTop - visibleTop))
           : Math.max(0, window.scrollY + rect.top - Math.max(visibleTop, (window.innerHeight - rect.height) / 2));
       const jump = reduceMotion || compactLandscape || (freshAtTop && attempt <= 1);
-      window.scrollTo({ top: keepReachableInView(clearOfToolbarStraddle(top)), behavior: jump ? "auto" : "smooth" });
+      window.scrollTo({ top: keepMovedLinesInView(keepReachableInView(clearOfToolbarStraddle(top))), behavior: jump ? "auto" : "smooth" });
       if (jump && freshAtTop && attempt === 0) { firstScrollY = window.scrollY; settleTimer = window.setTimeout(() => settle(1), 220); }
     };
     settleTimer = window.setTimeout(() => settle(0), compactLandscape ? 0 : freshAtTop ? 90 : 180);
@@ -643,14 +670,30 @@ export const ChapterMapScreen: React.FC = () => {
     observer.observe(mapBarElement);
     return () => { observer.disconnect(); root.style.removeProperty("--map-bar-height"); };
   }, [mapBarElement]);
+  // r246: the watched lines change with the choice that was just made (the row is drawn again with or without them)
+  const foldMovedKey = `${store.lastChoiceSequence ?? 0}:${store.lastChoiceReceipt?.axisMutations?.map((mutation) => `${mutation.key}=${String(mutation.after)}`).join(",") ?? ""}:${axisEndingShownBefore ? 1 : 0}:${contentLoader.getChapter("CH05") ? 1 : 0}`;
   useEffect(() => {
     // r242: while the head is folded (340px and below) the 「다음 행동」 panel is not drawn, so the row that stands for it is the one watched; the fixed bar then appears only once that row has scrolled away, as before.
     const element = headFolded ? headFoldRowRef.current : primaryActionRef.current;
     if (!element || typeof IntersectionObserver === "undefined") return;
+    // r246 (r245 report ⑥-1): a folded row that carries the 「방금」 line (and the ending line) counted as 「in view」 while it stood behind the sticky HUD, so at six chapter-5 arrivals (360 and 375) neither the row nor the bar showed the line.
+    // For such a row the lines themselves are watched against the window below the HUD: as soon as one of them is not wholly there the bar (which carries the same words) comes up. Rows without those lines are watched as before.
+    const movedLines = headFolded ? Array.from(element.querySelectorAll<HTMLElement>('[data-map-head-fold-axis="true"], [data-map-head-fold-ending="true"]')) : [];
+    if (movedLines.length > 0) {
+      const hud = document.querySelector<HTMLElement>(".hud-container");
+      const hudBottom = hud && getComputedStyle(hud).position !== "static" ? Math.max(0, Math.ceil(hud.getBoundingClientRect().bottom)) : 0;
+      const whole = new Map<Element, boolean>();
+      const linesObserver = new IntersectionObserver((entries) => {
+        for (const entry of entries) whole.set(entry.target, entry.isIntersecting && entry.intersectionRatio >= 0.98);
+        setSummaryOutOfView(movedLines.some((line) => whole.get(line) === false));
+      }, { threshold: [0, 0.5, 0.98, 1], rootMargin: `-${hudBottom}px 0px 0px 0px` });
+      movedLines.forEach((line) => linesObserver.observe(line));
+      return () => linesObserver.disconnect();
+    }
     const observer = new IntersectionObserver(([entry]) => setSummaryOutOfView(!entry.isIntersecting), { threshold: 0 });
     observer.observe(element);
     return () => observer.disconnect();
-  }, [chapter?.chapter_id, headFolded]);
+  }, [chapter?.chapter_id, headFolded, foldMovedKey]);
   // r212 (item 3): the 「누적 부담 N / 기준」 line reads its threshold from the chapter 5 ending table, which a run loads only when chapter 4 ends. Once any strain has built up the table is fetched here (a failed fetch changes nothing: the line just stays out).
   const [, setEndingTableReady] = useState(false);
   const strainBuilt = Number(store.stats["route.strain"] ?? 0) > 0;
@@ -1013,11 +1056,13 @@ export const ChapterMapScreen: React.FC = () => {
             <h2>{chapterLabel(chapter.chapter_id)} 지역 지도</h2>
             {mapNote ? <p className="choice-coach tactical-frame" data-part1-map-note="true" role="note">밝게 켜진 구역을 누르면 바로 이동합니다. 카드에 적힌 시간·소음·오염이 그 이동으로 치르는 값입니다.</p> : null}
             {narrowHead ? (
-              <div ref={headFoldRowRef} className="map-head-fold-row" data-map-head-fold-row="true">
+              <div ref={headFoldRowRef} className="map-head-fold-row" data-map-head-fold-row="true" data-map-head-fold-has-ending={!headOpen && lastAxisFoldText && lastAxisEnding ? "true" : undefined}>
                 <p className="map-head-fold-line" data-map-head-fold-line="true" data-map-head-fold-moved={!headOpen && lastAxisFoldText ? "true" : undefined}>{headOpen
                   ? "이동 규칙 · 다음 행동 · 경로 값"
-                  : <><span className="map-head-fold-line__label">다음 행동</span>{` ${nextActionTitle}`}{suggestedDeadlineNote && suggestedHoursLeft !== null && suggestedHoursLeft <= 2 && !(travelTarget && !suggestedNode) ? <span className="map-head-fold-line__tight" data-map-head-fold-deadline="true">{` · ${suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft)} 남음`}`}</span> : null}{lastAxisFoldText ? <span className="map-head-fold-line__moved" data-map-head-fold-axis="true"><span className="map-head-fold-line__label">방금</span>{` ${lastAxisFoldText}`}</span> : null}{lastAxisFoldText && lastAxisEnding ? <span className="map-head-fold-line__moved" data-map-head-fold-ending="true">{lastAxisEnding}</span> : null}</>}</p>
+                  : <><span className="map-head-fold-line__label">다음 행동</span>{` ${nextActionTitle}`}{suggestedDeadlineNote && suggestedHoursLeft !== null && suggestedHoursLeft <= 2 && !(travelTarget && !suggestedNode) ? <span className="map-head-fold-line__tight" data-map-head-fold-deadline="true">{` · ${suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft)} 남음`}`}</span> : null}{lastAxisFoldText ? <span className="map-head-fold-line__moved" data-map-head-fold-axis="true"><span className="map-head-fold-line__label">방금</span>{` ${lastAxisFoldText}`}</span> : null}</>}</p>
                 <button type="button" className="secondary-action tactical-frame" data-map-head-fold-toggle="true" aria-expanded={headOpen} aria-controls={`map-route-help map-help-fold map-next-action${showRouteAxes ? " map-route-axes" : ""}`} aria-label={headOpen ? "이동 규칙·다음 행동·경로 값 접기" : "이동 규칙·다음 행동·경로 값 펼치기"} onClick={() => setHeadOpen((value) => !value)}>{headOpen ? "접기" : "펼치기"}</button>
+                {/* r246: the ending line stands under the row at the row's full width (in r245 it shared the narrow column beside the button: five lines at 320). */}
+                {!headOpen && lastAxisFoldText && lastAxisEnding ? <p className="map-head-fold-ending" data-map-head-fold-ending="true">{lastAxisEnding}</p> : null}
               </div>
             ) : null}
             {/* r205: the help under the title was five paragraphs on a 375 phone. The one line that names the two buttons stays (it is the aria-describedby text of the map); the exit, travel and

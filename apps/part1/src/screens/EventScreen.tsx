@@ -1033,6 +1033,7 @@ const EventScreenBody: React.FC = () => {
   // It leaves as soon as the card is in the window or the recording ends. With the voice off the wait is over in the same task (bodyVoiceDoneFor), so the button is never drawn; above 480px the bar has no box at all.
   // r244 (r243 report ⑥-4): a scene whose recording never starts (no file for it, a refused play) still passed through the waiting state for up to a second, and the button flashed for 0.3-0.4 s in 2 of 88 scenes.
   // The button now needs a recording of this scene to have actually started (audio.ts publishes "voice-playback-started" from the clip's own play event); it stays through the 0.26 s between two lines and leaves when the wait is released.
+  const VOICE_SHORTCUT_LIFTED_BOX_PX = 116;
   const [voiceHeardFor, setVoiceHeardFor] = React.useState<string | null>(null);
   React.useEffect(() => {
     const eventId = event?.event_id ?? null;
@@ -1082,6 +1083,14 @@ const EventScreenBody: React.FC = () => {
         if (!show && voiceShortcutMode) {
           const targetRect = target.getBoundingClientRect();
           voice = targetRect.height > 2 && targetRect.top > viewport - 44;
+          // r246 (r245 report ⑥-4): the in-flow 「다음 행동 · 선택 N개 ↓」 line under the text does the same thing (goToChoices, the recording goes on). While its button stands in the window (under the HUD, 36px or more of it showing)
+          // the floating shortcut would only say it a second time, lifted over the ends of the lines above it (two of the three lifted boxes of a 320 run): it is not drawn then. A line that only peeks in at the bottom edge still lifts it.
+          if (voice) {
+            const inlineRect = document.querySelector<HTMLElement>(".event-screen [data-event-inline-band] button")?.getBoundingClientRect();
+            const hudElement = document.querySelector<HTMLElement>(".hud-container");
+            const hudEdge = hudElement && ["sticky", "fixed"].includes(getComputedStyle(hudElement).position) ? hudElement.getBoundingClientRect().bottom : 0;
+            if (inlineRect && inlineRect.height > 2 && inlineRect.top >= hudEdge && inlineRect.top <= viewport - 36) voice = false;
+          }
           show = voice;
         }
         if (show) {
@@ -1120,6 +1129,31 @@ const EventScreenBody: React.FC = () => {
             }
             if (slotFound) lift = Math.round(baseBottom - slotBottom);
             else show = false;
+            // r246 (USER-20261206-P1-R246-FOLD-LINES, r245 report ⑥-4): lifted, the shortcut is the small box at the right (116px with its border), and right above the control it lay over the ends of two lines of the text.
+            // The lines of the article are read one by one (each text node's line boxes); going up from that slot in 2px steps (120px at most, never under the HUD) the first place is taken where the box touches no line and no control:
+            // the short last line of a paragraph with the gap under it, a speaker row. When there is none the r244 slot stays.
+            if (slotFound && voice) {
+              const article = document.querySelector<HTMLElement>(".event-screen .event-copy");
+              const boxRight = window.innerWidth - 12;
+              const boxLeft = boxRight - VOICE_SHORTCUT_LIFTED_BOX_PX;
+              const lines: DOMRect[] = [];
+              if (article) {
+                const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
+                const range = document.createRange();
+                for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                  if (!node.nodeValue || !node.nodeValue.trim()) continue;
+                  range.selectNodeContents(node);
+                  for (const rect of Array.from(range.getClientRects())) if (rect.width >= 2 && rect.height >= 2 && rect.right > boxLeft - 4 && rect.left < boxRight && rect.bottom > hudBottom && rect.top < slotBottom) lines.push(rect);
+                }
+              }
+              for (let step = 0; step <= 120; step += 2) {
+                const boxTop = slotBottom - bandHeight - step;
+                if (boxTop < hudBottom + 8) break;
+                if (lines.some((rect) => rect.bottom > boxTop + 1 && rect.top < boxTop + bandHeight - 1) || hits(boxTop - 2, boxTop + bandHeight + 2).length > 0) continue;
+                lift = Math.round(baseBottom - (boxTop + bandHeight));
+                break;
+              }
+            }
           }
         }
       }

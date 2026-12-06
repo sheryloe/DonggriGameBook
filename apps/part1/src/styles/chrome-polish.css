@@ -489,4 +489,11 @@
 }
 
 /* r234 (rubric 10/27): the note under the opened phone HUD that tells the route axes (read by the ending) from the survival numbers; long the first time, short after. In the page only while the fold is open. */
+/* r246 (USER-20261206-P1-R246-FOLD-LINES, r245 report ⑥-5): from the third opening on, the examples of that note are behind 「예 보기 ▾」, a 44px button that shares the top row with 「상태 접기 ▴」 (no row is added: 320 opened HUD 260 -> 208px).
+   Pressed, the examples are drawn in the note as before and the button says 「예 접기 ▴」. HUD.tsx renders it only in the opened phone HUD. */
+.hud-container .hud-examples-more { display: none; }
+@media (max-width: 399px) {
+  .part1-app .hud-container[data-hud-fold="open"][data-hud-examples] > .hud-fold-summary { flex: 1 1 0; }
+  .part1-app .hud-container[data-hud-fold="open"] > .hud-examples-more { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; min-width: 78px; min-height: 44px; margin: 0; padding: 3px 10px; border: none; background: rgba(255, 255, 255, 0.04); color: var(--accent-color); font-family: var(--body-font); font-size: 0.75rem; font-weight: 700; line-height: 1.3; white-space: nowrap; cursor: pointer; }
+}
 .part1-app .hud-container .hud-axis-note { flex: 1 0 100%; margin: 0; padding: 2px 6px 0; color: var(--text-muted); font-family: var(--body-font, inherit); font-size: max(0.75rem, 12px); font-weight: 500; letter-spacing: 0; line-height: 1.4; text-transform: none; word-break: keep-all; overflow-wrap: anywhere; }

@@ -1168,6 +1168,7 @@ const BattleEncounter: React.FC = () => {
       data-first-note={battleNote ? "true" : undefined}
       data-boss-entry={isBoss && !bossCardSeen && !settlement ? "true" : undefined}
       data-boss-head-fold={tagsFoldOn && !headOpen && !settlement ? (bossCardSeen ? "rule" : "entry") : undefined}
+      data-boss-first-hand={tagsFoldOn && !settlement && roundsPlayedRef.current === 0 ? "true" : undefined}
       style={{ backgroundImage: enemyInfo?.bgImage ? `linear-gradient(rgba(5,7,8,0.8), rgba(5,7,8,0.96)), url('${enemyInfo.bgImage}')` : undefined, overflow: "hidden" }}
     >
       <div className="scanline-overlay" />
@@ -1180,7 +1181,7 @@ const BattleEncounter: React.FC = () => {
           {/* The chapter hint was one fixed sentence for every fight in a chapter (「폐방송동의 스피커가…」 in the street
               outside too); name where this fight is happening instead, and keep the chapter line as the fallback. */}
           <p className="encounter-hint" title={encounterPlaceLine ?? chapterEncounterHint(currentChapterId)}>{encounterPlaceLine ?? chapterEncounterHint(currentChapterId)}</p>{kindRule ? <p className="encounter-kind-rule" data-part1-kind-rule="true">{kindRule}</p> : null}
-          {isBoss && bossRule && bossCardSeen ? <p className="encounter-boss-rule" data-part1-boss-rule="true" data-boss-observed={isObserved ? "true" : "false"}>{bossRule}{isObserved ? "" : " · 먼저 살피면 약점을 찌르는 대응이 열립니다"}{bossSecondPhase && encounterBossProfile({ chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss }) ? ` · 후반: 약점 대응은 덜 먹히고 ${BOSS_SECOND_MOVE[encounterBossProfile({ chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss })!].label}이 먹힙니다` : ""}</p> : null}
+          {isBoss && bossRule && bossCardSeen ? <p className="encounter-boss-rule" data-part1-boss-rule="true" data-boss-observed={isObserved ? "true" : "false"} data-boss-late={bossSecondPhase && encounterBossProfile({ chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss }) ? "true" : undefined}><span className="encounter-boss-rule__early">{bossRule}{isObserved ? "" : " · 먼저 살피면 약점을 찌르는 대응이 열립니다"}</span>{bossSecondPhase && encounterBossProfile({ chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss }) ? <><span className="encounter-boss-rule__early">{" · "}</span>{`후반: 약점 대응은 덜 먹히고 ${BOSS_SECOND_MOVE[encounterBossProfile({ chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss })!].label}이 먹힙니다`}</> : ""}</p> : null}
           {keyFight ? (keyRuleFull ? (
             <p className="encounter-key-rule" data-part1-key-rule="true" data-key-rule-open={keyRuleOpen ? "true" : "false"}>
               <span className="encounter-key-rule-long">핵심 교전에서 져도 그 사건은 닫히지 않습니다. 숨을 고른 뒤 다시 도전할 수 있습니다.</span>
@@ -1192,8 +1193,11 @@ const BattleEncounter: React.FC = () => {
         <div className="status-chip tactical-frame encounter-alert">{isHumanThreat ? "인간 위협" : isBoss ? "중대 감염체" : "감염체 접근"}</div>
         {/* r245 (rubric 34): large text under 375px, boss fight. While the entry card is up the header is the name alone (the card repeats kind, chapter and rule; pressing it, or its 3.2 s timer, starts the fight). After that the header keeps the name and
             the rule line, and this button draws the other lines. It is 44px tall and reaches 10px above and below the name line (the gap under the 「방금 선택」 band, the first rule line), where nothing can be pressed. */}
-        {tagsFoldOn && bossCardSeen && !settlement ? (
-          <button type="button" className="encounter-head-more" data-part1-head-more={headOpen ? "open" : "folded"} aria-expanded={headOpen} aria-label={headOpen ? "설명 접기 ▴ 위협 설명을 이름과 규칙만 남기고 접기" : "설명 ▾ 위협 설명 더 보기: 위협 종류와 장, 첫 장면 줄, 장소 줄, 핵심 교전 안내"} onClick={() => setHeadOpen((value) => !value)}>
+        {/* r246 (USER-20261206-P1-R246-FOLD-LINES, r245 report ⑥-3): the button is also there while the entry card is up (its lower 10px lie over the card's top right corner; the button is on top), and the header keeps one height when the card
+            leaves: battle-polish.css shows two lines of the rule (the button draws all of it) and gives the folded header the room the taller stage had, so the hand does not move at that moment (it moved 16px down in r245).
+            The entry card takes the focus at every render (its ref), so the button takes it back after its own press. */}
+        {tagsFoldOn && !settlement ? (
+          <button type="button" className="encounter-head-more" data-part1-head-more={headOpen ? "open" : "folded"} aria-expanded={headOpen} aria-label={headOpen ? "설명 접기 ▴ 위협 설명을 이름과 규칙만 남기고 접기" : "설명 ▾ 위협 설명 더 보기: 위협 종류와 장, 첫 장면 줄, 장소 줄, 핵심 교전 안내, 규칙 줄 전체, 첫 교전 안내"} onClick={(clickEvent) => { const button = clickEvent.currentTarget; setHeadOpen((value) => !value); window.requestAnimationFrame(() => button.focus({ preventScroll: true })); }}>
             <span className="status-chip" aria-hidden="true">{headOpen ? "설명 접기 ▴" : "설명 ▾"}</span>
           </button>
         ) : null}
@@ -1262,7 +1266,11 @@ const BattleEncounter: React.FC = () => {
             <span className="meter">
               <span style={{ width: `${pressurePercent}%` }} />
             </span>
-            <div className="encounter-readout" data-has-odds={lastOdds ? "true" : "false"}>{lastOdds ?? "상황마다 네 가지 대응이 다시 열립니다. 다 쓰러뜨리지 않아도, 길이 열리면 빠져나갈 수 있습니다."}</div>
+            <div className="encounter-readout" data-has-odds={lastOdds ? "true" : "false"}>{lastOdds ? (() => {
+              // r246: the same words in two spans (card name, numbers), so the folded boss header's layout can keep the numbers on the line when the name is long (battle-polish.css); everywhere else the two spans read as the one line they were.
+              const cut = lastOdds.search(/ \d+%(?: \/ 치명 \d+%)?$/u);
+              return cut > 0 ? <><span className="encounter-readout__name">{lastOdds.slice(0, cut)}</span><span className="encounter-readout__odds">{lastOdds.slice(cut)}</span></> : lastOdds;
+            })() : "상황마다 네 가지 대응이 다시 열립니다. 다 쓰러뜨리지 않아도, 길이 열리면 빠져나갈 수 있습니다."}</div>
           </div>
         </section>
 

@@ -470,6 +470,10 @@
   .event-choice-band[data-event-choice-band-mode="voice"] .event-choice-band-go { min-height: 44px; padding: 0 12px; text-align: center; }
   .event-choice-band[data-event-choice-band-mode="voice"] strong { font-size: 0.9rem; white-space: nowrap; }
   .event-choice-band[data-event-choice-band-mode="voice"][data-event-choice-band-lift] { left: auto; right: 12px; padding: 0 4px; border-width: 1px; }
+  /* r246 (USER-20261206-P1-R246-FOLD-LINES, r245 report ⑥-4, Codex 36): the strip is fixed to the window's bottom edge and the text goes on under it (the first card is below the window whenever it shows, so room at the end of the body would not
+     change it): the line that crosses the strip's top edge was cut in half. The 14px above the strip now fade into it, so that line reads as going under the strip, not as a cut line. Not pressable, not drawn on the lifted small box
+     (EventScreen.tsx moves that one to a place where it touches no line). */
+  .event-choice-band[data-event-choice-band-mode="voice"]:not([data-event-choice-band-lift]) .event-choice-band-go::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 14px; margin-bottom: 1px; background: linear-gradient(to bottom, rgba(5, 7, 8, 0), rgb(5, 7, 8)); pointer-events: none; }
   .event-choice-band[data-event-choice-band-mode="voice"][data-event-choice-band-lift] .event-choice-band-go { min-width: 104px; padding: 0 10px; }
 }
 

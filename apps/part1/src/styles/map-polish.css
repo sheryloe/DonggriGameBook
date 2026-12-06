@@ -444,6 +444,13 @@
   .map-screen .map-board-heading > .map-head-fold-row .map-head-fold-line__moved { display: block; }
   .map-screen .map-board-heading > .map-head-fold-row > .map-head-fold-line[data-map-head-fold-moved="true"] { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; padding-block: 3px; }
 }
+/* r246 (USER-20261206-P1-R246-FOLD-LINES, r245 report ⑥-2): the ending line of the folded row is a line of its own under the next action and the button, at the row's full width (r245 drew it in the column beside the 64px button: five lines
+   at 320, row 139px). Only a row that carries it wraps; every other folded row is laid out as before. */
+@media (max-width: 480px) {
+  .map-screen .map-board-heading > .map-head-fold-row[data-map-head-fold-has-ending="true"] { flex-wrap: wrap; row-gap: 0; }
+  .map-screen .map-board-heading > .map-head-fold-row[data-map-head-fold-has-ending="true"] > .map-head-fold-line { flex: 1 1 0; padding-block: 2px; }
+  .map-screen .map-board-heading > .map-head-fold-row > .map-head-fold-ending { flex: 0 0 100%; min-width: 0; margin: 0; padding: 0 10px 3px 0; color: var(--text-main); font-size: max(0.75rem, 12px); line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+}
 /* r244 (r243 report ⑥-5): at 340px and below the fixed bar under the map gives back 14px (4px under it instead of 10px, 3px of padding above and below instead of 7px; its two 44px buttons and its lines are unchanged), so the band between the HUD
    and the bar (405px at 320x640) holds the own card whole together with the name row of a place the player can move to at NR-04 and PG-04 (r243: the own card's last 3-5px were behind the bar). */
 @media (max-width: 340px) {

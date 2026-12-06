@@ -642,11 +642,34 @@
 :root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-header .encounter-kind-rule,
 :root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-header .encounter-key-rule { display: none !important; }
 :root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-header h1 { font-size: 1.05rem !important; line-height: 1.25 !important; }
-:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-header h1 { padding-right: 76px; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-header h1 { padding-right: 76px; }
 :root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-header .encounter-boss-rule { margin-top: 2px !important; }
 .part1-app .encounter-screen .encounter-head-more { appearance: none; display: inline-flex; align-items: center; justify-content: flex-end; min-width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .part1-app .encounter-screen .encounter-head-more .status-chip { pointer-events: none; white-space: nowrap; min-height: 22px; padding: 2px 7px; font-size: 0.74rem; }
-:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-head-more { position: absolute; top: -10px; right: 0; }
+/* r246 (USER-20261206-P1-R246-FOLD-LINES, r245 report ⑥-3): when the entry card left, the hand moved 16px down (header 24 -> 90px with the rule on three lines, stage 114 -> 64px) and from the second hand on the second card's top stood on the
+   window's edge (639 of 640).
+   - 「설명 ▾」 is also drawn while the entry card is up (BattleScreen.tsx). The 44px button starts at the header's top (in r245 its upper 10px lay under the 「방금 선택」 strip) and reaches down over the entry card's corner or the rule's
+     first line; it is above both, its chip stays on the name line.
+   - The folded header shows two lines of the rule (「설명 ▾」 draws the whole rule with the other lines; the text stays in the page for a screen reader). In the second half only the 「후반: …」 clause is drawn there (the clause that
+     says what works now), not the first two lines of a three-line rule.
+   - Until the first card is played (data-boss-first-hand) the folded header is as tall as the room the entry state used (name 24px + stage 114px + 8px of padding the folded state gives up = header 94px + stage 48px + ... measured: the first card stays at 450px), so the hand stands still when the card leaves.
+   - The pressure box is drawn 12px above its place (top: -12px), which left 12px of empty stage under it; in the folded state the stage ends where the box ends. From the second hand on the header is as tall as its lines. */
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-head-more { position: absolute; top: 0; right: 0; z-index: 6; align-items: flex-start; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-header .encounter-boss-rule { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-header .encounter-boss-rule[data-boss-late="true"] .encounter-boss-rule__early { display: none; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"][data-boss-first-hand="true"] .encounter-header { min-height: 104px; box-sizing: border-box; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .battle-stage.encounter-stage .encounter-pressure { margin-bottom: -12px; }
+/* (first chain's preview 8d4933ba, eval probe from the chapter-4 save: with a three-line 「방금 선택」 strip, the second-half rule on two lines and a 200px first card, the second hand's second card still began at 653 of 640.
+   A new browser's first fight carries the 「첫 교전 안내」 row (44px) above the hand; once the first card has been played, the folded header keeps that row behind 「설명 ▾」 with the other lines, as the header's own lines are.) */
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"]:not([data-boss-first-hand]) .encounter-head-note-fold { display: none !important; }
+/* (the stage's 6px under the box and the 6px above the vitals are 2px each in the folded state; the line under the bar keeps its numbers on one line: a long card name is cut with 「…」 before 「94% / 치명 5%」 would wrap and push
+   the hand 19px down, the name is the card the player has just pressed) */
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .battle-stage.encounter-stage { padding-bottom: 2px !important; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-actions { padding-top: 2px !important; gap: 2px !important; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-layout { gap: 2px !important; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-readout[data-has-odds="true"] { display: flex; column-gap: 0.3em; min-width: 0; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-readout .encounter-readout__name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-readout .encounter-readout__odds { flex: none; white-space: nowrap; }
 .part1-app .encounter-screen .encounter-tags[data-tags-fold="on"] { flex-wrap: nowrap !important; }
 .part1-app .encounter-screen .encounter-tags-more { appearance: none; flex: none; display: inline-flex; align-items: flex-end; justify-content: flex-end; min-width: 44px; height: 44px; margin: -22px 0 0 auto; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .part1-app .encounter-screen .encounter-tags-more .status-chip { pointer-events: none; white-space: nowrap; }

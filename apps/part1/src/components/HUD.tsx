@@ -14,11 +14,35 @@ function clampPercent(value: number, max: number): number {
 /** r234 (rubric 10/27): 「경로 축은 결말이 읽는 값, 부상·감염 위험·오염·시간은 따로 움직이는 수치」 in one note, shown where something has just been opened (the folded phone HUD, the map's rule fold). Long the first time this browser shows it,
  *  short after. Read once on mount; written after the first commit (a render-time write is read back by StrictMode's second render and drops the long text). Nothing is stored in the save. */
 const AXIS_STAT_NOTE_KEY = "donggri-part1-axis-stat-note-v1";
-export const AxisStatNote: React.FC<{ className?: string; dataName: string; reopened?: boolean }> = ({ className, dataName, reopened }) => {
+// r246 (USER-20261206-P1-R246-FOLD-LINES, r245 report ⑥-5): the opened phone HUD was 260px of a 640px window at 320 (the three examples are 66px of it). The examples are drawn the first two times this browser opens the HUD;
+// after that the HUD's top row carries a 「예 보기 ▾」 button beside 「상태 접기 ▴」 and the examples are drawn when it is pressed. Counted with r165's first-visits function as r244 left it (BattleScreen.tsx / ChapterMapScreen.tsx:
+// the initialiser only reads, the counter is raised once after the note is on the page); a note without a key (the map's rule fold) always draws them and counts nothing. This browser only, nothing in the save.
+const HUD_EXAMPLES_VISITS_KEY = "donggri-part1-hud-examples-v1";
+const HUD_EXAMPLES_VISITS = 2;
+function useFirstVisitsNote(key: string | null, times: number): boolean {
+  const [show] = React.useState(() => {
+    if (!key) return true;
+    try { return (Number(localStorage.getItem(key) ?? "0") || 0) < times; } catch { return false; }
+  });
+  const countedRef = React.useRef(false);
+  React.useEffect(() => {
+    if (!key || countedRef.current) return;
+    countedRef.current = true;
+    try { localStorage.setItem(key, String((Number(localStorage.getItem(key) ?? "0") || 0) + 1)); } catch { /* storage blocked: the examples were folded too */ }
+  }, [key]);
+  return show;
+}
+export const AxisStatNote: React.FC<{ className?: string; dataName: string; reopened?: boolean; examplesVisitsKey?: string; examplesOpen?: boolean; examplesId?: string; onExamplesFolded?: (folded: boolean) => void }> = ({ className, dataName, reopened, examplesVisitsKey, examplesOpen, examplesId, onExamplesFolded }) => {
   const [firstTime] = React.useState(() => { try { return localStorage.getItem(AXIS_STAT_NOTE_KEY) !== "1"; } catch { return true; } });
   React.useEffect(() => { if (firstTime) { try { localStorage.setItem(AXIS_STAT_NOTE_KEY, "1"); } catch { /* the long text just shows again next time */ } } }, [firstTime]);
+  const examplesFirstVisits = useFirstVisitsNote(examplesVisitsKey ?? null, HUD_EXAMPLES_VISITS);
+  React.useLayoutEffect(() => {
+    if (!onExamplesFolded) return undefined;
+    onExamplesFolded(!examplesFirstVisits);
+    return () => onExamplesFolded(false);
+  }, [examplesFirstVisits, onExamplesFolded]);
   const long = firstTime && !reopened;
-  return <p className={className} role="note" {...{ [dataName]: long ? "long" : "short" }}>{long ? AXIS_VS_STAT_LONG : AXIS_VS_STAT_SHORT}<span className="axis-stat-examples" data-part1-stat-examples="true">{` ${STAT_CAUSE_EXAMPLES}`}</span></p>;
+  return <p id={examplesId} className={className} role="note" {...{ [dataName]: long ? "long" : "short" }}>{long ? AXIS_VS_STAT_LONG : AXIS_VS_STAT_SHORT}{examplesFirstVisits || examplesOpen ? <span className="axis-stat-examples" data-part1-stat-examples="true">{` ${STAT_CAUSE_EXAMPLES}`}</span> : null}</p>;
 };
 
 const DANGER_ACKED = new Set<string>();
@@ -31,6 +55,10 @@ export const HUD: React.FC = () => {
   // r230 (rubric 26): on a phone's event screen the two-row bar (116px) is one line of numbers; one tap opens the full bar. The tap target is the line itself,
   // and the numbers that turn red (부상·감염 위험·소음 above 70, a clock under 8 hours) stay red in it.
   const [foldOpen, setFoldOpen] = React.useState(false);
+  // r246: from the third opening on the examples of the note are behind 「예 보기 ▾」 (AxisStatNote says so once it is on the page); closing the HUD folds them again.
+  const [examplesFolded, setExamplesFolded] = React.useState(false);
+  const [examplesOpen, setExamplesOpen] = React.useState(false);
+  React.useEffect(() => { if (!foldOpen) setExamplesOpen(false); }, [foldOpen]);
   const [narrowPhone, setNarrowPhone] = React.useState(() => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 399px)").matches);
   React.useEffect(() => {
     if (typeof window.matchMedia !== "function") return undefined;
@@ -136,7 +164,7 @@ export const HUD: React.FC = () => {
 
   return (
     <>
-    <header className={`hud-container ${isHighInjury || isHighInfection ? "warning-pulse" : ""}`} data-hud-fold={foldable ? (folded ? "folded" : "open") : undefined} style={{ zIndex: 1000 }}>
+    <header className={`hud-container ${isHighInjury || isHighInfection ? "warning-pulse" : ""}`} data-hud-fold={foldable ? (folded ? "folded" : "open") : undefined} data-hud-examples={foldable && !folded && examplesFolded ? (examplesOpen ? "open" : "folded") : undefined} style={{ zIndex: 1000 }}>
       {foldable ? (
         <button type="button" className="hud-fold-summary tactical-frame" data-hud-fold-toggle="true" aria-expanded={!folded} onClick={() => setFoldOpen((value) => !value)}>
           {folded ? (
@@ -157,6 +185,11 @@ export const HUD: React.FC = () => {
             </>
           ) : <span className="hud-fold-close">상태 접기 ▴</span>}
           <span className="sr-only">{folded ? "— 눌러서 보관함·내 정보까지 펼치기" : ""}</span>
+        </button>
+      ) : null}
+      {foldable && !folded && examplesFolded ? (
+        <button type="button" className="hud-examples-more tactical-frame" data-hud-examples-toggle="true" aria-expanded={examplesOpen} aria-controls="hud-axis-note" aria-label={examplesOpen ? "예 접기 ▴ 수치가 움직이는 예 접기" : "예 보기 ▾ 수치가 움직이는 예 보기: 오염과 감염 위험, 기력 0, 기한 0시간"} onClick={() => setExamplesOpen((value) => !value)}>
+          <span aria-hidden="true">{examplesOpen ? "예 접기 ▴" : "예 보기 ▾"}</span>
         </button>
       ) : null}
       <div className="hud-status-group" style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
@@ -211,7 +244,7 @@ export const HUD: React.FC = () => {
         <span className="hud-dock-slot" data-part1-hud-dock="true" />
       </div>
 
-      {foldable && !folded ? <AxisStatNote className="hud-axis-note" dataName="data-hud-axis-note" /> : null}
+      {foldable && !folded ? <AxisStatNote className="hud-axis-note" dataName="data-hud-axis-note" examplesVisitsKey={HUD_EXAMPLES_VISITS_KEY} examplesOpen={examplesOpen} examplesId="hud-axis-note" onExamplesFolded={setExamplesFolded} /> : null}
 
       <div className="hud-chapter tactical-frame" data-text={chapterLabel(currentChapterId)} style={{ border: "none", background: "rgba(156, 207, 214, 0.15)", color: "var(--accent-color)", padding: "10px 18px" }}>
         {chapterLabel(currentChapterId)}
