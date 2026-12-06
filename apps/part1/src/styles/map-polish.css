@@ -456,3 +456,13 @@
 @media (max-width: 340px) {
   .map-mobile-next.map-screen-mobile-next { bottom: calc(4px + env(safe-area-inset-bottom, 0px)); padding-block: 3px; }
 }
+
+/* r247 (USER-20261206-P1-R247-SHORTCUT-BOSS, r246 report ⑥-4): at 320 an arrival that carries the ending line has the folded head row above the window and the bar says the line: the bar was 132-148px of a 640px window
+   (first-move sentence + ending line + two alert lines). ChapterMapScreen.tsx now gives the bar the 「방금: …」 part and the ending line alone, as one running text; on that arrival the bar's alert is one line (the warning itself
+   stays whole above the board) and the line's own top padding is 1px. */
+@media (max-width: 720px) {
+  .map-mobile-next .map-mobile-next-axes__what[data-map-bar-axis-ending="true"] { display: inline; margin-top: 0; }
+  .map-mobile-next:has([data-map-bar-axis-ending="true"]) .map-mobile-next-axes { padding-top: 1px; }
+  .map-mobile-next:has([data-map-bar-axis-ending="true"]) .map-mobile-next-summary small.map-mobile-next-alert,
+  .map-mobile-next:has([data-map-bar-axis-ending="true"]) .map-mobile-next-summary small.map-mobile-next-merged { -webkit-line-clamp: 1; line-clamp: 1; }
+}

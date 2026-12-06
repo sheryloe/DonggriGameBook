@@ -673,3 +673,18 @@
 .part1-app .encounter-screen .encounter-tags[data-tags-fold="on"] { flex-wrap: nowrap !important; }
 .part1-app .encounter-screen .encounter-tags-more { appearance: none; flex: none; display: inline-flex; align-items: flex-end; justify-content: flex-end; min-width: 44px; height: 44px; margin: -22px 0 0 auto; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .part1-app .encounter-screen .encounter-tags-more .status-chip { pointer-events: none; white-space: nowrap; }
+
+/* r247 (USER-20261206-P1-R247-SHORTCUT-BOSS, r246 report ⑥-3): in the same folded state (boss fight, large text, under 375px, 「설명 ▾」 not pressed) a first card of about 200px left 55px of the second card in a 640px window.
+   - BattleScreen.tsx groups the partial chance and the two notes (repeat, second half) in .bp-card-notes. Outside the fold the group is display: contents: its three children are flex items of the key block exactly as before.
+     In the fold it is one running text (「부분 18% · 후반 · … · 성공률 +12%p」) cut after two lines with 「…」; a card still taller than 170px gets one line (data-bp-tight="1"), then none and 「…」 after the cost line ("2").
+     Chance, price, tags and the failure cost stay whole; 「설명 ▾」 takes the fold off and every line is drawn again.
+   - The result stamp stood on the pressure box (the stage is only that box in the fold: 76px) and covered the number line and the readout for 1.2 s. In the fold it is drawn above the stage and above the box (which starts 12px over the stage's top), over the header's lines. */
+.encounter-screen .encounter-buttons .bp-card-notes { display: contents; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card-notes { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; flex: 0 0 100%; min-width: 0; font-size: 0.8rem; line-height: 1.35; text-align: left; word-break: keep-all; overflow-wrap: anywhere; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card-notes > * { display: inline !important; margin: 0 !important; padding: 0 !important; font-size: inherit !important; line-height: inherit !important; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card-notes > * + *::before { content: " · "; color: var(--text-muted); }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight] .bp-card-notes { -webkit-line-clamp: 1; line-clamp: 1; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight="2"] .bp-card-notes { display: none; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight="2"] .bp-card-costs::after { content: " …"; color: var(--text-muted); }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .battle-stage.encounter-stage { overflow: visible !important; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .battle-stage.encounter-stage > .encounter-stamp { top: auto; bottom: calc(100% + 14px); left: 0; right: 0; background: rgb(5, 7, 8); }

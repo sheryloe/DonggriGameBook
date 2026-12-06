@@ -270,7 +270,7 @@ export function choiceEndingShiftLine(matrix: readonly EndingMatrixRule[] | null
 /** r245 (USER-20261206-P1-R245-LARGE-TEXT-TERMS, rubric 10): which endings the route values a choice just moved brought closer or pushed away, for the map's first 「방금」 line (shown once per browser; the chapter result's compass shows it from then on).
  *  Only the conditions that read a moved axis are compared, before against after, with the engine's own condition check. An ending is named the way the compass names it (endingNameFor): its title once this browser has seen it, the route words it
  *  leans on otherwise, the default ending as it is. No condition string and no condition count is printed, so the line says nothing the compass's 「다른 결말 N곳의 조건 보기」 does not already list. */
-export function routeMoveEndingLine(matrix: readonly EndingMatrixRule[] | null | undefined, moves: ReadonlyArray<{ key: string; before: unknown; after: unknown }>, stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown): string | null {
+export function routeMoveEndingLine(matrix: readonly EndingMatrixRule[] | null | undefined, moves: ReadonlyArray<{ key: string; before: unknown; after: unknown }>, stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown, namesMax: number = ROUTE_MOVE_ENDING_NAMES_MAX): string | null {
   if (!matrix || matrix.length === 0 || moves.length === 0) return null;
   const keys = new Set(moves.map((move) => move.key));
   const beforeStats: Record<string, unknown> = { ...stats };
@@ -295,9 +295,13 @@ export function routeMoveEndingLine(matrix: readonly EndingMatrixRule[] | null |
   // r246 (USER-20261206-P1-R246-FOLD-LINES, r245 report ⑥-2): with four unseen endings the r245 line (both sides by name) made the 320 folded map row 139px and the bar 179px. The line now names only the endings that came closer,
   // three at most and then 「외 N곳」; a move that brought none closer says how many it pushed away, without names.
   if (closer.length === 0) return `이 변화로 멀어진 결말 ${farther.length}곳`;
-  return `이 변화로 가까워진 결말: ${closer.slice(0, ROUTE_MOVE_ENDING_NAMES_MAX).join(", ")}${closer.length > ROUTE_MOVE_ENDING_NAMES_MAX ? ` 외 ${closer.length - ROUTE_MOVE_ENDING_NAMES_MAX}곳` : ""}`;
+  // r247 (USER-20261206-P1-R247-SHORTCUT-BOSS, r246 report ⑥-5): the caller may ask for fewer names (the map asks for two on a phone, where three names and 「외 1곳」 made the folded row 104px at 320 and 360).
+  const cap = Math.max(1, Math.min(ROUTE_MOVE_ENDING_NAMES_MAX, Math.floor(namesMax)));
+  return `이 변화로 가까워진 결말: ${closer.slice(0, cap).join(", ")}${closer.length > cap ? ` 외 ${closer.length - cap}곳` : ""}`;
 }
 const ROUTE_MOVE_ENDING_NAMES_MAX = 3;
+/** r247: the names the map's ending line prints on a phone (480px and narrower). */
+export const ROUTE_MOVE_ENDING_NAMES_PHONE = 2;
 
 /** Chapter 5 briefing line (r208, C1): the ending the record leans to now and one condition it still lacks. Ending rules are untouched. */
 export function closestEndingBriefingLine(matrix: readonly EndingMatrixRule[] | null | undefined, stats: Record<string, unknown>, flags: Record<string, boolean>, inventory: unknown, settledFlags?: ReadonlySet<string>): string | null {

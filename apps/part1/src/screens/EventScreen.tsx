@@ -988,10 +988,12 @@ const EventScreenBody: React.FC = () => {
   const foldReady = revealDone && bodyVoiceDoneFor === event?.event_id;
   // Only the reader's own scroll (wheel, touch drag, scroll keys) counts: the page also scrolls by itself (the first chapter's scene brings its first card into view when the text is done), and that must not stop the fold.
   const userScrolledForRef = React.useRef<string | null>(null);
+  // r247: when the reader last moved the page (wheel, touch drag, scroll keys); the voice strip's one scroll correction is not done under a moving finger.
+  const userScrollAtRef = React.useRef(0);
   React.useEffect(() => {
     const eventId = event?.event_id ?? null;
     if (!eventId || typeof window === "undefined") return undefined;
-    const mark = () => { userScrolledForRef.current = eventId; };
+    const mark = () => { userScrolledForRef.current = eventId; userScrollAtRef.current = Date.now(); };
     const markKey = (keyEvent: KeyboardEvent) => { if (["PageDown", "PageUp", "ArrowDown", "ArrowUp", "End", "Home", " "].includes(keyEvent.key)) mark(); };
     window.addEventListener("wheel", mark, { passive: true });
     window.addEventListener("touchmove", mark, { passive: true });
@@ -1034,6 +1036,8 @@ const EventScreenBody: React.FC = () => {
   // r244 (r243 report ⑥-4): a scene whose recording never starts (no file for it, a refused play) still passed through the waiting state for up to a second, and the button flashed for 0.3-0.4 s in 2 of 88 scenes.
   // The button now needs a recording of this scene to have actually started (audio.ts publishes "voice-playback-started" from the clip's own play event); it stays through the 0.26 s between two lines and leaves when the wait is released.
   const VOICE_SHORTCUT_LIFTED_BOX_PX = 116;
+  // r247: the voice strip (on the window's edge or above a control row) is its 44px button and a 1px top line; the box's own height is not read for it, because the same element is 46px while it is the small box.
+  const VOICE_STRIP_PX = 45;
   const [voiceHeardFor, setVoiceHeardFor] = React.useState<string | null>(null);
   React.useEffect(() => {
     const eventId = event?.event_id ?? null;
@@ -1057,6 +1061,9 @@ const EventScreenBody: React.FC = () => {
   // CH01 briefing had neither bar nor card on the first screen). It still never covers a control; with no clear slot above, it hides as before.
   const [choiceBandLift, setChoiceBandLift] = React.useState(0);
   const choiceBandRef = React.useRef<HTMLDivElement | null>(null);
+  // r247 (USER-20261206-P1-R247-SHORTCUT-BOSS, r246 report ⑥-2): the scene whose strip has had its one scroll correction, and until when the strip waits for that scroll to finish.
+  // (raise / raiseAt: when the page could not be moved, the px the strip's top edge is raised instead and the scroll position that belongs to; the reader's own scroll ends it)
+  const voiceStripNudgeRef = React.useRef<{ eventId: string; until: number; raise: number; raiseAt: number } | null>(null);
   const choiceBandTarget = React.useCallback((): HTMLElement | null => {
     const launcher = document.querySelector<HTMLElement>(".event-screen .ch01-decision-launcher");
     if (launcher) return launcher;
@@ -1074,6 +1081,10 @@ const EventScreenBody: React.FC = () => {
       let show = false;
       let voice = false;
       let lift = 0;
+      // r247: the lifted shortcut drawn as a strip right above the control row ("strip"), the px its top edge is raised to the next gap between two lines, and whether a line still crosses that edge (the fade is drawn only then).
+      let liftRow: "strip" | null = null;
+      let stripExtra = 0;
+      let stripCross = false;
       if (target) {
         const viewport = window.innerHeight;
         // r223: held cards (display none while the text types) have no top to read; the bar is the way to them.
@@ -1108,6 +1119,25 @@ const EventScreenBody: React.FC = () => {
           // (a control under the bar lifts it, text cannot be lifted over, so the bar is hidden; 건너뛰기 stays at the top of the text).
           const textRects = Array.from(document.querySelectorAll<HTMLElement>(".event-screen .scene-block .typing-container, .event-screen .event-title")).map((node) => node.getBoundingClientRect()).filter((rect) => rect.width >= 2 && rect.height >= 2);
           const textHits = (zoneTop: number, zoneBottom: number) => textRects.some((rect) => rect.bottom > zoneTop && rect.top < zoneBottom);
+          // r247: the article's text lines, read once per check and only for the voice shortcut (each text node's line boxes, as r246 read them for the lifted box).
+          let lineCache: DOMRect[] | null = null;
+          const textLines = (): DOMRect[] => {
+            if (lineCache) return lineCache;
+            lineCache = [];
+            const article = document.querySelector<HTMLElement>(".event-screen .event-copy");
+            if (article) {
+              const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
+              const range = document.createRange();
+              for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                if (!node.nodeValue || !node.nodeValue.trim()) continue;
+                range.selectNodeContents(node);
+                for (const rect of Array.from(range.getClientRects())) if (rect.width >= 2 && rect.height >= 2 && rect.bottom > 0 && rect.top < viewport + 160) lineCache.push(rect);
+              }
+            }
+            return lineCache;
+          };
+          // (a line counts as crossed when 2px or more of it lie on each side of the edge; the last pixel of a line box under the edge is empty room under the letters)
+          const lineCrosses = (edge: number, shift = 0) => textLines().some((rect) => rect.top - shift < edge - 2 && rect.bottom - shift > edge + 2);
           // (the voice shortcut stands over finished text by design. r243 drew it as a 114px button in the bottom right corner, which hid the ends of two lines; r244 draws a strip across the window's bottom edge, so the window is
           // 45px shorter while it is up and no line is half covered. The page always goes on under it (the first card is below the window whenever it shows), so every line can be scrolled above it. A control under it still lifts or hides it;
           // lifted, the box is r243's small one at the right again (event-polish.css), because a strip in the middle of the window would lie across whole lines.)
@@ -1133,27 +1163,82 @@ const EventScreenBody: React.FC = () => {
             // The lines of the article are read one by one (each text node's line boxes); going up from that slot in 2px steps (120px at most, never under the HUD) the first place is taken where the box touches no line and no control:
             // the short last line of a paragraph with the gap under it, a speaker row. When there is none the r244 slot stays.
             if (slotFound && voice) {
-              const article = document.querySelector<HTMLElement>(".event-screen .event-copy");
               const boxRight = window.innerWidth - 12;
               const boxLeft = boxRight - VOICE_SHORTCUT_LIFTED_BOX_PX;
-              const lines: DOMRect[] = [];
-              if (article) {
-                const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
-                const range = document.createRange();
-                for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-                  if (!node.nodeValue || !node.nodeValue.trim()) continue;
-                  range.selectNodeContents(node);
-                  for (const rect of Array.from(range.getClientRects())) if (rect.width >= 2 && rect.height >= 2 && rect.right > boxLeft - 4 && rect.left < boxRight && rect.bottom > hudBottom && rect.top < slotBottom) lines.push(rect);
-                }
-              }
+              const lines = textLines().filter((rect) => rect.right > boxLeft - 4 && rect.left < boxRight && rect.bottom > hudBottom && rect.top < slotBottom);
+              let freePlace = false;
               for (let step = 0; step <= 120; step += 2) {
                 const boxTop = slotBottom - bandHeight - step;
                 if (boxTop < hudBottom + 8) break;
                 if (lines.some((rect) => rect.bottom > boxTop + 1 && rect.top < boxTop + bandHeight - 1) || hits(boxTop - 2, boxTop + bandHeight + 2).length > 0) continue;
                 lift = Math.round(baseBottom - (boxTop + bandHeight));
+                freePlace = true;
                 break;
               }
+              // r247 (r246 report ⑥-1): with no text-free place within those 120px the small box stood over the end of a line (2 of 22 scenes of the 375 voice run, 1 of 7 on a 320 DEV run).
+              // It is then the full-width strip again, right above the control row that kept it off the window's edge (2px over that row, never on it): the window ends at the strip, as on the bottom edge, and no line is covered by half its width.
+              // Its top edge is raised to the nearest gap between two lines (40px at most, no control in that span), so no line is cut along its height either; with no gap in reach the line under the edge fades into it.
+              if (!freePlace) {
+                liftRow = "strip";
+                const stripBottom = slotBottom + 6;
+                lift = Math.round(baseBottom - stripBottom);
+                const stripTop = stripBottom - VOICE_STRIP_PX;
+                stripCross = lineCrosses(stripTop);
+                for (let raise = 0; stripCross && raise <= 40; raise += 1) {
+                  const edge = stripTop - raise;
+                  if (edge < hudBottom + 8 || hits(edge - 2, stripTop).length > 0) break;
+                  if (!lineCrosses(edge)) { stripExtra = raise; stripCross = false; }
+                }
+              }
             }
+          } else if (voice) {
+            // r247 (r246 report ⑥-2): the strip on the window's bottom edge cut the line that crossed its top edge (8 of 19 strips at the moment they came up; r246 only faded that line).
+            // Once per scene, when the strip is about to come up and the reader is not moving the page, the page goes up by as much as keeps the lines that stood whole in the strip's 45px whole above it
+            // (the bottom of the last such line comes to the strip's top edge: 46px at most), or failing that by as much as takes the crossing line above the edge. Not done when a control would come under the strip,
+            // when a line would cross the edge afterwards, or when the page has no such room; the strip is drawn after that scroll (0.42 s, at once with reduced motion). A line that still crosses fades into the strip as before.
+            const stripTop = baseBottom - VOICE_STRIP_PX;
+            const eventId = event?.event_id ?? "";
+            if (voiceStripNudgeRef.current?.eventId !== eventId) {
+              voiceStripNudgeRef.current = { eventId, until: 0, raise: 0, raiseAt: 0 };
+              // (what became of the one correction is left on the box for a measuring tool: moved:<px>, or none:<reader | nothing | room | control | cross>)
+              let outcome = "none:reader";
+              if (Date.now() - userScrollAtRef.current > 700) {
+                const lines = textLines();
+                const whole = lines.filter((rect) => rect.bottom > stripTop + 2 && rect.bottom <= viewport + 0.5);
+                const crossing = lines.filter((rect) => rect.top < stripTop - 2 && rect.bottom > stripTop + 2);
+                const room = document.documentElement.scrollHeight - viewport - window.scrollY;
+                outcome = "none:nothing";
+                for (const list of [whole, crossing]) {
+                  if (list.length === 0) continue;
+                  const move = Math.ceil(Math.max(...list.map((rect) => rect.bottom)) - stripTop);
+                  if (move <= 0) continue;
+                  if (move > room) { outcome = "none:room"; continue; }
+                  if (rects.some((rect) => rect.bottom - move > stripTop - 2 && rect.top - move < viewport)) { outcome = "none:control"; continue; }
+                  if (lineCrosses(stripTop, move)) { outcome = "none:cross"; continue; }
+                  const still = prefersReducedMotion();
+                  voiceStripNudgeRef.current.until = still ? 0 : Date.now() + 420;
+                  window.scrollBy({ top: move, behavior: still ? "auto" : "smooth" });
+                  if (!still) window.setTimeout(schedule, 440);
+                  lineCache = null;
+                  outcome = `moved:${move}`;
+                  break;
+                }
+              }
+              // The page stays where it is (a control would come under the strip, a line would still cross, the page ends): the strip's top edge is raised to the nearest gap between two lines instead (40px at most, no control in that span),
+              // as for the strip above a control row. It holds for this scroll position only; once the reader moves the page the strip is its 45px again and a crossed line fades into it.
+              if (!outcome.startsWith("moved") && lineCrosses(stripTop)) {
+                for (let raise = 1; raise <= 40; raise += 1) {
+                  const edge = stripTop - raise;
+                  if (hits(edge - 2, stripTop).length > 0) break;
+                  if (!lineCrosses(edge)) { voiceStripNudgeRef.current.raise = raise; voiceStripNudgeRef.current.raiseAt = window.scrollY; outcome = `${outcome}:raised:${raise}`; break; }
+                }
+              }
+              if (choiceBandRef.current) choiceBandRef.current.dataset.eventChoiceBandNudge = outcome;
+            }
+            const nudge = voiceStripNudgeRef.current;
+            if (nudge && Date.now() < nudge.until) show = false;
+            else if (nudge && nudge.raise > 0 && Math.abs(window.scrollY - nudge.raiseAt) < 2 && !lineCrosses(stripTop - nudge.raise) && hits(stripTop - nudge.raise - 2, stripTop).length === 0) stripExtra = nudge.raise;
+            else stripCross = lineCrosses(stripTop);
           }
         }
       }
@@ -1163,6 +1248,10 @@ const EventScreenBody: React.FC = () => {
         barElement.dataset.eventChoiceBand = show ? "shown" : "hidden";
         if (lift > 0) { barElement.dataset.eventChoiceBandLift = String(lift); barElement.style.setProperty("--event-choice-band-lift", `${lift}px`); }
         else { delete barElement.dataset.eventChoiceBandLift; barElement.style.removeProperty("--event-choice-band-lift"); }
+        // r247: these three are written here only (not from React state): the strip above a control row, its raised top edge and the fade for a line that crosses it.
+        if (show && liftRow) barElement.dataset.eventChoiceBandRow = liftRow; else delete barElement.dataset.eventChoiceBandRow;
+        if (show && stripExtra > 0) barElement.style.setProperty("--event-choice-band-extra", `${stripExtra}px`); else barElement.style.removeProperty("--event-choice-band-extra");
+        if (show && stripCross) barElement.dataset.eventChoiceBandCross = "true"; else delete barElement.dataset.eventChoiceBandCross;
       }
       setChoiceBandLift((current) => (current === lift ? current : lift));
       setChoiceBandShown((current) => (current === show ? current : show));

@@ -379,6 +379,8 @@ const AUTO_RUN_LOG_LINES = 4;
 
 // r245: the 「+N ▾」 button of the folded chip row is at least 44px wide; the row keeps this much room for it and the gap before it.
 const TAGS_MORE_RESERVE_PX = 50;
+// r247: the tallest card of the folded large-text boss hand under 375px.
+const BOSS_FOLD_CARD_MAX_PX = 170;
 function bossTagsFoldWanted(): boolean {
   try {
     return typeof window !== "undefined" && document.documentElement.dataset.fontScale === "large" && window.matchMedia("(max-width: 374px)").matches;
@@ -406,6 +408,22 @@ const BattleEncounter: React.FC = () => {
   const [tagsTick, setTagsTick] = useState(0);
   // r245: the boss header at that size keeps the name and the rule line; 「설명 ▾」 draws the other lines (kind, chapter, ambush line, place line, key-fight line) and 「설명 접기 ▴」 takes them back.
   const [headOpen, setHeadOpen] = useState(false);
+  // r247 (r246 report ⑥-3): in the folded large-text boss fight under 375px a card is 170px at most, so the second card shows more than its top edge (a 200px first card left 55px of it). battle-polish.css cuts the card's notes
+  // (partial chance, repeat note, second-half note) after two lines; a card that is still taller is measured here and its notes go to one line (data-bp-tight="1"), then to none with 「…」 after the cost line ("2").
+  // Chance, price, tags and the failure cost are never cut. Nothing is measured outside that fold (the attribute is taken off again when 「설명 ▾」 opens the header or the fight is not folded).
+  const handBoxRef = useRef<HTMLDivElement | null>(null);
+  useLayoutEffect(() => {
+    const box = handBoxRef.current;
+    if (!box) return;
+    const cards = Array.from(box.querySelectorAll<HTMLElement>(".bp-card"));
+    const folded = tagsFoldOnRef.current && Boolean(box.closest("[data-boss-head-fold]"));
+    for (const card of cards) {
+      if (card.dataset.bpTight) delete card.dataset.bpTight;
+      if (!folded) continue;
+      if (card.offsetHeight > BOSS_FOLD_CARD_MAX_PX) card.dataset.bpTight = "1";
+      if (card.offsetHeight > BOSS_FOLD_CARD_MAX_PX) card.dataset.bpTight = "2";
+    }
+  });
   // Counts how many chips stand on the first line beside the button. It runs after every render (the row is five or six spans) and only writes when the chips or the window changed:
   // tagsFit null = every chip is drawn so the row can be measured, a number = the chips from that index on are folded.
   useLayoutEffect(() => {
@@ -1197,7 +1215,7 @@ const BattleEncounter: React.FC = () => {
             leaves: battle-polish.css shows two lines of the rule (the button draws all of it) and gives the folded header the room the taller stage had, so the hand does not move at that moment (it moved 16px down in r245).
             The entry card takes the focus at every render (its ref), so the button takes it back after its own press. */}
         {tagsFoldOn && !settlement ? (
-          <button type="button" className="encounter-head-more" data-part1-head-more={headOpen ? "open" : "folded"} aria-expanded={headOpen} aria-label={headOpen ? "설명 접기 ▴ 위협 설명을 이름과 규칙만 남기고 접기" : "설명 ▾ 위협 설명 더 보기: 위협 종류와 장, 첫 장면 줄, 장소 줄, 핵심 교전 안내, 규칙 줄 전체, 첫 교전 안내"} onClick={(clickEvent) => { const button = clickEvent.currentTarget; setHeadOpen((value) => !value); window.requestAnimationFrame(() => button.focus({ preventScroll: true })); }}>
+          <button type="button" className="encounter-head-more" data-part1-head-more={headOpen ? "open" : "folded"} aria-expanded={headOpen} aria-label={headOpen ? "설명 접기 ▴ 위협 설명을 이름과 규칙만 남기고 접기" : "설명 ▾ 위협 설명 더 보기: 위협 종류와 장, 첫 장면 줄, 장소 줄, 핵심 교전 안내, 규칙 줄 전체, 첫 교전 안내, 카드마다 줄인 설명 줄"} onClick={(clickEvent) => { const button = clickEvent.currentTarget; setHeadOpen((value) => !value); window.requestAnimationFrame(() => button.focus({ preventScroll: true })); }}>
             <span className="status-chip" aria-hidden="true">{headOpen ? "설명 접기 ▴" : "설명 ▾"}</span>
           </button>
         ) : null}
@@ -1340,7 +1358,7 @@ const BattleEncounter: React.FC = () => {
               {isExhausted(stamina) ? "탈진 — 성공률 -10%, 실패 시 노출 1.5배. 숨을 고르거나 가장 싼 대응부터." : `기력 ${Math.floor(stamina)} — 일부 대응은 잠깁니다. 회복 카드가 남아 있다면 지금입니다.`}
             </div>
           ) : null}
-          <div className="battle-buttons encounter-buttons" data-detail={detailMode} data-recovery-position={recoveryUrgent ? "first" : "last"}>
+          <div ref={handBoxRef} className="battle-buttons encounter-buttons" data-detail={detailMode} data-recovery-position={recoveryUrgent ? "first" : "last"}>
             {recoveryUrgent ? recoveryCard : null}
             {offeredPatterns.map((pattern, index) => {
               const preview = offeredPreviews.get(pattern.id) ?? previewEncounterPattern(pattern, resolutionContext);
@@ -1385,9 +1403,13 @@ const BattleEncounter: React.FC = () => {
                         {key.stamina ? <span className="bp-card-stamina">{key.stamina}</span> : null}
                         <span className="bp-card-costs">{key.failure.length ? `실패하면 ${key.failure.join(" · ")}` : key.price > 0 ? "실패 대가 적음" : "실패해도 대가 적음"}</span>
                         {/* r228 (rubric 33/34): below 375px the partial chance moves from the title row (where it made a 12-character card name wrap to two lines) to the end of the cost line; one of the two is shown (CSS), the other is display:none. */}
-                        <span className="bp-card-partial bp-card-partial-key" data-bp-partial-key={partialChancePercent(preview.chance)} title="성공하지 못해도 이 확률로 부분 성공이 됩니다. 대가는 수치 펼치기에서 봅니다.">부분 {partialChancePercent(preview.chance)}%</span>
-                        {foldedRepeat ? <small className="bp-card-repeat" data-bp-repeat={usedCount} style={{ display: "block", flexBasis: "100%", color: "var(--gold-color)", fontSize: "0.8rem" }}>{foldedRepeat}</small> : null}
-                        {foldedPhase ? <small className="bp-card-repeat bp-card-phase" data-bp-phase="true" style={{ display: "block", flexBasis: "100%", color: "var(--gold-color)", fontSize: "0.8rem" }}>{foldedPhase}</small> : null}
+                        {/* r247 (USER-20261206-P1-R247-SHORTCUT-BOSS, r246 report ⑥-3): the partial chance and the two notes are one group. Everywhere else the group is display: contents (the three stay flex items of the key block, as before);
+                            in the folded large-text boss fight under 375px it is one running text cut after two lines with 「…」 (battle-polish.css r247), and 「설명 ▾」 draws every line again. */}
+                        <span className="bp-card-notes">
+                          <span className="bp-card-partial bp-card-partial-key" data-bp-partial-key={partialChancePercent(preview.chance)} title="성공하지 못해도 이 확률로 부분 성공이 됩니다. 대가는 수치 펼치기에서 봅니다.">부분 {partialChancePercent(preview.chance)}%</span>
+                          {foldedRepeat ? <small className="bp-card-repeat" data-bp-repeat={usedCount} style={{ display: "block", flexBasis: "100%", color: "var(--gold-color)", fontSize: "0.8rem" }}>{foldedRepeat}</small> : null}
+                          {foldedPhase ? <small className="bp-card-repeat bp-card-phase" data-bp-phase="true" style={{ display: "block", flexBasis: "100%", color: "var(--gold-color)", fontSize: "0.8rem" }}>{foldedPhase}</small> : null}
+                        </span>
                       </>
                     ) : <><span className="bp-card-costs encounter-locked-need">{`기력 ${pattern.staminaCost} 필요 · 지금 ${Math.floor(stamina)}`}</span>{cardTags}</>}
                   </span>

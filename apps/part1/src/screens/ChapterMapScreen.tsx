@@ -6,7 +6,7 @@ import type { MapNode } from "../types/game";
 import { contentLoader } from "../loaders/contentLoader";
 import { AXIS_VS_STAT_FIRST_MOVE_TAIL, AXIS_VS_STAT_SHORT, chapterLabel, routeValueLabel, strainThresholdFromEndingTable, withTopicParticle } from "../utils/koreanLabels";
 import { AxisStatNote } from "../components/HUD";
-import { routeMoveEndingLine } from "../components/EndingCompass";
+import { ROUTE_MOVE_ENDING_NAMES_PHONE, routeMoveEndingLine } from "../components/EndingCompass";
 import { eventRunner } from "../engine/eventRunner";
 import { playChoiceSelect, playMapLocked, playMapTravel, unlockAudio } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
@@ -915,9 +915,13 @@ export const ChapterMapScreen: React.FC = () => {
   // no condition text). Once per browser, with a flag of its own: a first move that no ending reads (거래 경로 강행→대피 통로: only 「위조」 is a condition) draws no line and does not use the turn up. Afterwards the chapter result's
   // 「기록이 기울어 가는 쪽」 is where it is read. In the bar it takes the place of the first-move sentence's 「…결말 조건과 별개입니다」 tail (that tail stays in the route line under the head), so the bar is no taller than in r244 when both fall on one arrival.
   const lastAxisEnding = lastAxisMoves.length > 0 && !axisEndingShownBefore
-    ? routeMoveEndingLine(contentLoader.getChapter("CH05")?.ending_matrix, lastAxisMoves, store.stats as Record<string, unknown>, store.flags, store.inventory)
+    ? routeMoveEndingLine(contentLoader.getChapter("CH05")?.ending_matrix, lastAxisMoves, store.stats as Record<string, unknown>, store.flags, store.inventory, narrowHead ? ROUTE_MOVE_ENDING_NAMES_PHONE : undefined)
     : null;
-  const lastAxisWhatBar = lastAxisWhat && lastAxisEnding ? `${lastAxisWhat.slice(0, lastAxisWhat.length - AXIS_VS_STAT_FIRST_MOVE_TAIL.length)}${lastAxisEnding}.` : lastAxisWhat ?? (lastAxisEnding ? `${lastAxisEnding}.` : null);
+  // r247 (USER-20261206-P1-R247-SHORTCUT-BOSS, r246 report ⑥-4): on an arrival that carries the ending line the bar wrote the first-move sentence (「… 경로는 결말 조건이 읽는 값이며, 뒤의 선택이 덮어씁니다.」) and the ending line
+  // together: 132-148px of a 640px window at 320. The bar now carries the ending line alone on such an arrival, after the 「방금: …」 part and without the four route values (the folded head row and the route line behind 「펼치기」
+  // keep the values, and the route line keeps the first-move sentence); an arrival without an ending line is as before.
+  // In the bar the ending line runs on after the 「방금: …」 part (「방금: 진실 경로 (진실→침묵) · 가까워진 결말: …」, the words 「이 변화로」 are the 「방금」 it follows), so a short pair of names shares a line with it.
+  const lastAxisWhatBar = lastAxisEnding ? (lastAxisText ? ` · ${lastAxisEnding.replace(/^이 변화로 /u, "")}.` : `${lastAxisEnding}.`) : lastAxisWhat;
   const nextActionTitle = requiredHere ? "이곳에 필수 사건이 남음 · 「이곳 사건 열기」"
     : leaveClosedCount > 0 && suggestedNode ? `가면 필수 목표 ${leaveClosedCount}개를 못 챙김 · ${suggestedNode.name}`
     : travelTarget
@@ -1282,7 +1286,7 @@ export const ChapterMapScreen: React.FC = () => {
                 {suggestedCost ? <small>이동 {suggestedCost.time}시간{suggestedDeadlineNote ? ` · ${suggestedHoursLeft !== null && suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft!)} 남음`}` : ""}</small> : null}
               </button>
               <button type="button" className="secondary-action map-mobile-next-locate" tabIndex={summaryOutOfView ? 0 : -1} onClick={() => focusMapNode(suggestedNode && suggestedNode.node_id !== currentNodeId ? suggestedNode.node_id : currentNodeId ?? chapter.entry_node_id)}>{suggestedNode && suggestedNode.node_id !== currentNodeId ? "위치 보기" : "현재 위치"}</button>
-              {showRouteAxes ? <p className="map-mobile-next-axes" data-map-bar-axes="true" title={`결말이 읽는 경로 값. ${routeAxesText}${lastAxisText ? `. ${lastAxisText}` : ""}. ${AXIS_VS_STAT_SHORT}`}><span className="map-mobile-next-axes__label">경로</span> {routeAxesShort}{lastAxisText ? <span className="map-mobile-next-axes__last" data-map-bar-axis-last="true">{` · ${lastAxisText}`}</span> : null}{lastAxisWhatBar ? <span className="map-mobile-next-axes__what" data-map-bar-axis-what="true" data-map-bar-axis-ending={lastAxisEnding ? "true" : undefined}>{lastAxisWhatBar}</span> : null}</p> : null}
+              {showRouteAxes ? <p className="map-mobile-next-axes" data-map-bar-axes="true" title={`결말이 읽는 경로 값. ${routeAxesText}${lastAxisText ? `. ${lastAxisText}` : ""}. ${AXIS_VS_STAT_SHORT}`}>{lastAxisEnding && lastAxisText ? <span className="map-mobile-next-axes__last" data-map-bar-axis-last="true">{lastAxisText}</span> : <><span className="map-mobile-next-axes__label">경로</span> {routeAxesShort}{lastAxisText ? <span className="map-mobile-next-axes__last" data-map-bar-axis-last="true">{` · ${lastAxisText}`}</span> : null}</>}{lastAxisWhatBar ? <span className="map-mobile-next-axes__what" data-map-bar-axis-what="true" data-map-bar-axis-ending={lastAxisEnding ? "true" : undefined}>{lastAxisWhatBar}</span> : null}</p> : null}
             </div>,
         document.body,
       ) : null}
