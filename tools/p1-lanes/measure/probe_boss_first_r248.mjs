@@ -1,0 +1,60 @@
+// r248 (USER-20261206-P1-R248-BOSS-STAMP, r247 report ⑥-1/3/4): probe_boss_cards_r247.mjs + four readings. DEV server only (window.__part1Store starts the fight from a chapter save).
+//   1. first hand: the first card's top while the entry card is up and after it was pressed away (must be one value), and how much of the second card is inside the window (goal: its top + 40px);
+//   2. the result stamp against the pressure box at every size given in SIZES (overlap in px, goal 0), against the first card, and against the screen's own top edge (a stamp above <main> would be cut);
+//   3. every card that can be played shows 「부분 N%」 on its face (also the cards whose notes are all folded, data-bp-tight="2");
+//   4. the auto-run button's label and the 「보스전은 첫 라운드를 직접 고릅니다」 line in the first hand.
+// The rest is the r247 probe: card heights (170px at most in the fold), 「설명 ▾」 open/closed, text under 12px, targets under 44px, page overflow, axe when AXE=<axe.min.js>.
+// Usage: node probe_boss_first_r248.mjs <devUrl> <saveFile> <out.json>   env SIZES='[[320,640,1],[360,740,1]]' ([w,h,large]) TABLES='enc_ch04_boss_picker:EV_CH04_BOSS_PICKER,...' HANDS=5 AXE NOTE=1 (first-fight note drawn by itself) PICK=last (play the last enabled card instead of the first)
+import { chromium } from "file:///G:/Donggri_DevDrive/repos/DonggrolGameBook/node_modules/playwright/index.mjs";
+import fs from "node:fs";
+const [url, saveFile, outFile] = process.argv.slice(2);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const raw = fs.readFileSync(saveFile, "utf8");
+const axeSrc = process.env.AXE ? fs.readFileSync(process.env.AXE, "utf8") : null;
+const SIZES = JSON.parse(process.env.SIZES || "[[320,640,1],[360,740,1]]");
+const TABLES = (process.env.TABLES || "enc_ch04_boss_picker:EV_CH04_BOSS_PICKER").split(",").map((x) => x.split(":"));
+const HANDS = Number(process.env.HANDS || 5); const NOTE = process.env.NOTE === "1";
+const browser = await chromium.launch({ headless: true });
+const snap = () => {
+  const H = innerHeight; const rc = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return b.width < 1 || b.height < 1 ? null : { top: Math.round(b.top), bottom: Math.round(b.bottom), h: Math.round(b.height) }; };
+  const screen = document.querySelector(".encounter-screen");
+  const cards = [...document.querySelectorAll(".encounter-buttons .bp-card")].map((c) => { const notes = c.querySelector(".bp-card-notes"); const ns = notes ? getComputedStyle(notes) : null; const lh = ns ? parseFloat(ns.lineHeight) : 0;
+    return { ...rc(c), tight: c.dataset.bpTight ?? null, title: (c.querySelector(".bp-card-title")?.innerText || "").replace(/\s+/g, " ").trim().slice(0, 30), notes: notes ? { display: ns.display, h: Math.round(notes.getBoundingClientRect().height), lines: lh && notes.getBoundingClientRect().height ? Math.round(notes.getBoundingClientRect().height / lh) : 0, cut: ns.display !== "contents" && notes.scrollHeight > notes.clientHeight + 1, text: notes.textContent.slice(0, 90) } : null, costs: (c.querySelector(".bp-card-costs")?.textContent || "").slice(0, 40), disabled: c.disabled, partialShown: [...c.querySelectorAll(".bp-card-partial")].some((p) => { const b = p.getBoundingClientRect(); return b.width > 1 && b.height > 1 && b.bottom <= c.getBoundingClientRect().bottom + 1 && b.right <= c.getBoundingClientRect().right + 1; }), partialText: ([...c.querySelectorAll(".bp-card-partial")].find((p) => p.getBoundingClientRect().height > 1)?.textContent || ""), dots: getComputedStyle(c.querySelector(".bp-card-costs") || c, "::after").content, chance: (c.querySelector(".bp-chance")?.textContent || "").slice(0, 20) }; });
+  const small = [...document.querySelectorAll(".encounter-screen *")].filter((e) => e.children.length === 0 && (e.textContent || "").trim() && e.getBoundingClientRect().height > 0 && parseFloat(getComputedStyle(e).fontSize) < 12).length;
+  const smallTargets = [...document.querySelectorAll(".encounter-screen button, .encounter-screen [role='button']")].filter((e) => { const b = e.getBoundingClientRect(); return b.height > 0 && (b.height < 43.5 || b.width < 43.5); }).length;
+  const note = document.querySelector(".encounter-head-note-fold, .encounter-first-note"); 
+  return { H, fold: screen?.dataset.bossHeadFold ?? null, firstHand: screen?.dataset.bossFirstHand ?? null, settlement: !!document.querySelector(".encounter-settlement"), cards, maxCardH: Math.max(0, ...cards.map((c) => c.h ?? 0)), card2TopRoom: cards[1] ? H - cards[1].top : null, card2Whole: cards[1] ? cards[1].bottom <= H : null, noteRow: note && note.getBoundingClientRect().height > 0 ? Math.round(note.getBoundingClientRect().height) : 0, autoLabel: (document.querySelector("[data-part1-auto-run]")?.textContent || "").trim(), autoH: Math.round(document.querySelector("[data-part1-auto-run]")?.getBoundingClientRect().height || 0), autoWhy: (() => { const p = document.querySelector("[data-part1-auto-why]"); return p ? `${p.dataset.part1AutoWhy}:${Math.round(p.getBoundingClientRect().height)}` : null; })(), headRow: Math.round(document.querySelector(".encounter-buttons-head")?.getBoundingClientRect().height || 0), small, smallTargets, ox: document.documentElement.scrollWidth > innerWidth };
+};
+const stampSnap = () => { const st = document.querySelector(".encounter-stamp"); const box = document.querySelector(".encounter-pressure"); if (!st || !box) return null; const a = st.getBoundingClientRect(), b = box.getBoundingClientRect(); const head = document.querySelector(".encounter-header")?.getBoundingClientRect(); const firstCard = document.querySelector(".encounter-buttons .encounter-action-card")?.getBoundingClientRect();
+  return { stamp: [Math.round(a.top), Math.round(a.bottom)], box: [Math.round(b.top), Math.round(b.bottom)], overBox: Math.max(0, Math.round(Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top))), overHand: firstCard ? Math.max(0, Math.round(a.bottom - firstCard.top)) : 0, aboveWindow: a.top < 0, mainTop: Math.round(document.querySelector(".encounter-screen").getBoundingClientRect().top), cutByMain: a.top < document.querySelector(".encounter-screen").getBoundingClientRect().top - 0.5, hudBottom: Math.round(document.querySelector(".hud-container")?.getBoundingClientRect().bottom ?? 0), stageOverflow: getComputedStyle(document.querySelector(".encounter-stage")).overflow, w: Math.round(a.width), headTop: head ? Math.round(head.top) : null, text: st.textContent.slice(0, 60), fold: document.querySelector(".encounter-screen")?.dataset.bossHeadFold ?? null }; };
+const out = [];
+for (const [table, event] of TABLES) for (const [w, h, large] of SIZES) {
+  const row = { table, w, h, large, hands: [], stamps: [] };
+  const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+  await ctx.addInitScript(({ v, large, note }) => { if (!sessionStorage.getItem("__seeded")) { localStorage.setItem("donggri-part1-survival-save-v1", v); sessionStorage.setItem("__seeded", "1"); localStorage.setItem("donggri-part1-onboarding-v1", "seen"); localStorage.setItem("donggri-part1-choice-coach-v1", "seen"); if (!note) localStorage.setItem("donggri-part1-battle-note-v1", "-1"); localStorage.setItem("donggri-part1-player-settings-v1", JSON.stringify({ textSpeed: "normal", fontScale: large ? "large" : "normal", browserTts: false, screenShake: true, highContrast: false, autoAdvance: false, narrationVoice: false })); } }, { v: raw, large: !!large, note: NOTE });
+  const page = await ctx.newPage(); const errors = []; page.on("pageerror", (e) => errors.push(String(e.message).slice(0, 200)));
+  await page.goto(url, { waitUntil: "networkidle" }); await sleep(1200);
+  const dlg = page.getByRole("button", { name: /작전 계속|이어/ }).first(); if (await dlg.count()) { await dlg.click().catch(() => {}); await sleep(600); }
+  await page.evaluate((t) => { const st = window.__part1Store.getState(); st.endBattle(); window.__part1EventRunner.startBattle(t.table, { sourceEventId: t.event }); }, { table, event });
+  await sleep(2400);
+  row.entry = await page.evaluate(snap);
+  await page.locator("[data-part1-boss-card='true']").first().click().catch(() => {}); await sleep(700);
+  const axe = async (name) => { if (!axeSrc) return; await page.evaluate(axeSrc); row[name] = await page.evaluate(async () => { const r = await window.axe.run(document, { resultTypes: ["violations"] }); return r.violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length, t: v.nodes.slice(0, 2).map((x) => x.target.join(" ")) })); }); };
+  const tag = `${table}_${w}${large ? "L" : ""}`;
+  for (let k = 1; k <= HANDS; k += 1) {
+    const s = await page.evaluate(snap); if (s.settlement || s.cards.length === 0) break;
+    row.hands.push({ hand: k, ...s }); if (k <= 3) await page.screenshot({ path: outFile.replace(/\.json$/, `_${tag}_hand${k}.png`) });
+    if (k === 1) await axe("axeHand1"); if (k === 2) await axe("axeHand2");
+    if (k === 2) { const more = page.locator(".encounter-head-more").first(); if (await more.count()) { await more.click(); await sleep(350); const o = await page.evaluate(snap); row.opened = { fold: o.fold, maxCardH: o.maxCardH, tight: o.cards.filter((c) => c.tight).length, cut: o.cards.filter((c) => c.notes?.cut).length, notesDisplay: [...new Set(o.cards.map((c) => c.notes?.display ?? "-"))] }; await axe("axeOpened"); await page.screenshot({ path: outFile.replace(/\.json$/, `_${tag}_opened.png`) }); await page.locator(".encounter-head-more").first().click(); await sleep(350); const c = await page.evaluate(snap); row.closedAgain = { fold: c.fold, maxCardH: c.maxCardH, same: JSON.stringify(c.cards.map((x) => x.h)) === JSON.stringify(s.cards.map((x) => x.h)) }; } }
+    if (k === HANDS) break;
+    const btn = process.env.PICK === "last" ? page.locator(".encounter-buttons .bp-card:not([disabled])").last() : page.locator(".encounter-buttons .bp-card:not([disabled])").first(); if (!(await btn.count())) break;
+    await btn.click(); await sleep(380);
+    const st = await page.evaluate(stampSnap); if (st) { row.stamps.push({ afterHand: k, ...st }); if (k <= 2) await page.screenshot({ path: outFile.replace(/\.json$/, `_${tag}_stamp${k}.png`) }); }
+    await sleep(2500);
+  }
+  row.errors = errors; out.push(row); await ctx.close();
+  const folded = row.hands.filter((x) => x.fold);
+  console.log(`${table} ${w}x${h}${large ? " large" : ""}: hands ${row.hands.length} folded ${folded.length} | card heights ${row.hands.map((x) => x.cards.map((c) => c.h + (c.tight ? "t" + c.tight : "")).join("/")).join(" | ")} | max ${Math.max(0, ...folded.map((x) => x.maxCardH))} | second card inside ${row.hands.map((x) => x.card2TopRoom).join(",")} | note row ${row.hands.map((x) => x.noteRow).join(",")} | stamp over box ${row.stamps.map((x) => x.overBox).join(",")} over hand ${row.stamps.map((x) => x.overHand).join(",")} | opened ${JSON.stringify(row.opened ?? null)} closed again ${JSON.stringify(row.closedAgain ?? null)} | small ${Math.max(0, ...row.hands.map((x) => x.small))} targets ${Math.max(0, ...row.hands.map((x) => x.smallTargets))} ox ${row.hands.some((x) => x.ox)} | axe ${["axeHand1", "axeHand2", "axeOpened"].map((n) => (row[n] ? row[n].length : "-")).join("/")} | first card top entry ${row.entry?.cards?.[0]?.top} hand1 ${row.hands[0]?.cards?.[0]?.top} | hand1 second card room ${row.hands[0]?.card2TopRoom} | auto ${row.hands.map((x) => `${x.autoLabel}/${x.autoH}/${x.autoWhy}`).slice(0, 2).join(" ; ")} | partial missing ${row.hands.reduce((n, x) => n + x.cards.filter((c) => !c.disabled && !c.partialShown).length, 0)} of ${row.hands.reduce((n, x) => n + x.cards.filter((c) => !c.disabled).length, 0)} tight2 ${row.hands.reduce((n, x) => n + x.cards.filter((c) => c.tight === "2").length, 0)} | stamp cut by screen top ${row.stamps.filter((x) => x.cutByMain).length} above window ${row.stamps.filter((x) => x.aboveWindow).length} tops ${row.stamps.map((x) => `${x.stamp[0]}/${x.mainTop}`).join(",")} | errors ${errors.length}`);
+}
+fs.writeFileSync(outFile, JSON.stringify(out, null, 1));
+await browser.close();

@@ -466,3 +466,17 @@
   .map-mobile-next:has([data-map-bar-axis-ending="true"]) .map-mobile-next-summary small.map-mobile-next-alert,
   .map-mobile-next:has([data-map-bar-axis-ending="true"]) .map-mobile-next-summary small.map-mobile-next-merged { -webkit-line-clamp: 1; line-clamp: 1; }
 }
+
+/* r248 (USER-20261206-P1-R248-BOSS-STAMP, r247 grading row 25): at 320 the bar of an arrival with the first-move sentence and no ending line was about 145px of a 640px window. At 340px and below that arrival's route paragraph is
+   the 「방금: … · 결말이 읽는 값」 part on two lines at most, with a 44px 「펼치기 ▾」 button beside it that draws the paragraph as it was (four values, 「방금」 part, first-move sentence) and 「접기 ▴」 under it.
+   ChapterMapScreen.tsx barAxesFold; wider phones and every other arrival: the short text and the button are not drawn. */
+.map-mobile-next .map-mobile-next-axes__short, .map-mobile-next .map-mobile-next-axes-more { display: none; }
+@media (max-width: 340px) {
+  .map-mobile-next:has([data-map-bar-axes-fold]) { row-gap: 2px; }
+  .map-mobile-next .map-mobile-next-axes[data-map-bar-axes-fold="folded"] { grid-column: 1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; padding-top: 0; border-top: 0; color: var(--text-main); }
+  .map-mobile-next .map-mobile-next-axes[data-map-bar-axes-fold="folded"] .map-mobile-next-axes__full,
+  .map-mobile-next .map-mobile-next-axes[data-map-bar-axes-fold="folded"] .map-mobile-next-axes__what { display: none; }
+  .map-mobile-next .map-mobile-next-axes[data-map-bar-axes-fold="folded"] .map-mobile-next-axes__short { display: inline; }
+  .map-mobile-next .map-mobile-next-axes-more { display: inline-flex; align-items: center; justify-content: center; grid-column: 2; justify-self: end; min-height: 44px; min-width: 44px; width: auto; padding: 6px 10px; font-size: 0.76rem; white-space: nowrap; }
+  .map-mobile-next .map-mobile-next-axes-more[data-map-bar-axes-more="open"] { grid-column: 1 / -1; }
+}

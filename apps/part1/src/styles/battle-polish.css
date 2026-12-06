@@ -688,3 +688,32 @@
 :root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight="2"] .bp-card-costs::after { content: " …"; color: var(--text-muted); }
 :root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .battle-stage.encounter-stage { overflow: visible !important; }
 :root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .battle-stage.encounter-stage > .encounter-stamp { top: auto; bottom: calc(100% + 14px); left: 0; right: 0; background: rgb(5, 7, 8); }
+
+/* r248 (USER-20261206-P1-R248-BOSS-STAMP, r247 report ⑥-1/3/4, r247 grading rows 34/36).
+   1. Large-text boss fight under 375px, first hand: the second card showed 14px of a 640px window (first card 471-621). Three things give room back, the same amount while the entry card is up and after it has left, so the hand
+      still stands still at that moment (r246):
+      - the entry card does not draw the boss's name a second time (the header's title right above it is that name; the card keeps kind + chapter, the rule and 「누르면 바로 시작」, and the name stays in the card for a screen reader),
+        so the stage under it and the first hand's header are that line shorter;
+      - 「보스전은 첫 라운드를 직접 고릅니다.」 is the disabled auto-run button's own label there (BattleScreen.tsx bossFirstFold), not a line above the hand.
+      The 「첫 교전 안내」 row is as it was (one 44px row that opens the whole note). Large text 360 keeps its header and stage numbers from r246 only where the fold does not apply (375px and wider); normal text is untouched.
+   2. Result stamp: on a phone the stage is hardly taller than the pressure box, and the stamp (drawn 10px under the stage's top) stood on the box's number for 1.2 s: 36-39px of overlap at normal text 320 and large text 375.
+      On every layout up to 720px the stamp is drawn above the stage (the box starts up to 12px over the stage's top), over the header's lines, as r247 did for the folded large-text boss fight; the stage lets it out only while it is up.
+   4. A card whose notes are all folded (data-bp-tight="2") keeps its partial chance on the face: the 「부분 N%」 stands right after 「성공 N%」 on the chance line; only the repeat and second-half notes wait behind 「설명 ▾」
+      (the 「…」 after the cost line is drawn only when such a note is folded). The 170px limit is r247's. */
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="entry"] .encounter-boss-card > strong { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 374px) {
+  :root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="entry"] .battle-stage.encounter-stage:has(.encounter-boss-card) { min-height: 90px !important; }
+}
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"][data-boss-first-hand="true"] .encounter-header { min-height: 77px; }
+@media (max-width: 720px) {
+  .part1-app .encounter-screen .battle-stage.encounter-stage:has(> .encounter-stamp) { overflow: visible !important; z-index: 7; }
+  /* (a stamp of two or three lines is taller than a folded header: in the folded large-text boss fight its first line was cut by the screen's own overflow: hidden, 13px in the r247 layout too. While a stamp is up the screen clips
+     sideways only, so the stamp's upper lines stand over the 「방금 선택」 band above the screen.) */
+  .part1-app .encounter-screen:has(.battle-stage.encounter-stage > .encounter-stamp) { overflow-x: clip !important; overflow-y: visible !important; }
+  .part1-app .encounter-screen .battle-stage.encounter-stage > .encounter-stamp { top: auto; bottom: calc(100% + 14px); left: 0; right: 0; background: rgb(5, 7, 8); }
+}
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight="2"] .bp-card-notes { display: contents; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight="2"] .bp-card-notes > .bp-card-repeat { display: none !important; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight="2"] .bp-card-key > .bp-chance:not(.bp-chance-gain) { order: -2; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight="2"] .bp-card-notes > .bp-card-partial-key { order: -1; font-size: 0.8rem !important; }
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight="2"]:not(:has(.bp-card-repeat)) .bp-card-costs::after { content: none; }

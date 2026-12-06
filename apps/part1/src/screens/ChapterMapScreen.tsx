@@ -658,6 +658,9 @@ export const ChapterMapScreen: React.FC = () => {
   // away the moment the page centres the current place. A slim bar keeps it on screen while the summary is out of view.
   const primaryActionRef = useRef<HTMLElement>(null);
   const [summaryOutOfView, setSummaryOutOfView] = useState(false);
+  // r248 (USER-20261206-P1-R248-BOSS-STAMP, r247 grading row 25): 「펼치기 ▾」 of the bar's route paragraph (see barAxesFold below); it folds again at every arrival.
+  const [barAxesOpen, setBarAxesOpen] = useState(false);
+  useEffect(() => { setBarAxesOpen(false); }, [currentNodeId]);
   // r215 (F4): the bar's measured height (it grows with the recovery / strain lines and on narrow widths) is the room the page keeps under its last strip (map-polish.css).
   const [mapBarElement, setMapBarElement] = useState<HTMLDivElement | null>(null);
   useEffect(() => {
@@ -922,6 +925,11 @@ export const ChapterMapScreen: React.FC = () => {
   // keep the values, and the route line keeps the first-move sentence); an arrival without an ending line is as before.
   // In the bar the ending line runs on after the 「방금: …」 part (「방금: 진실 경로 (진실→침묵) · 가까워진 결말: …」, the words 「이 변화로」 are the 「방금」 it follows), so a short pair of names shares a line with it.
   const lastAxisWhatBar = lastAxisEnding ? (lastAxisText ? ` · ${lastAxisEnding.replace(/^이 변화로 /u, "")}.` : `${lastAxisEnding}.`) : lastAxisWhat;
+  // r248 (USER-20261206-P1-R248-BOSS-STAMP, r247 grading row 25): at 320 an arrival with the first-move sentence and no ending line had a bar of about 145px (the four route values and the 「방금」 part on two lines, the sentence on
+  // three). On that arrival the bar's paragraph is the 「방금: …」 part with the words every later arrival ends it with (「· 결말이 읽는 값」), and a 44px 「펼치기 ▾」 button beside it draws the paragraph as it was (values, 「방금」 part,
+  // sentence); 「접기 ▴」 folds it again. Both texts are in the page and map-polish.css shows one of them: the fold is for 340px and below, wider phones keep the whole paragraph and no button.
+  // (an ending-line arrival that comes after the first-move sentence was shown: the 「방금: …」 part ends 「· 결말이 읽는 값」 and the bar was three lines, 109px at 320. The ending line that follows says what the value does, so the bar leaves that tail out there.)
+  const barAxesFold = Boolean(lastAxisWhat) && !lastAxisEnding && Boolean(lastAxisText);
   const nextActionTitle = requiredHere ? "이곳에 필수 사건이 남음 · 「이곳 사건 열기」"
     : leaveClosedCount > 0 && suggestedNode ? `가면 필수 목표 ${leaveClosedCount}개를 못 챙김 · ${suggestedNode.name}`
     : travelTarget
@@ -1286,7 +1294,8 @@ export const ChapterMapScreen: React.FC = () => {
                 {suggestedCost ? <small>이동 {suggestedCost.time}시간{suggestedDeadlineNote ? ` · ${suggestedHoursLeft !== null && suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft!)} 남음`}` : ""}</small> : null}
               </button>
               <button type="button" className="secondary-action map-mobile-next-locate" tabIndex={summaryOutOfView ? 0 : -1} onClick={() => focusMapNode(suggestedNode && suggestedNode.node_id !== currentNodeId ? suggestedNode.node_id : currentNodeId ?? chapter.entry_node_id)}>{suggestedNode && suggestedNode.node_id !== currentNodeId ? "위치 보기" : "현재 위치"}</button>
-              {showRouteAxes ? <p className="map-mobile-next-axes" data-map-bar-axes="true" title={`결말이 읽는 경로 값. ${routeAxesText}${lastAxisText ? `. ${lastAxisText}` : ""}. ${AXIS_VS_STAT_SHORT}`}>{lastAxisEnding && lastAxisText ? <span className="map-mobile-next-axes__last" data-map-bar-axis-last="true">{lastAxisText}</span> : <><span className="map-mobile-next-axes__label">경로</span> {routeAxesShort}{lastAxisText ? <span className="map-mobile-next-axes__last" data-map-bar-axis-last="true">{` · ${lastAxisText}`}</span> : null}</>}{lastAxisWhatBar ? <span className="map-mobile-next-axes__what" data-map-bar-axis-what="true" data-map-bar-axis-ending={lastAxisEnding ? "true" : undefined}>{lastAxisWhatBar}</span> : null}</p> : null}
+              {showRouteAxes ? <p className="map-mobile-next-axes" data-map-bar-axes="true" data-map-bar-axes-fold={barAxesFold ? (barAxesOpen ? "open" : "folded") : undefined} title={`결말이 읽는 경로 값. ${routeAxesText}${lastAxisText ? `. ${lastAxisText}` : ""}. ${AXIS_VS_STAT_SHORT}`}>{lastAxisEnding && lastAxisText ? <span className="map-mobile-next-axes__last" data-map-bar-axis-last="true">{lastAxisText.replace(/ · 결말이 읽는 값$/u, "")}</span> : <>{barAxesFold ? <span className="map-mobile-next-axes__short" data-map-bar-axis-short="true">{`${lastAxisText} · 결말이 읽는 값`}</span> : null}<span className="map-mobile-next-axes__full"><span className="map-mobile-next-axes__label">경로</span> {routeAxesShort}{lastAxisText ? <span className="map-mobile-next-axes__last" data-map-bar-axis-last="true">{` · ${lastAxisText}`}</span> : null}</span></>}{lastAxisWhatBar ? <span className="map-mobile-next-axes__what" data-map-bar-axis-what="true" data-map-bar-axis-ending={lastAxisEnding ? "true" : undefined}>{lastAxisWhatBar}</span> : null}</p> : null}
+              {showRouteAxes && barAxesFold ? <button type="button" className="secondary-action map-mobile-next-axes-more" data-map-bar-axes-more={barAxesOpen ? "open" : "folded"} aria-expanded={barAxesOpen} aria-label={barAxesOpen ? "접기 ▴ 경로 줄을 방금 바뀐 값만 남기고 접기" : "펼치기 ▾ 경로 값 넷과 경로 값 풀이 보기"} tabIndex={summaryOutOfView ? 0 : -1} onClick={() => setBarAxesOpen((value) => !value)}>{barAxesOpen ? "접기 ▴" : "펼치기 ▾"}</button> : null}
             </div>,
         document.body,
       ) : null}
