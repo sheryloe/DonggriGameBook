@@ -473,10 +473,11 @@
 .map-mobile-next .map-mobile-next-axes__short, .map-mobile-next .map-mobile-next-axes-more { display: none; }
 @media (max-width: 340px) {
   .map-mobile-next:has([data-map-bar-axes-fold]) { row-gap: 2px; }
-  .map-mobile-next .map-mobile-next-axes[data-map-bar-axes-fold="folded"] { grid-column: 1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; padding-top: 0; border-top: 0; color: var(--text-main); }
+  .map-mobile-next .map-mobile-next-axes[data-map-bar-axes-fold="folded"] { grid-column: 1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; padding-top: 0; border-top: 0; color: var(--text-main); line-height: 1.25; }
   .map-mobile-next .map-mobile-next-axes[data-map-bar-axes-fold="folded"] .map-mobile-next-axes__full,
   .map-mobile-next .map-mobile-next-axes[data-map-bar-axes-fold="folded"] .map-mobile-next-axes__what { display: none; }
   .map-mobile-next .map-mobile-next-axes[data-map-bar-axes-fold="folded"] .map-mobile-next-axes__short { display: inline; }
-  .map-mobile-next .map-mobile-next-axes-more { display: inline-flex; align-items: center; justify-content: center; grid-column: 2; justify-self: end; min-height: 44px; min-width: 44px; width: auto; padding: 6px 10px; font-size: 0.76rem; white-space: nowrap; }
-  .map-mobile-next .map-mobile-next-axes-more[data-map-bar-axes-more="open"] { grid-column: 1 / -1; }
+  /* r249 (r248 grading row 25): the folded paragraph is three lines of the core of the first-move sentence (line-clamp 4 is a guard, not the design), so the button beside it is 48px wide with 「펼치기」 over 「▾」 (still 44px tall, the label unchanged). */
+  .map-mobile-next .map-mobile-next-axes-more { display: inline-flex; align-items: center; justify-content: center; text-align: center; grid-column: 2; justify-self: end; min-height: 44px; min-width: 44px; width: 48px; padding: 4px 2px; font-size: 0.76rem; line-height: 1.15; white-space: normal; }
+  .map-mobile-next .map-mobile-next-axes-more[data-map-bar-axes-more="open"] { grid-column: 1 / -1; width: auto; padding: 6px 10px; white-space: nowrap; }
 }

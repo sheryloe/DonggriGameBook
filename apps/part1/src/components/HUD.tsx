@@ -69,7 +69,25 @@ export const HUD: React.FC = () => {
     return () => query.removeEventListener?.("change", onChange);
   }, []);
   React.useEffect(() => { setFoldOpen(false); }, [store.currentEventId]);
-  if (currentScreenId === "PROLOGUE" || currentScreenId === "BATTLE" || currentScreenId === "RESULT" || currentScreenId === "BRIEFING" || currentScreenId === "FAILURE") return null;
+  const hudHidden = currentScreenId === "PROLOGUE" || currentScreenId === "BATTLE" || currentScreenId === "RESULT" || currentScreenId === "BRIEFING" || currentScreenId === "FAILURE";
+  // r249 (audio follow-up): the open 설정/오디오 panel is fixed at the HUD's bottom edge (ending-safehouse-polish.css data-docked="hud"), but --hud-height is a fixed number (116px on a phone) while the
+  // opened phone HUD is 210-365px, so the HUD stood over the whole panel (the 끄기 buttons could not be pressed). The real height is published here for chrome-polish.css; nothing else reads it.
+  const hudRef = React.useRef<HTMLElement | null>(null);
+  React.useEffect(() => {
+    const root = document.documentElement;
+    const el = hudRef.current;
+    if (hudHidden || !el) { root.style.removeProperty("--hud-live-height"); return undefined; }
+    const write = () => root.style.setProperty("--hud-live-height", `${Math.ceil(el.getBoundingClientRect().height)}px`);
+    write();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", write);
+      return () => { window.removeEventListener("resize", write); root.style.removeProperty("--hud-live-height"); };
+    }
+    const observer = new ResizeObserver(write);
+    observer.observe(el);
+    return () => { observer.disconnect(); root.style.removeProperty("--hud-live-height"); };
+  }, [hudHidden]);
+  if (hudHidden) return null;
 
   const chapter = contentLoader.getChapter(currentChapterId ?? "");
   const node = chapter?.nodes.find((entry) => entry.node_id === currentNodeId);
@@ -164,7 +182,7 @@ export const HUD: React.FC = () => {
 
   return (
     <>
-    <header className={`hud-container ${isHighInjury || isHighInfection ? "warning-pulse" : ""}`} data-hud-fold={foldable ? (folded ? "folded" : "open") : undefined} data-hud-examples={foldable && !folded && examplesFolded ? (examplesOpen ? "open" : "folded") : undefined} style={{ zIndex: 1000 }}>
+    <header ref={hudRef} className={`hud-container ${isHighInjury || isHighInfection ? "warning-pulse" : ""}`} data-hud-fold={foldable ? (folded ? "folded" : "open") : undefined} data-hud-examples={foldable && !folded && examplesFolded ? (examplesOpen ? "open" : "folded") : undefined} style={{ zIndex: 1000 }}>
       {foldable ? (
         <button type="button" className="hud-fold-summary tactical-frame" data-hud-fold-toggle="true" aria-expanded={!folded} onClick={() => setFoldOpen((value) => !value)}>
           {folded ? (
@@ -185,11 +203,6 @@ export const HUD: React.FC = () => {
             </>
           ) : <span className="hud-fold-close">상태 접기 ▴</span>}
           <span className="sr-only">{folded ? "— 눌러서 보관함·내 정보까지 펼치기" : ""}</span>
-        </button>
-      ) : null}
-      {foldable && !folded && examplesFolded ? (
-        <button type="button" className="hud-examples-more tactical-frame" data-hud-examples-toggle="true" aria-expanded={examplesOpen} aria-controls="hud-axis-note" aria-label={examplesOpen ? "예 접기 ▴ 수치가 움직이는 예 접기" : "예 보기 ▾ 수치가 움직이는 예 보기: 오염과 감염 위험, 기력 0, 기한 0시간"} onClick={() => setExamplesOpen((value) => !value)}>
-          <span aria-hidden="true">{examplesOpen ? "예 접기 ▴" : "예 보기 ▾"}</span>
         </button>
       ) : null}
       <div className="hud-status-group" style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
@@ -244,7 +257,17 @@ export const HUD: React.FC = () => {
         <span className="hud-dock-slot" data-part1-hud-dock="true" />
       </div>
 
-      {foldable && !folded ? <AxisStatNote className="hud-axis-note" dataName="data-hud-axis-note" examplesVisitsKey={HUD_EXAMPLES_VISITS_KEY} examplesOpen={examplesOpen} examplesId="hud-axis-note" onExamplesFolded={setExamplesFolded} /> : null}
+      {/* r249: the 「예 보기 ▾」 button stands in the note's own row (it was in the top row beside 「상태 접기 ▴」, two rows above the sentence it opens the examples of). */}
+      {foldable && !folded ? (
+        <div className="hud-axis-row" data-hud-axis-row="true">
+          <AxisStatNote className="hud-axis-note" dataName="data-hud-axis-note" examplesVisitsKey={HUD_EXAMPLES_VISITS_KEY} examplesOpen={examplesOpen} examplesId="hud-axis-note" onExamplesFolded={setExamplesFolded} />
+          {examplesFolded ? (
+            <button type="button" className="hud-examples-more tactical-frame" data-hud-examples-toggle="true" aria-expanded={examplesOpen} aria-controls="hud-axis-note" aria-label={examplesOpen ? "예 접기 ▴ 수치가 움직이는 예 접기" : "예 보기 ▾ 수치가 움직이는 예 보기: 오염과 감염 위험, 기력 0, 기한 0시간"} onClick={() => setExamplesOpen((value) => !value)}>
+              <span aria-hidden="true">{examplesOpen ? "예 접기 ▴" : "예 보기 ▾"}</span>
+            </button>
+          ) : null}
+        </div>
+      ) : null}
 
       <div className="hud-chapter tactical-frame" data-text={chapterLabel(currentChapterId)} style={{ border: "none", background: "rgba(156, 207, 214, 0.15)", color: "var(--accent-color)", padding: "10px 18px" }}>
         {chapterLabel(currentChapterId)}

@@ -280,6 +280,16 @@ function TravelCostChips({ cost, infectionNow = 0 }: { cost: { time: number; noi
   );
 }
 
+// r249 (r248 grading row 25): the folded bar paragraph at 340px and below carries the core of the first-move sentence instead of only 「결말이 읽는 값」 (facts as lastAxisWhat: the ending table reads the route values, a later choice
+// overwrites them, 부상·감염 위험·오염·시간 are separate numbers). The full sentence and the four values stay behind 「펼치기 ▾」.
+const AXIS_FIRST_MOVE_BAR_CORE = "결말이 읽는 값, 뒤 선택이 덮어씀 · 부상·감염 위험·오염·시간은 별개";
+/** r249: the only two places with no event picture of their own showed the chapter background (the map's own backdrop). Literal paths so the media
+ *  closure collects them: YD-01 is the scheduling room its safehouse already shows (SafehouseScreen.tsx), JS-01 the low-floor arcade lobby. */
+const NODE_ART_OVERRIDES: Record<string, string> = {
+  "YD-01": "/generated/images/bg_ch01_hub_scheduling_room_v01.webp",
+  "JS-01": "/generated/images/bg_ch03_lowfloor_arcade_lobby_v01.webp",
+};
+
 /** Gamer review 89/48/82 (r182): every place on a chapter map gets its own picture. A node's candidates are the art keys its events use, most used
  *  first (ties by key). The old rule took each node's first candidate alone, so two places whose events share a key (CH02 NR-06 sluice room and NR-07
  *  culvert both led with bg_dongjak_culvert on a 6-6 tie; CH04 MJ-02 and MJ-03 with bg_cold_warehouse) showed one picture twice. Now the places with the
@@ -303,7 +313,7 @@ function assignNodeArt(
   const assigned = new Map<string, string | null>();
   for (const { id } of order) {
     const keys = candidates.get(id)!;
-    const options = keys.length > 0 ? keys : [null];
+    const options = keys.length > 0 ? keys : [NODE_ART_OVERRIDES[id] ?? null];
     const free = options.find((key) => { const url = resolve(key); return url !== null && !taken.has(url); });
     const key = free !== undefined ? free : options[0];
     const url = resolve(key);
@@ -1294,7 +1304,7 @@ export const ChapterMapScreen: React.FC = () => {
                 {suggestedCost ? <small>이동 {suggestedCost.time}시간{suggestedDeadlineNote ? ` · ${suggestedHoursLeft !== null && suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft!)} 남음`}` : ""}</small> : null}
               </button>
               <button type="button" className="secondary-action map-mobile-next-locate" tabIndex={summaryOutOfView ? 0 : -1} onClick={() => focusMapNode(suggestedNode && suggestedNode.node_id !== currentNodeId ? suggestedNode.node_id : currentNodeId ?? chapter.entry_node_id)}>{suggestedNode && suggestedNode.node_id !== currentNodeId ? "위치 보기" : "현재 위치"}</button>
-              {showRouteAxes ? <p className="map-mobile-next-axes" data-map-bar-axes="true" data-map-bar-axes-fold={barAxesFold ? (barAxesOpen ? "open" : "folded") : undefined} title={`결말이 읽는 경로 값. ${routeAxesText}${lastAxisText ? `. ${lastAxisText}` : ""}. ${AXIS_VS_STAT_SHORT}`}>{lastAxisEnding && lastAxisText ? <span className="map-mobile-next-axes__last" data-map-bar-axis-last="true">{lastAxisText.replace(/ · 결말이 읽는 값$/u, "")}</span> : <>{barAxesFold ? <span className="map-mobile-next-axes__short" data-map-bar-axis-short="true">{`${lastAxisText} · 결말이 읽는 값`}</span> : null}<span className="map-mobile-next-axes__full"><span className="map-mobile-next-axes__label">경로</span> {routeAxesShort}{lastAxisText ? <span className="map-mobile-next-axes__last" data-map-bar-axis-last="true">{` · ${lastAxisText}`}</span> : null}</span></>}{lastAxisWhatBar ? <span className="map-mobile-next-axes__what" data-map-bar-axis-what="true" data-map-bar-axis-ending={lastAxisEnding ? "true" : undefined}>{lastAxisWhatBar}</span> : null}</p> : null}
+              {showRouteAxes ? <p className="map-mobile-next-axes" data-map-bar-axes="true" data-map-bar-axes-fold={barAxesFold ? (barAxesOpen ? "open" : "folded") : undefined} title={`결말이 읽는 경로 값. ${routeAxesText}${lastAxisText ? `. ${lastAxisText}` : ""}. ${AXIS_VS_STAT_SHORT}`}>{lastAxisEnding && lastAxisText ? <span className="map-mobile-next-axes__last" data-map-bar-axis-last="true">{lastAxisText.replace(/ · 결말이 읽는 값$/u, "")}</span> : <>{barAxesFold ? <span className="map-mobile-next-axes__short" data-map-bar-axis-short="true">{`${lastAxisText} · ${AXIS_FIRST_MOVE_BAR_CORE}`}</span> : null}<span className="map-mobile-next-axes__full"><span className="map-mobile-next-axes__label">경로</span> {routeAxesShort}{lastAxisText ? <span className="map-mobile-next-axes__last" data-map-bar-axis-last="true">{` · ${lastAxisText}`}</span> : null}</span></>}{lastAxisWhatBar ? <span className="map-mobile-next-axes__what" data-map-bar-axis-what="true" data-map-bar-axis-ending={lastAxisEnding ? "true" : undefined}>{lastAxisWhatBar}</span> : null}</p> : null}
               {showRouteAxes && barAxesFold ? <button type="button" className="secondary-action map-mobile-next-axes-more" data-map-bar-axes-more={barAxesOpen ? "open" : "folded"} aria-expanded={barAxesOpen} aria-label={barAxesOpen ? "접기 ▴ 경로 줄을 방금 바뀐 값만 남기고 접기" : "펼치기 ▾ 경로 값 넷과 경로 값 풀이 보기"} tabIndex={summaryOutOfView ? 0 : -1} onClick={() => setBarAxesOpen((value) => !value)}>{barAxesOpen ? "접기 ▴" : "펼치기 ▾"}</button> : null}
             </div>,
         document.body,

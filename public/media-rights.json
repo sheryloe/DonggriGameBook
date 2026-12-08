@@ -1,7 +1,7 @@
 {
   "schema": "donggrol.p1_public_media_rights.v1",
-  "closure_sha256": "c8dcc74e648baa2003d6720677cc59e6ecf5b14b05d8ecf71e63935347829680",
-  "files": 974,
+  "closure_sha256": "d7d55d8fab2650b53c8f28d7003bebc8d543a4c972c23e40604bb40574ceed16",
+  "files": 975,
   "scope": "P1 Web immutable media closure",
   "declarations": {
     "art": "프로젝트를 위해 AI 보조로 제작·편집한 회화체 자산이며 외부 사진 원본을 게임에 담아 배포하지 않습니다.",
@@ -15,7 +15,7 @@
     "bgm": 13,
     "sfx": 6,
     "other_audio": 1,
-    "images": 199
+    "images": 200
   },
   "release_boundary": "권리 이의가 확인되면 해당 자산의 공개를 중단하고 배포 파일 목록을 새로 고정합니다.",
   "ai_generated_audio_disclosure": {

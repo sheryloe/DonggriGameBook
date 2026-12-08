@@ -1065,7 +1065,7 @@ const BattleEncounter: React.FC = () => {
   const autoVitalWarning = injuryPercent >= AUTO_RUN_WARN_VITALS ? `부상 ${Math.ceil(injuryPercent)}% — 자동 진행 중` : infectionPercent >= AUTO_RUN_WARN_VITALS ? `감염 위험 ${Math.ceil(infectionPercent)}% — 자동 진행 중` : null;
   const autoStartBlockedBy = (): string | null => {
     if (isProcessing || settlement || completionRef.current || threatPressure <= 0) return "지금은 시작할 수 없습니다";
-    if (isBoss && (!bossCardSeen || roundsPlayedRef.current === 0)) return "보스전은 첫 라운드를 직접 고릅니다";
+    if (isBoss && (!bossCardSeen || roundsPlayedRef.current === 0)) return "보스전은 규칙을 읽고 첫 라운드를 직접 고릅니다. 첫 카드를 낸 뒤부터 자동 진행을 쓸 수 있습니다.";
     return autoBlockedBy();
   };
   const autoRunStep = () => {
@@ -1333,7 +1333,7 @@ const BattleEncounter: React.FC = () => {
             <p className="panel-label" data-part1-threat-move={!settlement && threatPressure > 0 ? threatMoveFor(resolutionContext) : undefined} title={!settlement && threatPressure > 0 ? `${threatMoveExplain(resolutionContext)}${` 손패에서 성공률이 가장 낮은 카드보다 ${Math.round(SURE_PRICE_BAND * 100)}%p 넘게 높은 카드는 성공해도 기력이 더 듭니다(그 위로 약 ${Math.round(100 / SURE_PRICE_PER_POINT)}%p마다 1, ${SURE_PRICE_KNEE}부터는 ${Math.round(100 / SURE_PRICE_SLOW_PER_POINT)}%p마다 1, 많아야 ${SURE_PRICE_CAP}. 가장 낮은 카드는 값이 없습니다).`}` : undefined}>대응{!settlement && threatPressure > 0 ? <small className="encounter-threat-move" data-part1-threat-move-line="true">{`${THREAT_MOVES[threatMoveFor(resolutionContext)].label} → ${THREAT_MOVES[threatMoveFor(resolutionContext, 1)].label}`}</small> : null}</p>
             {/* UI polish: one toggle folds every card; the label says what it will do, aria-expanded says the state. */}
             <span className="encounter-head-actions">
-              <button type="button" className="encounter-detail-toggle encounter-auto-toggle" data-part1-auto-run={autoRun ? "on" : "off"} aria-pressed={autoRun} disabled={!autoRun && Boolean(autoStartBlockedBy())} title={autoRun ? "자동 진행을 멈추고 직접 고릅니다" : (autoStartBlockedBy() ?? "라운드마다 지금 손패에서 성공률이 가장 높은 카드를 대신 고릅니다(같으면 실패했을 때 잃는 게 작은 쪽). 기력 0이면 먼저 「숨 고르기」를 한 번 씁니다(접근 압박이 늘 수 있습니다). 그 뒤에도 고를 카드가 없으면 숨 고르기 전에 멈춥니다. 다른 카드가 없으면 이미 읽은 관찰 카드를 다시 고릅니다. 실패 시 치명 5% 이상인 카드는 뒤로 미루고, 그런 카드뿐이면 그중 성공률이 가장 높은 카드를 고릅니다(보스 카드는 대개 여기에 듭니다). 치명 20% 이상인 카드나 물자를 쓰는 카드만 남으면 멈추고 직접 고르게 합니다. 30라운드에서도 멈춥니다.")} data-part1-auto-first={bossFirstFold ? "true" : undefined} onClick={toggleAutoRun}>{autoRun ? "자동 진행 멈추기" : bossFirstFold ? "첫 라운드 직접 고름" : "이 교전 자동 진행"}</button>
+              <button type="button" className="encounter-detail-toggle encounter-auto-toggle" data-part1-auto-run={autoRun ? "on" : "off"} aria-pressed={autoRun} disabled={!autoRun && Boolean(autoStartBlockedBy())} title={autoRun ? "자동 진행을 멈추고 직접 고릅니다" : (autoStartBlockedBy() ?? "라운드마다 지금 손패에서 성공률이 가장 높은 카드를 대신 고릅니다(같으면 실패했을 때 잃는 게 작은 쪽). 기력 0이면 먼저 「숨 고르기」를 한 번 씁니다(접근 압박이 늘 수 있습니다). 그 뒤에도 고를 카드가 없으면 숨 고르기 전에 멈춥니다. 다른 카드가 없으면 이미 읽은 관찰 카드를 다시 고릅니다. 실패 시 치명 5% 이상인 카드는 뒤로 미루고, 그런 카드뿐이면 그중 성공률이 가장 높은 카드를 고릅니다(보스 카드는 대개 여기에 듭니다). 치명 20% 이상인 카드나 물자를 쓰는 카드만 남으면 멈추고 직접 고르게 합니다. 30라운드에서도 멈춥니다.")} data-part1-auto-first={bossFirstFold ? "true" : undefined} aria-label={!autoRun && bossFirstFold ? "자동 진행 첫 카드 뒤. 보스전은 규칙을 읽고 첫 라운드를 직접 고릅니다." : undefined} onClick={toggleAutoRun}>{autoRun ? "자동 진행 멈추기" : bossFirstFold ? "자동 진행 첫 카드 뒤" : "이 교전 자동 진행"}</button>
               <button type="button" className="encounter-detail-toggle" data-part1-encounter-detail={detailMode} aria-expanded={detailMode === "full"} onClick={() => setDetailMode((mode) => (mode === "full" ? "compact" : "full"))}>{detailMode === "full" ? "수치 접기" : "수치 펼치기"}</button>
             </span>
           </div>
@@ -1347,7 +1347,7 @@ const BattleEncounter: React.FC = () => {
               {battleNoteOpen ? <p className="encounter-head-note">「성공하면 이탈」은 성공하면 교전이 바로 끝나고, 「성공하면 이탈 가능」은 거리에 따라 끝납니다. 「대응」 밑 글자는 위협의 움직임(돌진 → 수색 → 유인)이고, 성공률 옆 「맞는 대응」 카드가 그 움직임에 맞아 성공률 +{Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p입니다. 손패에서 가장 성공률이 낮은 카드는 값이 없고, 그보다 확실한 카드는 성공해도 기력이 더 들어서(「성공해도 기력 −N」) 늘 가장 높은 카드가 정답은 아닙니다. 「실패하면 치명 N% (부분도 M%)」는 실패했을 때 N%, 부분 성공이어도 M% 확률로 치명 판정이 나온다는 뜻입니다. {FATAL_LOSS_RECORD_RULE}</p> : null}
             </div>
           ) : null}
-          {isBoss && !settlement && threatPressure > 0 && (!bossCardSeen || roundsPlayedRef.current === 0) ? <p className={bossFirstFold ? "encounter-head-note sr-only" : "encounter-head-note"} data-part1-auto-why={bossFirstFold ? "label" : "true"}>보스전은 첫 라운드를 직접 고릅니다.</p> : null}
+          {isBoss && !settlement && threatPressure > 0 && (!bossCardSeen || roundsPlayedRef.current === 0) ? <p className={bossFirstFold ? "encounter-head-note sr-only" : "encounter-head-note"} data-part1-auto-why={bossFirstFold ? "label" : "true"}>보스전은 규칙을 읽고 첫 라운드를 직접 고릅니다.</p> : null}
           {!settlement && (autoRun || autoLog.length > 0 || autoNote) ? (
             <div className="encounter-auto-panel" role="status" aria-live="polite" data-part1-auto-panel={autoRun ? "running" : "stopped"}>
               {autoRun && autoVitalWarning ? <p className="encounter-auto-vitals" data-part1-auto-vitals="true">{autoVitalWarning}</p> : null}

@@ -306,7 +306,7 @@ const RESUME_SCREEN_LABELS: Record<string, string> = { PROLOGUE: "프롤로그",
 
 // r216 (gap #25): the settings panel's 「만든 것 · 버전」. The release number is the one hand-kept value here; the content and media ids come from the build's own runtimeClosure.json,
 // and the credit sentences are read from the same public/media-rights.json the footer notice and /service-info.html are built from (nothing is retyped, so it cannot drift from it).
-const PART1_RELEASE_LABEL = "r248";
+const PART1_RELEASE_LABEL = "r249";
 interface MediaRightsFile { declarations?: { art?: string; tts?: string; bgm_sfx?: string }; counts?: Record<string, number>; release_boundary?: string }
 function shortClosureId(value: string): string {
   const parts = String(value ?? "").split("-");
@@ -1005,7 +1005,13 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
               ["sfx", "효과음"],
               ["voice", "음성"],
             ] as Array<[AudioChannel, string]>
-          ).map(([channel, label]) => (
+          ).map(([channel, label]) => {
+            // r249 a11y: the visible word (끄기/켜기) changes with the state, so the accessible name is built from that same word
+            // (WCAG 2.5.3 label in name). The name is the action, so aria-pressed is left out: a changing name plus a pressed state
+            // would read "배경음 켜기, 눌림" while muted. The gold look the pressed state gave stays through data-muted / the style below.
+            const muted = audioMix[channel] === 0;
+            const muteWord = muted ? "켜기" : "끄기";
+            return (
             <label key={channel} className="audio-mixer-row">
               <span>{label}</span>
               <input
@@ -1024,8 +1030,9 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
                 type="button"
                 className="audio-mixer-mute"
                 data-part1-audio-mute={channel}
-                aria-label={`${label} 음소거`}
-                aria-pressed={audioMix[channel] === 0}
+                data-muted={muted ? "true" : "false"}
+                aria-label={`${label} ${muteWord}`}
+                style={muted ? { color: "var(--gold-color)", borderColor: "var(--line-strong)" } : undefined}
                 onClick={() => {
                   const current = audioMix[channel];
                   if (current > 0) {
@@ -1036,10 +1043,11 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
                   updateAudioMix(channel, String(Math.round((lastAudioLevel.current[channel] || 1) * 100)));
                 }}
               >
-                {audioMix[channel] === 0 ? "켜기" : "끄기"}
+                {muteWord}
               </button>
             </label>
-          ))}
+            );
+          })}
         </section>
       ) : null}
     </>

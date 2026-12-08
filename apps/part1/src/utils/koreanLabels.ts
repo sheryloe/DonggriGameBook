@@ -164,7 +164,7 @@ export function strainDisplayName(text: string): string {
  * (HUD tooltip), 오염 raises 감염 위험 by a quarter, and the clock counts the deadlines. Long the first time it is opened in this browser, short afterwards.
  */
 export const AXIS_VS_STAT_LONG = "경로 축(진실·통제·구조·거래)은 결말 조건이 읽는 값입니다. 부상·감염 위험·오염·시간은 기록의 끝과 기한을 정하는 수치이고, 결말 조건에는 쓰이지 않습니다.";
-export const AXIS_VS_STAT_SHORT = "결말이 읽는 값은 경로 축입니다. 부상·감염 위험·오염·시간은 따로 움직이는 수치입니다.";
+export const AXIS_VS_STAT_SHORT = "결말은 경로 축을 읽고, 부상·감염 위험·오염·시간은 따로 움직이는 수치입니다.";
 export const AXIS_VS_STAT_FIRST_MOVE_TAIL = "부상·감염 위험·오염·시간은 결말 조건과 별개입니다.";
 /**
  * r245 (USER-20261206-P1-R245-LARGE-TEXT-TERMS, rubric 27): three short cause -> effect examples that follow the note above wherever it is opened (the phone HUD's opened bar, the map's 「이동 규칙 더 보기」). Engine facts:
