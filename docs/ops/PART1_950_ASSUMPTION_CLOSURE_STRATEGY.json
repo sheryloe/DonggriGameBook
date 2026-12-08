@@ -1,0 +1,220 @@
+{
+  "schema": "donggrol.part1.950_assumption_closure_strategy.v1",
+  "generated_at": "2026-07-14T06:45:03.897Z",
+  "pass": true,
+  "status": "assumption_closure_ready_real_evidence_pending",
+  "score_boundary": {
+    "release_evidence_score": 787,
+    "conservative_total": 954,
+    "conservative_total_usage": "product_value_tracking_not_release_readiness",
+    "conservative_total_is_release_readiness": false,
+    "target_total": 950,
+    "release_gap_to_950": 163,
+    "item_count": 20,
+    "items_floor_proven": 16,
+    "all_items_48_plus_proven": false,
+    "pending_item_ids": [
+      "950-05",
+      "950-14",
+      "950-17",
+      "950-20"
+    ],
+    "unknown_pending_ids": [],
+    "missing_expected_pending_ids": []
+  },
+  "go_boundaries": {
+    "public_go_allowed": false,
+    "app_go_allowed": false,
+    "release_go_allowed": false,
+    "goal_achieved": false,
+    "completion_path_status": "path_verified_real_evidence_pending",
+    "real_goal_achieved": false
+  },
+  "next_action_policy": {
+    "single_next_action_enforced": true,
+    "current_action": "create_bgm_context_export",
+    "expected_current_action": "create_bgm_context_export",
+    "current_action_artifact": "docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET.html",
+    "required_first_export": "PART1_BGM_CHRONO_LISTENING_EXPORT.json"
+  },
+  "pending_item_closure": [
+    {
+      "id": "950-05",
+      "title": "Fairness and trust parity",
+      "score": 40,
+      "floor": 48,
+      "gap_to_floor": 8,
+      "status": "pending_manual",
+      "floor_proven": false,
+      "next_real_proof": "Post-manual AGY/Gemini/Director review after BGM, TTS, and Mobile/Toss evidence are imported."
+    },
+    {
+      "id": "950-14",
+      "title": "TTS human listening readiness",
+      "score": 40,
+      "floor": 48,
+      "gap_to_floor": 8,
+      "status": "pending_manual",
+      "floor_proven": false,
+      "next_real_proof": "Real 20-line TTS listening export with average 90+, zero critical defects, and owner decisions."
+    },
+    {
+      "id": "950-17",
+      "title": "Toss/WebView back behavior",
+      "score": 47,
+      "floor": 48,
+      "gap_to_floor": 1,
+      "status": "pending_manual",
+      "floor_proven": false,
+      "next_real_proof": "Real 360-430px physical phone or Toss-like WebView capture with back, scroll, audio unlock, challenge, and asset hash proof."
+    },
+    {
+      "id": "950-20",
+      "title": "Release evidence and no-false-GO boundary",
+      "score": 40,
+      "floor": 48,
+      "gap_to_floor": 8,
+      "status": "pending_manual",
+      "floor_proven": false,
+      "next_real_proof": "Final scorecard, release candidate freshness, final evidence closure, and completion path after all real evidence lanes pass."
+    }
+  ],
+  "assumption_closures": [
+    {
+      "id": "ASSUMPTION-950-01",
+      "kind": "score_conflation",
+      "false_assumption": "`conservative_total=954/1000` means the game is release-ready.",
+      "actual_boundary": "`release_evidence_score=787/1000` is the strict release proof; conservative total is product-value tracking only.",
+      "closes_scorecard_items": [
+        "950-20"
+      ],
+      "required_real_proof": [
+        "20/20 scorecard items floor-proven",
+        "`qa:part1:950-scorecard` after manual/post-manual evidence",
+        "`qa:part1:completion-path` after release manifest refresh"
+      ],
+      "blocked_until": "release evidence score and completion path agree after real evidence"
+    },
+    {
+      "id": "ASSUMPTION-950-02",
+      "kind": "bgm_context_not_score",
+      "false_assumption": "BGM system readiness or MP3 presence can lift the manual lanes by itself.",
+      "actual_boundary": "BGM is chronological context only; it unlocks TTS/mobile review context but does not close 950-14, 950-17, or 950-20.",
+      "closes_scorecard_items": [],
+      "required_real_proof": [
+        "`PART1_BGM_CHRONO_LISTENING_EXPORT.json` created by real listening",
+        "`npm run ops:part1:bgm-evidence-closeout -- --confirm-real-listening`"
+      ],
+      "blocked_until": "operator downloads and closes real BGM context export"
+    },
+    {
+      "id": "ASSUMPTION-950-03",
+      "kind": "tts_human_listening",
+      "false_assumption": "TTS templates, locked scripts, or console readiness prove spoken quality.",
+      "actual_boundary": "950-14 closes only after a human listens to 20 lines and the guarded TTS closeout runner validates the export.",
+      "closes_scorecard_items": [
+        "950-14"
+      ],
+      "required_real_proof": [
+        "`PART1_TTS_20LINE_COMPARISON_EXPORT.json`",
+        "average human score >= 90",
+        "critical defect count = 0",
+        "`npm run ops:part1:tts-evidence-closeout -- --confirm-real-listening`"
+      ],
+      "blocked_until": "BGM closeout is valid and real TTS listening export passes"
+    },
+    {
+      "id": "ASSUMPTION-950-04",
+      "kind": "physical_mobile_toss",
+      "false_assumption": "Desktop CDP mobile QA proves Toss in-app/WebView readiness.",
+      "actual_boundary": "950-17 closes only with physical 360-430px phone or Toss-like WebView proof, including back, scroll, audio unlock, challenge, and asset hash.",
+      "closes_scorecard_items": [
+        "950-17"
+      ],
+      "required_real_proof": [
+        "`PART1_MOBILE_TOSS_CAPTURE_EXPORT.json`",
+        "screenshot/video asset SHA-256 proof",
+        "`npm run ops:part1:mobile-toss-evidence-closeout -- --confirm-real-capture`"
+      ],
+      "blocked_until": "validated TTS filled evidence exists and physical capture passes"
+    },
+    {
+      "id": "ASSUMPTION-950-05",
+      "kind": "post_manual_final",
+      "false_assumption": "A post-manual review can honestly score fairness/trust before manual evidence is imported.",
+      "actual_boundary": "950-05 and final 950+ readiness close only after filled evidence, post-manual review, scorecard, release freshness, final closure, and completion path run in order.",
+      "closes_scorecard_items": [
+        "950-05",
+        "950-20"
+      ],
+      "required_real_proof": [
+        "`docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json`",
+        "`npm run qa:part1:post-manual-98 -- --require-ready`",
+        "`npm run qa:part1:final-evidence-closure`",
+        "`npm run qa:part1:completion-path`"
+      ],
+      "blocked_until": "BGM, TTS, and Mobile/Toss lanes are real-proof ready"
+    }
+  ],
+  "locked_execution_order": [
+    {
+      "order": 1,
+      "phase": "refresh assumption/current-action boards",
+      "command": "npm run ops:part1:950-assumption-closure && npm run qa:part1:950-assumption-closure && npm run ops:part1:real-evidence-current-action"
+    },
+    {
+      "order": 2,
+      "phase": "BGM chronological context",
+      "command": "npm run ops:part1:bgm-operator-open-packet && npm run ops:part1:bgm-evidence-closeout -- --confirm-real-listening"
+    },
+    {
+      "order": 3,
+      "phase": "human TTS listening",
+      "command": "npm run ops:part1:tts-evidence-closeout -- --confirm-real-listening"
+    },
+    {
+      "order": 4,
+      "phase": "physical Mobile/Toss capture",
+      "command": "npm run ops:part1:mobile-toss-evidence-closeout -- --confirm-real-capture"
+    },
+    {
+      "order": 5,
+      "phase": "filled evidence import",
+      "command": "npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json"
+    },
+    {
+      "order": 6,
+      "phase": "post-manual fairness/trust review",
+      "command": "npm run ops:part1:post-manual-gemini-review -- --execute && npm run qa:part1:post-manual-98 -- --require-ready"
+    },
+    {
+      "order": 7,
+      "phase": "final 950+/release proof",
+      "command": "npm run qa:part1:950-scorecard && npm run qa:part1:final-evidence-closure && npm run qa:part1:completion-path"
+    },
+    {
+      "order": 8,
+      "phase": "release freshness after final proof",
+      "command": "node scripts/write-part1-release-candidate-manifest.mjs && npm run qa:part1:release-candidate"
+    }
+  ],
+  "toss_app_route": {
+    "current_route": "web_first_until_physical_toss_or_toss_like_proof_passes",
+    "app_route_allowed_now": false,
+    "app_route_condition": "Only after MANUAL-003 physical WebView proof, asset hash binding, post-manual review, and final completion path pass."
+  },
+  "no_false_go_rules": [
+    "Do not claim 950+/970+ release readiness from conservative_total alone.",
+    "Do not use BGM context notes as TTS or Mobile/Toss proof.",
+    "Do not substitute desktop CDP evidence for physical Mobile/Toss proof.",
+    "Do not run or accept post-manual fairness review before real manual evidence is imported.",
+    "Do not mark Public GO, app GO, release GO, or active-goal completion until scorecard, final closure, completion path, and release freshness all agree."
+  ],
+  "source_artifacts": {
+    "scorecard": "docs/ops/PART1_950_SCORECARD_AUDIT.json",
+    "completionPath": "docs/ops/PART1_COMPLETION_PATH_AUDIT.json",
+    "currentAction": "docs/ops/PART1_REAL_EVIDENCE_CURRENT_ACTION.json",
+    "closeoutBoard": "docs/ops/PART1_950_CLOSEOUT_BOARD.json",
+    "strategy970": "docs/ops/PART1_970_EVIDENCE_STRATEGY.json"
+  }
+}

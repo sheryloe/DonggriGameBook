@@ -1,0 +1,95 @@
+{
+  "schema": "donggrol.part1.mobile_toss_capture_export_audit.v1",
+  "generated_at": "2026-08-12T22:15:43.429Z",
+  "pass": true,
+  "status": "waiting_for_operator_export",
+  "export_path": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_EXPORT.json",
+  "export_present": false,
+  "export_ready_for_filled_evidence": false,
+  "public_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "physical_toss_proven": false,
+  "scorecard_950_17_status": "pending_manual",
+  "scorecard_950_17_floor_proven": false,
+  "scorecard_950_20_status": "pending_manual",
+  "scorecard_950_20_floor_proven": false,
+  "metrics": {
+    "viewport_width": null,
+    "first_three_minute_score": null,
+    "first_three_minute_elapsed_seconds": null,
+    "reported_elapsed_seconds": null,
+    "hash_count": 0,
+    "valid_hash_count": 0,
+    "asset_manifest_file_count": 0,
+    "matched_asset_file_count": 0,
+    "phrase_bound_file_count": 0,
+    "notes_concrete": false
+  },
+  "challenge_binding": null,
+  "asset_binding": null,
+  "errors": [],
+  "warnings": [],
+  "checks": [
+    {
+      "id": "MOBILE-EXPORT-001",
+      "title": "Current Mobile/Toss capture console and challenge are available.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "console=donggrol.part1.mobile_toss_capture_console.v1, challenge=DGB-P1-31983E35192E8AF8, consoleChallenge=DGB-P1-31983E35192E8AF8"
+    },
+    {
+      "id": "MOBILE-EXPORT-002",
+      "title": "Missing export is safe waiting, while present export must be structurally valid.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "waiting_for_operator_export"
+    },
+    {
+      "id": "MOBILE-EXPORT-003",
+      "title": "Present export must stay tied to the current challenge and manualCapture console.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "waiting_for_operator_export"
+    },
+    {
+      "id": "MOBILE-EXPORT-004",
+      "title": "Operator export cannot claim proof, Public GO, score autofill, or repository writes.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "waiting_for_operator_export"
+    },
+    {
+      "id": "MOBILE-EXPORT-005",
+      "title": "Physical session metrics must satisfy viewport, score, timestamps, and pass states.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "waiting_for_operator_export"
+    },
+    {
+      "id": "MOBILE-EXPORT-006",
+      "title": "Challenge text and concrete operator observations must be present.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "waiting_for_operator_export"
+    },
+    {
+      "id": "MOBILE-EXPORT-007",
+      "title": "Screenshot/video hash must be bound to an asset manifest proof sidecar containing the challenge phrase.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "waiting_for_operator_export"
+    },
+    {
+      "id": "MOBILE-EXPORT-008",
+      "title": "Scorecard 950-17 and 950-20 remain pending until filled evidence import and final completion.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "950-17=pending_manual/false, 950-20=pending_manual/false"
+    }
+  ],
+  "failed": [],
+  "artifacts": {
+    "json": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_EXPORT_AUDIT.json",
+    "markdown": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_EXPORT_AUDIT.md"
+  }
+}

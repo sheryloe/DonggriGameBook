@@ -1,0 +1,89 @@
+{
+  "schema": "donggrol.apr031.lyria_bgm_download_attempt.v1",
+  "attempt_id": "apr031-lyria-bgm01-a-v02-20260808t1056400900",
+  "observed_at": "2026-08-08T10:59:19.8928931+09:00",
+  "part_id": "P1",
+  "slot_id": "bgm01",
+  "variant": "A",
+  "generation_attempt": 2,
+  "source_fingerprint": "13810d39aa5e2a0eff2e99b64d0bd179a69edbbe0eacdb6225458779e72bb5e7",
+  "prompt_sha256": "e59ed6e822b2c931c1968fc04e9133b95bc497ac357fd8bcd0cd146bd0336d6f",
+  "requested_filename": "P1_BGM_01_BENEATH_THE_CONCRETE__LYRIA3PRO_A_V02.mp3",
+  "download": {
+    "operator_reported_complete": true,
+    "original_path": "C:\\Users\\wlflq\\Downloads\\Under_The_Concrete_Wind.mp3",
+    "original_filename_matches_contract": false,
+    "creation_time_utc": "2026-08-08T01:56:40.3654605Z",
+    "modified_time_utc": "2026-08-08T01:56:40.5693679Z",
+    "bytes": 2540792,
+    "sha256": "80007b3f041eb6c6c60c3bbbed65cb05ab6ed9f27f0167e30bd4aa71cb76075c"
+  },
+  "append_only_preservation": {
+    "e_raw_path": "E:\\DonggriPlatform_Asset\\generated-audio\\DonggrolGameBook\\p1-lyria3pro-202608\\unverified\\bgm01-A\\20260808T105640+0900\\Under_The_Concrete_Wind.mp3",
+    "f_staging_path": "F:\\DonggriPlatform_Asset\\staging\\DonggrolGameBook\\13810d39aa5e2a0eff2e99b64d0bd179a69edbbe0eacdb6225458779e72bb5e7\\p1-audio\\attempts\\apr031-lyria-bgm01-a-v02-20260808t1056400900\\raw\\Under_The_Concrete_Wind.mp3",
+    "e_sha256_match": true,
+    "f_sha256_match": true,
+    "overwrite_performed": false
+  },
+  "surface_provenance": {
+    "origin": "unrecorded_in_this_attempt",
+    "displayed_mode": null,
+    "music_tool_selected": null,
+    "exact_lyria_3_pro_marker_visible": false,
+    "account_identity_recorded": false,
+    "classification": "file_only_google_c2pa_synthid_exact_model_unproven"
+  },
+  "embedded_content_credentials": {
+    "id3_version": "2.3.0",
+    "id3_total_bytes": 6080,
+    "frame_id": "GEOB",
+    "frame_bytes": 6060,
+    "mime": "application/c2pa",
+    "google_generative_ai_assertion_present": true,
+    "synthid_watermark_assertion_present": true,
+    "digital_source_type": "trainedAlgorithmicMedia",
+    "signature_validation_run": false
+  },
+  "structural_audit": {
+    "status": "passed",
+    "frame_count": 4043,
+    "sync_coverage": 1,
+    "duration_seconds": 105.61,
+    "sample_rate_hz": 44100,
+    "channels": 2,
+    "average_bitrate_kbps": 192
+  },
+  "acoustic_audit": {
+    "status": "failed",
+    "decoded_frames": 4657536,
+    "duration_seconds": 105.6131,
+    "integrated_lufs": -15.207,
+    "peak_dbfs": -0.015,
+    "maximum_silence_seconds": 0.0364,
+    "loop_seam_sample_delta": 0.000006,
+    "loop_start_rms": 0.000372,
+    "loop_end_rms": 0.000776,
+    "loop_three_cycle_human_pass": false,
+    "violations": [
+      "integrated loudness is above the -16 LUFS ceiling",
+      "peak exceeds -1 dBFS"
+    ]
+  },
+  "bounded_regeneration": {
+    "generation_attempt_limit": 2,
+    "current_generation_attempt": 2,
+    "automatic_additional_attempt_allowed": false,
+    "contract_expansion_required_for_v03": true
+  },
+  "protected_status": {
+    "imported_candidate": false,
+    "human_listened": false,
+    "human_approved": false,
+    "runtime_promoted": false,
+    "candidate_count_delta": 0,
+    "selected_master_count_delta": 0
+  },
+  "decision": "failed_closed_generation_attempt_limit",
+  "automatic_retry_allowed": false,
+  "next_safe_action": "Preserve V01 and V02 as failed attempts. Do not generate V03 or bgm01 B until the user explicitly approves a bounded regeneration-contract expansion or selects a different failed-closed disposition."
+}

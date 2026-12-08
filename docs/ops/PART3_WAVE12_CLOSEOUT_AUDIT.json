@@ -1,0 +1,67 @@
+{
+  "schema": "donggrol.part3_wave12_closeout_audit.v1",
+  "task_id": "T-092",
+  "approval_ref": "APR-022",
+  "pass": true,
+  "checks": [
+    {
+      "id": "P3-W12-001",
+      "pass": true,
+      "detail": "CH11 investigation grammar remains byte-identical to the frozen Wave 12 baseline"
+    },
+    {
+      "id": "P3-W12-002",
+      "pass": true,
+      "detail": "CH12-CH15 IDs, ordering, graph references, ending order, and registered stat targets remain valid"
+    },
+    {
+      "id": "P3-W12-003",
+      "pass": true,
+      "detail": "every CH12-CH15 dialogue block has a registered, label-consistent NPC speaker"
+    },
+    {
+      "id": "P3-W12-004",
+      "pass": true,
+      "detail": "CH12 exposes bias queue and score manipulation, and CH13 consumes the carried queue pressure"
+    },
+    {
+      "id": "P3-W12-005",
+      "pass": true,
+      "detail": "CH13 exposes a thaw clock and one-way evidence-versus-rescue commitment with fallback"
+    },
+    {
+      "id": "P3-W12-006",
+      "pass": true,
+      "detail": "CH14 renders power, thermal load, and sacrifice while powered and manual triage stay distinct"
+    },
+    {
+      "id": "P3-W12-007",
+      "pass": true,
+      "detail": "CH15 consumes CH11-CH14 evidence, access, power, medical, and sacrifice state across five preserved endings"
+    },
+    {
+      "id": "P3-W12-008",
+      "pass": true,
+      "detail": "content contains no fabricated human, listening, casting, device, release, or GO approval fields"
+    }
+  ],
+  "chapter_sha256": {
+    "CH11": "8084ff63c6fdc3c64ad6788507885382c56c4c4923b140efba38d88d777760f7",
+    "CH12": "0442c2c6cdcfbedafd2183c7b304f094672032f1f53c6bbb98d34fc0711eb7fd",
+    "CH13": "849048af41e4eefca2369e9a2821812fd2698422a98627d94757324c244a2e36",
+    "CH14": "f1baa772af4ce1c768f4420846503a58a5b3f9a1df7be10e846bdf9e3768d96a",
+    "CH15": "8f485ff9aba48760a216bc0ad7c5bb1ab8b47bd606eca1a4a6d371f7446228b2"
+  },
+  "preserved": {
+    "ch11_byte_identity": true,
+    "existing_ids_and_order": true,
+    "ch15_ending_ids_and_order": true,
+    "human_evidence_changed": false,
+    "release_state_changed": false
+  },
+  "remaining_gates": [
+    "private export and broad regression are owned by T-098 and were not run here",
+    "human listening, blind play, physical-device evidence, protected scoring, and release GO remain pending",
+    "P3 media generation and acceptance are owned by T-094 through T-096"
+  ]
+}

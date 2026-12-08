@@ -1,0 +1,20 @@
+import { createHash, randomUUID } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+
+const root = process.cwd();
+const relative = "apps/part1/src/screens/ChapterMapScreen.tsx";
+const source = path.join(root, relative);
+const bytes = fs.readFileSync(source);
+const sha256 = createHash("sha256").update(bytes).digest("hex");
+const attempt = `${new Date().toISOString().replace(/[-:.]/gu, "")}-${randomUUID().slice(0, 8)}-optional-travel`;
+const dir = path.join("E:\\DonggriPlatform_Asset\\backups\\DonggrolGameBook\\2026-09-01\\p1-9500-step14-pacing", attempt);
+const backup = path.join(dir, "preimages", relative);
+fs.mkdirSync(path.dirname(backup), { recursive: true });
+fs.copyFileSync(source, backup, fs.constants.COPYFILE_EXCL);
+if (!fs.readFileSync(backup).equals(bytes)) throw new Error("backup_readback_mismatch");
+const manifest = Buffer.from(`${JSON.stringify({ schema: "donggrol.part1.step14.optional-travel-backup.v1", attempt_id: attempt, created_at_utc: new Date().toISOString(), files: [{ relative, bytes: bytes.length, sha256, backup }] }, null, 2)}\n`);
+const manifestPath = path.join(dir, "prechange-manifest.json");
+fs.writeFileSync(manifestPath, manifest, { flag: "wx" });
+if (!fs.readFileSync(manifestPath).equals(manifest)) throw new Error("manifest_readback_mismatch");
+process.stdout.write(`${JSON.stringify({ recovery_authority: dir, manifest_sha256: createHash("sha256").update(manifest).digest("hex"), files: 1, bytes: bytes.length }, null, 2)}\n`);

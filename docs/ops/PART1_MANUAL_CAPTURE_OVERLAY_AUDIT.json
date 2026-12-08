@@ -1,0 +1,63 @@
+{
+  "schema": "donggrol.part1.manual_capture_overlay_audit.v1",
+  "generated_at": "2026-09-02T04:25:59.023Z",
+  "pass": true,
+  "public_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "self_test_stale_challenge": false,
+  "self_test_always_on": false,
+  "self_test_false_go": false,
+  "expected_self_test_rejected": null,
+  "challenge_phrase": "DGB-P1-B984E97145B90D1B",
+  "current_challenge_phrase": "DGB-P1-B984E97145B90D1B",
+  "enabled_by_default": false,
+  "overlay_data_generated_at": "2026-09-02T03:42:09.009Z",
+  "source_challenge_generated_at": "2026-09-02T03:42:07.957Z",
+  "checks": [
+    {
+      "id": "OVERLAY-001",
+      "requirement": "Overlay data must exist, be disabled by default, and keep Public GO/autofill closed.",
+      "status": "pass",
+      "evidence": "schema=donggrol.part1.manual_capture_overlay_data.v1, enabled=false, publicGo=false, autofill=false"
+    },
+    {
+      "id": "OVERLAY-002",
+      "requirement": "Overlay challenge data must match the current manual session challenge packet.",
+      "status": "pass",
+      "evidence": "overlay=DGB-P1-B984E97145B90D1B, current=DGB-P1-B984E97145B90D1B, generated=2026-09-02T03:42:09.009Z, challengeAt=2026-09-02T03:42:07.957Z"
+    },
+    {
+      "id": "OVERLAY-003",
+      "requirement": "Generated TypeScript must export the current phrase and safety booleans for the app build.",
+      "status": "pass",
+      "evidence": "tsBytes=1250, phrase=DGB-P1-B984E97145B90D1B"
+    },
+    {
+      "id": "OVERLAY-004",
+      "requirement": "Overlay component must be gated by query/localStorage and expose capture data attributes.",
+      "status": "pass",
+      "evidence": "query=true, storage=true, alwaysOnRejected=false"
+    },
+    {
+      "id": "OVERLAY-005",
+      "requirement": "App shell must render the overlay only outside the resume gate and pass the current screen id.",
+      "status": "pass",
+      "evidence": "imports=true, gated=true"
+    },
+    {
+      "id": "OVERLAY-006",
+      "requirement": "Overlay CSS must use a fixed proof surface without intercepting gameplay input.",
+      "status": "pass",
+      "evidence": "cssBytes=114326"
+    }
+  ],
+  "failed": [],
+  "artifacts": {
+    "data_json": "docs/ops/PART1_MANUAL_CAPTURE_OVERLAY_DATA.json",
+    "data_markdown": "docs/ops/PART1_MANUAL_CAPTURE_OVERLAY_DATA.md",
+    "audit_json": "docs/ops/PART1_MANUAL_CAPTURE_OVERLAY_AUDIT.json",
+    "audit_markdown": "docs/ops/PART1_MANUAL_CAPTURE_OVERLAY_AUDIT.md",
+    "generated_ts": "apps/part1/src/generated/manualCaptureChallenge.ts",
+    "component": "apps/part1/src/components/ManualCaptureOverlay.tsx"
+  }
+}

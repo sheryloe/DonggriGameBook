@@ -1,0 +1,521 @@
+/* Shared chrome polish (HUD deadline chip, scene-sense strip, image fallbacks, resource banner, Korean line breaking).
+   Owned by the chrome lane (r124 review, 2026-10-03); imported from components/AutosaveBadge.tsx, which is mounted on
+   every screen. Overrides index.css with more specific selectors; index.css itself is not edited. */
+
+/* ---- 1. HUD deadline chip (r124 item 61/45) ----
+   The chip was an inline-flex box with justify-content:center and overflow:hidden. When its text (174px) was wider
+   than the room left in the phone button row (129px), the text overflowed on both sides and was clipped at both ends
+   (「기한 24시간 · 편집실…」 read as 「4시간 · 편집실 잔류자 구」), and text-overflow never applied because the text
+   sat in an anonymous flex item. As a block box the text starts at the left edge and ends with a real ellipsis;
+   the full text stays in the chip's title and aria-label (HUD.tsx). At 1101px and up the row has room for the whole
+   label and keeps its centred chip. */
+@media (max-width: 1100px) {
+  .hud-container .hud-actions .status-chip[data-hud-deadline],
+  .hud-container .hud-actions .status-chip.flicker-anim {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: left;
+    line-height: 22px;
+  }
+}
+@media (max-width: 720px) {
+  .hud-container .hud-actions .status-chip[data-hud-deadline],
+  .hud-container .hud-actions .status-chip.flicker-anim {
+    padding-block: 4px;
+    min-height: 30px;
+  }
+  /* r129 review 62 / bug 2 (2026-10-12): while the 「저장됨」 chip showed (1.4 s) the short form was squeezed from 79px to
+     65–68px and read 「기한 18…」. The short form is a few characters and never shrinks; the other chips give up width. */
+  .hud-container .hud-actions .status-chip[data-hud-deadline]:has(.hud-deadline-short),
+  .hud-container .hud-actions .status-chip.flicker-anim:has(.hud-deadline-short) {
+    flex: 0 0 auto;
+    min-width: max-content;
+    max-width: none;
+    text-overflow: clip;
+  }
+}
+/* On the narrowest phones the row cannot hold the deadline chip, 보관함·내 정보, 설정·오디오 and the save chip at once:
+   with a deadline chip present the save chip leaves the row visually and stays a polite live region (still announced). */
+/* r234 (rubric 35/48): the same row overflowed at 412 and 430 while the 「저장됨」 chip was up (1.4s after every save, map screen with a deadline chip): the 「오디오」 button ran 15.5px (412) and 5.4px (430) past the right edge
+   (r233 measured it as the first .audio-mixer-toggle, which is 「설정」; found by its text, with the animation list empty and the button back inside 1.5s later). The rule now holds up to 440px. */
+@media (max-width: 440px) {
+  .hud-container .hud-actions:has(> .status-chip .hud-deadline-short) .hud-dock-slot .autosave-badge[data-docked="hud"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* r131 review 51 / bug 4 (2026-10-13): at 1280 the deadline chip (261px) and 「치료 가능」 together left the vitals group
+   too little room; the group (flex-wrap in HUD.tsx) wrapped to two rows, the button row to two more, and in the fixed
+   80px bar the centred block overflowed above the viewport (first row at y=-2). On desktop widths the vitals never wrap
+   and never shrink; the status chips give up width instead (one line, ellipsis, full text in title / aria-label), and
+   the bar grows downward if something still does not fit, so the sticky HUD never draws above the top edge. */
+@media (min-width: 1101px) {
+  /* Below ~1200px the whole button row may still drop under the vitals as one clean second row (growing downward). */
+  .hud-container { height: auto; min-height: var(--hud-height); flex-wrap: wrap; row-gap: 4px; }
+  .hud-container > .hud-status-group { flex: 0 0 auto; flex-wrap: nowrap !important; }
+  .hud-container .hud-mini-stats { flex-wrap: nowrap !important; }
+  .hud-container > .hud-chapter { flex: 0 0 auto; white-space: nowrap; }
+  .hud-container > .hud-actions { flex: 1 1 360px; min-width: 0; flex-wrap: nowrap !important; justify-content: flex-end; }
+  .hud-container .hud-actions > .hud-btn,
+  .hud-container .hud-actions > .hud-dock-slot { flex: 0 0 auto; white-space: nowrap; }
+  .hud-container .hud-actions > .status-chip {
+    display: block;
+    flex: 0 1 auto;
+    /* 2026-10-20 (rescore r134): 「치료 가능」 was cut from 74 to 65 px at 1280; 5.8em keeps the short chips whole.
+       2026-10-21 (rescore r142): 5.8em is 72.4 px and the chip needs 74.3 px, so a crowded 1280 HUD still showed 「치료 …」; 6.4em is 79.9 px. */
+    min-width: 6.4em;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: left;
+    line-height: 22px;
+  }
+  /* r149 (row 30), r185: the 「할 수 있는 일」 chip (탐색 2/2 · 휴식 · 치료) keeps its whole text; the deadline chip below gives up the width. */
+  .hud-container .hud-actions > .status-chip[data-hud-actions] { flex: 0 0 auto; width: max-content; min-width: 0; overflow: visible; }
+  /* The deadline chip gives up width first but keeps 「기한 N시간 남음」 readable. */
+  .hud-container .hud-actions > .status-chip[data-hud-deadline],
+  .hud-container .hud-actions > .status-chip.flicker-anim { flex-shrink: 4; min-width: 8.5em; }
+  /* r185 (row 45): when the row cannot give the whole line (1101–1199 with the longest label, 「편집실 잔류자 구조 신호」 219px) the chip breaks into two lines
+     instead of ending in an ellipsis; at 1200+ the line fits in one. The bar stays 80px (two lines are 40px high). */
+  .hud-container .hud-actions > .status-chip[data-hud-deadline],
+  .hud-container .hud-actions > .status-chip.flicker-anim { white-space: normal; text-overflow: clip; line-height: 17px; padding-block: 4px; }
+}
+
+/* r154 (rescore r153, 2026-10-27): with the deadline chip, 「추가 탐색 N/M」 and 「치료 가능」 the button row needs 615px at 1280
+   and the bar gives it 549 (1280 minus padding, vitals 557, chapter 78, margin); the row is nowrap with min-width 0, so it ran 65px
+   left over the 「시간」 card (and over 기력·감염 위험 at 1101–1180). The row never fits by shrinking the deadline chip alone
+   (it is already at its 8.5em floor). From two chips on, the padding, gaps and minimum widths tighten (162px back on a full row;
+   text sizes, card heights and touch heights are unchanged), which holds three chips down to about 1190px and four down to about 1275px (measured, not computed).
+   Narrower than that the chips that repeat what the screen already says leave the bar before anything is drawn over a card:
+   「추가 탐색 N/M」 stays in the map's next-action panel and side panel, 「휴식 가능」 in the safehouse; the deadline chip and
+   「치료 가능」 stay. Pinned by probe_hud_overlap.mjs (0 overlapping pairs at 1101–1920). */
+@media (min-width: 1101px) and (max-width: 1439px) {
+  .hud-container:has(> .hud-actions > .status-chip:nth-child(2)) { padding-inline: 24px; }
+  .hud-container:has(> .hud-actions > .status-chip:nth-child(2)) > .hud-status-group { gap: 8px !important; }
+  .hud-container:has(> .hud-actions > .status-chip:nth-child(2)) > .hud-status-group > .hud-stat-card { width: 150px !important; }
+  .hud-container:has(> .hud-actions > .status-chip:nth-child(2)) .hud-mini-stats { gap: 6px !important; }
+  .hud-container:has(> .hud-actions > .status-chip:nth-child(2)) .hud-mini-stats > * { min-width: 66px !important; padding-inline: 10px !important; }
+  .hud-container:has(> .hud-actions > .status-chip:nth-child(2)) .hud-mini-stats > :last-child { min-width: 104px !important; }
+  .hud-container > .hud-actions:has(> .status-chip:nth-child(2)) { gap: 6px !important; margin-right: 8px !important; }
+  .hud-container > .hud-actions:has(> .status-chip:nth-child(2)) > .hud-btn { min-width: 72px; padding-inline: 14px !important; }
+}
+
+/* r185 (plan step 5, rows 45 / 51 / 57): the HUD shows six kinds — 부상·기력 (one body card), 소음, 감염 위험·오염 (the 오염 gauge lies on the card's bottom edge),
+   시간, 기한, 할 수 있는 일 (탐색 N/M · 휴식 · 치료 in one chip). 기력 is the body card's second line; the gauge adds no width and no height. */
+.hud-container .hud-stat-card .hud-stat-sub { display: block; margin-top: 3px; color: var(--text-muted); font-family: var(--body-font); font-size: 0.75rem; font-weight: 700; line-height: 1.15; text-align: left; white-space: nowrap; }
+.hud-container .hud-stat-card .hud-stat-sub[data-hud-stamina="low"], .hud-container .hud-stat-card .hud-stat-sub[data-hud-stamina="exhausted"] { color: var(--primary-color); }
+.hud-container .hud-stat-card:has(.hud-stat-sub) { gap: 0; }
+.hud-container .hud-mini-stats > button.hud-mini-card { position: relative; }
+.hud-container .hud-gauge { position: absolute; left: 6px; right: 6px; bottom: 3px; height: 3px; background: rgba(255, 255, 255, 0.12); overflow: hidden; pointer-events: none; }
+.hud-container .hud-gauge-fill { display: block; height: 100%; }
+/* Row 57: on phones no HUD text is under 12px (labels were 9.3–9.6px, chips 11.5px, 설정·오디오 11.8px). */
+@media (max-width: 640px) {
+  .part1-app .hud-container .hud-stat-card .hud-stat-label, .part1-app .hud-container .hud-mini-label { font-size: 0.75rem; letter-spacing: 0; }
+  .part1-app .hud-container .hud-mini-value.hud-time-value { font-size: 0.75rem; }
+  .part1-app .hud-container .hud-mini-stats > button.hud-mini-card .hud-mini-sub, .part1-app .hud-container .hud-stat-card .hud-stat-sub { font-size: 0.75rem; }
+  .part1-app .hud-container .hud-actions .status-chip { font-size: 0.75rem; }
+  .part1-app .audio-mixer-toggle { font-size: 0.75rem; }
+}
+/* Row 57, the rest of the phone map and 「내 정보」 window: the small lines (move costs, reach state, deadline rows, the atmosphere strip, quest and ledger labels) were 9.9–11.8px; 12px now. */
+@media (max-width: 560px) {
+  .part1-app .map-cost-chip, .part1-app .map-node-reach-state, .part1-app .map-node-reach-way,
+  .part1-app .map-deadline-row-meta, .part1-app .map-deadline-row-meta strong, .part1-app .map-deadline-row-route,
+  .part1-app .map-mobile-next-summary .eyebrow, .part1-app .map-info .eyebrow, .part1-app .part1-atmosphere-readout span, .part1-app .part1-atmosphere-readout strong,
+  .part1-app .quest-tag, .part1-app .quest-status, .part1-app .quest-journal__header .eyebrow, .part1-app .quest-journal__truth b, .part1-app .quest-journal__truth span,
+  .part1-app .relationship-ledger .eyebrow, .part1-app .relationship-ledger .panel-label, .part1-app .relationship-ledger article span,
+  .part1-app .last-choice-receipt > header .eyebrow { font-size: 0.75rem !important; }
+}
+
+/* r185 (row 59): 「내 정보」 first screen = the rules, the warning and the six numbers that move with every choice (two per row on phones); the clock/rest/ending-axis rows,
+   the quest list, the relationship ledger and the last four log lines sit in closed folds (one summary line each, 44px to tap). */
+.modal-content .stats-core-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.modal-content .stats-core-grid .stat-detail-item { flex-direction: column; align-items: flex-start !important; justify-content: flex-start !important; gap: 2px; padding: 8px 12px !important; }
+.modal-content .stats-core-grid .stat-detail-item .stat-label { font-size: 0.75rem !important; opacity: 0.85 !important; }
+.modal-content .stats-core-grid .stat-detail-item .stat-value { font-size: 1.05rem !important; }
+.stats-fold { margin-top: 8px; border: 1px solid var(--line-soft); background: rgba(255, 255, 255, 0.02); }
+.stats-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 6px 12px; cursor: pointer; list-style: none; font-size: 0.8125rem; line-height: 1.3; }
+.stats-fold > summary::-webkit-details-marker { display: none; }
+.stats-fold > summary::after { content: "+"; flex: 0 0 auto; color: var(--accent-color); font-weight: 900; font-size: 1rem; }
+.stats-fold[open] > summary::after { content: "\2212"; }
+.stats-fold > summary > strong { color: var(--text-main); flex: 0 0 auto; }
+.stats-fold > summary > span { flex: 1 1 auto; min-width: 0; color: var(--text-muted); font-size: 0.75rem; text-align: right; }
+.stats-fold > summary:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -2px; }
+.stats-fold-body { padding: 0 10px 10px; }
+.stats-fold-body > section:first-child { margin-top: 0 !important; }
+@media (max-width: 560px) {
+  /* On a phone the window uses 94% of the height, with 16px padding and a 1.4 line height in the two rule blocks, so the first screen reaches the last fold's summary. */
+  .modal-content[aria-labelledby="stats-title"] { max-height: 94dvh !important; padding: 16px; }
+  .modal-content[aria-labelledby="stats-title"] .modal-header { margin-bottom: 12px; }
+  .modal-content[aria-labelledby="stats-title"] > div[style*="dashed"] { padding: 10px 12px !important; line-height: 1.4 !important; }
+  .stats-fold { margin-top: 6px; }
+}
+
+/* ---- 4. failed images (r124 review defect 10) ----
+   App.tsx marks an <img> whose request failed with data-part1-img-failed. The broken-image glyph and the alt text
+   disappear; the box keeps its size so the layout does not jump, and the dark frame behind it shows instead. */
+.part1-app img[data-part1-img-failed="true"] {
+  visibility: hidden;
+}
+
+/* The image/sound status no longer floats over the bottom of the screen (it covered the 1280 briefing tiles and
+   the 375 objectives); without a blocking content error it sits in the page flow above the screen. */
+.resource-status-stack:empty {
+  display: none;
+}
+.resource-status-stack:not(:has(.resource-status-content)) {
+  position: relative;
+  inset: auto;
+  z-index: 31;
+  width: min(920px, calc(100vw - 20px));
+  margin: 8px auto 0;
+}
+.resource-status-stack:not(:has(.resource-status-content)) .resource-status-banner {
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.resource-status-stack:not(:has(.resource-status-content)) .resource-status-banner > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .resource-status-stack:not(:has(.resource-status-content)) .resource-status-banner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .resource-status-stack:not(:has(.resource-status-content)) .resource-status-banner > div {
+    margin-left: auto;
+  }
+}
+
+/* ---- 5. Korean line breaking (r124 items 5/55) ----
+   Body text broke inside words at 375px (「확보한/다.」「아니/라」). Lines now break between words; a word that is
+   wider than its box can still break anywhere, so nothing overflows sideways. Both properties inherit, so this
+   reaches every screen, the overlays and the modals. Code and number readouts keep their own rules. */
+.part1-app {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* r158 (rescore r153 rows 6, 51, 59): 소음 / 오염 / 감염 위험 are buttons that open 「내 정보」, whose first block is the rule text. They look like the other vitals. */
+.hud-container .hud-mini-stats > button.hud-mini-card { font: inherit; cursor: pointer; }
+.hud-container .hud-mini-stats > button.hud-mini-card:hover { background: rgba(156, 207, 214, 0.12) !important; }
+.hud-container .hud-mini-stats > button.hud-mini-card:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.hud-container .hud-mini-stats > button.hud-mini-card .hud-mini-sub { margin-top: 1px; color: var(--text-muted); font-family: var(--body-font); font-size: 0.7rem; font-weight: 700; line-height: 1.15; white-space: nowrap; }
+/* On the stacked (<=1100px) bar the small line sits beside the value instead of under it, so the sticky bar does not grow (768: +14px as a third line). */
+@media (max-width: 1100px) {
+  .hud-container .hud-mini-stats > button.hud-mini-card:has(.hud-mini-sub) { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: baseline; column-gap: 8px; }
+  .hud-container .hud-mini-stats > button.hud-mini-card:has(.hud-mini-sub) .hud-mini-label { grid-column: 1 / -1; }
+  .hud-container .hud-mini-stats > button.hud-mini-card .hud-mini-sub { margin-top: 0; }
+}
+
+/* r159 (rescore r153 rows 51, 70): the driver counted 「치료 가능」 (82 in 80px), 「추가 탐색 2/2」 (101 in 99) and the deadline chip as cut by 2px with an active ellipsis, but the text
+   fits: the two corner brackets of .tactical-frame sit 2px outside the chip box and widen its scroll width. On the bar's chips they sit on the box edge. */
+.hud-container .hud-actions > .status-chip.tactical-frame::before { left: 0; }
+.hud-container .hud-actions > .status-chip.tactical-frame::after { right: 0; }
+
+/* r161 (rescore r159 row 61): at 375 the HUD was 116px (two rows) in chapter 1 and 162px (three rows) from chapter 2 on: with noise, infection, stamina and the clock on screen the
+   four cards need 264px and the row beside the injury card has 263 (measured on the rescore saves), so the clock wrapped to its own row. A narrower injury card, tighter cards
+   and 「D2」 for 「Day 2」 on phones (the clock's aria-label keeps 「Day 2」) keep one row: measured at 360 / 375 / 414 with typical numbers (15px spare at 360), with three-digit noise
+   and 오염, and at 375 and 414 even with noise 200, infection 100 and 오염 100; only that dying state at 360 still wraps. Text sizes are unchanged. */
+.hud-container .hud-day-short { display: none; }
+@media (max-width: 420px) {
+  .hud-container .hud-stat-card { min-width: 82px !important; }
+  .hud-container .hud-mini-stats { gap: 3px !important; }
+  .hud-container .hud-mini-stats > * { min-width: 38px !important; padding-inline: 4px !important; }
+  .hud-container .hud-mini-stats > button.hud-mini-card:has(.hud-mini-sub) { column-gap: 5px; }
+  .hud-container .hud-day-long { display: none; }
+  .hud-container .hud-day-short { display: inline; }
+  /* 「부상 누적」 and its number sat edge to edge (86px card, no gap); 4px between them, paid for with 2px less bar padding on each side. */
+  .hud-container > .hud-status-group > .hud-stat-card > div:first-child { gap: 4px; }
+  .hud-container { padding-inline: 6px !important; }
+}
+
+/* r163 (rescore r159 rows 4 / 67): the 375 briefing was 1,547px (chapter 1) to 1,894px (chapters 2-4) against a 1,400px line. On phones the three facts (time, zones,
+   extra searches) sit in one row instead of three stacked tiles, the poster is a 21:9 strip instead of a 4:5 block, the title is a size smaller and the blocks are 6px closer.
+   Nothing is removed; the poster's chapter focus (object-position) still picks the part that shows. */
+@media (max-width: 560px) {
+  .briefing-screen .chapter-meta { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px; margin-top: 4px !important; }
+  .briefing-screen .chapter-meta div { padding: 8px 10px; }
+  .briefing-screen .chapter-poster { aspect-ratio: 21 / 9; max-width: none; }
+  .briefing-screen .briefing-copy { gap: 14px; }
+  .briefing-screen .briefing-copy h1 { font-size: 2.6rem !important; }
+  .briefing-screen .briefing-copy .primary-action { padding: 14px 32px !important; }
+  .briefing-screen .objective-panel { padding: 14px; gap: 8px; }
+  .briefing-screen .chapter-role { font-size: 1rem !important; margin-top: 8px !important; }
+  .briefing-screen .objective-list { font-size: 1rem !important; }
+  .briefing-screen .carry-over-panel .carry-over-row { gap: 4px; }
+  .briefing-screen .carry-over-panel .status-chip { padding: 3px 7px; font-size: 0.74rem; }
+}
+
+/* r190 (rescore r189 row 57): the 375px full-screen scan found 53 texts under 12px (10.24-11.84px). Floor of 12px for the small labels, chips and captions; nothing is removed.
+   `.part1-app` raises the specificity above the per-screen rules (some of them carry !important). */
+@media (max-width: 560px) {
+  .part1-app .eyebrow,
+  .part1-app .panel-label,
+  .part1-app .receipt-axis-summary,
+  .part1-app .battle-header .status-chip,
+  .part1-app [class*="carry-over-row"] .status-chip,
+  .part1-app .encounter-tags .status-chip,
+  .part1-app .encounter-slip-tag,
+  .part1-app .bp-settlement-caption,
+  .part1-app .encounter-settlement-skip,
+  .part1-app .result-stat-delta,
+  .part1-app .axis-shift-toast__note,
+  .part1-app [class*="prologue-sequence__tr"],
+  .part1-app .prologue-sequence__status,
+  .part1-app .route-summary-receipt__kicker,
+  .part1-app .route-summary-receipt__lock,
+  .part1-app .ending-coda-beat-mark,
+  .part1-app .map-node-research-preview,
+  .part1-app .map-locked-key-why,
+  .part1-app .choice-chip > em,
+  .part1-app .outcome-route-shift .eyebrow { font-size: 12px !important; }
+}
+
+/* r192 (rescore r191 row 57): the r190 scan did not open these. On phones the 설정 window labels, the 오디오 window (label, level, 끄기), the 보관함 tabs and item meta lines, the failure
+   readout's 「한계 100%」 and the map card's type pill (text drawn by ::before) were 10.24-11.84px; 12px now. Nothing is removed. */
+@media (max-width: 560px) {
+  .part1-app .audio-mixer-row > span,
+  .part1-app .audio-mixer-row > output,
+  .part1-app .audio-mixer-row > .audio-mixer-mute,
+  .part1-app .inventory-tabs .tab-btn,
+  .part1-app .item-meta span,
+  .part1-app .failure-readouts small,
+  .part1-app .map-canvas .map-node .map-node-icon { font-size: 12px !important; }
+}
+
+/* r193 (rescore r192 defect 4): the wide 「기한 의뢰」 button of the 1280 safehouse (「선착장의 거래」) scrolled 1,024px in a 1,010px box in 2 of 3 runs. `.primary-action:hover::before` (index.css) sends the box's top-left corner mark to left: 100%
+   in 0.5s; the mark is 12px wide, so it stood 12px past the right edge (cut by overflow: hidden, but counted in the scroll width: 1,010 + 12 + the 2px of the bottom-right mark). The corner marks of buttons now sit flush inside
+   the box and the hover slide ends in the top-right corner. Nothing is added or removed; the 2px of scroll width that every button's bottom-right mark added is gone too. */
+.primary-action.tactical-frame::before { left: 0; }
+.primary-action.tactical-frame::after { right: 0; }
+.primary-action.tactical-frame:hover::before,
+.choice-card.tactical-frame:hover::before,
+.battle-buttons button.tactical-frame:hover::before { left: calc(100% - 12px); }
+
+/* r195 (rescore r194, row 30): on phones 「탐색 N/M」 was in the DOM but not on screen. index.css (≤640px, G61) sets display:none on every HUD chip that
+   is not the deadline chip, so the chip was 0×0 on 34 of 34 map samples. The whole chip text (탐색 2/2 · 치료, 99px) cannot share the one
+   phone button row (deadline chip, 보관함, 내 정보, 설정·오디오) — the row is nowrap and the HUD stays under 120px (row 61) — so on phones only the
+   leading 「탐색 N/M」 (HUD.tsx .hud-action-lead, 57px) is drawn; 휴식·치료 (.hud-action-rest) stay in the tooltip / aria-label and in the map's own panels.
+   The row then gives 6px of padding back: gaps 6→4, 보관함·내 정보 min 48px wide, 설정·오디오 min 46px wide (44px high everywhere); text stays 12px.
+   Chips without a search budget (휴식·치료 only) keep the old phone behaviour (hidden). The row needs 363px, so below 375px (measured: the dock ran 6–9px off a 360px screen)
+   the chip stays hidden as before. */
+@media (min-width: 375px) and (max-width: 640px) {
+  .part1-app .hud-container .hud-actions > .status-chip[data-hud-field-actions] {
+    display: block;
+    flex: 0 0 auto;
+    width: max-content;
+    min-width: 0;
+    max-width: none;
+    padding: 4px 5px;
+    overflow: visible;
+    white-space: nowrap;
+    text-overflow: clip;
+    text-align: left;
+    line-height: 22px;
+  }
+  .part1-app .hud-container .hud-actions > .status-chip[data-hud-field-actions] .hud-action-rest { display: none; }
+  .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) { gap: 4px !important; }
+  .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) > .hud-btn { padding-inline: 6px !important; min-width: 48px; }
+  .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) .hud-dock-slot .audio-mixer-toggle { padding: 0 6px; min-width: 46px; }
+  .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) .hud-dock-slot .audio-mixer-toggles { gap: 4px; }
+}
+
+/* r198 (rescore r197 row 59): the three rules r196 added to the 내 정보 rule block made it 249px and the window 851px inside a 763px frame (88px of scroll at 375x812; r194 had none).
+   The rule text is unchanged. The two rule blocks use a 12px floor size, a 1.3 line height and 6px/10px padding, and the gaps between blocks shrink, so the window needs no scroll. */
+@media (max-width: 560px) {
+  .modal-content[aria-labelledby="stats-title"] .modal-header { margin-bottom: 8px; }
+  .modal-content[aria-labelledby="stats-title"] > div[style*="dashed"] { padding: 6px 10px !important; line-height: 1.3 !important; font-size: 0.75rem !important; margin-top: 6px !important; }
+  .modal-content[aria-labelledby="stats-title"] > div[data-stat-rules] { margin-top: 2px !important; }
+  .modal-content[aria-labelledby="stats-title"] > .stats-core-grid { margin-top: 8px !important; }
+  .modal-content[aria-labelledby="stats-title"] .stats-fold { margin-top: 4px; }
+  .modal-content[aria-labelledby="stats-title"] { max-height: 96dvh !important; padding: 14px 16px; }
+  .modal-content[aria-labelledby="stats-title"] .stats-core-grid { gap: 6px !important; }
+  .modal-content[aria-labelledby="stats-title"] .stats-core-grid .stat-detail-item { padding: 6px 12px !important; }
+}
+
+/* r198 (rescore r197 row 30): r195 drew the 「탐색 N/M」 chip from 375px up only; at 360px it was still display:none (0x0). The row needs 363px at 375, so 360 gets the same chip with 3px more air taken out:
+   chip padding 5->3px, row gap 4->3px, 보관함·내 정보 min width 48->44px (the 44px touch target is unchanged), 설정·오디오 padding 6->4px. Below 360px the chip stays hidden as in r195. */
+@media (min-width: 360px) and (max-width: 374px) {
+  .part1-app .hud-container .hud-actions > .status-chip[data-hud-field-actions] {
+    display: block;
+    flex: 0 0 auto;
+    width: max-content;
+    min-width: 0;
+    max-width: none;
+    padding: 4px 3px;
+    overflow: visible;
+    white-space: nowrap;
+    text-overflow: clip;
+    text-align: left;
+    line-height: 22px;
+  }
+  .part1-app .hud-container .hud-actions > .status-chip[data-hud-field-actions] .hud-action-rest { display: none; }
+  .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) { gap: 3px !important; }
+  .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) > .hud-btn { padding-inline: 5px !important; min-width: 44px; }
+  .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) .hud-dock-slot .audio-mixer-toggle { padding: 0 4px; min-width: 44px; }
+  .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) .hud-dock-slot .audio-mixer-toggles { gap: 3px; }
+}
+
+/* r205 (rescore r204): the 설정 selects (글자 속도·글자 크기) were 26px and the 오디오 window's 끄기 buttons 32px. Both are 44px touch targets now; the text size is unchanged. */
+.part1-app .player-settings-panel .audio-mixer-row select,
+.part1-app .audio-mixer-row .audio-mixer-mute { min-height: 44px; }
+
+/* r205 (rescore r204): the r198 give-back (above, 560px and down) is enough at 375x812 but the 360x740 phone still scrolled the 내 정보 window (84px in a fresh first-event state: 794px of content in a 710px frame).
+   Under 375px the window may use the whole height, and its padding, the two rule blocks and the six stat tiles give back a few more px. Text, its 12px floor and the 44px rows of the folds below stay. */
+@media (max-width: 374px) {
+  .modal-content[aria-labelledby="stats-title"] { max-height: 100dvh !important; padding: 8px 12px !important; }
+  .modal-content[aria-labelledby="stats-title"] .modal-header { margin-bottom: 2px; }
+  .modal-content[aria-labelledby="stats-title"] > div[style*="dashed"] { padding: 3px 8px !important; margin-top: 3px !important; line-height: 1.25 !important; }
+  .modal-content[aria-labelledby="stats-title"] .stats-core-grid { gap: 4px !important; margin-top: 4px !important; }
+  .modal-content[aria-labelledby="stats-title"] .stats-core-grid .stat-detail-item { padding: 2px 10px !important; line-height: 1.25 !important; }
+  .modal-content[aria-labelledby="stats-title"] .stats-fold { margin-top: 2px; }
+}
+
+/* r207 (closeout A3): with 글자 크기 「크게」 (root 18px) the phone map HUD's second row (deadline chip, 「탐색 N/M」, 보관함, 내 정보, 설정, 오디오) needed 380px in a 363px row at 375 and 366px in 348px at 360,
+   so the map scrolled sideways 12-13px and 「오디오」 ran off the right edge. In that setting only, the row gives back padding and gaps. Every button stays 44px or wider and the text keeps the large size. */
+@media (max-width: 400px) {
+  :root[data-font-scale="large"] .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) { gap: 3px !important; }
+  :root[data-font-scale="large"] .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) > .status-chip { padding-inline: 3px; }
+  :root[data-font-scale="large"] .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) > .hud-btn { padding-inline: 2px !important; min-width: 44px; }
+  :root[data-font-scale="large"] .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) .hud-dock-slot .audio-mixer-toggle { padding: 0 2px; min-width: 44px; }
+  :root[data-font-scale="large"] .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) .hud-dock-slot .audio-mixer-toggles { gap: 3px !important; }
+}
+/* r207 (A3, measured at 360x740): the rule above left 4.8px to the right edge; two more px off the chip padding and one off each gap leave about 14px for a wider deadline number. */
+@media (max-width: 374px) {
+  :root[data-font-scale="large"] .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) { gap: 2px !important; }
+  :root[data-font-scale="large"] .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) > .status-chip { padding-inline: 2px; }
+  :root[data-font-scale="large"] .part1-app .hud-container .hud-actions:has(> .status-chip[data-hud-field-actions]) .hud-dock-slot .audio-mixer-toggles { gap: 2px !important; }
+}
+
+/* r216 (gap #15·#16·#25): 용어 풀이 in 내 정보, 「처음 안내 다시 보기」 and 「만든 것 · 버전」 in 설정. */
+.stats-terms { margin: 0; display: grid; gap: 0; }
+.stats-terms > div { padding: 10px 0; border-top: 1px solid var(--line-soft); }
+.stats-terms > div:first-child { border-top: 0; padding-top: 2px; }
+.stats-terms dt { color: var(--text-main); font-weight: 800; font-size: 0.86rem; }
+.stats-terms dd { margin: 4px 0 0; color: var(--text-muted); font-size: 0.8rem; line-height: 1.6; }
+.player-settings-panel .settings-reopen-guide { width: 100%; min-height: 44px; margin-top: 8px; }
+/* r219 (rubric 27): large text — a three-digit noise value plus 「−16%p」 pushed the four cards onto a third row at 375 (HUD 123 -> 179px). The line gives way here too; 「·최대」 in the label and the tooltip remain. */
+:root[data-font-scale="large"] .hud-container .hud-mini-stats > button.hud-mini-card[data-hud-explain="noise"] .hud-mini-sub { display: none; }
+/* r219 (rubric 1/24): label, then 「앞으로」, then the primary button — the DOM has the primary button before 「앞으로」. */
+.onboarding-actions .primary-action { order: 3; }
+.onboarding-actions .onboarding-back { order: 2; min-height: 44px; }
+/* r219 (rubric 27): the noise chip's 「−N%p」 line (what the noise costs a fight now) gives way on the narrowest phones, where the four cards only just fit one row; the label still says 「·최대」 at the limit and the tooltip / aria-label carry the number. */
+/* r222 (rubric 27): the infection chip no longer carries a second number (the 오염 value is the gauge), so the four cards fit one row at 360 with 「−N%p」 shown: the rule that hid it is removed; 「·최대」 stays hidden only at 320. */
+/* r223 (rubric 27): one rule at every phone width: a chip is its name, its number and, for noise, what it costs a fight now (「−16%p」). At 320 the cost line sits under the number (beside it the chip made the bar wrap, 119 -> 172px) and only the 「·최대」 suffix is dropped (「−16%p」 already is the limit). */
+@media (max-width: 330px) {
+  .hud-container .hud-mini-stats > button.hud-mini-card[data-hud-explain="noise"] .hud-mini-limit { display: none; }
+  .hud-container .hud-mini-stats > button.hud-mini-card[data-hud-explain="noise"]:has(.hud-mini-sub) { grid-template-columns: auto; row-gap: 0; }
+}
+/* r219 (rubric 40): 저장 내보내기 / 가져오기 — two 44px buttons side by side, the note and the confirm row under them. */
+.settings-save-transfer { margin-top: 8px; display: grid; gap: 6px; }
+.settings-save-transfer__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.settings-save-transfer__row > button { flex: 1 1 120px; min-height: 44px; }
+.settings-save-transfer__note { margin: 0; color: var(--text-muted); font-size: max(0.8rem, 12.5px); line-height: 1.5; overflow-wrap: anywhere; }
+.settings-credits { margin-top: 8px; border: 1px solid var(--line-soft); }
+.settings-credits > summary { display: flex; align-items: center; min-height: 44px; padding: 0 10px; cursor: pointer; color: var(--text-main); font-weight: 700; font-size: 0.82rem; }
+.settings-credits__body { display: grid; gap: 6px; padding: 4px 10px 10px; color: var(--text-muted); font-size: 0.78rem; line-height: 1.6; }
+.settings-credits__body p { margin: 0; overflow-wrap: anywhere; }
+.settings-credits__body a { display: inline-block; min-height: 24px; color: var(--accent-color); }
+.stats-fold .stats-terms { padding: 0; }
+
+/* r216 (gap #19): a 1280px desktop at 200% zoom is a 640px page, where the chips plus buttons of the CH03/CH05 map HUD ran 21px past the right edge. Between 481 and 719px the row may wrap when it does not fit (when it fits nothing changes; phones up to 480px keep their rows). */
+@media (min-width: 481px) and (max-width: 719px) {
+  .part1-app .hud-container .hud-actions,
+  .part1-app .hud-container .hud-actions:has(.hud-dock-slot .audio-mixer-toggle) { flex-wrap: wrap !important; justify-content: flex-end; }
+}
+/* r216 (gap #19): at 200% browser zoom a 375px phone is a 188px page and a 640px-wide desktop window is a 640px page. Below 320px the top button row wraps instead of running off the right edge
+   (360 and 375 keep their rows exactly as before; this only applies to pages narrower than 320px). */
+@media (max-width: 319px) {
+  .part1-app .hud-container .hud-actions,
+  .part1-app .hud-container .hud-actions:has(.hud-dock-slot .audio-mixer-toggle) { flex-wrap: wrap !important; justify-content: flex-end; }
+  .part1-app .hud-container .hud-actions .hud-dock-slot { flex: 0 1 auto; min-width: 0; }
+  .part1-app .hud-container .hud-actions .audio-mixer-toggles { flex-wrap: wrap; }
+  /* the 「현장 감각」 band kept its one-line nowrap text and widened the whole page to 247px */
+  .part1-atmosphere-readout { grid-template-columns: minmax(0, 1fr) !important; }
+  .part1-atmosphere-readout, .part1-atmosphere-readout * { min-width: 0; white-space: normal !important; overflow-wrap: anywhere; }
+}
+
+/* r230 (rubric 26): below 400px the event screen's top bar is one line of numbers (부상 · 감염 위험 · 소음 · 기력 / 시계 · 기한) that opens the full bar with one tap.
+   The bar was 116px of a 640px window (320 phone) before any text; the first choice card reached the first window in 17% of CH03 events. The settings and audio buttons stay beside the line.
+   Numbers above their danger line (data-hud-fold-danger) keep the red of the full bar. Other screens (map, safehouse) keep the full bar: their action chips are what the screen is for. */
+.hud-container .hud-fold-summary { display: none; }
+@media (max-width: 399px) {
+  .part1-app .hud-container[data-hud-fold] > .hud-fold-summary {
+    display: flex; align-items: center; gap: 6px; min-height: 44px; min-width: 0; padding: 3px 6px; margin: 0;
+    border: none; background: rgba(255, 255, 255, 0.04); color: inherit; font: inherit; text-align: left; cursor: pointer;
+  }
+  .part1-app .hud-container[data-hud-fold="folded"] { flex-wrap: nowrap; min-height: 0; height: auto; padding: 4px 8px; gap: 6px; align-items: center; }
+  .part1-app .hud-container[data-hud-fold="folded"] > .hud-status-group,
+  .part1-app .hud-container[data-hud-fold="folded"] > .hud-chapter { display: none !important; }
+  .part1-app .hud-container[data-hud-fold="folded"] > .hud-fold-summary { flex: 1 1 0; }
+  .part1-app .hud-container[data-hud-fold="folded"] > .hud-actions { flex: 0 0 auto; width: auto; min-width: 0; margin: 0 !important; flex-wrap: nowrap !important; }
+  .part1-app .hud-container[data-hud-fold="folded"] > .hud-actions > :not(.hud-dock-slot) { display: none !important; }
+  .part1-app .hud-container[data-hud-fold="open"] > .hud-fold-summary { flex: 1 0 100%; justify-content: center; min-height: 44px; }
+  .part1-app .hud-container .hud-fold-summary .hud-fold-vitals,
+  .part1-app .hud-container .hud-fold-summary .hud-fold-clock { display: flex; flex-wrap: wrap; column-gap: 6px; row-gap: 0; }
+  .part1-app .hud-container .hud-fold-summary > .hud-fold-lines { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+  .part1-app .hud-container .hud-fold-summary .hud-fold-token { font-family: var(--body-font); font-size: 0.75rem; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+  .part1-app .hud-container .hud-fold-summary .hud-fold-clock .hud-fold-token { font-weight: 600; color: var(--text-muted); }
+  .part1-app .hud-container .hud-fold-summary .hud-fold-token[data-hud-fold-danger="true"] { color: var(--primary-color); }
+  .part1-app .hud-container .hud-fold-summary .hud-fold-caret { color: var(--text-muted); font-size: 0.75rem; line-height: 1.3; }
+  .part1-app .hud-container .hud-fold-summary .hud-fold-close { font-family: var(--body-font); font-size: 0.75rem; font-weight: 700; color: var(--accent-color); }
+}
+
+/* r230 (rubric 48): 200% zoom of a 375px phone is a 188px page. Measured there: the briefing's audio toggle ended 24px past the right edge (the dock row is a nowrap flex row) and the 「되돌릴 수 없음」 tag of the carry-over box
+   was cut by the box's overflow. Below 320px the dock row and the box header wrap; the 320 and wider layouts are unchanged. */
+@media (max-width: 319px) {
+  .part1-app .screen-dock-row:has(> .screen-dock-slot:not(:empty)) { flex-wrap: wrap; }
+  .part1-app .screen-dock-row > .screen-dock-slot:not(:empty) { flex: 0 1 auto; min-width: 0; flex-wrap: wrap; }
+  .part1-app .screen-dock-slot .audio-mixer-toggles { flex-wrap: wrap; }
+  .part1-app .route-summary-receipt__header { flex-wrap: wrap; }
+  .part1-app .route-summary-receipt__lock { white-space: normal; flex: 0 1 auto; min-width: 0; max-width: 100%; }
+}
+
+/* r234 (rubric 10/27): the note under the opened phone HUD that tells the route axes (read by the ending) from the survival numbers; long the first time, short after. In the page only while the fold is open. */
+/* r246 (USER-20261206-P1-R246-FOLD-LINES, r245 report ⑥-5): from the third opening on, the examples of that note are behind 「예 보기 ▾」, a 44px button (r246: it shared the top row with 「상태 접기 ▴」, 320 opened HUD 260 -> 208px; r249 moved it into the note's row, see the r249 block below).
+   Pressed, the examples are drawn in the note as before and the button says 「예 접기 ▴」. HUD.tsx renders it only in the opened phone HUD. */
+.hud-container .hud-examples-more { display: none; }
+@media (max-width: 399px) {
+  .part1-app .hud-container[data-hud-fold="open"] .hud-axis-row > .hud-examples-more { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; min-width: 78px; min-height: 44px; margin: 0; padding: 3px 10px; border: none; background: rgba(255, 255, 255, 0.04); color: var(--accent-color); font-family: var(--body-font); font-size: 0.75rem; font-weight: 700; line-height: 1.3; white-space: nowrap; cursor: pointer; }
+}
+.part1-app .hud-container .hud-axis-note { flex: 1 0 100%; margin: 0; padding: 2px 6px 0; color: var(--text-muted); font-family: var(--body-font, inherit); font-size: max(0.75rem, 12px); font-weight: 500; letter-spacing: 0; line-height: 1.4; text-transform: none; word-break: keep-all; overflow-wrap: anywhere; }
+/* r249 (USER-20261206-P1-R249-SMALL-APP, r248 grading row 27): the 「예 보기 ▾」 button stands in the note's own row (HUD.tsx .hud-axis-row), at the sentence's right edge and at the top of the row (it stays where it is pressed when the examples open under it; it is
+   beside the sentence's first lines). The row is the full width the note was; the note takes the width the button leaves. */
+.part1-app .hud-container .hud-axis-row { flex: 1 0 100%; display: flex; align-items: flex-start; gap: 6px; min-width: 0; }
+.part1-app .hud-container .hud-axis-row > .hud-axis-note { flex: 1 1 0; min-width: 0; }
+/* r249 follow-up (large text, 320px, opened phone HUD): the button row of an event/battle HUD (deadline chip, 보관함, 내 정보, 설정, 오디오) needs 325px of the 308px the row has, so 「오디오」 ran 11px past the page's right edge and the page scrolled sideways (r207 gave
+   the map's field-actions row the same trim; this row has no field-actions chip and kept the 6px gaps and 10px padding). Only here: gaps 6 -> 3px, 보관함/내 정보 padding 10 -> 6px and 설정/오디오 padding 8 -> 6px; every button stays 44px or wider and the text keeps the large size. */
+@media (max-width: 330px) {
+  :root[data-font-scale="large"] .part1-app .hud-container[data-hud-fold="open"] .hud-actions:has(.hud-dock-slot .audio-mixer-toggle) { gap: 3px !important; }
+  :root[data-font-scale="large"] .part1-app .hud-container[data-hud-fold="open"] .hud-actions:has(.hud-dock-slot .audio-mixer-toggle) > .hud-btn { padding-inline: 6px !important; min-width: 44px; }
+  :root[data-font-scale="large"] .part1-app .hud-container[data-hud-fold="open"] .hud-actions .hud-dock-slot .audio-mixer-toggle { padding: 0 6px; min-width: 44px; }
+  :root[data-font-scale="large"] .part1-app .hud-container[data-hud-fold="open"] .hud-actions .hud-dock-slot .audio-mixer-toggles { gap: 3px !important; }
+}
+/* r249 audio follow-up: the open 설정/오디오 panel drops under the HUD's real bottom edge (HUD.tsx publishes --hud-live-height), not under the fixed --hud-height (116px on a phone), which the opened phone HUD (210-365px)
+   stood over, taking every click on the 끄기 buttons. max() keeps the old place whenever the HUD is not taller than that (folded HUD, tablets, desktop), and the panel scrolls inside the room that is left. */
+.part1-app .audio-mixer-shell[data-docked="hud"] { top: calc(max(var(--hud-height, 116px), var(--hud-live-height, 0px)) + 6px); }
+.part1-app .audio-mixer-shell[data-docked="hud"] .audio-mixer-panel { max-height: max(140px, calc(100dvh - max(var(--hud-height, 116px), var(--hud-live-height, 0px)) - 20px)); }
+/* r249 finish (USER-20261208-P1-R249-FINISH): on the phone map the shell was in the page's flow (index.css P1_MAP_MOBILE_AUDIO_FLOW_V1, written when the shell carried the two buttons), so a panel opened with the map scrolled down
+   was drawn at the top of the page, above the window (large text 320x568, page at 300px: 0px of the 오디오 panel and 76px of the 설정 panel in the window) while its button, in the sticky HUD, said it was open. With the buttons docked in
+   the HUD the shell holds the panel alone (display: none without one), so on the map it is fixed under the HUD's real bottom edge like on every other screen (top and max-height: the two rules above). Not in a short landscape window,
+   where the map's HUD is not sticky and the in-flow panel under it is right. */
+@media (max-width: 640px) and (orientation: portrait), (max-width: 640px) and (min-height: 601px) {
+  .part1-app[data-screen-id="CHAPTER_MAP"] .audio-mixer-shell[data-docked="hud"] { position: fixed; width: min(292px, calc(100vw - 24px)); margin: 0; }
+}

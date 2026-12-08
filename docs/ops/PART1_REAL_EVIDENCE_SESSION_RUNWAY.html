@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Part 1 Real Evidence Session Runway</title>
+  <style>
+    :root { color-scheme: dark; --bg: #101214; --panel: #181c20; --text: #f4f7f8; --muted: #aeb8bd; --line: #2d3439; --accent: #7cc7a8; --warn: #e2b35b; --lock: #9aa5aa; }
+    body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: var(--text); }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    h1 { font-size: 28px; margin: 0 0 16px; }
+    h2 { font-size: 18px; margin: 28px 0 10px; }
+    .summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .metric { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+    .metric span { display: block; color: var(--muted); font-size: 12px; }
+    .metric strong { display: block; margin-top: 6px; font-size: 20px; }
+    table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); }
+    th, td { border-bottom: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; font-size: 14px; }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+    code { color: var(--accent); white-space: normal; word-break: break-word; }
+    a { color: var(--accent); }
+    .state { display: inline-block; padding: 3px 7px; border-radius: 999px; font-size: 12px; border: 1px solid var(--line); }
+    .unlocked { color: var(--accent); }
+    .locked { color: var(--lock); }
+    .waiting { color: var(--warn); }
+    ul { color: var(--muted); }
+    @media (max-width: 760px) {
+      main { padding: 14px; }
+      .summary { grid-template-columns: 1fr 1fr; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Part 1 Real Evidence Session Runway</h1>
+  <section class="summary">
+    <div class="metric"><span>Release evidence</span><strong>787/1000</strong></div>
+    <div class="metric"><span>Tracking score</span><strong>954/1000</strong></div>
+    <div class="metric"><span>Floor-proven</span><strong>16/20</strong></div>
+    <div class="metric"><span>Current action</span><strong>create_bgm_context_export</strong></div>
+  </section>
+  <h2>Export Watch</h2>
+  <table>
+    <thead><tr><th>Lane</th><th>Export</th><th>Repo</th><th>Downloads</th></tr></thead>
+    <tbody><tr>
+  <td>bgm</td>
+  <td>PART1_BGM_CHRONO_LISTENING_EXPORT.json</td>
+  <td>no</td>
+  <td>no</td>
+</tr>
+<tr>
+  <td>tts</td>
+  <td>PART1_TTS_20LINE_COMPARISON_EXPORT.json</td>
+  <td>no</td>
+  <td>no</td>
+</tr>
+<tr>
+  <td>mobile</td>
+  <td>PART1_MOBILE_TOSS_CAPTURE_EXPORT.json</td>
+  <td>no</td>
+  <td>no</td>
+</tr>
+<tr>
+  <td>manualFilled</td>
+  <td>PART1_MANUAL_EVIDENCE_FILLED.json</td>
+  <td>no</td>
+  <td>no</td>
+</tr></tbody>
+  </table>
+  <h2>Runway</h2>
+  <table>
+    <thead><tr><th>#</th><th>Lane</th><th>State</th><th>Operator Action</th><th>Command</th><th>Open</th></tr></thead>
+    <tbody><tr>
+  <td>1</td>
+  <td><strong>BGM chronological context export</strong><br><span>BGM_CONTEXT</span></td>
+  <td><span class="state unlocked">unlocked</span></td>
+  <td>Open the BGM operator packet, listen through all 8 BGM rows, complete guarded fields, and download the BGM context export.</td>
+  <td><code>npm run ops:part1:bgm-evidence-closeout -- --confirm-real-listening</code></td>
+  <td><a href="file:///G:/Donggri_DevDrive/repos/DonggrolGameBook/docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET.html">open</a></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><strong>TTS 20-line human listening export</strong><br><span>TTS_HUMAN_LISTENING</span></td>
+  <td><span class="state locked">locked</span></td>
+  <td>Listen to all 20 locked TTS lines, require average 90+, critical defects 0, and owner decisions.</td>
+  <td><code>npm run ops:part1:tts-evidence-closeout -- --confirm-real-listening</code></td>
+  <td><a href="file:///G:/Donggri_DevDrive/repos/DonggrolGameBook/docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.html">open</a></td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><strong>Physical Mobile/Toss capture export</strong><br><span>MOBILE_TOSS_PHYSICAL</span></td>
+  <td><span class="state locked">locked</span></td>
+  <td>Run a real 360-430px phone or Toss-like WebView session with audio unlock, scroll, back, challenge, and asset hash proof.</td>
+  <td><code>npm run ops:part1:mobile-toss-evidence-closeout -- --confirm-real-capture</code></td>
+  <td><a href="file:///G:/Donggri_DevDrive/repos/DonggrolGameBook/docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.html">open</a></td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><strong>Filled manual evidence import</strong><br><span>MANUAL_FILLED_EVIDENCE</span></td>
+  <td><span class="state locked">locked</span></td>
+  <td>Import the filled manual evidence only after BGM, TTS, and Mobile/Toss exports validate.</td>
+  <td><code>npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json</code></td>
+  <td><a href="file:///G:/Donggri_DevDrive/repos/DonggrolGameBook/docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.html">open</a></td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><strong>Post-manual review and final proof</strong><br><span>POST_MANUAL_FINAL_PROOF</span></td>
+  <td><span class="state locked">locked</span></td>
+  <td>Run post-manual review, scorecard, final evidence closure, completion path, release manifest, and release freshness after real manual evidence passes.</td>
+  <td><code>npm run ops:part1:post-manual-gemini-review -- --execute &amp;&amp; npm run qa:part1:post-manual-98 -- --require-ready &amp;&amp; npm run qa:part1:950-scorecard &amp;&amp; npm run qa:part1:final-evidence-closure &amp;&amp; npm run qa:part1:completion-path</code></td>
+  <td><a href="file:///G:/Donggri_DevDrive/repos/DonggrolGameBook/docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.md">open</a></td>
+</tr></tbody>
+  </table>
+  <h2>Hard Stops</h2>
+  <ul><li>Do not create or edit operator exports without real operator action.</li><li>Do not unlock TTS until BGM closeout validates a real BGM export.</li><li>Do not unlock Mobile/Toss until TTS closeout validates real human listening evidence.</li><li>Do not import filled evidence until BGM, TTS, and Mobile/Toss exports validate.</li><li>Do not claim Public GO, app GO, release GO, or goal completion from conservative_total.</li></ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,78 @@
+{
+  "schema": "donggrol.part1.director_council_review.v1",
+  "generated_at": "2026-05-29T07:55:00Z",
+  "scope": "DonggrolGameBook Part 1 CH01-CH05",
+  "mode": "read_only_20_year_game_director_persona_review",
+  "historical_status": "historical_pre_polish_reference",
+  "superseded_by_current_authority": [
+    "docs/ops/PART1_DIRECTOR_98_POST_POLISH_STATUS.json",
+    "docs/ops/PART1_GEMINI_DIRECTOR_EVIDENCE_AUDIT.json",
+    "docs/ops/PART1_GEMINI_USAGE_EVIDENCE_AUDIT.json",
+    "docs/ops/PART1_EVALUATION_CURRENTNESS_AUDIT.json"
+  ],
+  "historical_note_ko": "이 파일은 2026-05-29 초기 20년차 감독단 평가를 보존하는 역사적 참고 자료다. 현재 98+ 내부 판정은 superseded_by_current_authority 산출물을 기준으로 본다.",
+  "council_average": 92.8,
+  "combined_decision": "conditional_no_go",
+  "product_quality_reading": "story_system_content_public_test_prep_ready",
+  "release_decision_reading": "manual_tts_mobile_audio_release_candidate_evidence_required",
+  "directors": [
+    {
+      "lens": "executive_game_director",
+      "score": 94,
+      "verdict": "Fun and structure are real, but first-10-minute text fatigue plus missing real-device proof block GO.",
+      "go_decision": "conditional_no_go"
+    },
+    {
+      "lens": "narrative_director",
+      "score": 95,
+      "verdict": "Korean urban survival arc is memorable; CH01 preview repetition prevents 98+ perceived story quality.",
+      "go_decision": "story_does_not_block_go"
+    },
+    {
+      "lens": "systems_gameplay_director",
+      "score": 96,
+      "verdict": "Extraction/survival/loot/risk loop is strong; same-next feel and loot variability remain polish points.",
+      "go_decision": "conditional_no_go"
+    },
+    {
+      "lens": "ux_mobile_director",
+      "score": 88,
+      "verdict": "Operating UX is prepared, but actual 390px mobile/audio unlock evidence is missing.",
+      "go_decision": "no_go"
+    },
+    {
+      "lens": "release_qa_director",
+      "score": 91,
+      "verdict": "Automatic gates are closed, but Public GO evidence and release-candidate fixation are not complete.",
+      "go_decision": "conditional_no_go"
+    }
+  ],
+  "p1_blockers": [
+    "Manual TTS 20-line human listening is not scored.",
+    "Actual mobile 390px first-three-minute play is not recorded.",
+    "Mobile audio unlock evidence is not recorded.",
+    "Release candidate is not fixed as a clean decision bundle because the repo remains very dirty."
+  ],
+  "p2_polish_risks": [
+    "CH01 first-session preview repetition makes the opening feel more like a variable sheet than a lived scene.",
+    "Some same-next routes still converge before the player feels a different consequence.",
+    "Boss aftermath/carry lines repeat a similar emotional shape across chapters.",
+    "Locked route requirements work technically but could teach the player more clearly in Korean."
+  ],
+  "p3_polish_risks": [
+    "Loot outcomes could use a small amount of variability to improve replay value.",
+    "CH05 ending axes would feel more earned with earlier hints for truth, compassion, and control."
+  ],
+  "priority_order": [
+    "Complete manual TTS listening, regeneration/waiver decision, real mobile 390px first-three-minute play, and audio unlock proof.",
+    "Polish CH01 first 10 minutes: diversify 30-50 preview lines while preserving action, reward, cost, risk, and route IDs.",
+    "Split or add short consequence beats for 10-15 same-next convergence points, especially CH02 and CH05.",
+    "Give each boss aftermath one chapter-specific consequence line.",
+    "Expose locked route requirements in Korean.",
+    "Fix the release-candidate bundle in handoff once manual gates pass."
+  ],
+  "artifacts": {
+    "markdown": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_COUNCIL_REVIEW.md",
+    "json": "docs/ops/PART1_20YEAR_GAME_DIRECTOR_COUNCIL_REVIEW.json"
+  }
+}

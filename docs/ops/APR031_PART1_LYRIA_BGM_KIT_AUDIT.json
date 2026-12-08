@@ -1,0 +1,713 @@
+{
+  "schema": "donggrol.apr031.part1_lyria_bgm_kit_audit.v1",
+  "generated_at": "2026-08-08T02:01:46.715Z",
+  "pass": true,
+  "manifest": "Music Making/P1/manifest.json",
+  "checks_passed": 140,
+  "checks_total": 140,
+  "generated_candidates": 0,
+  "human_accepted_slots": 0,
+  "release_go_allowed": false,
+  "checks": [
+    {
+      "id": "schema-valid",
+      "pass": true,
+      "detail": "draft-2020-12 schema accepted"
+    },
+    {
+      "id": "source-fingerprint-fixed",
+      "pass": true,
+      "detail": "13810d39aa5e2a0eff2e99b64d0bd179a69edbbe0eacdb6225458779e72bb5e7"
+    },
+    {
+      "id": "provider-fixed",
+      "pass": true,
+      "detail": "{\"supervisor\":\"Antigravity CLI\",\"supervisor_model\":\"gemini-3.1-pro-high\",\"generation_surface\":\"Gemini app Lyria\",\"displayed_model_required\":true,\"api_fallback_allowed\":false,\"alternate_provider_allowed\":false}"
+    },
+    {
+      "id": "provider-fallback-disabled",
+      "pass": true,
+      "detail": "{\"supervisor\":\"Antigravity CLI\",\"supervisor_model\":\"gemini-3.1-pro-high\",\"generation_surface\":\"Gemini app Lyria\",\"displayed_model_required\":true,\"api_fallback_allowed\":false,\"alternate_provider_allowed\":false}"
+    },
+    {
+      "id": "storage-roots-fixed",
+      "pass": true,
+      "detail": "{\"raw_root\":\"E:\\\\DonggriPlatform_Asset\\\\generated-audio\\\\DonggrolGameBook\\\\p1-lyria3pro-202608\",\"staging_root\":\"F:\\\\DonggriPlatform_Asset\\\\staging\\\\DonggrolGameBook\\\\13810d39aa5e2a0eff2e99b64d0bd179a69edbbe0eacdb6225458779e72bb5e7\\\\p1-audio\",\"selected_repo_root\":\"public/generated/audio/bgm/P1/lyria3pro-202608\",\"baseline_overwrite_allowed\":false}"
+    },
+    {
+      "id": "baseline-overwrite-disabled",
+      "pass": true,
+      "detail": "false"
+    },
+    {
+      "id": "p2-p4-contract-current",
+      "pass": true,
+      "detail": "22e430c416d2940ac548d29183b71364a4c234b62c121839ca484fe87c4d1efa == 22e430c416d2940ac548d29183b71364a4c234b62c121839ca484fe87c4d1efa"
+    },
+    {
+      "id": "eight-ordered-unique-slots",
+      "pass": true,
+      "detail": "1:bgm01,2:bgm02,3:bgm03,4:bgm04,5:bgm05,6:bgm06,7:bgm07,8:bgm08"
+    },
+    {
+      "id": "bgm01-baseline-boundary",
+      "pass": true,
+      "detail": "public/generated/audio/bgm/P1/system/P1_BGM_01_BENEATH_THE_CONCRETE.mp3"
+    },
+    {
+      "id": "bgm01-baseline-current",
+      "pass": true,
+      "detail": "2148326/afd77a463ea7adc28b2c80a34ff8d8efc761db4333751c929f5345fdae7dfeab"
+    },
+    {
+      "id": "bgm01-baseline-immutable",
+      "pass": true,
+      "detail": "{\"file\":\"public/generated/audio/bgm/P1/system/P1_BGM_01_BENEATH_THE_CONCRETE.mp3\",\"bytes\":2148326,\"sha256\":\"afd77a463ea7adc28b2c80a34ff8d8efc761db4333751c929f5345fdae7dfeab\",\"technical_status\":\"failed\",\"rights_review_status\":\"pending\",\"immutable\":true}"
+    },
+    {
+      "id": "bgm01-ab-pair",
+      "pass": true,
+      "detail": "A,B"
+    },
+    {
+      "id": "bgm01-A-prompt-hash",
+      "pass": true,
+      "detail": "651a937f6d1fa19f0c0de90f00f150121ea3d8f252cfed9f67d263a1278b7a75 == 651a937f6d1fa19f0c0de90f00f150121ea3d8f252cfed9f67d263a1278b7a75"
+    },
+    {
+      "id": "bgm01-A-exact-filename",
+      "pass": true,
+      "detail": "P1_BGM_01_BENEATH_THE_CONCRETE__LYRIA3PRO_A_V01.mp3 == P1_BGM_01_BENEATH_THE_CONCRETE__LYRIA3PRO_A_V01.mp3"
+    },
+    {
+      "id": "bgm01-A-raw-path",
+      "pass": true,
+      "detail": "bgm01/A/P1_BGM_01_BENEATH_THE_CONCRETE__LYRIA3PRO_A_V01.mp3 == bgm01/A/P1_BGM_01_BENEATH_THE_CONCRETE__LYRIA3PRO_A_V01.mp3"
+    },
+    {
+      "id": "bgm01-A-prompt-contract",
+      "pass": true,
+      "detail": "instrumental/no-vocal/format/motif/loop clauses"
+    },
+    {
+      "id": "bgm01-A-pending-consistency",
+      "pass": true,
+      "detail": "{\"provenance\":{\"displayed_model\":null,\"generated_at\":null,\"operator_session_id\":null,\"source_url\":null,\"download_receipt_sha256\":null,\"screenshot_sha256\":null,\"rights_basis_url\":null,\"rights_review_status\":\"pending\"},\"synthid_observed\":null,\"technical\":{\"status\":\"pending\",\"structural_status\":\"pending\",\"acoustic_status\":\"pending\",\"source_file\":null,\"bytes\":null,\"sha256\":null,\"duration_seconds\":null,\"sample_rate_hz\":null,\"channels\":null,\"average_bitrate_kbps\":null,\"integrated_lufs\":null,\"peak_dbfs\":null,\"maximum_silence_seconds\":null},\"human_review\":{\"full_length_listened\":false,\"loop_three_cycle_pass\":false,\"scene_fit_pass\":false,\"tts_masking_pass\":false,\"reviewer_id\":null,\"reviewed_at\":null}}"
+    },
+    {
+      "id": "bgm01-B-prompt-hash",
+      "pass": true,
+      "detail": "e991dd9b2d78396596a492750bffc8597ebc6b21afac003bf1b9174feed4cb95 == e991dd9b2d78396596a492750bffc8597ebc6b21afac003bf1b9174feed4cb95"
+    },
+    {
+      "id": "bgm01-B-exact-filename",
+      "pass": true,
+      "detail": "P1_BGM_01_BENEATH_THE_CONCRETE__LYRIA3PRO_B_V01.mp3 == P1_BGM_01_BENEATH_THE_CONCRETE__LYRIA3PRO_B_V01.mp3"
+    },
+    {
+      "id": "bgm01-B-raw-path",
+      "pass": true,
+      "detail": "bgm01/B/P1_BGM_01_BENEATH_THE_CONCRETE__LYRIA3PRO_B_V01.mp3 == bgm01/B/P1_BGM_01_BENEATH_THE_CONCRETE__LYRIA3PRO_B_V01.mp3"
+    },
+    {
+      "id": "bgm01-B-prompt-contract",
+      "pass": true,
+      "detail": "instrumental/no-vocal/format/motif/loop clauses"
+    },
+    {
+      "id": "bgm01-B-pending-consistency",
+      "pass": true,
+      "detail": "{\"provenance\":{\"displayed_model\":null,\"generated_at\":null,\"operator_session_id\":null,\"source_url\":null,\"download_receipt_sha256\":null,\"screenshot_sha256\":null,\"rights_basis_url\":null,\"rights_review_status\":\"pending\"},\"synthid_observed\":null,\"technical\":{\"status\":\"pending\",\"structural_status\":\"pending\",\"acoustic_status\":\"pending\",\"source_file\":null,\"bytes\":null,\"sha256\":null,\"duration_seconds\":null,\"sample_rate_hz\":null,\"channels\":null,\"average_bitrate_kbps\":null,\"integrated_lufs\":null,\"peak_dbfs\":null,\"maximum_silence_seconds\":null},\"human_review\":{\"full_length_listened\":false,\"loop_three_cycle_pass\":false,\"scene_fit_pass\":false,\"tts_masking_pass\":false,\"reviewer_id\":null,\"reviewed_at\":null}}"
+    },
+    {
+      "id": "bgm01-regen-bound",
+      "pass": true,
+      "detail": "{\"maximum_additional_pairs\":1,\"used_pairs\":0,\"variants\":[]}"
+    },
+    {
+      "id": "bgm01-decision-consistency",
+      "pass": true,
+      "detail": "{\"decision\":\"pending\",\"selected_master\":null}"
+    },
+    {
+      "id": "bgm02-baseline-boundary",
+      "pass": true,
+      "detail": "public/generated/audio/bgm/P1/system/P1_BGM_02_TERMINAL_ROOM.mp3"
+    },
+    {
+      "id": "bgm02-baseline-current",
+      "pass": true,
+      "detail": "1785329/191048a4ecec35e89824a208f2d7e18fae5d9c2d52bb9f9503d9e5f28ee89853"
+    },
+    {
+      "id": "bgm02-baseline-immutable",
+      "pass": true,
+      "detail": "{\"file\":\"public/generated/audio/bgm/P1/system/P1_BGM_02_TERMINAL_ROOM.mp3\",\"bytes\":1785329,\"sha256\":\"191048a4ecec35e89824a208f2d7e18fae5d9c2d52bb9f9503d9e5f28ee89853\",\"technical_status\":\"failed\",\"rights_review_status\":\"pending\",\"immutable\":true}"
+    },
+    {
+      "id": "bgm02-ab-pair",
+      "pass": true,
+      "detail": "A,B"
+    },
+    {
+      "id": "bgm02-A-prompt-hash",
+      "pass": true,
+      "detail": "ea6c24ef35d6b5c7cb60e4a9fc76e8c8b055d83486e1553f135348a20aeae6de == ea6c24ef35d6b5c7cb60e4a9fc76e8c8b055d83486e1553f135348a20aeae6de"
+    },
+    {
+      "id": "bgm02-A-exact-filename",
+      "pass": true,
+      "detail": "P1_BGM_02_TERMINAL_ROOM__LYRIA3PRO_A_V01.mp3 == P1_BGM_02_TERMINAL_ROOM__LYRIA3PRO_A_V01.mp3"
+    },
+    {
+      "id": "bgm02-A-raw-path",
+      "pass": true,
+      "detail": "bgm02/A/P1_BGM_02_TERMINAL_ROOM__LYRIA3PRO_A_V01.mp3 == bgm02/A/P1_BGM_02_TERMINAL_ROOM__LYRIA3PRO_A_V01.mp3"
+    },
+    {
+      "id": "bgm02-A-prompt-contract",
+      "pass": true,
+      "detail": "instrumental/no-vocal/format/motif/loop clauses"
+    },
+    {
+      "id": "bgm02-A-pending-consistency",
+      "pass": true,
+      "detail": "{\"provenance\":{\"displayed_model\":null,\"generated_at\":null,\"operator_session_id\":null,\"source_url\":null,\"download_receipt_sha256\":null,\"screenshot_sha256\":null,\"rights_basis_url\":null,\"rights_review_status\":\"pending\"},\"synthid_observed\":null,\"technical\":{\"status\":\"pending\",\"structural_status\":\"pending\",\"acoustic_status\":\"pending\",\"source_file\":null,\"bytes\":null,\"sha256\":null,\"duration_seconds\":null,\"sample_rate_hz\":null,\"channels\":null,\"average_bitrate_kbps\":null,\"integrated_lufs\":null,\"peak_dbfs\":null,\"maximum_silence_seconds\":null},\"human_review\":{\"full_length_listened\":false,\"loop_three_cycle_pass\":false,\"scene_fit_pass\":false,\"tts_masking_pass\":false,\"reviewer_id\":null,\"reviewed_at\":null}}"
+    },
+    {
+      "id": "bgm02-B-prompt-hash",
+      "pass": true,
+      "detail": "bb949526ac742dd44f93e9b6accafc503a3663b338fd054e2be7f246404c7375 == bb949526ac742dd44f93e9b6accafc503a3663b338fd054e2be7f246404c7375"
+    },
+    {
+      "id": "bgm02-B-exact-filename",
+      "pass": true,
+      "detail": "P1_BGM_02_TERMINAL_ROOM__LYRIA3PRO_B_V01.mp3 == P1_BGM_02_TERMINAL_ROOM__LYRIA3PRO_B_V01.mp3"
+    },
+    {
+      "id": "bgm02-B-raw-path",
+      "pass": true,
+      "detail": "bgm02/B/P1_BGM_02_TERMINAL_ROOM__LYRIA3PRO_B_V01.mp3 == bgm02/B/P1_BGM_02_TERMINAL_ROOM__LYRIA3PRO_B_V01.mp3"
+    },
+    {
+      "id": "bgm02-B-prompt-contract",
+      "pass": true,
+      "detail": "instrumental/no-vocal/format/motif/loop clauses"
+    },
+    {
+      "id": "bgm02-B-pending-consistency",
+      "pass": true,
+      "detail": "{\"provenance\":{\"displayed_model\":null,\"generated_at\":null,\"operator_session_id\":null,\"source_url\":null,\"download_receipt_sha256\":null,\"screenshot_sha256\":null,\"rights_basis_url\":null,\"rights_review_status\":\"pending\"},\"synthid_observed\":null,\"technical\":{\"status\":\"pending\",\"structural_status\":\"pending\",\"acoustic_status\":\"pending\",\"source_file\":null,\"bytes\":null,\"sha256\":null,\"duration_seconds\":null,\"sample_rate_hz\":null,\"channels\":null,\"average_bitrate_kbps\":null,\"integrated_lufs\":null,\"peak_dbfs\":null,\"maximum_silence_seconds\":null},\"human_review\":{\"full_length_listened\":false,\"loop_three_cycle_pass\":false,\"scene_fit_pass\":false,\"tts_masking_pass\":false,\"reviewer_id\":null,\"reviewed_at\":null}}"
+    },
+    {
+      "id": "bgm02-regen-bound",
+      "pass": true,
+      "detail": "{\"maximum_additional_pairs\":1,\"used_pairs\":0,\"variants\":[]}"
+    },
+    {
+      "id": "bgm02-decision-consistency",
+      "pass": true,
+      "detail": "{\"decision\":\"pending\",\"selected_master\":null}"
+    },
+    {
+      "id": "bgm03-baseline-boundary",
+      "pass": true,
+      "detail": "public/generated/audio/bgm/P1/system/P1_BGM_03_UNDER_OBSERVATION.mp3"
+    },
+    {
+      "id": "bgm03-baseline-current",
+      "pass": true,
+      "detail": "2847990/2bf2d81b91b148ea752a9656554ae697f54679036b37f7a9531f5690ca724667"
+    },
+    {
+      "id": "bgm03-baseline-immutable",
+      "pass": true,
+      "detail": "{\"file\":\"public/generated/audio/bgm/P1/system/P1_BGM_03_UNDER_OBSERVATION.mp3\",\"bytes\":2847990,\"sha256\":\"2bf2d81b91b148ea752a9656554ae697f54679036b37f7a9531f5690ca724667\",\"technical_status\":\"failed\",\"rights_review_status\":\"pending\",\"immutable\":true}"
+    },
+    {
+      "id": "bgm03-ab-pair",
+      "pass": true,
+      "detail": "A,B"
+    },
+    {
+      "id": "bgm03-A-prompt-hash",
+      "pass": true,
+      "detail": "478dac6a1081c43ab56b45e55548edd6c535c279e02c1b51eb1cfa161197842b == 478dac6a1081c43ab56b45e55548edd6c535c279e02c1b51eb1cfa161197842b"
+    },
+    {
+      "id": "bgm03-A-exact-filename",
+      "pass": true,
+      "detail": "P1_BGM_03_UNDER_OBSERVATION__LYRIA3PRO_A_V01.mp3 == P1_BGM_03_UNDER_OBSERVATION__LYRIA3PRO_A_V01.mp3"
+    },
+    {
+      "id": "bgm03-A-raw-path",
+      "pass": true,
+      "detail": "bgm03/A/P1_BGM_03_UNDER_OBSERVATION__LYRIA3PRO_A_V01.mp3 == bgm03/A/P1_BGM_03_UNDER_OBSERVATION__LYRIA3PRO_A_V01.mp3"
+    },
+    {
+      "id": "bgm03-A-prompt-contract",
+      "pass": true,
+      "detail": "instrumental/no-vocal/format/motif/loop clauses"
+    },
+    {
+      "id": "bgm03-A-pending-consistency",
+      "pass": true,
+      "detail": "{\"provenance\":{\"displayed_model\":null,\"generated_at\":null,\"operator_session_id\":null,\"source_url\":null,\"download_receipt_sha256\":null,\"screenshot_sha256\":null,\"rights_basis_url\":null,\"rights_review_status\":\"pending\"},\"synthid_observed\":null,\"technical\":{\"status\":\"pending\",\"structural_status\":\"pending\",\"acoustic_status\":\"pending\",\"source_file\":null,\"bytes\":null,\"sha256\":null,\"duration_seconds\":null,\"sample_rate_hz\":null,\"channels\":null,\"average_bitrate_kbps\":null,\"integrated_lufs\":null,\"peak_dbfs\":null,\"maximum_silence_seconds\":null},\"human_review\":{\"full_length_listened\":false,\"loop_three_cycle_pass\":false,\"scene_fit_pass\":false,\"tts_masking_pass\":false,\"reviewer_id\":null,\"reviewed_at\":null}}"
+    },
+    {
+      "id": "bgm03-B-prompt-hash",
+      "pass": true,
+      "detail": "a867406a216ede7b80cffa1f54b000791c8209e61eec844f10722ace2bd3d690 == a867406a216ede7b80cffa1f54b000791c8209e61eec844f10722ace2bd3d690"
+    },
+    {
+      "id": "bgm03-B-exact-filename",
+      "pass": true,
+      "detail": "P1_BGM_03_UNDER_OBSERVATION__LYRIA3PRO_B_V01.mp3 == P1_BGM_03_UNDER_OBSERVATION__LYRIA3PRO_B_V01.mp3"
+    },
+    {
+      "id": "bgm03-B-raw-path",
+      "pass": true,
+      "detail": "bgm03/B/P1_BGM_03_UNDER_OBSERVATION__LYRIA3PRO_B_V01.mp3 == bgm03/B/P1_BGM_03_UNDER_OBSERVATION__LYRIA3PRO_B_V01.mp3"
+    },
+    {
+      "id": "bgm03-B-prompt-contract",
+      "pass": true,
+      "detail": "instrumental/no-vocal/format/motif/loop clauses"
+    },
+    {
+      "id": "bgm03-B-pending-consistency",
+      "pass": true,
+      "detail": "{\"provenance\":{\"displayed_model\":null,\"generated_at\":null,\"operator_session_id\":null,\"source_url\":null,\"download_receipt_sha256\":null,\"screenshot_sha256\":null,\"rights_basis_url\":null,\"rights_review_status\":\"pending\"},\"synthid_observed\":null,\"technical\":{\"status\":\"pending\",\"structural_status\":\"pending\",\"acoustic_status\":\"pending\",\"source_file\":null,\"bytes\":null,\"sha256\":null,\"duration_seconds\":null,\"sample_rate_hz\":null,\"channels\":null,\"average_bitrate_kbps\":null,\"integrated_lufs\":null,\"peak_dbfs\":null,\"maximum_silence_seconds\":null},\"human_review\":{\"full_length_listened\":false,\"loop_three_cycle_pass\":false,\"scene_fit_pass\":false,\"tts_masking_pass\":false,\"reviewer_id\":null,\"reviewed_at\":null}}"
+    },
+    {
+      "id": "bgm03-regen-bound",
+      "pass": true,
+      "detail": "{\"maximum_additional_pairs\":1,\"used_pairs\":0,\"variants\":[]}"
+    },
+    {
+      "id": "bgm03-decision-consistency",
+      "pass": true,
+      "detail": "{\"decision\":\"pending\",\"selected_master\":null}"
+    },
+    {
+      "id": "bgm04-baseline-boundary",
+      "pass": true,
+      "detail": "public/generated/audio/bgm/P1/system/P1_BGM_04_HYDRAULIC_STALKING.mp3"
+    },
+    {
+      "id": "bgm04-baseline-current",
+      "pass": true,
+      "detail": "2151461/cff13cfd5bb0238ab094707e6871d3c529813c8f6b868c772585fcda12d27e52"
+    },
+    {
+      "id": "bgm04-baseline-immutable",
+      "pass": true,
+      "detail": "{\"file\":\"public/generated/audio/bgm/P1/system/P1_BGM_04_HYDRAULIC_STALKING.mp3\",\"bytes\":2151461,\"sha256\":\"cff13cfd5bb0238ab094707e6871d3c529813c8f6b868c772585fcda12d27e52\",\"technical_status\":\"failed\",\"rights_review_status\":\"pending\",\"immutable\":true}"
+    },
+    {
+      "id": "bgm04-ab-pair",
+      "pass": true,
+      "detail": "A,B"
+    },
+    {
+      "id": "bgm04-A-prompt-hash",
+      "pass": true,
+      "detail": "b26a06b268bb303d21cc5c1c5368dbf64fcc4d7e5fe51caf76fa22c1239829f2 == b26a06b268bb303d21cc5c1c5368dbf64fcc4d7e5fe51caf76fa22c1239829f2"
+    },
+    {
+      "id": "bgm04-A-exact-filename",
+      "pass": true,
+      "detail": "P1_BGM_04_HYDRAULIC_STALKING__LYRIA3PRO_A_V01.mp3 == P1_BGM_04_HYDRAULIC_STALKING__LYRIA3PRO_A_V01.mp3"
+    },
+    {
+      "id": "bgm04-A-raw-path",
+      "pass": true,
+      "detail": "bgm04/A/P1_BGM_04_HYDRAULIC_STALKING__LYRIA3PRO_A_V01.mp3 == bgm04/A/P1_BGM_04_HYDRAULIC_STALKING__LYRIA3PRO_A_V01.mp3"
+    },
+    {
+      "id": "bgm04-A-prompt-contract",
+      "pass": true,
+      "detail": "instrumental/no-vocal/format/motif/loop clauses"
+    },
+    {
+      "id": "bgm04-A-pending-consistency",
+      "pass": true,
+      "detail": "{\"provenance\":{\"displayed_model\":null,\"generated_at\":null,\"operator_session_id\":null,\"source_url\":null,\"download_receipt_sha256\":null,\"screenshot_sha256\":null,\"rights_basis_url\":null,\"rights_review_status\":\"pending\"},\"synthid_observed\":null,\"technical\":{\"status\":\"pending\",\"structural_status\":\"pending\",\"acoustic_status\":\"pending\",\"source_file\":null,\"bytes\":null,\"sha256\":null,\"duration_seconds\":null,\"sample_rate_hz\":null,\"channels\":null,\"average_bitrate_kbps\":null,\"integrated_lufs\":null,\"peak_dbfs\":null,\"maximum_silence_seconds\":null},\"human_review\":{\"full_length_listened\":false,\"loop_three_cycle_pass\":false,\"scene_fit_pass\":false,\"tts_masking_pass\":false,\"reviewer_id\":null,\"reviewed_at\":null}}"
+    },
+    {
+      "id": "bgm04-B-prompt-hash",
+      "pass": true,
+      "detail": "314e4da40ae189f483f7cff85b72bc1ccbb02aa486a2bca7a58e7a3164d18fbd == 314e4da40ae189f483f7cff85b72bc1ccbb02aa486a2bca7a58e7a3164d18fbd"
+    },
+    {
+      "id": "bgm04-B-exact-filename",
+      "pass": true,
+      "detail": "P1_BGM_04_HYDRAULIC_STALKING__LYRIA3PRO_B_V01.mp3 == P1_BGM_04_HYDRAULIC_STALKING__LYRIA3PRO_B_V01.mp3"
+    },
+    {
+      "id": "bgm04-B-raw-path",
+      "pass": true,
+      "detail": "bgm04/B/P1_BGM_04_HYDRAULIC_STALKING__LYRIA3PRO_B_V01.mp3 == bgm04/B/P1_BGM_04_HYDRAULIC_STALKING__LYRIA3PRO_B_V01.mp3"
+    },
+    {
+      "id": "bgm04-B-prompt-contract",
+      "pass": true,
+      "detail": "instrumental/no-vocal/format/motif/loop clauses"
+    },
+    {
+      "id": "bgm04-B-pending-consistency",
+      "pass": true,
+      "detail": "{\"provenance\":{\"displayed_model\":null,\"generated_at\":null,\"operator_session_id\":null,\"source_url\":null,\"download_receipt_sha256\":null,\"screenshot_sha256\":null,\"rights_basis_url\":null,\"rights_review_status\":\"pending\"},\"synthid_observed\":null,\"technical\":{\"status\":\"pending\",\"structural_status\":\"pending\",\"acoustic_status\":\"pending\",\"source_file\":null,\"bytes\":null,\"sha256\":null,\"duration_seconds\":null,\"sample_rate_hz\":null,\"channels\":null,\"average_bitrate_kbps\":null,\"integrated_lufs\":null,\"peak_dbfs\":null,\"maximum_silence_seconds\":null},\"human_review\":{\"full_length_listened\":false,\"loop_three_cycle_pass\":false,\"scene_fit_pass\":false,\"tts_masking_pass\":false,\"reviewer_id\":null,\"reviewed_at\":null}}"
+    },
+    {
+      "id": "bgm04-regen-bound",
+      "pass": true,
+      "detail": "{\"maximum_additional_pairs\":1,\"used_pairs\":0,\"variants\":[]}"
+    },
+    {
+      "id": "bgm04-decision-consistency",
+      "pass": true,
+      "detail": "{\"decision\":\"pending\",\"selected_master\":null}"
+    },
+    {
+      "id": "bgm05-baseline-boundary",
+      "pass": true,
+      "detail": "public/generated/audio/bgm/P1/system/P1_BGM_05_QUIET_AT_THIRTY_STORIES.mp3"
+    },
+    {
+      "id": "bgm05-baseline-current",
+      "pass": true,
+      "detail": "2381548/92a6e70664a004102a8a4d87bb6f12ca8570ce0f2b3ef7f3ae1357f9d33235fe"
+    },
+    {
+      "id": "bgm05-baseline-immutable",
+      "pass": true,
+      "detail": "{\"file\":\"public/generated/audio/bgm/P1/system/P1_BGM_05_QUIET_AT_THIRTY_STORIES.mp3\",\"bytes\":2381548,\"sha256\":\"92a6e70664a004102a8a4d87bb6f12ca8570ce0f2b3ef7f3ae1357f9d33235fe\",\"technical_status\":\"failed\",\"rights_review_status\":\"pending\",\"immutable\":true}"
+    },
+    {
+      "id": "bgm05-ab-pair",
+      "pass": true,
+      "detail": "A,B"
+    },
+    {
+      "id": "bgm05-A-prompt-hash",
+      "pass": true,
+      "detail": "42483f2ca3331f46f4e1f34d0e49cbc5ed8ab750ce473d55da58e9976f660127 == 42483f2ca3331f46f4e1f34d0e49cbc5ed8ab750ce473d55da58e9976f660127"
+    },
+    {
+      "id": "bgm05-A-exact-filename",
+      "pass": true,
+      "detail": "P1_BGM_05_QUIET_AT_THIRTY_STORIES__LYRIA3PRO_A_V01.mp3 == P1_BGM_05_QUIET_AT_THIRTY_STORIES__LYRIA3PRO_A_V01.mp3"
+    },
+    {
+      "id": "bgm05-A-raw-path",
+      "pass": true,
+      "detail": "bgm05/A/P1_BGM_05_QUIET_AT_THIRTY_STORIES__LYRIA3PRO_A_V01.mp3 == bgm05/A/P1_BGM_05_QUIET_AT_THIRTY_STORIES__LYRIA3PRO_A_V01.mp3"
+    },
+    {
+      "id": "bgm05-A-prompt-contract",
+      "pass": true,
+      "detail": "instrumental/no-vocal/format/motif/loop clauses"
+    },
+    {
+      "id": "bgm05-A-pending-consistency",
+      "pass": true,
+      "detail": "{\"provenance\":{\"displayed_model\":null,\"generated_at\":null,\"operator_session_id\":null,\"source_url\":null,\"download_receipt_sha256\":null,\"screenshot_sha256\":null,\"rights_basis_url\":null,\"rights_review_status\":\"pending\"},\"synthid_observed\":null,\"technical\":{\"status\":\"pending\",\"structural_status\":\"pending\",\"acoustic_status\":\"pending\",\"source_file\":null,\"bytes\":null,\"sha256\":null,\"duration_seconds\":null,\"sample_rate_hz\":null,\"channels\":null,\"average_bitrate_kbps\":null,\"integrated_lufs\":null,\"peak_dbfs\":null,\"maximum_silence_seconds\":null},\"human_review\":{\"full_length_listened\":false,\"loop_three_cycle_pass\":false,\"scene_fit_pass\":false,\"tts_masking_pass\":false,\"reviewer_id\":null,\"reviewed_at\":null}}"
+    },
+    {
+      "id": "bgm05-B-prompt-hash",
+      "pass": true,
+      "detail": "1d7e4ae73f6feccdfdaf8f91d3c067a3942fc2d7514a9920298a64eda4e4ed96 == 1d7e4ae73f6feccdfdaf8f91d3c067a3942fc2d7514a9920298a64eda4e4ed96"
+    },
+    {
+      "id": "bgm05-B-exact-filename",
+      "pass": true,
+      "detail": "P1_BGM_05_QUIET_AT_THIRTY_STORIES__LYRIA3PRO_B_V01.mp3 == P1_BGM_05_QUIET_AT_THIRTY_STORIES__LYRIA3PRO_B_V01.mp3"
+    },
+    {
+      "id": "bgm05-B-raw-path",
+      "pass": true,
+      "detail": "bgm05/B/P1_BGM_05_QUIET_AT_THIRTY_STORIES__LYRIA3PRO_B_V01.mp3 == bgm05/B/P1_BGM_05_QUIET_AT_THIRTY_STORIES__LYRIA3PRO_B_V01.mp3"
+    },
+    {
+      "id": "bgm05-B-prompt-contract",
+      "pass": true,
+      "detail": "instrumental/no-vocal/format/motif/loop clauses"
+    },
+    {
+      "id": "bgm05-B-pending-consistency",
+      "pass": true,
+      "detail": "{\"provenance\":{\"displayed_model\":null,\"generated_at\":null,\"operator_session_id\":null,\"source_url\":null,\"download_receipt_sha256\":null,\"screenshot_sha256\":null,\"rights_basis_url\":null,\"rights_review_status\":\"pending\"},\"synthid_observed\":null,\"technical\":{\"status\":\"pending\",\"structural_status\":\"pending\",\"acoustic_status\":\"pending\",\"source_file\":null,\"bytes\":null,\"sha256\":null,\"duration_seconds\":null,\"sample_rate_hz\":null,\"channels\":null,\"average_bitrate_kbps\":null,\"integrated_lufs\":null,\"peak_dbfs\":null,\"maximum_silence_seconds\":null},\"human_review\":{\"full_length_listened\":false,\"loop_three_cycle_pass\":false,\"scene_fit_pass\":false,\"tts_masking_pass\":false,\"reviewer_id\":null,\"reviewed_at\":null}}"
+    },
+    {
+      "id": "bgm05-regen-bound",
+      "pass": true,
+      "detail": "{\"maximum_additional_pairs\":1,\"used_pairs\":0,\"variants\":[]}"
+    },
+    {
+      "id": "bgm05-decision-consistency",
+      "pass": true,
+      "detail": "{\"decision\":\"pending\",\"selected_master\":null}"
+    },
+    {
+      "id": "bgm06-baseline-boundary",
+      "pass": true,
+      "detail": "public/generated/audio/bgm/P1/system/P1_BGM_06_BENEATH_THE_SURFACE.mp3"
+    },
+    {
+      "id": "bgm06-baseline-current",
+      "pass": true,
+      "detail": "2114472/e7a5117c27b067a4066947e7506298d5a3574bc89e786c0d3c0c98598e34263c"
+    },
+    {
+      "id": "bgm06-baseline-immutable",
+      "pass": true,
+      "detail": "{\"file\":\"public/generated/audio/bgm/P1/system/P1_BGM_06_BENEATH_THE_SURFACE.mp3\",\"bytes\":2114472,\"sha256\":\"e7a5117c27b067a4066947e7506298d5a3574bc89e786c0d3c0c98598e34263c\",\"technical_status\":\"failed\",\"rights_review_status\":\"pending\",\"immutable\":true}"
+    },
+    {
+      "id": "bgm06-ab-pair",
+      "pass": true,
+      "detail": "A,B"
+    },
+    {
+      "id": "bgm06-A-prompt-hash",
+      "pass": true,
+      "detail": "cd1ac4d6a0a27723f195be14d7b1b50f33ad0053a692758feb55bd76bcb8d76d == cd1ac4d6a0a27723f195be14d7b1b50f33ad0053a692758feb55bd76bcb8d76d"
+    },
+    {
+      "id": "bgm06-A-exact-filename",
+      "pass": true,
+      "detail": "P1_BGM_06_BENEATH_THE_SURFACE__LYRIA3PRO_A_V01.mp3 == P1_BGM_06_BENEATH_THE_SURFACE__LYRIA3PRO_A_V01.mp3"
+    },
+    {
+      "id": "bgm06-A-raw-path",
+      "pass": true,
+      "detail": "bgm06/A/P1_BGM_06_BENEATH_THE_SURFACE__LYRIA3PRO_A_V01.mp3 == bgm06/A/P1_BGM_06_BENEATH_THE_SURFACE__LYRIA3PRO_A_V01.mp3"
+    },
+    {
+      "id": "bgm06-A-prompt-contract",
+      "pass": true,
+      "detail": "instrumental/no-vocal/format/motif/loop clauses"
+    },
+    {
+      "id": "bgm06-A-pending-consistency",
+      "pass": true,
+      "detail": "{\"provenance\":{\"displayed_model\":null,\"generated_at\":null,\"operator_session_id\":null,\"source_url\":null,\"download_receipt_sha256\":null,\"screenshot_sha256\":null,\"rights_basis_url\":null,\"rights_review_status\":\"pending\"},\"synthid_observed\":null,\"technical\":{\"status\":\"pending\",\"structural_status\":\"pending\",\"acoustic_status\":\"pending\",\"source_file\":null,\"bytes\":null,\"sha256\":null,\"duration_seconds\":null,\"sample_rate_hz\":null,\"channels\":null,\"average_bitrate_kbps\":null,\"integrated_lufs\":null,\"peak_dbfs\":null,\"maximum_silence_seconds\":null},\"human_review\":{\"full_length_listened\":false,\"loop_three_cycle_pass\":false,\"scene_fit_pass\":false,\"tts_masking_pass\":false,\"reviewer_id\":null,\"reviewed_at\":null}}"
+    },
+    {
+      "id": "bgm06-B-prompt-hash",
+      "pass": true,
+      "detail": "5e04eaa152e7c8a48a37eb99d912864d4d91b8a5efa6aaf9734939442a8faf3d == 5e04eaa152e7c8a48a37eb99d912864d4d91b8a5efa6aaf9734939442a8faf3d"
+    },
+    {
+      "id": "bgm06-B-exact-filename",
+      "pass": true,
+      "detail": "P1_BGM_06_BENEATH_THE_SURFACE__LYRIA3PRO_B_V01.mp3 == P1_BGM_06_BENEATH_THE_SURFACE__LYRIA3PRO_B_V01.mp3"
+    },
+    {
+      "id": "bgm06-B-raw-path",
+      "pass": true,
+      "detail": "bgm06/B/P1_BGM_06_BENEATH_THE_SURFACE__LYRIA3PRO_B_V01.mp3 == bgm06/B/P1_BGM_06_BENEATH_THE_SURFACE__LYRIA3PRO_B_V01.mp3"
+    },
+    {
+      "id": "bgm06-B-prompt-contract",
+      "pass": true,
+      "detail": "instrumental/no-vocal/format/motif/loop clauses"
+    },
+    {
+      "id": "bgm06-B-pending-consistency",
+      "pass": true,
+      "detail": "{\"provenance\":{\"displayed_model\":null,\"generated_at\":null,\"operator_session_id\":null,\"source_url\":null,\"download_receipt_sha256\":null,\"screenshot_sha256\":null,\"rights_basis_url\":null,\"rights_review_status\":\"pending\"},\"synthid_observed\":null,\"technical\":{\"status\":\"pending\",\"structural_status\":\"pending\",\"acoustic_status\":\"pending\",\"source_file\":null,\"bytes\":null,\"sha256\":null,\"duration_seconds\":null,\"sample_rate_hz\":null,\"channels\":null,\"average_bitrate_kbps\":null,\"integrated_lufs\":null,\"peak_dbfs\":null,\"maximum_silence_seconds\":null},\"human_review\":{\"full_length_listened\":false,\"loop_three_cycle_pass\":false,\"scene_fit_pass\":false,\"tts_masking_pass\":false,\"reviewer_id\":null,\"reviewed_at\":null}}"
+    },
+    {
+      "id": "bgm06-regen-bound",
+      "pass": true,
+      "detail": "{\"maximum_additional_pairs\":1,\"used_pairs\":0,\"variants\":[]}"
+    },
+    {
+      "id": "bgm06-decision-consistency",
+      "pass": true,
+      "detail": "{\"decision\":\"pending\",\"selected_master\":null}"
+    },
+    {
+      "id": "bgm07-baseline-boundary",
+      "pass": true,
+      "detail": "public/generated/audio/bgm/P1/system/P1_BGM_07_ONE_QUIET_ROOM.mp3"
+    },
+    {
+      "id": "bgm07-baseline-current",
+      "pass": true,
+      "detail": "2787804/444c6a8db81b564e039b8b2ed1a1e175e1263aad76f5ade27508a9ef3a17162a"
+    },
+    {
+      "id": "bgm07-baseline-immutable",
+      "pass": true,
+      "detail": "{\"file\":\"public/generated/audio/bgm/P1/system/P1_BGM_07_ONE_QUIET_ROOM.mp3\",\"bytes\":2787804,\"sha256\":\"444c6a8db81b564e039b8b2ed1a1e175e1263aad76f5ade27508a9ef3a17162a\",\"technical_status\":\"failed\",\"rights_review_status\":\"pending\",\"immutable\":true}"
+    },
+    {
+      "id": "bgm07-ab-pair",
+      "pass": true,
+      "detail": "A,B"
+    },
+    {
+      "id": "bgm07-A-prompt-hash",
+      "pass": true,
+      "detail": "16bb812296fcc77b395a5f23ebf1cbb4590bf6712552c65c85ab594b8e7966b9 == 16bb812296fcc77b395a5f23ebf1cbb4590bf6712552c65c85ab594b8e7966b9"
+    },
+    {
+      "id": "bgm07-A-exact-filename",
+      "pass": true,
+      "detail": "P1_BGM_07_ONE_QUIET_ROOM__LYRIA3PRO_A_V01.mp3 == P1_BGM_07_ONE_QUIET_ROOM__LYRIA3PRO_A_V01.mp3"
+    },
+    {
+      "id": "bgm07-A-raw-path",
+      "pass": true,
+      "detail": "bgm07/A/P1_BGM_07_ONE_QUIET_ROOM__LYRIA3PRO_A_V01.mp3 == bgm07/A/P1_BGM_07_ONE_QUIET_ROOM__LYRIA3PRO_A_V01.mp3"
+    },
+    {
+      "id": "bgm07-A-prompt-contract",
+      "pass": true,
+      "detail": "instrumental/no-vocal/format/motif/loop clauses"
+    },
+    {
+      "id": "bgm07-A-pending-consistency",
+      "pass": true,
+      "detail": "{\"provenance\":{\"displayed_model\":null,\"generated_at\":null,\"operator_session_id\":null,\"source_url\":null,\"download_receipt_sha256\":null,\"screenshot_sha256\":null,\"rights_basis_url\":null,\"rights_review_status\":\"pending\"},\"synthid_observed\":null,\"technical\":{\"status\":\"pending\",\"structural_status\":\"pending\",\"acoustic_status\":\"pending\",\"source_file\":null,\"bytes\":null,\"sha256\":null,\"duration_seconds\":null,\"sample_rate_hz\":null,\"channels\":null,\"average_bitrate_kbps\":null,\"integrated_lufs\":null,\"peak_dbfs\":null,\"maximum_silence_seconds\":null},\"human_review\":{\"full_length_listened\":false,\"loop_three_cycle_pass\":false,\"scene_fit_pass\":false,\"tts_masking_pass\":false,\"reviewer_id\":null,\"reviewed_at\":null}}"
+    },
+    {
+      "id": "bgm07-B-prompt-hash",
+      "pass": true,
+      "detail": "2a29004a19d8124718cc04c9ab7fe9edd58680eff1bb3216f6f88df99a780ed0 == 2a29004a19d8124718cc04c9ab7fe9edd58680eff1bb3216f6f88df99a780ed0"
+    },
+    {
+      "id": "bgm07-B-exact-filename",
+      "pass": true,
+      "detail": "P1_BGM_07_ONE_QUIET_ROOM__LYRIA3PRO_B_V01.mp3 == P1_BGM_07_ONE_QUIET_ROOM__LYRIA3PRO_B_V01.mp3"
+    },
+    {
+      "id": "bgm07-B-raw-path",
+      "pass": true,
+      "detail": "bgm07/B/P1_BGM_07_ONE_QUIET_ROOM__LYRIA3PRO_B_V01.mp3 == bgm07/B/P1_BGM_07_ONE_QUIET_ROOM__LYRIA3PRO_B_V01.mp3"
+    },
+    {
+      "id": "bgm07-B-prompt-contract",
+      "pass": true,
+      "detail": "instrumental/no-vocal/format/motif/loop clauses"
+    },
+    {
+      "id": "bgm07-B-pending-consistency",
+      "pass": true,
+      "detail": "{\"provenance\":{\"displayed_model\":null,\"generated_at\":null,\"operator_session_id\":null,\"source_url\":null,\"download_receipt_sha256\":null,\"screenshot_sha256\":null,\"rights_basis_url\":null,\"rights_review_status\":\"pending\"},\"synthid_observed\":null,\"technical\":{\"status\":\"pending\",\"structural_status\":\"pending\",\"acoustic_status\":\"pending\",\"source_file\":null,\"bytes\":null,\"sha256\":null,\"duration_seconds\":null,\"sample_rate_hz\":null,\"channels\":null,\"average_bitrate_kbps\":null,\"integrated_lufs\":null,\"peak_dbfs\":null,\"maximum_silence_seconds\":null},\"human_review\":{\"full_length_listened\":false,\"loop_three_cycle_pass\":false,\"scene_fit_pass\":false,\"tts_masking_pass\":false,\"reviewer_id\":null,\"reviewed_at\":null}}"
+    },
+    {
+      "id": "bgm07-regen-bound",
+      "pass": true,
+      "detail": "{\"maximum_additional_pairs\":1,\"used_pairs\":0,\"variants\":[]}"
+    },
+    {
+      "id": "bgm07-decision-consistency",
+      "pass": true,
+      "detail": "{\"decision\":\"pending\",\"selected_master\":null}"
+    },
+    {
+      "id": "bgm08-baseline-boundary",
+      "pass": true,
+      "detail": "public/generated/audio/bgm/P1/system/P1_BGM_08_THE_MIDNIGHT_BROADCAST.mp3"
+    },
+    {
+      "id": "bgm08-baseline-current",
+      "pass": true,
+      "detail": "2123876/082bbb89dd2902fd8bdb8a59ddece77a8a833be480a9a4a7dfda97975df70620"
+    },
+    {
+      "id": "bgm08-baseline-immutable",
+      "pass": true,
+      "detail": "{\"file\":\"public/generated/audio/bgm/P1/system/P1_BGM_08_THE_MIDNIGHT_BROADCAST.mp3\",\"bytes\":2123876,\"sha256\":\"082bbb89dd2902fd8bdb8a59ddece77a8a833be480a9a4a7dfda97975df70620\",\"technical_status\":\"failed\",\"rights_review_status\":\"pending\",\"immutable\":true}"
+    },
+    {
+      "id": "bgm08-ab-pair",
+      "pass": true,
+      "detail": "A,B"
+    },
+    {
+      "id": "bgm08-A-prompt-hash",
+      "pass": true,
+      "detail": "52c5be32c73efa8d5d20298ed607bc7100461c348b7855dc01ed1fb2edecbf1f == 52c5be32c73efa8d5d20298ed607bc7100461c348b7855dc01ed1fb2edecbf1f"
+    },
+    {
+      "id": "bgm08-A-exact-filename",
+      "pass": true,
+      "detail": "P1_BGM_08_THE_MIDNIGHT_BROADCAST__LYRIA3PRO_A_V01.mp3 == P1_BGM_08_THE_MIDNIGHT_BROADCAST__LYRIA3PRO_A_V01.mp3"
+    },
+    {
+      "id": "bgm08-A-raw-path",
+      "pass": true,
+      "detail": "bgm08/A/P1_BGM_08_THE_MIDNIGHT_BROADCAST__LYRIA3PRO_A_V01.mp3 == bgm08/A/P1_BGM_08_THE_MIDNIGHT_BROADCAST__LYRIA3PRO_A_V01.mp3"
+    },
+    {
+      "id": "bgm08-A-prompt-contract",
+      "pass": true,
+      "detail": "instrumental/no-vocal/format/motif/loop clauses"
+    },
+    {
+      "id": "bgm08-A-pending-consistency",
+      "pass": true,
+      "detail": "{\"provenance\":{\"displayed_model\":null,\"generated_at\":null,\"operator_session_id\":null,\"source_url\":null,\"download_receipt_sha256\":null,\"screenshot_sha256\":null,\"rights_basis_url\":null,\"rights_review_status\":\"pending\"},\"synthid_observed\":null,\"technical\":{\"status\":\"pending\",\"structural_status\":\"pending\",\"acoustic_status\":\"pending\",\"source_file\":null,\"bytes\":null,\"sha256\":null,\"duration_seconds\":null,\"sample_rate_hz\":null,\"channels\":null,\"average_bitrate_kbps\":null,\"integrated_lufs\":null,\"peak_dbfs\":null,\"maximum_silence_seconds\":null},\"human_review\":{\"full_length_listened\":false,\"loop_three_cycle_pass\":false,\"scene_fit_pass\":false,\"tts_masking_pass\":false,\"reviewer_id\":null,\"reviewed_at\":null}}"
+    },
+    {
+      "id": "bgm08-B-prompt-hash",
+      "pass": true,
+      "detail": "4576aef107c285ba57679f4aeb1ad7c49f64516e130c8eb094cadfad2d2ed3c1 == 4576aef107c285ba57679f4aeb1ad7c49f64516e130c8eb094cadfad2d2ed3c1"
+    },
+    {
+      "id": "bgm08-B-exact-filename",
+      "pass": true,
+      "detail": "P1_BGM_08_THE_MIDNIGHT_BROADCAST__LYRIA3PRO_B_V01.mp3 == P1_BGM_08_THE_MIDNIGHT_BROADCAST__LYRIA3PRO_B_V01.mp3"
+    },
+    {
+      "id": "bgm08-B-raw-path",
+      "pass": true,
+      "detail": "bgm08/B/P1_BGM_08_THE_MIDNIGHT_BROADCAST__LYRIA3PRO_B_V01.mp3 == bgm08/B/P1_BGM_08_THE_MIDNIGHT_BROADCAST__LYRIA3PRO_B_V01.mp3"
+    },
+    {
+      "id": "bgm08-B-prompt-contract",
+      "pass": true,
+      "detail": "instrumental/no-vocal/format/motif/loop clauses"
+    },
+    {
+      "id": "bgm08-B-pending-consistency",
+      "pass": true,
+      "detail": "{\"provenance\":{\"displayed_model\":null,\"generated_at\":null,\"operator_session_id\":null,\"source_url\":null,\"download_receipt_sha256\":null,\"screenshot_sha256\":null,\"rights_basis_url\":null,\"rights_review_status\":\"pending\"},\"synthid_observed\":null,\"technical\":{\"status\":\"pending\",\"structural_status\":\"pending\",\"acoustic_status\":\"pending\",\"source_file\":null,\"bytes\":null,\"sha256\":null,\"duration_seconds\":null,\"sample_rate_hz\":null,\"channels\":null,\"average_bitrate_kbps\":null,\"integrated_lufs\":null,\"peak_dbfs\":null,\"maximum_silence_seconds\":null},\"human_review\":{\"full_length_listened\":false,\"loop_three_cycle_pass\":false,\"scene_fit_pass\":false,\"tts_masking_pass\":false,\"reviewer_id\":null,\"reviewed_at\":null}}"
+    },
+    {
+      "id": "bgm08-regen-bound",
+      "pass": true,
+      "detail": "{\"maximum_additional_pairs\":1,\"used_pairs\":0,\"variants\":[]}"
+    },
+    {
+      "id": "bgm08-decision-consistency",
+      "pass": true,
+      "detail": "{\"decision\":\"pending\",\"selected_master\":null}"
+    },
+    {
+      "id": "prompt-hashes-unique",
+      "pass": true,
+      "detail": "16/16"
+    },
+    {
+      "id": "canary-before-batch",
+      "pass": true,
+      "detail": "{\"laterGenerated\":false,\"bgm01Decision\":\"pending\",\"selected\":false}"
+    },
+    {
+      "id": "human-summary-consistent",
+      "pass": true,
+      "detail": "0/0"
+    },
+    {
+      "id": "candidate-never-release-go",
+      "pass": true,
+      "detail": "false"
+    }
+  ]
+}

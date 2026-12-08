@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-05-14T04:33:50.084Z",
+  "mode": "browser-use-iab",
+  "base_url": "http://127.0.0.1:5173/",
+  "pass": true,
+  "elapsed_seconds": null,
+  "step_count": null,
+  "assisted_progress": false,
+  "used_playwright_package": false,
+  "note": "Codex in-app Browser/browser-use로 실제 UI를 클릭해 CH05 작전 정산 화면까지 도달했다. 이전 긴 청크 타임아웃 이후 같은 브라우저 세션에서 짧은 visible-action 청크로 계속 진행했다.",
+  "final": {
+    "reason": "ch05-result",
+    "currentChapterId": "CH05",
+    "screen": "RESULT",
+    "endingTitle": "잿빛 탈출",
+    "main": "작전 정산 / 제5장\n\n잿빛 탈출\n사의권에서는 빠져나왔지만 증거와 사람 일부가 잿빛 구역에 남았다.\n부상 누적\n40%\n감염 위험\n88%\n정신 안정도\n0%\n기력 여분\n0%\n기한 실패\n6건\n최종 시간\nDay 5 · 새벽\n\n회수 물자 기록\n\n냉각 젤 x2\n회수 배터리 셀 x2\n케이블 스플라이스 키트 x2\n남부 회랑 데이터 x1\n독도 신호 인증키 x1\n\n결말 판정 사유\n\n휴식 0회, 기한 실패 6건이 최종 판정에 반영됐다.\n최종 부상 40%, 감염 노출 88%가 결말 조건에 반영됐다.\n보급과 판단이 늦어지며 여러 기한이 무너졌다.\n최종 기록은 공개보다 생존 우선으로 기울었다.\n\n목표 확인\n\n미완료\n미러센터 로비를 스캔한다.\n미완료\n독도 신호의 정체를 확인한다.\n미완료\n공개 범위를 결정한다.\n최종 기록 보기"
+  },
+  "console_errors": [],
+  "screenshot": null,
+  "shotInfo": {
+    "type": "object",
+    "ctor": "ot",
+    "keys": []
+  }
+}

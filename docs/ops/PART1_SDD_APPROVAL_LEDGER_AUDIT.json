@@ -1,0 +1,52 @@
+{
+  "schema": "donggrol.part1.sdd_approval_ledger_audit.v1",
+  "generated_at": "2026-08-16T16:45:13.520Z",
+  "pass": false,
+  "spec_id": "20260529-donggrolgamebook-part1-extraction-quality-v1",
+  "required_approval": "APR-DGB-PART1-004",
+  "checks": [
+    {
+      "id": "SDD-APPROVAL-001",
+      "status": "pass",
+      "evidence": "APR-DGB-PART1-004 present=true"
+    },
+    {
+      "id": "SDD-APPROVAL-002",
+      "status": "fail",
+      "evidence": "expires_at=2026-06-01T23:59:59+09:00, now=2026-08-16T16:45:13.520Z"
+    },
+    {
+      "id": "SDD-APPROVAL-003",
+      "status": "pass",
+      "evidence": "continuation approval is non-destructive and keeps dangerous operations blocked"
+    },
+    {
+      "id": "SDD-APPROVAL-004",
+      "status": "pass",
+      "evidence": "policy_decision=approved for listed non-destructive scope only."
+    },
+    {
+      "id": "SDD-APPROVAL-005",
+      "status": "pass",
+      "evidence": "postflight_result=T-015 manual execution preflight implemented and locally verified on 2026-07-13. The preflight confirms the 950 manual session is executable now with current packet/template linkage, all open-first artifacts present, all referenced commands available, physical mobile/Toss-like proof still required, CDP substitution rejected, and Public GO still false. Final evidence closure now includes 20 steps and reports `manual_execution_preflight_pass=true`, `manual_execution_ready=true`, `manual_execution_ready_for_public_go=false`, `manual_execution_physical_device_required=true`, `completion_proven=false`, `goal_achieved=false`, and pending blockers still tracked."
+    },
+    {
+      "id": "SDD-TASK-015",
+      "status": "fail",
+      "evidence": "T-015 references APR-DGB-PART1-004"
+    },
+    {
+      "id": "SDD-IMPLEMENT-001",
+      "status": "pass",
+      "evidence": "implement-start includes T-015 and APR-DGB-PART1-004"
+    },
+    {
+      "id": "SDD-FORBIDDEN-001",
+      "status": "pass",
+      "evidence": "explicitly-not-approved forbidden operations remain present"
+    }
+  ],
+  "failed": 2,
+  "public_go_allowed": false,
+  "note": "이 감사는 continuing /goals 작업의 SDD 승인 ledger와 구현 시작 기록이 최신인지 확인한다. Public GO 자체를 증명하지 않는다."
+}

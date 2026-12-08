@@ -1,0 +1,15 @@
+{
+  "schema": "donggrol.apr029.roadmap_currentness_apply.v1",
+  "mode": "apply",
+  "pass": true,
+  "before_sha256": "39861e901f0c95d594735cfaccd77422e0dfc775ddcf92501f0d28ac97072c51",
+  "after_sha256": "14673e86cf3b4e41a3b83fa862e80d59fb5c6ad1684091b6eff3cc410c1a51b0",
+  "checks": {
+    "p2_bgm_seven_consistent": true,
+    "voice_contract_66_total": true,
+    "voice_remaining_60": true,
+    "old_voice_remaining_removed": true
+  },
+  "human_evidence_created": false,
+  "release_go_allowed": false
+}

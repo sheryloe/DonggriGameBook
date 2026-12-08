@@ -1,0 +1,240 @@
+{
+  "schema": "donggrol.part1.post_manual_closeout_runbook_audit.v5",
+  "generated_at": "2026-09-02T04:25:59.022Z",
+  "pass": true,
+  "self_test_missing_human_score_guard": false,
+  "expected_rejected": null,
+  "doc": "docs/ops/PART1_POST_MANUAL_CLOSEOUT_RUNBOOK.md",
+  "checks": 61,
+  "failed": 0,
+  "required_total": 55,
+  "required_pass": 55,
+  "failed_required_snippets": [],
+  "required_snippets": [
+    {
+      "snippet": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.html",
+      "pass": true
+    },
+    {
+      "snippet": "runtime 음성과 Chatterbox 후보를 모두 듣는다",
+      "pass": true
+    },
+    {
+      "snippet": "증거 파일 선택으로 SHA-256을 자동 계산한다",
+      "pass": true
+    },
+    {
+      "snippet": "docs/ops/manual-evidence-assets/",
+      "pass": true
+    },
+    {
+      "snippet": "npm run ops:part1:manual-workbench",
+      "pass": true
+    },
+    {
+      "snippet": "npm run qa:part1:manual-workbench",
+      "pass": true
+    },
+    {
+      "snippet": "npm run ops:part1:manual-session",
+      "pass": true
+    },
+    {
+      "snippet": "npm run qa:part1:manual-session",
+      "pass": true
+    },
+    {
+      "snippet": "docs/ops/PART1_MANUAL_EVIDENCE_SESSION_RUNBOOK.md",
+      "pass": true
+    },
+    {
+      "snippet": "npm run ops:part1:manual-go-kit",
+      "pass": true
+    },
+    {
+      "snippet": "npm run qa:part1:manual-go-kit",
+      "pass": true
+    },
+    {
+      "snippet": "docs/ops/PART1_MANUAL_GO_KIT.html",
+      "pass": true
+    },
+    {
+      "snippet": "manual_score_autofill_allowed=false",
+      "pass": true
+    },
+    {
+      "snippet": "npm run dev:part1 -- --host 0.0.0.0",
+      "pass": true
+    },
+    {
+      "snippet": "npm run ops:part1:evidence-assets",
+      "pass": true
+    },
+    {
+      "snippet": "npm run qa:part1:evidence-assets",
+      "pass": true
+    },
+    {
+      "snippet": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json",
+      "pass": true
+    },
+    {
+      "snippet": "mobile.evidence_asset_file",
+      "pass": true
+    },
+    {
+      "snippet": "mobile.screenshot_sha256",
+      "pass": true
+    },
+    {
+      "snippet": "mobile.video_sha256",
+      "pass": true
+    },
+    {
+      "snippet": "firstThreeScore",
+      "pass": true
+    },
+    {
+      "snippet": "first_three_minute_score",
+      "pass": true
+    },
+    {
+      "snippet": "WORKBENCH-023",
+      "pass": true
+    },
+    {
+      "snippet": "document.getElementById(\"firstThreeScore\").value",
+      "pass": true
+    },
+    {
+      "snippet": "asset manifest의 실제 파일 해시와 일치",
+      "pass": true
+    },
+    {
+      "snippet": "npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+      "pass": true
+    },
+    {
+      "snippet": "decision=go",
+      "pass": true
+    },
+    {
+      "snippet": "public_test_ready=true",
+      "pass": true
+    },
+    {
+      "snippet": "npm run qa:part1:gates",
+      "pass": true
+    },
+    {
+      "snippet": "npm run qa:part1:manual-proof",
+      "pass": true
+    },
+    {
+      "snippet": "npm run qa:part1:goal-blockers",
+      "pass": true
+    },
+    {
+      "snippet": "Public GO를 선언하지 않는다",
+      "pass": true
+    },
+    {
+      "snippet": "npm run ops:part1:post-manual-review-packet",
+      "pass": true
+    },
+    {
+      "snippet": "npm run ops:part1:post-manual-gemini-prompt",
+      "pass": true
+    },
+    {
+      "snippet": "npm run qa:part1:post-manual-gemini-prompt",
+      "pass": true
+    },
+    {
+      "snippet": "npm run qa:part1:post-manual-gemini-review-runner",
+      "pass": true
+    },
+    {
+      "snippet": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.md",
+      "pass": true
+    },
+    {
+      "snippet": "usage_unavailable",
+      "pass": true
+    },
+    {
+      "snippet": "docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json",
+      "pass": true
+    },
+    {
+      "snippet": "review_source_fingerprint",
+      "pass": true
+    },
+    {
+      "snippet": "PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+      "pass": true
+    },
+    {
+      "snippet": "PART1_PUBLIC_TEST_GATE_AUDIT.json",
+      "pass": true
+    },
+    {
+      "snippet": "PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json",
+      "pass": true
+    },
+    {
+      "snippet": "PART1_RELEASE_CANDIDATE_FRESHNESS_AUDIT.json",
+      "pass": true
+    },
+    {
+      "snippet": "npm run qa:part1:post-manual-template",
+      "pass": true
+    },
+    {
+      "snippet": "node scripts/verify-part1-post-manual-98-status.mjs --self-test-stale-review-fingerprint",
+      "pass": true
+    },
+    {
+      "snippet": "npm run qa:part1:post-manual-98",
+      "pass": true
+    },
+    {
+      "snippet": "npm run qa:part1:post-manual-closeout-chain",
+      "pass": true
+    },
+    {
+      "snippet": "npm run ops:part1:post-manual-closeout-chain -- --execute --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+      "pass": true
+    },
+    {
+      "snippet": "npm run qa:part1:98-chain",
+      "pass": true
+    },
+    {
+      "snippet": "npm run qa:part1:completion-path",
+      "pass": true
+    },
+    {
+      "snippet": "completion_proven=true",
+      "pass": true
+    },
+    {
+      "snippet": "goal_achieved=true",
+      "pass": true
+    },
+    {
+      "snippet": "real_goal_achieved=true",
+      "pass": true
+    },
+    {
+      "snippet": "Git commit, push, reset, stash, clean, delete, deploy",
+      "pass": true
+    }
+  ],
+  "forbidden_checks": [],
+  "forbidden_hits": [],
+  "mojibake_free": true,
+  "public_go_allowed": false,
+  "note": "이 감사는 post-manual closeout runbook이 workbench-first 실제 수동 증거, asset hash handoff, post-manual 98+ 재판정, 최종 QA 체인, Public GO 금지선을 정상 한국어로 설명하는지 확인한다. Public GO 자체를 증명하지는 않는다."
+}

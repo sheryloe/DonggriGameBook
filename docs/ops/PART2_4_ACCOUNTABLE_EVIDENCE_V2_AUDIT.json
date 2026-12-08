@@ -1,0 +1,118 @@
+{
+  "schema": "donggrol.part_human_evidence_readiness_audit.v2",
+  "generated_at": "2026-08-02T03:51:45.905Z",
+  "pass": true,
+  "status": "operator_ready_real_human_evidence_pending",
+  "checks": [
+    {
+      "id": "ACCOUNTABLE-V2-001",
+      "pass": true,
+      "detail": "kit and input schema are v2"
+    },
+    {
+      "id": "ACCOUNTABLE-V2-002",
+      "pass": true,
+      "detail": "all templates match current Part-projected sources and remain non-proof templates"
+    },
+    {
+      "id": "ACCOUNTABLE-V2-003",
+      "pass": true,
+      "detail": "audio 94=P2 35/P3 20/P4 39 and visual 109=P2 26/P3 38/P4 45"
+    },
+    {
+      "id": "ACCOUNTABLE-V2-004",
+      "pass": true,
+      "detail": "only the three Wave 11 P4 exact-hash approvals are inherited"
+    },
+    {
+      "id": "ACCOUNTABLE-V2-005",
+      "pass": true,
+      "detail": "three blind sessions plus both physical device modes per Part"
+    },
+    {
+      "id": "ACCOUNTABLE-V2-006",
+      "pass": true,
+      "detail": "writer, importer, audit, and negative aliases are registered"
+    },
+    {
+      "id": "ACCOUNTABLE-V2-007",
+      "pass": true,
+      "detail": "template generation cannot create human proof, score uplift, or release GO"
+    },
+    {
+      "id": "ACCOUNTABLE-V2-008",
+      "pass": true,
+      "detail": "only current quality-passed versioned attempts can be selected"
+    }
+  ],
+  "parts": [
+    {
+      "part_id": "P2",
+      "pass": true,
+      "safe_template": true,
+      "source_binding_matches": true,
+      "audio_rows": 35,
+      "audio_rows_by_channel": {
+        "bgm": 7,
+        "sfx": 4,
+        "voice": 12,
+        "scene_voice": 12
+      },
+      "visual_rows": 26,
+      "inherited_exact_hash_visual_approvals": 0,
+      "blind_sessions": 3,
+      "device_modes": [
+        "web_pwa",
+        "toss_webview"
+      ],
+      "accepted_attempt": null
+    },
+    {
+      "part_id": "P3",
+      "pass": true,
+      "safe_template": true,
+      "source_binding_matches": true,
+      "audio_rows": 20,
+      "audio_rows_by_channel": {
+        "bgm": 5,
+        "sfx": 4,
+        "voice": 11,
+        "scene_voice": 0
+      },
+      "visual_rows": 38,
+      "inherited_exact_hash_visual_approvals": 0,
+      "blind_sessions": 3,
+      "device_modes": [
+        "web_pwa",
+        "toss_webview"
+      ],
+      "accepted_attempt": null
+    },
+    {
+      "part_id": "P4",
+      "pass": true,
+      "safe_template": true,
+      "source_binding_matches": true,
+      "audio_rows": 39,
+      "audio_rows_by_channel": {
+        "bgm": 12,
+        "sfx": 10,
+        "voice": 17,
+        "scene_voice": 0
+      },
+      "visual_rows": 45,
+      "inherited_exact_hash_visual_approvals": 3,
+      "blind_sessions": 3,
+      "device_modes": [
+        "web_pwa",
+        "toss_webview"
+      ],
+      "accepted_attempt": null
+    }
+  ],
+  "human_evidence_proven": false,
+  "scorecard_recompute_allowed": false,
+  "public_go_allowed": false,
+  "app_go_allowed": false,
+  "release_go_allowed": false
+}

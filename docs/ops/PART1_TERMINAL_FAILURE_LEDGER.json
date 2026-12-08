@@ -1,0 +1,5801 @@
+{
+  "schema": "donggrol.p1_terminal_failure_signature_ledger.v1",
+  "status": "authority-bound",
+  "count_contract": {
+    "total": 268,
+    "authored_hazard_effects": 132,
+    "travel_contamination": 62,
+    "combat_exposure": 62,
+    "deadline_triggers": 12,
+    "killed": 83,
+    "turned": 173,
+    "deadline": 12
+  },
+  "derived_main_mission_failure_rules": [
+    {
+      "chapter_id": "CH01",
+      "trigger": "terminal_death_in_current_chapter",
+      "counted_separately": false
+    },
+    {
+      "chapter_id": "CH02",
+      "trigger": "terminal_death_in_current_chapter",
+      "counted_separately": false
+    },
+    {
+      "chapter_id": "CH03",
+      "trigger": "terminal_death_in_current_chapter",
+      "counted_separately": false
+    },
+    {
+      "chapter_id": "CH04",
+      "trigger": "terminal_death_in_current_chapter",
+      "counted_separately": false
+    },
+    {
+      "chapter_id": "CH05",
+      "trigger": "terminal_death_in_current_chapter",
+      "counted_separately": false
+    }
+  ],
+  "unreachable_authored_kinds": [
+    "collapsed"
+  ],
+  "source_hashes": {
+    "private/content/data/chapters/ch01.json": "612aee0ba994ab28558c437c1553fa8ab4eb3d2b8999e75615bd0dcda8aac835",
+    "private/content/data/chapters/ch02.json": "969dafad7f9bb7db9b39a90f894713a4a1738578f3efd2318632da54a3480937",
+    "private/content/data/chapters/ch03.json": "3c4736a5bc37629383030732d4021c8035ce5abc1f342ef6fae71d41d23bedf9",
+    "private/content/data/chapters/ch04.json": "e7679fc52c0117443422acfccf9a66d7ecf1ca579dbb19377d89acefbe2f5f95",
+    "private/content/data/chapters/ch05.json": "7797fe7f90a1d75ee5d3e6cebe7f815f56bfe92b3737c01024389601b4cae6ee",
+    "apps/part1/src/utils/survival.ts": "be6d9b6c5c5d9ba2cc56b2e72a0228127b4557fe9af07d125a2e23c960ebe52b"
+  },
+  "rows_sha256": "9dadedcc01c3a27ff3af813a709c44b0fbc948036d5035fd2191dbd7c7509ee0",
+  "rows": [
+    {
+      "signature_id": "TF::CH01::deadline::deadline_chapter_exit::qt_ch01_writer",
+      "kind": "deadline",
+      "source_type": "deadline_chapter_exit",
+      "chapter_id": "CH01",
+      "quest_id": "qt_ch01_writer",
+      "preceding_risk_signal": "chapter_exit_unresolved_quest",
+      "restart_point": {
+        "mode": "deadline_resume",
+        "screen_id": "RESULT",
+        "event_id": null,
+        "acknowledgement_required": false
+      }
+    },
+    {
+      "signature_id": "TF::CH01::deadline::deadline_elapsed::qt_ch01_writer",
+      "kind": "deadline",
+      "source_type": "deadline_elapsed",
+      "chapter_id": "CH01",
+      "quest_id": "qt_ch01_writer",
+      "preceding_risk_signal": "deadline_urgency_or_action_projection",
+      "restart_point": {
+        "mode": "deadline_resume",
+        "screen_id": "DEADLINE_CONSEQUENCE",
+        "event_id": null,
+        "acknowledgement_required": false
+      }
+    },
+    {
+      "signature_id": "TF::CH01::killed::choice_effect::EV_CH01_ARCHIVE_AMBUSH::ch01_archive_fight::0",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-05",
+      "event_id": "EV_CH01_ARCHIVE_AMBUSH",
+      "choice_id": "ch01_archive_fight",
+      "effect_index": 0,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::killed::choice_effect::EV_CH01_BOSS_BROADCAST::ch01_boss_broadcast_live::2",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-06",
+      "event_id": "EV_CH01_BOSS_BROADCAST",
+      "choice_id": "ch01_boss_broadcast_live",
+      "effect_index": 2,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::killed::choice_effect::EV_CH01_CORRIDOR_TRAP::ch01_corridor_dash::0",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-04",
+      "event_id": "EV_CH01_CORRIDOR_TRAP",
+      "choice_id": "ch01_corridor_dash",
+      "effect_index": 0,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 6
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::killed::choice_effect::EV_CH01_STAIRWELL_AMBUSH::ch01_stairwell_dark::1",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-04",
+      "event_id": "EV_CH01_STAIRWELL_AMBUSH",
+      "choice_id": "ch01_stairwell_dark",
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::killed::combat_defeat_effect::EV_CH01_ARCHIVE_AMBUSH::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-05",
+      "event_id": "EV_CH01_ARCHIVE_AMBUSH",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 10
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::killed::combat_defeat_effect::EV_CH01_BOSS_BROADCAST::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-06",
+      "event_id": "EV_CH01_BOSS_BROADCAST",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 23
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::killed::combat_defeat_effect::EV_CH01_CONCOURSE_SKIRMISH::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-02",
+      "event_id": "EV_CH01_CONCOURSE_SKIRMISH",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 7
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::killed::combat_defeat_effect::EV_CH01_PATROL_AMBUSH::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-02",
+      "event_id": "EV_CH01_PATROL_AMBUSH",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 7
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::killed::combat_defeat_effect::EV_CH01_SECURITY_CLEAR::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-04",
+      "event_id": "EV_CH01_SECURITY_CLEAR",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 13
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::killed::combat_defeat_effect::EV_CH01_SIGNAL_RELAY_DEFENSE::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-07",
+      "event_id": "EV_CH01_SIGNAL_RELAY_DEFENSE",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 10
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::killed::combat_exposure::EV_CH01_ARCHIVE_AMBUSH",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH01",
+      "node_id": "YD-05",
+      "event_id": "EV_CH01_ARCHIVE_AMBUSH",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch01_archive_medium",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::killed::combat_exposure::EV_CH01_BOSS_BROADCAST",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH01",
+      "node_id": "YD-06",
+      "event_id": "EV_CH01_BOSS_BROADCAST",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch01_boss_broadcast",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::killed::combat_exposure::EV_CH01_CONCOURSE_SKIRMISH",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH01",
+      "node_id": "YD-02",
+      "event_id": "EV_CH01_CONCOURSE_SKIRMISH",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch01_street_low",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::killed::combat_exposure::EV_CH01_PATROL_AMBUSH",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH01",
+      "node_id": "YD-02",
+      "event_id": "EV_CH01_PATROL_AMBUSH",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch01_street_low",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::killed::combat_exposure::EV_CH01_SECURITY_CLEAR",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH01",
+      "node_id": "YD-04",
+      "event_id": "EV_CH01_SECURITY_CLEAR",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch01_archive_medium",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::killed::combat_exposure::EV_CH01_SIGNAL_RELAY_DEFENSE",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH01",
+      "node_id": "YD-07",
+      "event_id": "EV_CH01_SIGNAL_RELAY_DEFENSE",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch01_archive_medium",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::killed::combat_exposure::EV_CH01_STAIRWELL_AMBUSH",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH01",
+      "node_id": "YD-04",
+      "event_id": "EV_CH01_STAIRWELL_AMBUSH",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch01_archive_medium",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::choice_effect::EV_CH01_ARCHIVE_AMBUSH::ch01_archive_wade::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-05",
+      "event_id": "EV_CH01_ARCHIVE_AMBUSH",
+      "choice_id": "ch01_archive_wade",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 3
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::choice_effect::EV_CH01_ARCHIVE_DECISION::ch01_archive_open::2",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-05",
+      "event_id": "EV_CH01_ARCHIVE_DECISION",
+      "choice_id": "ch01_archive_open",
+      "effect_index": 2,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 8
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::choice_effect::EV_CH01_ARCHIVE_KEYPAD::ch01_archive_bypass::2",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-05",
+      "event_id": "EV_CH01_ARCHIVE_KEYPAD",
+      "choice_id": "ch01_archive_bypass",
+      "effect_index": 2,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::choice_effect::EV_CH01_ARCHIVE_KEYPAD::ch01_archive_emergency::2",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-05",
+      "event_id": "EV_CH01_ARCHIVE_KEYPAD",
+      "choice_id": "ch01_archive_emergency",
+      "effect_index": 2,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 4
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::choice_effect::EV_CH01_ARCHIVE_RUINS::ch01_archive_detour::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-05",
+      "event_id": "EV_CH01_ARCHIVE_RUINS",
+      "choice_id": "ch01_archive_detour",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 1
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::choice_effect::EV_CH01_CACHE_SEARCH::ch01_cache_open::2",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-05",
+      "event_id": "EV_CH01_CACHE_SEARCH",
+      "choice_id": "ch01_cache_open",
+      "effect_index": 2,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::choice_effect::EV_CH01_CONTROL_RESTORE::ch01_control_bypass::1",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-04",
+      "event_id": "EV_CH01_CONTROL_RESTORE",
+      "choice_id": "ch01_control_bypass",
+      "effect_index": 1,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 3
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::choice_effect::EV_CH01_ESCAPE_RUN::ch01_escape_safe::1",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-08",
+      "event_id": "EV_CH01_ESCAPE_RUN",
+      "choice_id": "ch01_escape_safe",
+      "effect_index": 1,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 1
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::choice_effect::EV_CH01_LOBBY_LOCKDOWN::ch01_lobby_force::3",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-03",
+      "event_id": "EV_CH01_LOBBY_LOCKDOWN",
+      "choice_id": "ch01_lobby_force",
+      "effect_index": 3,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::choice_effect::EV_CH01_LOBBY_LOCKDOWN::ch01_lobby_manual::3",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-03",
+      "event_id": "EV_CH01_LOBBY_LOCKDOWN",
+      "choice_id": "ch01_lobby_manual",
+      "effect_index": 3,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 1
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::choice_effect::EV_CH01_LOBBY_SEARCH::ch01_lobby_archive::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-03",
+      "event_id": "EV_CH01_LOBBY_SEARCH",
+      "choice_id": "ch01_lobby_archive",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::choice_effect::EV_CH01_LOCKDOWN::ch01_lockdown_archive::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-03",
+      "event_id": "EV_CH01_LOCKDOWN",
+      "choice_id": "ch01_lockdown_archive",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::choice_effect::EV_CH01_POWER_RELAY::ch01_relay_repair::2",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-07",
+      "event_id": "EV_CH01_POWER_RELAY",
+      "choice_id": "ch01_relay_repair",
+      "effect_index": 2,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 1
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::choice_effect::EV_CH01_POWER_RESET::ch01_power_bypass::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-05",
+      "event_id": "EV_CH01_POWER_RESET",
+      "choice_id": "ch01_power_bypass",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 3
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::choice_effect::EV_CH01_ROOFTOP_CALIBRATION::ch01_signal_spare::1",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-07",
+      "event_id": "EV_CH01_ROOFTOP_CALIBRATION",
+      "choice_id": "ch01_signal_spare",
+      "effect_index": 1,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::choice_effect::EV_CH01_SIGNAL_CALIBRATION::ch01_signal_force::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-07",
+      "event_id": "EV_CH01_SIGNAL_CALIBRATION",
+      "choice_id": "ch01_signal_force",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::combat_defeat_effect::EV_CH01_ARCHIVE_AMBUSH::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-05",
+      "event_id": "EV_CH01_ARCHIVE_AMBUSH",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 8
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::combat_defeat_effect::EV_CH01_BOSS_BROADCAST::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-06",
+      "event_id": "EV_CH01_BOSS_BROADCAST",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 15
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::combat_defeat_effect::EV_CH01_CONCOURSE_SKIRMISH::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-02",
+      "event_id": "EV_CH01_CONCOURSE_SKIRMISH",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 5
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::combat_defeat_effect::EV_CH01_PATROL_AMBUSH::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-02",
+      "event_id": "EV_CH01_PATROL_AMBUSH",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 6
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::combat_defeat_effect::EV_CH01_SECURITY_CLEAR::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-04",
+      "event_id": "EV_CH01_SECURITY_CLEAR",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 10
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::combat_defeat_effect::EV_CH01_SIGNAL_RELAY_DEFENSE::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH01",
+      "node_id": "YD-07",
+      "event_id": "EV_CH01_SIGNAL_RELAY_DEFENSE",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 8
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::combat_exposure::EV_CH01_ARCHIVE_AMBUSH",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH01",
+      "node_id": "YD-05",
+      "event_id": "EV_CH01_ARCHIVE_AMBUSH",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch01_archive_medium",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::combat_exposure::EV_CH01_BOSS_BROADCAST",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH01",
+      "node_id": "YD-06",
+      "event_id": "EV_CH01_BOSS_BROADCAST",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch01_boss_broadcast",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::combat_exposure::EV_CH01_CONCOURSE_SKIRMISH",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH01",
+      "node_id": "YD-02",
+      "event_id": "EV_CH01_CONCOURSE_SKIRMISH",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch01_street_low",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::combat_exposure::EV_CH01_PATROL_AMBUSH",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH01",
+      "node_id": "YD-02",
+      "event_id": "EV_CH01_PATROL_AMBUSH",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch01_street_low",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::combat_exposure::EV_CH01_SECURITY_CLEAR",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH01",
+      "node_id": "YD-04",
+      "event_id": "EV_CH01_SECURITY_CLEAR",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch01_archive_medium",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::combat_exposure::EV_CH01_SIGNAL_RELAY_DEFENSE",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH01",
+      "node_id": "YD-07",
+      "event_id": "EV_CH01_SIGNAL_RELAY_DEFENSE",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch01_archive_medium",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::combat_exposure::EV_CH01_STAIRWELL_AMBUSH",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH01",
+      "node_id": "YD-04",
+      "event_id": "EV_CH01_STAIRWELL_AMBUSH",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch01_archive_medium",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::travel_contamination::YD-02::YD-03",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH01",
+      "node_id": "YD-02",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "YD-03",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 3,
+        "noise": 2,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::travel_contamination::YD-03::YD-04",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH01",
+      "node_id": "YD-03",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "YD-04",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 1,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::travel_contamination::YD-03::YD-05",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH01",
+      "node_id": "YD-03",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "YD-05",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 3,
+        "noise": 1,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::travel_contamination::YD-04::YD-03",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH01",
+      "node_id": "YD-04",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "YD-03",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 1,
+        "noise": 1,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::travel_contamination::YD-04::YD-06",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH01",
+      "node_id": "YD-04",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "YD-06",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 3,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::travel_contamination::YD-04::YD-07",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH01",
+      "node_id": "YD-04",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "YD-07",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 3,
+        "noise": 2,
+        "contamination": 3
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::travel_contamination::YD-05::YD-04",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH01",
+      "node_id": "YD-05",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "YD-04",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 1,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::travel_contamination::YD-05::YD-07",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH01",
+      "node_id": "YD-05",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "YD-07",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 3,
+        "noise": 1,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::travel_contamination::YD-06::YD-08",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH01",
+      "node_id": "YD-06",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "YD-08",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 4,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::travel_contamination::YD-07::YD-06",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH01",
+      "node_id": "YD-07",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "YD-06",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 3,
+        "noise": 2,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH01::turned::travel_contamination::YD-07::YD-08",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH01",
+      "node_id": "YD-07",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "YD-08",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 1,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::deadline::deadline_chapter_exit::qt_ch02_scan",
+      "kind": "deadline",
+      "source_type": "deadline_chapter_exit",
+      "chapter_id": "CH02",
+      "quest_id": "qt_ch02_scan",
+      "preceding_risk_signal": "chapter_exit_unresolved_quest",
+      "restart_point": {
+        "mode": "deadline_resume",
+        "screen_id": "RESULT",
+        "event_id": null,
+        "acknowledgement_required": false
+      }
+    },
+    {
+      "signature_id": "TF::CH02::deadline::deadline_chapter_exit::qt_ch02_sluice",
+      "kind": "deadline",
+      "source_type": "deadline_chapter_exit",
+      "chapter_id": "CH02",
+      "quest_id": "qt_ch02_sluice",
+      "preceding_risk_signal": "chapter_exit_unresolved_quest",
+      "restart_point": {
+        "mode": "deadline_resume",
+        "screen_id": "RESULT",
+        "event_id": null,
+        "acknowledgement_required": false
+      }
+    },
+    {
+      "signature_id": "TF::CH02::deadline::deadline_elapsed::qt_ch02_scan",
+      "kind": "deadline",
+      "source_type": "deadline_elapsed",
+      "chapter_id": "CH02",
+      "quest_id": "qt_ch02_scan",
+      "preceding_risk_signal": "deadline_urgency_or_action_projection",
+      "restart_point": {
+        "mode": "deadline_resume",
+        "screen_id": "DEADLINE_CONSEQUENCE",
+        "event_id": null,
+        "acknowledgement_required": false
+      }
+    },
+    {
+      "signature_id": "TF::CH02::deadline::deadline_elapsed::qt_ch02_sluice",
+      "kind": "deadline",
+      "source_type": "deadline_elapsed",
+      "chapter_id": "CH02",
+      "quest_id": "qt_ch02_sluice",
+      "preceding_risk_signal": "deadline_urgency_or_action_projection",
+      "restart_point": {
+        "mode": "deadline_resume",
+        "screen_id": "DEADLINE_CONSEQUENCE",
+        "event_id": null,
+        "acknowledgement_required": false
+      }
+    },
+    {
+      "signature_id": "TF::CH02::killed::choice_effect::EV_CH02_DROWNED_AMBUSH::ch02_ambush_push::1",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-05",
+      "event_id": "EV_CH02_DROWNED_AMBUSH",
+      "choice_id": "ch02_ambush_push",
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::killed::choice_effect::EV_CH02_PIER_AMBUSH::ch02_pier_lit::1",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-05",
+      "event_id": "EV_CH02_PIER_AMBUSH",
+      "choice_id": "ch02_pier_lit",
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::killed::choice_effect::EV_CH02_SUBMERGED_AMBUSH::ch02_ambush_fight::0",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-04",
+      "event_id": "EV_CH02_SUBMERGED_AMBUSH",
+      "choice_id": "ch02_ambush_fight",
+      "effect_index": 0,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 3
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::killed::choice_effect::EV_CH02_WATERLOGGED_AMBUSH::ch02_ambush_clear::0",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-04",
+      "event_id": "EV_CH02_WATERLOGGED_AMBUSH",
+      "choice_id": "ch02_ambush_clear",
+      "effect_index": 0,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::killed::combat_defeat_effect::EV_CH02_DROWNED_AMBUSH::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-05",
+      "event_id": "EV_CH02_DROWNED_AMBUSH",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 17
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::killed::combat_defeat_effect::EV_CH02_FLOOD_AMBUSH::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-01",
+      "event_id": "EV_CH02_FLOOD_AMBUSH",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 6
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::killed::combat_defeat_effect::EV_CH02_GATE_ASSAULT::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-06",
+      "event_id": "EV_CH02_GATE_ASSAULT",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 8
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::killed::combat_defeat_effect::EV_CH02_SLUICE_BOSS::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-06",
+      "event_id": "EV_CH02_SLUICE_BOSS",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 17
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::killed::combat_defeat_effect::EV_CH02_SUBMERGED_AMBUSH::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-04",
+      "event_id": "EV_CH02_SUBMERGED_AMBUSH",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 8
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::killed::combat_defeat_effect::EV_CH02_WATERLOGGED_AMBUSH::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-04",
+      "event_id": "EV_CH02_WATERLOGGED_AMBUSH",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 8
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::killed::combat_exposure::EV_CH02_DROWNED_AMBUSH",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH02",
+      "node_id": "NR-05",
+      "event_id": "EV_CH02_DROWNED_AMBUSH",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch02_water_market",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::killed::combat_exposure::EV_CH02_FLOOD_AMBUSH",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH02",
+      "node_id": "NR-01",
+      "event_id": "EV_CH02_FLOOD_AMBUSH",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch02_water_market",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::killed::combat_exposure::EV_CH02_GATE_ASSAULT",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH02",
+      "node_id": "NR-06",
+      "event_id": "EV_CH02_GATE_ASSAULT",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch02_water_market",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::killed::combat_exposure::EV_CH02_PIER_AMBUSH",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH02",
+      "node_id": "NR-05",
+      "event_id": "EV_CH02_PIER_AMBUSH",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch02_water_market",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::killed::combat_exposure::EV_CH02_SLUICE_BOSS",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH02",
+      "node_id": "NR-06",
+      "event_id": "EV_CH02_SLUICE_BOSS",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch02_boss_gate",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::killed::combat_exposure::EV_CH02_SUBMERGED_AMBUSH",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH02",
+      "node_id": "NR-04",
+      "event_id": "EV_CH02_SUBMERGED_AMBUSH",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch02_water_market",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::killed::combat_exposure::EV_CH02_WATERLOGGED_AMBUSH",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH02",
+      "node_id": "NR-04",
+      "event_id": "EV_CH02_WATERLOGGED_AMBUSH",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch02_water_market",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::choice_effect::EV_CH02_CHANNEL_CLEAR::ch02_channel_bypass::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-03",
+      "event_id": "EV_CH02_CHANNEL_CLEAR",
+      "choice_id": "ch02_channel_bypass",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 3
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::choice_effect::EV_CH02_COLD_SEAL::ch02_cold_manual::1",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-03",
+      "event_id": "EV_CH02_COLD_SEAL",
+      "choice_id": "ch02_cold_manual",
+      "effect_index": 1,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 3
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::choice_effect::EV_CH02_DRAINAGE_CTRL::ch02_drainage_open::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-04",
+      "event_id": "EV_CH02_DRAINAGE_CTRL",
+      "choice_id": "ch02_drainage_open",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::choice_effect::EV_CH02_ENTRY::ch02_entry_go::1",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-01",
+      "event_id": "EV_CH02_ENTRY",
+      "choice_id": "ch02_entry_go",
+      "effect_index": 1,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::choice_effect::EV_CH02_MARKET_LOCKDOWN::ch02_market_clear::3",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-02",
+      "event_id": "EV_CH02_MARKET_LOCKDOWN",
+      "choice_id": "ch02_market_clear",
+      "effect_index": 3,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 4
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::choice_effect::EV_CH02_MARKET_SWEEP::ch02_market_storage::1",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-02",
+      "event_id": "EV_CH02_MARKET_SWEEP",
+      "choice_id": "ch02_market_storage",
+      "effect_index": 1,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 4
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::choice_effect::EV_CH02_PIER_BARGAIN::ch02_pier_land::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-05",
+      "event_id": "EV_CH02_PIER_BARGAIN",
+      "choice_id": "ch02_pier_land",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 5
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::choice_effect::EV_CH02_PIER_SIGNAL::ch02_pier_signal_skip::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-05",
+      "event_id": "EV_CH02_PIER_SIGNAL",
+      "choice_id": "ch02_pier_signal_skip",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::choice_effect::EV_CH02_SLICE_ESCAPE::ch02_escape_land::1",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-07",
+      "event_id": "EV_CH02_SLICE_ESCAPE",
+      "choice_id": "ch02_escape_land",
+      "effect_index": 1,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 1
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::choice_effect::EV_CH02_SLUICE_DIAGNOSTIC::ch02_sluice_bypass::2",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-06",
+      "event_id": "EV_CH02_SLUICE_DIAGNOSTIC",
+      "choice_id": "ch02_sluice_bypass",
+      "effect_index": 2,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::choice_effect::EV_CH02_SLUICE_OVERRIDE::ch02_sluice_bypass::1",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-06",
+      "event_id": "EV_CH02_SLUICE_OVERRIDE",
+      "choice_id": "ch02_sluice_bypass",
+      "effect_index": 1,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::choice_effect::EV_CH02_TIDE_SCAN::ch02_scan_cold::2",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-02",
+      "event_id": "EV_CH02_TIDE_SCAN",
+      "choice_id": "ch02_scan_cold",
+      "effect_index": 2,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::choice_effect::EV_CH02_WATERLOGGED_AMBUSH::ch02_waterlogged_detour::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-04",
+      "event_id": "EV_CH02_WATERLOGGED_AMBUSH",
+      "choice_id": "ch02_waterlogged_detour",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::choice_effect::EV_CH02_WATERWAY_CHECK::ch02_waterway_cold::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-02",
+      "event_id": "EV_CH02_WATERWAY_CHECK",
+      "choice_id": "ch02_waterway_cold",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 1
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::combat_defeat_effect::EV_CH02_DROWNED_AMBUSH::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-05",
+      "event_id": "EV_CH02_DROWNED_AMBUSH",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 12
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::combat_defeat_effect::EV_CH02_FLOOD_AMBUSH::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-01",
+      "event_id": "EV_CH02_FLOOD_AMBUSH",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 6
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::combat_defeat_effect::EV_CH02_GATE_ASSAULT::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-06",
+      "event_id": "EV_CH02_GATE_ASSAULT",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 6
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::combat_defeat_effect::EV_CH02_SLUICE_BOSS::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-06",
+      "event_id": "EV_CH02_SLUICE_BOSS",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 20
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::combat_defeat_effect::EV_CH02_SUBMERGED_AMBUSH::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-04",
+      "event_id": "EV_CH02_SUBMERGED_AMBUSH",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 8
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::combat_defeat_effect::EV_CH02_WATERLOGGED_AMBUSH::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH02",
+      "node_id": "NR-04",
+      "event_id": "EV_CH02_WATERLOGGED_AMBUSH",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 6
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::combat_exposure::EV_CH02_DROWNED_AMBUSH",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH02",
+      "node_id": "NR-05",
+      "event_id": "EV_CH02_DROWNED_AMBUSH",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch02_water_market",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::combat_exposure::EV_CH02_FLOOD_AMBUSH",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH02",
+      "node_id": "NR-01",
+      "event_id": "EV_CH02_FLOOD_AMBUSH",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch02_water_market",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::combat_exposure::EV_CH02_GATE_ASSAULT",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH02",
+      "node_id": "NR-06",
+      "event_id": "EV_CH02_GATE_ASSAULT",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch02_water_market",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::combat_exposure::EV_CH02_PIER_AMBUSH",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH02",
+      "node_id": "NR-05",
+      "event_id": "EV_CH02_PIER_AMBUSH",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch02_water_market",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::combat_exposure::EV_CH02_SLUICE_BOSS",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH02",
+      "node_id": "NR-06",
+      "event_id": "EV_CH02_SLUICE_BOSS",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch02_boss_gate",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::combat_exposure::EV_CH02_SUBMERGED_AMBUSH",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH02",
+      "node_id": "NR-04",
+      "event_id": "EV_CH02_SUBMERGED_AMBUSH",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch02_water_market",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::combat_exposure::EV_CH02_WATERLOGGED_AMBUSH",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH02",
+      "node_id": "NR-04",
+      "event_id": "EV_CH02_WATERLOGGED_AMBUSH",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch02_water_market",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::event_on_enter::EV_CH02_FLOOD_AMBUSH::none::0",
+      "kind": "turned",
+      "source_type": "event_on_enter",
+      "chapter_id": "CH02",
+      "node_id": "NR-01",
+      "event_id": "EV_CH02_FLOOD_AMBUSH",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "map_combat_node",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::travel_contamination::NR-01::NR-02",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH02",
+      "node_id": "NR-01",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "NR-02",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 3,
+        "noise": 1,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::travel_contamination::NR-02::NR-03",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH02",
+      "node_id": "NR-02",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "NR-03",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 2,
+        "contamination": 3
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::travel_contamination::NR-02::NR-04",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH02",
+      "node_id": "NR-02",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "NR-04",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 1,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::travel_contamination::NR-03::NR-04",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH02",
+      "node_id": "NR-03",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "NR-04",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 2,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::travel_contamination::NR-03::NR-05",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH02",
+      "node_id": "NR-03",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "NR-05",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 3,
+        "noise": 2,
+        "contamination": 3
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::travel_contamination::NR-04::NR-05",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH02",
+      "node_id": "NR-04",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "NR-05",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 1,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::travel_contamination::NR-04::NR-06",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH02",
+      "node_id": "NR-04",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "NR-06",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 3,
+        "noise": 2,
+        "contamination": 3
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::travel_contamination::NR-05::NR-06",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH02",
+      "node_id": "NR-05",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "NR-06",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 3,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::travel_contamination::NR-05::NR-07",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH02",
+      "node_id": "NR-05",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "NR-07",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 1,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::travel_contamination::NR-06::NR-05",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH02",
+      "node_id": "NR-06",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "NR-05",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 2,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH02::turned::travel_contamination::NR-06::NR-07",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH02",
+      "node_id": "NR-06",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "NR-07",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 1,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::deadline::deadline_chapter_exit::qt_ch03_rescue",
+      "kind": "deadline",
+      "source_type": "deadline_chapter_exit",
+      "chapter_id": "CH03",
+      "quest_id": "qt_ch03_rescue",
+      "preceding_risk_signal": "chapter_exit_unresolved_quest",
+      "restart_point": {
+        "mode": "deadline_resume",
+        "screen_id": "RESULT",
+        "event_id": null,
+        "acknowledgement_required": false
+      }
+    },
+    {
+      "signature_id": "TF::CH03::deadline::deadline_elapsed::qt_ch03_rescue",
+      "kind": "deadline",
+      "source_type": "deadline_elapsed",
+      "chapter_id": "CH03",
+      "quest_id": "qt_ch03_rescue",
+      "preceding_risk_signal": "deadline_urgency_or_action_projection",
+      "restart_point": {
+        "mode": "deadline_resume",
+        "screen_id": "DEADLINE_CONSEQUENCE",
+        "event_id": null,
+        "acknowledgement_required": false
+      }
+    },
+    {
+      "signature_id": "TF::CH03::killed::choice_effect::EV_CH03_BOSS_GARDEN::ch03_boss_garden_people::1",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-08",
+      "event_id": "EV_CH03_BOSS_GARDEN",
+      "choice_id": "ch03_boss_garden_people",
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::killed::choice_effect::EV_CH03_EXTRACTION_PRESSURE::ch03_extract_push::0",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-08",
+      "event_id": "EV_CH03_EXTRACTION_PRESSURE",
+      "choice_id": "ch03_extract_push",
+      "effect_index": 0,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 4
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::killed::choice_effect::EV_CH03_SHOWROOM_AMBUSH::ch03_showroom_clear::0",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-04",
+      "event_id": "EV_CH03_SHOWROOM_AMBUSH",
+      "choice_id": "ch03_showroom_clear",
+      "effect_index": 0,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::killed::choice_effect::EV_CH03_SKYBRIDGE_ACCESS::ch03_skip_skybridge_wind::0",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-06",
+      "event_id": "EV_CH03_SKYBRIDGE_ACCESS",
+      "choice_id": "ch03_skip_skybridge_wind",
+      "effect_index": 0,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::killed::choice_effect::EV_CH03_UPPER_SECURITY_SWEEP::ch03_upper_divert::0",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-06",
+      "event_id": "EV_CH03_UPPER_SECURITY_SWEEP",
+      "choice_id": "ch03_upper_divert",
+      "effect_index": 0,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::killed::combat_defeat_effect::EV_CH03_BOSS_GARDEN::none::0",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-08",
+      "event_id": "EV_CH03_BOSS_GARDEN",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 20
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::killed::combat_defeat_effect::EV_CH03_SERVICE_AMBUSH::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-02",
+      "event_id": "EV_CH03_SERVICE_AMBUSH",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 7
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::killed::combat_defeat_effect::EV_CH03_SERVICE_SPIRAL::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-02",
+      "event_id": "EV_CH03_SERVICE_SPIRAL",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 7
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::killed::combat_defeat_effect::EV_CH03_SHOWROOM_AMBUSH::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-04",
+      "event_id": "EV_CH03_SHOWROOM_AMBUSH",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 8
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::killed::combat_defeat_effect::EV_CH03_STAIR_AMBUSH::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-03",
+      "event_id": "EV_CH03_STAIR_AMBUSH",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 12
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::killed::combat_defeat_effect::EV_CH03_UPPER_SECURITY_SWEEP::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-06",
+      "event_id": "EV_CH03_UPPER_SECURITY_SWEEP",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 7
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::killed::combat_exposure::EV_CH03_BOSS_GARDEN",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH03",
+      "node_id": "JS-08",
+      "event_id": "EV_CH03_BOSS_GARDEN",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch03_boss_garden",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::killed::combat_exposure::EV_CH03_SERVICE_AMBUSH",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH03",
+      "node_id": "JS-02",
+      "event_id": "EV_CH03_SERVICE_AMBUSH",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch03_tower_mid",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::killed::combat_exposure::EV_CH03_SERVICE_SPIRAL",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH03",
+      "node_id": "JS-02",
+      "event_id": "EV_CH03_SERVICE_SPIRAL",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch03_tower_mid",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::killed::combat_exposure::EV_CH03_SHOWROOM_AMBUSH",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH03",
+      "node_id": "JS-04",
+      "event_id": "EV_CH03_SHOWROOM_AMBUSH",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch03_tower_mid",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::killed::combat_exposure::EV_CH03_STAIR_AMBUSH",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH03",
+      "node_id": "JS-03",
+      "event_id": "EV_CH03_STAIR_AMBUSH",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch03_tower_mid",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::killed::combat_exposure::EV_CH03_UPPER_SECURITY_SWEEP",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH03",
+      "node_id": "JS-06",
+      "event_id": "EV_CH03_UPPER_SECURITY_SWEEP",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch03_tower_mid",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::choice_effect::EV_CH03_BASEMENT_CACHE::ch03_cache_skip::1",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-02",
+      "event_id": "EV_CH03_BASEMENT_CACHE",
+      "choice_id": "ch03_cache_skip",
+      "effect_index": 1,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 1
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::choice_effect::EV_CH03_BLACKOUT_REPAIR::ch03_blackout_bypass::2",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-05",
+      "event_id": "EV_CH03_BLACKOUT_REPAIR",
+      "choice_id": "ch03_blackout_bypass",
+      "effect_index": 2,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::choice_effect::EV_CH03_GARDEN_APPROACH::ch03_garden_record::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-08",
+      "event_id": "EV_CH03_GARDEN_APPROACH",
+      "choice_id": "ch03_garden_record",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::choice_effect::EV_CH03_SERVICE_SPIRAL::ch03_service_clear::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-02",
+      "event_id": "EV_CH03_SERVICE_SPIRAL",
+      "choice_id": "ch03_service_clear",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 1
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::choice_effect::EV_CH03_SKYBRIDGE_ACCESS::ch03_bridge_detour::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-06",
+      "event_id": "EV_CH03_SKYBRIDGE_ACCESS",
+      "choice_id": "ch03_bridge_detour",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 1
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::choice_effect::EV_CH03_SKYBRIDGE_WIND::ch03_bridge_rush::1",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-07",
+      "event_id": "EV_CH03_SKYBRIDGE_WIND",
+      "choice_id": "ch03_bridge_rush",
+      "effect_index": 1,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 1
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::choice_effect::EV_CH03_STAIR_AMBUSH::ch03_stair_pipe::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-03",
+      "event_id": "EV_CH03_STAIR_AMBUSH",
+      "choice_id": "ch03_stair_pipe",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::combat_defeat_effect::EV_CH03_BOSS_GARDEN::none::1",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-08",
+      "event_id": "EV_CH03_BOSS_GARDEN",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 12
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::combat_defeat_effect::EV_CH03_SERVICE_AMBUSH::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-02",
+      "event_id": "EV_CH03_SERVICE_AMBUSH",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 5
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::combat_defeat_effect::EV_CH03_SERVICE_SPIRAL::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-02",
+      "event_id": "EV_CH03_SERVICE_SPIRAL",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 5
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::combat_defeat_effect::EV_CH03_SHOWROOM_AMBUSH::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-04",
+      "event_id": "EV_CH03_SHOWROOM_AMBUSH",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 6
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::combat_defeat_effect::EV_CH03_STAIR_AMBUSH::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-03",
+      "event_id": "EV_CH03_STAIR_AMBUSH",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 8
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::combat_defeat_effect::EV_CH03_UPPER_SECURITY_SWEEP::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH03",
+      "node_id": "JS-06",
+      "event_id": "EV_CH03_UPPER_SECURITY_SWEEP",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 6
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::combat_exposure::EV_CH03_BOSS_GARDEN",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH03",
+      "node_id": "JS-08",
+      "event_id": "EV_CH03_BOSS_GARDEN",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch03_boss_garden",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::combat_exposure::EV_CH03_SERVICE_AMBUSH",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH03",
+      "node_id": "JS-02",
+      "event_id": "EV_CH03_SERVICE_AMBUSH",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch03_tower_mid",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::combat_exposure::EV_CH03_SERVICE_SPIRAL",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH03",
+      "node_id": "JS-02",
+      "event_id": "EV_CH03_SERVICE_SPIRAL",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch03_tower_mid",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::combat_exposure::EV_CH03_SHOWROOM_AMBUSH",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH03",
+      "node_id": "JS-04",
+      "event_id": "EV_CH03_SHOWROOM_AMBUSH",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch03_tower_mid",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::combat_exposure::EV_CH03_STAIR_AMBUSH",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH03",
+      "node_id": "JS-03",
+      "event_id": "EV_CH03_STAIR_AMBUSH",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch03_tower_mid",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::combat_exposure::EV_CH03_UPPER_SECURITY_SWEEP",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH03",
+      "node_id": "JS-06",
+      "event_id": "EV_CH03_UPPER_SECURITY_SWEEP",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch03_tower_mid",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::travel_contamination::JS-01::JS-02",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH03",
+      "node_id": "JS-01",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "JS-02",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 1,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::travel_contamination::JS-01::JS-03",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH03",
+      "node_id": "JS-01",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "JS-03",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 3,
+        "noise": 2,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::travel_contamination::JS-02::JS-03",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH03",
+      "node_id": "JS-02",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "JS-03",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 1,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::travel_contamination::JS-02::JS-05",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH03",
+      "node_id": "JS-02",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "JS-05",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 3,
+        "noise": 2,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::travel_contamination::JS-03::JS-04",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH03",
+      "node_id": "JS-03",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "JS-04",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 2,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::travel_contamination::JS-03::JS-06",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH03",
+      "node_id": "JS-03",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "JS-06",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 1,
+        "noise": 4,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::travel_contamination::JS-03::JS-07",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH03",
+      "node_id": "JS-03",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "JS-07",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 3,
+        "noise": 3,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::travel_contamination::JS-04::JS-05",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH03",
+      "node_id": "JS-04",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "JS-05",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 1,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::travel_contamination::JS-04::JS-06",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH03",
+      "node_id": "JS-04",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "JS-06",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 2,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::travel_contamination::JS-05::JS-06",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH03",
+      "node_id": "JS-05",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "JS-06",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 2,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::travel_contamination::JS-05::JS-07",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH03",
+      "node_id": "JS-05",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "JS-07",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 1,
+        "noise": 5,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::travel_contamination::JS-06::JS-07",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH03",
+      "node_id": "JS-06",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "JS-07",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 3,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::travel_contamination::JS-06::JS-08",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH03",
+      "node_id": "JS-06",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "JS-08",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 3,
+        "noise": 4,
+        "contamination": 3
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH03::turned::travel_contamination::JS-07::JS-08",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH03",
+      "node_id": "JS-07",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "JS-08",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 3,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::deadline::deadline_chapter_exit::qt_ch04_vendor",
+      "kind": "deadline",
+      "source_type": "deadline_chapter_exit",
+      "chapter_id": "CH04",
+      "quest_id": "qt_ch04_vendor",
+      "preceding_risk_signal": "chapter_exit_unresolved_quest",
+      "restart_point": {
+        "mode": "deadline_resume",
+        "screen_id": "RESULT",
+        "event_id": null,
+        "acknowledgement_required": false
+      }
+    },
+    {
+      "signature_id": "TF::CH04::deadline::deadline_elapsed::qt_ch04_vendor",
+      "kind": "deadline",
+      "source_type": "deadline_elapsed",
+      "chapter_id": "CH04",
+      "quest_id": "qt_ch04_vendor",
+      "preceding_risk_signal": "deadline_urgency_or_action_projection",
+      "restart_point": {
+        "mode": "deadline_resume",
+        "screen_id": "DEADLINE_CONSEQUENCE",
+        "event_id": null,
+        "acknowledgement_required": false
+      }
+    },
+    {
+      "signature_id": "TF::CH04::killed::choice_effect::EV_CH04_BOSS_PICKER::ch04_boss_picker_keep_line::2",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-05",
+      "event_id": "EV_CH04_BOSS_PICKER",
+      "choice_id": "ch04_boss_picker_keep_line",
+      "effect_index": 2,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::killed::choice_effect::EV_CH04_LOADING_AMBUSH::ch04_loading_clear::0",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-03",
+      "event_id": "EV_CH04_LOADING_AMBUSH",
+      "choice_id": "ch04_loading_clear",
+      "effect_index": 0,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::killed::choice_effect::EV_CH04_MAINHALL_CHUTE::ch04_chute_descend::0",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-05",
+      "event_id": "EV_CH04_MAINHALL_CHUTE",
+      "choice_id": "ch04_chute_descend",
+      "effect_index": 0,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::killed::choice_effect::EV_CH04_RAIL_JAM::ch04_rail_walk::1",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-04",
+      "event_id": "EV_CH04_RAIL_JAM",
+      "choice_id": "ch04_rail_walk",
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::killed::combat_defeat_effect::EV_CH04_BOSS_PICKER::none::0",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-05",
+      "event_id": "EV_CH04_BOSS_PICKER",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 19
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::killed::combat_defeat_effect::EV_CH04_LOADING_AMBUSH::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-03",
+      "event_id": "EV_CH04_LOADING_AMBUSH",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 10
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::killed::combat_defeat_effect::EV_CH04_RAIL_JAM::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-04",
+      "event_id": "EV_CH04_RAIL_JAM",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 15
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::killed::combat_defeat_effect::EV_CH04_SECURITY_SWEEP::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-06",
+      "event_id": "EV_CH04_SECURITY_SWEEP",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 10
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::killed::combat_defeat_effect::EV_CH04_TUNNEL_AMBUSH::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-01",
+      "event_id": "EV_CH04_TUNNEL_AMBUSH",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 7
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::killed::combat_exposure::EV_CH04_BOSS_PICKER",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH04",
+      "node_id": "MJ-05",
+      "event_id": "EV_CH04_BOSS_PICKER",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch04_boss_picker",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::killed::combat_exposure::EV_CH04_LOADING_AMBUSH",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH04",
+      "node_id": "MJ-03",
+      "event_id": "EV_CH04_LOADING_AMBUSH",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch04_logistics_floor",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::killed::combat_exposure::EV_CH04_RAIL_JAM",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH04",
+      "node_id": "MJ-04",
+      "event_id": "EV_CH04_RAIL_JAM",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch04_logistics_floor",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::killed::combat_exposure::EV_CH04_SECURITY_SWEEP",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH04",
+      "node_id": "MJ-06",
+      "event_id": "EV_CH04_SECURITY_SWEEP",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch04_logistics_floor",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::killed::combat_exposure::EV_CH04_TUNNEL_AMBUSH",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH04",
+      "node_id": "MJ-01",
+      "event_id": "EV_CH04_TUNNEL_AMBUSH",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch04_logistics_floor",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::choice_effect::EV_CH04_COLD_AUDIT::ch04_cold_skip::1",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-02",
+      "event_id": "EV_CH04_COLD_AUDIT",
+      "choice_id": "ch04_cold_skip",
+      "effect_index": 1,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 1
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::choice_effect::EV_CH04_LINE_REPAIR::ch04_line_repair_bypass::1",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-05",
+      "event_id": "EV_CH04_LINE_REPAIR",
+      "choice_id": "ch04_line_repair_bypass",
+      "effect_index": 1,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::choice_effect::EV_CH04_LOADING_AMBUSH::ch04_loading_clear::1",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-03",
+      "event_id": "EV_CH04_LOADING_AMBUSH",
+      "choice_id": "ch04_loading_clear",
+      "effect_index": 1,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 1
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::choice_effect::EV_CH04_PRE_BOSS_CHECK::ch04_prep_hold::1",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-05",
+      "event_id": "EV_CH04_PRE_BOSS_CHECK",
+      "choice_id": "ch04_prep_hold",
+      "effect_index": 1,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 1
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::choice_effect::EV_CH04_ROUTE_SELECTION::ch04_route_delivery::2",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-04",
+      "event_id": "EV_CH04_ROUTE_SELECTION",
+      "choice_id": "ch04_route_delivery",
+      "effect_index": 2,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 4
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::choice_effect::EV_CH04_SECURITY_SWEEP::ch04_security_copy::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-06",
+      "event_id": "EV_CH04_SECURITY_SWEEP",
+      "choice_id": "ch04_security_copy",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 1
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::choice_effect::EV_CH04_TUNNEL_SIDING::ch04_siding_enter::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-07",
+      "event_id": "EV_CH04_TUNNEL_SIDING",
+      "choice_id": "ch04_siding_enter",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::combat_defeat_effect::EV_CH04_BOSS_PICKER::none::1",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-05",
+      "event_id": "EV_CH04_BOSS_PICKER",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 8
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::combat_defeat_effect::EV_CH04_LOADING_AMBUSH::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-03",
+      "event_id": "EV_CH04_LOADING_AMBUSH",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 7
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::combat_defeat_effect::EV_CH04_RAIL_JAM::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-04",
+      "event_id": "EV_CH04_RAIL_JAM",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 10
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::combat_defeat_effect::EV_CH04_SECURITY_SWEEP::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-06",
+      "event_id": "EV_CH04_SECURITY_SWEEP",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 7
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::combat_defeat_effect::EV_CH04_TUNNEL_AMBUSH::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH04",
+      "node_id": "MJ-01",
+      "event_id": "EV_CH04_TUNNEL_AMBUSH",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 4
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::combat_exposure::EV_CH04_BOSS_PICKER",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH04",
+      "node_id": "MJ-05",
+      "event_id": "EV_CH04_BOSS_PICKER",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch04_boss_picker",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::combat_exposure::EV_CH04_LOADING_AMBUSH",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH04",
+      "node_id": "MJ-03",
+      "event_id": "EV_CH04_LOADING_AMBUSH",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch04_logistics_floor",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::combat_exposure::EV_CH04_RAIL_JAM",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH04",
+      "node_id": "MJ-04",
+      "event_id": "EV_CH04_RAIL_JAM",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch04_logistics_floor",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::combat_exposure::EV_CH04_SECURITY_SWEEP",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH04",
+      "node_id": "MJ-06",
+      "event_id": "EV_CH04_SECURITY_SWEEP",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch04_logistics_floor",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::combat_exposure::EV_CH04_TUNNEL_AMBUSH",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH04",
+      "node_id": "MJ-01",
+      "event_id": "EV_CH04_TUNNEL_AMBUSH",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch04_logistics_floor",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::travel_contamination::MJ-01::MJ-02",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH04",
+      "node_id": "MJ-01",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "MJ-02",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 3,
+        "noise": 1,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::travel_contamination::MJ-01::MJ-03",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH04",
+      "node_id": "MJ-01",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "MJ-03",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 4,
+        "noise": 2,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::travel_contamination::MJ-02::MJ-03",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH04",
+      "node_id": "MJ-02",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "MJ-03",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 1,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::travel_contamination::MJ-02::MJ-04",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH04",
+      "node_id": "MJ-02",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "MJ-04",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 3,
+        "noise": 2,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::travel_contamination::MJ-03::MJ-04",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH04",
+      "node_id": "MJ-03",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "MJ-04",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 2,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::travel_contamination::MJ-03::MJ-05",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH04",
+      "node_id": "MJ-03",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "MJ-05",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 3,
+        "noise": 3,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::travel_contamination::MJ-04::MJ-05",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH04",
+      "node_id": "MJ-04",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "MJ-05",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 2,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::travel_contamination::MJ-04::MJ-07",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH04",
+      "node_id": "MJ-04",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "MJ-07",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 3,
+        "noise": 3,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::travel_contamination::MJ-05::MJ-06",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH04",
+      "node_id": "MJ-05",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "MJ-06",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 3,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::travel_contamination::MJ-05::MJ-07",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH04",
+      "node_id": "MJ-05",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "MJ-07",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 2,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::travel_contamination::MJ-06::MJ-05",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH04",
+      "node_id": "MJ-06",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "MJ-05",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 1,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::travel_contamination::MJ-06::MJ-07",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH04",
+      "node_id": "MJ-06",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "MJ-07",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 1,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH04::turned::travel_contamination::MJ-07::MJ-05",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH04",
+      "node_id": "MJ-07",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "MJ-05",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 1,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::deadline::deadline_chapter_exit::qt_ch05_relay",
+      "kind": "deadline",
+      "source_type": "deadline_chapter_exit",
+      "chapter_id": "CH05",
+      "quest_id": "qt_ch05_relay",
+      "preceding_risk_signal": "chapter_exit_unresolved_quest",
+      "restart_point": {
+        "mode": "deadline_resume",
+        "screen_id": "RESULT",
+        "event_id": null,
+        "acknowledgement_required": false
+      }
+    },
+    {
+      "signature_id": "TF::CH05::deadline::deadline_elapsed::qt_ch05_relay",
+      "kind": "deadline",
+      "source_type": "deadline_elapsed",
+      "chapter_id": "CH05",
+      "quest_id": "qt_ch05_relay",
+      "preceding_risk_signal": "deadline_urgency_or_action_projection",
+      "restart_point": {
+        "mode": "deadline_resume",
+        "screen_id": "DEADLINE_CONSEQUENCE",
+        "event_id": null,
+        "acknowledgement_required": false
+      }
+    },
+    {
+      "signature_id": "TF::CH05::killed::choice_effect::EV_CH05_CONTAINMENT_BREACH::ch05_breach_clear::0",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-05",
+      "event_id": "EV_CH05_CONTAINMENT_BREACH",
+      "choice_id": "ch05_breach_clear",
+      "effect_index": 0,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::killed::choice_effect::EV_CH05_COOLING_BREACH::ch05_cooling_topple::1",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-04",
+      "event_id": "EV_CH05_COOLING_BREACH",
+      "choice_id": "ch05_cooling_topple",
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 3
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::killed::choice_effect::EV_CH05_COOLING_BREAK::ch05_cooling_mark::1",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-04",
+      "event_id": "EV_CH05_COOLING_BREAK",
+      "choice_id": "ch05_cooling_mark",
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::killed::choice_effect::EV_CH05_DATA_ACCESS::ch05_skip_core_prep::1",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-05",
+      "event_id": "EV_CH05_DATA_ACCESS",
+      "choice_id": "ch05_skip_core_prep",
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::killed::choice_effect::EV_CH05_ENTRY::ch05_contingency_entry::2",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-01",
+      "event_id": "EV_CH05_ENTRY",
+      "choice_id": "ch05_contingency_entry",
+      "effect_index": 2,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 12
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::killed::choice_effect::EV_CH05_EXIT_PRESSURE::ch05_exit_push::0",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-07",
+      "event_id": "EV_CH05_EXIT_PRESSURE",
+      "choice_id": "ch05_exit_push",
+      "effect_index": 0,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 4
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::killed::choice_effect::EV_CH05_INTERCHANGE_WRECK::ch05_interchange_check_van::0",
+      "kind": "killed",
+      "source_type": "choice_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-01",
+      "event_id": "EV_CH05_INTERCHANGE_WRECK",
+      "choice_id": "ch05_interchange_check_van",
+      "effect_index": 0,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::killed::combat_defeat_effect::EV_CH05_BOSS_LINES::none::0",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-07",
+      "event_id": "EV_CH05_BOSS_LINES",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 23
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::killed::combat_defeat_effect::EV_CH05_CONTAINMENT_BREACH::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-05",
+      "event_id": "EV_CH05_CONTAINMENT_BREACH",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 11
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::killed::combat_defeat_effect::EV_CH05_COOLING_AMBUSH::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-04",
+      "event_id": "EV_CH05_COOLING_AMBUSH",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 11
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::killed::combat_defeat_effect::EV_CH05_COOLING_BREAK::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-04",
+      "event_id": "EV_CH05_COOLING_BREAK",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 17
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::killed::combat_defeat_effect::EV_CH05_RAMP_SWARM::none::1",
+      "kind": "killed",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-01",
+      "event_id": "EV_CH05_RAMP_SWARM",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "injury",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "injury",
+        "value": 7
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::killed::combat_exposure::EV_CH05_BOSS_LINES",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH05",
+      "node_id": "PG-07",
+      "event_id": "EV_CH05_BOSS_LINES",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch05_boss_lines",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::killed::combat_exposure::EV_CH05_CONTAINMENT_BREACH",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH05",
+      "node_id": "PG-05",
+      "event_id": "EV_CH05_CONTAINMENT_BREACH",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch05_cooling",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::killed::combat_exposure::EV_CH05_COOLING_AMBUSH",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH05",
+      "node_id": "PG-04",
+      "event_id": "EV_CH05_COOLING_AMBUSH",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch05_cooling",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::killed::combat_exposure::EV_CH05_COOLING_BREACH",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH05",
+      "node_id": "PG-04",
+      "event_id": "EV_CH05_COOLING_BREACH",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch05_cooling",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::killed::combat_exposure::EV_CH05_COOLING_BREAK",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH05",
+      "node_id": "PG-04",
+      "event_id": "EV_CH05_COOLING_BREAK",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch05_cooling",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::killed::combat_exposure::EV_CH05_RAMP_SWARM",
+      "kind": "killed",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH05",
+      "node_id": "PG-01",
+      "event_id": "EV_CH05_RAMP_SWARM",
+      "choice_id": null,
+      "axis": "injury",
+      "encounter_table_id": "enc_ch05_cooling",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::choice_effect::EV_CH05_ARC_RELAY::ch05_relay_bypass::1",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-05",
+      "event_id": "EV_CH05_ARC_RELAY",
+      "choice_id": "ch05_relay_bypass",
+      "effect_index": 1,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::choice_effect::EV_CH05_CONTAINMENT_BREACH::ch05_breach_bypass::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-05",
+      "event_id": "EV_CH05_CONTAINMENT_BREACH",
+      "choice_id": "ch05_breach_bypass",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 3
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::choice_effect::EV_CH05_COOLING_AMBUSH::ch05_cooling_clear::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-04",
+      "event_id": "EV_CH05_COOLING_AMBUSH",
+      "choice_id": "ch05_cooling_clear",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 1
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::choice_effect::EV_CH05_ENTRY::ch05_contingency_entry::4",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-01",
+      "event_id": "EV_CH05_ENTRY",
+      "choice_id": "ch05_contingency_entry",
+      "effect_index": 4,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 8
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::choice_effect::EV_CH05_ISOLATION_LOGBOOK::ch05_isolation_take_log::0",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-06",
+      "event_id": "EV_CH05_ISOLATION_LOGBOOK",
+      "choice_id": "ch05_isolation_take_log",
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::choice_effect::EV_CH05_SIGNAL_RELAY::ch05_signal_cut::1",
+      "kind": "turned",
+      "source_type": "choice_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-03",
+      "event_id": "EV_CH05_SIGNAL_RELAY",
+      "choice_id": "ch05_signal_cut",
+      "effect_index": 1,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 1
+      },
+      "preceding_risk_signal": "event_choice_effect_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::combat_defeat_effect::EV_CH05_BOSS_LINES::none::1",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-07",
+      "event_id": "EV_CH05_BOSS_LINES",
+      "choice_id": null,
+      "effect_index": 1,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 15
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::combat_defeat_effect::EV_CH05_CONTAINMENT_BREACH::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-05",
+      "event_id": "EV_CH05_CONTAINMENT_BREACH",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 8
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::combat_defeat_effect::EV_CH05_COOLING_AMBUSH::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-04",
+      "event_id": "EV_CH05_COOLING_AMBUSH",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 8
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::combat_defeat_effect::EV_CH05_COOLING_BREAK::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-04",
+      "event_id": "EV_CH05_COOLING_BREAK",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 12
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::combat_defeat_effect::EV_CH05_RAMP_SWARM::none::0",
+      "kind": "turned",
+      "source_type": "combat_defeat_effect",
+      "chapter_id": "CH05",
+      "node_id": "PG-01",
+      "event_id": "EV_CH05_RAMP_SWARM",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 6
+      },
+      "preceding_risk_signal": "battle_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::combat_exposure::EV_CH05_BOSS_LINES",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH05",
+      "node_id": "PG-07",
+      "event_id": "EV_CH05_BOSS_LINES",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch05_boss_lines",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::combat_exposure::EV_CH05_CONTAINMENT_BREACH",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH05",
+      "node_id": "PG-05",
+      "event_id": "EV_CH05_CONTAINMENT_BREACH",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch05_cooling",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::combat_exposure::EV_CH05_COOLING_AMBUSH",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH05",
+      "node_id": "PG-04",
+      "event_id": "EV_CH05_COOLING_AMBUSH",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch05_cooling",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::combat_exposure::EV_CH05_COOLING_BREACH",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH05",
+      "node_id": "PG-04",
+      "event_id": "EV_CH05_COOLING_BREACH",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch05_cooling",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::combat_exposure::EV_CH05_COOLING_BREAK",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH05",
+      "node_id": "PG-04",
+      "event_id": "EV_CH05_COOLING_BREAK",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch05_cooling",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::combat_exposure::EV_CH05_RAMP_SWARM",
+      "kind": "turned",
+      "source_type": "combat_exposure",
+      "chapter_id": "CH05",
+      "node_id": "PG-01",
+      "event_id": "EV_CH05_RAMP_SWARM",
+      "choice_id": null,
+      "axis": "infection",
+      "encounter_table_id": "enc_ch05_cooling",
+      "preceding_risk_signal": "battle_pattern_failure_chip",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::event_on_enter::EV_CH05_RAMP_SWARM::none::0",
+      "kind": "turned",
+      "source_type": "event_on_enter",
+      "chapter_id": "CH05",
+      "node_id": "PG-01",
+      "event_id": "EV_CH05_RAMP_SWARM",
+      "choice_id": null,
+      "effect_index": 0,
+      "axis": "infection",
+      "authored_effect": {
+        "op": "add_stat",
+        "target": "contamination",
+        "value": 2
+      },
+      "preceding_risk_signal": "map_combat_node",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::travel_contamination::PG-01::PG-02",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH05",
+      "node_id": "PG-01",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "PG-02",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 3,
+        "noise": 2,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::travel_contamination::PG-02::PG-03",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH05",
+      "node_id": "PG-02",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "PG-03",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 2,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::travel_contamination::PG-02::PG-04",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH05",
+      "node_id": "PG-02",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "PG-04",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 3,
+        "noise": 1,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::travel_contamination::PG-03::PG-04",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH05",
+      "node_id": "PG-03",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "PG-04",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 2,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::travel_contamination::PG-03::PG-05",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH05",
+      "node_id": "PG-03",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "PG-05",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 3,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::travel_contamination::PG-03::PG-06",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH05",
+      "node_id": "PG-03",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "PG-06",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 3,
+        "noise": 2,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::travel_contamination::PG-04::PG-03",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH05",
+      "node_id": "PG-04",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "PG-03",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 1,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::travel_contamination::PG-04::PG-05",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH05",
+      "node_id": "PG-04",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "PG-05",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 2,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::travel_contamination::PG-04::PG-06",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH05",
+      "node_id": "PG-04",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "PG-06",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 1,
+        "contamination": 2
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::travel_contamination::PG-05::PG-06",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH05",
+      "node_id": "PG-05",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "PG-06",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 2,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::travel_contamination::PG-05::PG-07",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH05",
+      "node_id": "PG-05",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "PG-07",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 3,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::travel_contamination::PG-06::PG-05",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH05",
+      "node_id": "PG-06",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "PG-05",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 1,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    },
+    {
+      "signature_id": "TF::CH05::turned::travel_contamination::PG-06::PG-07",
+      "kind": "turned",
+      "source_type": "travel_contamination",
+      "chapter_id": "CH05",
+      "node_id": "PG-06",
+      "event_id": null,
+      "choice_id": null,
+      "connection_to": "PG-07",
+      "axis": "infection",
+      "authored_cost": {
+        "time": 2,
+        "noise": 2,
+        "contamination": 1
+      },
+      "preceding_risk_signal": "map_connection_cost",
+      "restart_point": {
+        "mode": "fresh_run",
+        "chapter_id": "CH01",
+        "screen_id": "BRIEFING",
+        "acknowledgement_required": true
+      }
+    }
+  ]
+}

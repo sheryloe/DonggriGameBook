@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-05-14T02:17:52.069Z",
+  "chapters": [
+    {
+      "chapter_id": "CH01",
+      "events": 38
+    },
+    {
+      "chapter_id": "CH02",
+      "events": 33
+    },
+    {
+      "chapter_id": "CH03",
+      "events": 30
+    },
+    {
+      "chapter_id": "CH04",
+      "events": 20
+    },
+    {
+      "chapter_id": "CH05",
+      "events": 23
+    }
+  ]
+}

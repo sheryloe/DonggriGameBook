@@ -1,7 +1,8 @@
 ﻿import { useEffect, useMemo, useState } from "react";
 import { getPart1DefaultMediaMeta, getPart1VideoRegistryEntry } from "../content/part1Media";
 import { resolveAssetKey, resolveResultFallback } from "./manifest";
-import { resolveRuntimeMetaUrl, resolveRuntimeVideoUrl } from "./runtimeAssetUrls";
+import { resolveRuntimeAssetUrl, resolveRuntimeMetaUrl, resolveRuntimeVideoUrl } from "./runtimeAssetUrls";
+import responsiveImageManifest from "./part1ResponsiveImageManifest.json";
 import type { ChapterId, MediaMetaDefinition, VideoRegistryEntry } from "../types/game";
 import { CURRENT_PART_ID } from "../app/appContext";
 import { getChapterCatalogEntry } from "@donggrol/world-registry";
@@ -31,6 +32,19 @@ type PartThemeId = "P1" | "P2" | "P3" | "P4";
 
 const fileProbeCache = new Map<string, boolean>();
 const metaCache = new Map<string, MediaMetaDefinition | null>();
+const RESPONSIVE_IMAGE_SIZES = "(max-width: 560px) 100vw, (max-width: 960px) 90vw, 1280px";
+const responsiveImageRows = responsiveImageManifest.rows as Array<{ source_runtime_path: string; candidates: Array<{ runtime_path: string; width: number }> }> ;
+
+function responsiveImageProps(src?: string) {
+  if (!src) return {};
+  const row = responsiveImageRows.find((entry) => src.endsWith(entry.source_runtime_path));
+  if (!row) return {};
+  return {
+    srcSet: row.candidates.map((candidate) => `${resolveRuntimeAssetUrl(candidate.runtime_path)} ${candidate.width}w`).join(", "),
+    sizes: RESPONSIVE_IMAGE_SIZES,
+  };
+}
+
 
 function resolvePartTheme(chapterId?: string, key?: string | null): PartThemeId {
   const partFromChapter = chapterId ? getChapterCatalogEntry(chapterId)?.part_id : undefined;
@@ -404,7 +418,7 @@ export function ArtFrame({
         data-stitch-resolved="false"
       >
         {fallbackSrc ? (
-          <img className="art-frame-image" src={fallbackSrc} alt={displayTitle} />
+          <img className="art-frame-image" src={fallbackSrc} alt={displayTitle} {...responsiveImageProps(fallbackSrc)} decoding="async" />
         ) : (
           <div className="art-frame-placeholder is-detailed">
             <div className="asset-missing-card">
@@ -464,7 +478,7 @@ export function ArtFrame({
       data-stitch-resolved={stitchResolved ? "true" : "false"}
     >
       {status === "resolved" && src && !imgFailed ? (
-        <img className="art-frame-image" src={src} alt={displayTitle} onError={() => setImgFailed(true)} />
+        <img className="art-frame-image" src={src} alt={displayTitle} {...responsiveImageProps(src)} decoding="async" onError={() => setImgFailed(true)} />
       ) : (
         <div className={`art-frame-placeholder ${placeholderMode === "detailed" ? "is-detailed" : "is-simple"}`}>
           <div className="asset-missing-card">

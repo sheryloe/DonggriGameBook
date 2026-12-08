@@ -1,0 +1,671 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://donggrol.local/schemas/part2-4-human-evidence.schema.json",
+  "title": "DonggrolGameBook P2-P4 Human Evidence Export",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "template_only",
+    "use_as_proof",
+    "release_go_allowed",
+    "part_id",
+    "source_packet",
+    "operator",
+    "exported_at",
+    "evidence_assets",
+    "lanes"
+  ],
+  "properties": {
+    "schema": {
+      "const": "donggrol.part2_4.human_evidence_export.v1"
+    },
+    "template_only": {
+      "type": "boolean"
+    },
+    "use_as_proof": {
+      "type": "boolean"
+    },
+    "release_go_allowed": {
+      "const": false
+    },
+    "part_id": {
+      "enum": ["P2", "P3", "P4"]
+    },
+    "source_packet": {
+      "$ref": "#/$defs/sourcePacket"
+    },
+    "operator": {
+      "$ref": "#/$defs/operator"
+    },
+    "exported_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "evidence_assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidenceAsset"
+      }
+    },
+    "lanes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["audio_listening", "blind_playtest", "visual_review", "physical_device"],
+      "properties": {
+        "audio_listening": {
+          "$ref": "#/$defs/audioLane"
+        },
+        "blind_playtest": {
+          "$ref": "#/$defs/blindPlayLane"
+        },
+        "visual_review": {
+          "$ref": "#/$defs/visualLane"
+        },
+        "physical_device": {
+          "$ref": "#/$defs/deviceLane"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "timestamp": {
+      "type": "string",
+      "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(?::\\d{2}(?:\\.\\d{1,3})?)?(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^$|^[a-f0-9]{64}$"
+    },
+    "nullableScore": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50
+        }
+      ]
+    },
+    "sourcePacket": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "generated_at",
+        "packet_fingerprint",
+        "audio_manifest_sha256",
+        "voice_profiles_sha256",
+        "music_making_sha256",
+        "visual_workbench_sha256",
+        "content_pack_sha256",
+        "scorecard_sha256"
+      ],
+      "properties": {
+        "schema": {
+          "const": "donggrol.part2_4.human_evidence_packet.v1"
+        },
+        "generated_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "packet_fingerprint": {
+          "$ref": "#/$defs/sha256"
+        },
+        "audio_manifest_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "voice_profiles_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "music_making_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "visual_workbench_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "content_pack_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "scorecard_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "operator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operator_id", "role", "real_person_confirmation", "declaration"],
+      "properties": {
+        "operator_id": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "role": {
+          "enum": ["pending", "owner", "qa", "external_playtester"]
+        },
+        "real_person_confirmation": {
+          "type": "boolean"
+        },
+        "declaration": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    },
+    "evidenceAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset_id", "absolute_path", "sha256", "bytes", "media_type", "captured_at", "lane_ids"],
+      "properties": {
+        "asset_id": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "absolute_path": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "media_type": {
+          "enum": ["image/png", "image/jpeg", "video/mp4", "video/webm", "application/json", "text/plain"]
+        },
+        "captured_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "lane_ids": {
+          "type": "array",
+          "items": {
+            "enum": ["audio_listening", "blind_playtest", "visual_review", "physical_device"]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "audioScores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scene_fit", "clarity", "distinctiveness", "fatigue_control", "mobile_speaker_translation"],
+      "properties": {
+        "scene_fit": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "clarity": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "distinctiveness": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "fatigue_control": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "mobile_speaker_translation": {
+          "$ref": "#/$defs/nullableScore"
+        }
+      }
+    },
+    "audioRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cue_id",
+        "asset_id",
+        "channel",
+        "runtime_path",
+        "expected_sha256",
+        "duration_seconds",
+        "listened_seconds",
+        "scores",
+        "decision",
+        "casting_decision",
+        "critical_defect",
+        "notes"
+      ],
+      "properties": {
+        "cue_id": {
+          "type": "string"
+        },
+        "asset_id": {
+          "type": "string"
+        },
+        "channel": {
+          "enum": ["bgm", "sfx", "voice", "scene_voice"]
+        },
+        "runtime_path": {
+          "type": "string"
+        },
+        "expected_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          ]
+        },
+        "listened_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "scores": {
+          "$ref": "#/$defs/audioScores"
+        },
+        "decision": {
+          "enum": ["pending", "accept", "reject"]
+        },
+        "casting_decision": {
+          "enum": ["not_applicable", "pending", "accept", "replace"]
+        },
+        "critical_defect": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    },
+    "audioLane": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["completed", "session_started_at", "session_ended_at", "playback_device", "evidence_asset_ids", "rows", "part_summary"],
+      "properties": {
+        "completed": {
+          "type": "boolean"
+        },
+        "session_started_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "session_ended_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "playback_device": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "evidence_asset_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/audioRow"
+          }
+        },
+        "part_summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["bgm_variety", "mix_readability", "voice_casting_consistency", "notes"],
+          "properties": {
+            "bgm_variety": {
+              "$ref": "#/$defs/nullableScore"
+            },
+            "mix_readability": {
+              "$ref": "#/$defs/nullableScore"
+            },
+            "voice_casting_consistency": {
+              "$ref": "#/$defs/nullableScore"
+            },
+            "notes": {
+              "type": "string",
+              "maxLength": 1200
+            }
+          }
+        }
+      }
+    },
+    "metricRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scorecard_id", "score", "note"],
+      "properties": {
+        "scorecard_id": {
+          "pattern": "^950-(?:0[1-9]|10)$",
+          "type": "string"
+        },
+        "score": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    },
+    "partQuestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question_id", "score", "note"],
+      "properties": {
+        "question_id": {
+          "type": "string"
+        },
+        "score": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    },
+    "blindPlaySession": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "session_id",
+        "participant_id",
+        "facilitator_id",
+        "no_coaching",
+        "facilitator_interventions",
+        "started_at",
+        "ended_at",
+        "duration_seconds",
+        "route_id",
+        "reached_ending_id",
+        "metrics",
+        "part_questions",
+        "critical_blockers",
+        "session_observation",
+        "evidence_asset_ids"
+      ],
+      "properties": {
+        "session_id": {
+          "type": "string"
+        },
+        "participant_id": {
+          "type": "string"
+        },
+        "facilitator_id": {
+          "type": "string"
+        },
+        "no_coaching": {
+          "type": "boolean"
+        },
+        "facilitator_interventions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "started_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "ended_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "duration_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "route_id": {
+          "type": "string"
+        },
+        "reached_ending_id": {
+          "type": "string"
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/metricRow"
+          }
+        },
+        "part_questions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/partQuestion"
+          }
+        },
+        "critical_blockers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "session_observation": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "evidence_asset_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "blindPlayLane": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["completed", "sessions"],
+      "properties": {
+        "completed": {
+          "type": "boolean"
+        },
+        "sessions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/blindPlaySession"
+          }
+        }
+      }
+    },
+    "visualScores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["composition", "readability", "originality", "mobile_legibility"],
+      "properties": {
+        "composition": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "readability": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "originality": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "mobile_legibility": {
+          "$ref": "#/$defs/nullableScore"
+        }
+      }
+    },
+    "visualRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["review_id", "resolved_file", "expected_sha256", "scores", "decision", "notes", "evidence_asset_ids"],
+      "properties": {
+        "review_id": {
+          "type": "string"
+        },
+        "resolved_file": {
+          "type": "string"
+        },
+        "expected_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "scores": {
+          "$ref": "#/$defs/visualScores"
+        },
+        "decision": {
+          "enum": ["pending", "approve", "replace"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "evidence_asset_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "visualLane": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["completed", "review_display", "rows"],
+      "properties": {
+        "completed": {
+          "type": "boolean"
+        },
+        "review_display": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/visualRow"
+          }
+        }
+      }
+    },
+    "deviceCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["check_id", "pass", "observed_at", "note", "evidence_asset_ids"],
+      "properties": {
+        "check_id": {
+          "enum": [
+            "mobile_layout",
+            "no_horizontal_overflow",
+            "hardware_back",
+            "background_audio_pause",
+            "resume_requires_gesture",
+            "save_restore",
+            "audio_unlock",
+            "container_exit",
+            "toss_ad_callback",
+            "ad_blackout"
+          ]
+        },
+        "pass": {
+          "type": "boolean"
+        },
+        "observed_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "evidence_asset_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "deviceSession": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "session_id",
+        "platform_mode",
+        "is_physical_device",
+        "is_emulator",
+        "device_model",
+        "os_version",
+        "browser_or_container",
+        "viewport_width",
+        "viewport_height",
+        "started_at",
+        "ended_at",
+        "duration_seconds",
+        "checks",
+        "evidence_asset_ids"
+      ],
+      "properties": {
+        "session_id": {
+          "type": "string"
+        },
+        "platform_mode": {
+          "enum": ["web_pwa", "toss_webview"]
+        },
+        "is_physical_device": {
+          "type": "boolean"
+        },
+        "is_emulator": {
+          "type": "boolean"
+        },
+        "device_model": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "os_version": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "browser_or_container": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "viewport_width": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "viewport_height": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "started_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "ended_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "duration_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/deviceCheck"
+          }
+        },
+        "evidence_asset_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "deviceLane": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["completed", "sessions"],
+      "properties": {
+        "completed": {
+          "type": "boolean"
+        },
+        "sessions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/deviceSession"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "donggrol.apr029.voicebox_batch_acoustic_apply.v1",
+  "mode": "apply",
+  "pass": true,
+  "generator_before_sha256": "bbd313ad3c8ce15bfa49a7bfaa45265eb4f077bbbb42302b6e61080bdfa410eb",
+  "generator_after_sha256": "f30d5187f1cb6f6cdbd3f8cab387e0e67d57b6191f7b1aadd364e3ba334570b0",
+  "package_before_sha256": "59d15a9f7758148033b6436d4d802e07655be46436fc1cc64869b3e9b7438e1e",
+  "package_after_sha256": "985441ce172d51266b6dcf1fda89fcd89689686f4d679df1df457209772580ed",
+  "checks": {
+    "generator_imports_shared_auditor": true,
+    "attempt_audit_before_copy": true,
+    "repo_audit_after_copy": true,
+    "bytes_only_gate_removed": true,
+    "package_aliases_exact": true,
+    "read_only_chain_registered": true
+  },
+  "human_listening_approved": false,
+  "release_go_allowed": false
+}

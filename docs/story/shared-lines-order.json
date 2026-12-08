@@ -1,0 +1,714 @@
+{
+  "note": "Work order for WI-14. Each line is spoken by more than one character; the rewrite belongs to the canon owner (voice rules are canon). Replace per occurrence using block_id.",
+  "regenerate": "node scripts/story/verify-shared-lines.mjs --order",
+  "shared_lines": 17,
+  "occurrences": 87,
+  "lines": [
+    {
+      "line": "여기서 챙기는 건 물건이 아니라 우선순위야.",
+      "at": [
+        {
+          "chapter": "ch07",
+          "event_id": "EV_CH07_ACTION_A",
+          "block_id": "b_meevck",
+          "speaker_id": "npc_jung_noah"
+        },
+        {
+          "chapter": "ch07",
+          "event_id": "EV_CH07_ACTION_B",
+          "block_id": "b_fsfh2u",
+          "speaker_id": "npc_jung_noah"
+        },
+        {
+          "chapter": "ch11",
+          "event_id": "EV_CH11_ACTION_A",
+          "block_id": "b_rwd195",
+          "speaker_id": "npc_park_isaac"
+        },
+        {
+          "chapter": "ch11",
+          "event_id": "EV_CH11_ACTION_B",
+          "block_id": "b_8ieubu",
+          "speaker_id": "npc_park_isaac"
+        },
+        {
+          "chapter": "ch16",
+          "event_id": "EV_CH16_ACTION_A",
+          "block_id": "b_rp5s1f",
+          "speaker_id": "npc_seo_jinseo"
+        },
+        {
+          "chapter": "ch16",
+          "event_id": "EV_CH16_ACTION_B",
+          "block_id": "b_2vdgr1",
+          "speaker_id": "npc_seo_jinseo"
+        },
+        {
+          "chapter": "ch18",
+          "event_id": "EV_CH18_ACTION_A",
+          "block_id": "b_2wkg00",
+          "speaker_id": "npc_yoon_haein"
+        },
+        {
+          "chapter": "ch18",
+          "event_id": "EV_CH18_ACTION_B",
+          "block_id": "b_tboljo",
+          "speaker_id": "npc_yoon_haein"
+        },
+        {
+          "chapter": "ch19",
+          "event_id": "EV_CH19_ACTION_A",
+          "block_id": "b_w0wjfg",
+          "speaker_id": "npc_cha_munsik"
+        },
+        {
+          "chapter": "ch19",
+          "event_id": "EV_CH19_ACTION_B",
+          "block_id": "b_htu1lz",
+          "speaker_id": "npc_cha_munsik"
+        },
+        {
+          "chapter": "ch20",
+          "event_id": "EV_CH20_ACTION_A",
+          "block_id": "b_snpyh2",
+          "speaker_id": "npc_cha_munsik"
+        },
+        {
+          "chapter": "ch20",
+          "event_id": "EV_CH20_ACTION_B",
+          "block_id": "b_ocxys3",
+          "speaker_id": "npc_cha_munsik"
+        }
+      ],
+      "speakers": [
+        "npc_jung_noah",
+        "npc_park_isaac",
+        "npc_seo_jinseo",
+        "npc_yoon_haein",
+        "npc_cha_munsik"
+      ]
+    },
+    {
+      "line": "무엇을 손에 쥐느냐에 따라 누가 뒤로 밀릴지 결정돼.",
+      "at": [
+        {
+          "chapter": "ch07",
+          "event_id": "EV_CH07_ACTION_A",
+          "block_id": "b_meevck",
+          "speaker_id": "npc_jung_noah"
+        },
+        {
+          "chapter": "ch07",
+          "event_id": "EV_CH07_ACTION_B",
+          "block_id": "b_fsfh2u",
+          "speaker_id": "npc_jung_noah"
+        },
+        {
+          "chapter": "ch11",
+          "event_id": "EV_CH11_ACTION_A",
+          "block_id": "b_rwd195",
+          "speaker_id": "npc_park_isaac"
+        },
+        {
+          "chapter": "ch11",
+          "event_id": "EV_CH11_ACTION_B",
+          "block_id": "b_8ieubu",
+          "speaker_id": "npc_park_isaac"
+        },
+        {
+          "chapter": "ch16",
+          "event_id": "EV_CH16_ACTION_A",
+          "block_id": "b_rp5s1f",
+          "speaker_id": "npc_seo_jinseo"
+        },
+        {
+          "chapter": "ch16",
+          "event_id": "EV_CH16_ACTION_B",
+          "block_id": "b_2vdgr1",
+          "speaker_id": "npc_seo_jinseo"
+        },
+        {
+          "chapter": "ch18",
+          "event_id": "EV_CH18_ACTION_A",
+          "block_id": "b_2wkg00",
+          "speaker_id": "npc_yoon_haein"
+        },
+        {
+          "chapter": "ch18",
+          "event_id": "EV_CH18_ACTION_B",
+          "block_id": "b_tboljo",
+          "speaker_id": "npc_yoon_haein"
+        },
+        {
+          "chapter": "ch19",
+          "event_id": "EV_CH19_ACTION_A",
+          "block_id": "b_w0wjfg",
+          "speaker_id": "npc_cha_munsik"
+        },
+        {
+          "chapter": "ch19",
+          "event_id": "EV_CH19_ACTION_B",
+          "block_id": "b_htu1lz",
+          "speaker_id": "npc_cha_munsik"
+        },
+        {
+          "chapter": "ch20",
+          "event_id": "EV_CH20_ACTION_A",
+          "block_id": "b_snpyh2",
+          "speaker_id": "npc_cha_munsik"
+        },
+        {
+          "chapter": "ch20",
+          "event_id": "EV_CH20_ACTION_B",
+          "block_id": "b_ocxys3",
+          "speaker_id": "npc_cha_munsik"
+        }
+      ],
+      "speakers": [
+        "npc_jung_noah",
+        "npc_park_isaac",
+        "npc_seo_jinseo",
+        "npc_yoon_haein",
+        "npc_cha_munsik"
+      ]
+    },
+    {
+      "line": "이럴 땐 무기보다 보호 장비가 더 오래 가.",
+      "at": [
+        {
+          "chapter": "ch11",
+          "event_id": "EV_CH11_SCAVENGE",
+          "block_id": "b_mmr4ew",
+          "speaker_id": "npc_park_isaac"
+        },
+        {
+          "chapter": "ch16",
+          "event_id": "EV_CH16_SCAVENGE",
+          "block_id": "b_aedwu8",
+          "speaker_id": "npc_seo_jinseo"
+        },
+        {
+          "chapter": "ch17",
+          "event_id": "EV_CH17_SCAVENGE",
+          "block_id": "b_sg8mqe",
+          "speaker_id": "npc_shin_dogyeom"
+        },
+        {
+          "chapter": "ch18",
+          "event_id": "EV_CH18_SCAVENGE",
+          "block_id": "b_ue6ei7",
+          "speaker_id": "npc_yoon_haein"
+        },
+        {
+          "chapter": "ch19",
+          "event_id": "EV_CH19_SCAVENGE",
+          "block_id": "b_812nc5",
+          "speaker_id": "npc_cha_munsik"
+        },
+        {
+          "chapter": "ch20",
+          "event_id": "EV_CH20_SCAVENGE",
+          "block_id": "b_ralirh",
+          "speaker_id": "npc_cha_munsik"
+        }
+      ],
+      "speakers": [
+        "npc_park_isaac",
+        "npc_seo_jinseo",
+        "npc_shin_dogyeom",
+        "npc_yoon_haein",
+        "npc_cha_munsik"
+      ]
+    },
+    {
+      "line": "남길 수 있는 회복물과 표식부터 챙겨.",
+      "at": [
+        {
+          "chapter": "ch11",
+          "event_id": "EV_CH11_SCAVENGE",
+          "block_id": "b_mmr4ew",
+          "speaker_id": "npc_park_isaac"
+        },
+        {
+          "chapter": "ch16",
+          "event_id": "EV_CH16_SCAVENGE",
+          "block_id": "b_aedwu8",
+          "speaker_id": "npc_seo_jinseo"
+        },
+        {
+          "chapter": "ch17",
+          "event_id": "EV_CH17_SCAVENGE",
+          "block_id": "b_sg8mqe",
+          "speaker_id": "npc_shin_dogyeom"
+        },
+        {
+          "chapter": "ch18",
+          "event_id": "EV_CH18_SCAVENGE",
+          "block_id": "b_ue6ei7",
+          "speaker_id": "npc_yoon_haein"
+        },
+        {
+          "chapter": "ch19",
+          "event_id": "EV_CH19_SCAVENGE",
+          "block_id": "b_812nc5",
+          "speaker_id": "npc_cha_munsik"
+        },
+        {
+          "chapter": "ch20",
+          "event_id": "EV_CH20_SCAVENGE",
+          "block_id": "b_ralirh",
+          "speaker_id": "npc_cha_munsik"
+        }
+      ],
+      "speakers": [
+        "npc_park_isaac",
+        "npc_seo_jinseo",
+        "npc_shin_dogyeom",
+        "npc_yoon_haein",
+        "npc_cha_munsik"
+      ]
+    },
+    {
+      "line": "끝은 갑자기 오지 않아.",
+      "at": [
+        {
+          "chapter": "ch11",
+          "event_id": "EV_CH11_PREP",
+          "block_id": "b_ickc9z",
+          "speaker_id": "npc_park_isaac"
+        },
+        {
+          "chapter": "ch16",
+          "event_id": "EV_CH16_PREP",
+          "block_id": "b_frqk51",
+          "speaker_id": "npc_seo_jinseo"
+        },
+        {
+          "chapter": "ch17",
+          "event_id": "EV_CH17_PREP",
+          "block_id": "b_t530jt",
+          "speaker_id": "npc_shin_dogyeom"
+        },
+        {
+          "chapter": "ch18",
+          "event_id": "EV_CH18_PREP",
+          "block_id": "b_dxa3bs",
+          "speaker_id": "npc_yoon_haein"
+        },
+        {
+          "chapter": "ch20",
+          "event_id": "EV_CH20_PREP",
+          "block_id": "b_h5etwa",
+          "speaker_id": "npc_cha_munsik"
+        }
+      ],
+      "speakers": [
+        "npc_park_isaac",
+        "npc_seo_jinseo",
+        "npc_shin_dogyeom",
+        "npc_yoon_haein",
+        "npc_cha_munsik"
+      ]
+    },
+    {
+      "line": "한 번에 다 할 수는 없어.",
+      "at": [
+        {
+          "chapter": "ch11",
+          "event_id": "EV_CH11_FIELD_HUB",
+          "block_id": "b_ue9s23",
+          "speaker_id": "npc_park_isaac"
+        },
+        {
+          "chapter": "ch16",
+          "event_id": "EV_CH16_FIELD_HUB",
+          "block_id": "b_9ngfqx",
+          "speaker_id": "npc_seo_jinseo"
+        },
+        {
+          "chapter": "ch18",
+          "event_id": "EV_CH18_FIELD_HUB",
+          "block_id": "b_e2rch4",
+          "speaker_id": "npc_yoon_haein"
+        },
+        {
+          "chapter": "ch19",
+          "event_id": "EV_CH19_FIELD_HUB",
+          "block_id": "b_quwrck",
+          "speaker_id": "npc_cha_munsik"
+        },
+        {
+          "chapter": "ch20",
+          "event_id": "EV_CH20_FIELD_HUB",
+          "block_id": "b_pfmvnx",
+          "speaker_id": "npc_cha_munsik"
+        }
+      ],
+      "speakers": [
+        "npc_park_isaac",
+        "npc_seo_jinseo",
+        "npc_yoon_haein",
+        "npc_cha_munsik"
+      ]
+    },
+    {
+      "line": "남길 흔적을 고르고 나머지는 대가로 받아들여야 해.",
+      "at": [
+        {
+          "chapter": "ch11",
+          "event_id": "EV_CH11_FIELD_HUB",
+          "block_id": "b_ue9s23",
+          "speaker_id": "npc_park_isaac"
+        },
+        {
+          "chapter": "ch16",
+          "event_id": "EV_CH16_FIELD_HUB",
+          "block_id": "b_9ngfqx",
+          "speaker_id": "npc_seo_jinseo"
+        },
+        {
+          "chapter": "ch18",
+          "event_id": "EV_CH18_FIELD_HUB",
+          "block_id": "b_e2rch4",
+          "speaker_id": "npc_yoon_haein"
+        },
+        {
+          "chapter": "ch19",
+          "event_id": "EV_CH19_FIELD_HUB",
+          "block_id": "b_quwrck",
+          "speaker_id": "npc_cha_munsik"
+        },
+        {
+          "chapter": "ch20",
+          "event_id": "EV_CH20_FIELD_HUB",
+          "block_id": "b_pfmvnx",
+          "speaker_id": "npc_cha_munsik"
+        }
+      ],
+      "speakers": [
+        "npc_park_isaac",
+        "npc_seo_jinseo",
+        "npc_yoon_haein",
+        "npc_cha_munsik"
+      ]
+    },
+    {
+      "line": "이제는 말이 아니라 접근 방식이 사람을 갈라.",
+      "at": [
+        {
+          "chapter": "ch16",
+          "event_id": "EV_CH16_APPROACH",
+          "block_id": "b_spv5k0",
+          "speaker_id": "npc_seo_jinseo"
+        },
+        {
+          "chapter": "ch17",
+          "event_id": "EV_CH17_APPROACH",
+          "block_id": "b_tnn8h3",
+          "speaker_id": "npc_shin_dogyeom"
+        },
+        {
+          "chapter": "ch18",
+          "event_id": "EV_CH18_APPROACH",
+          "block_id": "b_lxt0dm",
+          "speaker_id": "npc_yoon_haein"
+        },
+        {
+          "chapter": "ch19",
+          "event_id": "EV_CH19_APPROACH",
+          "block_id": "b_nakfh8",
+          "speaker_id": "npc_cha_munsik"
+        },
+        {
+          "chapter": "ch20",
+          "event_id": "EV_CH20_APPROACH",
+          "block_id": "b_oldean",
+          "speaker_id": "npc_cha_munsik"
+        }
+      ],
+      "speakers": [
+        "npc_seo_jinseo",
+        "npc_shin_dogyeom",
+        "npc_yoon_haein",
+        "npc_cha_munsik"
+      ]
+    },
+    {
+      "line": "어느 줄을 먼저 손대느냐가 다음 장면의 죄값이 돼.",
+      "at": [
+        {
+          "chapter": "ch16",
+          "event_id": "EV_CH16_APPROACH",
+          "block_id": "b_spv5k0",
+          "speaker_id": "npc_seo_jinseo"
+        },
+        {
+          "chapter": "ch17",
+          "event_id": "EV_CH17_APPROACH",
+          "block_id": "b_tnn8h3",
+          "speaker_id": "npc_shin_dogyeom"
+        },
+        {
+          "chapter": "ch18",
+          "event_id": "EV_CH18_APPROACH",
+          "block_id": "b_lxt0dm",
+          "speaker_id": "npc_yoon_haein"
+        },
+        {
+          "chapter": "ch19",
+          "event_id": "EV_CH19_APPROACH",
+          "block_id": "b_nakfh8",
+          "speaker_id": "npc_cha_munsik"
+        },
+        {
+          "chapter": "ch20",
+          "event_id": "EV_CH20_APPROACH",
+          "block_id": "b_oldean",
+          "speaker_id": "npc_cha_munsik"
+        }
+      ],
+      "speakers": [
+        "npc_seo_jinseo",
+        "npc_shin_dogyeom",
+        "npc_yoon_haein",
+        "npc_cha_munsik"
+      ]
+    },
+    {
+      "line": "앵커를 놓치면 다음 선택은 전부 떠다닌다.",
+      "at": [
+        {
+          "chapter": "ch16",
+          "event_id": "EV_CH16_ANCHOR",
+          "block_id": "b_ntp5cg",
+          "speaker_id": "npc_seo_jinseo"
+        },
+        {
+          "chapter": "ch17",
+          "event_id": "EV_CH17_ANCHOR",
+          "block_id": "b_ubonnn",
+          "speaker_id": "npc_shin_dogyeom"
+        },
+        {
+          "chapter": "ch18",
+          "event_id": "EV_CH18_ANCHOR",
+          "block_id": "b_hn4aon",
+          "speaker_id": "npc_yoon_haein"
+        },
+        {
+          "chapter": "ch19",
+          "event_id": "EV_CH19_ANCHOR",
+          "block_id": "b_vpit0y",
+          "speaker_id": "npc_cha_munsik"
+        },
+        {
+          "chapter": "ch20",
+          "event_id": "EV_CH20_ANCHOR",
+          "block_id": "b_51c4fl",
+          "speaker_id": "npc_cha_munsik"
+        }
+      ],
+      "speakers": [
+        "npc_seo_jinseo",
+        "npc_shin_dogyeom",
+        "npc_yoon_haein",
+        "npc_cha_munsik"
+      ]
+    },
+    {
+      "line": "한 번 고정하면 남겨질 사람도 같이 고정돼.",
+      "at": [
+        {
+          "chapter": "ch16",
+          "event_id": "EV_CH16_ANCHOR",
+          "block_id": "b_ntp5cg",
+          "speaker_id": "npc_seo_jinseo"
+        },
+        {
+          "chapter": "ch17",
+          "event_id": "EV_CH17_ANCHOR",
+          "block_id": "b_ubonnn",
+          "speaker_id": "npc_shin_dogyeom"
+        },
+        {
+          "chapter": "ch18",
+          "event_id": "EV_CH18_ANCHOR",
+          "block_id": "b_hn4aon",
+          "speaker_id": "npc_yoon_haein"
+        },
+        {
+          "chapter": "ch19",
+          "event_id": "EV_CH19_ANCHOR",
+          "block_id": "b_vpit0y",
+          "speaker_id": "npc_cha_munsik"
+        },
+        {
+          "chapter": "ch20",
+          "event_id": "EV_CH20_ANCHOR",
+          "block_id": "b_51c4fl",
+          "speaker_id": "npc_cha_munsik"
+        }
+      ],
+      "speakers": [
+        "npc_seo_jinseo",
+        "npc_shin_dogyeom",
+        "npc_yoon_haein",
+        "npc_cha_munsik"
+      ]
+    },
+    {
+      "line": "여기서 이기더라도 대가는 사라지지 않아.",
+      "at": [
+        {
+          "chapter": "ch11",
+          "event_id": "EV_CH11_BOSS",
+          "block_id": "b_7qaet9",
+          "speaker_id": "npc_park_isaac"
+        },
+        {
+          "chapter": "ch16",
+          "event_id": "EV_CH16_BOSS",
+          "block_id": "b_rhs8f6",
+          "speaker_id": "npc_seo_jinseo"
+        },
+        {
+          "chapter": "ch17",
+          "event_id": "EV_CH17_BOSS",
+          "block_id": "b_etmywm",
+          "speaker_id": "npc_shin_dogyeom"
+        }
+      ],
+      "speakers": [
+        "npc_park_isaac",
+        "npc_seo_jinseo",
+        "npc_shin_dogyeom"
+      ]
+    },
+    {
+      "line": "다만 어떤 대가를 기록으로 남길지는 네가 정할 수 있다.",
+      "at": [
+        {
+          "chapter": "ch11",
+          "event_id": "EV_CH11_BOSS",
+          "block_id": "b_7qaet9",
+          "speaker_id": "npc_park_isaac"
+        },
+        {
+          "chapter": "ch16",
+          "event_id": "EV_CH16_BOSS",
+          "block_id": "b_rhs8f6",
+          "speaker_id": "npc_seo_jinseo"
+        },
+        {
+          "chapter": "ch17",
+          "event_id": "EV_CH17_BOSS",
+          "block_id": "b_etmywm",
+          "speaker_id": "npc_shin_dogyeom"
+        }
+      ],
+      "speakers": [
+        "npc_park_isaac",
+        "npc_seo_jinseo",
+        "npc_shin_dogyeom"
+      ]
+    },
+    {
+      "line": "결과는 숫자로만 남지 않아.",
+      "at": [
+        {
+          "chapter": "ch11",
+          "event_id": "EV_CH11_RESULT",
+          "block_id": "b_w6ay3z",
+          "speaker_id": "npc_park_isaac"
+        },
+        {
+          "chapter": "ch16",
+          "event_id": "EV_CH16_RESULT",
+          "block_id": "b_gnicxk",
+          "speaker_id": "npc_seo_jinseo"
+        },
+        {
+          "chapter": "ch17",
+          "event_id": "EV_CH17_RESULT",
+          "block_id": "b_jve0ff",
+          "speaker_id": "npc_shin_dogyeom"
+        }
+      ],
+      "speakers": [
+        "npc_park_isaac",
+        "npc_seo_jinseo",
+        "npc_shin_dogyeom"
+      ]
+    },
+    {
+      "line": "누가 남겨졌고 무엇이 지워졌는지까지 같이 따라온다.",
+      "at": [
+        {
+          "chapter": "ch11",
+          "event_id": "EV_CH11_RESULT",
+          "block_id": "b_w6ay3z",
+          "speaker_id": "npc_park_isaac"
+        },
+        {
+          "chapter": "ch16",
+          "event_id": "EV_CH16_RESULT",
+          "block_id": "b_gnicxk",
+          "speaker_id": "npc_seo_jinseo"
+        },
+        {
+          "chapter": "ch17",
+          "event_id": "EV_CH17_RESULT",
+          "block_id": "b_jve0ff",
+          "speaker_id": "npc_shin_dogyeom"
+        }
+      ],
+      "speakers": [
+        "npc_park_isaac",
+        "npc_seo_jinseo",
+        "npc_shin_dogyeom"
+      ]
+    },
+    {
+      "line": "이제 기준을 피할 수는 없어.",
+      "at": [
+        {
+          "chapter": "ch07",
+          "event_id": "EV_CH07_ROUTE",
+          "block_id": "b_q3au6t",
+          "speaker_id": "npc_jung_noah"
+        },
+        {
+          "chapter": "ch18",
+          "event_id": "EV_CH18_ROUTE",
+          "block_id": "b_e7vvzn",
+          "speaker_id": "npc_yoon_haein"
+        }
+      ],
+      "speakers": [
+        "npc_jung_noah",
+        "npc_yoon_haein"
+      ]
+    },
+    {
+      "line": "준비 단계에서 무엇을 남겼는지가 마지막 판결을 미리 만든다.",
+      "at": [
+        {
+          "chapter": "ch11",
+          "event_id": "EV_CH11_PREP",
+          "block_id": "b_ickc9z",
+          "speaker_id": "npc_park_isaac"
+        },
+        {
+          "chapter": "ch16",
+          "event_id": "EV_CH16_PREP",
+          "block_id": "b_frqk51",
+          "speaker_id": "npc_seo_jinseo"
+        }
+      ],
+      "speakers": [
+        "npc_park_isaac",
+        "npc_seo_jinseo"
+      ]
+    }
+  ]
+}

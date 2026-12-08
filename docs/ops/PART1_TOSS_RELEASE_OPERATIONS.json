@@ -1,0 +1,148 @@
+{
+  "schema": "donggrol.p1_toss_release_operations.v1",
+  "release_state": "NO_GO_LOCAL_ONLY",
+  "app_name": "donggrolgamebook",
+  "scope": "P1 Toss mobile",
+  "principles": [
+    "local completion never implies release GO",
+    "no deploy, routing, object, secret, or Console mutation without exact approval",
+    "rollback uses the last verified manifest/build authority; never rebuild from memory",
+    "user-facing notices never expose internal story tokens, hashes, bucket names, or secrets"
+  ],
+  "severity": {
+    "P0": {
+      "examples": [
+        "app cannot start",
+        "save corruption or false completion",
+        "unexpected data transmission",
+        "widespread crash"
+      ],
+      "ack_minutes": 15,
+      "update_minutes": 60
+    },
+    "P1": {
+      "examples": [
+        "major route blocked",
+        "media outage with no fallback",
+        "severe accessibility regression"
+      ],
+      "ack_minutes": 60,
+      "update_minutes": 240
+    },
+    "P2": {
+      "examples": [
+        "localized copy or cosmetic defect",
+        "non-blocking audio failure"
+      ],
+      "ack_minutes": 1440,
+      "update_minutes": 2880
+    }
+  },
+  "kill_switch": {
+    "triggers": [
+      "P0 confirmed",
+      "asset manifest integrity mismatch",
+      "save/handoff false success",
+      "unexpected external origin or data field",
+      "crash loop above approved threshold"
+    ],
+    "default_action": "stop new release promotion and mark candidate NO_GO",
+    "available_actions": [
+      "Toss Console exposure pause after exact approval",
+      "CDN version pointer rollback after exact manifest approval",
+      "ads disabled in a new approved build",
+      "outage notice activation"
+    ],
+    "forbidden_without_approval": [
+      "deploy",
+      "upload",
+      "Cloudflare/R2/CORS/cache mutation",
+      "Toss Console mutation",
+      "secret rotation",
+      "object deletion"
+    ],
+    "verification": [
+      "affected version no longer receives new entry traffic",
+      "last known-good identity matches exact hashes",
+      "save and media fallbacks remain truthful"
+    ]
+  },
+  "rollback": {
+    "preconditions": [
+      "incident commander names exact bad and target versions",
+      "recovery manifest exists and hashes verify",
+      "rollback target passed its own release gates",
+      "exact deployment/infrastructure approval is recorded"
+    ],
+    "steps": [
+      "freeze bad candidate identity and evidence",
+      "verify target AIT/content/media manifests independently",
+      "apply only the approved routing or Console rollback",
+      "test start, save/resume, CH05 handoff, asset fallback, and native Back",
+      "record actual public version and remaining traffic"
+    ],
+    "abort_conditions": [
+      "target hash drift",
+      "missing recovery object",
+      "schema downgrade cannot hydrate safely",
+      "unapproved infrastructure scope"
+    ],
+    "data_rule": "never delete or rewrite player local saves during rollback"
+  },
+  "outage_notice": {
+    "initial": "동그롤 게임북 P1 이용 중 일부 환경에서 문제가 확인되어 신규 진입을 제한하고 있습니다. 진행 기록을 지우거나 앱을 재설치하지 마세요. 확인되는 대로 이 안내를 갱신하겠습니다.",
+    "update": "문제 범위와 복구 경로를 확인 중입니다. 기존 진행 기록은 보존 대상으로 취급하며, 다음 업데이트 예정 시각을 함께 안내합니다.",
+    "resolved": "문제 원인을 차단하고 복구 확인을 마쳤습니다. 앱을 다시 열어 진행 기록과 소리·이미지 상태를 확인해 주세요. 이상이 계속되면 지원 창구로 문의해 주세요.",
+    "required_fields": [
+      "observed_at_kst",
+      "affected_version",
+      "symptom",
+      "safe_user_action",
+      "next_update_at_kst"
+    ]
+  },
+  "faq": [
+    {
+      "q": "진행 기록은 어디에 저장되나요?",
+      "a": "기기 로컬 저장소에 보관됩니다. 계정 동기화가 아니며 앱 데이터 삭제나 앱 제거 시 사라질 수 있습니다."
+    },
+    {
+      "q": "문제가 생기면 앱을 재설치해야 하나요?",
+      "a": "아니요. 공지에서 요청하지 않는 한 재설치나 앱 데이터 삭제를 하지 마세요."
+    },
+    {
+      "q": "이미지나 소리가 안 나와도 진행할 수 있나요?",
+      "a": "가능한 장면은 대체 표시와 무음 진행을 제공합니다. 선택·저장·결말 진행을 막아서는 안 됩니다."
+    },
+    {
+      "q": "문의할 때 무엇을 보내야 하나요?",
+      "a": "발생 시각, 기기/OS, 화면 이름, 재현 순서만 보내세요. 선택 문장 전체나 저장 데이터 원문은 보내지 마세요."
+    }
+  ],
+  "support": {
+    "channels": {
+      "in_app": "서비스 안내 화면",
+      "external": "release metadata support email pending K-06 EXTERNAL"
+    },
+    "privacy_rule": "request only device/OS/app version/screen category/timestamp/reproduction steps; never request raw save, story prose, choice text, NPC secrets, credentials, or tokens",
+    "triage_owner": "release operator",
+    "incident_log_required": true
+  },
+  "closure": {
+    "required": [
+      "root cause",
+      "affected identities",
+      "action approvals",
+      "verification evidence",
+      "user notice history",
+      "remaining risk",
+      "rollback recoverability"
+    ],
+    "external_dependencies": [
+      "K-02 Console readback",
+      "K-11 device matrix",
+      "K-12 production CDN",
+      "K-13 deployment approval"
+    ]
+  }
+}

@@ -1,0 +1,1363 @@
+{
+  "schema": "donggrol.part2.chapter_three_stage_audit.v1",
+  "generated_at": "2026-08-01T17:07:05.400Z",
+  "task_id": "T-113",
+  "active_spec": "20260714-donggrolgamebook-part1-4-950-quality-spine-v1",
+  "operational_phase": "committed-precleanup",
+  "continuation_approval_ref": "APR-027",
+  "status": "chapter_hardening_complete_integration_gaps_remain",
+  "audit_integrity_passed": true,
+  "chapter_hardening_complete": true,
+  "automatic_content_candidate_ready": false,
+  "integration_ready": false,
+  "content_mutated_by_audit": false,
+  "package_mutated_by_audit": false,
+  "runtime_export_written_by_audit": false,
+  "input_evidence": {
+    "part1_automatic_gate": {
+      "path": "docs/ops/PART1_TOSS_THREE_STAGE_AUDIT.json",
+      "bytes": 14253,
+      "sha256": "dffeb48a49853ae3895e41524af4943e249965b77080e0fedd582d689004274e"
+    },
+    "chapters": {
+      "CH06": {
+        "path": "private/content/data/chapters/ch06.json",
+        "bytes": 104885,
+        "sha256": "af9cacb6afc738966c193affe93f697faee8bc80b03f8e58edf8f17fa0ac0a41"
+      },
+      "CH07": {
+        "path": "private/content/data/chapters/ch07.json",
+        "bytes": 86997,
+        "sha256": "9491196cb0e3a694288167c7a7afc8eb1922e045d39311c73cba4b48db2cd56c"
+      },
+      "CH08": {
+        "path": "private/content/data/chapters/ch08.json",
+        "bytes": 90217,
+        "sha256": "de8c5a2fca2ab2c7e6ac3782cbce6173311afabc54d035e867b2ef6bea67428c"
+      },
+      "CH09": {
+        "path": "private/content/data/chapters/ch09.json",
+        "bytes": 91417,
+        "sha256": "ee591470d6096584c9144425c07d27da438fed19edd1abead8f9cc4b8888ec2f"
+      },
+      "CH10": {
+        "path": "private/content/data/chapters/ch10.json",
+        "bytes": 102973,
+        "sha256": "05038a94e7e61d5e466a175cc964e42b319da7d1c44981e64193cf4c9cf5e0fd"
+      }
+    },
+    "runtime_pack": {
+      "path": "public/runtime-content/game-content-pack.json",
+      "bytes": 5849272,
+      "sha256": "a7bbe6f90f617c92e6926452cef584fa73a0bf29ccfe45ec23c3b2d7db85ccbd"
+    },
+    "audio_manifest": {
+      "path": "public/runtime-content/part2-4-audio-manifest.json",
+      "bytes": 70064,
+      "sha256": "78c4d3e0d5c25434ac3548ef24068e671736766f3cf27153f0b018eae3881686"
+    },
+    "media_pack": {
+      "path": "public/runtime-content/media-pack.json",
+      "bytes": 78195,
+      "sha256": "0d4b327c366696a9ddbe0b43ce288a353fc895ea192b1e637e8d4b9716897a9f"
+    },
+    "art_overrides": {
+      "path": "packages/app-runtime/src/assets/runtimeArtOverrides.json",
+      "bytes": 21555,
+      "sha256": "fc337824574d60f642d82a91fbdc65155b9378760d227d36b7385959806c529a"
+    },
+    "toss_surface": {
+      "path": "packages/app-runtime/src/toss/surfaceState.ts",
+      "bytes": 3331,
+      "sha256": "95aceed768ee39b3edde5913b8bc08c6c916f16df300e7ccfcb7df30252e5e10"
+    },
+    "app_runtime": {
+      "path": "packages/app-runtime/src/App.tsx",
+      "bytes": 101209,
+      "sha256": "d51be3d4fe90f4c5fb2e153385dc0e773fa0fb53e33045882f451f502472affc"
+    },
+    "toss_consumer": {
+      "path": "apps/toss/src/tossContracts.ts",
+      "bytes": 5930,
+      "sha256": "c3a5c3b3c3e71aa4d4c88c56a31fc4d827a2f4703993734f6ec618e2eb978ef8"
+    }
+  },
+  "frozen_baseline": {
+    "CH06": {
+      "source_sha256": "ff803d4563e2e0c40599b96634e2470d4d966d40348ce1bd00852d2fcf1ee972",
+      "identity_sha256": "b8c74473ec6a684c12133c0d6e67dd254f83a4fba97d8d01ecc22b1bc4c9484f",
+      "gameplay_sha256": "99f756e82ee281a4ebe28f6b4b1047a3bd2ddd13f21e2255f12ec2b850a8a201"
+    },
+    "CH07": {
+      "source_sha256": "a7b65aae877540c7eeb420fb5bb383ae853ebaec2b5b40f72a39955ca221c8b5",
+      "identity_sha256": "de11d10ad60eb17c4e81ee48b7997af7108cdce58dab3a52997c9996df234b3b",
+      "gameplay_sha256": "f210e1421ce90d9f7b44aaf442e3e82e6799f014d0afae9f21ef0d543daf2e5b"
+    },
+    "CH08": {
+      "source_sha256": "145e019d459de18220ec7d6da69ed271f7bea6faa23bb68cf99a2b58943197f0",
+      "identity_sha256": "2a752932207da528160b6ec273901b4dff8ecd220d211914d0d9e041657d061e",
+      "gameplay_sha256": "87b524e22dddd9b761c64d9ed3d241f35f5020aa9991e7a05addf7dfe4384fdf"
+    },
+    "CH09": {
+      "source_sha256": "97c85b49e44397ca6e26896120c82ece29caea32ded566f374c8c546d80cefec",
+      "identity_sha256": "febd9386fd0aebe199f460b8847c83bfae1a5f48e97e59b4e2dbc722599e7e99",
+      "gameplay_sha256": "42939e4fd22ff5a89546d85d9d6ff6177e38911bc4c9a91046c74569e437d7b0"
+    },
+    "CH10": {
+      "source_sha256": "5cbfc1e34fa0f00aa06932943080401c3baa584a52e1e366f8acacd02757164d",
+      "identity_sha256": "219597dd33ff02c0f5c9566e39d6ff01f6359f7dae52a19d95be98c714cd62b6",
+      "gameplay_sha256": "d3ab21bfa3be8261d7137db5284f6f6f758249f3d8481596bb1d01bc69d81b68"
+    }
+  },
+  "p1_dependency": {
+    "schema": "donggrol.part1_toss_three_stage.audit.v1",
+    "automatic_passed": true,
+    "passed_checks": 51,
+    "total_checks": 51,
+    "human_evidence_imported": false,
+    "human_timing_proven": false,
+    "release_go": false
+  },
+  "chapter_fingerprints": {
+    "CH06": {
+      "path": "private/content/data/chapters/ch06.json",
+      "bytes": 104885,
+      "source_sha256": "af9cacb6afc738966c193affe93f697faee8bc80b03f8e58edf8f17fa0ac0a41",
+      "frozen_source_sha256": "ff803d4563e2e0c40599b96634e2470d4d966d40348ce1bd00852d2fcf1ee972",
+      "identity_sha256": "b8c74473ec6a684c12133c0d6e67dd254f83a4fba97d8d01ecc22b1bc4c9484f",
+      "frozen_identity_sha256": "b8c74473ec6a684c12133c0d6e67dd254f83a4fba97d8d01ecc22b1bc4c9484f",
+      "gameplay_sha256": "99f756e82ee281a4ebe28f6b4b1047a3bd2ddd13f21e2255f12ec2b850a8a201",
+      "frozen_gameplay_sha256": "99f756e82ee281a4ebe28f6b4b1047a3bd2ddd13f21e2255f12ec2b850a8a201",
+      "runtime_source_field_parity": true,
+      "runtime_drifted_fields": []
+    },
+    "CH07": {
+      "path": "private/content/data/chapters/ch07.json",
+      "bytes": 86997,
+      "source_sha256": "9491196cb0e3a694288167c7a7afc8eb1922e045d39311c73cba4b48db2cd56c",
+      "frozen_source_sha256": "a7b65aae877540c7eeb420fb5bb383ae853ebaec2b5b40f72a39955ca221c8b5",
+      "identity_sha256": "de11d10ad60eb17c4e81ee48b7997af7108cdce58dab3a52997c9996df234b3b",
+      "frozen_identity_sha256": "de11d10ad60eb17c4e81ee48b7997af7108cdce58dab3a52997c9996df234b3b",
+      "gameplay_sha256": "f210e1421ce90d9f7b44aaf442e3e82e6799f014d0afae9f21ef0d543daf2e5b",
+      "frozen_gameplay_sha256": "f210e1421ce90d9f7b44aaf442e3e82e6799f014d0afae9f21ef0d543daf2e5b",
+      "runtime_source_field_parity": true,
+      "runtime_drifted_fields": []
+    },
+    "CH08": {
+      "path": "private/content/data/chapters/ch08.json",
+      "bytes": 90217,
+      "source_sha256": "de8c5a2fca2ab2c7e6ac3782cbce6173311afabc54d035e867b2ef6bea67428c",
+      "frozen_source_sha256": "145e019d459de18220ec7d6da69ed271f7bea6faa23bb68cf99a2b58943197f0",
+      "identity_sha256": "2a752932207da528160b6ec273901b4dff8ecd220d211914d0d9e041657d061e",
+      "frozen_identity_sha256": "2a752932207da528160b6ec273901b4dff8ecd220d211914d0d9e041657d061e",
+      "gameplay_sha256": "87b524e22dddd9b761c64d9ed3d241f35f5020aa9991e7a05addf7dfe4384fdf",
+      "frozen_gameplay_sha256": "87b524e22dddd9b761c64d9ed3d241f35f5020aa9991e7a05addf7dfe4384fdf",
+      "runtime_source_field_parity": true,
+      "runtime_drifted_fields": []
+    },
+    "CH09": {
+      "path": "private/content/data/chapters/ch09.json",
+      "bytes": 91417,
+      "source_sha256": "ee591470d6096584c9144425c07d27da438fed19edd1abead8f9cc4b8888ec2f",
+      "frozen_source_sha256": "97c85b49e44397ca6e26896120c82ece29caea32ded566f374c8c546d80cefec",
+      "identity_sha256": "febd9386fd0aebe199f460b8847c83bfae1a5f48e97e59b4e2dbc722599e7e99",
+      "frozen_identity_sha256": "febd9386fd0aebe199f460b8847c83bfae1a5f48e97e59b4e2dbc722599e7e99",
+      "gameplay_sha256": "42939e4fd22ff5a89546d85d9d6ff6177e38911bc4c9a91046c74569e437d7b0",
+      "frozen_gameplay_sha256": "42939e4fd22ff5a89546d85d9d6ff6177e38911bc4c9a91046c74569e437d7b0",
+      "runtime_source_field_parity": true,
+      "runtime_drifted_fields": []
+    },
+    "CH10": {
+      "path": "private/content/data/chapters/ch10.json",
+      "bytes": 102973,
+      "source_sha256": "05038a94e7e61d5e466a175cc964e42b319da7d1c44981e64193cf4c9cf5e0fd",
+      "frozen_source_sha256": "5cbfc1e34fa0f00aa06932943080401c3baa584a52e1e366f8acacd02757164d",
+      "identity_sha256": "219597dd33ff02c0f5c9566e39d6ff01f6359f7dae52a19d95be98c714cd62b6",
+      "frozen_identity_sha256": "219597dd33ff02c0f5c9566e39d6ff01f6359f7dae52a19d95be98c714cd62b6",
+      "gameplay_sha256": "d3ab21bfa3be8261d7137db5284f6f6f758249f3d8481596bb1d01bc69d81b68",
+      "frozen_gameplay_sha256": "d3ab21bfa3be8261d7137db5284f6f6f758249f3d8481596bb1d01bc69d81b68",
+      "runtime_source_field_parity": true,
+      "runtime_drifted_fields": []
+    }
+  },
+  "three_stage_contract": {
+    "CH06": {
+      "title": "하강 관문",
+      "direction": "검증된 13항 retention 구조를 그대로 두고 3단계 표지만 덧씌운다.",
+      "stages": [
+        {
+          "beat": "hook",
+          "scene_id": "EV_CH06_ENTRY",
+          "label": "관문 경보와 등록 충돌"
+        },
+        {
+          "beat": "decision",
+          "scene_id": "EV_CH06_APPROACH",
+          "label": "대기열·침수·등록 중 압력을 고른다"
+        },
+        {
+          "beat": "payoff",
+          "scene_id": "EV_CH06_RESULT",
+          "label": "선택한 줄의 사람과 비용을 회수한다"
+        }
+      ],
+      "critical_events": {
+        "hook": [
+          "EV_CH06_ENTRY"
+        ],
+        "decision": [
+          "EV_CH06_APPROACH",
+          "EV_CH06_APPROACH_QUEUE",
+          "EV_CH06_APPROACH_FLOOD",
+          "EV_CH06_APPROACH_REGISTER",
+          "EV_CH06_ANCHOR"
+        ],
+        "payoff": [
+          "EV_CH06_BOSS",
+          "EV_CH06_RESULT",
+          "EV_CH06_RESULT_OFFICIAL",
+          "EV_CH06_RESULT_BROKER",
+          "EV_CH06_RESULT_WITNESS"
+        ]
+      }
+    },
+    "CH07": {
+      "title": "적색 회랑",
+      "direction": "추격 meter의 증감을 장면 박자와 보스 임계치에 보이게 연결한다.",
+      "stages": [
+        {
+          "beat": "hook",
+          "scene_id": "EV_CH07_ENTRY",
+          "label": "경광등 네 번 전 추격 압박"
+        },
+        {
+          "beat": "decision",
+          "scene_id": "EV_CH07_APPROACH",
+          "label": "은폐와 질주의 박자를 고른다"
+        },
+        {
+          "beat": "payoff",
+          "scene_id": "EV_CH07_RESULT",
+          "label": "통제 돌파와 기록 탈출의 비용을 회수한다"
+        }
+      ],
+      "critical_events": {
+        "hook": [
+          "EV_CH07_ENTRY"
+        ],
+        "decision": [
+          "EV_CH07_APPROACH"
+        ],
+        "payoff": [
+          "EV_CH07_BOSS",
+          "EV_CH07_RESULT",
+          "EV_CH07_RESULT_OFFICIAL",
+          "EV_CH07_RESULT_BROKER",
+          "EV_CH07_RESULT_WITNESS"
+        ]
+      }
+    },
+    "CH08": {
+      "title": "봉쇄선의 방",
+      "direction": "장부 훼손과 위조 패스 상태를 복구 불가 조사 상태로 남기고 결과에서 정확히 호명한다.",
+      "stages": [
+        {
+          "beat": "hook",
+          "scene_id": "EV_CH08_ENTRY",
+          "label": "죽은 행정과 복구 불가 선택 예고"
+        },
+        {
+          "beat": "decision",
+          "scene_id": "EV_CH08_FIELD_HUB",
+          "label": "장부 원본과 위조 패스 상태를 확정한다"
+        },
+        {
+          "beat": "payoff",
+          "scene_id": "EV_CH08_RESULT",
+          "label": "깨끗한 접근과 훼손 접근의 책임을 회수한다"
+        }
+      ],
+      "critical_events": {
+        "hook": [
+          "EV_CH08_ENTRY"
+        ],
+        "decision": [
+          "EV_CH08_FIELD_HUB",
+          "EV_CH08_ACTION_A",
+          "EV_CH08_ACTION_B"
+        ],
+        "payoff": [
+          "EV_CH08_BOSS",
+          "EV_CH08_RESULT",
+          "EV_CH08_RESULT_OFFICIAL",
+          "EV_CH08_RESULT_BROKER",
+          "EV_CH08_RESULT_WITNESS"
+        ]
+      }
+    },
+    "CH09": {
+      "title": "연기 저장고",
+      "direction": "이소란의 짧은 현장 대사, 환기 밸브 상태, 결과 영수증을 한 호흡으로 연결한다.",
+      "stages": [
+        {
+          "beat": "hook",
+          "scene_id": "EV_CH09_ENTRY",
+          "label": "연기·좌석·보급의 동시 압박"
+        },
+        {
+          "beat": "decision",
+          "scene_id": "EV_CH09_APPROACH",
+          "label": "환기와 승선 여력 중 하나를 고른다"
+        },
+        {
+          "beat": "payoff",
+          "scene_id": "EV_CH09_RESULT",
+          "label": "누가 탔고 무엇이 남았는지 배송표로 회수한다"
+        }
+      ],
+      "critical_events": {
+        "hook": [
+          "EV_CH09_ENTRY"
+        ],
+        "decision": [
+          "EV_CH09_APPROACH",
+          "EV_CH09_ANCHOR"
+        ],
+        "payoff": [
+          "EV_CH09_BOSS",
+          "EV_CH09_RESULT",
+          "EV_CH09_RESULT_OFFICIAL",
+          "EV_CH09_RESULT_BROKER",
+          "EV_CH09_RESULT_WITNESS"
+        ]
+      }
+    },
+    "CH10": {
+      "title": "침하 항만",
+      "direction": "order·broker·witness 영수증을 다섯 결말에 회수하고 노선별 결과 미디어를 분리한다.",
+      "stages": [
+        {
+          "beat": "hook",
+          "scene_id": "EV_CH10_ENTRY",
+          "label": "CH07~09 영수증을 항만 제어판에 겹친다"
+        },
+        {
+          "beat": "decision",
+          "scene_id": "EV_CH10_ROUTE",
+          "label": "공개 질서·계약선·증언선을 잠근다"
+        },
+        {
+          "beat": "payoff",
+          "scene_id": "EV_CH10_RESULT",
+          "label": "다섯 결말과 남겨진 사람을 회수한다"
+        }
+      ],
+      "critical_events": {
+        "hook": [
+          "EV_CH10_ENTRY"
+        ],
+        "decision": [
+          "EV_CH10_ROUTE",
+          "EV_CH10_ROUTE_OFFICIAL",
+          "EV_CH10_ROUTE_BROKER",
+          "EV_CH10_ROUTE_WITNESS"
+        ],
+        "payoff": [
+          "EV_CH10_BOSS",
+          "EV_CH10_RESULT",
+          "EV_CH10_RESULT_OFFICIAL",
+          "EV_CH10_RESULT_BROKER",
+          "EV_CH10_RESULT_WITNESS"
+        ]
+      }
+    }
+  },
+  "chapter_stage_results": {
+    "CH06": {
+      "authored": true,
+      "event_refs_valid": true,
+      "actual_legacy_beat_count": 3,
+      "actual_beat_tags": [
+        "hook",
+        "decision",
+        "payoff"
+      ],
+      "expected_stages": [
+        {
+          "beat": "hook",
+          "scene_id": "EV_CH06_ENTRY",
+          "label": "관문 경보와 등록 충돌"
+        },
+        {
+          "beat": "decision",
+          "scene_id": "EV_CH06_APPROACH",
+          "label": "대기열·침수·등록 중 압력을 고른다"
+        },
+        {
+          "beat": "payoff",
+          "scene_id": "EV_CH06_RESULT",
+          "label": "선택한 줄의 사람과 비용을 회수한다"
+        }
+      ],
+      "stage_media": [
+        {
+          "beat": "hook",
+          "scene_id": "EV_CH06_ENTRY",
+          "art_key": "ch06_entry",
+          "music_key": "ch06_entry"
+        },
+        {
+          "beat": "decision",
+          "scene_id": "EV_CH06_APPROACH",
+          "art_key": "ch06_approach",
+          "music_key": "ch06_approach"
+        },
+        {
+          "beat": "payoff",
+          "scene_id": "EV_CH06_RESULT",
+          "art_key": "ch06_result",
+          "music_key": "ch06_result"
+        }
+      ],
+      "stage_media_distinct": true,
+      "critical_ad_event_sets": {
+        "hook": [
+          "EV_CH06_ENTRY"
+        ],
+        "decision": [
+          "EV_CH06_APPROACH",
+          "EV_CH06_APPROACH_QUEUE",
+          "EV_CH06_APPROACH_FLOOD",
+          "EV_CH06_APPROACH_REGISTER",
+          "EV_CH06_ANCHOR"
+        ],
+        "payoff": [
+          "EV_CH06_BOSS",
+          "EV_CH06_RESULT",
+          "EV_CH06_RESULT_OFFICIAL",
+          "EV_CH06_RESULT_BROKER",
+          "EV_CH06_RESULT_WITNESS"
+        ]
+      },
+      "critical_ad_event_refs_valid": true,
+      "missing_critical_event_ids": [],
+      "critical_ad_blackout_metadata_authored": true,
+      "missing_critical_ad_marker_event_ids": []
+    },
+    "CH07": {
+      "authored": true,
+      "event_refs_valid": true,
+      "actual_legacy_beat_count": 3,
+      "actual_beat_tags": [
+        "hook",
+        "decision",
+        "payoff"
+      ],
+      "expected_stages": [
+        {
+          "beat": "hook",
+          "scene_id": "EV_CH07_ENTRY",
+          "label": "경광등 네 번 전 추격 압박"
+        },
+        {
+          "beat": "decision",
+          "scene_id": "EV_CH07_APPROACH",
+          "label": "은폐와 질주의 박자를 고른다"
+        },
+        {
+          "beat": "payoff",
+          "scene_id": "EV_CH07_RESULT",
+          "label": "통제 돌파와 기록 탈출의 비용을 회수한다"
+        }
+      ],
+      "stage_media": [
+        {
+          "beat": "hook",
+          "scene_id": "EV_CH07_ENTRY",
+          "art_key": "ch07_entry",
+          "music_key": "ch07_entry"
+        },
+        {
+          "beat": "decision",
+          "scene_id": "EV_CH07_APPROACH",
+          "art_key": "ch07_approach",
+          "music_key": "ch07_approach"
+        },
+        {
+          "beat": "payoff",
+          "scene_id": "EV_CH07_RESULT",
+          "art_key": "ch07_result",
+          "music_key": "ch07_result"
+        }
+      ],
+      "stage_media_distinct": true,
+      "critical_ad_event_sets": {
+        "hook": [
+          "EV_CH07_ENTRY"
+        ],
+        "decision": [
+          "EV_CH07_APPROACH"
+        ],
+        "payoff": [
+          "EV_CH07_BOSS",
+          "EV_CH07_RESULT",
+          "EV_CH07_RESULT_OFFICIAL",
+          "EV_CH07_RESULT_BROKER",
+          "EV_CH07_RESULT_WITNESS"
+        ]
+      },
+      "critical_ad_event_refs_valid": true,
+      "missing_critical_event_ids": [],
+      "critical_ad_blackout_metadata_authored": true,
+      "missing_critical_ad_marker_event_ids": []
+    },
+    "CH08": {
+      "authored": true,
+      "event_refs_valid": true,
+      "actual_legacy_beat_count": 3,
+      "actual_beat_tags": [
+        "hook",
+        "decision",
+        "payoff"
+      ],
+      "expected_stages": [
+        {
+          "beat": "hook",
+          "scene_id": "EV_CH08_ENTRY",
+          "label": "죽은 행정과 복구 불가 선택 예고"
+        },
+        {
+          "beat": "decision",
+          "scene_id": "EV_CH08_FIELD_HUB",
+          "label": "장부 원본과 위조 패스 상태를 확정한다"
+        },
+        {
+          "beat": "payoff",
+          "scene_id": "EV_CH08_RESULT",
+          "label": "깨끗한 접근과 훼손 접근의 책임을 회수한다"
+        }
+      ],
+      "stage_media": [
+        {
+          "beat": "hook",
+          "scene_id": "EV_CH08_ENTRY",
+          "art_key": "ch08_entry",
+          "music_key": "ch08_entry"
+        },
+        {
+          "beat": "decision",
+          "scene_id": "EV_CH08_FIELD_HUB",
+          "art_key": "ch08_field",
+          "music_key": "ch08_field"
+        },
+        {
+          "beat": "payoff",
+          "scene_id": "EV_CH08_RESULT",
+          "art_key": "ch08_result",
+          "music_key": "ch08_result"
+        }
+      ],
+      "stage_media_distinct": true,
+      "critical_ad_event_sets": {
+        "hook": [
+          "EV_CH08_ENTRY"
+        ],
+        "decision": [
+          "EV_CH08_FIELD_HUB",
+          "EV_CH08_ACTION_A",
+          "EV_CH08_ACTION_B"
+        ],
+        "payoff": [
+          "EV_CH08_BOSS",
+          "EV_CH08_RESULT",
+          "EV_CH08_RESULT_OFFICIAL",
+          "EV_CH08_RESULT_BROKER",
+          "EV_CH08_RESULT_WITNESS"
+        ]
+      },
+      "critical_ad_event_refs_valid": true,
+      "missing_critical_event_ids": [],
+      "critical_ad_blackout_metadata_authored": true,
+      "missing_critical_ad_marker_event_ids": []
+    },
+    "CH09": {
+      "authored": true,
+      "event_refs_valid": true,
+      "actual_legacy_beat_count": 3,
+      "actual_beat_tags": [
+        "hook",
+        "decision",
+        "payoff"
+      ],
+      "expected_stages": [
+        {
+          "beat": "hook",
+          "scene_id": "EV_CH09_ENTRY",
+          "label": "연기·좌석·보급의 동시 압박"
+        },
+        {
+          "beat": "decision",
+          "scene_id": "EV_CH09_APPROACH",
+          "label": "환기와 승선 여력 중 하나를 고른다"
+        },
+        {
+          "beat": "payoff",
+          "scene_id": "EV_CH09_RESULT",
+          "label": "누가 탔고 무엇이 남았는지 배송표로 회수한다"
+        }
+      ],
+      "stage_media": [
+        {
+          "beat": "hook",
+          "scene_id": "EV_CH09_ENTRY",
+          "art_key": "ch09_entry",
+          "music_key": "ch09_entry"
+        },
+        {
+          "beat": "decision",
+          "scene_id": "EV_CH09_APPROACH",
+          "art_key": "ch09_approach",
+          "music_key": "ch09_approach"
+        },
+        {
+          "beat": "payoff",
+          "scene_id": "EV_CH09_RESULT",
+          "art_key": "ch09_result",
+          "music_key": "ch09_result"
+        }
+      ],
+      "stage_media_distinct": true,
+      "critical_ad_event_sets": {
+        "hook": [
+          "EV_CH09_ENTRY"
+        ],
+        "decision": [
+          "EV_CH09_APPROACH",
+          "EV_CH09_ANCHOR"
+        ],
+        "payoff": [
+          "EV_CH09_BOSS",
+          "EV_CH09_RESULT",
+          "EV_CH09_RESULT_OFFICIAL",
+          "EV_CH09_RESULT_BROKER",
+          "EV_CH09_RESULT_WITNESS"
+        ]
+      },
+      "critical_ad_event_refs_valid": true,
+      "missing_critical_event_ids": [],
+      "critical_ad_blackout_metadata_authored": true,
+      "missing_critical_ad_marker_event_ids": []
+    },
+    "CH10": {
+      "authored": true,
+      "event_refs_valid": true,
+      "actual_legacy_beat_count": 3,
+      "actual_beat_tags": [
+        "hook",
+        "decision",
+        "payoff"
+      ],
+      "expected_stages": [
+        {
+          "beat": "hook",
+          "scene_id": "EV_CH10_ENTRY",
+          "label": "CH07~09 영수증을 항만 제어판에 겹친다"
+        },
+        {
+          "beat": "decision",
+          "scene_id": "EV_CH10_ROUTE",
+          "label": "공개 질서·계약선·증언선을 잠근다"
+        },
+        {
+          "beat": "payoff",
+          "scene_id": "EV_CH10_RESULT",
+          "label": "다섯 결말과 남겨진 사람을 회수한다"
+        }
+      ],
+      "stage_media": [
+        {
+          "beat": "hook",
+          "scene_id": "EV_CH10_ENTRY",
+          "art_key": "ch10_entry",
+          "music_key": "ch10_entry"
+        },
+        {
+          "beat": "decision",
+          "scene_id": "EV_CH10_ROUTE",
+          "art_key": "ch10_route",
+          "music_key": "ch10_route"
+        },
+        {
+          "beat": "payoff",
+          "scene_id": "EV_CH10_RESULT",
+          "art_key": "ch10_result",
+          "music_key": "ch10_result"
+        }
+      ],
+      "stage_media_distinct": true,
+      "critical_ad_event_sets": {
+        "hook": [
+          "EV_CH10_ENTRY"
+        ],
+        "decision": [
+          "EV_CH10_ROUTE",
+          "EV_CH10_ROUTE_OFFICIAL",
+          "EV_CH10_ROUTE_BROKER",
+          "EV_CH10_ROUTE_WITNESS"
+        ],
+        "payoff": [
+          "EV_CH10_BOSS",
+          "EV_CH10_RESULT",
+          "EV_CH10_RESULT_OFFICIAL",
+          "EV_CH10_RESULT_BROKER",
+          "EV_CH10_RESULT_WITNESS"
+        ]
+      },
+      "critical_ad_event_refs_valid": true,
+      "missing_critical_event_ids": [],
+      "critical_ad_blackout_metadata_authored": true,
+      "missing_critical_ad_marker_event_ids": []
+    }
+  },
+  "checks": [
+    {
+      "id": "P1_dependency_automatic_gate",
+      "category": "dependency",
+      "severity": "hard",
+      "passed": true,
+      "detail": "automatic=true, checks=51/51, human/timing/release=false/false/false"
+    },
+    {
+      "id": "CH06_identity_hash",
+      "category": "invariant",
+      "severity": "hard",
+      "passed": true,
+      "detail": "expected=b8c74473ec6a684c12133c0d6e67dd254f83a4fba97d8d01ecc22b1bc4c9484f, actual=b8c74473ec6a684c12133c0d6e67dd254f83a4fba97d8d01ecc22b1bc4c9484f"
+    },
+    {
+      "id": "CH06_gameplay_hash",
+      "category": "invariant",
+      "severity": "hard",
+      "passed": true,
+      "detail": "expected=99f756e82ee281a4ebe28f6b4b1047a3bd2ddd13f21e2255f12ec2b850a8a201, actual=99f756e82ee281a4ebe28f6b4b1047a3bd2ddd13f21e2255f12ec2b850a8a201"
+    },
+    {
+      "id": "CH06_runtime_source_field_parity",
+      "category": "runtime_export",
+      "severity": "hard",
+      "passed": true,
+      "detail": "all private source fields match runtime export"
+    },
+    {
+      "id": "CH06_three_stage_authored",
+      "category": "three_stage",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "legacy_beats=3, tags=hook,decision,payoff"
+    },
+    {
+      "id": "CH06_stage_event_refs",
+      "category": "three_stage",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "scene_ids=EV_CH06_ENTRY,EV_CH06_APPROACH,EV_CH06_RESULT"
+    },
+    {
+      "id": "CH06_stage_media_keys_distinct",
+      "category": "chapter_media",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "hook:ch06_entry/ch06_entry | decision:ch06_approach/ch06_approach | payoff:ch06_result/ch06_result"
+    },
+    {
+      "id": "CH06_critical_ad_event_refs",
+      "category": "toss_ad_boundary",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "hook/decision/payoff critical event sets resolve"
+    },
+    {
+      "id": "CH06_critical_ad_blackout_metadata",
+      "category": "toss_ad_boundary",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "marker=toss_ad_blackout, events=11"
+    },
+    {
+      "id": "CH07_identity_hash",
+      "category": "invariant",
+      "severity": "hard",
+      "passed": true,
+      "detail": "expected=de11d10ad60eb17c4e81ee48b7997af7108cdce58dab3a52997c9996df234b3b, actual=de11d10ad60eb17c4e81ee48b7997af7108cdce58dab3a52997c9996df234b3b"
+    },
+    {
+      "id": "CH07_gameplay_hash",
+      "category": "invariant",
+      "severity": "hard",
+      "passed": true,
+      "detail": "expected=f210e1421ce90d9f7b44aaf442e3e82e6799f014d0afae9f21ef0d543daf2e5b, actual=f210e1421ce90d9f7b44aaf442e3e82e6799f014d0afae9f21ef0d543daf2e5b"
+    },
+    {
+      "id": "CH07_runtime_source_field_parity",
+      "category": "runtime_export",
+      "severity": "hard",
+      "passed": true,
+      "detail": "all private source fields match runtime export"
+    },
+    {
+      "id": "CH07_three_stage_authored",
+      "category": "three_stage",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "legacy_beats=3, tags=hook,decision,payoff"
+    },
+    {
+      "id": "CH07_stage_event_refs",
+      "category": "three_stage",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "scene_ids=EV_CH07_ENTRY,EV_CH07_APPROACH,EV_CH07_RESULT"
+    },
+    {
+      "id": "CH07_stage_media_keys_distinct",
+      "category": "chapter_media",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "hook:ch07_entry/ch07_entry | decision:ch07_approach/ch07_approach | payoff:ch07_result/ch07_result"
+    },
+    {
+      "id": "CH07_critical_ad_event_refs",
+      "category": "toss_ad_boundary",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "hook/decision/payoff critical event sets resolve"
+    },
+    {
+      "id": "CH07_critical_ad_blackout_metadata",
+      "category": "toss_ad_boundary",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "marker=toss_ad_blackout, events=7"
+    },
+    {
+      "id": "CH08_identity_hash",
+      "category": "invariant",
+      "severity": "hard",
+      "passed": true,
+      "detail": "expected=2a752932207da528160b6ec273901b4dff8ecd220d211914d0d9e041657d061e, actual=2a752932207da528160b6ec273901b4dff8ecd220d211914d0d9e041657d061e"
+    },
+    {
+      "id": "CH08_gameplay_hash",
+      "category": "invariant",
+      "severity": "hard",
+      "passed": true,
+      "detail": "expected=87b524e22dddd9b761c64d9ed3d241f35f5020aa9991e7a05addf7dfe4384fdf, actual=87b524e22dddd9b761c64d9ed3d241f35f5020aa9991e7a05addf7dfe4384fdf"
+    },
+    {
+      "id": "CH08_runtime_source_field_parity",
+      "category": "runtime_export",
+      "severity": "hard",
+      "passed": true,
+      "detail": "all private source fields match runtime export"
+    },
+    {
+      "id": "CH08_three_stage_authored",
+      "category": "three_stage",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "legacy_beats=3, tags=hook,decision,payoff"
+    },
+    {
+      "id": "CH08_stage_event_refs",
+      "category": "three_stage",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "scene_ids=EV_CH08_ENTRY,EV_CH08_FIELD_HUB,EV_CH08_RESULT"
+    },
+    {
+      "id": "CH08_stage_media_keys_distinct",
+      "category": "chapter_media",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "hook:ch08_entry/ch08_entry | decision:ch08_field/ch08_field | payoff:ch08_result/ch08_result"
+    },
+    {
+      "id": "CH08_critical_ad_event_refs",
+      "category": "toss_ad_boundary",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "hook/decision/payoff critical event sets resolve"
+    },
+    {
+      "id": "CH08_critical_ad_blackout_metadata",
+      "category": "toss_ad_boundary",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "marker=toss_ad_blackout, events=9"
+    },
+    {
+      "id": "CH09_identity_hash",
+      "category": "invariant",
+      "severity": "hard",
+      "passed": true,
+      "detail": "expected=febd9386fd0aebe199f460b8847c83bfae1a5f48e97e59b4e2dbc722599e7e99, actual=febd9386fd0aebe199f460b8847c83bfae1a5f48e97e59b4e2dbc722599e7e99"
+    },
+    {
+      "id": "CH09_gameplay_hash",
+      "category": "invariant",
+      "severity": "hard",
+      "passed": true,
+      "detail": "expected=42939e4fd22ff5a89546d85d9d6ff6177e38911bc4c9a91046c74569e437d7b0, actual=42939e4fd22ff5a89546d85d9d6ff6177e38911bc4c9a91046c74569e437d7b0"
+    },
+    {
+      "id": "CH09_runtime_source_field_parity",
+      "category": "runtime_export",
+      "severity": "hard",
+      "passed": true,
+      "detail": "all private source fields match runtime export"
+    },
+    {
+      "id": "CH09_three_stage_authored",
+      "category": "three_stage",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "legacy_beats=3, tags=hook,decision,payoff"
+    },
+    {
+      "id": "CH09_stage_event_refs",
+      "category": "three_stage",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "scene_ids=EV_CH09_ENTRY,EV_CH09_APPROACH,EV_CH09_RESULT"
+    },
+    {
+      "id": "CH09_stage_media_keys_distinct",
+      "category": "chapter_media",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "hook:ch09_entry/ch09_entry | decision:ch09_approach/ch09_approach | payoff:ch09_result/ch09_result"
+    },
+    {
+      "id": "CH09_critical_ad_event_refs",
+      "category": "toss_ad_boundary",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "hook/decision/payoff critical event sets resolve"
+    },
+    {
+      "id": "CH09_critical_ad_blackout_metadata",
+      "category": "toss_ad_boundary",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "marker=toss_ad_blackout, events=8"
+    },
+    {
+      "id": "CH10_identity_hash",
+      "category": "invariant",
+      "severity": "hard",
+      "passed": true,
+      "detail": "expected=219597dd33ff02c0f5c9566e39d6ff01f6359f7dae52a19d95be98c714cd62b6, actual=219597dd33ff02c0f5c9566e39d6ff01f6359f7dae52a19d95be98c714cd62b6"
+    },
+    {
+      "id": "CH10_gameplay_hash",
+      "category": "invariant",
+      "severity": "hard",
+      "passed": true,
+      "detail": "expected=d3ab21bfa3be8261d7137db5284f6f6f758249f3d8481596bb1d01bc69d81b68, actual=d3ab21bfa3be8261d7137db5284f6f6f758249f3d8481596bb1d01bc69d81b68"
+    },
+    {
+      "id": "CH10_runtime_source_field_parity",
+      "category": "runtime_export",
+      "severity": "hard",
+      "passed": true,
+      "detail": "all private source fields match runtime export"
+    },
+    {
+      "id": "CH10_three_stage_authored",
+      "category": "three_stage",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "legacy_beats=3, tags=hook,decision,payoff"
+    },
+    {
+      "id": "CH10_stage_event_refs",
+      "category": "three_stage",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "scene_ids=EV_CH10_ENTRY,EV_CH10_ROUTE,EV_CH10_RESULT"
+    },
+    {
+      "id": "CH10_stage_media_keys_distinct",
+      "category": "chapter_media",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "hook:ch10_entry/ch10_entry | decision:ch10_route/ch10_route | payoff:ch10_result/ch10_result"
+    },
+    {
+      "id": "CH10_critical_ad_event_refs",
+      "category": "toss_ad_boundary",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "hook/decision/payoff critical event sets resolve"
+    },
+    {
+      "id": "CH10_critical_ad_blackout_metadata",
+      "category": "toss_ad_boundary",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "marker=toss_ad_blackout, events=10"
+    },
+    {
+      "id": "CH06_RET_gate_widget",
+      "category": "ch06_retention",
+      "severity": "hard",
+      "passed": true,
+      "detail": "gate_stability=7/7"
+    },
+    {
+      "id": "CH06_RET_route_pressure",
+      "category": "ch06_retention",
+      "severity": "hard",
+      "passed": true,
+      "detail": "pressure_choices=5/5"
+    },
+    {
+      "id": "CH06_RET_approach_divergence",
+      "category": "ch06_retention",
+      "severity": "hard",
+      "passed": true,
+      "detail": "choices=3, distinct_next=3"
+    },
+    {
+      "id": "CH06_RET_callbacks_and_anchor",
+      "category": "ch06_retention",
+      "severity": "hard",
+      "passed": true,
+      "detail": "callbacks=3/3, anchor_routes=broker_lane,official_lane,witness_chain"
+    },
+    {
+      "id": "CH06_RET_do_jaeyoon_binding",
+      "category": "ch06_retention",
+      "severity": "hard",
+      "passed": true,
+      "detail": "bound_dialogue=5/5"
+    },
+    {
+      "id": "CH06_RET_guarded_relief",
+      "category": "ch06_retention",
+      "severity": "hard",
+      "passed": true,
+      "detail": "guarded=3/3"
+    },
+    {
+      "id": "CH06_RET_runtime_export",
+      "category": "ch06_retention",
+      "severity": "hard",
+      "passed": true,
+      "detail": "private source fields match runtime export"
+    },
+    {
+      "id": "CH06_RET_weighted_gate_runtime",
+      "category": "ch06_retention",
+      "severity": "hard",
+      "passed": true,
+      "detail": "gate stability resolver keeps queue + flood*2 + pursuit*2 weighting"
+    },
+    {
+      "id": "CH07_pursuit_to_rhythm_and_boss",
+      "category": "chapter_mechanic",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "approach changes pursuit by -1/+1 and boss branches at <=3/>=4"
+    },
+    {
+      "id": "CH07_pursuit_visible_at_decision_and_boss",
+      "category": "chapter_mechanic",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "approach=true, boss=true"
+    },
+    {
+      "id": "CH08_irreversible_ledger_and_pass_state",
+      "category": "chapter_mechanic",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "irreversible_flags=4, cleared=0, boss_reads_clean_pair=true"
+    },
+    {
+      "id": "CH08_exact_damage_and_burn_payoff_readback",
+      "category": "chapter_mechanic",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "ledger_damaged_read=true, forged_pass_burned_read=true, queue/smoke_widgets=true"
+    },
+    {
+      "id": "CH09_isoran_dialogue_and_result_cadence",
+      "category": "chapter_mechanic",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "isoran_dialogue_events=17/17, result_narration_dialogue_narration=4/4"
+    },
+    {
+      "id": "CH09_valve_fan_decision_state",
+      "category": "chapter_mechanic",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "fan/seat decision persists mutually exclusive route-state flags and visible stat costs"
+    },
+    {
+      "id": "CH09_valve_state_payoff_readback",
+      "category": "chapter_mechanic",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "vented_smoke_read=true, opened_seats_read=true, smoke/boarding_widgets=true"
+    },
+    {
+      "id": "CH10_order_broker_witness_receipt_recovery",
+      "category": "chapter_mechanic",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "official=3, broker=3, witness=3"
+    },
+    {
+      "id": "CH10_five_ending_id_order",
+      "category": "chapter_mechanic",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "ending_ids=P2_END_CONTROLLED_CONVOY,P2_END_WITNESS_FERRY,P2_END_RED_CORRIDOR,P2_END_HARBOR_SEIZURE,P2_END_SUNKEN_LIST"
+    },
+    {
+      "id": "CH10_route_payoff_unique_media",
+      "category": "chapter_media",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "art_unique=3/3, music_unique=3/3, image_sources=3/3, audio_assets=bgm_p2_sunken_contract,bgm_p2_broker_wake,bgm_p2_witness_ferry"
+    },
+    {
+      "id": "TOSS_general_surface_ad_guard",
+      "category": "toss_ad_boundary",
+      "severity": "hard",
+      "passed": true,
+      "detail": "decision/combat screens are ineligible and loading/cutscene/combat/modal states suppress ads"
+    },
+    {
+      "id": "TOSS_event_level_blackout_runtime",
+      "category": "runtime_integration",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "P2 toss_ad_blackout metadata is consumed by app-runtime and fails closed again in the Toss bottom-banner consumer; physical WebView proof remains a separate human gate"
+    },
+    {
+      "id": "P2_audio_contract_counts",
+      "category": "audio_contract",
+      "severity": "readiness",
+      "passed": true,
+      "detail": "bgm=7/7, voice=12/12, bgm_chapters=CH06,CH07,CH08,CH09,CH10"
+    },
+    {
+      "id": "P2_voice_three_stage_event_coverage",
+      "category": "audio_contract",
+      "severity": "readiness",
+      "passed": false,
+      "detail": "event_bound_stage_anchors=3/15"
+    },
+    {
+      "id": "P2_audio_generated_and_listened",
+      "category": "audio_evidence",
+      "severity": "readiness",
+      "passed": false,
+      "detail": "generated=false, listening=false, casting=false"
+    },
+    {
+      "id": "human_claims_protected",
+      "category": "evidence_boundary",
+      "severity": "hard",
+      "passed": true,
+      "detail": "human/listening/device/950/release=false/false/false/false/false/false/false/false"
+    }
+  ],
+  "hard_check_summary": {
+    "passed": 26,
+    "total": 26
+  },
+  "readiness_check_summary": {
+    "passed": 37,
+    "total": 39,
+    "gaps": 2
+  },
+  "readiness_gaps": [
+    {
+      "id": "P2_voice_three_stage_event_coverage",
+      "chapter_id": null,
+      "category": "audio_contract",
+      "detail": "event_bound_stage_anchors=3/15",
+      "remediation": "12개 앵커 안에서 각 챕터 핵심 장면 결속을 재배치하거나 승인된 범위에서 이벤트 앵커를 보강한다."
+    },
+    {
+      "id": "P2_audio_generated_and_listened",
+      "chapter_id": null,
+      "category": "audio_evidence",
+      "detail": "generated=false, listening=false, casting=false",
+      "remediation": "7 BGM·12 Voice를 생성한 뒤 전 길이 청취·캐스팅 승인을 별도 import한다."
+    }
+  ],
+  "negative_mutations": [
+    {
+      "id": "p1-dependency",
+      "status": "expected_failure_detected",
+      "passed": true,
+      "failed_check": "P1_dependency_automatic_gate"
+    },
+    {
+      "id": "identity-drift",
+      "status": "expected_failure_detected",
+      "passed": true,
+      "failed_check": "CH06_identity_hash"
+    },
+    {
+      "id": "gameplay-drift",
+      "status": "expected_failure_detected",
+      "passed": true,
+      "failed_check": "CH07_gameplay_hash"
+    },
+    {
+      "id": "runtime-export-drift",
+      "status": "expected_failure_detected",
+      "passed": true,
+      "failed_check": "CH08_runtime_source_field_parity"
+    },
+    {
+      "id": "three-stage-metadata",
+      "status": "expected_failure_detected",
+      "passed": true,
+      "failed_check": "CH06_three_stage_authored"
+    },
+    {
+      "id": "critical-ad-marker",
+      "status": "expected_failure_detected",
+      "passed": true,
+      "failed_check": "CH06_critical_ad_blackout_metadata"
+    },
+    {
+      "id": "event-blackout-runtime",
+      "status": "expected_failure_detected",
+      "passed": true,
+      "failed_check": "TOSS_event_level_blackout_runtime"
+    },
+    {
+      "id": "ch06-retention",
+      "status": "expected_failure_detected",
+      "passed": true,
+      "failed_check": "CH06_RET_gate_widget"
+    },
+    {
+      "id": "ch07-pursuit",
+      "status": "expected_failure_detected",
+      "passed": true,
+      "failed_check": "CH07_pursuit_to_rhythm_and_boss"
+    },
+    {
+      "id": "ch08-irreversible",
+      "status": "expected_failure_detected",
+      "passed": true,
+      "failed_check": "CH08_irreversible_ledger_and_pass_state"
+    },
+    {
+      "id": "ch08-payoff-readback",
+      "status": "expected_failure_detected",
+      "passed": true,
+      "failed_check": "CH08_exact_damage_and_burn_payoff_readback"
+    },
+    {
+      "id": "ch09-valve",
+      "status": "expected_failure_detected",
+      "passed": true,
+      "failed_check": "CH09_valve_fan_decision_state"
+    },
+    {
+      "id": "ch09-dialogue",
+      "status": "expected_failure_detected",
+      "passed": true,
+      "failed_check": "CH09_isoran_dialogue_and_result_cadence"
+    },
+    {
+      "id": "ch09-payoff-readback",
+      "status": "expected_failure_detected",
+      "passed": true,
+      "failed_check": "CH09_valve_state_payoff_readback"
+    },
+    {
+      "id": "ch10-route-recall",
+      "status": "expected_failure_detected",
+      "passed": true,
+      "failed_check": "CH10_order_broker_witness_receipt_recovery"
+    },
+    {
+      "id": "ch10-route-art-collision",
+      "status": "expected_failure_detected",
+      "passed": true,
+      "failed_check": "CH10_route_payoff_unique_media"
+    },
+    {
+      "id": "ch10-route-music-collision",
+      "status": "expected_failure_detected",
+      "passed": true,
+      "failed_check": "CH10_route_payoff_unique_media"
+    },
+    {
+      "id": "ch10-route-audio-collision",
+      "status": "expected_failure_detected",
+      "passed": true,
+      "failed_check": "CH10_route_payoff_unique_media"
+    },
+    {
+      "id": "false-human",
+      "status": "expected_failure_detected",
+      "passed": true,
+      "failed_check": "human_claims_protected"
+    }
+  ],
+  "media": {
+    "p2_bgm_count": 7,
+    "p2_voice_count": 12,
+    "event_bound_voice_stage_coverage": 3,
+    "event_bound_voice_stage_target": 15,
+    "generation_complete": false,
+    "human_listening_approved": false,
+    "casting_approved": false,
+    "release_go_allowed": false
+  },
+  "toss_bottom_banner_contract": {
+    "placement": "bottom_banner_reserved_only",
+    "critical_event_sets_frozen": true,
+    "event_level_metadata_marker": "toss_ad_blackout",
+    "event_level_blackout_metadata_authored": true,
+    "general_surface_guard_present": true,
+    "event_level_runtime_blackout_proven": true,
+    "physical_toss_webview_blackout_proven": false,
+    "banner_slot_implemented_by_this_audit": false,
+    "sdk_implemented_by_this_audit": false,
+    "no_fill_or_sdk_failure": "continue_adless"
+  },
+  "evidence_gates": {
+    "human_evidence_imported": false,
+    "blind_play_proven": false,
+    "human_listening_approved": false,
+    "casting_approved": false,
+    "physical_web_device_proven": false,
+    "physical_toss_webview_proven": false,
+    "score_950_proven": false,
+    "release_go_allowed": false
+  },
+  "excluded_actions": [
+    "package.json mutation",
+    "package-lock.json mutation",
+    "CH10 route-media binding without separately approved keys",
+    "image/audio generation",
+    "human evidence import",
+    "score uplift",
+    "bundle",
+    "git commit/push/reset/rebase/merge/stash/clean",
+    "deploy"
+  ]
+}

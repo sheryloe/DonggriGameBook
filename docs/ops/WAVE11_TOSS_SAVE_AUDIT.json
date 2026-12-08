@@ -1,0 +1,165 @@
+{
+  "schema": "donggrol.wave11_toss_save_audit.v1",
+  "generated_at": "2026-07-28T07:07:37.721Z",
+  "currentness": "historical-pre-image-acceptance-stale",
+  "superseded_reason": "APR-021 accepted the exact three image canaries after this bundle was built; rebuild remains deferred until Part completion",
+  "overall_pass": true,
+  "release_go": false,
+  "human_device_evidence": false,
+  "checks": {
+    "passed": 18,
+    "total": 18,
+    "items": [
+      {
+        "name": "part_catalog_valid",
+        "pass": true,
+        "detail": "single app, ordered P1-P4"
+      },
+      {
+        "name": "campaign_save_template_valid",
+        "pass": true,
+        "detail": "public V2 template"
+      },
+      {
+        "name": "media_pack_valid",
+        "pass": true,
+        "detail": "3 assets"
+      },
+      {
+        "name": "media_pack_files_hash_bound",
+        "pass": true,
+        "detail": "3/3"
+      },
+      {
+        "name": "canary_review_boundary",
+        "pass": true,
+        "detail": "runtime override bound; technical passed; human approval false; fallback expires on human approval"
+      },
+      {
+        "name": "initial_unlock_only_p1",
+        "pass": true,
+        "detail": "P1"
+      },
+      {
+        "name": "sequential_unlock_P1",
+        "pass": true,
+        "detail": "P1,P2"
+      },
+      {
+        "name": "sequential_unlock_P2",
+        "pass": true,
+        "detail": "P1,P2,P3"
+      },
+      {
+        "name": "sequential_unlock_P3",
+        "pass": true,
+        "detail": "P1,P2,P3,P4"
+      },
+      {
+        "name": "sequential_unlock_P4",
+        "pass": true,
+        "detail": "P1,P2,P3,P4"
+      },
+      {
+        "name": "p4_ending_preserved",
+        "pass": true,
+        "detail": "P4_END_LAST_RECEIVER"
+      },
+      {
+        "name": "handoff_v1_migrates_to_p4",
+        "pass": true,
+        "detail": "P4"
+      },
+      {
+        "name": "runtime_v3_migrates_sequentially",
+        "pass": true,
+        "detail": "P1,P2"
+      },
+      {
+        "name": "corrupt_active_restores_last_valid",
+        "pass": true,
+        "detail": "last_valid_v2"
+      },
+      {
+        "name": "unified_toss_bundle_complete",
+        "pass": true,
+        "detail": "8/8"
+      },
+      {
+        "name": "bundle_under_90_mib",
+        "pass": true,
+        "detail": "62600707 bytes"
+      },
+      {
+        "name": "one_toss_app_identity",
+        "pass": true,
+        "detail": "donggrolgamebook"
+      },
+      {
+        "name": "browser_back_contract",
+        "pass": true,
+        "detail": "shell closes active Part through history and sandbox dev resolves selected Part plus runtime content"
+      }
+    ]
+  },
+  "mutations": {
+    "detected": 6,
+    "total": 6,
+    "items": [
+      {
+        "name": "reject_nonsequential_completion",
+        "pass": true,
+        "detail": "P2 cannot complete before P1"
+      },
+      {
+        "name": "reject_false_unlock",
+        "pass": true,
+        "detail": "P2 locked before P1 completion"
+      },
+      {
+        "name": "reject_secret_lineage",
+        "pass": true,
+        "detail": "unknown lineage key fails closed"
+      },
+      {
+        "name": "reject_unknown_p4_ending",
+        "pass": true,
+        "detail": "P1,P2,P3"
+      },
+      {
+        "name": "reject_duplicate_or_misordered_catalog",
+        "pass": true,
+        "detail": "four exact ordered Part IDs required"
+      },
+      {
+        "name": "reject_agent_authored_media_release",
+        "pass": true,
+        "detail": "release_ready must remain false"
+      }
+    ]
+  },
+  "bundle": {
+    "path": "dist/toss",
+    "web_path": "dist/toss/web",
+    "files": 68,
+    "bytes": 62600707,
+    "max_bytes": 94371840,
+    "under_limit": true
+  },
+  "source_hashes": {
+    "apps/toss/src/TossCampaignShell.tsx": "6d652d8d8cfbf9b735f32a19cdfc2ed1f02ba0e765668c196bb422885814b818",
+    "apps/toss/vite.config.ts": "9bd5a4d62071b936ef745a7dff17e265c392a4d9d748a47d087e027765070a74",
+    "packages/app-runtime/src/app/appContext.ts": "d638cea61b12ca413e0a26d286c5c6b29cfec6192e36e5e290f5447d42a09101",
+    "packages/app-runtime/src/services/campaignSaveV2.ts": "56d7a30f9c91f06492adae7476bc8a5d6df0ae0f0fc2a8b1390735d8d0180dd6",
+    "packages/app-runtime/src/services/partCatalog.ts": "862222678a451b3cc00b8aea69f674cdae65563a55b9a4567b1e7e2054034736",
+    "packages/app-runtime/src/services/mediaPackManifest.ts": "4aa27adac81b5f3c257aac1a14679c42854439efcee4f3d37d9b8b6e1c8bddf5",
+    "public/runtime-content/part-catalog.json": "9f457bd88891d277a2e3aad224555eca534e1057674d8349ed86aff58788697e",
+    "public/runtime-content/campaign-save-v2.json": "d6d6a312d63020f70bd93b1f839b2fbaae8eb8e415ff9bc6c82f8e5d59d7a6ab",
+    "public/runtime-content/media-pack.json": "df49306a64893a4b8db4113e3bdaff18d67e1be802a5ff4d48bea9392490d68c"
+  },
+  "remaining_gates": [
+    "Apps-in-Toss console appName ownership verification",
+    "sandbox and QR physical-device Back/audio/storage/lifecycle evidence",
+    "streamed media-pack production binding and real-person review"
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "schema": "donggrol.part1_4.repeat_copy_polish.v1",
+  "generated_at": "2026-07-13T01:06:42.711Z",
+  "chapters_changed": 3,
+  "total_changes": 9,
+  "counts_by_kind": {
+    "condition_hint_choice_context": 9
+  },
+  "chapters": [
+    {
+      "file": "private/content/data/chapters/ch01.json",
+      "chapter_id": "CH01",
+      "title": "잿빛 개장",
+      "changes": [
+        {
+          "kind": "condition_hint_choice_context",
+          "pointer": "events[28].choices[0].condition_hint",
+          "before": "편집실 복도 매 남측 표식 - 기...: 앞선 근거가 맞아야 열린다.",
+          "after": "편집실 복도 매복 선택 1: 앞선 근거가 맞아야 열린다."
+        },
+        {
+          "kind": "condition_hint_choice_context",
+          "pointer": "events[28].choices[1].condition_hint",
+          "before": "편집실 복도 매 남측 루트 - 생...: 앞선 근거가 맞아야 열린다.",
+          "after": "편집실 복도 매복 선택 2: 앞선 근거가 맞아야 열린다."
+        },
+        {
+          "kind": "condition_hint_choice_context",
+          "pointer": "events[33].choices[0].condition_hint",
+          "before": "보안실 락커 남측 문턱 - 기록 ...: 앞선 근거가 맞아야 열린다.",
+          "after": "보안실 락커 선택 1: 앞선 근거가 맞아야 열린다."
+        },
+        {
+          "kind": "condition_hint_choice_context",
+          "pointer": "events[33].choices[1].condition_hint",
+          "before": "보안실 락커 남측 지도 - 기록 ...: 앞선 근거가 맞아야 열린다.",
+          "after": "보안실 락커 선택 2: 앞선 근거가 맞아야 열린다."
+        },
+        {
+          "kind": "condition_hint_choice_context",
+          "pointer": "events[33].choices[2].condition_hint",
+          "before": "보안실 락커 남측 복도 - 생존자...: 앞선 근거가 맞아야 열린다.",
+          "after": "보안실 락커 선택 3: 앞선 근거가 맞아야 열린다."
+        },
+        {
+          "kind": "condition_hint_choice_context",
+          "pointer": "events[33].choices[3].condition_hint",
+          "before": "보안실 락커 남측 계단 - 생존자...: 앞선 근거가 맞아야 열린다.",
+          "after": "보안실 락커 선택 4: 앞선 근거가 맞아야 열린다."
+        }
+      ]
+    },
+    {
+      "file": "private/content/data/chapters/ch02.json",
+      "chapter_id": "CH02",
+      "title": "검은 수로",
+      "changes": [
+        {
+          "kind": "condition_hint_choice_context",
+          "pointer": "events[45].choices[0].condition_hint",
+          "before": "수위 스캔 외곽 가방 - 스캔 확...: 앞선 근거가 맞아야 열린다.",
+          "after": "수위 스캔 선택 1: 앞선 근거가 맞아야 열린다."
+        },
+        {
+          "kind": "condition_hint_choice_context",
+          "pointer": "events[45].choices[1].condition_hint",
+          "before": "수위 스캔 외곽 퇴로 - 스캔 확...: 앞선 근거가 맞아야 열린다.",
+          "after": "수위 스캔 선택 2: 앞선 근거가 맞아야 열린다."
+        }
+      ]
+    },
+    {
+      "file": "private/content/data/chapters/ch03.json",
+      "chapter_id": "CH03",
+      "title": "유리정원",
+      "changes": []
+    },
+    {
+      "file": "private/content/data/chapters/ch04.json",
+      "chapter_id": "CH04",
+      "title": "상자들의 도시",
+      "changes": [
+        {
+          "kind": "condition_hint_choice_context",
+          "pointer": "events[46].choices[2].condition_hint",
+          "before": "판교 진입 분류 회색 경보 - 보...: 앞선 근거가 맞아야 열린다.",
+          "after": "판교 진입 분류표 선택 3: 앞선 근거가 맞아야 열린다."
+        }
+      ]
+    },
+    {
+      "file": "private/content/data/chapters/ch05.json",
+      "chapter_id": "CH05",
+      "title": "미러센터",
+      "changes": []
+    },
+    {
+      "file": "private/content/data/chapters/ch06.json",
+      "chapter_id": "CH06",
+      "title": "하강 관문",
+      "changes": []
+    },
+    {
+      "file": "private/content/data/chapters/ch07.json",
+      "chapter_id": "CH07",
+      "title": "적색 회랑",
+      "changes": []
+    },
+    {
+      "file": "private/content/data/chapters/ch08.json",
+      "chapter_id": "CH08",
+      "title": "봉쇄선의 방",
+      "changes": []
+    },
+    {
+      "file": "private/content/data/chapters/ch09.json",
+      "chapter_id": "CH09",
+      "title": "연기 저장고",
+      "changes": []
+    },
+    {
+      "file": "private/content/data/chapters/ch10.json",
+      "chapter_id": "CH10",
+      "title": "침하 항만",
+      "changes": []
+    },
+    {
+      "file": "private/content/data/chapters/ch11.json",
+      "chapter_id": "CH11",
+      "title": "천 개의 차선",
+      "changes": []
+    },
+    {
+      "file": "private/content/data/chapters/ch12.json",
+      "chapter_id": "CH12",
+      "title": "편향 기지",
+      "changes": []
+    },
+    {
+      "file": "private/content/data/chapters/ch13.json",
+      "chapter_id": "CH13",
+      "title": "백색 기록",
+      "changes": []
+    },
+    {
+      "file": "private/content/data/chapters/ch14.json",
+      "chapter_id": "CH14",
+      "title": "해무 변전소",
+      "changes": []
+    },
+    {
+      "file": "private/content/data/chapters/ch15.json",
+      "chapter_id": "CH15",
+      "title": "봉인 중계선",
+      "changes": []
+    },
+    {
+      "file": "private/content/data/chapters/ch16.json",
+      "chapter_id": "CH16",
+      "title": "균열 사구",
+      "changes": []
+    },
+    {
+      "file": "private/content/data/chapters/ch17.json",
+      "chapter_id": "CH17",
+      "title": "파편 수문",
+      "changes": []
+    },
+    {
+      "file": "private/content/data/chapters/ch18.json",
+      "chapter_id": "CH18",
+      "title": "소금 정거장",
+      "changes": []
+    },
+    {
+      "file": "private/content/data/chapters/ch19.json",
+      "chapter_id": "CH19",
+      "title": "외해 전초",
+      "changes": []
+    },
+    {
+      "file": "private/content/data/chapters/ch20.json",
+      "chapter_id": "CH20",
+      "title": "독도의 문",
+      "changes": []
+    }
+  ]
+}

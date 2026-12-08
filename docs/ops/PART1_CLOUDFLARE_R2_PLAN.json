@@ -1,0 +1,72 @@
+{
+  "schema": "donggrol.part1.cloudflare_r2_plan.v2",
+  "generated_at": "2026-08-12T22:53:57.644Z",
+  "state": "local-tooling-only",
+  "wrangler": "4.122.0",
+  "bucket": "donggrolgamebook-p1-media",
+  "manifest": {
+    "path": "G:\\Donggri_DevDrive\\storage\\codex-control\\reports\\DonggrolGameBook\\2026-09-08\\p1-cloudflare-staging-manifest-v3\\upload-manifest.json",
+    "prefix": "p1/fec6136cefec8314",
+    "files": 157,
+    "bytes": 50553517,
+    "closure_sha256": "fec6136cefec8314f627e77c26bf5ce0be7f1cd2079edc089bfcdb8e698f21a2"
+  },
+  "origins": {
+    "localhost": [
+      "http://127.0.0.1:5171",
+      "http://localhost:5171"
+    ],
+    "toss": [
+      "https://donggrolgamebook.apps.tossmini.com",
+      "https://donggrolgamebook.private-apps.tossmini.com"
+    ],
+    "web": "required-at-stage-apply"
+  },
+  "stages": {
+    "staging": [
+      "preflight authority",
+      "bucket create-if-absent",
+      "GET/HEAD CORS",
+      "r2.dev enable",
+      "immutable-prefix collision audit",
+      "upload missing objects only",
+      "remote bytes/SHA-256 audit",
+      "text asset compression (br/gzip) audit"
+    ],
+    "production": [
+      "custom domain add",
+      "cache-everything rule append",
+      "tiered caching on",
+      "smart topology on",
+      "r2.dev disable",
+      "custom-domain GET/HEAD/CORS/cache audit",
+      "text asset compression (br/gzip) audit"
+    ]
+  },
+  "safety": {
+    "overwrite": false,
+    "delete": false,
+    "purge": false,
+    "double_confirmation": true,
+    "fresh_evidence_per_attempt": true
+  },
+  "approval": "APR-DGB-CF-001",
+  "superseded_manifests": [
+    {
+      "path": "G:\\Donggri_DevDrive\\storage\\codex-control\\reports\\DonggrolGameBook\\2026-08-13\\p1-cloudflare-staging-handoff\\upload-manifest.json",
+      "prefix": "p1/d7beea9f45bad66a",
+      "files": 125,
+      "bytes": 45445579,
+      "closure_sha256": "d7beea9f45bad66a92a35684d2d5783bf2f89c2f002014a5f4d9c6c753349ddc",
+      "retired_at_utc": "2026-09-06"
+    },
+    {
+      "path": "G:\\Donggri_DevDrive\\storage\\codex-control\\reports\\DonggrolGameBook\\2026-09-06\\p1-cloudflare-staging-handoff\\upload-manifest.json",
+      "prefix": "p1/7ec930d2119b3268",
+      "files": 195,
+      "bytes": 52267463,
+      "closure_sha256": "7ec930d2119b3268ea2002a28cc91f9a1ed648cb08db5cf8f77485288cf6e98a",
+      "retired_at_utc": "2026-09-08"
+    }
+  ]
+}

@@ -1,0 +1,406 @@
+{
+  "schema": "donggrol.part1.gemini_usage_log.v1",
+  "updated_at": "2026-06-03T15:08:20.053Z",
+  "runs": [
+    {
+      "run_id": "20260529-part1-flash-readonly-review",
+      "model": "gemini-3-flash-preview",
+      "prompt_scope": "Part 1 CH01-CH05 repeated Korean phrasing, particle/template defects, choice agency, extraction loop, and blockers",
+      "input_artifact": [
+        "private/content/data/chapters/ch01.json..ch05.json",
+        "public/runtime-content/game-content-pack.json",
+        "docs/ops/PART1_AWKWARDNESS_AGENT_AUDIT.json",
+        "docs/ops/PART1_EXTRACTION_QUALITY_AUDIT.json",
+        "docs/ops/PART1_CONSERVATIVE_90_SCORE.json",
+        "docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json"
+      ],
+      "output_artifact": "docs/ops/gemini-part1-flash-review.txt",
+      "error_artifact": "docs/ops/gemini-part1-flash-review.err.txt",
+      "started_at": "2026-05-29T06:49:05.2586605Z",
+      "ended_at": "2026-05-29T06:50:07.8698479Z",
+      "cli_version": "0.44.1",
+      "exit_code": 0,
+      "usage": {
+        "status": "usage_unavailable",
+        "note": "Gemini CLI text output did not include token usage. CLI stderr also reported some ignored artifact paths, so review relied on accessible summaries and ops artifacts."
+      }
+    },
+    {
+      "run_id": "20260529-part1-pro-readonly-final-review",
+      "model": "gemini-3.1-pro-preview",
+      "prompt_scope": "Final Part 1 CH01-CH05 public-test pre-GO review with score, P1/P2/P3 findings, blockers, and GO boundary",
+      "input_artifact": [
+        "private/content/data/chapters/ch01.json..ch05.json",
+        "public/runtime-content/game-content-pack.json",
+        "docs/ops/PART1_AWKWARDNESS_AGENT_AUDIT.json",
+        "docs/ops/PART1_EXTRACTION_QUALITY_AUDIT.json",
+        "docs/ops/PART1_CONSERVATIVE_90_SCORE.json",
+        "docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json",
+        "docs/ops/PART1_GOAL_COMPLETION_AUDIT.json"
+      ],
+      "output_artifact": "docs/ops/gemini-part1-pro-review.txt",
+      "error_artifact": "docs/ops/gemini-part1-pro-review.err.txt",
+      "started_at": "2026-05-29T06:50:19.0588890Z",
+      "ended_at": "2026-05-29T06:51:11.1207299Z",
+      "cli_version": "0.44.1",
+      "exit_code": 0,
+      "usage": {
+        "status": "usage_unavailable",
+        "note": "Gemini CLI text output did not include token usage. CLI stderr reported some ignored artifact paths, but final review still returned a Korean 95.9/100 assessment from accessible artifacts."
+      }
+    },
+    {
+      "run_id": "part1-gemini-flash-full-evaluation-20260529",
+      "model": "gemini-3-flash-preview",
+      "prompt_scope": "Full Part 1 CH01-CH05 quick evaluation: score, immersion, game completeness, story, extraction loop, pipeline, mobile/audio risk",
+      "input_artifact": [
+        "docs/ops/PART1_CONSERVATIVE_90_SCORE.json",
+        "docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json",
+        "docs/ops/PART1_GOAL_COMPLETION_AUDIT.json",
+        "docs/ops/PART1_AWKWARDNESS_AGENT_AUDIT.json",
+        "docs/ops/PART1_EXTRACTION_QUALITY_AUDIT.json",
+        "docs/ops/gemini-part1-flash-review.txt",
+        "docs/ops/gemini-part1-pro-review.txt",
+        "apps/part1/src/engine/eventRunner.ts",
+        "apps/part1/src/engine/conditions.ts",
+        "apps/part1/src/screens/*.tsx",
+        "public/runtime-content/game-content-pack.json"
+      ],
+      "output_artifact": "docs/ops/PART1_GEMINI_FLASH_FULL_EVALUATION.md",
+      "error_artifact": "docs/ops/PART1_GEMINI_FLASH_FULL_EVALUATION.err.txt",
+      "meta_artifact": "docs/ops/PART1_GEMINI_FLASH_FULL_EVALUATION.meta.json",
+      "started_at": "2026-05-29T07:37:58.1794601Z",
+      "ended_at": "2026-05-29T07:38:31.3036355Z",
+      "cli_version": "0.44.1",
+      "exit_code": 0,
+      "usage": {
+        "status": "usage_unavailable",
+        "note": "Gemini CLI text output did not include token usage. Stderr reported 256-color warning and rg fallback only."
+      }
+    },
+    {
+      "run_id": "part1-gemini-pro-full-evaluation-20260529",
+      "model": "gemini-3.1-pro-preview",
+      "prompt_scope": "Full Part 1 CH01-CH05 deep product/narrative/game-system evaluation: public-test readiness, immersion, completeness, story pipeline, findings, GO boundary",
+      "input_artifact": [
+        "docs/ops/PART1_GEMINI_FLASH_FULL_EVALUATION.md",
+        "docs/ops/PART1_CONSERVATIVE_90_SCORE.json",
+        "docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json",
+        "docs/ops/PART1_GOAL_COMPLETION_AUDIT.json",
+        "docs/ops/PART1_AWKWARDNESS_AGENT_AUDIT.json",
+        "docs/ops/PART1_EXTRACTION_QUALITY_AUDIT.json",
+        "docs/ops/PART1_95_READINESS_SCORE.json",
+        "docs/ops/PART1_TTS_TEXT_LOCK.json",
+        "docs/ops/PART1_TTS_144_EVALUATION.json",
+        "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+        "apps/part1/src/engine/*.ts",
+        "apps/part1/src/store/gameStore.ts",
+        "apps/part1/src/screens/*.tsx",
+        "public/runtime-content/game-content-pack.json"
+      ],
+      "output_artifact": "docs/ops/PART1_GEMINI_PRO_FULL_EVALUATION.md",
+      "error_artifact": "docs/ops/PART1_GEMINI_PRO_FULL_EVALUATION.err.txt",
+      "meta_artifact": "docs/ops/PART1_GEMINI_PRO_FULL_EVALUATION.meta.json",
+      "started_at": "2026-05-29T07:39:01.9392333Z",
+      "ended_at": "2026-05-29T07:40:17.7188147Z",
+      "cli_version": "0.44.1",
+      "exit_code": 0,
+      "usage": {
+        "status": "usage_unavailable",
+        "note": "Gemini CLI text output did not include token usage. Stderr reported 256-color warning, rg fallback, and ignored public runtime pack path; review used accessible ops artifacts and source files."
+      }
+    },
+    {
+      "run_id": "part1-gemini-flash-storyline-review-20260529",
+      "model": "gemini-3-flash-preview",
+      "prompt_scope": "Storyline-only quick scan: chapter arc, continuity, pacing, emotional stakes, narrative agency, repeated story phrases, first 10 minute risks",
+      "input_artifact": [
+        "docs/ops/PART1_STORYLINE_REVIEW_INPUT.md",
+        "docs/ops/PART1_AWKWARDNESS_AGENT_AUDIT.json",
+        "docs/ops/PART1_GEMINI_FULL_EVALUATION_SYNTHESIS.md"
+      ],
+      "output_artifact": "docs/ops/PART1_GEMINI_FLASH_STORYLINE_REVIEW.md",
+      "error_artifact": "docs/ops/PART1_GEMINI_FLASH_STORYLINE_REVIEW.err.txt",
+      "meta_artifact": "docs/ops/PART1_GEMINI_FLASH_STORYLINE_REVIEW.meta.json",
+      "started_at": "2026-05-29T07:43:07.0331810Z",
+      "ended_at": "2026-05-29T07:43:36.7419373Z",
+      "cli_version": "0.44.1",
+      "exit_code": 0,
+      "usage": {
+        "status": "usage_unavailable",
+        "note": "Gemini CLI text output did not include token usage. Stderr was empty for Flash storyline run."
+      }
+    },
+    {
+      "run_id": "part1-gemini-pro-storyline-review-20260529",
+      "model": "gemini-3.1-pro-preview",
+      "prompt_scope": "Storyline-only deep review: clarity, dramatic arc, hook, midpoint escalation, final payoff, NPC/stakes, worldbuilding, choice-to-story causality, repeated motif fatigue, 98+ story polish",
+      "input_artifact": [
+        "docs/ops/PART1_STORYLINE_REVIEW_INPUT.md",
+        "docs/ops/PART1_GEMINI_FLASH_STORYLINE_REVIEW.md",
+        "docs/ops/PART1_GEMINI_FULL_EVALUATION_SYNTHESIS.md",
+        "docs/ops/PART1_AWKWARDNESS_AGENT_AUDIT.json"
+      ],
+      "output_artifact": "docs/ops/PART1_GEMINI_PRO_STORYLINE_REVIEW.md",
+      "error_artifact": "docs/ops/PART1_GEMINI_PRO_STORYLINE_REVIEW.err.txt",
+      "meta_artifact": "docs/ops/PART1_GEMINI_PRO_STORYLINE_REVIEW.meta.json",
+      "started_at": "2026-05-29T07:45:24.6975208Z",
+      "ended_at": "2026-05-29T07:46:52.6130696Z",
+      "cli_version": "0.44.1",
+      "exit_code": 0,
+      "usage": {
+        "status": "usage_unavailable",
+        "note": "Gemini CLI text output did not include token usage. Stderr recorded one 429 model-capacity retry before a valid Pro storyline output was written."
+      }
+    },
+    {
+      "run_id": "flash-director-98-post-polish-20260529-174200",
+      "model": "gemini-3-flash-preview",
+      "prompt_scope": "post-polish director 98 reassessment",
+      "input_artifact": "current QA metrics and docs/ops artifacts",
+      "output_artifact": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_POST_POLISH.md",
+      "error_artifact": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_POST_POLISH.err.txt",
+      "meta_artifact": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_POST_POLISH.meta.json",
+      "started_at": "2026-05-29T08:41:39.1499280Z",
+      "ended_at": "2026-05-29T08:42:00.9919351Z",
+      "cli_version": "0.44.1",
+      "exit_code": 0,
+      "usage": {
+        "status": "usage_unavailable",
+        "note": "Gemini CLI text output did not include token usage. Stderr reported 256-color warning and rg fallback only."
+      }
+    },
+    {
+      "run_id": "pro-director-98-post-polish-20260529-174304",
+      "model": "gemini-3.1-pro-preview",
+      "prompt_scope": "deep post-polish director 98 reassessment",
+      "input_artifact": "current QA metrics and docs/ops artifacts",
+      "output_artifact": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_POST_POLISH.md",
+      "error_artifact": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_POST_POLISH.err.txt",
+      "meta_artifact": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_POST_POLISH.meta.json",
+      "started_at": "2026-05-29T08:42:24.7757474Z",
+      "ended_at": "2026-05-29T08:43:04.6359304Z",
+      "cli_version": "0.44.1",
+      "exit_code": 0,
+      "usage": {
+        "status": "usage_unavailable",
+        "note": "Gemini CLI text output did not include token usage. Stderr reported 256-color warning and rg fallback only."
+      }
+    },
+    {
+      "run_id": "flash-director-98-cdp-recheck-20260529-180510",
+      "model": "gemini-3-flash-preview",
+      "prompt_scope": "post-CDP director 98 reassessment",
+      "input_artifact": "latest QA metrics and output/part1-mobile-cdp/summary.json",
+      "output_artifact": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_CDP_RECHECK.md",
+      "error_artifact": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_CDP_RECHECK.err.txt",
+      "meta_artifact": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_CDP_RECHECK.meta.json",
+      "started_at": "2026-05-29T09:04:02.8905347Z",
+      "ended_at": "2026-05-29T09:05:10.8870357Z",
+      "cli_version": "0.44.1",
+      "exit_code": 0,
+      "usage": {
+        "status": "usage_unavailable",
+        "note": "Gemini CLI text output did not include token usage."
+      }
+    },
+    {
+      "run_id": "pro-director-98-cdp-recheck-20260529-180626",
+      "model": "gemini-3.1-pro-preview",
+      "prompt_scope": "deep post-CDP director 98 reassessment",
+      "input_artifact": "latest QA metrics and output/part1-mobile-cdp/summary.json",
+      "output_artifact": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_CDP_RECHECK.md",
+      "error_artifact": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_CDP_RECHECK.err.txt",
+      "meta_artifact": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_CDP_RECHECK.meta.json",
+      "started_at": "2026-05-29T09:05:34.2646703Z",
+      "ended_at": "2026-05-29T09:06:26.2684826Z",
+      "cli_version": "0.44.1",
+      "exit_code": 0,
+      "usage": {
+        "status": "usage_unavailable",
+        "note": "Gemini CLI text output did not include token usage."
+      }
+    },
+    {
+      "run_id": "flash-director-98-manual-gate-v2-20260529-181815",
+      "model": "gemini-3-flash-preview",
+      "prompt_scope": "manual-gate v2 director 98 reassessment",
+      "input_artifact": "manual gate v2 docs, goal audit, CDP mobile audio summary",
+      "output_artifact": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_MANUAL_GATE_V2.md",
+      "error_artifact": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_MANUAL_GATE_V2.err.txt",
+      "meta_artifact": "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_MANUAL_GATE_V2.meta.json",
+      "started_at": "2026-05-29T09:18:15.5014606Z",
+      "ended_at": "2026-05-29T09:18:43.4037744Z",
+      "cli_version": "0.44.1",
+      "exit_code": 0,
+      "usage": {
+        "status": "usage_unavailable",
+        "note": "Gemini CLI text output did not include token usage."
+      }
+    },
+    {
+      "run_id": "pro-director-98-manual-gate-v2-20260529-181901",
+      "model": "gemini-3.1-pro-preview",
+      "prompt_scope": "deep manual-gate v2 director 98 reassessment",
+      "input_artifact": "manual gate v2 docs, goal audit, CDP mobile audio summary, prior Pro recheck",
+      "output_artifact": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_MANUAL_GATE_V2.md",
+      "error_artifact": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_MANUAL_GATE_V2.err.txt",
+      "meta_artifact": "docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_MANUAL_GATE_V2.meta.json",
+      "started_at": "2026-05-29T09:19:01.8517647Z",
+      "ended_at": "2026-05-29T09:20:14.6535918Z",
+      "cli_version": "0.44.1",
+      "exit_code": 0,
+      "usage": {
+        "status": "usage_unavailable",
+        "note": "Gemini CLI text output did not include token usage."
+      }
+    },
+    {
+      "run_id": "part1-gemini-flash-storyline-98-recheck-20260530",
+      "model": "gemini-3-flash-preview",
+      "prompt_scope": "Part 1 final storyline 98+ recheck after zero awkwardness",
+      "input_artifact": [
+        "docs/ops/PART1_STORYLINE_REVIEW_INPUT.md",
+        "docs/ops/PART1_STORYLINE_REVIEW_INPUT_AUDIT.json",
+        "output/part1-flow-audit/result.json",
+        "docs/ops/PART1_AWKWARDNESS_AGENT_AUDIT.json",
+        "docs/ops/PART1_CONSERVATIVE_90_SCORE.json",
+        "docs/ops/PART1_COMPLETION_PATH_AUDIT.json"
+      ],
+      "output_artifact": "docs/ops/PART1_GEMINI_FLASH_STORYLINE_98_RECHECK_20260530.md",
+      "error_artifact": "docs/ops/PART1_GEMINI_FLASH_STORYLINE_98_RECHECK_20260530.err.txt",
+      "meta_artifact": "docs/ops/PART1_GEMINI_FLASH_STORYLINE_98_RECHECK_20260530.meta.json",
+      "started_at": "2026-05-29T18:23:13.9458954Z",
+      "ended_at": "2026-05-29T18:24:47.1229337Z",
+      "cli_version": "0.44.1",
+      "exit_code": 0,
+      "usage": {
+        "status": "usage_unavailable",
+        "note": "Gemini CLI text output did not include token usage."
+      }
+    },
+    {
+      "run_id": "part1-gemini-pro-storyline-98-recheck-20260530",
+      "model": "gemini-3.1-pro-preview",
+      "prompt_scope": "Part 1 final storyline 98+ recheck after zero awkwardness",
+      "input_artifact": [
+        "docs/ops/PART1_STORYLINE_REVIEW_INPUT.md",
+        "docs/ops/PART1_STORYLINE_REVIEW_INPUT_AUDIT.json",
+        "docs/ops/PART1_GEMINI_FLASH_STORYLINE_98_RECHECK_20260530.md",
+        "output/part1-flow-audit/result.json",
+        "docs/ops/PART1_AWKWARDNESS_AGENT_AUDIT.json",
+        "docs/ops/PART1_CONSERVATIVE_90_SCORE.json",
+        "docs/ops/PART1_COMPLETION_PATH_AUDIT.json"
+      ],
+      "output_artifact": "docs/ops/PART1_GEMINI_PRO_STORYLINE_98_RECHECK_20260530.md",
+      "error_artifact": "docs/ops/PART1_GEMINI_PRO_STORYLINE_98_RECHECK_20260530.err.txt",
+      "meta_artifact": "docs/ops/PART1_GEMINI_PRO_STORYLINE_98_RECHECK_20260530.meta.json",
+      "started_at": "2026-05-29T18:25:05.3338844Z",
+      "ended_at": "2026-05-29T18:25:47.0824189Z",
+      "cli_version": "0.44.1",
+      "exit_code": 0,
+      "usage": {
+        "status": "usage_unavailable",
+        "note": "Gemini CLI text output did not include token usage."
+      }
+    },
+    {
+      "run_id": "part1-gemini-flash-current-98-recheck-20260602",
+      "model": "gemini-3-flash-preview",
+      "prompt_scope": "Current Part 1 CH01-CH05 98+ recheck: score, immersion, game completeness, storyline, pipeline, extraction loop, mobile/audio boundary, public GO boundary",
+      "input_artifact": [
+        "docs/ops/PART1_GEMINI_CURRENT_RECHECK_PROMPT.md",
+        "docs/ops/PART1_COMPLETION_PATH_AUDIT.json",
+        "docs/ops/PART1_GOAL_COMPLETION_AUDIT.json",
+        "docs/ops/PART1_98_COMPLETION_EVIDENCE_AUDIT.json",
+        "docs/ops/PART1_STORYLINE_REVIEW_INPUT.md",
+        "private/content/data/chapters/ch01.json..ch05.json",
+        "public/runtime-content/game-content-pack.json"
+      ],
+      "output_artifact": "docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260602.md",
+      "error_artifact": "docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260602.err.txt",
+      "meta_artifact": "docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260602.meta.json",
+      "started_at": "2026-06-02T02:57:25.4821580Z",
+      "ended_at": "2026-06-02T02:58:15.5250152Z",
+      "cli_version": "0.44.1",
+      "exit_code": 0,
+      "usage": {
+        "status": "usage_unavailable",
+        "note": "Gemini CLI text output did not include token usage. Stderr reported 256-color warning, rg fallback, and ignored generated runtime/CDP paths; review used accessible ops artifacts and source summaries."
+      }
+    },
+    {
+      "run_id": "part1-gemini-pro-current-98-recheck-20260602",
+      "model": "gemini-3.1-pro-preview",
+      "prompt_scope": "Current Part 1 CH01-CH05 deep 98+ recheck: score, immersion, game completeness, storyline, pipeline, extraction loop, mobile/audio boundary, public GO boundary",
+      "input_artifact": [
+        "docs/ops/PART1_GEMINI_CURRENT_RECHECK_PROMPT.md",
+        "docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260602.md",
+        "docs/ops/PART1_COMPLETION_PATH_AUDIT.json",
+        "docs/ops/PART1_GOAL_COMPLETION_AUDIT.json",
+        "docs/ops/PART1_98_COMPLETION_EVIDENCE_AUDIT.json",
+        "docs/ops/PART1_STORYLINE_REVIEW_INPUT.md",
+        "private/content/data/chapters/ch01.json..ch05.json",
+        "public/runtime-content/game-content-pack.json"
+      ],
+      "output_artifact": "docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260602.md",
+      "error_artifact": "docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260602.err.txt",
+      "meta_artifact": "docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260602.meta.json",
+      "started_at": "2026-06-02T03:00:06.9148818Z",
+      "ended_at": "2026-06-02T03:00:36.2717364Z",
+      "cli_version": "0.44.1",
+      "exit_code": 0,
+      "usage": {
+        "status": "usage_unavailable",
+        "note": "Gemini CLI text output did not include token usage. Stderr reported 256-color warning and rg fallback only."
+      }
+    },
+    {
+      "run_id": "part1-gemini-flash-current-98-recheck-20260603",
+      "model": "gemini-2.5-flash",
+      "prompt_scope": "Current Part 1 CH01-CH05 98+ Flash fallback recheck after APR-007 paused goal resumption",
+      "input_artifact": [
+        "inline latest QA summary",
+        "docs/ops/PART1_COMPLETION_PATH_AUDIT.json",
+        "docs/ops/PART1_GOAL_COMPLETION_AUDIT.json",
+        "docs/ops/PART1_98_COMPLETION_EVIDENCE_AUDIT.json",
+        "docs/ops/PART1_98_GOAL_EXECUTION_BOARD.json"
+      ],
+      "output_artifact": "docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260603.md",
+      "error_artifact": "docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260603.err.txt",
+      "meta_artifact": "docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260603.meta.json",
+      "started_at": "2026-06-03T15:05:27.1864320Z",
+      "ended_at": "2026-06-03T15:06:05.0277471Z",
+      "cli_version": "0.44.1",
+      "exit_code": 0,
+      "usage": {
+        "status": "usage_unavailable",
+        "note": "Gemini CLI text output did not include token usage; gemini-3-flash-preview hit capacity 429 earlier, so gemini-2.5-flash fallback was used with inline QA summary."
+      }
+    },
+    {
+      "run_id": "part1-gemini-pro-current-98-recheck-20260603",
+      "model": "gemini-3.1-pro-preview",
+      "prompt_scope": "Current Part 1 CH01-CH05 deep Pro 98+ recheck after APR-007 paused goal resumption",
+      "input_artifact": [
+        "inline latest QA summary",
+        "docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260603.md",
+        "docs/ops/PART1_COMPLETION_PATH_AUDIT.json",
+        "docs/ops/PART1_GOAL_COMPLETION_AUDIT.json",
+        "docs/ops/PART1_98_COMPLETION_EVIDENCE_AUDIT.json",
+        "docs/ops/PART1_98_GOAL_EXECUTION_BOARD.json"
+      ],
+      "output_artifact": "docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260603.md",
+      "error_artifact": "docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260603.err.txt",
+      "meta_artifact": "docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260603.meta.json",
+      "started_at": "2026-06-03T15:06:44.9755984Z",
+      "ended_at": "2026-06-03T15:07:10.8944494Z",
+      "cli_version": "0.44.1",
+      "exit_code": 0,
+      "usage": {
+        "status": "usage_unavailable",
+        "note": "Gemini CLI text output did not include token usage; Pro review used inline QA summary and Flash fallback output."
+      }
+    }
+  ]
+}

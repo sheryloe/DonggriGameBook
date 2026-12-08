@@ -1,0 +1,62 @@
+{
+  "schema": "donggrol.part1.950_closeout_board_audit.v1",
+  "generated_at": "2026-07-13T22:34:18.731Z",
+  "pass": true,
+  "public_go_allowed": false,
+  "self_test_false_go": false,
+  "self_test_missing_lane": false,
+  "expected_self_test_rejected": null,
+  "failed": [],
+  "checks": [
+    {
+      "id": "CLOSEOUT-001",
+      "requirement": "Board must be generated from the current 950 scorecard and keep Public GO closed.",
+      "status": "pass",
+      "evidence": "boardPass=true, publicGo=false, readyForPublicGo=false"
+    },
+    {
+      "id": "CLOSEOUT-002",
+      "requirement": "Board pending lanes must cover every current unproven scorecard item.",
+      "status": "pass",
+      "evidence": "pending=950-05,950-14,950-17,950-20, covered=950-05,950-14,950-17,950-20"
+    },
+    {
+      "id": "CLOSEOUT-003",
+      "requirement": "Board must not hide automatic scorecard failures.",
+      "status": "pass",
+      "evidence": "automaticBelow=0, unknown="
+    },
+    {
+      "id": "CLOSEOUT-004",
+      "requirement": "Every lane must include gates, artifacts, commands, pass criteria, and no-fabrication guards.",
+      "status": "pass",
+      "evidence": "lanes=4"
+    },
+    {
+      "id": "CLOSEOUT-005",
+      "requirement": "Exact run order must include manual TTS, physical mobile, import, post-manual review, scorecard, final closure, and completion path.",
+      "status": "pass",
+      "evidence": "commands=30"
+    },
+    {
+      "id": "CLOSEOUT-006",
+      "requirement": "No-fabrication policy must explicitly block auto-filled human scores, desktop-only mobile proof, premature review, and premature GO.",
+      "status": "pass",
+      "evidence": "guardTextLength=873"
+    },
+    {
+      "id": "CLOSEOUT-007",
+      "requirement": "Board must align with existing Manual GO Kit and closeout chain readiness.",
+      "status": "pass",
+      "evidence": "goKitPublic=false, autofill=false, chainPass=true, chainPublic=false"
+    },
+    {
+      "id": "CLOSEOUT-008",
+      "requirement": "Current board should be ready for manual session execution, not ready for public GO.",
+      "status": "pass",
+      "evidence": "readyManual=true, readyPublic=false"
+    }
+  ],
+  "source_board": "docs/ops/PART1_950_CLOSEOUT_BOARD.json",
+  "source_scorecard": "docs/ops/PART1_950_SCORECARD_AUDIT.json"
+}

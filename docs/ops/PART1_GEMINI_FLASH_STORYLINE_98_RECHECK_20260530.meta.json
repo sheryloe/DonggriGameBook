@@ -1,0 +1,24 @@
+﻿{
+    "run_id":  "part1-gemini-flash-storyline-98-recheck-20260530",
+    "model":  "gemini-3-flash-preview",
+    "prompt_scope":  "Part 1 final storyline 98+ recheck after zero awkwardness",
+    "input_artifact":  [
+                           "docs/ops/PART1_STORYLINE_REVIEW_INPUT.md",
+                           "docs/ops/PART1_STORYLINE_REVIEW_INPUT_AUDIT.json",
+                           "output/part1-flow-audit/result.json",
+                           "docs/ops/PART1_AWKWARDNESS_AGENT_AUDIT.json",
+                           "docs/ops/PART1_CONSERVATIVE_90_SCORE.json",
+                           "docs/ops/PART1_COMPLETION_PATH_AUDIT.json"
+                       ],
+    "output_artifact":  "docs/ops/PART1_GEMINI_FLASH_STORYLINE_98_RECHECK_20260530.md",
+    "error_artifact":  "docs/ops/PART1_GEMINI_FLASH_STORYLINE_98_RECHECK_20260530.err.txt",
+    "meta_artifact":  "docs/ops/PART1_GEMINI_FLASH_STORYLINE_98_RECHECK_20260530.meta.json",
+    "started_at":  "2026-05-29T18:23:13.9458954Z",
+    "ended_at":  "2026-05-29T18:24:47.1229337Z",
+    "cli_version":  "0.44.1",
+    "exit_code":  0,
+    "usage":  {
+                  "status":  "usage_unavailable",
+                  "note":  "Gemini CLI text output did not include token usage."
+              }
+}

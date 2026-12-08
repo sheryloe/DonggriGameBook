@@ -1,0 +1,1028 @@
+{
+  "schema": "donggrol.wave12.p1_image_candidates.v1",
+  "generated_at": "2026-07-29T16:56:46.419Z",
+  "part_id": "P1",
+  "status": "technical_candidates_importable_human_review_pending",
+  "source_workbench": "docs/ops/PART1_4_VISUAL_QUALITY_WORKBENCH.json",
+  "generation_contract": {
+    "generator": "codex_builtin_image_gen",
+    "requested_asset_count": 26,
+    "successful_imagegen_calls": 26,
+    "blocked_imagegen_calls": 0,
+    "retry_calls": 0,
+    "one_call_per_requested_asset": true,
+    "cli_or_api_fallback_used": false,
+    "original_generated_images_preserved": true,
+    "existing_runtime_images_overwritten": false,
+    "runtime_mapping_modified": false
+  },
+  "summary": {
+    "candidate_file_count": 26,
+    "candidate_total_bytes": 62986746,
+    "background_candidate_count": 9,
+    "portrait_candidate_count": 7,
+    "result_card_candidate_count": 5,
+    "threat_candidate_count": 5,
+    "blocked_row_count": 0,
+    "replacement_review_groups_covered": 23,
+    "replacement_review_groups_required": 23,
+    "maximum_runtime_targets_per_candidate": 5,
+    "high_reuse_split_cap": 5,
+    "high_reuse_split_cap_pass": true,
+    "human_visual_approval": false,
+    "release_approved": false
+  },
+  "assets": [
+    {
+      "asset_id": "P1-W12-IMG-001",
+      "chapter_id": "CH01",
+      "asset_type": "background",
+      "prompt_intent": "ch01 ashroad exterior",
+      "source_review_id": "visual:9e7630e62214",
+      "source_path": "public/generated/images/bg_ch01_yeouido_ash_primary.webp",
+      "source_sha256": "22a3f14b9860ad549fcf892335bf45b2d5fe273fbabcb4b02cc6ee4c9ca466d9",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 6,
+      "runtime_targets": [
+        "CH01:bg_yeouido_ashroad",
+        "CH01:bg_emergency_stairs",
+        "CH01:bg_saetgang_entry"
+      ],
+      "target_path": "public/generated/images/p1_wave12_ch01_ashroad_exterior_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-f928c2f9-44ef-4a27-a4f5-c238d5ff381e.png",
+      "bytes": 2236010,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "34096515342b8e4df34f73f736b2c86c326cf1cdaa754ac06dd9817c8c867e06",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-002",
+      "chapter_id": "CH01",
+      "asset_type": "background",
+      "prompt_intent": "ch01 service broadcast interior",
+      "source_review_id": "visual:9e7630e62214",
+      "source_path": "public/generated/images/bg_ch01_yeouido_ash_primary.webp",
+      "source_sha256": "22a3f14b9860ad549fcf892335bf45b2d5fe273fbabcb4b02cc6ee4c9ca466d9",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 6,
+      "runtime_targets": [
+        "CH01:bg_service_stair",
+        "CH01:bg_broadcast_corridor",
+        "CH01:briefing_p1_ch01"
+      ],
+      "target_path": "public/generated/images/p1_wave12_ch01_service_broadcast_interior_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-089da833-916e-4f3f-8452-a1468b2f3628.png",
+      "bytes": 2304862,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "f12e3858a1bf602398d34eeed0add3334973e0a0f973547be2208a17065ddfb8",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-003",
+      "chapter_id": "CH01",
+      "asset_type": "background",
+      "prompt_intent": "ch01 security sorting",
+      "source_review_id": "visual:a0457874bf62",
+      "source_path": "public/generated/images/bg_ch01_yeouido_ash_secondary.webp",
+      "source_sha256": "97b1a280c21afaa73b2ffcf36a71445a55fe6465d302698ea7f5a7c56e5cc6ff",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 3,
+      "runtime_targets": [
+        "CH01:bg_security_office",
+        "CH01:bg_sorting_hall",
+        "CH01:map_p1_ch01"
+      ],
+      "target_path": "public/generated/images/p1_wave12_ch01_security_sorting_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-0cce48ea-24bc-4708-b0de-9796da4a1848.png",
+      "bytes": 1990091,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "2b41fdbd1d196ecaf6e5fcf7a2f867c3c4884ff4c495f3cba60ce435f5efd1cc",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-004",
+      "chapter_id": "CH02",
+      "asset_type": "background",
+      "prompt_intent": "ch02 saetgang culvert",
+      "source_review_id": "visual:1eeb1c3fd9c7",
+      "source_path": "public/generated/images/bg_ch02_flooded_market_primary.webp",
+      "source_sha256": "08f5c5530dcfe19f943e41a06cfede7b6c0d501e9127c452acde5de6356adc52",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 4,
+      "runtime_targets": [
+        "CH02:bg_saetgang_entry",
+        "CH02:bg_cold_storage",
+        "CH02:bg_dongjak_culvert",
+        "CH02:briefing_p1_ch02"
+      ],
+      "target_path": "public/generated/images/p1_wave12_ch02_saetgang_culvert_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-4e660efc-a158-41a9-b034-4435797e26b8.png",
+      "bytes": 2351792,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "2a78c5dc219a02aabe982ce7b56f3fa415d3a8cea7f9ac3fa2ed9a76b6cdcac6",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-005",
+      "chapter_id": "CH02",
+      "asset_type": "background",
+      "prompt_intent": "ch02 noryangjin market sluice",
+      "source_review_id": "visual:0de982f569bc",
+      "source_path": "public/generated/images/bg_ch02_flooded_market_secondary.webp",
+      "source_sha256": "26555c16c501126ffc89887bed567ebb813f1a0f50143386f81c3a7e4d274cdb",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 5,
+      "runtime_targets": [
+        "CH02:bg_noryangjin_market",
+        "CH02:bg_flooded_market",
+        "CH02:bg_flooded_pier",
+        "CH02:bg_sluice_control",
+        "CH02:map_p1_ch02"
+      ],
+      "target_path": "public/generated/images/p1_wave12_ch02_noryangjin_market_sluice_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-a9037eac-9be4-4adb-a396-abef9894d6b4.png",
+      "bytes": 2735555,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "a93738b8b8998280791711dc9ff775176a9c8a3ec0728d51ef36e81ee3ea2c6c",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-006",
+      "chapter_id": "CH03",
+      "asset_type": "background",
+      "prompt_intent": "ch03 jamsil public levels",
+      "source_review_id": "visual:b7048f31930f",
+      "source_path": "public/generated/images/bg_ch03_jamsil_vertical_primary.webp",
+      "source_sha256": "cfcd4d7c864802bc6041302974407e0f035e19889587ec3bb697436be515c6e5",
+      "source_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "source_reuse_count": 6,
+      "runtime_targets": [
+        "CH03:bg_jamsil_lobby",
+        "CH03:bg_jamsil_showroom",
+        "CH03:briefing_p1_ch03"
+      ],
+      "target_path": "public/generated/images/p1_wave12_ch03_jamsil_public_levels_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-0bdc182f-56d4-4cf5-9fe8-66c3d190717d.png",
+      "bytes": 2554410,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "44a311b3c417fbe05dab4837f908d4c5a1fe4940c42ce6cea35fdba35ba2e144",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-007",
+      "chapter_id": "CH03",
+      "asset_type": "background",
+      "prompt_intent": "ch03 jamsil service levels",
+      "source_review_id": "visual:b7048f31930f",
+      "source_path": "public/generated/images/bg_ch03_jamsil_vertical_primary.webp",
+      "source_sha256": "cfcd4d7c864802bc6041302974407e0f035e19889587ec3bb697436be515c6e5",
+      "source_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "source_reuse_count": 6,
+      "runtime_targets": [
+        "CH03:bg_service_stair",
+        "CH03:bg_power_room",
+        "CH03:bg_basement_cache"
+      ],
+      "target_path": "public/generated/images/p1_wave12_ch03_jamsil_service_levels_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-be73b37c-f7cf-4deb-be68-df1f69835411.png",
+      "bytes": 2307066,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "98a7ea198006ecb4d49d88abdc40554f5f7369e594b1e15becad2fe123de439a",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-008",
+      "chapter_id": "CH04",
+      "asset_type": "background",
+      "prompt_intent": "ch04 tancheon logistics exterior",
+      "source_review_id": "visual:3db43e670a2d",
+      "source_path": "public/generated/images/bg_ch04_munjeong_logistics_primary.webp",
+      "source_sha256": "e5f07865384209734bae611b7ba080d547afc4e155f43afa3cf28c97fc60cab6",
+      "source_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "source_reuse_count": 7,
+      "runtime_targets": [
+        "CH04:bg_tancheon_embankment",
+        "CH04:bg_rail_transfer",
+        "CH04:briefing_p1_ch04"
+      ],
+      "target_path": "public/generated/images/p1_wave12_ch04_tancheon_logistics_exterior_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-ef324784-a365-402f-8bbb-82ad89b05444.png",
+      "bytes": 2613537,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "d8c421d15435b140bf78e96df4b4576668530c02886a8066ffd2f7686a76bf8c",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-009",
+      "chapter_id": "CH04",
+      "asset_type": "background",
+      "prompt_intent": "ch04 cold chain interior",
+      "source_review_id": "visual:3db43e670a2d",
+      "source_path": "public/generated/images/bg_ch04_munjeong_logistics_primary.webp",
+      "source_sha256": "e5f07865384209734bae611b7ba080d547afc4e155f43afa3cf28c97fc60cab6",
+      "source_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "source_reuse_count": 7,
+      "runtime_targets": [
+        "CH04:bg_cold_warehouse",
+        "CH04:bg_delivery_tunnel",
+        "CH04:bg_cold_storage",
+        "CH04:bg_logistics_main"
+      ],
+      "target_path": "public/generated/images/p1_wave12_ch04_cold_chain_interior_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-2224d2f0-b860-4253-85d9-7e43672f2239.png",
+      "bytes": 2302892,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "659b6eb7c1f0eb5103550f198084ef392ff97b67ec9cbbe5560ca9de47636f99",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-010",
+      "chapter_id": "CH03",
+      "asset_type": "portrait",
+      "prompt_intent": "portrait ahn bogyeong ch03 anchor",
+      "source_review_id": "visual:d2cfd7a0c5f9",
+      "source_path": "public/generated/images/portrait_npc_ahn_bogyeong_ch03_anchor.webp",
+      "source_sha256": "a4c844ab5b73f116f846098aa9a5ef0fbdc4f1ec8b9118b232175d28f1d09b00",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH03:portrait_ahn_bogyeong"
+      ],
+      "target_path": "public/generated/images/p1_wave12_portrait_ahn_bogyeong_ch03_anchor_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-b531122b-dd6f-4df3-b1a5-512abe263692.png",
+      "bytes": 1984489,
+      "dimensions": {
+        "width": 1122,
+        "height": 1402
+      },
+      "sha256": "c3d2043ce281bd6b1762aab8ed1402567eab13c2fc3727eb842cf51ad960d77e",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-011",
+      "chapter_id": "CH04",
+      "asset_type": "portrait",
+      "prompt_intent": "portrait han somyeong ch04 anchor",
+      "source_review_id": "visual:3a398704ae23",
+      "source_path": "public/generated/images/portrait_npc_han_somyeong_ch04_anchor.webp",
+      "source_sha256": "a033ac929046db5030b709c356f83aba94721f77288d8d66281009835697085f",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH04:portrait_han_somyeong"
+      ],
+      "target_path": "public/generated/images/p1_wave12_portrait_han_somyeong_ch04_anchor_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-b4da0aaf-9084-438f-b0f2-cce924c5e08c.png",
+      "bytes": 2146987,
+      "dimensions": {
+        "width": 1122,
+        "height": 1402
+      },
+      "sha256": "b56572f2de71c562252d72c74b28f2af14524d6b40426ff559d195846df55a03",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-012",
+      "chapter_id": "CH01",
+      "asset_type": "portrait",
+      "prompt_intent": "portrait jung noah ch01 support",
+      "source_review_id": "visual:0af10e393a48",
+      "source_path": "public/generated/images/portrait_npc_jung_noah_ch01_support.webp",
+      "source_sha256": "951ba2f80d6d38d5c0f8e02c915c32f45e637d5e41abcdaf91b80f65d5d698fb",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH01:npc_support_writer"
+      ],
+      "target_path": "public/generated/images/p1_wave12_portrait_jung_noah_ch01_support_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-d84d49ba-4cec-473b-a34a-95bf4e922913.png",
+      "bytes": 2206984,
+      "dimensions": {
+        "width": 1122,
+        "height": 1402
+      },
+      "sha256": "9738a893a7890d6f49a8180f412144f506c783e04b57e35472f6d9c1071ede6d",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-013",
+      "chapter_id": "CH02",
+      "asset_type": "portrait",
+      "prompt_intent": "portrait jung noah ch02 anchor",
+      "source_review_id": "visual:c308d36c85c8",
+      "source_path": "public/generated/images/portrait_npc_jung_noah_ch02_anchor.webp",
+      "source_sha256": "d0fac2f075bd0a8e8065a4ce21dfecf7012c39adde3c4e4634638aa77a5c0a89",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH02:portrait_jung_noah"
+      ],
+      "target_path": "public/generated/images/p1_wave12_portrait_jung_noah_ch02_anchor_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-6a31eabe-2ebb-46c3-9a39-1ea0dc90281f.png",
+      "bytes": 2260250,
+      "dimensions": {
+        "width": 941,
+        "height": 1672
+      },
+      "sha256": "0c70c6c1d721789ce2c8837aadb4403faf923903216307d295fd97944d0c7561",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-014",
+      "chapter_id": "CH05",
+      "asset_type": "portrait",
+      "prompt_intent": "portrait kim ara ch05 anchor",
+      "source_review_id": "visual:e73896127aad",
+      "source_path": "public/generated/images/portrait_npc_kim_ara_ch05_anchor.webp",
+      "source_sha256": "9b0964ef64f9a9edeabc29961f5460a4cbed85e3b5a738a3dd92581f417b5b21",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH05:portrait_kim_ara"
+      ],
+      "target_path": "public/generated/images/p1_wave12_portrait_kim_ara_ch05_anchor_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-837b0c68-6627-4688-85d9-9a6919703a51.png",
+      "bytes": 2319135,
+      "dimensions": {
+        "width": 972,
+        "height": 1619
+      },
+      "sha256": "05735a7369d2c5168818413ea30dac49a8bd32ab2a88e2479d516f428645f788",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-015",
+      "chapter_id": "CH03",
+      "asset_type": "portrait",
+      "prompt_intent": "portrait ryu seon ch03 support",
+      "source_review_id": "visual:7ac253b9a56e",
+      "source_path": "public/generated/images/portrait_npc_ryu_seon_ch03_support.webp",
+      "source_sha256": "74b70330bf2c9c2e74b10c031af9c1382f3d8e2abc870f3f27dfb6d6c1d87976",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH03:portrait_ryu_seon"
+      ],
+      "target_path": "public/generated/images/p1_wave12_portrait_ryu_seon_ch03_support_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-b186eae6-ba7d-4a94-9ad1-2835b8b75756.png",
+      "bytes": 2201637,
+      "dimensions": {
+        "width": 972,
+        "height": 1619
+      },
+      "sha256": "fecf8cbcf4801c45681e719d22caf9cd9967a2df2cae1d7acec5a770d004f6a8",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-016",
+      "chapter_id": "CH02",
+      "asset_type": "portrait",
+      "prompt_intent": "portrait seo jinseo ch02 support",
+      "source_review_id": "visual:57488814dd5d",
+      "source_path": "public/generated/images/portrait_npc_seo_jinseo_ch02_support.webp",
+      "source_sha256": "fece185238ac2c462a7f02e934574e52802a488d2baa2fab979588c7358446b2",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH02:portrait_seo_jinseo"
+      ],
+      "target_path": "public/generated/images/p1_wave12_portrait_seo_jinseo_ch02_support_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-5a6e104f-f407-4456-b41d-da3428efaea2.png",
+      "bytes": 2449039,
+      "dimensions": {
+        "width": 972,
+        "height": 1619
+      },
+      "sha256": "ebd0c32d3f1810ab9009d9e9fb2fcab9e0c0126896e4a02e63d7bc3ffdb467c1",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-017",
+      "chapter_id": "CH01",
+      "asset_type": "result_card",
+      "prompt_intent": "result ch01 yeouido ash",
+      "source_review_id": "visual:e8baac57fc0e",
+      "source_path": "public/generated/images/poster_ch01_yeouido_ash.webp",
+      "source_sha256": "92ba710458057076fac4d0205ae39853f462ea9ecbb1dbde63c23c7a9bd082d3",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH01:result_p1_ch01"
+      ],
+      "target_path": "public/generated/images/p1_wave12_result_ch01_yeouido_ash_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-71e39aa8-6e7e-4497-9d52-4c679342e653.png",
+      "bytes": 2412233,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "195abdb16cbd93d98bc3c41203b2c5f89c11dc3b2c17de27c66a42198b5e239d",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-018",
+      "chapter_id": "CH02",
+      "asset_type": "result_card",
+      "prompt_intent": "result ch02 flooded market",
+      "source_review_id": "visual:2f07b842c658",
+      "source_path": "public/generated/images/poster_ch02_flooded_market.webp",
+      "source_sha256": "e37e7803386bca34a0af34e484ae295fbf770ac921a1bfadcacaea39d0717881",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH02:result_p1_ch02"
+      ],
+      "target_path": "public/generated/images/p1_wave12_result_ch02_flooded_market_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-a1285ff2-1b4b-4941-a056-5804281087dd.png",
+      "bytes": 2568180,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "8ba58552052e146476a2d629099f09c7debe98da4a8ef3dc79040ccc7065f142",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-019",
+      "chapter_id": "CH03",
+      "asset_type": "result_card",
+      "prompt_intent": "result ch03 jamsil vertical",
+      "source_review_id": "visual:ff60b0a393ae",
+      "source_path": "public/generated/images/poster_ch03_jamsil_vertical.webp",
+      "source_sha256": "e399ced72757df29c864bcd67dfabb79ba4aa6ee92d1ee48d9523f363c31f9db",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH03:result_p1_ch03"
+      ],
+      "target_path": "public/generated/images/p1_wave12_result_ch03_jamsil_vertical_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-03fdcfa9-144f-411c-93d1-75f33d79f6bf.png",
+      "bytes": 2889173,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "95981f44c08785919b2bc37b32e4988c99e87d6f3d03e0b5c3639024bd42057f",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-020",
+      "chapter_id": "CH04",
+      "asset_type": "result_card",
+      "prompt_intent": "result ch04 munjeong logistics",
+      "source_review_id": "visual:44f2a972bc01",
+      "source_path": "public/generated/images/poster_ch04_munjeong_logistics.webp",
+      "source_sha256": "fe567465ba521682fe548d2e49ec99855c2c9101627da5a27c6a662bb11e55e5",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH04:result_p1_ch04"
+      ],
+      "target_path": "public/generated/images/p1_wave12_result_ch04_munjeong_logistics_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-451a5e39-fc6d-45a6-b497-6fe804f48791.png",
+      "bytes": 2360248,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "c59720070e61475e8e8ce6aeb7e50b71b3cf1a10a4c36716f897189d7dd613f0",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-021",
+      "chapter_id": "CH05",
+      "asset_type": "result_card",
+      "prompt_intent": "result ch05 pangyo server",
+      "source_review_id": "visual:d3e74b98c517",
+      "source_path": "public/generated/images/poster_ch05_pangyo_server.webp",
+      "source_sha256": "ce10c1f9c25a9b4d20e5eb2ff52a20452bf6b1dc41123ce1f28c2d0727b10a51",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH05:result_p1_ch05"
+      ],
+      "target_path": "public/generated/images/p1_wave12_result_ch05_pangyo_server_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-9311cbfb-cefd-4818-9ccd-d568df029ca6.png",
+      "bytes": 2337853,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "1113518e72ce1629903ed7e9dd7113059438a98a5edf753ec7dbae41fee68b8a",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-022",
+      "chapter_id": "CH01",
+      "asset_type": "threat",
+      "prompt_intent": "threat editing aberration ch01",
+      "source_review_id": "visual:9dd8b08dec43",
+      "source_path": "public/generated/images/threat_editing_aberration.webp",
+      "source_sha256": "2c1104d7b20aef16a361df6a5b0a2dbc85fcb83a05e245b9094f1a316d83be2c",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH01:boss_editing_aberration"
+      ],
+      "target_path": "public/generated/images/p1_wave12_threat_editing_aberration_ch01_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-f06bdde7-00f1-460c-a9d2-d891fd38d4e8.png",
+      "bytes": 2319701,
+      "dimensions": {
+        "width": 1122,
+        "height": 1402
+      },
+      "sha256": "37cb9c3cd92562e61fe8b47cd84002e1921513fea3a55136ec9c44639e31d571",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-023",
+      "chapter_id": "CH05",
+      "asset_type": "threat",
+      "prompt_intent": "threat mirror core lines ch05",
+      "source_review_id": "visual:5b254483c460",
+      "source_path": "public/generated/images/threat_mirror_core_lines.webp",
+      "source_sha256": "9bc510a7840323b77dad66fb94c4b4c16d61fe8b48af6908c473a5436d1e53d7",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH05:boss_mirror_lines"
+      ],
+      "target_path": "public/generated/images/p1_wave12_threat_mirror_core_lines_ch05_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-71c966a5-b6f6-40b9-bbae-9d3985efa8f2.png",
+      "bytes": 2666534,
+      "dimensions": {
+        "width": 1122,
+        "height": 1402
+      },
+      "sha256": "17ec57d4f8dbc65b83d9786e58b3337a4c25010c96bc404d503070ece85e321e",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-024",
+      "chapter_id": "CH04",
+      "asset_type": "threat",
+      "prompt_intent": "threat picker prime ch04",
+      "source_review_id": "visual:d104d23f1e57",
+      "source_path": "public/generated/images/threat_picker_prime.webp",
+      "source_sha256": "8764710c42be31bcd485d318b89139f40831a40356905aa23773143ca2d4e33d",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH04:boss_picker_prime"
+      ],
+      "target_path": "public/generated/images/p1_wave12_threat_picker_prime_ch04_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-b50ddd85-185b-4901-a937-a28e8de623cd.png",
+      "bytes": 2571671,
+      "dimensions": {
+        "width": 1122,
+        "height": 1402
+      },
+      "sha256": "816819628d8beff59e0c15cce654142f2b6281fbb190c33667cb58d90366a7e2",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-025",
+      "chapter_id": "CH02",
+      "asset_type": "threat",
+      "prompt_intent": "threat sluice sac cheongeum ch02",
+      "source_review_id": "visual:bf3b9a62cdde",
+      "source_path": "public/generated/images/threat_sluice_sac_cheongeum.webp",
+      "source_sha256": "377a32a73d58ac6e50599a664dc64a62dea7334a2228b6a0b69c2572a37af60c",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH02:boss_cheongeum"
+      ],
+      "target_path": "public/generated/images/p1_wave12_threat_sluice_sac_cheongeum_ch02_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-e5d72ab0-b8ef-4158-b381-3fbe13975f2a.png",
+      "bytes": 2940005,
+      "dimensions": {
+        "width": 1122,
+        "height": 1402
+      },
+      "sha256": "490e24e9ffeb97820322dacefc09bf381647431b0732e7ed31ba32040270cf92",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P1-W12-IMG-026",
+      "chapter_id": "CH03",
+      "asset_type": "threat",
+      "prompt_intent": "threat vista amalgam glassgarden ch03",
+      "source_review_id": "visual:17638448c969",
+      "source_path": "public/generated/images/threat_vista_amalgam_glassgarden.webp",
+      "source_sha256": "697b7a3d37b30c1aef225be1a8bb3d9b38c6e2237b3e454a8cc9ced69bcd8f53",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH03:boss_glassgarden"
+      ],
+      "target_path": "public/generated/images/p1_wave12_threat_vista_amalgam_glassgarden_ch03_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae57-4c23-7c73-ae86-2f8951980b0b/exec-8d1d3720-f046-48db-96a1-56e6827a0683.png",
+      "bytes": 2956412,
+      "dimensions": {
+        "width": 1122,
+        "height": 1402
+      },
+      "sha256": "a9b4c56ce0eef31ccd312389f79a82234bcbbf41f056c003ff678184f80b0689",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "repo_png": true,
+        "authority_exact_copy": true,
+        "bytes_match": true,
+        "dimensions_verified": true,
+        "sha256_match": true,
+        "runtime_target_count_at_most_five": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    }
+  ],
+  "blocked_rows": [],
+  "release_gate": {
+    "technical_import_complete": true,
+    "human_visual_approval": false,
+    "release_approved": false,
+    "note": "Generated candidates are not a GO. Exact-hash human visual review remains required."
+  }
+}

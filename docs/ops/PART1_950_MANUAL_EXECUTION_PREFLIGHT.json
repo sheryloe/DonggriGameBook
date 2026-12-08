@@ -1,0 +1,578 @@
+{
+  "schema": "donggrol.part1.950_manual_execution_preflight.v1",
+  "generated_at": "2026-07-13T19:07:03.253Z",
+  "pass": true,
+  "manual_execution_ready": true,
+  "public_go_allowed": false,
+  "ready_for_public_go": false,
+  "self_test_false_go": false,
+  "self_test_missing_command": false,
+  "self_test_cdp_substitution": false,
+  "self_test_stale_tts_comparison": false,
+  "expected_rejected": null,
+  "scorecard_conservative_total": 954,
+  "scorecard_items_floor_proven": 16,
+  "scorecard_item_count": 20,
+  "scorecard_manual_only_items_below_floor": 4,
+  "pending_scorecard_items": [
+    "950-05",
+    "950-14",
+    "950-17",
+    "950-20"
+  ],
+  "expected_pending_items": [
+    "950-05",
+    "950-14",
+    "950-17",
+    "950-20"
+  ],
+  "physical_device_required": true,
+  "primary_mobile_url": "http://192.168.219.108:5173/",
+  "asset_hash_capture_ready": true,
+  "asset_manifest_ready_for_manual_003_hash_entry": false,
+  "manual_evidence_doctor_status": "missing_input",
+  "manual_evidence_doctor_pass": true,
+  "manual_evidence_import_ready": false,
+  "manual_evidence_real_ready": false,
+  "manual_evidence_unsafe_false_ready_detected": false,
+  "manual_evidence_missing": 4,
+  "manual_evidence_errors": 0,
+  "manual_evidence_field_checklist_total": 15,
+  "manual_evidence_field_checklist_pending": 15,
+  "manual_evidence_substance_guard_pass": false,
+  "manual_evidence_substance_guard_blockers": 0,
+  "manual_evidence_substance_guard_status": "waiting_for_filled_evidence",
+  "manual_session_challenge_phrase": "DGB-P1-1EB50C13CEAE51A2",
+  "manual_session_challenge_audit_pass": true,
+  "manual_session_challenge_template_match": true,
+  "mobile_toss_capture_console_status": "console_ready_for_operator_capture",
+  "mobile_toss_capture_console_audit_pass": true,
+  "mobile_toss_capture_console_primary_capture_url": "http://192.168.219.108:5173/?manualCapture=1",
+  "mobile_toss_capture_console_ready_for_manual_import": false,
+  "mobile_toss_capture_console_physical_toss_proven": false,
+  "mobile_toss_capture_console_public_go_allowed": false,
+  "mobile_toss_capture_console_autofill_allowed": false,
+  "mobile_toss_capture_export_status": "waiting_for_operator_export",
+  "mobile_toss_capture_export_audit_pass": true,
+  "mobile_toss_capture_export_present": false,
+  "mobile_toss_capture_export_ready_for_filled_evidence": false,
+  "mobile_toss_capture_export_public_go_allowed": false,
+  "mobile_toss_capture_export_autofill_allowed": false,
+  "mobile_toss_capture_export_physical_toss_proven": false,
+  "mobile_toss_capture_export_phrase_bound_file_count": 0,
+  "open_first_artifacts": [
+    {
+      "file": "docs/ops/PART1_950_MANUAL_SESSION_PACKET.html",
+      "exists": true,
+      "bytes": 14501
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_GO_KIT.html",
+      "exists": true,
+      "bytes": 24283
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_SESSION_CHALLENGE.md",
+      "exists": true,
+      "bytes": 1115
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_CAPTURE_OVERLAY_DATA.md",
+      "exists": true,
+      "bytes": 546
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.html",
+      "exists": true,
+      "bytes": 15452
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_EXPORT_AUDIT.md",
+      "exists": true,
+      "bytes": 1360
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_APPLY_AUDIT.md",
+      "exists": true,
+      "bytes": 616
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.html",
+      "exists": true,
+      "bytes": 100898
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.html",
+      "exists": true,
+      "bytes": 37271
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.html",
+      "exists": true,
+      "bytes": 56220
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_PUBLIC_TEST_CHECKLIST.md",
+      "exists": true,
+      "bytes": 2813
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md",
+      "exists": true,
+      "bytes": 4778
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED.template.json",
+      "exists": true,
+      "bytes": 11676
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json",
+      "exists": true,
+      "bytes": 1389
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.json",
+      "exists": true,
+      "bytes": 9049
+    },
+    {
+      "file": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.md",
+      "exists": true,
+      "bytes": 7936
+    },
+    {
+      "file": "docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS_TEMPLATE.md",
+      "exists": true,
+      "bytes": 7685
+    },
+    {
+      "file": "docs/ops/PART1_950_SCORECARD_AUDIT.json",
+      "exists": true,
+      "bytes": 14616
+    },
+    {
+      "file": "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json",
+      "exists": true,
+      "bytes": 108049
+    },
+    {
+      "file": "docs/ops/PART1_FINAL_EVIDENCE_CLOSURE_AUDIT.json",
+      "exists": true,
+      "bytes": 54788
+    },
+    {
+      "file": "docs/ops/PART1_COMPLETION_PATH_AUDIT.json",
+      "exists": true,
+      "bytes": 305844
+    }
+  ],
+  "missing_open_first_artifacts": [],
+  "command_audit": [
+    {
+      "command": "npm run ops:part1:tts-comparison",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:tts-comparison",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:evidence-packet",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:evidence-packet",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:manual-session-challenge",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:manual-session-challenge",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:manual-capture-overlay",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:manual-capture-overlay",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:mobile-toss-capture-console",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:mobile-toss-capture-console",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:mobile-toss-capture-console-negative",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:mobile-toss-capture-export",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:mobile-toss-capture-export-negative",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:manual-filled-template",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:manual-filled-template",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:tts-export-template",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:tts-export-template",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:tts-listening-console",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:tts-listening-console",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:tts-listening-console-negative",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:tts-human-listening-export",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:apply-mobile-toss-capture",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:mobile-toss-capture-apply",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:mobile-toss-capture-apply-negative",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:manual-go-kit",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:manual-go-kit",
+      "exists": true
+    },
+    {
+      "command": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.html",
+      "exists": true
+    },
+    {
+      "command": "npm run dev:part1 -- --host 0.0.0.0",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:evidence-assets",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:manual-evidence-doctor",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:manual-evidence-doctor",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:gates",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:post-manual-gemini-review -- --execute",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:post-manual-98 -- --require-ready",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:950-scorecard",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:final-evidence-closure",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:completion-path",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:manual-workbench",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:manual-workbench",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:manual-workbench-session",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:gates",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:tts-listening-console",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:tts-listening-console",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:tts-listening-console-negative",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:tts-human-listening-export",
+      "exists": true
+    },
+    {
+      "command": "npm run dev:part1 -- --host 0.0.0.0",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:evidence-assets",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:evidence-assets",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:gates",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:apply-mobile-toss-capture",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:mobile-toss-capture-apply",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:mobile-toss-capture-apply-negative",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:post-manual-review-packet",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:post-manual-review-packet",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:post-manual-gemini-prompt",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:post-manual-gemini-review -- --execute",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:post-manual-98 -- --require-ready",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:950-scorecard",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:final-evidence-closure",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:completion-path",
+      "exists": true
+    }
+  ],
+  "missing_commands": [],
+  "exact_run_order_ready": true,
+  "missing_run_order_fragments": [],
+  "final_closure_self_preflight_cycle_tolerated": false,
+  "final_closure_real_evidence_pending_tolerated": true,
+  "tts_comparison_packet_generated_at": "2026-07-13T19:07:01.029Z",
+  "tts_comparison_packet_audit_pass": true,
+  "tts_comparison_current_with_runtime_readiness": true,
+  "tts_comparison_current_with_filled_template": true,
+  "tts_listening_console_audit_pass": true,
+  "tts_listening_console_current_with_packet": true,
+  "tts_listening_console_status": "console_ready_for_operator_listening",
+  "manual_gate_statuses": [
+    {
+      "id": "MANUAL-001",
+      "status": "pending"
+    },
+    {
+      "id": "MANUAL-002",
+      "status": "pending"
+    },
+    {
+      "id": "MANUAL-003",
+      "status": "pending"
+    }
+  ],
+  "checks": [
+    {
+      "id": "PREFLIGHT-950-001",
+      "requirement": "Final closure must pass current automatic ordering while keeping Public GO, completion, and goal closed.",
+      "status": "pass",
+      "evidence": "closurePass=false, publicGo=false, completion=false, goal=false, selfPreflightCycle=false, realEvidencePending=true"
+    },
+    {
+      "id": "PREFLIGHT-950-002",
+      "requirement": "Scorecard must be above 950 total with no automatic below-floor item, while the four manual-only gaps remain explicit.",
+      "status": "pass",
+      "evidence": "total=954, automaticBelow=0, pending=950-05,950-14,950-17,950-20"
+    },
+    {
+      "id": "PREFLIGHT-950-003",
+      "requirement": "Closeout board and manual session packet must both be ready to execute but not ready for Public GO.",
+      "status": "pass",
+      "evidence": "board=true/true/false, packet=true/true/false/false"
+    },
+    {
+      "id": "PREFLIGHT-950-004",
+      "requirement": "Manual evidence packet, filled template, and session packet audit must be current together.",
+      "status": "pass",
+      "evidence": "packetAt=2026-07-13T19:07:01.162Z, templateAt=2026-07-13T19:07:01.162Z, packetAudit=true, templateAudit=true, sessionAudit=true"
+    },
+    {
+      "id": "PREFLIGHT-950-004A",
+      "requirement": "Manual session challenge must be current and copied into the filled evidence template before execution.",
+      "status": "pass",
+      "evidence": "challenge=DGB-P1-1EB50C13CEAE51A2, audit=true, template=DGB-P1-1EB50C13CEAE51A2"
+    },
+    {
+      "id": "PREFLIGHT-950-004B",
+      "requirement": "In-game manual capture overlay must display the same current challenge phrase while remaining disabled by default.",
+      "status": "pass",
+      "evidence": "overlay=DGB-P1-1EB50C13CEAE51A2, challenge=DGB-P1-1EB50C13CEAE51A2, audit=true, enabled=false"
+    },
+    {
+      "id": "PREFLIGHT-950-004C",
+      "requirement": "Mobile/Toss capture console must launch the current challenge with manualCapture=1 without claiming physical proof.",
+      "status": "pass",
+      "evidence": "console=DGB-P1-1EB50C13CEAE51A2, challenge=DGB-P1-1EB50C13CEAE51A2, audit=true, primary=http://192.168.219.108:5173/?manualCapture=1, ready=false, physical=false"
+    },
+    {
+      "id": "PREFLIGHT-950-004D",
+      "requirement": "Mobile/Toss capture export audit must be safe to run before filled evidence import without writing proof or unlocking Public GO.",
+      "status": "pass",
+      "evidence": "status=waiting_for_operator_export, present=false, ready=false, packetStatus=waiting_for_operator_export, publicGo=false, autofill=false, physical=false"
+    },
+    {
+      "id": "PREFLIGHT-950-004E",
+      "requirement": "Mobile/Toss capture apply guard must be safe before import and may write filled evidence only after TTS filled evidence is ready.",
+      "status": "pass",
+      "evidence": "status=waiting_for_operator_export, export=false, ttsReady=false, writes=false, packetStatus=waiting_for_operator_export, publicGo=false, autofill=false, physical=false"
+    },
+    {
+      "id": "PREFLIGHT-950-005",
+      "requirement": "Open-first artifacts required for TTS, mobile, and final evidence entry must exist.",
+      "status": "pass",
+      "evidence": "missingRequired=none, missingAll=none"
+    },
+    {
+      "id": "PREFLIGHT-950-006",
+      "requirement": "Exact run order must include TTS comparison refresh/audit, packet refresh, template refresh, manual kit, physical mobile, evidence hash, import, post-manual review, scorecard, final closure, and completion path.",
+      "status": "pass",
+      "evidence": "missingFragments=none"
+    },
+    {
+      "id": "PREFLIGHT-950-007",
+      "requirement": "All npm/node/file commands referenced by the manual execution path must resolve.",
+      "status": "pass",
+      "evidence": "missingCommands=none"
+    },
+    {
+      "id": "PREFLIGHT-950-008",
+      "requirement": "TTS manual input path and listening console must be technically ready and current without treating readiness as human listening proof.",
+      "status": "pass",
+      "evidence": "packetTts=20, audio=20, ttsAudit=true, fingerprintCurrent=true, templateCurrent=true, consoleCurrent=true, packetAt=2026-07-13T19:07:01.029Z, consoleAt=2026-07-13T19:07:01.029Z, templateComparisonAt=2026-07-13T19:07:01.029Z"
+    },
+    {
+      "id": "PREFLIGHT-950-009",
+      "requirement": "Physical mobile or Toss-like WebView proof must remain required; desktop Chrome/CDP cannot substitute for MANUAL-003.",
+      "status": "pass",
+      "evidence": "physical=true, min=360, max=430, url=http://192.168.219.108:5173/, guardLength=1690"
+    },
+    {
+      "id": "PREFLIGHT-950-010",
+      "requirement": "Manual asset hashing must be available while not pretending that an empty manifest proves MANUAL-003.",
+      "status": "pass",
+      "evidence": "schema=donggrol.part1.manual_evidence_asset_manifest.v1, publicGo=false, readyForHashEntry=false, screenshots=0, videos=0"
+    },
+    {
+      "id": "PREFLIGHT-950-010A",
+      "requirement": "Manual evidence doctor must be safe and current before import, even when real filled evidence is still missing.",
+      "status": "pass",
+      "evidence": "status=missing_input, pass=true, importReady=false, realReady=false, publicGo=false, unsafe=false, missing=4, errors=0"
+    },
+    {
+      "id": "PREFLIGHT-950-011",
+      "requirement": "Manual status, public gates, and post-manual review must still be pending/closed before real evidence is imported.",
+      "status": "pass",
+      "evidence": "decision=pending, publicReady=false, gates=MANUAL-001:pending,MANUAL-002:pending,MANUAL-003:pending, postManual=false"
+    },
+    {
+      "id": "PREFLIGHT-950-012",
+      "requirement": "Post-manual review packet must be structurally available but not executable as proof before real manual gates pass.",
+      "status": "pass",
+      "evidence": "reviewSchema=donggrol.part1.post_manual_98_review_packet.v2, reviewReady=false, proofReady=true/true/false"
+    },
+    {
+      "id": "PREFLIGHT-950-013",
+      "requirement": "Operator phases must map exactly to the four scorecard gaps and final proof lanes.",
+      "status": "pass",
+      "evidence": "packetPhaseIds=950-05,950-14,950-17,950-20"
+    },
+    {
+      "id": "PREFLIGHT-950-014",
+      "requirement": "No-fabrication policy must block autofilled scores, CDP substitution, premature review, premature Public GO, and goal closure from total alone.",
+      "status": "pass",
+      "evidence": "autofill=false, guardLength=1690"
+    }
+  ],
+  "failed": [],
+  "artifacts": {
+    "json": "docs/ops/PART1_950_MANUAL_EXECUTION_PREFLIGHT.json",
+    "markdown": "docs/ops/PART1_950_MANUAL_EXECUTION_PREFLIGHT.md"
+  }
+}

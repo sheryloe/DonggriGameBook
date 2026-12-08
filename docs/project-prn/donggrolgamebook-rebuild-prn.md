@@ -2,7 +2,7 @@
 
 ## 1. 목적
 
-- `D:\Donggri_Platform\DonggrolGameBook`를 기준으로 프로젝트를 다시 생성한다.
+- `G:\Donggri_DevDrive\repos\DonggrolGameBook`를 기준으로 프로젝트를 다시 생성한다.
 - 프로젝트명, 패키지명, 브랜딩 명칭은 모두 `DonggrolGameBook`으로 통일한다.
 - 이번 재생성은 `웹 게임북` 구조를 더 깔끔하게 다시 세우는 것이 목적이다.
 - 기존 방향은 유지하되, Windows 경로 문제와 구조 혼선을 제거한다.
@@ -12,7 +12,7 @@
 - 앱 성격: `React 기반 웹 게임북`
 - 기술 스택: `Vite + React + TypeScript + React Router + CSS`
 - 개발 기준: `WSL 우선`
-- 프로젝트 루트: `D:\Donggri_Platform\DonggrolGameBook`
+- 프로젝트 루트: `G:\Donggri_DevDrive\repos\DonggrolGameBook`
 - WSL 작업 경로: `/mnt/d/Donggri_Platform/DonggrolGameBook`
 - 패키지명: `donggrolgamebook`
 - 브라우저 타이틀: `DonggrolGameBook`

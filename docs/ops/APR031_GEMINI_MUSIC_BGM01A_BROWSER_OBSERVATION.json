@@ -1,0 +1,54 @@
+{
+  "schema": "donggrol.apr031.gemini_music_browser_observation.v1",
+  "observed_at": "2026-08-06T03:47:36.8865023+09:00",
+  "part_id": "P1",
+  "slot_id": "bgm01",
+  "variant": "A",
+  "source_fingerprint": "13810d39aa5e2a0eff2e99b64d0bd179a69edbbe0eacdb6225458779e72bb5e7",
+  "prompt_sha256": "651a937f6d1fa19f0c0de90f00f150121ea3d8f252cfed9f67d263a1278b7a75",
+  "requested_filename": "P1_BGM_01_BENEATH_THE_CONCRETE__LYRIA3PRO_A_V01.mp3",
+  "surface": {
+    "origin": "https://gemini.google.com",
+    "account_tier_visible": "Pro",
+    "music_tool_visible": true,
+    "music_tool_selected": true,
+    "displayed_mode": "Pro",
+    "exact_lyria_3_pro_marker_visible": false,
+    "account_identity_recorded": false
+  },
+  "generation_observation": {
+    "status_text": "I have generated the instrumental background music track you requested. It is ready for you to listen to.",
+    "duration_seconds_visible": 101,
+    "download_menu_visible": true,
+    "mp3_option_visible": true,
+    "synthid_marker_visible": false
+  },
+  "raw_original": {
+    "acquired": false,
+    "path": null,
+    "bytes": null,
+    "sha256": null,
+    "technical_audit": "not_run"
+  },
+  "download_attempt": {
+    "mp3_menu_selected": true,
+    "browser_download_event_observed": false,
+    "recent_mp3_observed_in_user_downloads": false,
+    "classification": "export_not_proven"
+  },
+  "protected_status": {
+    "imported_candidate": false,
+    "human_listened": false,
+    "human_approved": false,
+    "runtime_promoted": false,
+    "candidate_count_delta": 0,
+    "selected_master_count_delta": 0
+  },
+  "decision": "failed_closed_before_b",
+  "blockers": [
+    "exact Lyria 3 Pro model marker was not visible on the result surface",
+    "the MP3 original was not acquired, hashed, or technically audited",
+    "SynthID evidence was not visible or exported"
+  ],
+  "next_safe_action": "A real operator may use the still-open Gemini result tab to download the MP3, then submit the exact file for non-overwriting E/F import and technical audit. Do not generate bgm01 B until the A original is acquired and the surface/model evidence requirement is resolved."
+}

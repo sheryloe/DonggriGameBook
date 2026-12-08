@@ -1,0 +1,483 @@
+/* UI polish 2026-10-03 — chapter map (gamer review 41/42/43/44/45/47/49/50/64).
+   Owned by the map lane; imported from ChapterMapScreen.tsx. Overrides index.css with more specific selectors. */
+
+/* ---- 41: the type pill (전투/탐색/기록/은신처) sits on the thumbnail's corner instead of taking its own 26px row,
+   so every card is shorter and the map packs tighter. On a dark backing it reads on any card colour. ---- */
+.map-canvas .map-node .map-node-thumb-frame + .map-node-icon {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  height: 18px;
+  margin: 0;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: rgba(5, 7, 8, 0.82);
+  font-size: 0.64rem;
+  line-height: 18px;
+  z-index: 1;
+}
+.map-canvas .map-node.safehouse .map-node-thumb-frame + .map-node-icon::before { color: var(--accent-color); }
+
+/* ---- 41: the current card is teal; its red/gold notes were pink-on-teal ---- */
+.map-canvas .map-node.current small,
+.map-canvas .map-node.current .map-node-key[data-map-node-key],
+.map-canvas .map-node.current .map-node-research,
+.map-canvas .map-node.current .map-node-key-why,
+.map-canvas .map-node.current .map-node-deadline-place,
+.map-canvas .map-node.current .map-node-deadline-place.is-urgent { color: #08262a; border-top-color: var(--line-soft); }
+.map-canvas .map-node.current .map-node-key[data-map-node-key="locked"] { color: #6b1410; }
+
+/* ---- 30 (2026-10-11): what an extra search can still turn up, under 「재수색 가능」 ---- */
+.map-canvas .map-node .map-node-research-preview { display: block; margin-top: 2px; color: var(--text-muted); font-size: 0.68rem; line-height: 1.35; word-break: keep-all; }
+.map-canvas .map-node.current .map-node-research-preview { color: rgba(8, 38, 42, 0.8); }
+
+/* ---- 43: move cost as chips, hours first ---- */
+.map-canvas .map-node .map-node-cost { margin-top: 6px; }
+.map-cost-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.map-cost-chip {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.map-cost-chip--time { background: rgba(156, 207, 214, 0.2); color: var(--text-main); font-size: 0.76rem; font-weight: 800; }
+.map-cost-chip--infection { color: #ffb0a8; }
+
+/* ---- 44/45: deadlines — on the node that settles them, per move, and as a list beside the map ---- */
+.map-canvas .map-node .map-node-deadline-place {
+  display: block;
+  margin-top: 4px;
+  padding: 2px 4px;
+  border-top: 1px dashed var(--line-strong);
+  color: var(--gold-color);
+  font-weight: 800;
+}
+.map-canvas .map-node .map-node-deadline-place.is-urgent { color: #ffb0a8; border-top-color: var(--line-danger); }
+.map-canvas .map-node .map-node-deadline-warning[data-map-node-deadline="soon"] { color: var(--text-muted); font-weight: 700; }
+.map-screen .map-meta .map-deadline-row {
+  display: grid;
+  gap: 2px;
+  padding: 7px 10px;
+  background: rgba(219, 176, 92, 0.1);
+  color: var(--gold-color);
+  white-space: normal;
+  line-height: 1.4;
+}
+.map-screen .map-meta .map-deadline-row.is-urgent { background: rgba(227, 75, 75, 0.14); color: #ffb0a8; }
+.map-deadline-row .map-deadline-row-meta { color: var(--text-main); font-weight: 600; font-size: 0.74rem; }
+.map-deadline-row .map-deadline-row-meta strong { font-weight: 900; }
+.map-primary-action-chips .map-primary-deadline-calm { border-color: var(--line-strong); color: var(--gold-color); background: rgba(219, 176, 92, 0.1); }
+
+/* ---- 50: why a key event is shut, in two lines instead of one run-on ---- */
+.map-screen .map-meta .map-locked-key-row { display: grid; gap: 2px; padding: 7px 10px; line-height: 1.4; }
+.map-locked-key-row .map-locked-key-why { color: var(--text-main); font-weight: 600; font-size: 0.74rem; }
+/* r182 (row 50): the full lock sentences the node cards clip at three lines. A closed fold is one 44px row. */
+.map-screen .map-meta .map-lock-full { width: 100%; padding: 0; background: rgba(227, 75, 75, 0.08); color: var(--text-main); font-size: 0.78rem; line-height: 1.45; }
+.map-screen .map-meta .map-lock-full > summary { display: flex; align-items: center; min-height: 44px; padding: 4px 10px; cursor: pointer; font-weight: 700; color: #ffb0a8; word-break: keep-all; }
+.map-screen .map-meta .map-lock-full > p { margin: 0; padding: 6px 10px 8px; border-top: 1px solid var(--line-soft); font-size: 0.76rem; word-break: keep-all; overflow-wrap: anywhere; }
+.map-screen .map-meta .map-lock-full > p strong { display: block; color: var(--text-main); }
+/* 2026-10-20 (rescore r134 row 50): the lock sentence was 11px and cut after 3 lines (2 on phones); 12px and 4 (3).
+   r182 (row 50, atom 「card sentence at most 3 lines」, r181 scan375 longest 5): 3 lines at every width. The whole sentence stays in the card's tooltip and aria-label, and the left panel prints it in full for the place the player stands on. */
+.map-canvas .map-node .map-node-key-why {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.map-canvas .map-node:disabled .map-node-need { color: #ffcfc9; }
+/* r124 review 50: a node whose key event is shut but whose other scenes open reads as open (teal), not locked (red). */
+.map-canvas .map-node .map-node-key[data-map-node-key="partial"] { color: var(--accent-color); }
+.map-canvas .map-node.current .map-node-key[data-map-node-key="partial"] { color: #08262a; }
+/* r124 review 42: 「현재 위치 열기」 with nothing to open here is shown switched off and says so. */
+.map-screen .map-board-tools > button[data-map-open-current-state="empty"]:disabled {
+  opacity: 1;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+/* ---- 42/43/64: the next move's cost line was hidden on phones (index.css lane hides the last small ≤720px) ---- */
+@media (max-width: 720px) {
+  .map-primary-action small.map-primary-action-detail:last-of-type { display: block; }
+}
+.map-primary-action .map-primary-action-detail { color: var(--text-main); opacity: 0.86; }
+
+/* ---- 41/49: the wide (desktop) map sits on the painting's own 16:9 frame ---- */
+.map-canvas[data-map-layout="wide"] .map-canvas-raster { object-position: center top; }
+.map-canvas[data-map-layout="wide"] .map-canvas-grid {
+  background-image:
+    linear-gradient(to bottom, rgba(5, 7, 8, 0.18), transparent 16%, transparent 84%, rgba(5, 7, 8, 0.42)),
+    radial-gradient(circle at center, transparent 46%, rgba(5, 7, 8, 0.3) 100%),
+    radial-gradient(rgba(156, 207, 214, 0.05) 1px, transparent 1px);
+  background-size: auto, auto, 40px 40px;
+}
+.map-canvas .map-node { }
+.map-canvas .map-lines line { stroke-linecap: round; }
+
+/* Desktop: the place card stays beside the map while the page scrolls. */
+@media (min-width: 1200px) {
+  .map-screen .map-layout { align-items: start; }
+  .map-screen .map-info {
+    position: sticky;
+    top: calc(var(--hud-height) + 12px);
+    max-height: calc(100dvh - var(--hud-height) - 24px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+/* ---- 44: the next move's deadline effect on its own line ---- */
+.map-primary-action .map-primary-action-deadline-note { display: block; margin-top: 2px; color: var(--gold-color); font-weight: 700; }
+.map-primary-action .map-primary-action-deadline-note.is-tight { color: #ffb0a8; }
+
+/* ---- 41: desktop board heading — the three map buttons stand beside the summary instead of under it, so the
+   heading is ~40px shorter and more of the map fits the first screen ---- */
+@media (min-width: 1200px) {
+  .map-screen .map-board-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 188px;
+    column-gap: 10px;
+    align-items: stretch;
+  }
+  .map-screen .map-board-heading > h2,
+  .map-screen .map-board-heading > p,
+  .map-screen .map-board-heading > .map-action-notice { grid-column: 1 / -1; }
+  .map-screen .map-board-heading > .map-primary-action { grid-column: 1; margin-top: 10px; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .map-screen .map-board-heading > .map-primary-action .map-primary-action-chips { justify-content: flex-start; }
+  .map-screen .map-board-heading > .map-board-tools {
+    grid-column: 2;
+    grid-row: 3;
+    display: grid;
+    grid-auto-rows: minmax(44px, auto);
+    align-content: start;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .map-screen .map-board-heading > .map-board-tools > button { flex: none; width: 100%; min-height: 44px; padding: 6px 10px; }
+  .map-screen .map-board-heading > .map-action-notice { grid-row: 4; }
+}
+
+/* ---- 42/64: phone-only bar that carries 「다음 행동」 while the summary is scrolled away ---- */
+.map-mobile-next { display: none; }
+@media (max-width: 720px) {
+  .map-screen { padding-bottom: 84px; }
+  .map-mobile-next {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 850;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 8px 7px 12px;
+    background: rgba(5, 7, 8, 0.94);
+    border: 1px solid var(--line-soft);
+    box-shadow: none;
+    transform: translateY(0);
+    opacity: 1;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+  .map-mobile-next[data-map-mobile-next="hidden"] { transform: translateY(130%); opacity: 0; pointer-events: none; }
+  .map-mobile-next-summary {
+    min-width: 0;
+    min-height: 44px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--text-main);
+    text-align: left;
+    cursor: pointer;
+  }
+  .map-mobile-next-summary .eyebrow { display: block; margin: 0; font-size: 0.75rem; }
+  /* r163 (rescore r159 defect): 「현재 위치에 남은 사건 · 「현재 위치 열기」」 was cut at 242 of 260px in the bar's first line; it wraps to a second line instead. */
+  .map-mobile-next-summary strong { display: block; font-size: 0.86rem; line-height: 1.3; overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; word-break: keep-all; }
+  .map-mobile-next-summary small { display: -webkit-box; color: var(--text-muted); font-size: 0.75rem; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: normal; -webkit-line-clamp: 3; -webkit-box-orient: vertical; word-break: keep-all; }
+  .map-mobile-next .map-mobile-next-locate { min-height: 44px; min-width: 0; width: auto; padding: 6px 12px; font-size: 0.76rem; white-space: nowrap; }
+  .map-canvas .map-node .map-node-key-why { -webkit-line-clamp: 3; }
+}
+/* r214 (N6): the bar also carries the recovery and strain lines (one line each).
+   r215 (F4): the r214 padding rules (.map-screen:has(.map-mobile-next...)) never matched — the bar is portalled to <body> — and the strips under the map (current-state readout, last-choice receipt) sit outside .map-screen,
+   so the end of the page was always under the bar. The bar's own height (--map-bar-height, measured by ChapterMapScreen; 0, 1 or 2 alert lines, any width) is now the room under the last strip; the map keeps a short padding. */
+@media (max-width: 720px) {
+  .map-mobile-next-summary small.map-mobile-next-alert { -webkit-line-clamp: 2; }
+  .part1-app[data-screen-id="CHAPTER_MAP"] .screen-container.map-screen { padding-bottom: 12px; }
+  .part1-app[data-screen-id="CHAPTER_MAP"] .screen-wrapper { padding-bottom: calc(var(--map-bar-height, 63px) + 16px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) { .map-mobile-next { transition: none; } }
+/* r219 (rubric 33): at 360 and below the bar is two lines at most: the action (one line, cut with an ellipsis; the full text is the summary above the map), then one line of
+   alerts (recovery and strain read as one) or, with none, the cost line. */
+.map-mobile-next-summary small.map-mobile-next-merged { display: none; }
+@media (max-width: 360px) {
+  .map-mobile-next-summary .eyebrow { display: none; }
+  .map-mobile-next-summary strong { display: -webkit-box; -webkit-line-clamp: 1; line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; white-space: normal; }
+  .map-mobile-next-summary small { -webkit-line-clamp: 1; line-clamp: 1; }
+  .map-mobile-next-summary small.map-mobile-next-alert { display: none; }
+  .map-mobile-next-summary small.map-mobile-next-merged { display: -webkit-box; -webkit-line-clamp: 1; line-clamp: 1; }
+  .map-mobile-next-summary:has(small.map-mobile-next-alert) small:not(.map-mobile-next-alert):not(.map-mobile-next-merged) { display: none; }
+  .map-mobile-next-summary:has(small.map-mobile-next-alert):not(:has(small.map-mobile-next-merged)) small.map-mobile-next-alert:first-of-type { display: -webkit-box; }
+}
+.map-route-axes { margin: 8px 0 0; padding: 6px 10px; font-size: 0.8rem; line-height: 1.45; color: var(--text-muted); }
+.map-route-axes small { font-size: inherit; color: var(--text-muted); opacity: 0.9; }
+.map-canvas .map-node .map-node-deadline-place strong { display: block; font-weight: 900; }
+/* r129 review 52 (2026-10-12): at 375 a node scrolled or focused into view ended under the two-row sticky HUD (0–106px).
+   Every scroll into a node (keyboard focus, 「위치 찾기」, scrollIntoView) now stops below the HUD and above the phone's
+   「다음 행동」 bar. */
+.map-canvas [data-map-node-id] {
+  scroll-margin-top: calc(var(--hud-height, 80px) + 12px);
+  scroll-margin-bottom: 12px;
+}
+@media (max-width: 720px) {
+  .map-canvas [data-map-node-id] { scroll-margin-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ---- r149 (2026-10-21): deadline guidance on the map ---- */
+.map-deadline-row .map-deadline-row-route { color: var(--text-main); font-weight: 700; font-size: 0.74rem; overflow-wrap: anywhere; word-break: keep-all; }
+.map-deadline-row .map-deadline-row-route.is-over { color: #ffb0a8; }
+.map-canvas .map-node .map-node-deadline-open { display: block; margin-top: 2px; font-weight: 800; overflow-wrap: anywhere; word-break: keep-all; }
+/* ---- 41/89: locked node thumbnail brightness (row 41/89 target: mean brightness >= 40) ---- */
+.map-canvas .map-node:disabled { opacity: 0.85; }
+.map-canvas .map-node:disabled .map-node-thumb {
+  /* r182: the card itself is drawn at 0.75 opacity when disabled (index.css; 0.85 here), so the picture is lifted (brightness 1.3, contrast 0.6 pulls the dark pixels up without clipping them) to reach a rendered mean of 40+ (r181 brightness 0.72: 28.1). Grayscale and the haze keep it reading as shut. */
+  filter: grayscale(0.7) brightness(1.3) contrast(0.6);
+  opacity: 1;
+}
+
+/* ---- 64: node card touch target and height optimization (row 64) ---- */
+.map-canvas .map-node {
+  min-height: 44px;
+}
+
+.map-board-heading .map-combat-hour-note { margin: 4px 0 0; color: var(--text-muted); font-size: max(0.78rem, 12.5px); line-height: 1.45; word-break: keep-all; }
+
+/* r163 (rescore r159 rows 49 / 64): the 375 map was 2,400-2,620px with a 1,233-1,411px canvas against 2,400 / 1,200. The cards now sit in two columns (utils/chapterMapLayout.ts); the
+   two short status chips (time, extra searches) under the map share a row, the long ones (deadline, goal) keep the full width and the card picture is 8px lower. Nothing is removed. */
+@media (max-width: 560px) {
+  .map-screen .map-info .map-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .map-screen .map-info .map-meta > :nth-child(n+3) { grid-column: 1 / -1; }
+  .map-canvas .map-node .map-node-thumb-frame { height: 40px; margin-bottom: 3px; }
+  .map-canvas .map-node .map-node-key-why { line-height: 1.25; }
+}
+
+/* r163 (rescore r159 rows 49 / 64, second pass): the scan found chapter 3 states at 2,539-2,601px (canvas 1,244-1,287) after the two-column layout. The three board tools sit in one
+   row instead of three stacked 44px buttons (94 to 44px), the primary-action chips and the status chips are a little tighter, and the node cards give 6px of padding back. */
+@media (max-width: 560px) {
+  .map-screen .map-board-heading > .map-board-tools { grid-column: 1 / -1; grid-row: auto; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .map-screen .map-board-heading > .map-board-tools > button { flex: 1 1 28%; width: auto; min-width: 0; min-height: 44px; padding: 4px 6px; font-size: 0.78rem; line-height: 1.25; }
+  .map-screen .map-primary-action-chips { gap: 4px; }
+  .map-screen .map-info .map-meta { gap: 6px; }
+  .map-screen .map-info .map-meta .status-chip { padding: 4px 8px; line-height: 1.35; }
+  .map-canvas .map-node { padding-top: 4px; padding-bottom: 4px; }
+}
+
+/* r164 (rescore r163 defect 3): chapter 3's map page was 2,440px at 375 in its tallest state (limit 2,400; the r163 commit said 2,264). Third pass: the two help lines under the title are
+   smaller and tighter, the info panel and the primary-action card give back vertical padding (the board keeps its side padding: the canvas must stay 351px wide for two columns), and the status chips under the map are one line high where their text allows. */
+@media (max-width: 560px) {
+  .map-screen .map-board-heading > p { font-size: 0.8rem; line-height: 1.4; margin-block: 2px; }
+  .map-screen .map-board-heading .map-combat-hour-note { font-size: 0.78rem; line-height: 1.35; margin-top: 2px; }
+  .map-screen .map-info.glass-panel { padding-block: 12px; }
+  .map-screen .map-board-heading > .map-primary-action { padding: 8px 10px; gap: 6px; margin-top: 6px; }
+  .map-screen .map-info .map-current-description { margin-block: 2px; }
+  .map-screen .map-info .map-meta .status-chip { font-size: 0.78rem; }
+  /* the short chips (time, extra searches) are pills of their own width instead of full-width rows; the deadline rows, the goal and the skip button keep a full row */
+  .map-screen .map-info .map-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .map-screen .map-info .map-meta > .status-chip { width: auto !important; flex: 1 1 auto; }
+  .map-screen .map-info .map-meta > :nth-child(n+3), .map-screen .map-info .map-meta > button { flex: 1 1 100%; }
+}
+
+/* r189 (rescore r188): with the first strategy the 375 map ran 2,430px with a 1,266px canvas (limits 2,400 / 1,200); the card picture is 6px lower again and the node text a line tighter. */
+@media (max-width: 560px) {
+  .map-canvas .map-node .map-node-thumb-frame { height: 34px; margin-bottom: 2px; }
+  .map-canvas .map-node .map-node-key-why { line-height: 1.2; }
+  .map-canvas .map-node .map-node-research-preview { line-height: 1.25; }
+}
+
+/* r190: the worst 375 canvas was 1,213px (limit 1,200) before the 12px text floor; the card picture is 30px and the preview line one step tighter to pay for it. */
+@media (max-width: 560px) {
+  .map-canvas .map-node .map-node-thumb-frame { height: 30px; margin-bottom: 2px; }
+  .map-canvas .map-node .map-node-research-preview { margin-top: 1px; line-height: 1.2; }
+  .map-canvas .map-node { padding-top: 3px; padding-bottom: 3px; }
+}
+
+/* r191 (rescore r190 rows 49/50/89): the card picture was 30px (126x30, a strip) since r190; it is 34px again (36px made the worst 375 canvas 1,213px, limit 1,200).
+   The lock sentence is clamped to 3 lines with an ellipsis; when line 3 ended in 「 · 」 the ellipsis ran 4px past the 126px box and was cut. A 12px side padding keeps the ellipsis inside the box (measured on 5 sentences: 0px past the box; 4, 8, 10px and uneven paddings still left 1-4px on some). */
+@media (max-width: 560px) {
+  .map-canvas .map-node .map-node-thumb-frame { height: 34px; }
+  .map-canvas .map-node .map-node-key-why { padding-inline: 12px; }
+}
+
+/* r192 (rescore r191 defect 3): the worst 375 canvas (first strategy, chapter 1) was 1,199px against the 1,200px limit; one more lock-sentence line would have crossed it. The picture stays
+   34px; the space between the lines of a card is tighter (a card is 6-16px lower, the canvas about 30px) so the worst canvas has 12px or more to spare. */
+@media (max-width: 560px) {
+  .map-screen .map-canvas .map-node { padding-top: 2px; padding-bottom: 2px; }
+  .map-screen .map-canvas .map-node .map-node-thumb-frame { margin-bottom: 1px; }
+  .map-screen .map-canvas .map-node .map-node-name { line-height: 1.25; }
+  .map-screen .map-canvas .map-node .map-node-state,
+  .map-screen .map-canvas .map-node .map-node-safehouse-label,
+  .map-screen .map-canvas .map-node .map-node-deadline-place { margin-top: 2px; }
+  .map-screen .map-canvas .map-node .map-node-key,
+  .map-screen .map-canvas .map-node .map-node-reach,
+  .map-screen .map-canvas .map-node .map-node-key-why,
+  .map-screen .map-canvas .map-node .map-node-deadline-warning { margin-top: 1px; }
+  .map-screen .map-canvas .map-node .map-node-cost { margin-top: 3px; }
+  .map-screen .map-canvas .map-node .map-node-reach,
+  .map-screen .map-canvas .map-node .map-node-risk-warning,
+  .map-screen .map-canvas .map-node .map-node-deadline-warning { line-height: 1.25; }
+}
+
+/* r192 (rescore r191 defect 4): at 1280 one lock sentence (「판교 진입권」 잠김 · 먼저 「분류 라인 '피커'」(패키지 분류 메인홀)…) ran 133px in a 130px box and the last 3px were cut.
+   The clamp's ellipsis is what runs past the box. A 12px side padding (the one r191 gave phones) keeps it inside; an 8px negative margin gives most of that width back (text 122px, box 146px inside the 152px card). */
+@media (min-width: 561px) {
+  .map-canvas .map-node .map-node-key-why { padding-inline: 12px; margin-inline: -8px; }
+}
+
+/* r193 (rescore r192 defects 3/4, scan of CH01-CH05 lock sentences at 1280/1024/768/375): a lock sentence that is centred inside its 3-line clamp still scrolled 2-3px wider than its box for 3 of 24 sentences
+   (1280: CH03 「정전 복구」…, CH04 「한소명 기록」…; 375: CH04) because the clamp's ellipsis stands past the edge of a centred line, whatever the side padding (12, 16 and 24px all left the same 2px).
+   Justified lines with a centred last line keep one-line sentences centred and leave 0px of scroll width: 0 of 24 sentences x 4 widths and 0 of 174 word-boundary prefixes of them were cut (3 before). */
+/* r210 (final review N8): r208 shortened these sentences and justified lines opened wide gaps (「먼저   「   한소명 기록」 외 3」); centred again, the scroll width is re-measured on the same sentence set. */
+.map-screen .map-canvas .map-node .map-node-key-why { text-align: center; }
+
+/* r194 (rescore r193 rows 64/68): the worst 375 map page (chapter 1, a stranded-goal state with six locked cards) was 2,376px against the 2,400px limit, 24px to spare. Only vertical padding, margins and line heights
+   of the heading block and the info panel give space back (about 60px of the page, whatever the state); every sentence, the 34px node pictures, the 44px buttons and the 12px text stay. */
+@media (max-width: 560px) {
+  .map-screen .map-board-heading { padding-top: 8px; }
+  .map-screen .map-board-heading > p.choice-coach { padding-block: 6px; margin-block: 0; }
+  .map-screen .map-board-heading > #map-route-help { margin: 2px 0 4px; line-height: 1.38; }
+  .map-screen .map-board-heading .map-combat-hour-note { margin-top: 0; line-height: 1.3; }
+  .map-screen .map-board-heading > .map-primary-action { padding-block: 6px; gap: 4px; margin-top: 4px; }
+  .map-screen .map-board-heading > .map-primary-action small { margin-top: 2px; line-height: 1.3; }
+  .map-screen .map-board-heading > .map-board-tools { margin-top: 6px; }
+  .map-screen .map-info.glass-panel { padding-block: 10px; gap: 8px; }
+  .map-screen .map-info h1 { line-height: 1.25; }
+  .map-screen .map-info .map-current-description { padding-top: 8px; }
+  .map-screen .map-info .map-meta { gap: 4px; }
+}
+
+/* r195 (rescore r194, row 90): the phone map's blurred backdrop (index.css, scale(1.12) of a canvas-sized box) was drawn 1,014px tall for chapter 3
+   (canvas 906px × 1.12) from a 1672×941 drawing, i.e. stretched 1.08× vertically. The edge bleed that hides the blur's soft border now comes from a
+   12px outset instead of the scale, and the box never exceeds the drawing's own 941px height (the drawing file is unchanged; canvas size unchanged). */
+@media (max-width: 720px) {
+  .map-canvas .map-canvas-backdrop {
+    inset: auto;
+    top: -12px;
+    left: -12px;
+    width: calc(100% + 24px);
+    height: min(calc(100% + 24px), 941px);
+    transform: none;
+  }
+}
+
+/* r197 (rescore r194, row 47): the two travel rules that only the survival log and a passing notice stated now sit under the map help line, one line each,
+   with the same sentences as the stats window. They inherit the help line's 0.78rem (12.48px); nothing is clamped. */
+#map-route-help .map-route-rule { display: block; margin-top: 3px; padding-left: 8px; border-left: 2px solid var(--line-strong); word-break: keep-all; }
+
+/* r205 (user review of r204): the help under the map title was five paragraphs on a 375 first screen. One line stays (#map-route-help); the three rules and the one-hour note sit in a fold.
+   The rule sentences are unchanged; the fold's summary is a 44px target. */
+.map-screen .map-board-heading > .map-help-fold { margin: 2px 0 4px; padding: 0; background: rgba(0, 0, 0, 0.28); }
+.map-screen .map-board-heading > .map-help-fold > summary { display: flex; align-items: center; min-height: 44px; padding: 4px 10px; cursor: pointer; color: var(--accent-color); font-size: 0.8rem; font-weight: 700; word-break: keep-all; }
+.map-screen .map-board-heading > .map-help-fold > p { margin: 0; padding: 6px 10px 6px 12px; border-top: 1px solid var(--line-soft); }
+.map-help-fold .map-route-rule { display: block; border-left: 2px solid var(--line-strong); word-break: keep-all; }
+@media (min-width: 1200px) {
+  .map-screen .map-board-heading > .map-help-fold { grid-column: 1 / -1; }
+}
+
+/* r211 (B2): one line under the next-action card while the body is near its limit. */
+.map-recovery-warning { margin: 8px 0 0; padding: 8px 12px; color: var(--primary-color); font-size: 0.86rem; line-height: 1.5; word-break: keep-all; }
+
+/* r224 (rubric 10): one line of the four ending route values in the bottom bar (the line above the board is scrolled out of the first screen when the map opens on the player's node). Two lines at the narrowest widths. */
+.map-mobile-next .map-mobile-next-axes { display: none; }
+@media (max-width: 720px) {
+  .map-mobile-next .map-mobile-next-axes { display: block; grid-column: 1 / -1; margin: 0; padding: 3px 0 0; border-top: 1px solid var(--line-soft); font-size: 0.75rem; line-height: 1.3; color: var(--text-muted); word-break: keep-all; overflow-wrap: anywhere; }
+  .map-mobile-next .map-mobile-next-axes__label { color: var(--gold-color); font-weight: 700; }
+}
+
+/* r228 (eval r227 rows 25/36): on the stacked layouts (below 1200px) the current place's description is drawn inside the player's own node card (ChapterMapScreen `compactMap`), so it is on screen wherever that card is. */
+.map-canvas .map-node small.map-current-description { display: block; margin-top: 4px; padding-top: 0; border-top: 0; font-size: 0.78rem; font-weight: 500; line-height: 1.4; letter-spacing: 0; text-transform: none; word-break: keep-all; overflow-wrap: anywhere; }
+/* r231 (rubric 10): the first time a route axis moves, one sentence under the 「방금:」 part says what an axis is (map-route-axes__what above the board, map-mobile-next-axes__what in the bar); from then on the 「방금」 part ends 「· 결말이 읽는 값」 and no extra line is drawn. */
+.map-route-axes .map-route-axes__what { display: block; margin-top: 2px; color: var(--text-main); }
+.map-mobile-next .map-mobile-next-axes__what { display: block; margin-top: 1px; color: var(--text-main); }
+
+
+/* r233 (rubric 25): one row that folds the places not reachable from here; 44px target, text left, state right. */
+.map-locked-fold {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+/* r242 (r241 report ⑧, Codex rubric 33/25): at 320x640 the head of the board (rule line, 「이동 규칙 더 보기」, the 「다음 행동」 panel, the route line) was 372-490px, and at 4 of the 33 places with somewhere to go
+   no card the player can move to was 60 % inside the first window. At 340px and below one row stands for those four: the next action on up to two lines and a 44px 「펼치기」 button (ChapterMapScreen.tsx renders the row
+   only at these widths). Closed, the four rows are not drawn; one press draws all of them again. Warnings (recovery, strain, interrupted fight), the map notice and the three board buttons are never folded.
+   r243 (USER-20261206-P1-R243-NARROW-READING, rubric 25/33): the same row for every phone width (480px and below; ChapterMapScreen.tsx MAP_HEAD_FOLD_QUERY). At 360x740 the unfolded head was 482px and two chapter-4 places
+   (MJ-04, MJ-07) had no reachable card 60 % inside the first window. Wider layouts never render the row. */
+@media (max-width: 480px) {
+  .map-screen .map-board-heading > .map-head-fold-row { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 4px 0 0; padding: 0 0 0 10px; background: rgba(0, 0, 0, 0.28); }
+  .map-screen .map-board-heading > .map-head-fold-row > .map-head-fold-line { flex: 1 1 auto; min-width: 0; margin: 0; color: var(--text-main); font-size: 0.8rem; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .map-screen .map-board-heading > .map-head-fold-row .map-head-fold-line__label { color: var(--accent-color); font-weight: 700; }
+  .map-screen .map-board-heading > .map-head-fold-row .map-head-fold-line__tight { color: var(--primary-color); font-weight: 700; }
+  .map-screen .map-board-heading > .map-head-fold-row > button { flex: 0 0 auto; width: auto; min-width: 64px; min-height: 44px; margin: 0; padding: 4px 10px; font-size: 0.8rem; white-space: nowrap; }
+  .map-screen .map-board-heading[data-map-head-fold="closed"] > #map-route-help,
+  .map-screen .map-board-heading[data-map-head-fold="closed"] > .map-help-fold,
+  .map-screen .map-board-heading[data-map-head-fold="closed"] > .map-primary-action,
+  .map-screen .map-board-heading[data-map-head-fold="closed"] > .map-route-axes { display: none; }
+}
+
+/* r244 (USER-20261206-P1-R244-FIRST-NOTE, r243 report ⑥-2): the folded head row names the route value the last choice moved (「방금 진실 경로 미정→진실」) on a line of its own; a row with that line is not clamped (nothing is cut short, the row grows by the line). */
+@media (max-width: 480px) {
+  .map-screen .map-board-heading > .map-head-fold-row .map-head-fold-line__moved { display: block; }
+  .map-screen .map-board-heading > .map-head-fold-row > .map-head-fold-line[data-map-head-fold-moved="true"] { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; padding-block: 3px; }
+}
+/* r246 (USER-20261206-P1-R246-FOLD-LINES, r245 report ⑥-2): the ending line of the folded row is a line of its own under the next action and the button, at the row's full width (r245 drew it in the column beside the 64px button: five lines
+   at 320, row 139px). Only a row that carries it wraps; every other folded row is laid out as before. */
+@media (max-width: 480px) {
+  .map-screen .map-board-heading > .map-head-fold-row[data-map-head-fold-has-ending="true"] { flex-wrap: wrap; row-gap: 0; }
+  .map-screen .map-board-heading > .map-head-fold-row[data-map-head-fold-has-ending="true"] > .map-head-fold-line { flex: 1 1 0; padding-block: 2px; }
+  .map-screen .map-board-heading > .map-head-fold-row > .map-head-fold-ending { flex: 0 0 100%; min-width: 0; margin: 0; padding: 0 10px 3px 0; color: var(--text-main); font-size: max(0.75rem, 12px); line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+}
+/* r244 (r243 report ⑥-5): at 340px and below the fixed bar under the map gives back 14px (4px under it instead of 10px, 3px of padding above and below instead of 7px; its two 44px buttons and its lines are unchanged), so the band between the HUD
+   and the bar (405px at 320x640) holds the own card whole together with the name row of a place the player can move to at NR-04 and PG-04 (r243: the own card's last 3-5px were behind the bar). */
+@media (max-width: 340px) {
+  .map-mobile-next.map-screen-mobile-next { bottom: calc(4px + env(safe-area-inset-bottom, 0px)); padding-block: 3px; }
+}
+
+/* r247 (USER-20261206-P1-R247-SHORTCUT-BOSS, r246 report ⑥-4): at 320 an arrival that carries the ending line has the folded head row above the window and the bar says the line: the bar was 132-148px of a 640px window
+   (first-move sentence + ending line + two alert lines). ChapterMapScreen.tsx now gives the bar the 「방금: …」 part and the ending line alone, as one running text; on that arrival the bar's alert is one line (the warning itself
+   stays whole above the board) and the line's own top padding is 1px. */
+@media (max-width: 720px) {
+  .map-mobile-next .map-mobile-next-axes__what[data-map-bar-axis-ending="true"] { display: inline; margin-top: 0; }
+  .map-mobile-next:has([data-map-bar-axis-ending="true"]) .map-mobile-next-axes { padding-top: 1px; }
+  .map-mobile-next:has([data-map-bar-axis-ending="true"]) .map-mobile-next-summary small.map-mobile-next-alert,
+  .map-mobile-next:has([data-map-bar-axis-ending="true"]) .map-mobile-next-summary small.map-mobile-next-merged { -webkit-line-clamp: 1; line-clamp: 1; }
+}
+
+/* r248 (USER-20261206-P1-R248-BOSS-STAMP, r247 grading row 25): at 320 the bar of an arrival with the first-move sentence and no ending line was about 145px of a 640px window. At 340px and below that arrival's route paragraph is
+   the 「방금: … · 결말이 읽는 값」 part on two lines at most, with a 44px 「펼치기 ▾」 button beside it that draws the paragraph as it was (four values, 「방금」 part, first-move sentence) and 「접기 ▴」 under it.
+   ChapterMapScreen.tsx barAxesFold; wider phones and every other arrival: the short text and the button are not drawn. */
+.map-mobile-next .map-mobile-next-axes__short, .map-mobile-next .map-mobile-next-axes-more { display: none; }
+@media (max-width: 340px) {
+  .map-mobile-next:has([data-map-bar-axes-fold]) { row-gap: 2px; }
+  .map-mobile-next .map-mobile-next-axes[data-map-bar-axes-fold="folded"] { grid-column: 1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; padding-top: 0; border-top: 0; color: var(--text-main); line-height: 1.25; }
+  .map-mobile-next .map-mobile-next-axes[data-map-bar-axes-fold="folded"] .map-mobile-next-axes__full,
+  .map-mobile-next .map-mobile-next-axes[data-map-bar-axes-fold="folded"] .map-mobile-next-axes__what { display: none; }
+  .map-mobile-next .map-mobile-next-axes[data-map-bar-axes-fold="folded"] .map-mobile-next-axes__short { display: inline; }
+  /* r249 (r248 grading row 25): the folded paragraph is three lines of the core of the first-move sentence (line-clamp 4 is a guard, not the design), so the button beside it is 48px wide with 「펼치기」 over 「▾」 (still 44px tall, the label unchanged). */
+  .map-mobile-next .map-mobile-next-axes-more { display: inline-flex; align-items: center; justify-content: center; text-align: center; grid-column: 2; justify-self: end; min-height: 44px; min-width: 44px; width: 48px; padding: 4px 2px; font-size: 0.76rem; line-height: 1.15; white-space: normal; }
+  .map-mobile-next .map-mobile-next-axes-more[data-map-bar-axes-more="open"] { grid-column: 1 / -1; width: auto; padding: 6px 10px; white-space: nowrap; }
+}

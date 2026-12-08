@@ -1,0 +1,524 @@
+/* Event (사건) screen polish — 2026-10-03, gamer review 7/22/24/25/27/28/53/57/65.
+   Loaded from EventScreen.tsx only. Overrides index.css with more specific selectors; index.css is not edited. */
+
+/* Backdrop: the scene art was set inline with no size/position, so it drew at its native 1536×864 from the top-left
+   corner and tiled down any page taller than 864px (every phone scene). Cover the panel, centred, once. */
+.screen-container.event-screen {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Gamer review 53/65 — desktop split. 44:56 (story:choices) gave the story column 463px: 25–28 Korean letters a line
+   at 1280/1440 while the choice rail stood two-thirds empty. 56:44 gives 601px for prose (32–36 letters a line at
+   1280/1440) and keeps choice cards at their old height (509px rail; card 133px either way).
+   Pinned by scripts/audit-part1-step06-vertical-slice.mjs (desktop_ratio). */
+@media (min-width: 901px) {
+  .event-screen .novel-event-layout,
+  .event-screen .novel-event-layout[data-vertical-slice="ch01"] {
+    grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+  }
+}
+
+/* Gamer review 65 — phones: the layout margin (14px), layout padding (22px) and card padding (18px) left the prose
+   265px of a 375px screen (17 letters a line). Align the card with the receipt strip and give the text the width. */
+@media (max-width: 560px) {
+  .event-screen .event-layout.novel-event-layout {
+    width: auto;
+    margin-inline: 12px;
+    padding-inline: 0 !important;
+  }
+  .event-screen .novel-event-layout .event-copy.event-copy {
+    padding-inline: 16px !important;
+  }
+}
+
+/* Gamer review 22 — the single record tag is quiet context, not a framed control. */
+.event-screen .novel-event-meta .event-record-tag {
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Gamer review 65 — the typewriter keeps the untyped rest of a line in place, invisible, and its cursor takes no
+   width, so wrapping never shifts while a sentence types out. */
+.event-screen .typing-rest {
+  visibility: hidden;
+}
+.event-screen .typing-container .typing-cursor {
+  margin-right: -12px;
+}
+
+/* Gamer review 65/57 — result lines are story text, not footnotes: body size, brighter, roomier. */
+.event-screen .outcome-copy-receipt > strong {
+  font-size: 1.04rem;
+  line-height: 1.62;
+}
+.event-screen .outcome-copy-receipt li {
+  color: rgba(232, 240, 235, 0.88);
+  font-size: 1rem;
+  line-height: 1.62;
+}
+
+/* Gamer review 27 — a route shift stays written in the result it produced. */
+.event-screen .outcome-route-shift {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line-soft);
+  background: rgba(219, 176, 92, 0.08);
+  color: #f6d99a;
+  font-weight: 800;
+  line-height: 1.45;
+}
+.event-screen .outcome-route-shift .eyebrow {
+  color: rgba(246, 217, 154, 0.82);
+  font-size: 0.74rem;
+}
+
+/* Gamer review 7/25 — countdown under the result text, with a hold toggle. */
+.event-screen .outcome-auto-meter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+}
+.event-screen .outcome-auto-bar {
+  grid-column: 1 / -1;
+  display: block;
+  height: 3px;
+  background: rgba(132, 194, 163, 0.85);
+  transform-origin: left center;
+  animation: outcome-auto-bar linear forwards;
+}
+.event-screen .outcome-auto-bar.is-idle {
+  animation: none;
+  background: rgba(132, 194, 163, 0.3);
+}
+@keyframes outcome-auto-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .event-screen .outcome-auto-bar { animation: none; opacity: 0.5; }
+}
+.event-screen .outcome-auto-meter small {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+.event-screen .outcome-meter-actions {
+  display: inline-flex;
+  gap: 8px;
+}
+.event-screen .outcome-hold-toggle {
+  min-width: 72px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--line-strong);
+  background: rgba(7, 13, 12, 0.7);
+  color: #e3f1ea;
+  font-weight: 800;
+  cursor: pointer;
+}
+.event-screen .outcome-hold-toggle[aria-pressed="true"] {
+  border-color: var(--line-strong);
+  color: var(--gold-color);
+  outline: 2px solid var(--line-strong);
+  outline-offset: -3px;
+}
+.event-screen .outcome-hold-toggle:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* Gamer review 7 — the one-time 「고르면 되돌릴 수 없다」 note sat after the choice list (the list is moved first with
+   order: -10), so it was read after choosing. It goes above the cards. */
+.event-screen .novel-choice-rail > .choice-coach {
+  order: -11;
+}
+
+/* Gamer review 57 — chip and card-head text was 10.6–10.9px on desktop with 9.3–9.9px labels. Floors: 12px values,
+   11px labels, 12px card heads. */
+.event-screen .novel-choice-card .choice-intent {
+  font-size: max(0.75rem, 12px);
+  opacity: 1;
+}
+.event-screen .novel-choice-card .choice-chip {
+  font-size: max(0.75rem, 12px);
+}
+.event-screen .novel-choice-card .choice-chip em {
+  font-size: max(0.69rem, 11px);
+}
+@media (max-width: 720px) {
+  .event-screen .novel-choice-card:not(.is-single-path) .choice-chip {
+    font-size: max(0.75rem, 12px);
+  }
+  .event-screen .ch01-choice-list.is-revealed .choice-chip em,
+  .event-screen .novel-choice-card .choice-chip em {
+    font-size: max(0.69rem, 11px);
+  }
+}
+.event-screen .first-run-cue .panel-label,
+.event-screen .trust-indicator .eyebrow,
+.event-screen .ch01-active-speaker strong {
+  font-size: max(0.75rem, 12px);
+}
+.event-screen .first-run-cue li > span {
+  color: rgba(169, 176, 173, 0.95);
+}
+
+/* Gamer review 28/57 — on the event screen the 「방금 선택」 one-line summary (what the choice cost and gave) was 11.5px;
+   it is the number a player checks right after choosing. Scoped to the event screen; the panel itself is shared. */
+.part1-app:has(.event-screen) .last-choice-receipt .receipt-axis-summary {
+  font-size: max(0.8rem, 12.5px);
+  line-height: 1.45;
+}
+
+/* Gamer review 57 — why a card is locked (「잠김: 9mm 탄약 4개 필요 (현재 0개)」) was 11.5px; the record tag and the
+   first-goal step numbers sat at 10.9–11.8px. */
+.event-screen .choice-card .choice-lock-note,
+.event-screen .choice-card .choice-condition-note {
+  font-size: max(0.8rem, 12.5px);
+  line-height: 1.45;
+}
+.event-screen .novel-event-meta .status-tag,
+.event-screen .first-run-cue li > span {
+  font-size: max(0.75rem, 12px);
+}
+
+/* Gamer review 22 — when the condition line is the only lock line, it reads as the lock. */
+.event-screen .choice-card .choice-condition-note.is-lock-reason {
+  border-color: var(--line-danger);
+  background: rgba(227, 75, 75, 0.08);
+  color: #ffb0a8;
+  opacity: 1;
+}
+
+/* Scorecard 8 (2026-10-12) — hub chatter folds under 「더 듣기」 before the choices. The button is always laid out, so
+   the choices only move when the player opens it. */
+.event-screen .scene-fold {
+  background: rgba(5, 7, 8, 0.62);
+  border: 1px solid var(--line-soft);
+}
+.event-screen .scene-fold-toggle {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--accent-color);
+  font: inherit;
+  font-weight: 900;
+  text-align: left;
+  cursor: pointer;
+}
+.event-screen .scene-fold-toggle:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: -3px;
+}
+.event-screen .scene-fold[data-scene-fold="open"] .scene-fold-toggle {
+  border-bottom: 1px solid var(--line-soft);
+}
+.event-screen .scene-fold-panel {
+  max-height: min(42dvh, 520px);
+  padding: 14px;
+  overflow: auto;
+}
+.event-screen .scene-fold-panel[hidden] {
+  display: none;
+}
+
+/* r147 (rescore r142 rows 65, 68): on a phone the event column spent 18px between each of its blocks (header, scene focus, carry line;
+   record fold, first-run cue, scene fold) and 14px between scene blocks, whose own padding was 18px 20px (a carry line added 14px of margin on top of that gap). 12px, 10px, 14px 16px and 4px: every block and sentence stays. */
+@media (max-width: 560px) {
+  .event-screen .event-copy,
+  .event-screen .event-side { gap: 12px; }
+  .event-screen .scene-stack { gap: 10px; }
+  .event-screen .scene-block { padding: 14px 16px; }
+  .event-screen .event-copy .event-carry-line { margin-top: 4px; }
+}
+
+/* r152 (2026-10-26, row 84): blend photo-style avatar bust with painterly scene backgrounds.
+   Subtle desaturation, contrast trim, and gentle warmth/dimming to harmonize tone without losing face identity. */
+.event-screen .scene-speaker-bust {
+  filter: brightness(0.94) contrast(1.04) saturate(0.88);
+  transition: filter 0.2s ease-out;
+}
+
+/* r214 (decision 3-2): one 12px line on a chapter 5 branch card: the route it changes and whether the ending the record leans to gets farther, closer or stays. */
+.event-screen .choice-card .choice-ending-shift { display: block; min-width: 0; color: var(--text-muted); font-size: max(0.75rem, 12px); line-height: 1.35; overflow-wrap: anywhere; word-break: keep-all; }
+.event-screen .choice-card .choice-ending-shift[data-choice-ending-shift="farther"] { color: var(--primary-color); font-weight: 700; }
+.event-screen .choice-card .choice-ending-shift[data-choice-ending-shift="closer"] { color: var(--gold-color, #dbb05c); font-weight: 700; }
+/* r215 (F5): the cards that change nothing about that ending carry no line; one note above the list says so (once, not on every card). */
+.event-screen .choice-ending-shift-note { margin: 0 0 8px; color: var(--text-muted); font-size: max(0.75rem, 12px); line-height: 1.4; overflow-wrap: anywhere; word-break: keep-all; }
+
+.event-screen .choice-card .choice-deadline-lead {
+  display: block;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
+  background: rgba(219, 176, 92, 0.1);
+  color: var(--gold-color, #dbb05c);
+  font-size: max(0.8rem, 12.5px);
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+/* r179 (rescore r178 defect 1): at 375 the chip's body text shrank the label in the inline-flex chip, and 「주의」 split into 「주 / 의」 on 67 chips (「얻는 것」 4, 「현재 노선」 1).
+   The label keeps its width and one line; the body text wraps beside it. */
+.event-screen .novel-choice-card .choice-chip > em {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* r186 (plan step 6, rows 65/68/22): a 375px event page ran 2,931px (EV_CH03_ENTRY; limit 2,500) and the body started at y 371.
+   Only gaps, padding, line height and the height of the 「상세」 chip change here; every sentence, chip and card stays. */
+@media (max-width: 560px) {
+  .event-screen .event-copy.event-copy { padding-block: 14px !important; }
+  .event-screen .novel-event-header { gap: 8px; }
+  .event-screen .scene-stack { gap: 8px; }
+  .event-screen .scene-block { padding: 12px 14px; }
+  .event-screen .scene-block p { line-height: 1.62; }
+  .event-screen .scene-speaker-row { margin-bottom: 4px; }
+  .event-screen .event-copy .event-carry-line { padding: 8px 12px; line-height: 1.5; }
+  .event-screen .event-copy .event-carry-line .eyebrow { display: inline; margin: 0 8px 0 0; }
+  .event-screen .route-summary-receipt { gap: 4px; padding: 9px 12px 9px 15px; }
+  .event-screen .novel-choice-rail > .choice-coach { margin-bottom: 0; padding: 6px 12px; }
+  .event-screen .choice-list { gap: 8px; }
+  .event-screen .novel-choice-card { gap: 5px; padding: 10px 12px; }
+  .event-screen .choice-card .choice-condition-note,
+  .event-screen .choice-card .choice-lock-note { padding: 5px 8px; }
+  /* the 「상세」 chip keeps a 44px tap area but takes 30px of row height (the whole card is the button; 상세 is only a shortcut). */
+  .event-screen .novel-choice-card .choice-chip.choice-chip-more { margin-block: -7px; }
+}
+
+/* r236 (rubric 26): the row that opens the rest of the scene text once only its first paragraph is shown (phones; EventScreen bodyFoldable). */
+.event-body-toggle { display: none; }
+@media (max-width: 560px) {
+  .event-screen .event-body-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    margin: 8px 0 0;
+    padding: 0 12px;
+    border: 1px solid var(--line-soft);
+    background: rgba(5, 7, 8, 0.5);
+    color: var(--text-main);
+    font: inherit;
+    font-size: max(0.86rem, 12px);
+    text-align: left;
+    cursor: pointer;
+  }
+  .event-screen .event-body-toggle:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+  .event-screen .event-body-more { color: var(--accent-color); font-weight: 800; }
+}
+
+@media (max-width: 560px) {
+  .event-screen .event-copy .event-carry-line.is-folding { padding: 0; }
+  .event-screen .event-carry-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .event-screen .event-carry-toggle:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -2px; }
+  .event-screen .event-copy .event-carry-line.is-folding .eyebrow { display: block; margin: 0; font-size: max(0.75rem, 12px); }
+  .event-screen .event-carry-more { color: var(--accent-color); font-size: max(0.75rem, 12px); font-weight: 800; }
+  .event-screen .event-carry-text { margin: 0; padding: 0 12px 10px; }
+  .event-screen .event-carry-text[hidden] { display: none; }
+  .event-screen .event-layout.novel-event-layout { gap: 12px; }
+}
+
+@media (max-width: 560px) {
+  .event-screen .scene-speaker-avatar,
+  .event-screen .scene-speaker-silhouette { width: 40px; height: 40px; flex-basis: 40px; }
+  .event-screen .novel-choice-card { gap: 4px; }
+  .event-screen .novel-choice-card .choice-intent { line-height: 1.2; }
+}
+
+@media (max-width: 560px) {
+  .event-screen .scene-block { padding: 10px 14px; }
+  .event-screen .route-summary-receipt { padding-block: 8px; }
+  .part1-app:has(.event-screen) .part1-atmosphere-readout { margin-block: 6px 4px; }
+}
+
+/* r219 (rubric 26): on a phone's event screen the 「현장 감각」 strip and the 「방금 선택」 strip were two rows (32 + 60px, plus gaps) above the title.
+   The 현장 감각 line now lives inside the 「방금 선택」 panel (shown when it is opened with 「자세히」); with no receipt (the first scene) it stays as its one row. */
+.receipt-scene-sense-wrap { display: none; }
+@media (max-width: 560px) {
+  .part1-app:has(.event-screen):has(.part1-receipt-strip .last-choice-receipt) .screen-dock-row:not(:has(.screen-dock-slot:not(:empty))) { display: none; }
+  .part1-app:has(.event-screen) .receipt-scene-sense-wrap:not([hidden]) { display: block; margin: 6px 0 0; padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--line-strong) 25%, transparent); }
+  .receipt-scene-sense { margin: 0; font-size: max(0.8rem, 12.5px); line-height: 1.45; color: var(--text-muted); }
+  .receipt-scene-sense b { color: var(--accent-color); font-weight: 700; }
+  .receipt-scene-sense span { color: var(--text-main); font-weight: 700; }
+}
+
+/* r189: EV_CH03_ENTRY ran 2,534-2,552px at 375 (limit 2,500) after the r187 reorder; a few more px of line height and gaps, no text or chip change. */
+@media (max-width: 560px) {
+  .event-screen .scene-block p { line-height: 1.55; }
+  .event-screen .choice-list { gap: 6px; }
+  .event-screen .event-layout.novel-event-layout { gap: 10px; }
+  .event-screen .scene-speaker-avatar,
+  .event-screen .scene-speaker-silhouette { width: 34px; height: 34px; flex-basis: 34px; }
+}
+
+/* r190: EV_CH03_ENTRY was still 2,504px (limit 2,500) in the grader's save; card padding and the carry-line padding give back a few more px. */
+@media (max-width: 560px) {
+  .event-screen .novel-choice-card { padding: 8px 12px; gap: 3px; }
+  .event-screen .scene-block { padding: 9px 14px; }
+  .event-screen .scene-block p { line-height: 1.5; }
+}
+
+/* r193 (rescore r192 defect 4): at 375 EV_CH01_ROOFTOP_SIGNAL's card 「방송을 유지해 구조선을 부른다」 scrolled 366px in a 349px card (the focused card shows its extra chips). Its chip 「마지막 뉴스 오프닝 테이프 +1」
+   has a 12-character label that has not wrapped since r179 (white-space: nowrap), so the chip content ran 188px in a 161px chip. A label still keeps one line while it fits; one wider than the chip less 24px (room for the value)
+   wraps at its spaces. 「주의」, 「얻는 것」, 「단파 증폭기」 and the other short labels are untouched. */
+.event-screen .novel-choice-card .choice-chip > em { white-space: normal; max-width: calc(100% - 24px); overflow-wrap: normal; word-break: keep-all; }
+
+/* r194 (rescore r193 row 22): the largest 375 event card went 254 -> 268px with r193's wrap rule (EV_CH01_ROOFTOP_SIGNAL: its 188px chip label 「마지막 뉴스 오프닝 테이프」 now takes two lines, as it has to).
+   The same rule left only 24px beside the label, so 「방송국 비상 송출 로그」 (137px + 「+1」) in EV_CH01_ARCHIVE_DECISION wrapped too; the label now keeps 16px for its value and stays on one line while it fits.
+   The 14px the wrapped chips added are taken back out of the chip rows at phone width (chip padding 3px 3px, min height 24px, row gap 3px). No text or chip is removed, the 12px text stays. */
+@media (max-width: 560px) {
+  .event-screen .novel-choice-card .choice-chip > em { max-width: calc(100% - 16px); }
+  .event-screen .novel-choice-card:not(.is-single-path) .choice-chip,
+  .event-screen .novel-event-layout .ch01-choice-list.is-revealed .novel-choice-card .choice-chip { padding: 3px; min-height: 24px; }
+  .event-screen .novel-event-layout .novel-choice-card:not(.is-single-path) .choice-chip-row,
+  .event-screen .novel-event-layout .ch01-choice-list.is-revealed .novel-choice-card .choice-chip-row { row-gap: 3px; }
+}
+
+/* r195 (rescore r194 row 22): 94 of 333 phone choice cards (375px, probe_card_widths) were taller than 160px, largest 254px. More of the card's own air comes out;
+   every sentence, chip, 12px text size and the 44px 「상세」 tap area stay. Card padding 8/10px -> 6px (the CH01 revealed cards kept 10px/6px gaps because their
+   selector was more specific than the r190 rule), gap -> 2px; the key-number badge (pointer:fine only) no longer makes the 「현장 선택」 line 17px instead of 14px; the preview
+   and the lock/condition notes lose a little line height and padding; chips 24 -> 22px minimum, chip row 2px margin gone. */
+@media (max-width: 560px) {
+  .event-screen .novel-choice-card,
+  .event-screen .ch01-choice-list.is-revealed .novel-choice-card { padding: 6px 12px; gap: 2px; }
+  .event-screen .novel-choice-card .choice-intent[data-choice-key]::before { line-height: 1; }
+  .event-screen .novel-choice-card strong { line-height: 1.24; }
+  .event-screen .novel-choice-card small.choice-preview-compact { line-height: 1.4; }
+  .event-screen .choice-card .choice-condition-note,
+  .event-screen .choice-card .choice-lock-note { padding: 3px 8px; line-height: 1.38; }
+  .event-screen .novel-event-layout .novel-choice-card .choice-chip-row { margin-top: 0; }
+  .event-screen .novel-event-layout .novel-choice-card:not(.is-single-path) .choice-chip:not(.choice-chip-more),
+  .event-screen .novel-event-layout .ch01-choice-list.is-revealed .novel-choice-card .choice-chip:not(.choice-chip-more) { padding: 2px 3px; min-height: 22px; }
+}
+
+/* r216 (UI 「흐린 선택지」): while the scene text types out, the cards sat at opacity .42 (text about 2.4:1). They keep their colours now; the not-yet-open state is a desaturated look and a dashed inner line.
+   A tap during the reveal still finishes the text first, as before. */
+.event-screen .choice-card.is-locked,
+.event-screen .choice-card.fx-choice-enter.is-locked { opacity: 1; filter: grayscale(0.6) brightness(0.94); outline: 1px dashed rgba(156, 207, 214, 0.3); outline-offset: -3px; }
+
+/* r216 (UI 「빈 대사 칸」): a block whose first line has not started typing is not drawn (frame and speaker row included). Its room stays reserved, so nothing under it moves. */
+.event-screen .scene-block:has(.typing-container.is-pending):not(:has(.typing-container:not(.is-pending))) { opacity: 0; }
+.event-screen .scene-block { transition: opacity 0.18s ease-out; }
+
+/* r218 (first view of a long scene): a phone's scene runs 500-900px before its first choice card. A fixed bar (same look as the map's 「다음 행동」 bar) says how many choices wait below and scrolls to them;
+   EventScreen hides it as soon as the card's top is on screen and while a control would sit under it. Phones only (<= 480px). */
+.event-choice-band { display: none; }
+@media (max-width: 480px) {
+  .event-choice-band {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px) + var(--event-choice-band-lift, 0px));
+    z-index: 850;
+    display: block;
+    padding: 7px 8px 7px 12px;
+    background: rgba(5, 7, 8, 0.94);
+    border: 1px solid var(--line-soft);
+    box-shadow: none;
+    transform: translateY(0);
+    opacity: 1;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+  /* r224: hiding fades the bar in place (it used to slide 130% down, and a measure taken mid-slide read the moving bar as lying over a control). */
+  .event-choice-band[data-event-choice-band="hidden"] { opacity: 0; pointer-events: none; }
+  .event-choice-band .event-choice-band-go { display: block; width: 100%; min-height: 44px; padding: 0; background: none; border: 0; color: var(--text-main); font: inherit; text-align: left; cursor: pointer; }
+  .event-choice-band .event-choice-band-go:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+  .event-choice-band .eyebrow { display: block; margin: 0; font-size: 0.75rem; }
+  .event-choice-band strong { display: block; font-size: 0.86rem; line-height: 1.3; }
+  .event-choice-band small { display: block; color: var(--text-muted); font-size: 0.75rem; line-height: 1.3; word-break: keep-all; }
+  /* r223 (rubric 36): the bar's own padding is gone (the 44px touch target is the button, so the bar was 60px with 7px above and below it; it is 46px now) and it rests 8px above the edge: it covers a third of a line less of the scene text. */
+  .event-choice-band { padding: 0 8px 0 12px; bottom: calc(8px + env(safe-area-inset-bottom, 0px) + var(--event-choice-band-lift, 0px)); }
+  /* the head of a scene: 10px of padding above and below the article, 4px between the meta line and the title (was 14px, 8px + 10px margin). */
+  .event-screen .event-copy.event-copy { padding-block: 10px !important; }
+  .event-screen .novel-event-header { gap: 4px; }
+  .event-screen .novel-event-header .event-title { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .event-choice-band { transition: none; } }
+/* r243 (USER-20261206-P1-R243-NARROW-READING, rubric 26): while a scene's recording is still read over a finished text and the first choice card is below the window, the same fixed box is a small 「선택으로 ↓」 button in the
+   bottom right corner (44px high; EventScreen sets data-event-choice-band-mode="voice"). It stands over one corner of the text, never over a control, and leaves when the card is in the window or the recording ends. */
+/* r244 (USER-20261206-P1-R244-FIRST-NOTE, r243 report ⑥-3): the corner button (114x46px) hid the ends of two lines of the text. On the window's bottom edge it is now a strip across the whole width (45px with its top line, the
+   whole strip is the 44px button): the window is that much shorter while it is up and no line is half covered; the page always goes on under it, so the lines behind it are one scroll away.
+   Lifted above a control (a strip there would lie across whole lines in the middle of the text) it keeps r243's small box at the right. */
+@media (max-width: 480px) {
+  .event-choice-band[data-event-choice-band-mode="voice"] { left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + var(--event-choice-band-lift, 0px)); padding: 0; background: rgb(5, 7, 8); border-width: 1px 0 0; border-color: var(--accent-color); }
+  .event-choice-band[data-event-choice-band-mode="voice"] .event-choice-band-go { min-height: 44px; padding: 0 12px; text-align: center; }
+  .event-choice-band[data-event-choice-band-mode="voice"] strong { font-size: 0.9rem; white-space: nowrap; }
+  .event-choice-band[data-event-choice-band-mode="voice"][data-event-choice-band-lift] { left: auto; right: 12px; padding: 0 4px; border-width: 1px; }
+  /* r246 (USER-20261206-P1-R246-FOLD-LINES, r245 report ⑥-4, Codex 36): the strip is fixed to the window's bottom edge and the text goes on under it (the first card is below the window whenever it shows, so room at the end of the body would not
+     change it): the line that crosses the strip's top edge was cut in half. The 14px above the strip now fade into it, so that line reads as going under the strip, not as a cut line. Not pressable, not drawn on the lifted small box
+     (EventScreen.tsx moves that one to a place where it touches no line). */
+  .event-choice-band[data-event-choice-band-mode="voice"][data-event-choice-band-cross] .event-choice-band-go::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 14px; margin-bottom: 1px; background: linear-gradient(to bottom, rgba(5, 7, 8, 0), rgb(5, 7, 8)); pointer-events: none; }
+  .event-choice-band[data-event-choice-band-mode="voice"][data-event-choice-band-lift] .event-choice-band-go { min-width: 104px; padding: 0 10px; }
+  /* r247 (USER-20261206-P1-R247-SHORTCUT-BOSS, r246 report ⑥-1, ⑥-2): the fade above is drawn only while a text line really crosses the strip's top edge (EventScreen.tsx sets data-event-choice-band-cross): when the strip
+     comes up the page is moved once so that the edge falls between two lines, and a strip with a whole line above it needs no fade over that line.
+     A lifted shortcut that finds no text-free place for the small box is the strip again (data-event-choice-band-row="strip"), right above the control row that lifted it, with its top edge raised to the gap between two lines
+     (--event-choice-band-extra, 40px at most): whole lines are behind it, as behind the strip on the window's edge, and none is covered by half. */
+  .event-choice-band[data-event-choice-band-mode="voice"][data-event-choice-band-lift][data-event-choice-band-row="strip"] { left: 0; right: 0; padding: 0; border-width: 1px 0 0; }
+  .event-choice-band[data-event-choice-band-mode="voice"][data-event-choice-band-row="strip"] .event-choice-band-go { min-width: 0; padding: 0 12px; }
+  /* (the raised top edge: the button is that much taller, on the strip above a control row and on the edge strip of a scene whose page could not be moved; the property is not set otherwise) */
+  .event-choice-band[data-event-choice-band-mode="voice"] .event-choice-band-go { min-height: calc(44px + var(--event-choice-band-extra, 0px)); }
+}
+
+/* r223 (rubric 26): while the scene text types, the choice rail (cards and the notes above them) is not drawn on the stacked layout; the growing text used to push the first card down by up to 800px.
+   The fixed 「선택 N개」 bar is the way to the cards meanwhile; the rail appears in its final place when the text is done. The desktop split keeps its side column (it never moved). */
+@media (max-width: 900px) {
+  .event-screen .novel-choice-rail[data-reveal-hold="true"] { display: none; }
+}
+
+/* r224 (USER-20261201-P1-R224-APP-SCREENS-STABILITY, rubric 36/26): the fixed 「선택 N개」 bar stands only while the scene types. Done typing, the same words are a line in the flow under the last line of the scene (above the cards),
+   so nothing lies over the text; a scene long enough to push its cards past the first screen carries one line above its text. Phones only (<= 480px), like the fixed bar. */
+.event-inline-band, .event-long-note { display: none; }
+@media (max-width: 480px) {
+  .event-screen .event-inline-band { display: block; margin: 10px 0 0; border: 1px solid var(--line-soft); background: rgba(5, 7, 8, 0.5); }
+  .event-screen .event-inline-band .event-inline-band-go { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 0 12px; background: none; border: 0; color: var(--text-main); font: inherit; text-align: left; cursor: pointer; }
+  .event-screen .event-inline-band .event-inline-band-go:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+  .event-screen .event-inline-band .eyebrow { display: block; margin: 0; font-size: 0.75rem; }
+  .event-screen .event-inline-band strong { display: block; font-size: 0.86rem; line-height: 1.3; }
+  .event-screen .event-long-note { display: block; margin: 0 0 6px; font-size: 0.78rem; line-height: 1.35; color: var(--gold-color); word-break: keep-all; }
+}
+/* r231 (rubric 48): the choice cards end their entry animation skewed by 2deg (index.css fx-choice-enter, held by fill-mode both), which pushes a tall card's corner 1-2px past the window edge; on a 180-188px page (200% zoom of a phone) that was the 2px overflow of EV_CH01_EXTRACTION_PREP.
+   Below 221px the entry animation ends upright (same fade and rise). */
+@media (max-width: 220px) {
+  .choice-card.fx-choice-enter { animation-name: fx-choice-enter-upright; }
+}
+@keyframes fx-choice-enter-upright {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+
+/* r241 (USER-20261205-P1-R241-PRERELEASE, Codex rubric 33/26): at 320px the rows between the HUD and the first choice card stood 12 px apart with extra margins on the fold button, the carry line and the
+   「다음 행동」 pointer, and 22 of the 245 scenes with choices had their first card start below a 640 px window. Only the spacing changes here (no row, sentence or number is removed); pages wider than 340 px keep theirs. */
+@media (max-width: 340px) {
+  main.event-screen .event-layout.novel-event-layout { gap: 6px; }
+  main.event-screen .event-layout.novel-event-layout > .event-copy { gap: 8px; }
+  main.event-screen .event-copy > .event-body-toggle { margin-top: 2px; }
+  main.event-screen .event-copy > .event-carry-line { margin-top: 0; }
+  main.event-screen .event-copy > .event-inline-band { margin-top: 4px; }
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "donggrol.apr031.part1_audio_urgency_audit.v1",
+  "generated_at": "2026-09-18T11:28:12.204Z",
+  "pass": true,
+  "checks_passed": 17,
+  "checks_total": 17,
+  "human_listening_substituted": false,
+  "release_go_allowed": false,
+  "checks": [
+    {
+      "id": "choice-duck",
+      "pass": true
+    },
+    {
+      "id": "voice-duck",
+      "pass": true
+    },
+    {
+      "id": "stale-voice-end",
+      "pass": true
+    },
+    {
+      "id": "voice-error-restores",
+      "pass": true
+    },
+    {
+      "id": "narration-cancel",
+      "pass": true
+    },
+    {
+      "id": "bounded-crossfade",
+      "pass": true
+    },
+    {
+      "id": "failed-new-track-preserves-old",
+      "pass": true
+    },
+    {
+      "id": "lifecycle-voice-resume",
+      "pass": true
+    },
+    {
+      "id": "mixer-final-authority",
+      "pass": true
+    },
+    {
+      "id": "latest-duck-reason-wins",
+      "pass": true
+    },
+    {
+      "id": "fade-obeys-live-authority",
+      "pass": true
+    },
+    {
+      "id": "hidden-voice-fails-closed",
+      "pass": true
+    },
+    {
+      "id": "rapid-bgm-request-guard",
+      "pass": true
+    },
+    {
+      "id": "deferred-play-race-retired",
+      "pass": true
+    },
+    {
+      "id": "outgoing-fade-lifecycle-owned",
+      "pass": true
+    },
+    {
+      "id": "resume-failure-stays-blocked",
+      "pass": true
+    },
+    {
+      "id": "debug-observable",
+      "pass": true
+    }
+  ]
+}

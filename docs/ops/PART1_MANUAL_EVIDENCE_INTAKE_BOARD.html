@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Part 1 Manual Evidence Intake Board</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:24px;line-height:1.55;color:#1f2937;background:#f8fafc}
+main{max-width:1120px;margin:auto}
+section{background:#fff;border:1px solid #dbe3ef;border-radius:8px;padding:16px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dbe3ef;padding:6px;text-align:left;vertical-align:top}
+code{background:#eef2f7;padding:2px 5px;border-radius:4px}
+.guard{border-left:4px solid #b91c1c}
+</style>
+</head>
+<body><main>
+<h1>Part 1 Manual Evidence Intake Board</h1>
+<p><code>waiting_for_operator_evidence</code> generated at <code>2026-08-12T22:17:21.757Z</code></p>
+<section class="guard"><p>Public GO: <code>false</code> / Autofill: <code>false</code> / Writes filled evidence: <code>false</code></p></section>
+<section><p><strong>RELEASE BLOCKED: 4 manual evidence lanes pending (950-05, 950-14, 950-17, 950-20)</strong></p><p>Release evidence score: <code>787/1000</code> / tracking total: <code>954/1000</code> / floor proven: <code>16/20</code> / pending: <code>950-05, 950-14, 950-17, 950-20</code></p><p>Doctor: <code>missing_input</code> / checklist pending: <code>15/15</code> / challenge: <code>DGB-P1-31983E35192E8AF8</code></p></section>
+<section><h2>Lanes</h2><table><thead><tr><th>lane</th><th>gate</th><th>status</th><th>items</th><th>ids</th></tr></thead><tbody>
+<tr><td>tts_listening_ready_for_operator</td><td>MANUAL-001</td><td>ready_for_operator_input</td><td>4</td><td>FIELD-001, FIELD-002, FIELD-003, MANUAL-001</td></tr>
+<tr><td>tts_regen_decision_ready_for_operator</td><td>MANUAL-002</td><td>ready_for_operator_input</td><td>4</td><td>FIELD-004, FIELD-005, FIELD-006, MANUAL-002</td></tr>
+<tr><td>mobile_physical_capture_required</td><td>MANUAL-003</td><td>physical_device_required</td><td>5</td><td>FIELD-007, FIELD-008, FIELD-009, FIELD-011, MANUAL-003</td></tr>
+<tr><td>asset_proof_waiting_for_assets</td><td>MANUAL-003</td><td>waiting_for_assets</td><td>2</td><td>FIELD-010, FIELD-014</td></tr>
+<tr><td>session_challenge_ready_to_display</td><td>MANUAL-003</td><td>ready_for_operator_input</td><td>2</td><td>FIELD-013, FIELD-015</td></tr>
+<tr><td>import_blocked_until_manual_gates</td><td>IMPORT</td><td>blocked_until_filled_evidence</td><td>1</td><td>FIELD-012</td></tr>
+<tr><td>post_manual_waiting_for_import</td><td>RELEASE-001</td><td>blocked_until_filled_evidence</td><td>1</td><td>RELEASE-001</td></tr>
+<tr><td>final_completion_waiting_for_review</td><td>GOAL-001</td><td>blocked_until_filled_evidence</td><td>1</td><td>GOAL-001</td></tr>
+</tbody></table></section>
+<section><h2>Doctor Field Checklist</h2><table><thead><tr><th>id</th><th>gate</th><th>lane</th><th>status</th><th>target</th><th>ready when</th></tr></thead><tbody>
+<tr><td>FIELD-001</td><td>MANUAL-001</td><td>tts_listening_ready_for_operator</td><td>ready_for_operator_input</td><td>tts.rows_detail[0..19].total</td><td>20 human listening scores exist and average is &gt;= 90</td></tr>
+<tr><td>FIELD-002</td><td>MANUAL-001</td><td>tts_listening_ready_for_operator</td><td>ready_for_operator_input</td><td>tts.rows_detail[0..19].acting/korean/scene/technical/runtime</td><td>all reviewer sub-scores are filled from real listening, not autofill</td></tr>
+<tr><td>FIELD-003</td><td>MANUAL-001</td><td>tts_listening_ready_for_operator</td><td>ready_for_operator_input</td><td>tts.critical_defect_count and rows_detail[].note</td><td>critical_defect_count is 0 and every risk note is resolved</td></tr>
+<tr><td>FIELD-004</td><td>MANUAL-002</td><td>tts_regen_decision_ready_for_operator</td><td>ready_for_operator_input</td><td>regeneration.keep_runtime_rows/promote_chatterbox_rows/regen_candidate_rows/waiver_rows</td><td>exactly 20 runtime/Chatterbox decisions are present</td></tr>
+<tr><td>FIELD-005</td><td>MANUAL-002</td><td>tts_regen_decision_ready_for_operator</td><td>ready_for_operator_input</td><td>regeneration.decision_owner and regeneration.notes</td><td>owner and notes explain every regen or waiver decision</td></tr>
+<tr><td>FIELD-006</td><td>MANUAL-002</td><td>tts_regen_decision_ready_for_operator</td><td>ready_for_operator_input</td><td>tts.runtime_audio_set_fingerprint and rows_detail[].runtime_sha256</td><td>fingerprint and row hashes match the current comparison packet</td></tr>
+<tr><td>FIELD-007</td><td>MANUAL-003</td><td>mobile_physical_capture_required</td><td>physical_device_required</td><td>mobile.device_model, mobile.os_browser, mobile.viewport_width</td><td>physical phone or Toss-like WebView is 360-430px wide</td></tr>
+<tr><td>FIELD-008</td><td>MANUAL-003</td><td>mobile_physical_capture_required</td><td>physical_device_required</td><td>mobile.first_three_minute_score</td><td>first-three-minute human score is &gt;= 90</td></tr>
+<tr><td>FIELD-009</td><td>MANUAL-003</td><td>mobile_physical_capture_required</td><td>physical_device_required</td><td>mobile.test_started_at, mobile.audio_unlock_observed_at, mobile.first_three_minute_completed_at</td><td>timestamps are ISO-like; completion is at least 180 seconds after session start</td></tr>
+<tr><td>FIELD-010</td><td>MANUAL-003</td><td>asset_proof_waiting_for_assets</td><td>waiting_for_assets</td><td>mobile.screenshot_sha256 or mobile.video_sha256</td><td>at least one SHA-256 matches docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json</td></tr>
+<tr><td>FIELD-011</td><td>MANUAL-003</td><td>mobile_physical_capture_required</td><td>physical_device_required</td><td>mobile.audio_unlock_result, mobile.public_test_decision, mobile.notes</td><td>audio_unlock_result=pass, public_test_decision=go, notes include concrete audio/navigation/scroll/viewport/hash observations</td></tr>
+<tr><td>FIELD-012</td><td>IMPORT</td><td>import_blocked_until_manual_gates</td><td>blocked_until_filled_evidence</td><td>template_only=false and public_test_ready=true</td><td>all MANUAL gates pass; otherwise keep Public GO closed</td></tr>
+<tr><td>FIELD-013</td><td>MANUAL-003</td><td>session_challenge_ready_to_display</td><td>ready_for_operator_input</td><td>manual_session_challenge.* and mobile notes</td><td>current challenge phrase is visible in screenshot/video and repeated in filled JSON notes</td></tr>
+<tr><td>FIELD-014</td><td>MANUAL-003</td><td>asset_proof_waiting_for_assets</td><td>waiting_for_assets</td><td>asset_manifest.files[].visible_text_transcript</td><td>matched screenshot/video asset sidecar transcript contains the current challenge phrase with operator_visual_ack=true</td></tr>
+<tr><td>FIELD-015</td><td>MANUAL-003</td><td>session_challenge_ready_to_display</td><td>ready_for_operator_input</td><td>docs/ops/PART1_MANUAL_SESSION_CHALLENGE.json</td><td>challenge nonce, phrase, and source hash match the current packet, TTS comparison, and 950 scorecard</td></tr>
+</tbody></table></section>
+<section><h2>Next Commands</h2><ol>
+<li><code>npm run ops:part1:manual-workbench</code></li>
+<li><code>npm run qa:part1:manual-workbench</code></li>
+<li><code>npm run ops:part1:tts-export-template</code></li>
+<li><code>npm run qa:part1:tts-export-template</code></li>
+<li><code>npm run qa:part1:tts-export-template-negative</code></li>
+<li><code>npm run qa:part1:tts-human-listening-export</code></li>
+<li><code>npm run ops:part1:evidence-assets</code></li>
+<li><code>npm run ops:part1:evidence-asset-proof-templates</code></li>
+<li><code>npm run ops:part1:evidence-asset-proof-bind</code></li>
+<li><code>npm run qa:part1:evidence-asset-proof-bind</code></li>
+<li><code>npm run qa:part1:evidence-asset-proof-bind-negative</code></li>
+<li><code>npm run ops:part1:manual-intake-status</code></li>
+<li><code>npm run ops:part1:manual-intake-board</code></li>
+<li><code>npm run qa:part1:manual-intake-board</code></li>
+<li><code>npm run ops:part1:manual-evidence-doctor</code></li>
+<li><code>npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json</code></li>
+<li><code>npm run qa:part1:post-manual-98 -- --require-ready</code></li>
+<li><code>npm run qa:part1:950-scorecard</code></li>
+<li><code>npm run qa:part1:final-evidence-closure</code></li>
+<li><code>npm run qa:part1:completion-path</code></li>
+</ol></section>
+</main></body></html>

@@ -1,0 +1,17 @@
+{
+  "schema": "donggrol.apr029.visual_currentness_apply.v1",
+  "mode": "apply",
+  "pass": true,
+  "audit_before_sha256": "aaa0e85282d1f7c45d11ea5b8bec43cdbef275bd67abebab5a6cba548683fa30",
+  "audit_after_sha256": "d27744d91e4cea2933c69a30fbef55a3658ee04d7af74bb350e87eedfe339c40",
+  "package_before_sha256": "985441ce172d51266b6dcf1fda89fcd89689686f4d679df1df457209772580ed",
+  "package_after_sha256": "472a51c51e6a8807539ee574dcd8afe999f8c2b524ea37cacd9fed9a0feb0c02",
+  "checks": {
+    "exact_ch10_paths_and_hashes_frozen": true,
+    "positive_check_registered": true,
+    "negative_mutation_registered": true,
+    "release_gate_unchanged": true
+  },
+  "human_visual_approval_created": false,
+  "release_go_allowed": false
+}

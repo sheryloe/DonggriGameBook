@@ -1,0 +1,165 @@
+{
+  "schema": "donggrol.part1.bgm_evidence_session_launcher.v1",
+  "generated_at": "2026-07-14T07:21:24.689Z",
+  "status": "ready_to_start_bgm_evidence_session",
+  "source_artifacts": {
+    "scorecard": "docs/ops/PART1_950_SCORECARD_AUDIT.json",
+    "scorecard_generated_at": "2026-07-14T03:04:05.270Z",
+    "doctor": "docs/ops/PART1_970_REAL_EVIDENCE_DOCTOR.json",
+    "doctor_generated_at": "2026-07-14T07:18:29.645Z",
+    "bgm_technical_preflight": "docs/ops/PART1_BGM_TECHNICAL_PREFLIGHT.json",
+    "bgm_technical_preflight_generated_at": "2026-07-14T07:18:16.709Z",
+    "bgm_context_importer_status": "docs/ops/PART1_BGM_CONTEXT_EXPORT_IMPORTER_STATUS.json",
+    "bgm_context_importer_status_generated_at": "2026-07-14T07:21:21.101Z",
+    "bgm_evidence_closeout_status": "docs/ops/PART1_BGM_EVIDENCE_CLOSEOUT_RUNNER_STATUS.json",
+    "bgm_evidence_closeout_status_generated_at": "2026-07-14T07:18:17.553Z",
+    "bgm_context_run_sheet": "docs/ops/PART1_BGM_CONTEXT_RUN_SHEET.json",
+    "bgm_context_run_sheet_generated_at": "2026-07-14T06:12:17.136Z",
+    "bgm_listening_console": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.json",
+    "bgm_listening_console_generated_at": "2026-07-14T07:17:28.572Z"
+  },
+  "score_semantics": {
+    "score_max_total": 1000,
+    "target_total": 950,
+    "release_evidence_score": 787,
+    "conservative_total": 954,
+    "conservative_total_usage": "product_value_tracking_not_release_readiness",
+    "release_evidence_meets_950": false,
+    "conservative_total_meets_950": true,
+    "items_floor_proven": 16,
+    "item_count": 20,
+    "pending_manual_ids": [
+      "950-05",
+      "950-14",
+      "950-17",
+      "950-20"
+    ],
+    "public_go_allowed": false,
+    "completion_proven": false
+  },
+  "bgm_state": {
+    "technical_preflight_pass": true,
+    "technical_preflight_status": "technical_preflight_pass",
+    "track_count": 8,
+    "ready_for_operator_bgm_listening": true,
+    "substitutes_human_listening": false,
+    "importer_status": "waiting_for_operator_download",
+    "closeout_status": "waiting_for_operator_download",
+    "importer_wrote_export": false,
+    "target_export_path": "docs/ops/PART1_BGM_CHRONO_LISTENING_EXPORT.json",
+    "target_present_before": false,
+    "download_candidate_inspection": {
+      "download_dir": "C:\\Users\\wlflq\\Downloads",
+      "expected_name": "PART1_BGM_CHRONO_LISTENING_EXPORT.json",
+      "checked_names": [
+        "PART1_BGM_CHRONO_LISTENING_EXPORT.json",
+        "PART1_BGM_CHRONO_LISTENING_EXPORT (1).json",
+        "PART1_BGM_CHRONO_LISTENING_EXPORT (2).json",
+        "PART1_BGM_CHRONO_LISTENING_EXPORT (3).json",
+        "PART1_BGM_CHRONO_LISTENING_EXPORT (4).json",
+        "PART1_BGM_CHRONO_LISTENING_EXPORT (5).json"
+      ],
+      "present_count": 0,
+      "canonical_present": false,
+      "numbered_present": false,
+      "ambiguous": false,
+      "candidates": []
+    },
+    "doctor_next_action": "create_bgm_context_export",
+    "after_success_expected_next_action": "create_tts_human_export"
+  },
+  "open_first_artifacts": [
+    {
+      "id": "bgm-session-launcher",
+      "title": "BGM evidence session launcher",
+      "path": "docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER.html",
+      "why": "Start here to see score meaning, current BGM state, and the exact guarded command order."
+    },
+    {
+      "id": "bgm-context-run-sheet",
+      "title": "BGM context run sheet",
+      "path": "docs/ops/PART1_BGM_CONTEXT_RUN_SHEET.html",
+      "why": "Check all 8 track context fields before listening."
+    },
+    {
+      "id": "bgm-chrono-listening-console",
+      "title": "BGM chronological listening console",
+      "path": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.html",
+      "why": "Human-listen the 8 tracks and download the real export JSON."
+    }
+  ],
+  "command_order": [
+    {
+      "step": 1,
+      "command": "npm run ops:part1:bgm-evidence-session",
+      "done_when": "Launcher artifacts are refreshed from the latest scorecard, doctor, preflight, importer, run sheet, and console."
+    },
+    {
+      "step": 2,
+      "command": "npm run qa:part1:bgm-evidence-session",
+      "done_when": "Launcher routing, score semantics, and no-fabrication guards pass before the operator starts listening."
+    },
+    {
+      "step": 3,
+      "command": "npm run qa:part1:bgm-technical-preflight",
+      "done_when": "All 8 MP3 assets pass technical preflight before human listening."
+    },
+    {
+      "step": 4,
+      "artifact": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.html",
+      "done_when": "The operator listens to all 8 tracks, fills scores/enums/notes, and downloads PART1_BGM_CHRONO_LISTENING_EXPORT.json."
+    },
+    {
+      "step": 5,
+      "command": "npm run ops:part1:bgm-evidence-closeout -- --confirm-real-listening",
+      "done_when": "The closeout runner checks default browser download candidates, imports only a valid operator-created BGM export, audits it, and reruns the doctor."
+    },
+    {
+      "step": 6,
+      "command": "npm run qa:part1:bgm-evidence-closeout",
+      "done_when": "The closeout runner contract proves BGM remains context-only and Public/App/Release GO stay closed."
+    },
+    {
+      "step": 7,
+      "command": "npm run qa:part1:bgm-listening-console",
+      "done_when": "BGM export validates as context-only."
+    },
+    {
+      "step": 8,
+      "command": "npm run ops:part1:970-real-evidence-doctor",
+      "done_when": "Doctor advances the next real action to create_tts_human_export."
+    }
+  ],
+  "command_notes": [
+    "The default BGM closeout command intentionally omits --input so duplicate-download inspection runs first.",
+    "Use --input on the closeout runner only after intentionally selecting an exact numbered browser download reported by the runner.",
+    "Use --replace-existing only for an intentional replacement of an existing canonical BGM export.",
+    "BGM context is ordered before TTS to catch mood, loop, masking, and mobile-start risks."
+  ],
+  "no_fabrication_policy": {
+    "context_only": true,
+    "proof_generated": false,
+    "public_go_allowed": false,
+    "app_go_allowed": false,
+    "release_go_allowed": false,
+    "manual_score_autofill_allowed": false,
+    "substitutes_tts_or_mobile_proof": false,
+    "score_lift_allowed": false,
+    "final_goal_proof_allowed": false
+  },
+  "strategy_reading": {
+    "actual_game_design_flaw_now": "not proven by current evidence",
+    "current_blocker": "real BGM export first, then TTS human listening, physical Mobile/Toss proof, filled manual evidence, post-manual review, and completion freshness",
+    "agy_cross_review_summary": [
+      "AGY review 1 and audio review agreed the main gap is real emotional/evidence validation, not broad code rewrites.",
+      "AGY Toss/WebView review agreed physical/Toss-like capture is required before app/in-app confidence.",
+      "AGY no-false-GO review correctly highlighted score-assumption risk, but it misread some lane titles; local scorecard remains authoritative.",
+      "AGY narrative review said broad story rewrite before manual evidence is not warranted."
+    ]
+  },
+  "artifacts": {
+    "json": "docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER.json",
+    "html": "docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER.html",
+    "markdown": "docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER.md"
+  }
+}

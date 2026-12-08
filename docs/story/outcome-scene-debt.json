@@ -1,0 +1,12 @@
+{
+  "generated_by": "scripts/story/verify-outcome-ownership.mjs (fix pass)",
+  "note": "WI-63 부채 24건 해소. 남은 3건은 fa 정정대로 발주 대상이 아니다 - 신설 분기 이벤트의 계속 선택지이고 그 이벤트 자체가 이미 장면이다. 장면 뒤에 장면을 붙일 수 없다.",
+  "count": 0,
+  "resolved": 24,
+  "not_owed": [
+    "ch14/EV_CH14_ACTION_A_ISAAC_LOGGED/ev_ch14_action_a_isaac_logged_continue",
+    "ch14/EV_CH14_ACTION_A_ISAAC_UNDECIDED/ev_ch14_action_a_isaac_undecided_continue",
+    "ch15/EV_CH15_ACTION_B_HANDOVER_CLOSE/ev_ch15_action_b_handover_close_continue"
+  ],
+  "choices": []
+}

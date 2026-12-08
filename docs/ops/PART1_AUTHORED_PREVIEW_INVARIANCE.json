@@ -1,0 +1,497 @@
+{
+  "schema": "donggrol.part1.authored_preview_invariance.v1",
+  "authority": "2026-08-09 first repair prechange backup + approved STEP-02 quality remediation",
+  "historical_count": 48,
+  "unchanged_count": 19,
+  "accepted_truth_repair_exception_count": 9,
+  "historical_string_projection_sha256": "b671f4f629525c2167e6205f9a79ba24cefa6bae4718f639b6fb032a7c577178",
+  "accepted_string_projection_sha256": "4b6b4dc21573b6e8b1b7ceaa42f7a7034859cec72138295bb89c883661b8d13e",
+  "id_projection_sha256": "0bb4f49ee3f7ced9979ae786bdb6eb40e33b3e7fd97cd70221dc646f7d1ce9b8",
+  "authority_sources": [
+    {
+      "chapter_id": "CH01",
+      "path": "G:\\Donggri_DevDrive\\storage\\codex-control\\reports\\DonggrolGameBook\\2026-08-09\\part1-previews\\backup\\ch01.json",
+      "sha256": "d3fef7b5653bb4dbadc3b9d8dcd1d70af0cb1fac20dd013602da784b15dce498",
+      "bytes": 270123
+    },
+    {
+      "chapter_id": "CH02",
+      "path": "G:\\Donggri_DevDrive\\storage\\codex-control\\reports\\DonggrolGameBook\\2026-08-09\\part1-previews\\backup\\ch02.json",
+      "sha256": "8378ab746cdda83a2d6528137df538b1f94832b1f2739d260a1ff905f657be0b",
+      "bytes": 229142
+    },
+    {
+      "chapter_id": "CH03",
+      "path": "G:\\Donggri_DevDrive\\storage\\codex-control\\reports\\DonggrolGameBook\\2026-08-09\\part1-previews\\backup\\ch03.json",
+      "sha256": "b7aca833974c30e5c6a12ce2c051c3e875385ac1ba6b5f4e5c01d90f3d06a39c",
+      "bytes": 213477
+    },
+    {
+      "chapter_id": "CH04",
+      "path": "G:\\Donggri_DevDrive\\storage\\codex-control\\reports\\DonggrolGameBook\\2026-08-09\\part1-previews\\backup\\ch04.json",
+      "sha256": "b528f192c45eaf28b9df102775793c9aacc22036b597c07cbdd2ca17d7c0a13b",
+      "bytes": 147970
+    },
+    {
+      "chapter_id": "CH05",
+      "path": "G:\\Donggri_DevDrive\\storage\\codex-control\\reports\\DonggrolGameBook\\2026-08-09\\part1-previews\\backup\\ch05.json",
+      "sha256": "c9312cb6268106c0672a3c178506d148e445a98c3a1b2afef4b6b0e07bdca18c",
+      "bytes": 177538
+    }
+  ],
+  "exceptions": [
+    {
+      "choice_id": "ch05_cooling_break",
+      "reason": "기존 미리보기가 실제 효과에 없는 기력·부상 위험을 약속하여 실제 소음 +3 효과 기준으로 사실성 수정"
+    },
+    {
+      "choice_id": "ch04_cold_record",
+      "reason": "실제 effect 수치와 플레이어 미리보기의 수치 불일치를 제거한 제한적 사실성 수정"
+    },
+    {
+      "choice_id": "ch04_cold_locals",
+      "reason": "실제 effect 수치와 플레이어 미리보기의 수치 불일치를 제거한 제한적 사실성 수정"
+    },
+    {
+      "choice_id": "ch05_ara_first",
+      "reason": "실제 effect 수치와 플레이어 미리보기의 수치 불일치를 제거한 제한적 사실성 수정"
+    },
+    {
+      "choice_id": "ch05_data_limited",
+      "reason": "실제 effect 수치와 플레이어 미리보기의 수치 불일치를 제거한 제한적 사실성 수정"
+    },
+    {
+      "choice_id": "ch05_data_broadcast",
+      "reason": "실제 effect 수치와 플레이어 미리보기의 수치 불일치를 제거한 제한적 사실성 수정"
+    }
+  ],
+  "choices": [
+    {
+      "chapter_id": "CH01",
+      "event_id": "EV_CH01_APPROACH",
+      "choice_id": "ch01_approach_careful",
+      "historical_preview_sha256": "607b1840528213fdcf82cf03616a89fbb932098ccc3a3b7209b6196a7a93da37",
+      "accepted_preview_sha256": "607b1840528213fdcf82cf03616a89fbb932098ccc3a3b7209b6196a7a93da37",
+      "status": "historical_hash_unchanged"
+    },
+    {
+      "chapter_id": "CH01",
+      "event_id": "EV_CH01_APPROACH",
+      "choice_id": "ch01_approach_force",
+      "historical_preview_sha256": "5499cb165638f65189de45e1c153c9378b5c5cce764630b95e2ce354972bfb9c",
+      "accepted_preview_sha256": "5499cb165638f65189de45e1c153c9378b5c5cce764630b95e2ce354972bfb9c",
+      "status": "historical_hash_unchanged"
+    },
+    {
+      "chapter_id": "CH01",
+      "event_id": "EV_CH01_ARCHIVE_DECISION",
+      "choice_id": "ch01_archive_open",
+      "historical_preview_sha256": "ab5d60748cbb2d3a10a2896a9a8a291c553244a23e80da12064a7e0bc20c2e1d",
+      "accepted_preview_sha256": "f77869886f93164ed8bd034cc38039673e869436dbbf83d52c063c663f163067",
+      "status": "accepted_step02_quality_remediation"
+    },
+    {
+      "chapter_id": "CH01",
+      "event_id": "EV_CH01_ARCHIVE_DECISION",
+      "choice_id": "ch01_archive_skip",
+      "historical_preview_sha256": "eddcf8922b2793d0979f3969bd98976c8dab31466218b5a8b8753951f2be8f37",
+      "accepted_preview_sha256": "ba9e64cc1716b273adfd56d62b59a8dd6b042f78dc9822b3b760cb06b4e85cdd",
+      "status": "accepted_step02_quality_remediation"
+    },
+    {
+      "chapter_id": "CH01",
+      "event_id": "EV_CH01_WRITER_RESCUE",
+      "choice_id": "ch01_writer_rescue",
+      "historical_preview_sha256": "79bfe25559bcf01ba99b88b428b316b2637ff18d225e68b9bdaaf3cf67ff830a",
+      "accepted_preview_sha256": "5e0266137208738823e8d95e461906d549fa28fa1f54de58df521de87f5dacbe",
+      "status": "accepted_step02_quality_remediation"
+    },
+    {
+      "chapter_id": "CH01",
+      "event_id": "EV_CH01_WRITER_RESCUE",
+      "choice_id": "ch01_writer_leave",
+      "historical_preview_sha256": "69d00e6cf305e4141679fdc67c9e79b0ab2a9d562933a51d5668124b0da8fc8c",
+      "accepted_preview_sha256": "69d00e6cf305e4141679fdc67c9e79b0ab2a9d562933a51d5668124b0da8fc8c",
+      "status": "historical_hash_unchanged"
+    },
+    {
+      "chapter_id": "CH01",
+      "event_id": "EV_CH01_ROOFTOP_SIGNAL",
+      "choice_id": "ch01_signal_keep_broadcast",
+      "historical_preview_sha256": "f976c0eb63e20416dd9acd1c412476bdae2df9171b7d04278512b3ef5a03f3a7",
+      "accepted_preview_sha256": "94af0436347af8d376f41873b1f5b59bde7a5d622c5b908cf8334c8e7ac340d9",
+      "status": "accepted_step02_quality_remediation"
+    },
+    {
+      "chapter_id": "CH01",
+      "event_id": "EV_CH01_ROOFTOP_SIGNAL",
+      "choice_id": "ch01_signal_cut_broadcast",
+      "historical_preview_sha256": "32d204ed3fc0fe90bfd493b0d832b5c6470f840c4f1edb4a13e0912918eddd03",
+      "accepted_preview_sha256": "4ea9825f12dddf992a8364acb2fff36e8cb1df7844343869e25bd1ce9c6b6cff",
+      "status": "accepted_step02_quality_remediation"
+    },
+    {
+      "chapter_id": "CH01",
+      "event_id": "EV_CH01_EXTRACTION",
+      "choice_id": "ch01_extract_finish",
+      "historical_preview_sha256": "0085ecef452d5057c0b4391c31b3110dce4d7b6ac41e075616905afa5f9cd5e7",
+      "accepted_preview_sha256": "46923ee2557c2f5ac909991f916c890db2b324d62ac892bb19a13dc99839b9b0",
+      "status": "accepted_step02_quality_remediation"
+    },
+    {
+      "chapter_id": "CH01",
+      "event_id": "EV_CH01_SIGNAL_CALIBRATION",
+      "choice_id": "ch01_signal_precise",
+      "historical_preview_sha256": "5deed01fc94dd3a3bc88bc54ededc1e46df375784ba00f22c37d2ce6220d5000",
+      "accepted_preview_sha256": "75fbb22eda59593de7e6e02647fd5cbd2200fa147777df9e2c9dcf154a8f5c22",
+      "status": "accepted_truth_repair_exception"
+    },
+    {
+      "chapter_id": "CH02",
+      "event_id": "EV_CH02_ENTRY",
+      "choice_id": "ch02_entry_go",
+      "historical_preview_sha256": "32cf89ad8b91850a0157584a90f67ec405f57246aebc8dab538a7b478d53f58a",
+      "accepted_preview_sha256": "32cf89ad8b91850a0157584a90f67ec405f57246aebc8dab538a7b478d53f58a",
+      "status": "historical_hash_unchanged"
+    },
+    {
+      "chapter_id": "CH02",
+      "event_id": "EV_CH02_MARKET_SWEEP",
+      "choice_id": "ch02_market_storage",
+      "historical_preview_sha256": "7f12b9de3ac1d9287158adcff7c4062cec35ff39a370ec5fff1aa8160405a88c",
+      "accepted_preview_sha256": "7f12b9de3ac1d9287158adcff7c4062cec35ff39a370ec5fff1aa8160405a88c",
+      "status": "historical_hash_unchanged"
+    },
+    {
+      "chapter_id": "CH02",
+      "event_id": "EV_CH02_MARKET_SWEEP",
+      "choice_id": "ch02_market_tents",
+      "historical_preview_sha256": "7e0c859024f79dd34e1c55cbfa91985e296aadf7b7ebd553bcfc3816e4964a9e",
+      "accepted_preview_sha256": "7e0c859024f79dd34e1c55cbfa91985e296aadf7b7ebd553bcfc3816e4964a9e",
+      "status": "historical_hash_unchanged"
+    },
+    {
+      "chapter_id": "CH02",
+      "event_id": "EV_CH02_BLACKMARKET",
+      "choice_id": "ch02_market_trade",
+      "historical_preview_sha256": "d61d04357817b977a321d8b1d5ba0e02fd6cbde4559d50972cdbf01c2db4947d",
+      "accepted_preview_sha256": "8e868c4e463d14822013f70e2beca6b0b4f7883fbc10f143c45aa69d33e2df0e",
+      "status": "accepted_step02_quality_remediation"
+    },
+    {
+      "chapter_id": "CH02",
+      "event_id": "EV_CH02_BLACKMARKET",
+      "choice_id": "ch02_market_rob",
+      "historical_preview_sha256": "4cfd30032ec898e6f6f8580c74429829ee2a65a8c97eeb2eb659de0d927f697f",
+      "accepted_preview_sha256": "9b59a23d3d8aa33a03a41a5110651588f2f99e3d37c5821a839a2eea58959f30",
+      "status": "accepted_step02_quality_remediation"
+    },
+    {
+      "chapter_id": "CH02",
+      "event_id": "EV_CH02_PIER_BARGAIN",
+      "choice_id": "ch02_pier_land",
+      "historical_preview_sha256": "9fd866fe3cdba5487b6f3b1bd38f2999a746a5f8e9f7ab1be46af303b9131f68",
+      "accepted_preview_sha256": "9fd866fe3cdba5487b6f3b1bd38f2999a746a5f8e9f7ab1be46af303b9131f68",
+      "status": "historical_hash_unchanged"
+    },
+    {
+      "chapter_id": "CH02",
+      "event_id": "EV_CH02_EXTRACTION",
+      "choice_id": "ch02_finish",
+      "historical_preview_sha256": "2c2a8bf8b135524f54fb6a93373cd503878d6abfb6f3ac46d482d34dfea64a84",
+      "accepted_preview_sha256": "13d36b33370f6a718d29824783b6f62230463f369f10726b97c75c5cb297a6cc",
+      "status": "accepted_step02_quality_remediation"
+    },
+    {
+      "chapter_id": "CH02",
+      "event_id": "EV_CH02_DRAINAGE_CTRL",
+      "choice_id": "ch02_drainage_open",
+      "historical_preview_sha256": "d934b947d97e5e686d32660a92843fe7c3281e0407575182587f36b55d499f35",
+      "accepted_preview_sha256": "8e8d1b83ae97070314c453f81ca9681091ca93537b7988148a61a0c2d10d9b90",
+      "status": "accepted_step02_quality_remediation"
+    },
+    {
+      "chapter_id": "CH02",
+      "event_id": "EV_CH02_DRAINAGE_CTRL",
+      "choice_id": "ch02_drainage_lock",
+      "historical_preview_sha256": "2dd8845bc65c0566a932543fd1af25801d7a5e4491041678be79bd7f2c90eda6",
+      "accepted_preview_sha256": "a5f2428375b207adfdb9e46a6e78c51fead6eaed759786dd2228c3d841c275d9",
+      "status": "accepted_step02_quality_remediation"
+    },
+    {
+      "chapter_id": "CH03",
+      "event_id": "EV_CH03_BASEMENT_MEET",
+      "choice_id": "ch03_basement_support",
+      "historical_preview_sha256": "c2c9e5eb56d7b8b35cfe09e4857b13cbe8011c97e288c9504a11409b015bfa20",
+      "accepted_preview_sha256": "c2c9e5eb56d7b8b35cfe09e4857b13cbe8011c97e288c9504a11409b015bfa20",
+      "status": "historical_hash_unchanged"
+    },
+    {
+      "chapter_id": "CH03",
+      "event_id": "EV_CH03_VERTICAL_ROUTE",
+      "choice_id": "ch03_vertical_stairs",
+      "historical_preview_sha256": "46561241c1e01e0f190f8fb7e1a8340845e2ab957382eb1548be43f7b20c2a5b",
+      "accepted_preview_sha256": "46561241c1e01e0f190f8fb7e1a8340845e2ab957382eb1548be43f7b20c2a5b",
+      "status": "historical_hash_unchanged"
+    },
+    {
+      "chapter_id": "CH03",
+      "event_id": "EV_CH03_VERTICAL_ROUTE",
+      "choice_id": "ch03_vertical_elevator",
+      "historical_preview_sha256": "f3fac97066fdbc4d179fe285197d6365030ad748e18b066db63850ed58ba92f7",
+      "accepted_preview_sha256": "f3fac97066fdbc4d179fe285197d6365030ad748e18b066db63850ed58ba92f7",
+      "status": "historical_hash_unchanged"
+    },
+    {
+      "chapter_id": "CH03",
+      "event_id": "EV_CH03_VERTICAL_ROUTE",
+      "choice_id": "ch03_vertical_outer",
+      "historical_preview_sha256": "af69735debaa5ce537c7463c2033234828b120b1ac4f210903ef29add32316e5",
+      "accepted_preview_sha256": "af69735debaa5ce537c7463c2033234828b120b1ac4f210903ef29add32316e5",
+      "status": "historical_hash_unchanged"
+    },
+    {
+      "chapter_id": "CH03",
+      "event_id": "EV_CH03_POWER_ROUTING",
+      "choice_id": "ch03_power_elevator",
+      "historical_preview_sha256": "6fe03911afd644cef56d9c9d5a61cd683f48a7e84b4cea1af3786e595f5207e5",
+      "accepted_preview_sha256": "6fe03911afd644cef56d9c9d5a61cd683f48a7e84b4cea1af3786e595f5207e5",
+      "status": "historical_hash_unchanged"
+    },
+    {
+      "chapter_id": "CH03",
+      "event_id": "EV_CH03_POWER_ROUTING",
+      "choice_id": "ch03_power_lower",
+      "historical_preview_sha256": "40cbf4fe79f24973389217cffd062289a22fe331dbc0c26a7205ea7a3bd705e7",
+      "accepted_preview_sha256": "40cbf4fe79f24973389217cffd062289a22fe331dbc0c26a7205ea7a3bd705e7",
+      "status": "historical_hash_unchanged"
+    },
+    {
+      "chapter_id": "CH03",
+      "event_id": "EV_CH03_UPPER_NEGOTIATION",
+      "choice_id": "ch03_negotiate_both",
+      "historical_preview_sha256": "bcca7e20acd1fe249af001a646f1e79e331c6af3dd7da0471234049a48f8bd4c",
+      "accepted_preview_sha256": "5b7ed0524bfb78fe059839e1a1a9097da86a776c90c8d1ee47039c4e1d61c393",
+      "status": "accepted_step02_quality_remediation"
+    },
+    {
+      "chapter_id": "CH03",
+      "event_id": "EV_CH03_SKYBRIDGE",
+      "choice_id": "ch03_bridge_signal",
+      "historical_preview_sha256": "320b00d48d8437fe7cbfc364ebb70e6597d713bc5dd1894ae22e35c85179509e",
+      "accepted_preview_sha256": "335d2fd32d391d9167c029fa803ba95b00e069642e67dbe6ee1b17255127264f",
+      "status": "accepted_step02_quality_remediation"
+    },
+    {
+      "chapter_id": "CH03",
+      "event_id": "EV_CH03_SKYBRIDGE",
+      "choice_id": "ch03_bridge_silent",
+      "historical_preview_sha256": "2a606e8fa7f98bbf541eea689e9953b3dba6ffbdc7286d2490a43b0097f29e59",
+      "accepted_preview_sha256": "24bffe1a401be116779ca1aebfc7faadd824a4dcce7bc90ca26d97892114d3dc",
+      "status": "accepted_step02_quality_remediation"
+    },
+    {
+      "chapter_id": "CH04",
+      "event_id": "EV_CH04_COLD_ALLOC",
+      "choice_id": "ch04_cold_record",
+      "historical_preview_sha256": "41245b82e76e3db03f73fff8df3195e5fc05a0ea79b538cc90867a4752745409",
+      "accepted_preview_sha256": "823141350a2789dd7c78de6f58c6fd9833fbd96915f1b3e6a375aba02bfe7966",
+      "status": "accepted_truth_repair_exception"
+    },
+    {
+      "chapter_id": "CH04",
+      "event_id": "EV_CH04_COLD_ALLOC",
+      "choice_id": "ch04_cold_locals",
+      "historical_preview_sha256": "f4ed3a5508a1e58ddcedc5f6b11e672581b54ee0856f731daa0cceaf8ce2857e",
+      "accepted_preview_sha256": "d39b3727d72d73f9d8824ecb84631017126f7220579f9a0c874f9553ce543f8c",
+      "status": "accepted_truth_repair_exception"
+    },
+    {
+      "chapter_id": "CH04",
+      "event_id": "EV_CH04_ROUTE_SELECTION",
+      "choice_id": "ch04_route_delivery",
+      "historical_preview_sha256": "ef0f67f04d04dca5165dc455d0fe718ec8b563421c9caa33fde08c4639941701",
+      "accepted_preview_sha256": "ef0f67f04d04dca5165dc455d0fe718ec8b563421c9caa33fde08c4639941701",
+      "status": "historical_hash_unchanged"
+    },
+    {
+      "chapter_id": "CH04",
+      "event_id": "EV_CH04_SECURITY_BADGES",
+      "choice_id": "ch04_badge_forge",
+      "historical_preview_sha256": "18ccc0d4dfe9df6e9f4cb918bd448ab1b6a649912c157cafab8383e72ee77923",
+      "accepted_preview_sha256": "b59890312bfd7cb05b491551eaf8ad89139cc9816db480b7c617aee40d83dd15",
+      "status": "accepted_truth_repair_exception"
+    },
+    {
+      "chapter_id": "CH04",
+      "event_id": "EV_CH04_LINE_DECISION",
+      "choice_id": "ch04_line_on",
+      "historical_preview_sha256": "ed1d3abdfbb33034ca84ca0f20736d887cea12509cf3ab5a9a85414c41cca9fd",
+      "accepted_preview_sha256": "d7ca0e278241950d4b8a31c15ebb2e948e462c4258c32d6fed5a5681dc43fe25",
+      "status": "accepted_step02_quality_remediation"
+    },
+    {
+      "chapter_id": "CH04",
+      "event_id": "EV_CH04_LINE_DECISION",
+      "choice_id": "ch04_line_off",
+      "historical_preview_sha256": "72c352e75ff70132c5aafaad2802641f7b732fcce6e90c09a82b9e95c77db221",
+      "accepted_preview_sha256": "3a064186b3b1b0e8eb64f1ad567baa4096938895915172f418f87174dbbe277f",
+      "status": "accepted_step02_quality_remediation"
+    },
+    {
+      "chapter_id": "CH04",
+      "event_id": "EV_CH04_EXTRACTION_PREP",
+      "choice_id": "ch04_extract_sort",
+      "historical_preview_sha256": "14af44c8b9caddbe267c9c64ee622852b238813aa53d4bd8a03ae47aae97bcc8",
+      "accepted_preview_sha256": "280710e9cec5314003dcb7ebe781c725b126b50bb75ddfe9206f44d558dba5fb",
+      "status": "accepted_step02_quality_remediation"
+    },
+    {
+      "chapter_id": "CH04",
+      "event_id": "EV_CH04_EXTRACTION_PREP",
+      "choice_id": "ch04_extract_run",
+      "historical_preview_sha256": "cef976e5f9810ec669a9280726b08bca6dc90e45b758cd77dd41068bb4fcdd4b",
+      "accepted_preview_sha256": "05654eea20cde500b3706877219c026a8f3269555c48f43e6981721c0275fe0d",
+      "status": "accepted_step02_quality_remediation"
+    },
+    {
+      "chapter_id": "CH05",
+      "event_id": "EV_CH05_LOBBY_MAPPING",
+      "choice_id": "ch05_lobby_map",
+      "historical_preview_sha256": "1f87efb6c87c197b1f4133dc84c3193f961f4162fb736d9d3a53bb097109bb92",
+      "accepted_preview_sha256": "1f87efb6c87c197b1f4133dc84c3193f961f4162fb736d9d3a53bb097109bb92",
+      "status": "historical_hash_unchanged"
+    },
+    {
+      "chapter_id": "CH05",
+      "event_id": "EV_CH05_LOBBY_MAPPING",
+      "choice_id": "ch05_lobby_logs",
+      "historical_preview_sha256": "913a700847084a4afec3b0b28017205983897a99c6cd2c370b3f51969867fe11",
+      "accepted_preview_sha256": "913a700847084a4afec3b0b28017205983897a99c6cd2c370b3f51969867fe11",
+      "status": "historical_hash_unchanged"
+    },
+    {
+      "chapter_id": "CH05",
+      "event_id": "EV_CH05_COOLING_ROUTE",
+      "choice_id": "ch05_cooling_stable",
+      "historical_preview_sha256": "3f0419462c6d936552ecf7152c511946679982a42c243cb4a212c70d58718da1",
+      "accepted_preview_sha256": "3f0419462c6d936552ecf7152c511946679982a42c243cb4a212c70d58718da1",
+      "status": "historical_hash_unchanged"
+    },
+    {
+      "chapter_id": "CH05",
+      "event_id": "EV_CH05_COOLING_ROUTE",
+      "choice_id": "ch05_cooling_bypass",
+      "historical_preview_sha256": "851c223388d19e9748d74b7851316a87eba3eab88409ed9c9986b40c907f81cd",
+      "accepted_preview_sha256": "851c223388d19e9748d74b7851316a87eba3eab88409ed9c9986b40c907f81cd",
+      "status": "historical_hash_unchanged"
+    },
+    {
+      "chapter_id": "CH05",
+      "event_id": "EV_CH05_KIM_ARA",
+      "choice_id": "ch05_ara_first",
+      "historical_preview_sha256": "0426e7d6738e5365d14f6f3575a6c648ca9c378def38c71b236a55d8ace9a2b6",
+      "accepted_preview_sha256": "8f1dce2cd9b6159c639f8d0080b2f47a757e84e82ebc3fdefc7f0460dc840647",
+      "status": "accepted_truth_repair_exception"
+    },
+    {
+      "chapter_id": "CH05",
+      "event_id": "EV_CH05_KIM_ARA",
+      "choice_id": "ch05_ara_wait",
+      "historical_preview_sha256": "104e1d7942bb9d6a87007f3ca4b30d3d1e5c413c89fff9f0d8a749d23a50b20d",
+      "accepted_preview_sha256": "af691f12d9e673a7a75c4ef1fe9f857e7032c787fa0f016b757f9afb0700f878",
+      "status": "accepted_step02_quality_remediation"
+    },
+    {
+      "chapter_id": "CH05",
+      "event_id": "EV_CH05_DATA_ACCESS",
+      "choice_id": "ch05_data_record",
+      "historical_preview_sha256": "71b21b8ae58b882d83dbf2834a531a946181696ea9f46d27408037baa85c79fd",
+      "accepted_preview_sha256": "03b17694abe2f6f49d05e6b4007fa35f9be83535f8fd8d0561c2567bc2c29df0",
+      "status": "accepted_truth_repair_exception"
+    },
+    {
+      "chapter_id": "CH05",
+      "event_id": "EV_CH05_DATA_ACCESS",
+      "choice_id": "ch05_data_limited",
+      "historical_preview_sha256": "1afcd6a494c64e5a83a6586b0c44b21177b76fd4742f51ca3921abe91643c5e8",
+      "accepted_preview_sha256": "43485c78dacb7954d9b38a57a26e5d2b3e30cb5cc855d0cfe80660374cd38c4a",
+      "status": "accepted_truth_repair_exception"
+    },
+    {
+      "chapter_id": "CH05",
+      "event_id": "EV_CH05_DATA_ACCESS",
+      "choice_id": "ch05_data_broadcast",
+      "historical_preview_sha256": "3656a6e3c5b090ab531b159a5b1d7ce3bf6f54ebf3b7fb5dc5efd948f50a9566",
+      "accepted_preview_sha256": "ccdef59c046ff8328c660383ed1ab7b05b1b8d3409ebca9cafaa71e249d23dfd",
+      "status": "accepted_truth_repair_exception"
+    },
+    {
+      "chapter_id": "CH05",
+      "event_id": "EV_CH05_BOSS_LINES",
+      "choice_id": "ch05_core_break",
+      "historical_preview_sha256": "4f148b48960cd9bb2b8aa701b92e1ca5af1deace391382c27b1d77585e923a9c",
+      "accepted_preview_sha256": "4f148b48960cd9bb2b8aa701b92e1ca5af1deace391382c27b1d77585e923a9c",
+      "status": "historical_hash_unchanged"
+    },
+    {
+      "chapter_id": "CH05",
+      "event_id": "EV_CH05_COOLING_BREACH",
+      "choice_id": "ch05_cooling_break",
+      "historical_preview_sha256": "edc034c44d59f4c9849c0cc0ef25833d1891b529ebaf42ba1db07f542496bfbb",
+      "accepted_preview_sha256": "4d001cb1307d943d6dbce1951085db4ffbefa3cca2f257534968aa26daf8327d",
+      "status": "accepted_truth_repair_exception"
+    },
+    {
+      "chapter_id": "CH05",
+      "event_id": "EV_CH05_DATA_SANITIZE",
+      "choice_id": "ch05_data_sanitize",
+      "historical_preview_sha256": "9db3c1fe9ca396304dda4e351ae87d32813542871a9f6e3b68b84a538036d2c5",
+      "accepted_preview_sha256": "ce19acc134e8a50342318914f101ebb0c09d4e9a4e90f364eda412f68a5a151c",
+      "status": "accepted_step02_quality_remediation"
+    }
+  ],
+  "accepted_step02_quality_remediation_count": 20,
+  "redeclarations": [
+    {
+      "approval": "USER-20261127-P1-R221-UNLOCK-BATTLE-ENDING",
+      "declared_on": "2026-11-27",
+      "decision": "user approved re-declaring the four frozen previews that carried a system-voice, raid or lower-floor wording (11-24 battle design + ending verdict, 11-27 go ahead); the audit keeps its strict hash check against the new accepted hashes",
+      "previous_accepted_string_projection_sha256": "3c2d65dc8a545b33059579655a91ecca6b64dd3dbc82f1f8abaca574a849c84c",
+      "rows": [
+        {
+          "choice_id": "ch04_line_on",
+          "status": "accepted_step02_quality_remediation",
+          "previous_accepted_preview_sha256": "98a818b011c7b3abb78db515705695138b39e58066714184b160b780462dccc1",
+          "new_accepted_preview_sha256": "d7ca0e278241950d4b8a31c15ebb2e948e462c4258c32d6fed5a5681dc43fe25",
+          "historical_preview_sha256": "ed1d3abdfbb33034ca84ca0f20736d887cea12509cf3ab5a9a85414c41cca9fd",
+          "reason": "「잠실 하층」 표기를 앱·다른 미리보기와 같은 「잠실 아래층」으로, 「긴장 1」을 「누적 부담 1」로 맞춤(효과 수치는 그대로)"
+        },
+        {
+          "choice_id": "ch04_line_off",
+          "status": "accepted_step02_quality_remediation",
+          "previous_accepted_preview_sha256": "d569bf1c07d8000b551de9e088e5bc831dfa995a1773af773ffa11ace782467e",
+          "new_accepted_preview_sha256": "3a064186b3b1b0e8eb64f1ad567baa4096938895915172f418f87174dbbe277f",
+          "historical_preview_sha256": "72c352e75ff70132c5aafaad2802641f7b732fcce6e90c09a82b9e95c77db221",
+          "reason": "「잠실 하층」 표기를 앱·다른 미리보기와 같은 「잠실 아래층」으로 맞춤(효과 수치는 그대로)"
+        },
+        {
+          "choice_id": "ch04_extract_run",
+          "status": "accepted_step02_quality_remediation",
+          "previous_accepted_preview_sha256": "cb3f66f5764491c1db4539721e9e16a3c66b1e9d7597b40c13bbd5abb565d066",
+          "new_accepted_preview_sha256": "05654eea20cde500b3706877219c026a8f3269555c48f43e6981721c0275fe0d",
+          "historical_preview_sha256": "cef976e5f9810ec669a9280726b08bca6dc90e45b758cd77dd41068bb4fcdd4b",
+          "reason": "게임에 없는 말 「다음 레이드」를 게임이 쓰는 「다음 교전」으로 맞춤(효과 수치는 그대로)"
+        },
+        {
+          "choice_id": "ch05_ara_first",
+          "status": "accepted_truth_repair_exception",
+          "previous_accepted_preview_sha256": "d9a62eb19bd9cbf0d52ca4b6f0c28c98dd09c14b70c4bc9ca44a0d0446d433e0",
+          "new_accepted_preview_sha256": "8f1dce2cd9b6159c639f8d0080b2f47a757e84e82ebc3fdefc7f0460dc840647",
+          "historical_preview_sha256": "0426e7d6738e5365d14f6f3575a6c648ca9c378def38c71b236a55d8ace9a2b6",
+          "reason": "시스템 말투 「연민 점수 3, 생존 상태를 기록한다」를 사람 말 「연민 점수가 3 오른다. 김아라는 살아남는다」로, 「잠실 하층」을 「잠실 아래층」으로 맞춤(효과 수치는 그대로)"
+        }
+      ]
+    }
+  ]
+}

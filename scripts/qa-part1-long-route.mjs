@@ -1,9 +1,46 @@
-import { chromium } from "playwright";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { spawn } from "node:child_process";
+import { runLongRouteFallback } from "./part1-no-playwright-qa.mjs";
+
+let chromium = null;
+let playwrightLoadError = null;
+try {
+  ({ chromium } = await import("playwright"));
+} catch (error) {
+  playwrightLoadError = error;
+}
 
 const baseUrl = process.argv[2] ?? "http://127.0.0.1:5171/";
-const rootOutDir = path.join("output", "part1-long-route");
+const rootOutDir = process.env.P1_QA_OUT_DIR || path.join("output", "part1-long-route");
+
+async function isReachable(url) {
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(1500) });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function startBoundedDevServer(url) {
+  if (await isReachable(url)) return null;
+  const parsed = new URL(url);
+  if (parsed.hostname !== "127.0.0.1" && parsed.hostname !== "localhost") {
+    throw new Error(`qa_refuses_to_start_nonlocal_server:${url}`);
+  }
+  const child = spawn(process.execPath, [
+    "node_modules/vite/bin/vite.js", "--config", "apps/part1/vite.config.ts",
+    "--host", parsed.hostname, "--port", parsed.port || "5171", "--strictPort",
+  ], { cwd: process.cwd(), windowsHide: true, stdio: "ignore" });
+  for (let attempt = 0; attempt < 60; attempt += 1) {
+    if (await isReachable(url)) return child;
+    if (child.exitCode !== null) throw new Error(`qa_dev_server_exited:${child.exitCode}`);
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  child.kill();
+  throw new Error(`qa_dev_server_timeout:${url}`);
+}
 
 const routes = [
   {
@@ -38,6 +75,9 @@ const chapters = [
 ];
 
 const issueSummary = () => ({ consoleErrors: [], pageErrors: [], badResponses: [], failedRequests: [] });
+const isExternalFontRequest = (url) => /^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//u.test(url);
+const isBenignMediaAbort = (request) => request.failure()?.errorText === "net::ERR_ABORTED"
+  && /\.(?:mp3|wav|ogg|png|jpe?g|webp|gif)(?:[?#]|$)/iu.test(request.url());
 
 async function writeJson(filePath, data) {
   await fs.mkdir(path.dirname(filePath), { recursive: true });
@@ -47,12 +87,16 @@ async function writeJson(filePath, data) {
 async function bootPage(browser, routeId, issues) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   page.on("console", (msg) => {
-    if (msg.type() === "error") issues.consoleErrors.push(msg.text());
+    if (msg.type() === "error" && !isExternalFontRequest(msg.location().url ?? "")) issues.consoleErrors.push(msg.text());
   });
   page.on("pageerror", (err) => issues.pageErrors.push(err.message));
-  page.on("requestfailed", (req) => issues.failedRequests.push({ url: req.url(), failure: req.failure()?.errorText }));
+  page.on("requestfailed", (req) => {
+    if (!isExternalFontRequest(req.url()) && !isBenignMediaAbort(req)) {
+      issues.failedRequests.push({ url: req.url(), failure: req.failure()?.errorText });
+    }
+  });
   page.on("response", (res) => {
-    if (res.status() >= 400) issues.badResponses.push({ status: res.status(), url: res.url() });
+    if (res.status() >= 400 && !isExternalFontRequest(res.url())) issues.badResponses.push({ status: res.status(), url: res.url() });
   });
   await page.addInitScript(() => {
     localStorage.removeItem("donggri-part1-survival-save-v1");
@@ -83,8 +127,20 @@ async function screenState(page) {
   });
 }
 
-async function screenshot(page, outDir, name) {
-  await page.screenshot({ path: path.join(outDir, `${name}.png`), fullPage: true }).catch(() => undefined);
+async function screenshot(page, outDir, name, routeResult) {
+  const fileName = `${name}.png`;
+  const outputPath = path.join(outDir, fileName);
+  const capture = await page.evaluate(() => ({
+    width: window.innerWidth,
+    height: Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, window.innerHeight),
+  }));
+  if (capture.width !== 390 || !Number.isInteger(capture.height) || capture.height < 844) {
+    throw new Error(`long_route_capture_bounds_invalid:${fileName}:${capture.width}x${capture.height}`);
+  }
+  await page.screenshot({ path: outputPath, clip: { x: 0, y: 0, width: capture.width, height: capture.height } });
+  const stat = await fs.stat(outputPath);
+  if (!stat.isFile() || stat.size < 33) throw new Error(`long_route_screenshot_receipt_invalid:${fileName}`);
+  routeResult.screenshotReceipts.push({ name: fileName, bytes: stat.size });
 }
 
 async function handleDeadline(page, outDir, routeResult, label) {
@@ -93,7 +149,7 @@ async function handleDeadline(page, outDir, routeResult, label) {
     const state = await screenState(page);
     if (state.screen !== "DEADLINE_CONSEQUENCE") return;
     routeResult.deadlineConsequences.push({ label, event: state.pendingDeadlineEvent });
-    await screenshot(page, outDir, `${label}-deadline-${guard}`);
+    await screenshot(page, outDir, `${label}-deadline-${guard}`, routeResult);
     const button = page.locator("button.primary-action").first();
     if (await button.count()) {
       await button.click();
@@ -106,6 +162,11 @@ async function handleDeadline(page, outDir, routeResult, label) {
 }
 
 async function clickChoice(page, mode, routeResult) {
+  const decisionLauncher = page.locator(".ch01-decision-launcher");
+  if (await decisionLauncher.isVisible().catch(() => false)) {
+    await decisionLauncher.click();
+    await page.waitForTimeout(120);
+  }
   const buttons = page.locator(".choice-card:not([disabled])");
   const count = await buttons.count();
   if (count === 0) return false;
@@ -128,7 +189,7 @@ async function handleBattle(page, outDir, route, routeResult, label) {
     if (debug?.offeredPatterns?.length) {
       routeResult.encounters.push({ label, attempt: guard, offeredPatterns: debug.offeredPatterns });
     }
-    await screenshot(page, outDir, `${label}-battle-${guard}`);
+    await screenshot(page, outDir, `${label}-battle-${guard}`, routeResult);
     await page.waitForSelector(".encounter-buttons button:not([disabled])", { timeout: 2500 }).catch(() => undefined);
     const stateAfterWait = await screenState(page);
     if (stateAfterWait.screen !== "BATTLE") return;
@@ -169,7 +230,7 @@ async function runRest(page, outDir, routeResult, kind, label) {
   }, kind);
   routeResult.recoveryOptions += 1;
   await page.waitForTimeout(450);
-  await screenshot(page, outDir, `${label}-rest-${kind}`);
+  await screenshot(page, outDir, `${label}-rest-${kind}`, routeResult);
   await handleDeadline(page, outDir, routeResult, `${label}-rest-${kind}`);
 }
 
@@ -181,7 +242,7 @@ async function triggerEvent(page, outDir, route, routeResult, chapterId, eventId
     routeResult.softLocks.push({ label, reason: `trigger failed: ${String(error)}` });
   });
   await page.waitForTimeout(850);
-  await screenshot(page, outDir, `${label}-start`);
+  await screenshot(page, outDir, `${label}-start`, routeResult);
   await handleDeadline(page, outDir, routeResult, `${label}-start`);
 
   let state = await screenState(page);
@@ -209,7 +270,7 @@ async function forceDeadlineIfNeeded(page, outDir, route, routeResult, chapterId
     }
   });
   await page.waitForTimeout(500);
-  await screenshot(page, outDir, `${chapterId}-forced-deadline`);
+  await screenshot(page, outDir, `${chapterId}-forced-deadline`, routeResult);
   await handleDeadline(page, outDir, routeResult, `${chapterId}-forced`);
 }
 
@@ -228,6 +289,7 @@ async function runRoute(browser, route) {
     recoveryOptions: 0,
     softLocks: [],
     nonInteractiveEvents: [],
+    screenshotReceipts: [],
     finalState: null,
     reachedCh05Ending: false,
   };
@@ -251,23 +313,35 @@ async function runRoute(browser, route) {
   });
   await page.waitForTimeout(900);
   await handleDeadline(page, outDir, routeResult, "final");
-  await screenshot(page, outDir, "final");
+  await screenshot(page, outDir, "final", routeResult);
 
   routeResult.finalState = await screenState(page);
   routeResult.reachedCh05Ending = routeResult.finalState.screen === "RESULT" && routeResult.finalState.chapterId === "CH05";
   routeResult.finishedAt = new Date().toISOString();
+  if (routeResult.screenshotReceipts.length === 0 || new Set(routeResult.screenshotReceipts.map((row) => row.name)).size !== routeResult.screenshotReceipts.length) {
+    throw new Error(`long_route_screenshot_receipt_set_invalid:${route.id}`);
+  }
   await writeJson(path.join(outDir, "result.json"), routeResult);
   await page.close();
   return routeResult;
 }
 
 await fs.mkdir(rootOutDir, { recursive: true });
+if (!chromium && process.env.P1_QA_REQUIRE_PLAYWRIGHT === "1") throw playwrightLoadError;
+if (!chromium) {
+  await runLongRouteFallback({ baseUrl, rootOutDir, routes, chapters, error: playwrightLoadError });
+  process.exit();
+}
+
+const ownedServer = await startBoundedDevServer(baseUrl);
 const browser = await chromium.launch({ headless: true });
 const results = [];
-for (const route of routes) {
-  results.push(await runRoute(browser, route));
+try {
+  for (const route of routes) results.push(await runRoute(browser, route));
+} finally {
+  await browser.close();
+  if (ownedServer) ownedServer.kill();
 }
-await browser.close();
 
 const summary = {
   baseUrl,
@@ -286,7 +360,7 @@ const summary = {
     finalChapter: result.finalState?.chapterId,
   })),
 };
-summary.pass = summary.routes.some((route) => route.reachedCh05Ending)
+summary.pass = summary.routes.every((route) => route.reachedCh05Ending)
   && summary.routes.every((route) => route.softLocks === 0)
   && summary.routes.every((route) => route.consoleErrors === 0 && route.pageErrors === 0 && route.failedRequests === 0)
   && summary.routes.some((route) => route.recoveryOptions >= 2)

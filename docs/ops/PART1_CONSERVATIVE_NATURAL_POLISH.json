@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-05-19T16:59:07.062Z",
+  "chapters": {
+    "CH01": {
+      "choices": 73,
+      "outcomeEvents": 0
+    },
+    "CH02": {
+      "choices": 91,
+      "outcomeEvents": 32
+    },
+    "CH03": {
+      "choices": 95,
+      "outcomeEvents": 41
+    },
+    "CH04": {
+      "choices": 61,
+      "outcomeEvents": 27
+    },
+    "CH05": {
+      "choices": 73,
+      "outcomeEvents": 31
+    }
+  },
+  "choicesPolished": 393,
+  "outcomeEventsPolished": 131
+}

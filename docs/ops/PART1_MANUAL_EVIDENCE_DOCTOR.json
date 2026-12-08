@@ -1,0 +1,211 @@
+{
+  "schema": "donggrol.part1.manual_evidence_doctor.v1",
+  "generated_at": "2026-08-12T22:15:48.911Z",
+  "input": "docs\\ops\\PART1_MANUAL_EVIDENCE_FILLED.json",
+  "status": "missing_input",
+  "pass": true,
+  "public_go_allowed": false,
+  "declared_public_test_ready": false,
+  "real_evidence_ready": false,
+  "import_ready": false,
+  "unsafe_false_ready_detected": false,
+  "substance_guard_pass": false,
+  "substance_guard_blocker_count": 0,
+  "substance_guard": {
+    "schema": "donggrol.part1.manual_evidence_substance_guard.v1",
+    "status": "waiting_for_filled_evidence",
+    "pass": false,
+    "blockers": [],
+    "warnings": []
+  },
+  "manual_session_challenge_freshness_pass": false,
+  "manual_session_challenge_freshness_blocker_count": 0,
+  "manual_session_challenge_freshness_guard": {
+    "schema": "donggrol.part1.manual_session_challenge_audit_result.v1",
+    "status": "waiting_for_filled_evidence",
+    "pass": false,
+    "blockers": [],
+    "warnings": []
+  },
+  "manual_session_challenge_pass": false,
+  "manual_session_challenge_blocker_count": 0,
+  "manual_session_challenge_guard": {
+    "schema": "donggrol.part1.manual_session_challenge_evidence.v1",
+    "status": "waiting_for_filled_evidence",
+    "pass": false,
+    "required": false,
+    "challenge_nonce": "31983E35192E8AF8",
+    "challenge_phrase": "DGB-P1-31983E35192E8AF8",
+    "blockers": [],
+    "warnings": []
+  },
+  "manual_session_challenge_asset_binding_pass": false,
+  "manual_session_challenge_asset_binding_blocker_count": 0,
+  "manual_session_challenge_asset_binding_guard": {
+    "schema": "donggrol.part1.manual_session_challenge_asset_binding.v1",
+    "status": "waiting_for_filled_evidence",
+    "pass": false,
+    "required": false,
+    "challenge_nonce": "31983E35192E8AF8",
+    "challenge_phrase": "DGB-P1-31983E35192E8AF8",
+    "evidence_hash_count": 0,
+    "manifest_file_count": 0,
+    "matched_file_count": 0,
+    "phrase_bound_file_count": 0,
+    "matched_files": [],
+    "blockers": [],
+    "warnings": []
+  },
+  "missing": [
+    "docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json 없음",
+    "MANUAL-001: 사람 TTS 20-line 청취 증거 필요",
+    "MANUAL-002: runtime/Chatterbox 20/20 결정 및 regen/waiver 필요",
+    "MANUAL-003: 실제 모바일 360-430px/audio unlock/asset SHA-256 증거 필요"
+  ],
+  "warnings": [],
+  "errors": [],
+  "gates": {
+    "MANUAL-001": {
+      "status": "pending"
+    },
+    "MANUAL-002": {
+      "status": "pending"
+    },
+    "MANUAL-003": {
+      "status": "pending"
+    }
+  },
+  "field_checklist": [
+    {
+      "id": "FIELD-001",
+      "gate": "MANUAL-001",
+      "status": "pending",
+      "target": "tts.rows_detail[0..19].total",
+      "ready_when": "20 human listening scores exist and average is >= 90",
+      "source": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.html"
+    },
+    {
+      "id": "FIELD-002",
+      "gate": "MANUAL-001",
+      "status": "pending",
+      "target": "tts.rows_detail[0..19].acting/korean/scene/technical/runtime",
+      "ready_when": "all reviewer sub-scores are filled from real listening, not autofill",
+      "source": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.html"
+    },
+    {
+      "id": "FIELD-003",
+      "gate": "MANUAL-001",
+      "status": "pending",
+      "target": "tts.critical_defect_count and rows_detail[].note",
+      "ready_when": "critical_defect_count is 0 and every risk note is resolved",
+      "source": "human TTS listening session"
+    },
+    {
+      "id": "FIELD-004",
+      "gate": "MANUAL-002",
+      "status": "pending",
+      "target": "regeneration.keep_runtime_rows/promote_chatterbox_rows/regen_candidate_rows/waiver_rows",
+      "ready_when": "exactly 20 runtime/Chatterbox decisions are present",
+      "source": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.html"
+    },
+    {
+      "id": "FIELD-005",
+      "gate": "MANUAL-002",
+      "status": "pending",
+      "target": "regeneration.decision_owner and regeneration.notes",
+      "ready_when": "owner and notes explain every regen or waiver decision",
+      "source": "operator judgement after listening"
+    },
+    {
+      "id": "FIELD-006",
+      "gate": "MANUAL-002",
+      "status": "pending",
+      "target": "tts.runtime_audio_set_fingerprint and rows_detail[].runtime_sha256",
+      "ready_when": "fingerprint and row hashes match the current comparison packet",
+      "source": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.json"
+    },
+    {
+      "id": "FIELD-007",
+      "gate": "MANUAL-003",
+      "status": "pending",
+      "target": "mobile.device_model, mobile.os_browser, mobile.viewport_width",
+      "ready_when": "physical phone or Toss-like WebView is 360-430px wide",
+      "source": "physical mobile session"
+    },
+    {
+      "id": "FIELD-008",
+      "gate": "MANUAL-003",
+      "status": "pending",
+      "target": "mobile.first_three_minute_score",
+      "ready_when": "first-three-minute human score is >= 90",
+      "source": "physical mobile playthrough"
+    },
+    {
+      "id": "FIELD-009",
+      "gate": "MANUAL-003",
+      "status": "pending",
+      "target": "mobile.test_started_at, mobile.audio_unlock_observed_at, mobile.first_three_minute_completed_at",
+      "ready_when": "timestamps are ISO-like; completion is at least 180 seconds after session start",
+      "source": "physical mobile session"
+    },
+    {
+      "id": "FIELD-010",
+      "gate": "MANUAL-003",
+      "status": "pending",
+      "target": "mobile.screenshot_sha256 or mobile.video_sha256",
+      "ready_when": "at least one SHA-256 matches docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json",
+      "source": "npm run ops:part1:evidence-assets"
+    },
+    {
+      "id": "FIELD-011",
+      "gate": "MANUAL-003",
+      "status": "pending",
+      "target": "mobile.audio_unlock_result, mobile.public_test_decision, mobile.notes",
+      "ready_when": "audio_unlock_result=pass, public_test_decision=go, notes include concrete audio/navigation/scroll/viewport/hash observations",
+      "source": "operator mobile evidence notes"
+    },
+    {
+      "id": "FIELD-012",
+      "gate": "IMPORT",
+      "status": "pending",
+      "target": "template_only=false and public_test_ready=true",
+      "ready_when": "all MANUAL gates pass; otherwise keep Public GO closed",
+      "source": "npm run ops:part1:manual-evidence-doctor"
+    },
+    {
+      "id": "FIELD-013",
+      "gate": "MANUAL-003",
+      "status": "pending",
+      "target": "manual_session_challenge.* and mobile notes",
+      "ready_when": "current challenge phrase is visible in screenshot/video and repeated in filled JSON notes",
+      "source": "docs/ops/PART1_MANUAL_SESSION_CHALLENGE.json"
+    },
+    {
+      "id": "FIELD-014",
+      "gate": "MANUAL-003",
+      "status": "pending",
+      "target": "asset_manifest.files[].visible_text_transcript",
+      "ready_when": "matched screenshot/video asset sidecar transcript contains the current challenge phrase with operator_visual_ack=true",
+      "source": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json"
+    },
+    {
+      "id": "FIELD-015",
+      "gate": "MANUAL-003",
+      "status": "pending",
+      "target": "docs/ops/PART1_MANUAL_SESSION_CHALLENGE.json",
+      "ready_when": "challenge nonce, phrase, and source hash match the current packet, TTS comparison, and 950 scorecard",
+      "source": "npm run ops:part1:manual-session-challenge"
+    }
+  ],
+  "field_checklist_total": 15,
+  "field_checklist_pending": 15,
+  "action_plan": [
+    "Create the filled evidence file only from real operator input; do not fabricate scores or mobile proof.",
+    "Use docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.html for the 20 TTS rows.",
+    "Use docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.html for runtime/Chatterbox decisions.",
+    "Use a physical 360-430px phone or Toss-like WebView for MANUAL-003.",
+    "Run npm run ops:part1:evidence-assets after placing screenshot/video proof under the manual evidence asset folder.",
+    "Run npm run ops:part1:manual-evidence-doctor again and import only when import_ready=true."
+  ],
+  "import_blocked_until": "MANUAL-001, MANUAL-002, MANUAL-003 pass with real evidence and public_test_ready=true"
+}

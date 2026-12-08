@@ -5,6 +5,11 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./styles.css": "./src/styles/index.css"
+    "./ending-resolver": "./src/content/part1EndingResolver.ts",
+    "./styles.css": "./src/styles/index.css",
+    "./campaign-handoff": "./src/services/campaignHandoff.ts",
+    "./part1-assets": "./src/assets/part1RuntimeAssetUrls.ts",
+    "./part1-media-index": "./src/assets/part1ImmutableMediaIndex.ts",
+    "./game-types": "./src/types/game.ts"
   }
 }

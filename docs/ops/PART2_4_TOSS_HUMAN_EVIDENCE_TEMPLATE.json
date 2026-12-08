@@ -1,0 +1,577 @@
+{
+  "schema": "donggrol.part2_4.toss_human_evidence_template.v1",
+  "template_only": true,
+  "use_as_proof": false,
+  "autofill_allowed": false,
+  "autofill_used": false,
+  "source_binding": {
+    "completion_seal_registry_schema": "donggrol.part_completion_seal_registry.v1",
+    "human_evidence_packet_schema": "donggrol.part2_4.human_evidence_packet.v1",
+    "human_evidence_packet_fingerprint": "7b818357b3ad2fd7b913851ab5566dadc7a9f8b5a69af7ba57469f05fdb8ef51",
+    "part_source_fingerprints": {
+      "P2": {
+        "algorithm": "sha256-stable-path-content-v1",
+        "sha256": "9b35be2eb8d78cb563f0afb9994ff6a54e15477e6930576cd0e52380479b044e"
+      },
+      "P3": {
+        "algorithm": "sha256-stable-path-content-v1",
+        "sha256": "07ff482defa8ccf6c8ee6663aa5e303f4b5d435560bd6d7a4db2f7dda4c23363"
+      },
+      "P4": {
+        "algorithm": "sha256-stable-path-content-v1",
+        "sha256": "2a23140795761eb07a8afac1a03051790656e84e59a4af9ed70b67a01680ce41"
+      }
+    }
+  },
+  "evidence_rules": {
+    "evidence_id_pattern": "^DGB-(P2|P3|P4)-(BLIND|WEB|TOSS|ADRAIL|BLACKOUT|SAVE)-[0-9]{2}-[A-F0-9]{12}$",
+    "evidence_id_hash_rule": "The final 12 uppercase characters must equal artifact_sha256[0:12].toUpperCase().",
+    "artifact_hash_rule": "SHA-256 of the original evidence file bytes; screenshots, recordings, and callback captures are never synthesized by this audit.",
+    "participant_hash_rule": "SHA-256 of UTF-8 'donggrol.participant.v1\\n' plus an operator-supplied pseudonymous participant key; raw identity is not stored.",
+    "signature_hash_rule": "SHA-256 of the real person's offline signed session export bytes; this audit never creates signatures.",
+    "duplicate_participant_scope": "within_each_part",
+    "autofill_allowed": false
+  },
+  "human_observation_completed": false,
+  "human_evidence_proven": false,
+  "score_950_proven": false,
+  "public_go_allowed": false,
+  "app_go_allowed": false,
+  "release_go_allowed": false,
+  "parts": {
+    "P2": {
+      "part_id": "P2",
+      "source_fingerprint": {
+        "algorithm": "sha256-stable-path-content-v1",
+        "sha256": "9b35be2eb8d78cb563f0afb9994ff6a54e15477e6930576cd0e52380479b044e"
+      },
+      "requirements": {
+        "chapter_ids": [
+          "CH06",
+          "CH07",
+          "CH08",
+          "CH09",
+          "CH10"
+        ],
+        "blind_sessions_required": 3,
+        "blind_minimum_seconds_per_session": 600,
+        "distinct_routes_required": 2,
+        "device_modes_required": [
+          "web_pwa",
+          "toss_webview"
+        ],
+        "device_minimum_seconds_per_mode": 300,
+        "viewport_width_min_px": 360,
+        "viewport_width_max_px": 430,
+        "actual_bottom_rail_observation_required": true,
+        "actual_critical_blackout_observation_required": true,
+        "save_restore_observation_required": true
+      },
+      "observations": {
+        "blind_playtest": {
+          "completed": false,
+          "observed_route_ids": [],
+          "sessions": [
+            {
+              "session_id": "P2-BLIND-01",
+              "participant_key_sha256": null,
+              "no_coaching_confirmed": false,
+              "facilitator_interventions": null,
+              "started_at": null,
+              "ended_at": null,
+              "duration_seconds": null,
+              "route_ids": [],
+              "reached_ending_id": null,
+              "scores": {
+                "immersion": null,
+                "interest": null,
+                "fairness": null
+              },
+              "observation_note": null,
+              "evidence_refs": [],
+              "participant_signature_sha256": null,
+              "observer_signature_sha256": null,
+              "accepted": false
+            },
+            {
+              "session_id": "P2-BLIND-02",
+              "participant_key_sha256": null,
+              "no_coaching_confirmed": false,
+              "facilitator_interventions": null,
+              "started_at": null,
+              "ended_at": null,
+              "duration_seconds": null,
+              "route_ids": [],
+              "reached_ending_id": null,
+              "scores": {
+                "immersion": null,
+                "interest": null,
+                "fairness": null
+              },
+              "observation_note": null,
+              "evidence_refs": [],
+              "participant_signature_sha256": null,
+              "observer_signature_sha256": null,
+              "accepted": false
+            },
+            {
+              "session_id": "P2-BLIND-03",
+              "participant_key_sha256": null,
+              "no_coaching_confirmed": false,
+              "facilitator_interventions": null,
+              "started_at": null,
+              "ended_at": null,
+              "duration_seconds": null,
+              "route_ids": [],
+              "reached_ending_id": null,
+              "scores": {
+                "immersion": null,
+                "interest": null,
+                "fairness": null
+              },
+              "observation_note": null,
+              "evidence_refs": [],
+              "participant_signature_sha256": null,
+              "observer_signature_sha256": null,
+              "accepted": false
+            }
+          ]
+        },
+        "devices": {
+          "completed": false,
+          "sessions": [
+            {
+              "session_id": "P2-DEVICE-WEB-01",
+              "platform_mode": "web_pwa",
+              "physical_device_confirmed": false,
+              "emulator_or_simulator": null,
+              "device_model": null,
+              "os_version": null,
+              "browser_or_container": null,
+              "viewport_width_px": null,
+              "viewport_height_px": null,
+              "started_at": null,
+              "ended_at": null,
+              "duration_seconds": null,
+              "observation_note": null,
+              "evidence_refs": [],
+              "observer_signature_sha256": null,
+              "accepted": false
+            },
+            {
+              "session_id": "P2-DEVICE-TOSS-01",
+              "platform_mode": "toss_webview",
+              "physical_device_confirmed": false,
+              "emulator_or_simulator": null,
+              "device_model": null,
+              "os_version": null,
+              "browser_or_container": null,
+              "viewport_width_px": null,
+              "viewport_height_px": null,
+              "started_at": null,
+              "ended_at": null,
+              "duration_seconds": null,
+              "observation_note": null,
+              "evidence_refs": [],
+              "observer_signature_sha256": null,
+              "accepted": false
+            }
+          ]
+        },
+        "advertising": {
+          "completed": false,
+          "bottom_rail": {
+            "observed": false,
+            "sdk_callbacks": [],
+            "observation_note": null,
+            "observer_signature_sha256": null,
+            "accepted": false
+          },
+          "critical_blackout": {
+            "observed": false,
+            "surface_events": [],
+            "observation_note": null,
+            "observer_signature_sha256": null,
+            "accepted": false
+          }
+        },
+        "save_restore": {
+          "completed": false,
+          "save_observed": false,
+          "restore_observed": false,
+          "same_checkpoint_confirmed": false,
+          "checkpoint_before": null,
+          "checkpoint_after": null,
+          "savev2_sha256_before": null,
+          "savev2_sha256_after": null,
+          "evidence_refs": [],
+          "observation_note": null,
+          "observer_signature_sha256": null,
+          "accepted": false
+        }
+      },
+      "human_evidence_proven": false,
+      "score_950_proven": false,
+      "part_readiness_accepted": false,
+      "public_go_allowed": false,
+      "app_go_allowed": false,
+      "release_go_allowed": false
+    },
+    "P3": {
+      "part_id": "P3",
+      "source_fingerprint": {
+        "algorithm": "sha256-stable-path-content-v1",
+        "sha256": "07ff482defa8ccf6c8ee6663aa5e303f4b5d435560bd6d7a4db2f7dda4c23363"
+      },
+      "requirements": {
+        "chapter_ids": [
+          "CH11",
+          "CH12",
+          "CH13",
+          "CH14",
+          "CH15"
+        ],
+        "blind_sessions_required": 3,
+        "blind_minimum_seconds_per_session": 600,
+        "distinct_routes_required": 2,
+        "device_modes_required": [
+          "web_pwa",
+          "toss_webview"
+        ],
+        "device_minimum_seconds_per_mode": 300,
+        "viewport_width_min_px": 360,
+        "viewport_width_max_px": 430,
+        "actual_bottom_rail_observation_required": true,
+        "actual_critical_blackout_observation_required": true,
+        "save_restore_observation_required": true
+      },
+      "observations": {
+        "blind_playtest": {
+          "completed": false,
+          "observed_route_ids": [],
+          "sessions": [
+            {
+              "session_id": "P3-BLIND-01",
+              "participant_key_sha256": null,
+              "no_coaching_confirmed": false,
+              "facilitator_interventions": null,
+              "started_at": null,
+              "ended_at": null,
+              "duration_seconds": null,
+              "route_ids": [],
+              "reached_ending_id": null,
+              "scores": {
+                "immersion": null,
+                "interest": null,
+                "fairness": null
+              },
+              "observation_note": null,
+              "evidence_refs": [],
+              "participant_signature_sha256": null,
+              "observer_signature_sha256": null,
+              "accepted": false
+            },
+            {
+              "session_id": "P3-BLIND-02",
+              "participant_key_sha256": null,
+              "no_coaching_confirmed": false,
+              "facilitator_interventions": null,
+              "started_at": null,
+              "ended_at": null,
+              "duration_seconds": null,
+              "route_ids": [],
+              "reached_ending_id": null,
+              "scores": {
+                "immersion": null,
+                "interest": null,
+                "fairness": null
+              },
+              "observation_note": null,
+              "evidence_refs": [],
+              "participant_signature_sha256": null,
+              "observer_signature_sha256": null,
+              "accepted": false
+            },
+            {
+              "session_id": "P3-BLIND-03",
+              "participant_key_sha256": null,
+              "no_coaching_confirmed": false,
+              "facilitator_interventions": null,
+              "started_at": null,
+              "ended_at": null,
+              "duration_seconds": null,
+              "route_ids": [],
+              "reached_ending_id": null,
+              "scores": {
+                "immersion": null,
+                "interest": null,
+                "fairness": null
+              },
+              "observation_note": null,
+              "evidence_refs": [],
+              "participant_signature_sha256": null,
+              "observer_signature_sha256": null,
+              "accepted": false
+            }
+          ]
+        },
+        "devices": {
+          "completed": false,
+          "sessions": [
+            {
+              "session_id": "P3-DEVICE-WEB-01",
+              "platform_mode": "web_pwa",
+              "physical_device_confirmed": false,
+              "emulator_or_simulator": null,
+              "device_model": null,
+              "os_version": null,
+              "browser_or_container": null,
+              "viewport_width_px": null,
+              "viewport_height_px": null,
+              "started_at": null,
+              "ended_at": null,
+              "duration_seconds": null,
+              "observation_note": null,
+              "evidence_refs": [],
+              "observer_signature_sha256": null,
+              "accepted": false
+            },
+            {
+              "session_id": "P3-DEVICE-TOSS-01",
+              "platform_mode": "toss_webview",
+              "physical_device_confirmed": false,
+              "emulator_or_simulator": null,
+              "device_model": null,
+              "os_version": null,
+              "browser_or_container": null,
+              "viewport_width_px": null,
+              "viewport_height_px": null,
+              "started_at": null,
+              "ended_at": null,
+              "duration_seconds": null,
+              "observation_note": null,
+              "evidence_refs": [],
+              "observer_signature_sha256": null,
+              "accepted": false
+            }
+          ]
+        },
+        "advertising": {
+          "completed": false,
+          "bottom_rail": {
+            "observed": false,
+            "sdk_callbacks": [],
+            "observation_note": null,
+            "observer_signature_sha256": null,
+            "accepted": false
+          },
+          "critical_blackout": {
+            "observed": false,
+            "surface_events": [],
+            "observation_note": null,
+            "observer_signature_sha256": null,
+            "accepted": false
+          }
+        },
+        "save_restore": {
+          "completed": false,
+          "save_observed": false,
+          "restore_observed": false,
+          "same_checkpoint_confirmed": false,
+          "checkpoint_before": null,
+          "checkpoint_after": null,
+          "savev2_sha256_before": null,
+          "savev2_sha256_after": null,
+          "evidence_refs": [],
+          "observation_note": null,
+          "observer_signature_sha256": null,
+          "accepted": false
+        }
+      },
+      "human_evidence_proven": false,
+      "score_950_proven": false,
+      "part_readiness_accepted": false,
+      "public_go_allowed": false,
+      "app_go_allowed": false,
+      "release_go_allowed": false
+    },
+    "P4": {
+      "part_id": "P4",
+      "source_fingerprint": {
+        "algorithm": "sha256-stable-path-content-v1",
+        "sha256": "2a23140795761eb07a8afac1a03051790656e84e59a4af9ed70b67a01680ce41"
+      },
+      "requirements": {
+        "chapter_ids": [
+          "CH16",
+          "CH17",
+          "CH18",
+          "CH19",
+          "CH20"
+        ],
+        "blind_sessions_required": 3,
+        "blind_minimum_seconds_per_session": 900,
+        "distinct_routes_required": 2,
+        "device_modes_required": [
+          "web_pwa",
+          "toss_webview"
+        ],
+        "device_minimum_seconds_per_mode": 300,
+        "viewport_width_min_px": 360,
+        "viewport_width_max_px": 430,
+        "actual_bottom_rail_observation_required": true,
+        "actual_critical_blackout_observation_required": true,
+        "save_restore_observation_required": true
+      },
+      "observations": {
+        "blind_playtest": {
+          "completed": false,
+          "observed_route_ids": [],
+          "sessions": [
+            {
+              "session_id": "P4-BLIND-01",
+              "participant_key_sha256": null,
+              "no_coaching_confirmed": false,
+              "facilitator_interventions": null,
+              "started_at": null,
+              "ended_at": null,
+              "duration_seconds": null,
+              "route_ids": [],
+              "reached_ending_id": null,
+              "scores": {
+                "immersion": null,
+                "interest": null,
+                "fairness": null
+              },
+              "observation_note": null,
+              "evidence_refs": [],
+              "participant_signature_sha256": null,
+              "observer_signature_sha256": null,
+              "accepted": false
+            },
+            {
+              "session_id": "P4-BLIND-02",
+              "participant_key_sha256": null,
+              "no_coaching_confirmed": false,
+              "facilitator_interventions": null,
+              "started_at": null,
+              "ended_at": null,
+              "duration_seconds": null,
+              "route_ids": [],
+              "reached_ending_id": null,
+              "scores": {
+                "immersion": null,
+                "interest": null,
+                "fairness": null
+              },
+              "observation_note": null,
+              "evidence_refs": [],
+              "participant_signature_sha256": null,
+              "observer_signature_sha256": null,
+              "accepted": false
+            },
+            {
+              "session_id": "P4-BLIND-03",
+              "participant_key_sha256": null,
+              "no_coaching_confirmed": false,
+              "facilitator_interventions": null,
+              "started_at": null,
+              "ended_at": null,
+              "duration_seconds": null,
+              "route_ids": [],
+              "reached_ending_id": null,
+              "scores": {
+                "immersion": null,
+                "interest": null,
+                "fairness": null
+              },
+              "observation_note": null,
+              "evidence_refs": [],
+              "participant_signature_sha256": null,
+              "observer_signature_sha256": null,
+              "accepted": false
+            }
+          ]
+        },
+        "devices": {
+          "completed": false,
+          "sessions": [
+            {
+              "session_id": "P4-DEVICE-WEB-01",
+              "platform_mode": "web_pwa",
+              "physical_device_confirmed": false,
+              "emulator_or_simulator": null,
+              "device_model": null,
+              "os_version": null,
+              "browser_or_container": null,
+              "viewport_width_px": null,
+              "viewport_height_px": null,
+              "started_at": null,
+              "ended_at": null,
+              "duration_seconds": null,
+              "observation_note": null,
+              "evidence_refs": [],
+              "observer_signature_sha256": null,
+              "accepted": false
+            },
+            {
+              "session_id": "P4-DEVICE-TOSS-01",
+              "platform_mode": "toss_webview",
+              "physical_device_confirmed": false,
+              "emulator_or_simulator": null,
+              "device_model": null,
+              "os_version": null,
+              "browser_or_container": null,
+              "viewport_width_px": null,
+              "viewport_height_px": null,
+              "started_at": null,
+              "ended_at": null,
+              "duration_seconds": null,
+              "observation_note": null,
+              "evidence_refs": [],
+              "observer_signature_sha256": null,
+              "accepted": false
+            }
+          ]
+        },
+        "advertising": {
+          "completed": false,
+          "bottom_rail": {
+            "observed": false,
+            "sdk_callbacks": [],
+            "observation_note": null,
+            "observer_signature_sha256": null,
+            "accepted": false
+          },
+          "critical_blackout": {
+            "observed": false,
+            "surface_events": [],
+            "observation_note": null,
+            "observer_signature_sha256": null,
+            "accepted": false
+          }
+        },
+        "save_restore": {
+          "completed": false,
+          "save_observed": false,
+          "restore_observed": false,
+          "same_checkpoint_confirmed": false,
+          "checkpoint_before": null,
+          "checkpoint_after": null,
+          "savev2_sha256_before": null,
+          "savev2_sha256_after": null,
+          "evidence_refs": [],
+          "observation_note": null,
+          "observer_signature_sha256": null,
+          "accepted": false
+        }
+      },
+      "human_evidence_proven": false,
+      "score_950_proven": false,
+      "part_readiness_accepted": false,
+      "public_go_allowed": false,
+      "app_go_allowed": false,
+      "release_go_allowed": false
+    }
+  }
+}

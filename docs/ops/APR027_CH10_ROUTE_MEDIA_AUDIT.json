@@ -1,0 +1,85 @@
+{
+  "schema": "donggrol.apr027.ch10_route_media_audit.v1",
+  "approval_id": "APR-027",
+  "pass": true,
+  "managed_paths": [
+    "docs/ops/APR027_CH10_ROUTE_IMAGE_CANDIDATES.json",
+    "public/runtime-content/media-pack.json",
+    "packages/app-runtime/src/assets/runtimeArtOverrides.json"
+  ],
+  "candidate_count": 3,
+  "candidate_bytes": 7155965,
+  "route_keys": [
+    {
+      "route_id": "official",
+      "event_id": "EV_CH10_RESULT_OFFICIAL",
+      "art_key": "ch10_result_official",
+      "music_key": "ch10_result_official"
+    },
+    {
+      "route_id": "broker",
+      "event_id": "EV_CH10_RESULT_BROKER",
+      "art_key": "ch10_result_broker",
+      "music_key": "ch10_result_broker"
+    },
+    {
+      "route_id": "witness",
+      "event_id": "EV_CH10_RESULT_WITNESS",
+      "art_key": "ch10_result_witness",
+      "music_key": "ch10_result_witness"
+    }
+  ],
+  "checks": [
+    {
+      "id": "APR027-IMG-001",
+      "pass": true,
+      "detail": "three successful versioned route assets plus one preserved blocked no-asset attempt"
+    },
+    {
+      "id": "APR027-IMG-002",
+      "pass": true,
+      "detail": "route, art, music, target, source, authority, and hash identities are distinct"
+    },
+    {
+      "id": "APR027-IMG-003",
+      "pass": true,
+      "detail": "repo and built-in authority PNG bytes, dimensions, and SHA256 match"
+    },
+    {
+      "id": "APR027-IMG-004",
+      "pass": true,
+      "detail": "source and deterministic runtime export bind exact route art/music keys"
+    },
+    {
+      "id": "APR027-IMG-005",
+      "pass": true,
+      "detail": "shared route-selection result keeps the historical fallback key"
+    },
+    {
+      "id": "APR027-IMG-006",
+      "pass": true,
+      "detail": "technical import cannot fabricate human or release approval"
+    },
+    {
+      "id": "APR027-IMG-007",
+      "pass": true,
+      "detail": "media-pack carries exactly three technical-only APR-027 rows"
+    },
+    {
+      "id": "APR027-IMG-008",
+      "pass": true,
+      "detail": "runtime override resolves each route key to its exact distinct PNG"
+    },
+    {
+      "id": "APR027-IMG-009",
+      "pass": true,
+      "detail": "technical-import state remains separated from human and release gates"
+    }
+  ],
+  "manifest_sha256": "b231edffb8da8b49a4a8c9fffaabb226490c30a39e2c40a74286f62d98c9135f",
+  "media_pack_sha256": "0d4b327c366696a9ddbe0b43ce288a353fc895ea192b1e637e8d4b9716897a9f",
+  "runtime_overrides_sha256": "fc337824574d60f642d82a91fbdc65155b9378760d227d36b7385959806c529a",
+  "technical_imported": true,
+  "human_visual_approval": false,
+  "release_approved": false
+}

@@ -1,0 +1,334 @@
+{
+  "generated_by": "scripts/story/portrait-gap-manifest.mjs",
+  "note": "발화하는 (인물 x 챕터) 쌍 기준. 등재만 되고 말하지 않는 인물은 요구 집합이 아니다 - WI-85 참조.",
+  "appearance_source": "V1_CHARACTER_BIBLE 3-3 신규 발주 시트",
+  "totals": {
+    "speaking_pairs": 63,
+    "covered": 35,
+    "missing": 28
+  },
+  "rows": [
+    {
+      "npc": "npc_han_somyeong",
+      "name": "한소명",
+      "chapter": "ch08",
+      "lines": 32,
+      "asset": "portrait_npc_han_somyeong_ch08_anchor",
+      "role": "문정 자동분류센터 야간 감독관 출신 생존자",
+      "appearance": null,
+      "prior_art": "bust_npc_han_somyeong.png"
+    },
+    {
+      "npc": "npc_yoon_haein",
+      "name": "윤해인",
+      "chapter": "ch02",
+      "lines": 10,
+      "asset": "portrait_npc_yoon_haein_ch02_anchor",
+      "role": "여의도 기록국 교신 담당 / 오퍼레이터",
+      "appearance": null,
+      "prior_art": "bust_npc_yoon_haein.png"
+    },
+    {
+      "npc": "npc_ryu_seon",
+      "name": "류세온",
+      "chapter": "ch15",
+      "lines": 9,
+      "asset": "portrait_npc_ryu_seon_ch15_anchor",
+      "role": "잠실 상층 생존자 대표",
+      "appearance": null,
+      "prior_art": "bust_npc_ryu_seon.png"
+    },
+    {
+      "npc": "npc_han_somyeong",
+      "name": "한소명",
+      "chapter": "ch06",
+      "lines": 8,
+      "asset": "portrait_npc_han_somyeong_ch06_anchor",
+      "role": "문정 자동분류센터 야간 감독관 출신 생존자",
+      "appearance": null,
+      "prior_art": "bust_npc_han_somyeong.png"
+    },
+    {
+      "npc": "npc_han_yeji",
+      "name": "한예지",
+      "chapter": "ch01",
+      "lines": 6,
+      "asset": "portrait_npc_han_yeji_ch01_anchor",
+      "role": "고립 생존자 출신 기록 보조 / 연락책",
+      "appearance": null,
+      "prior_art": "bust_npc_han_yeji.png"
+    },
+    {
+      "npc": "npc_yoon_haein",
+      "name": "윤해인",
+      "chapter": "ch03",
+      "lines": 6,
+      "asset": "portrait_npc_yoon_haein_ch03_anchor",
+      "role": "여의도 기록국 교신 담당 / 오퍼레이터",
+      "appearance": null,
+      "prior_art": "bust_npc_yoon_haein.png"
+    },
+    {
+      "npc": "npc_han_somyeong",
+      "name": "한소명",
+      "chapter": "ch05",
+      "lines": 6,
+      "asset": "portrait_npc_han_somyeong_ch05_anchor",
+      "role": "문정 자동분류센터 야간 감독관 출신 생존자",
+      "appearance": null,
+      "prior_art": "bust_npc_han_somyeong.png"
+    },
+    {
+      "npc": "npc_nam_suryeon",
+      "name": "남수련",
+      "chapter": "ch13",
+      "lines": 6,
+      "asset": "portrait_npc_nam_suryeon_ch13_anchor",
+      "role": "기록 공개파 방송 기사",
+      "appearance": null,
+      "prior_art": "portrait_npc_nam_suryeon_ch12_anchor.webp"
+    },
+    {
+      "npc": "npc_support_writer",
+      "name": "강민재",
+      "chapter": "ch18",
+      "lines": 6,
+      "asset": "portrait_npc_support_writer_ch18_anchor",
+      "role": "시민 제보 명단을 대조하던 계약 필자 / 생존 기록 증인",
+      "appearance": {
+        "face": "안경, 마른 얼굴, 입을 다물고 있다. **P1 초상은 시선이 늘 종이에 있다**",
+        "age": "30대 초반",
+        "outfit": "얇은 겨울 점퍼 + 니트, 팔꿈치가 닳음",
+        "prop": "**손으로 대조 표시한 명단 원고 뭉치**, 반으로 부러진 연필",
+        "accent": "원고 여백의 붉은 교정 표시"
+      },
+      "prior_art": null
+    },
+    {
+      "npc": "npc_oh_taesik",
+      "name": "오태식",
+      "chapter": "ch01",
+      "lines": 4,
+      "asset": "portrait_npc_oh_taesik_ch01_anchor",
+      "role": "여의도 기록국 현장 회수 책임자 / 허브 관리",
+      "appearance": null,
+      "prior_art": "bust_npc_oh_taesik.png"
+    },
+    {
+      "npc": "npc_baek_dohyeong",
+      "name": "백도형",
+      "chapter": "ch02",
+      "lines": 4,
+      "asset": "portrait_npc_baek_dohyeong_ch02_anchor",
+      "role": "위조 검역패스 유통자 / 개인 완장장수 / 위조 검역패스 유통자",
+      "appearance": null,
+      "prior_art": "bust_npc_baek_dohyeong.png"
+    },
+    {
+      "npc": "npc_han_yeji",
+      "name": "한예지",
+      "chapter": "ch03",
+      "lines": 3,
+      "asset": "portrait_npc_han_yeji_ch03_anchor",
+      "role": "고립 생존자 출신 기록 보조 / 연락책",
+      "appearance": null,
+      "prior_art": "bust_npc_han_yeji.png"
+    },
+    {
+      "npc": "npc_nam_suryeon",
+      "name": "남수련",
+      "chapter": "ch20",
+      "lines": 3,
+      "asset": "portrait_npc_nam_suryeon_ch20_anchor",
+      "role": "기록 공개파 방송 기사",
+      "appearance": null,
+      "prior_art": "portrait_npc_nam_suryeon_ch12_anchor.webp"
+    },
+    {
+      "npc": "npc_oh_taesik",
+      "name": "오태식",
+      "chapter": "ch05",
+      "lines": 2,
+      "asset": "portrait_npc_oh_taesik_ch05_anchor",
+      "role": "여의도 기록국 현장 회수 책임자 / 허브 관리",
+      "appearance": null,
+      "prior_art": "bust_npc_oh_taesik.png"
+    },
+    {
+      "npc": "npc_yoo_minha",
+      "name": "유민하",
+      "chapter": "ch07",
+      "lines": 2,
+      "asset": "portrait_npc_yoo_minha_ch07_anchor",
+      "role": "우회선 구조 담당 간호사",
+      "appearance": {
+        "face": "피로한 눈, 마스크를 턱에 내림, 어리다",
+        "age": "20대 후반",
+        "outfit": "낡은 구조용 조끼 + 후드, 소매 걷음",
+        "prop": "**거즈 낱장**, 목에 건 청진기, 필터 카트리지",
+        "accent": "조끼의 형광 라임 스트라이프"
+      },
+      "prior_art": "portrait_npc_yoo_minha_ch06_support.webp"
+    },
+    {
+      "npc": "npc_yoo_minha",
+      "name": "유민하",
+      "chapter": "ch09",
+      "lines": 2,
+      "asset": "portrait_npc_yoo_minha_ch09_anchor",
+      "role": "우회선 구조 담당 간호사",
+      "appearance": {
+        "face": "피로한 눈, 마스크를 턱에 내림, 어리다",
+        "age": "20대 후반",
+        "outfit": "낡은 구조용 조끼 + 후드, 소매 걷음",
+        "prop": "**거즈 낱장**, 목에 건 청진기, 필터 카트리지",
+        "accent": "조끼의 형광 라임 스트라이프"
+      },
+      "prior_art": "portrait_npc_yoo_minha_ch06_support.webp"
+    },
+    {
+      "npc": "npc_moon_rahee",
+      "name": "문라희",
+      "chapter": "ch17",
+      "lines": 2,
+      "asset": "portrait_npc_moon_rahee_ch17_anchor",
+      "role": "외해 승선 명단 담당",
+      "appearance": {
+        "face": "무표정, 정면 응시, 시선이 사람이 아니라 서류 방향",
+        "age": "40대 초반",
+        "outfit": "단정한 승선 관리 코트, 목에 명단 케이스",
+        "prop": "**승선 명단 바인더**, 정정 도장",
+        "accent": "도장 잉크 청색"
+      },
+      "prior_art": null
+    },
+    {
+      "npc": "npc_nam_suryeon",
+      "name": "남수련",
+      "chapter": "ch18",
+      "lines": 2,
+      "asset": "portrait_npc_nam_suryeon_ch18_anchor",
+      "role": "기록 공개파 방송 기사",
+      "appearance": null,
+      "prior_art": "portrait_npc_nam_suryeon_ch12_anchor.webp"
+    },
+    {
+      "npc": "npc_yoon_haein",
+      "name": "윤해인",
+      "chapter": "ch19",
+      "lines": 2,
+      "asset": "portrait_npc_yoon_haein_ch19_anchor",
+      "role": "여의도 기록국 교신 담당 / 오퍼레이터",
+      "appearance": null,
+      "prior_art": "bust_npc_yoon_haein.png"
+    },
+    {
+      "npc": "npc_nam_suryeon",
+      "name": "남수련",
+      "chapter": "ch19",
+      "lines": 2,
+      "asset": "portrait_npc_nam_suryeon_ch19_anchor",
+      "role": "기록 공개파 방송 기사",
+      "appearance": null,
+      "prior_art": "portrait_npc_nam_suryeon_ch12_anchor.webp"
+    },
+    {
+      "npc": "npc_yoon_haein",
+      "name": "윤해인",
+      "chapter": "ch20",
+      "lines": 2,
+      "asset": "portrait_npc_yoon_haein_ch20_anchor",
+      "role": "여의도 기록국 교신 담당 / 오퍼레이터",
+      "appearance": null,
+      "prior_art": "bust_npc_yoon_haein.png"
+    },
+    {
+      "npc": "npc_shin_dogyeom",
+      "name": "신도겸",
+      "chapter": "ch20",
+      "lines": 2,
+      "asset": "portrait_npc_shin_dogyeom_ch20_anchor",
+      "role": "소금 정거장 장비반장",
+      "appearance": null,
+      "prior_art": "portrait_npc_shin_dogyeom_ch16_support.webp"
+    },
+    {
+      "npc": "npc_mo_eunjae",
+      "name": "모은재",
+      "chapter": "ch20",
+      "lines": 2,
+      "asset": "portrait_npc_mo_eunjae_ch20_anchor",
+      "role": "배급 홀 관리자",
+      "appearance": {
+        "face": "불면의 눈 밑 그늘, 입술을 다물고 세는 중",
+        "age": "40대 후반",
+        "outfit": "배급 앞치마 위에 방한 점퍼",
+        "prop": "**찢긴 배급표 뭉치**, 목에 건 계수기",
+        "accent": "배급표 크라프트 갈색"
+      },
+      "prior_art": "portrait_npc_mo_eunjae_ch17_support.webp"
+    },
+    {
+      "npc": "npc_moon_rahee",
+      "name": "문라희",
+      "chapter": "ch20",
+      "lines": 2,
+      "asset": "portrait_npc_moon_rahee_ch20_anchor",
+      "role": "외해 승선 명단 담당",
+      "appearance": {
+        "face": "무표정, 정면 응시, 시선이 사람이 아니라 서류 방향",
+        "age": "40대 초반",
+        "outfit": "단정한 승선 관리 코트, 목에 명단 케이스",
+        "prop": "**승선 명단 바인더**, 정정 도장",
+        "accent": "도장 잉크 청색"
+      },
+      "prior_art": null
+    },
+    {
+      "npc": "npc_kim_ara",
+      "name": "김아라",
+      "chapter": "ch20",
+      "lines": 2,
+      "asset": "portrait_npc_kim_ara_ch20_anchor",
+      "role": "판교 재난 미러센터 연구원 / 낙원 인프라 설계팀 출신",
+      "appearance": null,
+      "prior_art": "bust_npc_kim_ara.png"
+    },
+    {
+      "npc": "npc_jung_noah",
+      "name": "정노아",
+      "chapter": "ch18",
+      "lines": 1,
+      "asset": "portrait_npc_jung_noah_ch18_anchor",
+      "role": "블랙마켓 전령 / 밀수 루트 안내자",
+      "appearance": null,
+      "prior_art": "bust_npc_jung_noah.png"
+    },
+    {
+      "npc": "npc_han_somyeong",
+      "name": "한소명",
+      "chapter": "ch18",
+      "lines": 1,
+      "asset": "portrait_npc_han_somyeong_ch18_anchor",
+      "role": "문정 자동분류센터 야간 감독관 출신 생존자",
+      "appearance": null,
+      "prior_art": "bust_npc_han_somyeong.png"
+    },
+    {
+      "npc": "npc_yoo_minha",
+      "name": "유민하",
+      "chapter": "ch18",
+      "lines": 1,
+      "asset": "portrait_npc_yoo_minha_ch18_anchor",
+      "role": "우회선 구조 담당 간호사",
+      "appearance": {
+        "face": "피로한 눈, 마스크를 턱에 내림, 어리다",
+        "age": "20대 후반",
+        "outfit": "낡은 구조용 조끼 + 후드, 소매 걷음",
+        "prop": "**거즈 낱장**, 목에 건 청진기, 필터 카트리지",
+        "accent": "조끼의 형광 라임 스트라이프"
+      },
+      "prior_art": "portrait_npc_yoo_minha_ch06_support.webp"
+    }
+  ]
+}

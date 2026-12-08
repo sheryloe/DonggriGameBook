@@ -1,0 +1,59 @@
+﻿node : node:internal/modules/run_main:123
+At line:2 char:1
++ node scripts/qa-part1-playtest.mjs http://127.0.0.1:4176/ > .tmp-part ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:123:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4176/
+Call log:
+[2m  - navigating to "http://127.0.0.1:4176/", waiting until "networkidle"[22m
+
+    at G:\Donggri_DevDrive\repos\DonggrolGameBook\scripts\qa-part1-playtest.mjs:22:12 {
+  name: 'Error'
+}
+
+Node.js v22.22.2
+node : node:internal/modules/run_main:123
+At line:2 char:186
++ ... t:$code" }; node scripts/qa-part1-representative.mjs http://127.0.0.1 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:123:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4176/
+Call log:
+[2m  - navigating to "http://127.0.0.1:4176/", waiting until "networkidle"[22m
+
+    at G:\Donggri_DevDrive\repos\DonggrolGameBook\scripts\qa-part1-representative.mjs:43:12 {
+  name: 'Error'
+}
+
+Node.js v22.22.2
+node : node:internal/modules/run_main:123
+At line:2 char:388
++ ... :$code2" }; node scripts/qa-part1-long-route.mjs http://127.0.0.1:417 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:123:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4176/
+Call log:
+[2m  - navigating to "http://127.0.0.1:4176/", waiting until "networkidle"[22m
+
+    at bootPage (G:\Donggri_DevDrive\repos\DonggrolGameBook\scripts\qa-part1-long-route.mjs:60:14)
+    at async runRoute (G:\Donggri_DevDrive\repos\DonggrolGameBook\scripts\qa-part1-long-route.mjs:235:16)
+    at async file:///G:/Donggri_DevDrive/repos/DonggrolGameBook/scripts/qa-part1-long-route.mjs:268:16 {
+  name: 'Error'
+}
+
+Node.js v22.22.2

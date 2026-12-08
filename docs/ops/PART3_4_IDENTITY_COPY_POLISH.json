@@ -1,0 +1,47 @@
+{
+  "schema": "donggrol.part3_4.identity_copy_polish.v1",
+  "generated_at": "2026-07-14T22:33:07.501Z",
+  "chapters": [
+    {
+      "chapter_id": "CH12",
+      "replacement_count": 12,
+      "phrase_count": 7
+    },
+    {
+      "chapter_id": "CH13",
+      "replacement_count": 12,
+      "phrase_count": 7
+    },
+    {
+      "chapter_id": "CH14",
+      "replacement_count": 9,
+      "phrase_count": 5
+    },
+    {
+      "chapter_id": "CH15",
+      "replacement_count": 12,
+      "phrase_count": 7
+    },
+    {
+      "chapter_id": "CH17",
+      "replacement_count": 9,
+      "phrase_count": 5
+    },
+    {
+      "chapter_id": "CH18",
+      "replacement_count": 9,
+      "phrase_count": 5
+    },
+    {
+      "chapter_id": "CH19",
+      "replacement_count": 5,
+      "phrase_count": 3
+    },
+    {
+      "chapter_id": "CH20",
+      "replacement_count": 7,
+      "phrase_count": 4
+    }
+  ],
+  "total_replacements": 75
+}
