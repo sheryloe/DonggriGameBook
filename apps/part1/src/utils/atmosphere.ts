@@ -77,7 +77,7 @@ export const PART1_ATMOSPHERE_PROFILES: Record<
     baseIntensity: 2,
     stages: {
       hook: "탁 트인 교량 위에서는 몸을 숨길 데가 없다.",
-      pressure: "노출과 부상 누적이 이동 방식을 좁힌다.",
+      pressure: "노출과 부상이 이동 방식을 좁힌다.",
       payoff: "어떻게 건넜는지를 뒤따르는 생존자도, 추격하는 것들도 알아본다.",
     },
   },
@@ -156,7 +156,7 @@ const PART1_CHAPTER_STATE_CUES: Record<
     label: "침수 오염",
     neutralValues: [0],
   },
-  CH03: { keys: ["injury"], label: "교량 부상 누적", neutralValues: [0] },
+  CH03: { keys: ["injury"], label: "부상", neutralValues: [0] },
   CH04: { keys: ["noise"], label: "피커 경보 소음", neutralValues: [0] },
   CH05: {
     keys: ["mental"],

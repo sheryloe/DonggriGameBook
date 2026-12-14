@@ -107,7 +107,7 @@ export function encounterReadByRounds(usedPatterns: Readonly<Record<string, numb
   return Object.values(usedPatterns ?? {}).reduce((sum, count) => sum + Number(count || 0), 0) >= READ_BY_ROUNDS;
 }
 /** The first time one of the two base observation cards lands it shows the threat's rhythm and closes the distance by this factor more (a boss weakness card keeps its own relief on its first use). */
-export const READ_FIRST_RELIEF = 1.5;
+export const READ_FIRST_RELIEF = 1.35;
 export function patternRepeatUses(pattern: EncounterPattern, context: { usedPatterns?: Readonly<Record<string, number>>; stamina?: number }): number {
   if (isExhausted(context.stamina)) return 0;
   return Math.max(0, Math.floor(Number(context.usedPatterns?.[pattern.id] ?? 0)) || 0);
@@ -141,7 +141,7 @@ export function repeatReliefFactor(pattern: EncounterPattern, uses: number): num
  * (usedPatterns, which the save carries), so the odds, the card face, the auto run and a reload all see the same move.
  */
 export type ThreatMove = "rush" | "search" | "lure";
-export const THREAT_MOVE_CHANCE_BONUS = 0.18;
+export const THREAT_MOVE_CHANCE_BONUS = 0.16;
 export const THREAT_MOVE_ORDER: readonly ThreatMove[] = ["rush", "search", "lure"];
 export const THREAT_MOVES: Readonly<Record<ThreatMove, { label: string; answers: string; tags: readonly PatternTag[] }>> = {
   rush: { label: "돌진", answers: "막거나 물러나는 카드", tags: ["barrier", "armor", "weapon", "retreat"] },
@@ -516,7 +516,8 @@ export function resolvePatternChance(pattern: EncounterPattern, input: { observe
     if (pattern.bossProfile === "picker") chance += pattern.tags.includes("barrier") ? 0.11 : -0.02;
     if (pattern.bossProfile === "mirror") chance += pattern.tags.includes("light") || pattern.tags.includes("stealth") ? 0.09 : -Math.min(0.08, input.pressurePercent / 900);
   }
-  return clampChance(chance);
+  // Even a tired player with a noisy position can still make progress.
+  return clampChance(Math.max(0.34, chance));
 }
 
 function normalizedRoll(value: number): number {
@@ -654,6 +655,10 @@ export function resolveEncounterPattern(
   const chance = resolvePatternChance(pattern, context);
   const outcome = forcedOutcome ?? outcomeForRoll(chance, rolls.outcome);
   const adjusted = bossAdjustedExposure(pattern, context, scaledExposure(pattern, outcome));
+  // Keep emergency listening usable as stamina returns, without a sudden jump in exposure.
+  if (adjusted.exposure && pattern.id === "listen_direction") {
+    adjusted.exposure.infection = Math.min(adjusted.exposure.infection, 4 + Math.max(0, context.stamina ?? 100));
+  }
   adjusted.exposure = exhaustionAdjustedExposure(adjusted.exposure, context);
   const exposureStatDeltas = exposureDeltas(adjusted.exposure, context);
   const stateOutcome = encounterPatternStateOutcome(pattern.id, outcome);
@@ -801,15 +806,21 @@ export function encounterSettlement(input: {
   limits?: SettlementLimits;
   afterEffects: ReadonlyArray<SettlementEffectLike>;
   applies?: (effect: SettlementEffectLike) => boolean;
-}): { rows: SettlementRow[]; afterLabel: string; afterRows: SettlementRow[] } {
+}): { rows: SettlementRow[]; afterLabel: string; afterRows: SettlementRow[]; projected: SettlementStats } {
   const { start, now } = input;
   const after = effectStatDeltas(input.afterEffects, now, input.limits, input.applies);
+  const projected = {
+    injury: now.injury + after.injury,
+    infection: now.infection + after.infection,
+    noise: now.noise + after.noise,
+    stamina: now.stamina + after.stamina,
+  };
   // The rows are the four numbers the HUD chips carry (the 오염 gauge is not a chip); the 오염 part of the event's effects is named in `afterRows` only.
   const rows = [
-    { label: "부상", value: Math.ceil(now.injury + after.injury - start.injury) },
-    { label: "감염 위험", value: Math.ceil(now.infection + after.infection - start.infection) }, // r124 review 6/39: same name as every other screen
-    { label: "소음", value: Math.ceil(now.noise + after.noise - start.noise) },
-    { label: "기력", value: Math.ceil(now.stamina + after.stamina - start.stamina) },
+    { label: "부상", value: Math.ceil(projected.injury - start.injury) },
+    { label: "감염 위험", value: Math.ceil(projected.infection - start.infection) },
+    { label: "소음", value: Math.ceil(projected.noise - start.noise) },
+    { label: "기력", value: Math.ceil(projected.stamina - start.stamina) },
   ].filter((row) => row.value !== 0);
   const afterRows = [
     { label: "부상", value: Math.ceil(after.injury) },
@@ -818,7 +829,7 @@ export function encounterSettlement(input: {
     { label: "소음", value: Math.ceil(after.noise) },
     { label: "기력", value: Math.ceil(after.stamina) },
   ].filter((row) => row.value !== 0);
-  return { rows, afterLabel: input.success ? "이탈 뒤 효과" : "패배 효과", afterRows };
+  return { rows, afterLabel: input.success ? "이탈 뒤 효과" : "패배 효과", afterRows, projected };
 }
 
 /**

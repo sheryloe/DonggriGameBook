@@ -1,4 +1,5 @@
 import React from "react";
+import { clampRelationshipValue, relationshipTier } from "../utils/relationshipLedger";
 import type { GameEvent } from "../types/game";
 
 export const ROUTE_SUMMARY_STAT_KEY = "widget_state.route_summary" as const;
@@ -12,7 +13,12 @@ export function resolveRouteSummary(
   if (!event.presentation?.widget_overrides?.includes("route_summary")) return null;
   const value = stats[ROUTE_SUMMARY_STAT_KEY];
   if (typeof value !== "string" || value.trim().length === 0) return null;
-  return value.trim();
+  const summary = value.trim();
+  if (!summary.includes("누적 부담과 한소명의 불신이 따라왔다.")) return summary;
+  const key = "trust.npc_han_somyeong";
+  const score = clampRelationshipValue(key, Number(stats[key] ?? 0));
+  const { status } = relationshipTier("trust", score);
+  return summary.replace("누적 부담과 한소명의 불신이 따라왔다.", `누적 부담도 남았다. 한소명과의 관계는 ${status} 상태다.`);
 }
 
 export const RouteSummaryReceipt: React.FC<{

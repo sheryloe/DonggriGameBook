@@ -870,12 +870,22 @@ const EventScreenBody: React.FC = () => {
   const [termNotesSeen, setTermNotesSeen] = React.useState<string[]>(readTermNotesSeen);
   const outcomeChoice = isOutcome ? event?.choices?.[0] ?? null : null;
   const singlePathChoice = !isOutcome && event && !event.combat && event.choices?.length === 1 ? event.choices[0] : null;
-  // r215 (F1·F2·F3): chapter 5 branch cards say what the choice does to the ending the briefing line names (the same row; chapter 5 flags count once the event that decides them has been passed).
+  // Show ending conditions a choice can fill in early chapters. The final chapter also shows conditions the choice can close.
   const endingShifts = new Map<string, ChoiceEndingShift | null>();
-  if (chapter?.chapter_id === "CH05" && event && !isOutcome && (event.choices?.length ?? 0) > 1) {
-    const settledFlags = settledFinalChapterFlags(chapter.ending_matrix, chapter.events, completedEvents, flags);
+  const endingMatrix = contentLoader.getChapter("CH05")?.ending_matrix;
+  if (chapter && endingMatrix && event && !isOutcome && (event.choices?.length ?? 0) > 1) {
+    const context = chapter.chapter_id === "CH05"
+      ? {
+        settledFlags: settledFinalChapterFlags(endingMatrix, chapter.events, completedEvents, flags),
+        laterEvents: chapter.events.filter((entry) => entry.event_id !== event.event_id && !completedEvents.includes(entry.event_id)),
+      }
+      : { showGainedConditions: true };
     for (const choice of event.choices ?? []) {
-      endingShifts.set(choice.choice_id, eventRunner.canSelectChoice(choice) ? choiceEndingShiftLine(chapter.ending_matrix, stats, flags, inventory, choice.effects ?? [], { settledFlags, closedFlags: choiceClosedFlags(event, choice, stats, flags, inventory), laterEvents: chapter.events.filter((entry) => entry.event_id !== event.event_id && !completedEvents.includes(entry.event_id)) }) : null);
+      if (!eventRunner.canSelectChoice(choice)) continue;
+      // Early combat choices may lose the fight before their choice effects take hold.
+      if (chapter.chapter_id !== "CH05" && event.combat && choice.resolution_mode !== "bypass") continue;
+      const closedFlags = chapter.chapter_id === "CH05" ? choiceClosedFlags(event, choice, stats, flags, inventory) : undefined;
+      endingShifts.set(choice.choice_id, choiceEndingShiftLine(endingMatrix, stats, flags, inventory, choice.effects ?? [], { ...context, closedFlags }));
     }
   }
   const shiftEntries = [...endingShifts.values()].filter((shift): shift is ChoiceEndingShift => Boolean(shift));
@@ -1015,8 +1025,8 @@ const EventScreenBody: React.FC = () => {
     const scrolledReader = typeof window !== "undefined" && window.scrollY > FOLD_KEEP_SCROLL_PX && userScrolledForRef.current === event.event_id;
     let cardOnScreen = false;
     const waitedMs = voiceWaitRef.current?.eventId === event.event_id ? Date.now() - voiceWaitRef.current.at : 0;
-    if (!scrolledReader && waitedMs >= FOLD_LATE_MS && typeof window !== "undefined" && typeof document !== "undefined" && !document.querySelector(".event-screen .ch01-decision-launcher")) {
-      const cardRect = choiceListRef.current?.querySelector<HTMLElement>(".novel-choice-card")?.getBoundingClientRect();
+    if ((scrolledReader || (narrationVoice && waitedMs >= FOLD_LATE_MS)) && typeof window !== "undefined" && typeof document !== "undefined" && !document.querySelector(".event-screen .ch01-decision-launcher")) {
+      const cardRect = choiceListRef.current?.querySelector<HTMLElement>(".novel-choice-card:not(:disabled)")?.getBoundingClientRect();
       cardOnScreen = Boolean(cardRect && cardRect.height > 2 && cardRect.top >= 0 && cardRect.top <= window.innerHeight - 44);
     }
     foldDecisionRef.current = { eventId: event.event_id, keep: scrolledReader || cardOnScreen, quiet: cardOnScreen };
@@ -1340,6 +1350,10 @@ const EventScreenBody: React.FC = () => {
     .map((line) => String(line).trim())
     .filter(Boolean)
     .slice(0, 3);
+  const foldedSummary = foldBody
+    ? coreSceneBlocks.find((block) => block.emphasis)?.emphasis ??
+      (hasConditionalSceneBlocks ? undefined : event.text?.summary?.trim())
+    : undefined;
   const renderRecordBlock = (block: SceneBlock) => {
     const speakerId = block.kind === "dialogue" ? block.speaker_id : undefined;
     const visual = speakerVisual(speakerId);
@@ -1489,7 +1503,8 @@ const EventScreenBody: React.FC = () => {
                 </div>
               </div>
               <div className="ch01-key-lines" aria-label="핵심 현장 기록">
-                {keySceneLines.map((line, index) => <p key={`${event.event_id}-key-${index}`} style={foldBody && index > 0 ? { display: "none" } : undefined}>{line}</p>)}
+                {foldedSummary ? <p data-event-fold-summary="true">{foldedSummary}</p> : null}
+                {keySceneLines.map((line, index) => <p key={`${event.event_id}-key-${index}`} style={foldBody && (foldedSummary || index > 0) ? { display: "none" } : undefined}>{line}</p>)}
               </div>
             </section>
           ) : null}
@@ -1498,6 +1513,7 @@ const EventScreenBody: React.FC = () => {
             <p className="event-long-note" data-event-long-note="true">{singlePathChoice ? "본문 아래로 이어지는 길이 있습니다" : `본문 아래에 선택 ${choiceBandCount}개`}</p>
           ) : null}
           {!isCh01VerticalSlice ? <div className="scene-stack scrollbar-hide novel-scene-stack">
+            {foldedSummary ? <section className="scene-block narration"><p data-event-fold-summary="true">{foldedSummary}</p></section> : null}
             {isCompactOutcome ? (
               <OutcomeCopyReceipt summary={outcomeCopy.summary} bodyLines={outcomeCopy.bodyLines} />
             ) : hasAuthoredSceneBlocks
@@ -1515,7 +1531,7 @@ const EventScreenBody: React.FC = () => {
                     data-reveal-waiting={paragraphWaiting(coreLineOrdinal.get(`${block.block_id}::0`), sceneLineOrder.get(`${block.block_id}::0`)) ? "true" : undefined}
                     data-speaker-id={block.speaker_id ?? undefined}
                     data-speaker-visual={visual.kind}
-                    style={{ animationDelay: `${bIdx * 120}ms`, ...(paragraphWaiting(coreLineOrdinal.get(`${block.block_id}::0`), sceneLineOrder.get(`${block.block_id}::0`)) || (foldBody && bIdx > 0) ? { display: "none" } : {}) }}
+                    style={{ animationDelay: `${bIdx * 120}ms`, ...(paragraphWaiting(coreLineOrdinal.get(`${block.block_id}::0`), sceneLineOrder.get(`${block.block_id}::0`)) || (foldBody && (foldedSummary || bIdx > 0)) ? { display: "none" } : {}) }}
                   >
                     {speakerLabel ? (
                       <header className="scene-speaker-row">
@@ -1552,7 +1568,7 @@ const EventScreenBody: React.FC = () => {
                     </section>
                   ) : null}
                   {bodyLines.map((line, index) => (
-                    <section key={`${event.event_id}-body-${index}`} className="scene-block fx-scene-block narration" style={paragraphWaiting(index + (outcomeSceneLead ? 1 : 0) + 1) || (foldBody && index > 0) ? { display: "none" } : undefined}>
+                    <section key={`${event.event_id}-body-${index}`} className="scene-block fx-scene-block narration" style={paragraphWaiting(index + (outcomeSceneLead ? 1 : 0) + 1) || (foldBody && (foldedSummary || index > 0)) ? { display: "none" } : undefined}>
                       <p>
                         <Typewriter text={line} speed={TYPING_MS_PER_LETTER_BODY * typingPlan.scale} delay={TYPING_PARAGRAPH_GAP_MS} hold={revealCompleted < index + (outcomeSceneLead ? 1 : 0) + 1} onComplete={markRevealComplete} instant={revealSkipped} />
                       </p>
@@ -1562,22 +1578,27 @@ const EventScreenBody: React.FC = () => {
               )}
           </div> : null}
           {foldReady && bodyFoldable && !foldKeptQuiet ? (
-            <button
-              type="button"
-              className="event-body-toggle"
-              data-event-body-toggle={foldBody ? "closed" : "open"}
-              aria-expanded={!foldBody}
-              onClick={(clickEvent) => { clickEvent.stopPropagation(); if (!foldBody) foldDecisionRef.current = { eventId: event.event_id, keep: false }; setBodyOpenFor(foldBody ? event.event_id : null); bumpFoldDecision(); }}
-            >
-              <span>{foldBody ? (isCh01VerticalSlice ? `핵심 줄 더 보기 · ${bodyRestCount}줄` : `본문 전체 보기 · ${bodyRestCount}문단 더`) : isCh01VerticalSlice ? "핵심 줄 접기" : "본문 접기"}</span>
-              <span className="event-body-more" aria-hidden="true">{foldBody ? "▾" : "▴"}</span>
-            </button>
+            <div className="event-body-actions">
+              <button
+                type="button"
+                className="event-body-toggle"
+                data-event-body-toggle={foldBody ? "closed" : "open"}
+                aria-expanded={!foldBody}
+                onClick={(clickEvent) => { clickEvent.stopPropagation(); if (!foldBody) foldDecisionRef.current = { eventId: event.event_id, keep: false }; setBodyOpenFor(foldBody ? event.event_id : null); bumpFoldDecision(); }}
+              >
+                <span>{foldBody ? (isCh01VerticalSlice ? "핵심 줄 더 보기" : "본문 전체 보기") : isCh01VerticalSlice ? "핵심 줄 접기" : "본문 접기"}</span>
+                <span className="event-body-more" aria-hidden="true">{foldBody ? "▾" : "▴"}</span>
+              </button>
+              {isCh01VerticalSlice && foldBody ? (
+                <button type="button" className="event-body-toggle event-body-jump" onClick={goToChoices}>선택으로 ↓</button>
+              ) : null}
+            </div>
           ) : null}
           {outcomeRouteShift ? (
             <p className="outcome-route-shift" data-outcome-route-shift="true">
               <span className="eyebrow">경로가 기울었다</span>
               {outcomeRouteShift}
-              {outcomeRouteShiftNote ? <small className="outcome-route-shift__note" data-outcome-route-shift-note="true">{outcomeRouteShiftNote} 장이 끝나면 정산의 「기록이 기울어 가는 쪽」에서 확인한다.</small> : null}
+              {outcomeRouteShiftNote ? <small className="outcome-route-shift__note" data-outcome-route-shift-note="true">{outcomeRouteShiftNote} 장이 끝나면 정산의 「결말 조건」에서 확인한다.</small> : null}
             </p>
           ) : null}
           {isOutcome && !isCompactOutcome ? <OutcomeAccessibilityStatus summary={outcomeCopy.summary} bodyLines={outcomeCopy.bodyLines} /> : null}

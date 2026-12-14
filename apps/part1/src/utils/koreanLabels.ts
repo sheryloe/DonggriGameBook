@@ -156,7 +156,7 @@ export function withDirectionParticle(noun: string): string {
 export function strainDisplayName(text: string): string {
   // r245 (rubric 30): two chapter-3 previews call reputation.jamsil_lower 「지하층 평판」 while every card chip, 내 정보 and the other 20 chapter lines call it 「(잠실) 아래층 평판」 (PART1_NAME_CONCORDANCE_R220.md: 화면 표기 「아래층」).
   // Display only, like the line above: the stored text is not rewritten, and 「지하층」 as the name of a floor (without 「평판」) is left alone.
-  return text.replace(/긴장(?=(?:이|가|은|는)?\s*[+-]?\d)/gu, "누적 부담").replace(/지하층 평판/gu, "아래층 평판");
+  return text.replace(/긴장(?=(?:이|가|은|는)?\s*[+-]?\d)/gu, "누적 부담").replace(/지하층 평판/gu, "아래층 평판").replace(/연민 점수|연민 성향/gu, "구조 성향").replace(/부상 누적/gu, "부상").replace(/기력 여분/gu, "기력");
 }
 
 /**
@@ -207,8 +207,8 @@ export const TERM_GUIDE: readonly TermGuideEntry[] = [
     key: "strain",
     label: "누적 부담",
     chips: ["누적 부담"],
-    short: "「누적 부담」은 카드에 적힌 만큼 쌓이고 휴식으로는 줄지 않습니다. 쌓인 값은 결말 조건에도 쓰입니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다.",
-    body: ({ strainThreshold }) => `위험한 선택을 고르면 카드에 「누적 부담 +N」으로 적힌 만큼 쌓입니다. 휴식·치료·물자는 이 수치를 줄이지 않습니다. ${strainThreshold !== null
+    short: "「누적 부담」은 선택으로 쌓이는 경로 수치입니다. 몸의 부상과 별개이며 휴식으로 줄지 않습니다. 쌓인 값은 결말 조건에도 쓰입니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다.",
+    body: ({ strainThreshold }) => `누적 부담은 결말에 쓰이는 경로 수치입니다. 몸의 부상과 따로 기록되며 카드의 「누적 부담 +N」만큼 쌓입니다. 휴식·치료·물자는 이 수치를 줄이지 않습니다. ${strainThreshold !== null
       ? `${strainThreshold} 이상이면 이 값을 요구하는 결말의 조건 하나가 채워집니다. 그 결말은 같은 조건표의 다른 조건도 함께 채워져야 하므로, 이 값 하나로 결말이 정해지지는 않습니다. 지도 아래 띠에도 같은 수가 「누적 부담 N / ${strainThreshold}」로 표시됩니다.`
       : "결말이 요구하는 값은 제5장 자료를 불러오면 이곳에 적힙니다."}`,
   },

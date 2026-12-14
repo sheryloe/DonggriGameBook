@@ -298,6 +298,7 @@
 /* r236 (rubric 26): the row that opens the rest of the scene text once only its first paragraph is shown (phones; EventScreen bodyFoldable). */
 .event-body-toggle { display: none; }
 @media (max-width: 560px) {
+  .event-screen .event-body-actions { display: flex; gap: 8px; }
   .event-screen .event-body-toggle {
     display: flex;
     align-items: center;
@@ -315,6 +316,7 @@
     text-align: left;
     cursor: pointer;
   }
+  .event-screen .event-body-jump { width: auto; flex: none; color: var(--accent-color); white-space: nowrap; }
   .event-screen .event-body-toggle:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
   .event-screen .event-body-more { color: var(--accent-color); font-weight: 800; }
 }
@@ -518,7 +520,7 @@
 @media (max-width: 340px) {
   main.event-screen .event-layout.novel-event-layout { gap: 6px; }
   main.event-screen .event-layout.novel-event-layout > .event-copy { gap: 8px; }
-  main.event-screen .event-copy > .event-body-toggle { margin-top: 2px; }
+  main.event-screen .event-body-actions > .event-body-toggle { margin-top: 2px; }
   main.event-screen .event-copy > .event-carry-line { margin-top: 0; }
   main.event-screen .event-copy > .event-inline-band { margin-top: 4px; }
 }

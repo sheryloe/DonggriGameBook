@@ -7,8 +7,14 @@
    the enemy name. The heading is not an interactive control, so the ring is dropped for it only. */
 .encounter-screen .encounter-header h1[tabindex="-1"]:focus { outline: none; box-shadow: none; }
 .encounter-screen .encounter-header { position: relative; }
+.encounter-screen .encounter-boss-card { background: #050708; }
 .encounter-screen .encounter-header p,
 .encounter-screen .encounter-boss-card span { word-break: keep-all; overflow-wrap: anywhere; }
+.encounter-screen[data-boss-entry] .encounter-stage > :not(.encounter-boss-card),
+.encounter-screen[data-boss-entry] .encounter-actions,
+.encounter-screen[data-encounter-settled] .encounter-stage > :not(.encounter-settlement),
+.encounter-screen[data-encounter-settled] .encounter-actions,
+.encounter-screen[data-encounter-settled] .encounter-result-lane { visibility: hidden; }
 .encounter-screen .encounter-boss-card span { max-width: 36ch; }
 
 /* ---------- action cards ---------- */
@@ -139,6 +145,7 @@
   font-size: 0.72rem;
 }
 .encounter-screen .encounter-settlement ul { font-weight: 800; }
+.encounter-screen .encounter-settlement-vitals { margin: 0; font-size: max(0.8rem, 12.5px); line-height: 1.4; color: var(--text-main); }
 .encounter-screen .bp-settlement-timer { margin: 2px 0 0; height: 2px; animation-duration: 3.2s; opacity: 0.8; }
 :root[data-motion="reduced"] .encounter-screen .bp-settlement-timer { animation: none; opacity: 0.4; }
 
@@ -646,6 +653,15 @@
 :root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .encounter-header .encounter-boss-rule { margin-top: 2px !important; }
 .part1-app .encounter-screen .encounter-head-more { appearance: none; display: inline-flex; align-items: center; justify-content: flex-end; min-width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .part1-app .encounter-screen .encounter-head-more .status-chip { pointer-events: none; white-space: nowrap; min-height: 22px; padding: 2px 7px; font-size: 0.74rem; }
+.part1-app .encounter-screen .encounter-head-more--narrow { display: none; }
+@media (max-width: 340px) {
+  .part1-app .encounter-screen .encounter-header { position: relative; }
+  .part1-app .encounter-screen .encounter-header h1 { padding-inline-end: 76px; }
+  .part1-app .encounter-screen .encounter-head-more { display: inline-flex; position: absolute; inset: 0 0 auto auto; z-index: 6; align-items: flex-start; }
+  .part1-app .encounter-screen[data-encounter-head="open"] .encounter-header { flex-direction: column; align-items: flex-start; }
+  .part1-app .encounter-screen[data-encounter-head="folded"] .encounter-header :is(.eyebrow, .encounter-alert, .encounter-ambush-line, .encounter-hint, .encounter-kind-rule),
+  .part1-app .encounter-screen[data-encounter-head="folded"] .encounter-readout[data-has-odds="false"] { display: none !important; }
+}
 /* r246 (USER-20261206-P1-R246-FOLD-LINES, r245 report ⑥-3): when the entry card left, the hand moved 16px down (header 24 -> 90px with the rule on three lines, stage 114 -> 64px) and from the second hand on the second card's top stood on the
    window's edge (639 of 640).
    - 「설명 ▾」 is also drawn while the entry card is up (BattleScreen.tsx). The 44px button starts at the header's top (in r245 its upper 10px lay under the 「방금 선택」 strip) and reaches down over the entry card's corner or the rule's

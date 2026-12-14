@@ -63,7 +63,7 @@ for (const seenAll of [false, true]) {
     const wantNow = TITLES[endNow];
     const nowKind = nowLine ? nowLine.replace(/「.*?」/u, "「T」").replace(/[가-힣 ·]+ 쪽 결말/u, "쪽 결말") : "null";
     out.endedNowKinds[nowKind] = (out.endedNowKinds[nowKind] ?? 0) + 1;
-    if (!nowLine || (seenAll || endNow === "P1_END_ASHEN_ESCAPE" ? !nowLine.includes(`「${wantNow}」`) : nowLine.includes(`「${wantNow}」`))) { out.endedNowWrong += 1; if (out.endedNowSamples.length < 6) out.endedNowSamples.push({ stats, flags, nowLine, wantNow }); }
+    if (!nowLine || (seenAll ? !nowLine.includes(`「${wantNow}」`) : nowLine.includes(`「${wantNow}」`))) { out.endedNowWrong += 1; if (out.endedNowSamples.length < 6) out.endedNowSamples.push({ stats, flags, nowLine, wantNow }); }
     if (out.briefingSamples.length < 3 && !seenAll) out.briefingSamples.push(String(brief));
     if (brief && nowLine) { const bn = briefName(brief); const nn = (/^지금 이대로 끝나면: (.*?)( · 조건을| · 가까운|$)/u.exec(nowLine)?.[1] ?? null)?.replace(/ 결말$/u, "") ?? null; out.briefVsNowChecked = (out.briefVsNowChecked ?? 0) + 1; if (bn !== nn) { out.briefVsNowDiffer = (out.briefVsNowDiffer ?? 0) + 1; if ((out.briefVsNowSamples ??= []).length < 6) out.briefVsNowSamples.push({ stats, flags, ara, brief, nowLine }); } }
     for (const c of cards) {

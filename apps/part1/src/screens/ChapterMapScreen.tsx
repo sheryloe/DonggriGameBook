@@ -6,7 +6,7 @@ import type { MapNode } from "../types/game";
 import { contentLoader } from "../loaders/contentLoader";
 import { AXIS_VS_STAT_FIRST_MOVE_TAIL, AXIS_VS_STAT_SHORT, chapterLabel, routeValueLabel, strainThresholdFromEndingTable, withTopicParticle } from "../utils/koreanLabels";
 import { AxisStatNote } from "../components/HUD";
-import { ROUTE_MOVE_ENDING_NAMES_PHONE, routeMoveEndingLine } from "../components/EndingCompass";
+import { EndingCompass, ROUTE_MOVE_ENDING_NAMES_PHONE, routeMoveEndingLine } from "../components/EndingCompass";
 import { eventRunner } from "../engine/eventRunner";
 import { playChoiceSelect, playMapLocked, playMapTravel, unlockAudio } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
@@ -342,19 +342,25 @@ function thumbFocus(nodeId: string): { x: number; y: number } {
 }
 
 
-// r165 (Haiku playtest): a one-line note shown on the first `times` visits of a screen in this browser (localStorage; failures are ignored). Nothing is stored in the save. r197 (row 5): the map note now uses 1, so it appears exactly once.
-// r244 (r243 report ⑥-1): the initialiser only reads; the counter is raised once after the map is on the page (an initialiser that writes is run again when React throws a first render away, and then reads its own write: see BattleScreen.tsx).
-function useFirstVisitsNote(key: string, times: number): boolean {
+function useFirstMapNote(chapterReady: boolean) {
+  const key = "donggri-part1-map-note-seen-v2";
+  const ref = useRef<HTMLParagraphElement>(null);
   const [show] = useState(() => {
-    try { return (Number(localStorage.getItem(key) ?? "0") || 0) < times; } catch { return false; }
+    try { return localStorage.getItem(key) !== "1"; } catch { return true; }
   });
-  const countedRef = useRef(false);
   useEffect(() => {
-    if (countedRef.current) return;
-    countedRef.current = true;
-    try { localStorage.setItem(key, String((Number(localStorage.getItem(key) ?? "0") || 0) + 1)); } catch { /* storage blocked: the note was not shown either */ }
-  }, [key]);
-  return show;
+    if (!chapterReady || !ref.current || typeof IntersectionObserver === "undefined") return;
+    const hud = document.querySelector<HTMLElement>(".hud-container");
+    const hudHeight = hud && ["sticky", "fixed"].includes(getComputedStyle(hud).position) ? hud.offsetHeight : 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.99) return;
+      try { localStorage.setItem(key, "1"); } catch { /* The note will appear again next visit. */ }
+      observer.disconnect();
+    }, { rootMargin: `-${hudHeight}px 0px 0px`, threshold: 0.99 });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [chapterReady, key, show]);
+  return show ? ref : null;
 }
 
 // r231: writes the 「axis sentence was shown」 flag after the screen committed (not while rendering: a StrictMode double render would read its own write and drop the sentence it is about to show). Nothing is stored in the save.
@@ -372,7 +378,6 @@ const AxisEndingMarker: React.FC = () => {
 
 export const ChapterMapScreen: React.FC = () => {
   const store = useGameStore();
-  const mapNote = useFirstVisitsNote("donggri-part1-map-note-v1", 1);
   // r234: the axis-vs-numbers note inside 「이동 규칙 더 보기」 is mounted (and its once-per-browser flag written) only after that fold is opened.
   const [helpFoldOpens, setHelpFoldOpens] = useState(0);
   // r231 (rubric 10): the first time a route axis value moves, the map bar says what the axis is (one sentence); from then on the 「방금」 line only carries the short tail 「결말이 읽는 값」. Read once per mount, written at the first arrival that shows a move (this browser only, nothing in the save).
@@ -380,6 +385,7 @@ export const ChapterMapScreen: React.FC = () => {
   const [axisEndingShownBefore] = useState(() => { try { return localStorage.getItem(AXIS_ENDING_SHOWN_KEY) === "1"; } catch { return false; } });
   const { currentChapterId, currentNodeId, visitedNodes, day, timeBlock, elapsedHours, fieldActionBudget, pendingTravel } = store;
   const chapter = contentLoader.getChapter(currentChapterId ?? "");
+  const mapNoteRef = useFirstMapNote(Boolean(chapter));
   const travelPath = chapter && pendingTravel?.chapterId === chapter.chapter_id
     ? findReachableMapPath(chapter.nodes, currentNodeId, pendingTravel.targetNodeId, (requires) => checkConditions(requires, store))
     : [];
@@ -474,6 +480,11 @@ export const ChapterMapScreen: React.FC = () => {
     // description were out of the window for about a second (0/48 resumes inside the window 0.5 s after the press, 28/48 at 0.8 s). The first settle now runs sooner (90 ms: the panels above the board have finished growing by then, the bar
     // under the window is measured) and jumps; because the panels can still grow a little, the settle is checked again 220 ms later (a jump of our own is not mistaken for the player's scroll) and corrects with a jump too.
     const freshAtTop = window.scrollY < 4;
+    if (window.matchMedia("(max-width: 375px) and (orientation: portrait)").matches &&
+        currentChapterId === "CH01" && currentNodeId === chapter?.entry_node_id && visitedNodes.length <= 1) {
+      lastAutoFocusKey.current = focusKey;
+      return;
+    }
     let settleTimer = 0;
     let firstScrollY: number | null = null;
     const settle = (attempt: number) => {
@@ -638,7 +649,7 @@ export const ChapterMapScreen: React.FC = () => {
     };
     settleTimer = window.setTimeout(() => settle(0), compactLandscape ? 0 : freshAtTop ? 90 : 180);
     return () => window.clearTimeout(settleTimer);
-  }, [canvasSize.heights, canvasSize.width, currentChapterId, currentNodeId, pendingTravel?.chapterId, pendingTravel?.targetNodeId, nextTravelNodeId]);
+  }, [canvasSize.heights, canvasSize.width, currentChapterId, currentNodeId, chapter?.entry_node_id, visitedNodes.length, pendingTravel, nextTravelNodeId]);
 
   const nodeMoveInFlightRef = React.useRef(false);
   const nodeMoveTimerRef = React.useRef<number | null>(null);
@@ -937,7 +948,7 @@ export const ChapterMapScreen: React.FC = () => {
     : null;
   // r245 (USER-20261206-P1-R245-LARGE-TEXT-TERMS, rubric 10): the first time a route move changes how near an ending is, the line names the endings it brought closer or pushed away (EndingCompass.routeMoveEndingLine: the compass's own names,
   // no condition text). Once per browser, with a flag of its own: a first move that no ending reads (거래 경로 강행→대피 통로: only 「위조」 is a condition) draws no line and does not use the turn up. Afterwards the chapter result's
-  // 「기록이 기울어 가는 쪽」 is where it is read. In the bar it takes the place of the first-move sentence's 「…결말 조건과 별개입니다」 tail (that tail stays in the route line under the head), so the bar is no taller than in r244 when both fall on one arrival.
+  // 「결말 조건 보기」 is where it is read. In the bar it takes the place of the first-move sentence's 「…결말 조건과 별개입니다」 tail (that tail stays in the route line under the head), so the bar is no taller than in r244 when both fall on one arrival.
   const lastAxisEnding = lastAxisMoves.length > 0 && !axisEndingShownBefore
     ? routeMoveEndingLine(contentLoader.getChapter("CH05")?.ending_matrix, lastAxisMoves, store.stats as Record<string, unknown>, store.flags, store.inventory, narrowHead ? ROUTE_MOVE_ENDING_NAMES_PHONE : undefined)
     : null;
@@ -1088,12 +1099,13 @@ export const ChapterMapScreen: React.FC = () => {
           </div>
 
 
+          <EndingCompass phoneFold />
         </aside>
 
         <div className="map-board glass-panel tactical-frame" style={{ border: "none", background: "rgba(0, 0, 0, 0.3)" }}>
           <header className="map-board-heading" data-map-head-fold={narrowHead ? (headOpen ? "open" : "closed") : undefined}>
             <h2>{chapterLabel(chapter.chapter_id)} 지역 지도</h2>
-            {mapNote ? <p className="choice-coach tactical-frame" data-part1-map-note="true" role="note">밝게 켜진 구역을 누르면 바로 이동합니다. 카드에 적힌 시간·소음·오염이 그 이동으로 치르는 값입니다.</p> : null}
+            {mapNoteRef ? <p ref={mapNoteRef} className={headFolded ? "map-head-fold-ending" : "choice-coach tactical-frame"} data-part1-map-note="true" role="note">{headFolded ? "밝은 구역은 이동 · 비용은 시간·소음·오염" : "밝게 켜진 구역을 누르면 바로 이동합니다. 카드에 적힌 시간·소음·오염이 그 이동으로 치르는 값입니다."}</p> : null}
             {narrowHead ? (
               <div ref={headFoldRowRef} className="map-head-fold-row" data-map-head-fold-row="true" data-map-head-fold-has-ending={!headOpen && lastAxisFoldText && lastAxisEnding ? "true" : undefined}>
                 <p className="map-head-fold-line" data-map-head-fold-line="true" data-map-head-fold-moved={!headOpen && lastAxisFoldText ? "true" : undefined}>{headOpen
@@ -1132,7 +1144,7 @@ export const ChapterMapScreen: React.FC = () => {
               </div>
             </section>
             {/* r223 (rubric 10): the four route axes sit right under the 「다음 행동」 summary, above the warnings, so they are on the first screen with it. */}
-            {showRouteAxes ? <p id="map-route-axes" className="map-route-axes tactical-frame" data-map-route-axes="true" role="note" title="결말 조건은 이 네 경로 값을 읽습니다. 「…성향」 점수는 읽지 않습니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다." aria-label={`결말이 읽는 경로 값. ${routeAxesText}.${lastAxisText ? ` ${lastAxisText}.` : ""}${lastAxisWhat ? ` ${lastAxisWhat}` : ""}${lastAxisEnding ? ` ${lastAxisEnding}.` : ""} 성향 점수는 결말 조건에 쓰이지 않습니다.`}>{routeAxesText}{lastAxisText ? <span className="map-route-axes__last" data-map-axis-last="true">{` · ${lastAxisText}`}</span> : null}{lastAxisWhat ? <span className="map-route-axes__what" data-map-axis-what="true">{` ${lastAxisWhat}`}</span> : null}{lastAxisEnding ? <span className="map-route-axes__what" data-map-axis-ending="true">{` ${lastAxisEnding}. 다음부터는 장 정산의 「기록이 기울어 가는 쪽」에서 봅니다.`}</span> : null}{lastAxisWhat ? <AxisExplainedMarker /> : null}{lastAxisEnding ? <AxisEndingMarker /> : null}</p> : null}
+            {showRouteAxes ? <p id="map-route-axes" className="map-route-axes tactical-frame" data-map-route-axes="true" role="note" title="결말 조건은 이 네 경로 값을 읽습니다. 「…성향」 점수는 읽지 않습니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다." aria-label={`결말이 읽는 경로 값. ${routeAxesText}.${lastAxisText ? ` ${lastAxisText}.` : ""}${lastAxisWhat ? ` ${lastAxisWhat}` : ""}${lastAxisEnding ? ` ${lastAxisEnding}.` : ""} 성향 점수는 결말 조건에 쓰이지 않습니다.`}>{routeAxesText}{lastAxisText ? <span className="map-route-axes__last" data-map-axis-last="true">{` · ${lastAxisText}`}</span> : null}{lastAxisWhat ? <span className="map-route-axes__what" data-map-axis-what="true">{` ${lastAxisWhat}`}</span> : null}{lastAxisEnding ? <span className="map-route-axes__what" data-map-axis-ending="true">{` ${lastAxisEnding}. 다음부터는 장 정산의 「결말 조건」에서 봅니다.`}</span> : null}{lastAxisWhat ? <AxisExplainedMarker /> : null}{lastAxisEnding ? <AxisEndingMarker /> : null}</p> : null}
             {recoveryWarning ? <p className="map-recovery-warning tactical-frame" data-map-recovery-warning="true" role="note" style={{ color: "var(--primary-color)" }}>{recoveryWarning}</p> : null}
             {interruptedFightNote ? <p className="map-recovery-warning tactical-frame" data-map-battle-resume-note="true" data-part1-battle-resume-note="true" role="note">{interruptedFightNote}</p> : null}
             {strainLine ? <p className="map-recovery-warning map-strain-line tactical-frame" data-map-strain-line="true" role="note" style={{ color: "var(--gold-color)" }}>{strainLine}</p> : null}

@@ -152,7 +152,10 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
     // 2026-10-03 (row 66): 「이 장 변화 없음」 wrapped to two lines in a 375px tile; 「이 장 그대로」 says the same in one.
     return delta === 0 ? "이 장 그대로" : `이 장 ${delta > 0 ? "+" : ""}${delta}`;
   };
-  const failedThisChapter = chapterStart ? failedQuestIds.filter((id) => !((chapterStart.failedQuestIds as string[] | undefined) ?? []).includes(id)).length : null;
+  const deadlineFailures = failedQuestIds.filter((id) => store.questTerminalStates[id]?.reason !== "mission_failure");
+  const failedThisChapter = chapterStart
+    ? deadlineFailures.filter((id) => !((chapterStart.failedQuestIds as string[] | undefined) ?? []).includes(id)).length
+    : null;
   // Rows 35/56 (2026-10-03): the 「기한 실패 1건」 tile never said which request was lost or what it cost — that sat ~1,500px
   // lower in the request log. The verdict panel now names every request this chapter lost, with its reason.
   const questStates = getQuestStates(chapter, store);
@@ -165,7 +168,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const failedByMission = failedQuests.filter((entry) => entry.terminalReason === "mission_failure").length;
   const failedByDeadline = failedQuests.length - failedByMission;
   const closedSummary = closedCount > 0
-    ? `이 장에서 닫은 것 ${closedCount}${[declinedQuests.length ? ` · 거절 ${declinedQuests.length}` : "", missedQuests.length ? ` · 놓침 ${missedQuests.length}` : "", failedByDeadline ? ` · 기한 실패 ${failedByDeadline}` : "", failedByMission ? ` · 작전 실패 ${failedByMission}` : ""].join("")}`
+    ? `이 장에서 거절·놓침·실패로 닫힌 의뢰 ${closedCount}건${[declinedQuests.length ? ` · 거절 ${declinedQuests.length}` : "", missedQuests.length ? ` · 놓침 ${missedQuests.length}` : "", failedByDeadline ? ` · 기한 실패 ${failedByDeadline}` : "", failedByMission ? ` · 작전 실패 ${failedByMission}` : ""].join("")}`
     : "";
   const closedNames = [declinedQuests.length ? `거절한 의뢰 ${declinedQuests.length}건` : "", missedQuests.length ? `놓친 의뢰 ${missedQuests.length}건` : "", failedByDeadline ? `기한 실패한 의뢰 ${failedByDeadline}건` : "", failedByMission ? `작전 실패로 끝난 의뢰 ${failedByMission}건` : ""].filter(Boolean).join(", ");
   const questCount = (status: string) => questStates.filter((entry) => entry.status === status).length;
@@ -389,29 +392,11 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   ) : null;
 
   // Ending screen only (r183): chapter results keep their one advance row above the record folds.
-  const bottomCtaRow = phase >= 3 && handoffStatus !== "failed" ? (
+  const bottomCtaRow = phase >= 3 && handoffStatus !== "failed" && handoffStatus !== "saved" ? (
     <div className="result-cta-row fx-result-cta">
-      {ending ? (
-        <button
-          className="secondary-action tactical-frame"
-          type="button"
-          data-testid="part1-new-game-from-ending"
-          aria-expanded={newGameArmed}
-          aria-controls="result-new-game-confirm"
-          onClick={() => { playChoiceSelect(); setNewGameSaveFailed(false); setNewGameArmed((armed) => !armed); }}
-        >
-          다른 선택으로 새 게임
-        </button>
-      ) : null}
-      {handoffStatus !== "saved" ? (
-        <button
-          className="primary-action tactical-frame"
-          type="button"
-          onClick={advance}
-        >
-          {advanceLabel}
-        </button>
-      ) : null}
+      <button className="primary-action tactical-frame" type="button" onClick={advance}>
+        {advanceLabel}
+      </button>
     </div>
   ) : null;
 
@@ -435,14 +420,14 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         {chapterDelta("mental", mental) ? <small className="result-stat-delta">{chapterDelta("mental", mental)}</small> : null}
       </div>
       <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
-        <span className="eyebrow">기력 여분</span>
+        <span className="eyebrow">기력</span>
         <strong style={{ fontSize: "1.8rem" }}>{stamina}%</strong>
         {chapterDelta("stamina", stamina) ? <small className="result-stat-delta">{chapterDelta("stamina", stamina)}</small> : null}
       </div>
       <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
-        <span className="eyebrow">기한 실패</span>
-        <strong style={{ fontSize: "1.8rem", color: failedQuestIds.length ? "#e34b4b" : "inherit" }}>{failedQuestIds.length}건</strong>
-        {failedThisChapter !== null && failedQuestIds.length > 0 ? <small className="result-stat-delta">{failedThisChapter > 0 ? `이 장 ${failedThisChapter}건` : "이 장 0건"}</small> : null}
+        <span className="eyebrow">전체 기한 실패</span>
+        <strong style={{ fontSize: "1.8rem", color: deadlineFailures.length ? "#e34b4b" : "inherit" }}>{deadlineFailures.length}건</strong>
+        {failedThisChapter !== null && deadlineFailures.length > 0 ? <small className="result-stat-delta">{failedThisChapter > 0 ? `이 장 ${failedThisChapter}건` : "이 장 0건"}</small> : null}
       </div>
       <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
         <span className="eyebrow">최종 시간</span>
@@ -521,6 +506,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
             {title}
           </h1>
           {ending ? <h2 style={{ opacity: 0.8, marginTop: "8px" }}>{ending.summary}</h2> : null}
+          {ending ? <p className="muted-copy">하항은 판교를 떠난 일행이 기록을 들고 향하는 다음 목적지입니다.</p> : null}
           {ending?.closestNote ? <p className="result-ending-basis" data-part1-ending-basis={ending.basis} style={{ margin: "6px 0 0", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)" }}>{ending.closestNote}</p> : null}
           {/* Gamer review 75: the coda track is named under the ending title, with a way to hear it again from the top. */}
           {ending && endingCodaTrack ? (
@@ -529,8 +515,6 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
               <button type="button" className="result-ending-coda-replay tactical-frame" data-part1-ending-coda-replay="true" aria-pressed={codaReplaying} onClick={() => { void replayPart1EndingCoda(endingCoda?.audioSlot); setCodaReplaying(true); window.setTimeout(() => setCodaReplaying(false), 4000); }}>{codaReplaying ? "듣는 중…" : "다시 듣기"}</button>
             </p>
           ) : null}
-          {/* r216 (UI: panels stacked before the next action): the goal line and 「다른 선택으로 새 게임」 sit after the coda and the closing scene (about the third screen at 375). This one line, in the first screen, takes the reader to them;
-              nothing is folded or removed, and the order of the ending text, the coda and the actions is the same. */}
           {ending && phase >= 3 ? (
             <div className="result-jump-row">
               <button type="button" className="result-jump-next tactical-frame" data-part1-jump-next="true" onClick={() => {
@@ -540,17 +524,23 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                 if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
                 target.focus({ preventScroll: true });
               }}>목표 확인 ↓</button>
-              {/* r231 (rubric 29): the way to a new game is a button in the first window too, not only a line that scrolls: it opens the same confirmation (「기록 보관하고 새 게임」 / 「취소」) and brings it into view with focus on its first button. Nothing starts or is deleted until that second press. */}
               {handoffStatus !== "failed" ? (
-                <button type="button" className="result-jump-next result-jump-new-game tactical-frame" data-part1-jump-new-game="true" onClick={() => {
-                  playChoiceSelect(); setNewGameSaveFailed(false); setNewGameArmed(true);
-                  window.setTimeout(() => {
-                    const target = document.getElementById("result-new-game-confirm");
-                    if (!target) return;
-                    target.scrollIntoView({ block: "center", behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-                    target.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
-                  }, 80);
-                }}>다른 선택으로 새 게임</button>
+                <button
+                  type="button"
+                  className="result-jump-next result-jump-new-game tactical-frame"
+                  data-testid="part1-new-game-from-ending"
+                  aria-expanded={newGameArmed}
+                  aria-controls="result-new-game-confirm"
+                  onClick={() => {
+                    playChoiceSelect();
+                    setNewGameArmed(true);
+                    window.requestAnimationFrame(() => {
+                      const confirm = document.getElementById("result-new-game-confirm");
+                      confirm?.scrollIntoView({ block: "center" });
+                      confirm?.querySelector<HTMLButtonElement>("button:last-child")?.focus({ preventScroll: true });
+                    });
+                  }}
+                >새 게임</button>
               ) : null}
             </div>
           ) : null}
@@ -805,8 +795,8 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           {phase >= 2 ? (
             <details className="result-record-fold" data-result-fold="quests">
               <summary>
-                <span className="result-record-fold__title">{isLastChapter ? "제5장 의뢰 기록" : "의뢰 기록 전체"}</span>
-                <span className="result-record-fold__meta">완료 {questCount("completed")} · 진행 {questCount("active")} · 포기 {questCount("declined")} · 놓침 {questCount("missed")} · 실패 {questCount("failed")}</span>
+                <span className="result-record-fold__title">{isLastChapter ? "제5장 의뢰 기록" : "이 장의 의뢰 기록"}</span>
+                <span className="result-record-fold__meta">완료 {questCount("completed")} · 진행 {questCount("active")} · 거절 {questCount("declined")} · 놓침 {questCount("missed")} · 실패 {questCount("failed")}</span>
               </summary>
               <QuestJournal variant="result" />
             </details>

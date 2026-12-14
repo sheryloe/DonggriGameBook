@@ -25,18 +25,6 @@ const EQUIPMENT_SLOT_LABELS: Record<string, string> = {
   backpack: "배낭",
 };
 
-function categoryIcon(category: string | null | undefined): string {
-  switch (category) {
-    case "weapon": return "전";
-    case "consumable": return "약";
-    case "gear": return "방";
-    case "quest": return "문";
-    case "crafting": return "재";
-    case "utility": return "도";
-    default: return "물";
-  }
-}
-
 // r250: where a dialog gives the focus back when it closes. Safari (macOS and iOS) does not focus a button that a mouse or touch press landed on, so at the moment a dialog opens
 // document.activeElement is BODY and the old return (previous element .focus()) had nothing to return to; the next Tab then started from wherever the browser kept its own start point.
 // The opener is the focused element when there is one, else the button pressed a moment ago. Opening by keyboard is unchanged (the focused button is the opener).
@@ -156,10 +144,10 @@ export const InventoryModal: React.FC = () => {
           <div className="tactical-frame" style={{ border: "none", background: "rgba(156,207,214,0.08)" }}><span className="eyebrow">총 무게</span><strong>{totalWeight.toFixed(1)}kg</strong></div>
           <div className="tactical-frame" style={{ border: "none", background: "rgba(156,207,214,0.08)" }}><span className="eyebrow">회수 가치</span><strong>{totalValue}</strong></div>
           <div className="tactical-frame" style={{ border: "none", background: "rgba(156,207,214,0.08)" }}><span className="eyebrow">즉시 사용</span><strong>{usableCount}종</strong></div>
-          <div className="tactical-frame" style={{ border: "none", background: capacity.overCapacitySlots > 0 ? "rgba(227,75,75,0.13)" : "rgba(156,207,214,0.08)" }}><span className="eyebrow">적재 슬롯</span><strong>{capacity.occupiedSlots}/{capacity.capacitySlots}</strong></div>
+          <div className="tactical-frame" style={{ border: "none", background: "rgba(156,207,214,0.08)" }}><span className="eyebrow">적재 칸 · 참고</span><strong>{capacity.occupiedSlots}/{capacity.capacitySlots}</strong></div>
         </div>
 
-        {capacity.overCapacitySlots > 0 ? <p className="log-warning" style={{ margin: "0 0 16px" }}>적재 한도를 {capacity.overCapacitySlots}칸 초과했습니다. 물자는 버려지지 않으며 필수·기록 물자도 계속 사용할 수 있습니다.</p> : null}
+        {capacity.overCapacitySlots > 0 ? <p className="muted-copy" style={{ margin: "0 0 16px" }}>배낭 기준보다 {capacity.overCapacitySlots}칸 더 들고 있습니다. 적재 칸은 참고 수치이며 초과해도 물자를 계속 얻고 쓸 수 있습니다.</p> : null}
 
         {contextualTransactions.length > 0 ? (
           <div className="tactical-frame" style={{ marginBottom: "18px", padding: "12px", border: "1px solid rgba(156,207,214,0.18)" }}>
@@ -180,7 +168,7 @@ export const InventoryModal: React.FC = () => {
           </div>
         ) : null}
 
-        <div className="inventory-tabs scrollbar-hide" style={{ marginBottom: "24px", borderBottom: "1px solid rgba(156, 207, 214, 0.1)", paddingBottom: "12px" }}>
+        <div className="inventory-tabs inventory-filters" style={{ marginBottom: "24px", borderBottom: "1px solid rgba(156, 207, 214, 0.1)", paddingBottom: "12px" }}>
           {CATEGORIES.map((category) => (
             <button key={category} type="button" aria-pressed={filter === category} className={`tab-btn tactical-frame ${filter === category ? "active" : ""}`} onClick={() => setFilter(category)} style={{ fontSize: "0.7rem", fontFamily: "var(--mono-family)", border: "none", background: filter === category ? "var(--accent-color)" : "rgba(255,255,255,0.03)" }}>
               {categoryLabel(category)}
@@ -213,14 +201,13 @@ export const InventoryModal: React.FC = () => {
                 : Boolean(useEffect && !itemUseHelpsNow(stats, useEffect));
               return (
                 <article key={item.item_id} className={`inventory-item-card tactical-frame ${glowClass}`} style={{ background: "rgba(255,255,255,0.02)", border: `1px solid ${rarityColor}22`, marginBottom: "12px", transition: "transform 0.2s" }}>
-                  <div className="item-icon" aria-hidden="true" style={{ background: "rgba(0,0,0,0.5)", color: rarityColor, border: `1px solid ${rarityColor}44`, fontSize: "1rem" }}>{categoryIcon(itemData?.category)}</div>
                   <div className="item-info">
                     <div className="item-header">
                       <span className="item-name" style={{ color: rarityColor, fontWeight: 900, fontSize: "1.1rem" }}>{itemData?.name_ko ?? item.item_id}</span>
                       <span className="item-qty" style={{ fontFamily: "var(--mono-family)", color: "var(--accent-color)" }}>x{item.quantity}</span>
                     </div>
                     <p className="item-desc" style={{ fontSize: "0.9rem", marginTop: "4px", color: "var(--text-muted)" }}>{itemData?.description ?? "물자 설명이 아직 기록되지 않았습니다."}</p>
-                    <div className="item-meta" style={{ marginTop: "10px", display: "flex", gap: "12px", fontSize: "0.7rem", fontFamily: "var(--mono-family)", color: "var(--text-muted)" }}>
+                    <div className="item-meta" style={{ marginTop: "10px", display: "flex", gap: "6px 12px", flexWrap: "wrap", fontSize: "0.7rem", fontFamily: "var(--mono-family)", color: "var(--text-muted)" }}>
                       <span style={{ color: rarityColor }}>[{rarityLabel(rarity)}]</span>
                       {itemData?.weight ? <span>무게: {itemData.weight}kg</span> : null}
                       {itemData?.category ? <span>분류: {categoryShortLabel(itemData.category)}</span> : null}

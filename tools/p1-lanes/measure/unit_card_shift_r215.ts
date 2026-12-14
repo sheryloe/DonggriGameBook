@@ -67,7 +67,7 @@ for (const seenAll of [false, true]) {
     const wantNow = TITLES[endNow];
     const nowKind = nowLine ? nowLine.replace(/「.*?」/u, "「T」").replace(/[가-힣 ·]+ 쪽 결말/u, "쪽 결말") : "null";
     out.endedNowKinds[nowKind] = (out.endedNowKinds[nowKind] ?? 0) + 1;
-    if (!nowLine || (seenAll || endNow === "P1_END_ASHEN_ESCAPE" ? !nowLine.includes(`「${wantNow}」`) : nowLine.includes(`「${wantNow}」`))) { out.endedNowWrong += 1; if (out.endedNowSamples.length < 6) out.endedNowSamples.push({ stats, flags, nowLine, wantNow }); }
+    if (!nowLine || (seenAll ? !nowLine.includes(`「${wantNow}」`) : nowLine.includes(`「${wantNow}」`))) { out.endedNowWrong += 1; if (out.endedNowSamples.length < 6) out.endedNowSamples.push({ stats, flags, nowLine, wantNow }); }
     if (out.briefingSamples.length < 3 && !seenAll) out.briefingSamples.push(String(brief));
     for (const c of cards) {
       const closedFlags = choiceClosedFlags(c.ev, c.choice, stats, flags, []);

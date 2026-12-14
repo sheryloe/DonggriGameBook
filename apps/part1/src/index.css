@@ -6042,7 +6042,7 @@ html { scroll-padding-top: calc(var(--hud-height) + 8px); }
   .inventory-summary strong { font-size: 1rem; }
   .inventory-summary .eyebrow { font-size: 0.66rem; }
   .modal-header p { font-size: 0.86rem; }
-  .modal-content .inventory-tabs:not([role="tablist"]) { display: flex; flex-wrap: nowrap !important; overflow-x: auto; margin-bottom: 12px !important; padding-bottom: 8px !important; }
+  .modal-content .inventory-filters { flex-wrap: wrap; margin-bottom: 12px !important; padding-bottom: 8px !important; }
   .modal-content .inventory-tabs:not([role="tablist"]) .tab-btn { flex: 0 0 auto; }
 }
 

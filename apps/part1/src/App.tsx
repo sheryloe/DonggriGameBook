@@ -302,11 +302,24 @@ function useScrollAwayBar(pinned: boolean): boolean {
   }, [pinned]);
   return away;
 }
-const RESUME_SCREEN_LABELS: Record<string, string> = { PROLOGUE: "프롤로그", BRIEFING: "브리핑", CHAPTER_MAP: "지도", EVENT: "현장", BATTLE: "교전", SAFEHOUSE: "은신처", DEADLINE_CONSEQUENCE: "기한 결과", RESULT: "장 결과", FAILURE: "기록 중단" };
+const RESUME_SCREEN_LABELS: Record<string, string> = { PROLOGUE: "프롤로그", BRIEFING: "브리핑", CHAPTER_MAP: "지도", EVENT: "사건", BATTLE: "교전", SAFEHOUSE: "은신처", DEADLINE_CONSEQUENCE: "기한 결과", RESULT: "장 결과", FAILURE: "기록 중단" };
+
+function interruptedFightDestination(store: ReturnType<typeof useGameStore.getState>) {
+  const { interruptedFightEventId, interruptedFightProgress: snapshot } = store;
+  if (!interruptedFightEventId || store.currentScreenId !== "CHAPTER_MAP" || store.battleState?.active) return null;
+  const event = contentLoader.getChapter(store.currentChapterId ?? "")?.events.find((entry) => entry.event_id === interruptedFightEventId);
+  if (!event || !(event.combat || event.event_type === "BATTLE" || event.event_type === "boss")) return null;
+  if (!event.repeatable && store.completedEvents.includes(event.event_id)) return null;
+
+  const encounterId = event.combat?.encounter_table_id ?? "default_enemy";
+  const canRestore = snapshot && snapshot.sourceEventId === event.event_id && snapshot.enemyGroupId === encounterId &&
+    (!snapshot.pendingChoiceId || event.choices?.some((choice) => choice.choice_id === snapshot.pendingChoiceId));
+  return { event, screen: canRestore || !event.choices?.length ? "BATTLE" : "EVENT" };
+}
 
 // r216 (gap #25): the settings panel's 「만든 것 · 버전」. The release number is the one hand-kept value here; the content and media ids come from the build's own runtimeClosure.json,
 // and the credit sentences are read from the same public/media-rights.json the footer notice and /service-info.html are built from (nothing is retyped, so it cannot drift from it).
-const PART1_RELEASE_LABEL = "r249";
+const PART1_RELEASE_LABEL = "r255";
 interface MediaRightsFile { declarations?: { art?: string; tts?: string; bgm_sfx?: string }; counts?: Record<string, number>; release_boundary?: string }
 function shortClosureId(value: string): string {
   const parts = String(value ?? "").split("-");
@@ -324,7 +337,7 @@ const SettingsCredits: React.FC = () => {
   const declarations = rights && rights !== "failed" ? rights.declarations : undefined;
   return (
     <details className="settings-credits" data-part1-credits="true" onToggle={(event) => { if ((event.currentTarget as HTMLDetailsElement).open) loadRights(); }}>
-      <summary>만든 것 · 버전</summary>
+      <summary>서비스 정보 · 화면 버전 {PART1_RELEASE_LABEL}</summary>
       <div className="settings-credits__body">
         <p data-part1-version="true">릴리스 {PART1_RELEASE_LABEL} · 콘텐츠 {shortClosureId(runtimeClosure.content_version)}</p>
         <p>글꼴: 글꼴 파일을 내려받지 않고 기기에 설치된 시스템 글꼴을 씁니다.</p>
@@ -402,6 +415,7 @@ const SettingsSaveTransfer: React.FC = () => {
 };
 
 const App: React.FC<AppProps> = ({ initialContentLoad }) => {
+  const store = useGameStore();
   const {
     currentScreenId,
     currentChapterId,
@@ -411,13 +425,14 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
     prologueSeen,
     day: resumeDay,
     timeBlock: resumeTimeBlock,
-  } = useGameStore();
+  } = store;
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [audioWarning, setAudioWarning] = useState<string | null>(null);
   // r220: one line when a save from an older content revision named events this build no longer has.
   const [revisionNotice, setRevisionNotice] = useState<string | null>(null);
   const [resourceNotices, setResourceNotices] = useState<Partial<Record<Part1ResourceKind, Part1ResourceStateDetail>>>({});
+  const [bootSaveNotice, setBootSaveNotice] = useState<string | null>(null);
   const [saveNotice, setSaveNotice] = useState<Part1SaveStateDetail>(() => getPart1SaveState());
   /** r210 (N2): when the last save failed, the first press of 「새로 열기」 only warns (same two-step as the error screen's reload). */
   const [staleReloadArmed, setStaleReloadArmed] = useState(false);
@@ -451,7 +466,11 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
   const resumeReturnFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    const update = (event: Event) => setSaveNotice((event as CustomEvent<Part1SaveStateDetail>).detail);
+    const update = (event: Event) => {
+      const detail = (event as CustomEvent<Part1SaveStateDetail>).detail;
+      setSaveNotice(detail);
+      if (detail.code === "malformed" || detail.code === "unsupported-schema") setBootSaveNotice(detail.message);
+    };
     window.addEventListener("part1-save-state", update);
     return () => window.removeEventListener("part1-save-state", update);
   }, []);
@@ -807,8 +826,18 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
   };
 
   const handleResumeOperation = () => {
-    // r220: a fight the reload cut short is reopened here, once, and its entry cost is not charged again.
-    eventRunner.resumeInterruptedFight();
+    const latest = useGameStore.getState();
+    const destination = interruptedFightDestination(latest);
+    if (destination?.screen === "BATTLE") {
+      eventRunner.resumeInterruptedFight();
+    } else if (latest.interruptedFightEventId) {
+      useGameStore.setState({ interruptedFightEventId: null, interruptedFightProgress: null });
+      if (destination) {
+        latest.setEvent(destination.event.event_id);
+        latest.appendSurvivalLog(`교전 재개: ${destination.event.title} — 사건의 선택으로 돌아간다. 사건에 들어설 때의 비용은 다시 붙지 않는다.`);
+        latest.setScreen("EVENT");
+      }
+    }
     void resumeAudioAfterUserGesture().finally(() => {
       setAudioWarning(null);
       setResumeGateOpen(false);
@@ -889,11 +918,13 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
     );
   }
 
+  const resumeScreenId = interruptedFightDestination(store)?.screen ?? currentScreenId;
+
   const renderScreen = () => {
-    if (currentScreenId === "BRIEFING" && !prologueSeen) return <PrologueScreen />;
+    if (currentScreenId === "BRIEFING" && !prologueSeen) return <PrologueScreen releaseLabel={PART1_RELEASE_LABEL} saveNotice={bootSaveNotice} />;
     switch (currentScreenId) {
       case "PROLOGUE":
-        return <PrologueScreen />;
+        return <PrologueScreen releaseLabel={PART1_RELEASE_LABEL} saveNotice={bootSaveNotice} />;
       case "BRIEFING":
         return <BriefingScreen />;
       case "CHAPTER_MAP":
@@ -1113,7 +1144,7 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
           ) : null)}
         </div>
       ) : null}
-      {saveNotice.status === "degraded" && (saveNotice.code === "other-tab" || (!showResumeGate && !isCinematicPrologue)) ? (
+      {saveNotice.status === "degraded" && saveNotice.code !== "malformed" && saveNotice.code !== "unsupported-schema" && (saveNotice.code === "other-tab" || (!showResumeGate && !isCinematicPrologue)) ? (
         <section className="resource-status-banner resource-status-content tactical-frame" role="alert" data-part1-save-status={saveNotice.code}>
           <span>{saveNotice.code === "other-tab" ? saveNotice.message : `${saveNotice.message} 현재 화면의 진행은 메모리에 남아 있지만 앱을 닫으면 잃을 수 있습니다.`}</span>
           {saveNotice.code === "other-tab"
@@ -1180,9 +1211,10 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
                   함께 다시 켜집니다.
                 </p>
                 {reopenedForNewRelease ? <p role="status" data-part1-reopened-for-release="true">새 버전이 올라와 화면을 새로 열었습니다. 저장된 진행은 그대로입니다.</p> : null}
+                {bootSaveNotice ? <p role="status" data-part1-save-recovery="true">{bootSaveNotice}</p> : null}
                 <div className="resume-operation-readouts">
                   <span>{chapterLabel(currentChapterId ?? "CH01")}</span>
-                  <span>{RESUME_SCREEN_LABELS[currentScreenId ?? ""] ?? "진행 중"}</span>
+                  <span>{RESUME_SCREEN_LABELS[resumeScreenId ?? ""] ?? "진행 중"}</span>
                   <span>Day {resumeDay} · {resumeTimeBlock}</span>
                 </div>
                 <div className="resume-operation-actions">

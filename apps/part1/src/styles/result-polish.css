@@ -321,7 +321,7 @@
   .result-screen--ending .ending-coda-frame { aspect-ratio: 2.6 / 1; }
 }
 @media (min-width: 900px) {
-  .result-screen .result-jump-next { display: none; }
+  .result-screen .result-jump-next:not(.result-jump-new-game) { display: none; }
 }
 /* r231 (rubric 29): the first-window row under the ending title is two buttons side by side (「목표 확인 ↓」 scrolls to the goal line, 「다른 선택으로 새 게임」 opens the confirmation and scrolls to it); each is 44px+ and wraps its label instead of cutting it. */
 .result-screen .result-jump-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -329,9 +329,6 @@
 /* r234 (rubric 29): at 360 and 320 the two equal-width buttons cut 「다른 선택으로 새 게임」 into two lines (128 / 148px wide). 「목표 확인 ↓」 keeps its own width and the new-game button takes the rest on one line (13.6px text, 44px tall); if the two do not fit side by side (large text) the new-game button wraps to its own full-width row instead of breaking its label. */
 .result-screen .result-jump-row .result-jump-next { flex: 0 0 auto; white-space: nowrap; }
 .result-screen .result-jump-row .result-jump-new-game { flex: 1 1 auto; }
-@media (min-width: 900px) {
-  .result-screen .result-jump-row { display: none; }
-}
 
 /* r235 (rubric 29): the coda title was cut in the middle at 320 (「…읽는 / 밤」). The name is one unbroken piece (it moves to the next line as a whole when the label and the name do not fit together); text size stays 12px or more. */
 .result-screen .result-ending-coda-line .result-ending-coda-title { display: inline-block; white-space: nowrap; font-weight: inherit; }

@@ -8,7 +8,7 @@ import { playSignalBurst, startEmergencyHum, unlockAudio } from "../utils/audio"
 import { startPart1Bgm } from "../utils/bgm";
 import { runFrameCue, SIGNAL_CUT_MS } from "../utils/frameFx";
 import { CarryOverPanel } from "../components/CarryOverPanel";
-import { closestEndingBriefingLine, endingIfEndedNowLine, settledFinalChapterFlags } from "../components/EndingCompass";
+import { EndingCompass, closestEndingBriefingLine, endingIfEndedNowLine, settledFinalChapterFlags } from "../components/EndingCompass";
 import { P1_RELATION_AXES } from "../utils/relationshipLedger";
 
 const CH_POSTER: Record<string, string> = {
@@ -133,6 +133,7 @@ export const BriefingScreen: React.FC = () => {
             <p className="chapter-role" style={{ fontSize: "1.1rem", borderLeft: "2px solid var(--accent-color)", paddingLeft: "16px", marginTop: "12px" }}>{chapter.quest_tracks?.find((quest) => quest.kind === "main")?.summary ?? ""}</p>
             {hookTitle ? <p className="briefing-hook" data-briefing-hook="true">첫 갈림길 — 「{hookTitle}」</p> : null}
           </header>
+          {chapter.chapter_id === "CH01" ? <EndingCompass phoneFold /> : null}
           {closestEndingLine ? <p className="briefing-closest-ending" data-briefing-closest-ending="true" style={{ margin: endedNowLine ? "0 0 4px" : "0 0 14px", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--gold-color)" }}>{closestEndingLine}</p> : null}
           {closestEndingLine && endedNowLine ? <p className="briefing-ended-now" data-briefing-ended-now="true" style={{ margin: "0 0 14px", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)" }}>{endedNowLine}</p> : null}
 

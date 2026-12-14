@@ -58,7 +58,7 @@ export const StatsModal: React.FC = () => {
   const rows = [
     { label: "부상", value: `${injury} / ${stats.maxInjury ?? 100}`, color: injury > 70 ? "var(--primary-color)" : "var(--gold-color)" },
     { label: "감염 위험", value: `${infection} / ${stats.maxInfection ?? 100}`, color: infection > 70 ? "var(--primary-color)" : "var(--accent-color)" },
-    { label: "기력 여분", value: `${stats.stamina ?? 0} / ${stats.maxStamina ?? 100}`, color: "var(--gold-color)" },
+    { label: "기력", value: `${stats.stamina ?? 0} / ${stats.maxStamina ?? 100}`, color: "var(--gold-color)" },
     { label: "판단력", value: `${stats.mental ?? 0} / ${stats.maxMental ?? 100}`, color: "var(--accent-color)" },
     { label: "오염", value: String(Math.round(Number(stats.contamination ?? 0))), color: Number(stats.contamination ?? 0) > 70 ? "var(--primary-color)" : "var(--text-muted)" },
     // 9. Same warning line as the HUD (above 70).

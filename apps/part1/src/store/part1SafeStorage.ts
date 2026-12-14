@@ -213,8 +213,14 @@ export function createPart1SafeStateStorage(storage: Storage): StateStorage {
           return backup;
         }
         // Keep the unreadable record before the new run's first write replaces it (the message used to promise this).
-        try { if (active !== null && storage.getItem(`${name}:quarantine`) === null) storage.setItem(`${name}:quarantine`, active); } catch { /* storage full: nothing more we can keep */ }
-        emit({ status: "degraded", code: activeEnvelope.unsupported ? "unsupported-schema" : "malformed", message: "저장 기록을 읽지 못해 새 진행으로 열었습니다. 기존 기록은 따로 보관했습니다." });
+        const quarantineKey = `${name}:quarantine`;
+        let quarantined = false;
+        try {
+          if (storage.getItem(quarantineKey) === null) storage.setItem(quarantineKey, active);
+          quarantined = storage.getItem(quarantineKey) === active;
+        } catch { /* Storage is unavailable. */ }
+        const reason = activeEnvelope.unsupported ? "이 화면 버전에서 저장 기록을 열 수 없습니다." : "저장 기록이 손상되어 열 수 없습니다.";
+        emit({ status: "degraded", code: activeEnvelope.unsupported ? "unsupported-schema" : "malformed", message: `${reason} ${quarantined ? "기존 기록을 따로 보관했습니다." : "복구 사본을 확인할 수 없습니다."}` });
         return null;
       } catch (error) {
         emit(failure(error, "malformed"));

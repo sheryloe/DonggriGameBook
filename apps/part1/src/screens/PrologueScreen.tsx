@@ -79,7 +79,7 @@ function endingsFoundSummary(): { found: number; total: number } | null {
   }
 }
 
-export const PrologueScreen: React.FC = () => {
+export const PrologueScreen: React.FC<{ releaseLabel: string; saveNotice: string | null }> = ({ releaseLabel, saveNotice }) => {
   const { markPrologueSeen, appendSurvivalLog } = useGameStore();
   const endingsFound = React.useMemo(endingsFoundSummary, []);
   React.useEffect(() => { markRunStarted(); }, []);
@@ -406,6 +406,7 @@ export const PrologueScreen: React.FC = () => {
               {endingsFound.found < endingsFound.total ? ` · ${endingsFound.total - endingsFound.found}개는 다른 선택에서 열린다` : " · 전부 찾았다"}
             </p>
           ) : null}
+          {saveNotice ? <p role="status" data-part1-save-recovery="true">{saveNotice}</p> : null}
           <button
             className="prologue-sequence__play"
             type="button"
@@ -415,7 +416,7 @@ export const PrologueScreen: React.FC = () => {
           >
             기록 재생
           </button>
-          <a className="prologue-sequence__service-info" href="/service-info.html">서비스 정보 · 콘텐츠 경고 · 라이선스</a>
+          <a className="prologue-sequence__service-info" href="/service-info.html">서비스 정보 · 화면 버전 {releaseLabel}</a>
           <p className="prologue-sequence__ai-media-notice" data-ai-media-notice="bgm+voice">배경음악·결말 음원과 등장인물·내레이션 음성은 AI로 생성한 음원입니다.</p>
         </section>
       ) : null}
