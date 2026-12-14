@@ -63,6 +63,14 @@ export const BriefingScreen: React.FC = () => {
   const briefingChapterId = chapter?.chapter_id ?? null;
   // The briefing has its own track; it used to start only on 「작전 지역 진입」 and was replaced 180 ms later, unheard.
   React.useEffect(() => { if (briefingChapterId) void startPart1Bgm({ chapterId: briefingChapterId, screen: "briefing" }); }, [briefingChapterId]);
+  // r254: the ending table lives in chapter 5; chapters 2-4 load it for their 「가장 가까운 결말」 line.
+  const [finalMatrix, setFinalMatrix] = React.useState(() => contentLoader.getChapter("CH05")?.ending_matrix ?? null);
+  React.useEffect(() => {
+    if (finalMatrix || !briefingChapterId || briefingChapterId === "CH01" || briefingChapterId === "CH05") return undefined;
+    let cancelled = false;
+    contentLoader.ensureChapter("CH05").then((loaded) => { if (!cancelled) setFinalMatrix(loaded.ending_matrix ?? null); }).catch(() => undefined);
+    return () => { cancelled = true; };
+  }, [finalMatrix, briefingChapterId]);
 
   if (!chapter) {
     return (
@@ -87,7 +95,12 @@ export const BriefingScreen: React.FC = () => {
   const chapterDeadlines = PART1_DEADLINES.filter((deadline) => deadline.chapterId === chapter.chapter_id);
   // r208 (C1): the last chapter's briefing says which ending the record leans to now and one condition it still lacks.
   const settledEndingFlags = chapter.chapter_id === "CH05" ? settledFinalChapterFlags(chapter.ending_matrix, chapter.events, completedEvents, flags) : undefined;
-  const closestEndingLine = chapter.chapter_id === "CH05" ? closestEndingBriefingLine(chapter.ending_matrix, stats, flags, inventory, settledEndingFlags) : null;
+  // r254: independent evaluators saw the missing ending condition only after the ending; chapters 2-4 name it here too, with the chapter-5 conditions still to be decided.
+  const earlyEndingLine = chapter.chapter_id !== "CH05" && chapter.chapter_id !== "CH01"
+    ? closestEndingBriefingLine(finalMatrix, stats, flags, inventory, new Set<string>())?.replace(/이 장에서/g, "제5장에서").replace(/이 장의 선택으로/g, "앞으로의 선택으로") ?? null
+    : null;
+  // A lean with nothing met yet (조건 0/N) would point at an ending the record has not started toward, so the early chapters leave it out.
+  const closestEndingLine = chapter.chapter_id === "CH05" ? closestEndingBriefingLine(chapter.ending_matrix, stats, flags, inventory, settledEndingFlags) : earlyEndingLine && !/조건 0\//u.test(earlyEndingLine) ? earlyEndingLine : null;
   // r215 (decision 2-2): under it, the ending the result screen would pick if the run ended with the record as it is (the default ending is named as it is).
   const endedNowLine = chapter.chapter_id === "CH05" ? endingIfEndedNowLine(chapter.ending_matrix, stats, flags, inventory) : null;
   const poster = contentLoader.resolveImageUrl(chapter.chapter_id, `poster_${chapter.chapter_id.toLowerCase()}`, CH_POSTER[chapter.chapter_id]);
@@ -164,7 +177,7 @@ export const BriefingScreen: React.FC = () => {
             ) : null}
             {/* Gamer review 29/10: the two ways a record ends, with where the player stands right now. */}
             <p className="briefing-loss-note" data-briefing-loss-conditions="true" style={{ marginTop: "10px", color: "var(--text-muted)", fontSize: "0.86rem", lineHeight: 1.6 }}>
-              기록이 끝나는 조건: 부상 누적 {maxInjury}%(현재 {currentInjury}%) 또는 감염 위험 {maxInfection}%(현재 {currentInfection}%)
+              기록이 끝나는 조건: 부상 {maxInjury}%(현재 {currentInjury}%) 또는 감염 위험 {maxInfection}%(현재 {currentInfection}%)
               {chapterDeadlines.length > 0 ? " · 기한을 넘기면 그 의뢰는 실패로 닫힙니다" : ""}.
             </p>
             </details>

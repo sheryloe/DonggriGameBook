@@ -418,7 +418,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const statTiles = (
     <div className="result-stats fx-result-stats" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "16px" }}>
       <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
-        <span className="eyebrow">부상 누적</span>
+        <span className="eyebrow">부상</span>
         <strong style={{ fontSize: "1.8rem", color: injury > 70 ? "#e34b4b" : "inherit" }}>{injury}%</strong>
         {chapterDelta("injury", injury) ? <small className="result-stat-delta">{chapterDelta("injury", injury)}</small> : null}
         <small className="result-stat-peak" data-part1-chapter-peak="injury" data-peak-value={peakInjury}>최고 {peakInjury}%</small>

@@ -56,7 +56,7 @@ export const StatsModal: React.FC = () => {
   const infection = Number(stats.infection ?? stats.contamination ?? 0);
   const chapterRestsLeft = currentChapterId ? Number(safehouseRestBudgets[currentChapterId] ?? SAFEHOUSE_REST_BUDGET_MAX) : SAFEHOUSE_REST_BUDGET_MAX;
   const rows = [
-    { label: "부상 누적", value: `${injury} / ${stats.maxInjury ?? 100}`, color: injury > 70 ? "var(--primary-color)" : "var(--gold-color)" },
+    { label: "부상", value: `${injury} / ${stats.maxInjury ?? 100}`, color: injury > 70 ? "var(--primary-color)" : "var(--gold-color)" },
     { label: "감염 위험", value: `${infection} / ${stats.maxInfection ?? 100}`, color: infection > 70 ? "var(--primary-color)" : "var(--accent-color)" },
     { label: "기력 여분", value: `${stats.stamina ?? 0} / ${stats.maxStamina ?? 100}`, color: "var(--gold-color)" },
     { label: "판단력", value: `${stats.mental ?? 0} / ${stats.maxMental ?? 100}`, color: "var(--accent-color)" },

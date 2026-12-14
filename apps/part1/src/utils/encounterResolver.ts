@@ -57,7 +57,7 @@ export function inBossSecondPhase(context: { isBoss?: boolean; pressurePercent: 
 export function bossSecondPhaseNote(pattern: EncounterPattern, context: { chapterId: string | null; enemyGroupId?: string; isBoss?: boolean; pressurePercent: number }): string | null {
   const profile = encounterBossProfile(context);
   if (!profile || !inBossSecondPhase(context)) return null;
-  if (pattern.bossProfile === profile) return "후반 · 보스가 이 대응에 익숙해졌다 · 성공률 -10%p · 거리는 55%만 준다";
+  if (pattern.bossProfile === profile) return "후반 · 보스가 이 대응에 익숙해졌다 · 성공률 -10%p · 압박은 55%만 줄어든다";
   if (pattern.tags.includes(BOSS_SECOND_MOVE[profile].tag)) return `후반 · ${BOSS_SECOND_MOVE[profile].label}이 먹힌다 · 성공률 +12%p`;
   return null;
 }
@@ -119,14 +119,14 @@ export function repeatNote(pattern: EncounterPattern, uses: number, exhausted = 
   if (uses <= 0 || exhausted) return null;
   const drop = Math.round(Math.min(REPEAT_CHANCE_CAP, uses * REPEAT_CHANCE_STEP) * 100);
   const factor = Math.round(repeatReliefFactor(pattern, uses) * 100);
-  return `이번 교전에서 ${uses}번 썼습니다 · 성공률 -${drop}%p · 거리는 ${factor}%만 줍니다`;
+  return `이번 교전에서 ${uses}번 썼습니다 · 성공률 -${drop}%p · 압박은 ${factor}%만 줄어듭니다`;
 }
 /** r222 (rubric 17/23): the one line the folded card shows for a card already used in this encounter (same constants as the odds and the distance; the odds on the face already include the read bonus). */
 export function repeatShortNote(pattern: EncounterPattern, uses: number, observed: boolean, exhausted = false): string | null {
   if (uses <= 0 || exhausted) return null;
   const drop = Math.round(Math.min(REPEAT_CHANCE_CAP, uses * REPEAT_CHANCE_STEP) * 100);
   const factor = Math.round(repeatReliefFactor(pattern, uses) * 100);
-  return `되풀이 ${uses}번 · 성공 -${drop}%p · 거리 ${factor}%만${observed ? " (읽은 뒤 +12%p는 이미 반영)" : ""}`;
+  return `되풀이 ${uses}번 · 성공 -${drop}%p · 압박 ${factor}%만${observed ? " (읽은 뒤 +12%p는 이미 반영)" : ""}`;
 }
 export function repeatReliefFactor(pattern: EncounterPattern, uses: number): number {
   if (uses <= 0) return BASE_OBSERVATION_PATTERN_SET.has(pattern.id) ? READ_FIRST_RELIEF : 1;

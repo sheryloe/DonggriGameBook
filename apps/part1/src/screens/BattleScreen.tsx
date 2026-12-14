@@ -108,7 +108,7 @@ function reliefLabel(relief: readonly [number, number], gaugeMax: number, pressu
     const headroom = Math.max(0, gaugeMax * PRESSURE_OVERFLOW_RATIO - pressureNow);
     return headroom <= 0 ? "압박 이미 최대" : `압박 최대 +${reliefRangeLabel(relief, gaugeMax, headroom)}`;
   }
-  return `거리 ${reliefRangeLabel(relief, gaugeMax, pressureNow === undefined ? Infinity : pressureNow)}`;
+  return `압박 −${reliefRangeLabel(relief, gaugeMax, pressureNow === undefined ? Infinity : pressureNow).replace("-", "~")}`;
 }
 
 /** Signed gauge percent of the change the store actually applied (positive = distance opened, negative = pressure rose). */
@@ -947,7 +947,7 @@ const BattleEncounter: React.FC = () => {
     addBattleLog(battleOutcomeLogLine({ outcome: resolution.outcome, text: outcomeLog, chancePercent: chancePercent(resolution.chance), reliefPercent: reliefPct, pressureAtCap }));
     // Gamer review D1: a 1.2s stamp says what just happened before the numbers move.
     const stampDeltas = Object.entries(resolution.statDeltas).filter(([key, value]) => value && key !== "stamina").map(([key, value]) => `${({ injury: "부상", infection: "감염", contamination: "오염", noise: "소음", mental: "판단력" } as Record<string, string>)[key] ?? key} ${Number(value) > 0 ? "+" : ""}${value}`).slice(0, 3).join(" · ");
-    const reliefStamp = pressureAtCap ? "압박 최대 유지" : reliefPct < 0 ? `압박 +${-reliefPct}%` : reliefPct > 0 ? `거리 -${reliefPct}%` : "거리 그대로";
+    const reliefStamp = pressureAtCap ? "압박 최대 유지" : reliefPct < 0 ? `압박 +${-reliefPct}%` : reliefPct > 0 ? `압박 -${reliefPct}%` : "압박 그대로";
     const stampText = `${resolution.outcome === "success" ? "성공" : resolution.outcome === "partial" ? "부분 성공" : "실패"} · ${reliefStamp}${stampDeltas ? ` · ${stampDeltas}` : ""}`;
     setStamp({ outcome: resolution.outcome, text: stampText, key: Date.now() });
     setLastResult({ outcome: resolution.outcome, text: stampText, key: Date.now() });
@@ -964,8 +964,8 @@ const BattleEncounter: React.FC = () => {
     applyResolution(pattern, resolution);
     if (pattern.observedAfterUse && resolution.outcome !== "failure") setIsObserved(true);
     if (pressureAtCap) addPopup("압박은 이미 최대", "risk");
-    else if (reliefPct < 0) addPopup(`거리 좁혀짐 · 압박 +${-reliefPct}%`, "risk");
-    else if (reliefPct > 0) addPopup(`${resolution.outcome === "success" ? "거리" : resolution.outcome === "partial" ? "부분 거리" : "비틀린 거리"} -${reliefPct}%`, "distance");
+    else if (reliefPct < 0) addPopup(`압박 +${-reliefPct}%`, "risk");
+    else if (reliefPct > 0) addPopup(`${resolution.outcome === "success" ? "압박" : resolution.outcome === "partial" ? "부분 압박" : "비틀린 압박"} -${reliefPct}%`, "distance");
 
     if (resolution.fatal) {
       addBattleLog(isHumanThreat ? "[치명] 상처가 깊다. 이 조우는 잃었고, 빠져나갈 시간부터 사라진다." : "[치명] 상처 안쪽의 열이 번진다. 더 버티지 못하고 이 조우에서 밀려난다.");
@@ -1318,7 +1318,7 @@ const BattleEncounter: React.FC = () => {
           <div className="survivor-panel">
             <p className="panel-label">노출 상태</p>
             <div className="survivor-vitals danger-vitals">
-              <span>부상 누적</span>
+              <span>부상</span>
               <strong>{Math.ceil(injuryPercent)}</strong>
             </div>
             <span className="meter survivor-meter injury-meter">

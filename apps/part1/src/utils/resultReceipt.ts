@@ -164,7 +164,9 @@ function requiredObjectiveLine(chapterId: string, required: { id: string; done: 
   const missed = required.filter((entry) => !entry.done).map((entry) => OBJECTIVE_SHORT_NAMES[entry.id]).filter(Boolean);
   if (done === required.length) return chapterId === "CH01" ? `필수 목표 ${required.length}개를 모두 채우고 수몰시장으로 갑니다.` : `필수 목표 ${required.length}개를 모두 채웠습니다.`;
   if (missed.length === 0) return null;
-  return `필수 목표는 ${done}/${required.length}만 채우고 나왔습니다. 놓친 것은 ${missedGoalList(missed)}입니다.`;
+  return done === 0
+    ? `필수 목표 ${required.length}개를 하나도 채우지 못하고 나왔습니다. 놓친 것은 ${missedGoalList(missed)}입니다.`
+    : `필수 목표는 ${done}/${required.length}만 채우고 나왔습니다. 놓친 것은 ${missedGoalList(missed)}입니다.`;
 }
 
 function carryoverBase(input: ReceiptInput): string {

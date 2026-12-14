@@ -18,7 +18,7 @@ import { markInteraction } from "../utils/telemetry";
 import { checkConditions, describeConditions } from "../engine/conditions";
 import { fastestMapRouteHours, findReachableMapPath, layoutChapterMap } from "../utils/chapterMapLayout";
 import { isItemEligibleForChapter } from "../utils/itemSemantics";
-import { expiryClosedKeyEvents, requiredObjectiveEventIdsAt, requiredObjectivesClosedByMove } from "../utils/deadlineEventPolicy";
+import { expiryClosedKeyEvents, requiredObjectiveEventIdsAt, requiredObjectivePlaces, requiredObjectivesClosedByMove } from "../utils/deadlineEventPolicy";
 import { buildLastChoiceSelectorModel } from "../utils/lastChoiceSelector";
 import "../styles/map-polish.css";
 
@@ -951,6 +951,11 @@ export const ChapterMapScreen: React.FC = () => {
   // sentence); 「접기 ▴」 folds it again. Both texts are in the page and map-polish.css shows one of them: the fold is for 340px and below, wider phones keep the whole paragraph and no button.
   // (an ending-line arrival that comes after the first-move sentence was shown: the 「방금: …」 part ends 「· 결말이 읽는 값」 and the bar was three lines, 109px at 320. The ending line that follows says what the value does, so the bar leaves that tail out there.)
   const barAxesFold = Boolean(lastAxisWhat) && !lastAxisEnding && Boolean(lastAxisText);
+  // r254: independent evaluators followed 「이동 목표」 and left chapter 1 with 0/3; the map now always says which places fill the unfinished required goals.
+  const requiredPlaces = requiredObjectivePlaces(chapter, store);
+  const requiredPlacesLine = requiredPlaces.unfinished > 0 && requiredPlaces.places.length > 0
+    ? `필수 목표 ${requiredPlaces.unfinished}개 남음 · ${requiredPlaces.places.join(" · ")}${travelTarget && !requiredPlaces.places.includes(travelTarget.name) ? " (이동 목표와 다름)" : ""}`
+    : null;
   const nextActionTitle = requiredHere ? "이곳에 필수 사건이 남음 · 「이곳 사건 열기」"
     : leaveClosedCount > 0 && suggestedNode ? `가면 필수 목표 ${leaveClosedCount}개를 못 챙김 · ${suggestedNode.name}`
     : travelTarget
@@ -1101,6 +1106,7 @@ export const ChapterMapScreen: React.FC = () => {
             ) : null}
             {/* r205: the help under the title was five paragraphs on a 375 phone. The one line that names the two buttons stays (it is the aria-describedby text of the map); the exit, travel and
                 hour rules (same sentences as before, r197 / StatsModal data-stat-rule) fold behind 「이동 규칙 더 보기」. */}
+            {requiredPlacesLine ? <p className="map-required-places" data-map-required-places="true">{requiredPlacesLine}</p> : null}
             <p id="map-route-help">밝은 구역 = 이동 · 「이곳 사건 열기」 = 이곳의 사건·휴식·추가 탐색</p>
             <details id="map-help-fold" className="map-help-fold tactical-frame" data-map-help-fold="true" onToggle={(toggle) => { if ((toggle.currentTarget as HTMLDetailsElement).open) setHelpFoldOpens((count) => count + 1); }}>
               <summary>이동 규칙 더 보기</summary>

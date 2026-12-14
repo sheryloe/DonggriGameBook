@@ -191,7 +191,7 @@ export const HUD: React.FC = () => {
               <span className="hud-fold-vitals">
                 <span className="hud-fold-token" data-hud-fold-danger={isHighInjury ? "true" : undefined}>부상 {injury}%</span>
                 {showInfection ? <span className="hud-fold-token" data-hud-fold-danger={isHighInfection ? "true" : undefined}>감염 위험 {Math.round(clampPercent(infection, maxInfection))}%</span> : null}
-                {showNoise ? <span className="hud-fold-token" data-hud-fold-danger={isHighNoise ? "true" : undefined}>소음 {noise}</span> : null}
+                {showNoise ? <span className="hud-fold-token" data-hud-fold-danger={isHighNoise ? "true" : undefined}>소음 {noise}{noisePenaltyPoints > 0 ? ` (−${noisePenaltyPoints}%p${noiseAtLimit ? " 최대" : ""})` : ""}</span> : null}
                 {showStamina ? <span className="hud-fold-token" data-hud-fold-danger={isLowStamina ? "true" : undefined}>기력 {Math.floor(stamina)}</span> : null}
               </span>
               <span className="hud-fold-clock">
@@ -208,10 +208,10 @@ export const HUD: React.FC = () => {
       <div className="hud-status-group" style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
         <button className="hud-stat-card tactical-frame" type="button" onClick={toggleStats} style={{ border: "none", background: "rgba(255,255,255,0.02)", width: "170px", padding: "12px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "6px" }}>
-            <span className="hud-stat-label" title="조우 실패와 강행으로 쌓입니다. 100%면 기록이 끝나고, 60%가 넘으면 조우가 더 위험해집니다.">부상 누적</span>
+            <span className="hud-stat-label" title="조우 실패와 강행으로 쌓입니다. 100%면 기록이 끝나고, 60%가 넘으면 조우가 더 위험해집니다.">부상</span>
             <span className="hud-stat-value" style={{ color: isHighInjury ? "var(--primary-color)" : "inherit" }}>{injury}%</span>
           </div>
-          <span className="stat-bar-container" aria-hidden="true" role="progressbar" aria-label="부상 누적" aria-valuemin={0} aria-valuemax={maxInjury} aria-valuenow={injury} style={{ height: "4px", background: "rgba(255,255,255,0.05)" }}>
+          <span className="stat-bar-container" aria-hidden="true" role="progressbar" aria-label="부상" aria-valuemin={0} aria-valuemax={maxInjury} aria-valuenow={injury} style={{ height: "4px", background: "rgba(255,255,255,0.05)" }}>
             <span className="stat-bar-fill" style={{ width: `${clampPercent(injury, maxInjury)}%`, background: isHighInjury ? "var(--primary-color)" : "var(--gold-color)", boxShadow: isHighInjury ? "0 0 10px var(--primary-color)" : "none" }} />
           </span>
           {/* r185 (row 51): 기력 is the second line of the body card (it was its own card) — same data-hud-stamina states as before. */}

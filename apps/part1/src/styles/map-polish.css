@@ -481,3 +481,6 @@
   .map-mobile-next .map-mobile-next-axes-more { display: inline-flex; align-items: center; justify-content: center; text-align: center; grid-column: 2; justify-self: end; min-height: 44px; min-width: 44px; width: 48px; padding: 4px 2px; font-size: 0.76rem; line-height: 1.15; white-space: normal; }
   .map-mobile-next .map-mobile-next-axes-more[data-map-bar-axes-more="open"] { grid-column: 1 / -1; width: auto; padding: 6px 10px; white-space: nowrap; }
 }
+
+/* r254: the unfinished required goals and their places, above the fold rows on every width. */
+.map-required-places { margin: 4px 0; font-size: max(12px, 0.82rem); line-height: 1.45; color: var(--gold-color); }

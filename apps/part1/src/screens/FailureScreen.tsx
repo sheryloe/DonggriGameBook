@@ -154,7 +154,7 @@ export const FailureScreen: React.FC = () => {
         {/* Rows 10/93 (2026-10-03): the two readouts stacked as 110px boxes on a phone and neither said which one ended the
             run. They sit side by side, and the axis that hit 100% is marked. */}
         <div className="failure-readouts">
-          <div className="tactical-frame" data-fatal={fatalAxis === "injury" ? "true" : "false"}><span>부상 누적</span><strong>{Math.ceil(injury)}%</strong>{fatalAxis === "injury" ? <small>한계 100%</small> : null}</div>
+          <div className="tactical-frame" data-fatal={fatalAxis === "injury" ? "true" : "false"}><span>부상</span><strong>{Math.ceil(injury)}%</strong>{fatalAxis === "injury" ? <small>한계 100%</small> : null}</div>
           <div className="tactical-frame" data-fatal={fatalAxis === "infection" ? "true" : "false"}><span>감염 위험</span><strong>{Math.ceil(infection)}%</strong>{fatalAxis === "infection" ? <small>한계 100%</small> : null}</div>
         </div>
 

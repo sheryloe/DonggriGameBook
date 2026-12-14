@@ -1,5 +1,5 @@
-import type { Chapter, Effect, GameState } from "../types/game";
-import { checkConditions } from "../engine/conditions";
+import type { Chapter, Effect, GameState, SceneBlock } from "../types/game";
+import { checkConditions, evaluateCondition } from "../engine/conditions";
 import { isQuestObjectiveComplete } from "./questState";
 import { PART1_DEADLINES } from "./survival";
 import { effectiveQuestReceipt } from "./questReceipt";
@@ -200,6 +200,23 @@ export function requiredObjectivesClosedByMove(chapter: Chapter, fromNodeId: str
   return requiredObjectivesClosedFrom(chapter, toNodeId, state).closed.filter((id) => !before.has(id)).length;
 }
 
+/** r254: for each unfinished required objective, the places whose scenes hand out what it asks for (flag or item in complete_when), so the map can say where to go. A scene already completed or closed by its deadline is not named. */
+export function requiredObjectivePlaces(chapter: Chapter, state: ObjectiveReachState): { places: string[]; unfinished: number } {
+  const unfinished = chapter.objectives.filter((objective) => objective.required && !isQuestObjectiveComplete(objective, state));
+  const places: string[] = [];
+  for (const objective of unfinished) {
+    const wanted = new Set((objective.complete_when ?? []).flatMap((condition) => condition.split("|").map((part) => part.trim().replace(/\s*>=\s*\d+$/u, ""))));
+    const names = chapter.events.filter((event) => {
+      if (!event.node_id || state.completedEvents.includes(event.event_id) || expiredDeadlineEventRoute(event.event_id, state)) return false;
+      const effects = [...(event.on_enter_effects ?? []), ...(event.on_complete_effects ?? []), ...(event.combat?.victory_effects ?? []), ...(event.choices ?? []).flatMap((choice) => choice.effects ?? [])];
+      return effects.some((effect) => ((effect.op === "set_flag" && effect.value !== false) || effect.op === "grant_item") && wanted.has(String(effect.target)));
+    }).map((event) => chapter.nodes.find((node) => node.node_id === event.node_id)?.name ?? "");
+    const first = names.find((name) => name && !places.includes(name)) ?? names.find(Boolean);
+    if (first && !places.includes(first)) places.push(first);
+  }
+  return { places, unfinished: unfinished.length };
+}
+
 /** r211 (E2): how many unfinished required objectives can still be finished from `nodeId`. The result screen offers 「지도에서 보완」 only when this is above 0. */
 export function requiredObjectivesFillableFrom(chapter: Chapter, nodeId: string | null | undefined, state: ObjectiveReachState): number {
   const { unfinished, closed } = requiredObjectivesClosedFrom(chapter, nodeId ?? chapter.entry_node_id, state);
@@ -224,4 +241,30 @@ export function requiredObjectiveEventIdsAt(chapter: Chapter, nodeId: string | n
     const effects = [...(event.on_enter_effects ?? []), ...(event.on_complete_effects ?? []), ...(event.combat?.victory_effects ?? []), ...(event.choices ?? []).flatMap((choice) => choice.effects ?? [])];
     return effects.some((effect) => (effect.op === "set_flag" && effect.value !== false) || effect.op === "grant_item" ? wanted.has(String(effect.target)) : false);
   }).map((event) => event.event_id);
+}
+
+/** r254: recorded lines that are only true for some records. When the condition is not met the line is replaced (and its recording is not played), so chapter JSON and the voice lock stay as they are.
+ *  EV_CH02_ENTRY said the player carried the Yeouido amplifier even on a run that left it behind (independent review, 2026-12-13). */
+export const CONDITIONAL_SCENE_LINES: Readonly<Record<string, { needs: string; otherwise: string }>> = {
+  "EV_CH02_ENTRY::EV_CH02_ENTRY_lit_narration::1": { needs: "item:itm_shortwave_amplifier>=1", otherwise: "윤해인의 구조 신호가 검문대의 낡은 수신기에 희미하게 잡힌다." },
+};
+
+export function applyConditionalSceneLines(
+  eventId: string | null | undefined,
+  blocks: SceneBlock[],
+  state: Pick<GameState, "stats" | "flags" | "inventory">,
+): { blocks: SceneBlock[]; replaced: string[] } {
+  const replaced: string[] = [];
+  const next = blocks.map((block) => {
+    let changed = false;
+    const lines = block.lines.map((line, index) => {
+      const rule = CONDITIONAL_SCENE_LINES[`${eventId}::${block.block_id}::${index}`];
+      if (!rule || evaluateCondition(rule.needs, state)) return line;
+      changed = true;
+      replaced.push(`${block.block_id}::${index}`);
+      return rule.otherwise;
+    });
+    return changed ? { ...block, lines } : block;
+  });
+  return { blocks: replaced.length > 0 ? next : blocks, replaced };
 }

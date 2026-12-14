@@ -10,6 +10,7 @@ import { playFrameCue } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
 import { applyFrameTone, part1FrameTone, prefersReducedMotion, runFrameCue, SIGNAL_CUT_MS } from "../utils/frameFx";
 import { cancelNarration, eventNarrationText, playAuthoredOrBrowserTts } from "../utils/narration";
+import { applyConditionalSceneLines } from "../utils/deadlineEventPolicy";
 import { markInteraction } from "../utils/telemetry";
 import { checkConditions, describeCondition, evaluateCondition, stripConditionPrefix } from "../engine/conditions";
 import type { Choice, GameState, SceneBlock } from "../types/game";
@@ -630,13 +631,13 @@ const EventScreenBody: React.FC = () => {
   const voiceCue = approvedVoiceCueForEvent(event?.event_id);
   const authoredSceneBlocks = event?.text?.scene_blocks;
   const hasConditionalSceneBlocks = authoredSceneBlocks?.some((block) => (block.conditions?.length ?? 0) > 0) ?? false;
-  const visibleSceneBlocks = React.useMemo(
-    () => filterVisibleSceneBlocks(authoredSceneBlocks ?? [], { stats, flags, inventory }),
-    [authoredSceneBlocks, flags, inventory, stats],
+  const { blocks: visibleSceneBlocks, replaced: replacedSceneLines } = React.useMemo(
+    () => applyConditionalSceneLines(event?.event_id, filterVisibleSceneBlocks(authoredSceneBlocks ?? [], { stats, flags, inventory }), { stats, flags, inventory }),
+    [authoredSceneBlocks, event?.event_id, flags, inventory, stats],
   );
   // Using an item mid-scene rebuilds stats/inventory; when the visible blocks are the same, keep the same array so the
   // voice lines and the reveal do not restart from line 1 (they depend on sceneBlocks).
-  const sceneBlockKey = visibleSceneBlocks.map((block) => block.block_id).join("|");
+  const sceneBlockKey = `${visibleSceneBlocks.map((block) => block.block_id).join("|")}#${replacedSceneLines.join(",")}`;
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const sceneBlocks = React.useMemo(() => visibleSceneBlocks, [authoredSceneBlocks, sceneBlockKey]);
   // Scorecard 8: optional hub chatter sits in a 「더 듣기」 fold before the choices; the rest is the scene's core.
@@ -800,7 +801,7 @@ const EventScreenBody: React.FC = () => {
     setCoreVoiceSettledFor(null);
     setBodyVoiceDoneFor(null);
     const lineCues = orderLineCuesByScene(
-      approvedVoiceCuesForEventLines(eventId),
+      approvedVoiceCuesForEventLines(eventId).filter((cue) => !replacedSceneLines.includes(`${cue.blockId}::${cue.lineIndex ?? 0}`)),
       coreSceneBlocks.map((block) => block.block_id),
       { narrationVoice },
     );
@@ -841,7 +842,7 @@ const EventScreenBody: React.FC = () => {
     const eventId = event?.event_id;
     if (!foldOpen || !coreVoiceSettled || !eventId) return;
     const foldCues = orderLineCuesByScene(
-      approvedVoiceCuesForEventLines(eventId),
+      approvedVoiceCuesForEventLines(eventId).filter((cue) => !replacedSceneLines.includes(`${cue.blockId}::${cue.lineIndex ?? 0}`)),
       foldBlocks.map((block) => block.block_id),
       { narrationVoice },
     );
