@@ -13,6 +13,18 @@ const chapters = Object.fromEntries(await Promise.all(chapterIds.map(async (chap
   const body = await fs.readFile(path.join("private", "content", "data", "chapters", `${chapterId.toLowerCase()}.json`), "utf8");
   return [chapterId, JSON.parse(body)];
 })));
+// r252/r253: when the chapter 5 relay quest expired with neither lock nor bypass, the app replaces some closing lines. These routes never open the relay, so the expectation reads the app's own texts.
+const survivalSource = await fs.readFile(path.join("apps", "part1", "src", "utils", "survival.ts"), "utf8");
+const relayMissedText = (name) => {
+  const match = survivalSource.match(new RegExp(`const ${name} = (\\{[\\s\\S]*?\\}) as const;`, "u"));
+  if (!match) throw new Error(`relay_missed_text_not_found:${name}`);
+  return new Function(`return (${match[1]});`)();
+};
+const RELAY_MISSED_VARIANTS = {
+  P1_END_SIGNAL_KEEPERS: [relayMissedText("SIGNAL_RELAY_MISSED_TEXT")],
+  P1_END_CONTROLLED_PASSAGE: [relayMissedText("CONTROLLED_RELAY_MISSED_TEXT"), relayMissedText("CONTROLLED_RELAY_MISSED_TRUTH_DISCLOSED_TEXT")],
+};
+const relayMissedScene = (authored, variant) => [variant.humanCost ?? authored[0], variant.firstRelationship ?? authored[1], variant.secondRelationship ?? authored[2], variant.carryQuestion ?? authored.at(-1)];
 const eventById = new Map(Object.values(chapters).flatMap((chapter) => chapter.events).map((event) => [event.event_id, event]));
 const titleToEnding = new Map(chapters.CH05.ending_matrix.map((rule) => [rule.title, rule.ending_id]));
 function canonicalize(value) {
@@ -442,10 +454,15 @@ async function runEnding(browser, endingId, expectedDiscoveryCount, verifyNewGam
     condition, pass: window.__part1EventRunner.canSelectChoice({ conditions: [condition], effects: [] })
   })), authoredRule.conditions);
   const finalDeadlineWitnesses = deadlineWitnesses(finalBefore, endingId);
-  const expectedClosingScene = [authoredRule.closing_scene.human_cost, ...authoredRule.closing_scene.surviving_relationship, authoredRule.closing_scene.carry_question];
+  const authoredClosingScene = [authoredRule.closing_scene.human_cost, ...authoredRule.closing_scene.surviving_relationship, authoredRule.closing_scene.carry_question];
   const closingSceneLocator = page.locator('[data-testid="part1-ending-closing-scene"] > div > p');
   await closingSceneLocator.first().waitFor({ state: "visible", timeout: 5000 });
   const visibleClosingScene = (await closingSceneLocator.allTextContents()).map((line) => line.trim());
+  const relayMissed = finalBefore.failed.includes("qt_ch05_relay") && !finalBefore.completed.some((id) => id.startsWith("EV_CH05_ARC_RELAY"));
+  const variants = relayMissed ? RELAY_MISSED_VARIANTS[endingId] : null;
+  const expectedClosingScene = variants
+    ? (variants.map((variant) => relayMissedScene(authoredClosingScene, variant)).find((scene) => JSON.stringify(scene) === JSON.stringify(visibleClosingScene)) ?? relayMissedScene(authoredClosingScene, variants[0]))
+    : authoredClosingScene;
   const visibleEndingReceipt = await readEndingReceipt(page);
   if (!visibleEndingReceipt) throw new Error(`ending_receipt_missing:${endingId}`);
   await page.waitForFunction((count) => Number(document.querySelector('[data-testid="part1-replay-discovery-archive"]')?.getAttribute("data-discovered-count")) === count, expectedDiscoveryCount, { timeout: 5000 });
