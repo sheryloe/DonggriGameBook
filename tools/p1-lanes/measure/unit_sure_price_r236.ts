@@ -1,4 +1,5 @@
 // (header: same real-store fixture as unit_fatal_line_r235.ts)
+// r253: kept as the r236 face = rule = real check under the current rule (r237 stamina taper, r239 curve); the hand floor is covered by unit_sure_price_r237.ts / r239.ts.
 import { installPart1ContentFetchFixture } from "../../../scripts/lib/part1ContentFetchFixture";
 
 const memory = new Map<string, string>();
@@ -37,7 +38,7 @@ for (const chapterId of ["CH01", "CH02", "CH03", "CH04", "CH05"]) {
     if (event.combat) combat.push({ chapterId, event, isBoss: /BOSS/u.test(event.event_id) });
   }
 }
-let trials = 0; let cardsChecked = 0; let priced = 0; let faceVsRule = 0; let faceVsReal = 0; let partialFailurePriced = 0; let medicalPriced = 0; let previewVsApplied = 0; let overCap = 0; let clampCases = 0;
+let trials = 0; let cardsChecked = 0; let priced = 0; let faceVsRule = 0; let faceVsReal = 0; let partialFailurePriced = 0; let medicalPriced = 0; let previewVsApplied = 0; let overCap = 0; let clampCases = 0; let taperOutOfRange = 0; let taperLowered = 0;
 const samples: unknown[] = [];
 const byChance: Record<string, number> = {};
 for (const { chapterId, event, isBoss } of combat) {
@@ -55,7 +56,12 @@ for (const { chapterId, event, isBoss } of combat) {
       cardsChecked += 1;
       const preview = R.previewEncounterPattern(pattern, ctx);
       const facePrice = Math.max(0, Math.round(-(preview.success.statDeltas.stamina ?? 0) - pattern.staminaCost));
-      const rulePrice = R.surePricePoints(pattern, preview.chance);
+      // r253 (regression repair): since r237 the card face carries the stamina taper (a worn-down body is not charged on top, SURE_PRICE_TAPER_FULL..NONE), so the rule is measured with the same stamina the context carries;
+      // this fixture has no hand floor (sureFloor undefined = the fixed line). The old two-argument call (no taper) is kept as the flat price: the face may be lower than it only below SURE_PRICE_TAPER_FULL, and never higher.
+      const rulePrice = R.surePricePoints(pattern, preview.chance, undefined, stamina);
+      const flatPrice = R.surePricePoints(pattern, preview.chance);
+      if (facePrice > flatPrice || (facePrice < flatPrice && stamina >= R.SURE_PRICE_TAPER_FULL)) { taperOutOfRange += 1; if (samples.length < 6) samples.push({ kind: "taper-out-of-range", id: pattern.id, stamina, facePrice, flatPrice }); }
+      if (facePrice < flatPrice) taperLowered += 1;
       if (facePrice !== rulePrice) { faceVsRule += 1; if (samples.length < 6) samples.push({ kind: "face!=rule", id: pattern.id, facePrice, rulePrice }); }
       if (facePrice > R.SURE_PRICE_CAP) overCap += 1;
       if (pattern.tags.includes("medical") && facePrice > 0) medicalPriced += 1;
@@ -85,9 +91,9 @@ for (const { chapterId, event, isBoss } of combat) {
     }
   }
 }
-const result = { trials, cardsChecked, cardsWithPrice: priced, faceVsRuleMismatch: faceVsRule, faceVsRealMismatch: faceVsReal, partialOrFailurePriced: partialFailurePriced, medicalPriced, previewVsAppliedMismatch: previewVsApplied, overCap, clampCases, pricedByChanceBucket: byChance, samples };
+const result = { trials, cardsChecked, cardsWithPrice: priced, faceVsRuleMismatch: faceVsRule, faceVsRealMismatch: faceVsReal, partialOrFailurePriced: partialFailurePriced, medicalPriced, previewVsAppliedMismatch: previewVsApplied, overCap, clampCases, taperOutOfRange, taperLoweredCards: taperLowered, pricedByChanceBucket: byChance, samples };
 console.log(JSON.stringify(result, null, 1));
 if (OUT) (await import("node:fs")).writeFileSync(OUT, JSON.stringify(result, null, 1));
-const bad = faceVsRule + faceVsReal + partialFailurePriced + medicalPriced + previewVsApplied + overCap;
+const bad = faceVsRule + faceVsReal + partialFailurePriced + medicalPriced + previewVsApplied + overCap + taperOutOfRange;
 console.log(bad === 0 ? "[sure-price] PASS face = rule = real, outcomes other than success carry no price" : `[sure-price] FAIL ${bad}`);
 process.exit(bad === 0 ? 0 : 1);

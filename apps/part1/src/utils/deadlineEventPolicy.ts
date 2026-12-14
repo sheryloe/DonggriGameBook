@@ -40,6 +40,76 @@ export function expiredDeadlineEventRoute(eventId: string, state: DeadlineEventS
   return { questId: route.questId, nextEventId, failText: deadline.failText };
 }
 
+export interface ExpiryClosedKeyEvent {
+  /** The deadline the scene depends on, as the player reads it (「배수문 진단」). */
+  label: string;
+  /** The scene whose loss closes this one: the expired opportunity itself, or a key scene that is already closed. */
+  viaTitle: string;
+  /** true: the flag this scene needs is handed out only by the expired scene. false: it needs a key scene that is itself closed. */
+  direct: boolean;
+}
+
+/**
+ * r253: key scenes (boss / extraction) that a missed deadline has shut for good. 「배수문 점검」 (CH02) is the only scene that hands out ch02_sluice_diagnosed, which the boss 「청음」 requires,
+ * and the chapter's exit scene needs the boss's escape flag; once the 31 hours are gone the map said 「먼저 이곳 「배수문 점검」」 for scenes that can no longer open.
+ * A flag condition counts as out of reach only when it is unset and every scene that sets it is closed (a deadline route that expired, or a key scene already closed by that rule); a scene
+ * holding the flag through any other scene, a stat, an item or a negation is left alone. Nothing here changes what can open: eventRunner and the deadline routes decide that. Before a deadline expires the map is empty.
+ */
+export function expiryClosedKeyEvents(chapter: Chapter, state: Pick<GameState, "flags" | "completedEvents" | "deadlineFlags" | "questTerminalStates" | "questResolutionReceipts">): Map<string, ExpiryClosedKeyEvent> {
+  const closed = new Map<string, ExpiryClosedKeyEvent>();
+  const labels = new Map<string, string>();
+  for (const event of chapter.events) {
+    if (state.completedEvents.includes(event.event_id)) continue;
+    const route = expiredDeadlineEventRoute(event.event_id, state);
+    if (route) labels.set(event.event_id, PART1_DEADLINES.find((entry) => entry.questId === route.questId)?.label ?? event.title);
+  }
+  if (labels.size === 0) return closed;
+  const effectsOf = (event: Chapter["events"][number]) => [
+    ...(event.on_enter_effects ?? []), ...(event.on_complete_effects ?? []),
+    ...(event.combat?.victory_effects ?? []), ...(event.combat?.defeat_effects ?? []),
+    ...(event.choices ?? []).flatMap((choice) => choice.effects ?? []),
+  ];
+  const producers = new Map<string, string[]>();
+  for (const event of chapter.events) {
+    for (const effect of effectsOf(event)) {
+      if (effect.op !== "set_flag" || effect.value === false) continue;
+      const key = String(effect.target);
+      producers.set(key, [...(producers.get(key) ?? []), event.event_id]);
+    }
+  }
+  const titleOf = (eventId: string) => chapter.events.find((event) => event.event_id === eventId)?.title ?? eventId;
+  const isKey = (event: Chapter["events"][number]) => ["boss", "extraction"].includes(String(event.event_type ?? "").toLowerCase()) || Number(event.priority ?? 0) >= 70;
+  /** The scene that keeps every alternative of one condition out of reach, or null when any alternative can still be met. */
+  const shutBy = (condition: string): string | null => {
+    const alternatives = String(condition).split("|").map((part) => part.trim()).filter(Boolean);
+    if (alternatives.length === 0) return null;
+    let first: string | null = null;
+    for (const alternative of alternatives) {
+      if (!/^flag:[A-Za-z0-9_.-]+$/u.test(alternative) || state.flags[alternative.slice(5)] === true) return null;
+      const makers = producers.get(alternative) ?? [];
+      if (makers.length === 0 || !makers.every((eventId) => labels.has(eventId) || closed.has(eventId))) return null;
+      first = first ?? makers[0];
+    }
+    return first;
+  };
+  for (let pass = 0; pass < chapter.events.length; pass += 1) {
+    let grew = false;
+    for (const event of chapter.events) {
+      if (closed.has(event.event_id) || labels.has(event.event_id) || state.completedEvents.includes(event.event_id) || !isKey(event)) continue;
+      for (const condition of event.conditions ?? []) {
+        const via = shutBy(condition);
+        if (!via) continue;
+        const direct = labels.has(via);
+        closed.set(event.event_id, { label: direct ? labels.get(via)! : closed.get(via)!.label, viaTitle: titleOf(via), direct });
+        grew = true;
+        break;
+      }
+    }
+    if (!grew) break;
+  }
+  return closed;
+}
+
 // r211: the objective-reach helpers live here (not in questState.ts, which the semantic path authority pins byte for byte).
 export type ObjectiveReachState = Pick<GameState, "stats" | "flags" | "inventory" | "completedEvents" | "deadlineFlags" | "questTerminalStates" | "questResolutionReceipts">;
 

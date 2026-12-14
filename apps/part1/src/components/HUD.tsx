@@ -223,7 +223,8 @@ export const HUD: React.FC = () => {
             <button type="button" className={`hud-mini-card tactical-frame ${isHighNoise ? "flicker-anim" : ""}`} onClick={toggleStats}  data-hud-explain="noise" data-hud-noise-limit={noiseAtLimit ? "true" : undefined} style={{ padding: "10px 14px", background: "rgba(255,255,255,0.02)", border: "none", minWidth: "76px", textAlign: "center", color: isHighNoise ? "var(--primary-color)" : "inherit" }}>
               <div className="hud-mini-label" title="소음 6마다 교전 성공률이 1%p 내려가고 96에서 멈춥니다(최대 -16%p). 숫자는 그 뒤에도 오르지만 성공률은 더 내려가지 않습니다. 눌러서 규칙 보기">소음{noiseAtLimit ? <span className="hud-mini-limit">·최대</span> : null}</div>
               <div className="hud-mini-value">{noise}</div>
-              {noisePenaltyPoints > 0 ? <div className="hud-mini-sub" aria-hidden="true" data-hud-explain="noise-penalty" style={{ color: noiseAtLimit ? "var(--primary-color)" : undefined }}>{`−${noisePenaltyPoints}%p`}</div> : null}
+              {/* r250 (hud-a11y): 「성공」 in front of 「−N%p」 says what the number is the cost of; chrome-polish.css draws it from 331px up (stacked under the value at 360-399px, on its own line above 「−N%p」 at 331-359px); 330px and narrower and large text keep 「−N%p」 alone, the examples of the opened phone HUD say it too (STAT_CAUSE_EXAMPLES). aria-hidden like the line, the sr-only sentence below carries the meaning. */}
+              {noisePenaltyPoints > 0 ? <div className="hud-mini-sub" aria-hidden="true" data-hud-explain="noise-penalty" style={{ color: noiseAtLimit ? "var(--primary-color)" : undefined }}><span className="hud-mini-sub-lead" data-hud-explain="noise-effect">성공</span>{`−${noisePenaltyPoints}%p`}</div> : null}
               <span className="sr-only">{`${noisePenaltyPoints > 0 ? `교전 성공률 ${noisePenaltyPoints}%p 감소${noiseAtLimit ? "(96부터 같음)" : ""} ` : ""}— 눌러서 규칙 보기`}</span>
             </button>
           ) : null}
@@ -262,7 +263,7 @@ export const HUD: React.FC = () => {
         <div className="hud-axis-row" data-hud-axis-row="true">
           <AxisStatNote className="hud-axis-note" dataName="data-hud-axis-note" examplesVisitsKey={HUD_EXAMPLES_VISITS_KEY} examplesOpen={examplesOpen} examplesId="hud-axis-note" onExamplesFolded={setExamplesFolded} />
           {examplesFolded ? (
-            <button type="button" className="hud-examples-more tactical-frame" data-hud-examples-toggle="true" aria-expanded={examplesOpen} aria-controls="hud-axis-note" aria-label={examplesOpen ? "예 접기 ▴ 수치가 움직이는 예 접기" : "예 보기 ▾ 수치가 움직이는 예 보기: 오염과 감염 위험, 기력 0, 기한 0시간"} onClick={() => setExamplesOpen((value) => !value)}>
+            <button type="button" className="hud-examples-more tactical-frame" data-hud-examples-toggle="true" aria-expanded={examplesOpen} aria-controls="hud-axis-note" aria-label={examplesOpen ? "예 접기 ▴ 수치가 움직이는 예 접기" : "예 보기 ▾ 수치가 움직이는 예 보기: 오염과 감염 위험, 소음과 교전 성공률, 기력 0, 기한 0시간"} onClick={() => setExamplesOpen((value) => !value)}>
               <span aria-hidden="true">{examplesOpen ? "예 접기 ▴" : "예 보기 ▾"}</span>
             </button>
           ) : null}

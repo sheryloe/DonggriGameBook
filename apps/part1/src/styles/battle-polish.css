@@ -717,3 +717,28 @@
 :root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight="2"] .bp-card-key > .bp-chance:not(.bp-chance-gain) { order: -2; }
 :root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight="2"] .bp-card-notes > .bp-card-partial-key { order: -1; font-size: 0.8rem !important; }
 :root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold] .encounter-buttons .bp-card[data-bp-tight="2"]:not(:has(.bp-card-repeat)) .bp-card-costs::after { content: none; }
+
+/* r250 (boss/HUD/image lane, r249 report rubric 36): in a boss fight on a phone (up to 720px) the result stamp stood 14px above the stage and covered the threat's name (75-98% of its glyph area at the first stamp of the folded large-text fight, where the
+   header's title is the only place that carries the name) and the rule line for 1.2 s. It is now a compact line (0.84rem, 2px padding: 26px instead of 39 for one line, 44px instead of 62 for the three-change stamps) whose lower edge rests 2px above the stage,
+   on the rule row and the pressure box's empty top padding, never on the box's own label, number or readout. The sentence, the live region and the 1.2 s are as they were; what the stamp covers instead is the header's rule line (in the folded fight the rule is cut after
+   two lines, the full text is behind 「설명 ▾」). The same rule for the fold (higher specificity than the r247 line above) and for the unfolded boss header. */
+:root[data-font-scale="large"] .part1-app .encounter-screen[data-boss-head-fold="rule"] .battle-stage.encounter-stage > .encounter-stamp { bottom: calc(100% + 2px); font-size: 0.84rem; line-height: 1.2; padding: 2px 8px; }
+@media (max-width: 720px) {
+  .part1-app .encounter-screen[data-encounter-kind="boss"] .battle-stage.encounter-stage > .encounter-stamp { bottom: calc(100% + 2px); font-size: 0.84rem; line-height: 1.2; padding: 2px 8px; }
+}
+
+/* r250 (stamp lane, USER r250 stamp-320): the result stamp is drawn above the stage and, on a phone, stood over the boss rule line for its 1.2 s (91-100% of the rule at one-line stamps; a two-line stamp also took 53% of the name
+   in the folded large-text fight). On a window 620px tall or more (every phone we measured from 320x640 up) the last judgement of the fight is a line in the flow right above the stage instead: BattleScreen.tsx keeps it (data-result-lane, aria-hidden),
+   it appears with the first judgement, so the first hand is as it was, and it stays until the next one replaces it. It stands on the pressure box's empty top padding exactly where the stamp stood (stage top - 2px) and covers no text. The live stamp is still
+   in the page for a screen reader (role=status) but is not drawn in that case. Shorter windows (320x568) keep the stamp as r250 left it. The line is 20-22px for one line of text and 36-40px for two; the sentence is the stamp's own. */
+.encounter-result-lane { display: none; }
+@media (max-width: 720px) and (min-height: 620px) {
+  .part1-app .encounter-screen[data-result-lane] .encounter-result-lane { display: block; position: relative; z-index: 8; margin: 0; padding: 2px 8px; border: 0; background: rgb(5, 7, 8); font-family: var(--heading-font); font-size: 0.84rem; font-weight: 900; line-height: 1.2; text-align: left; word-break: keep-all; overflow-wrap: anywhere; animation: encounter-lane-in 0.4s ease-out; }
+  .part1-app .encounter-screen[data-result-lane] .encounter-result-lane::before { content: "직전 "; color: var(--text-muted); font-weight: 700; }
+  .part1-app .encounter-screen[data-result-lane] .encounter-result-lane[data-outcome="success"] { color: #9ee0c8; }
+  .part1-app .encounter-screen[data-result-lane] .encounter-result-lane[data-outcome="partial"] { color: var(--gold-color); }
+  .part1-app .encounter-screen[data-result-lane] .encounter-result-lane[data-outcome="failure"] { color: #ff9c92; }
+  .part1-app .encounter-screen[data-result-lane] .battle-stage.encounter-stage > .encounter-stamp { position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; animation: none !important; }
+}
+@keyframes encounter-lane-in { 0% { opacity: 0.35; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .part1-app .encounter-screen[data-result-lane] .encounter-result-lane { animation: none; } }

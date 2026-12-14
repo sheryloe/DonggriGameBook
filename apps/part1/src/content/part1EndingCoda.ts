@@ -89,10 +89,31 @@ export const PART1_ENDING_CODAS: Record<Part1EndingId, Part1EndingCoda> = {
  */
 const MIRROR_TRUTH_UNDISCLOSED_BEAT = "우회 회선에 남은 흔적을 따라 추적자가 올 수 있다. 바깥에 알리지 못한 일을 아는 사람은 이제 일행뿐이었다.";
 
-export function getPart1EndingCoda(endingId: string, options: { truthUndisclosed?: boolean } = {}): Part1EndingCoda | null {
+/** r252: the controlled passage over a record whose CH05 relay failed unchosen (`ch05RelayMissed`): the first beat drops the locked line. */
+const CONTROLLED_RELAY_MISSED_BEAT = "정리된 대열 덕분에 통로 안쪽은 조용했다. 문이 닫힌 뒤에야 누가 바깥에 남았는지 셀 수 있었다.";
+
+/**
+ * r253: the signal keepers over a record whose CH05 relay failed unchosen (`ch05RelayMissed`): the reaction line and all four beats said the line was locked
+ * (a locked line, its key, a call outside the lock). They name the failed relay and the open question of the line instead; the signal and Kim Ara stay.
+ */
+const SIGNAL_RELAY_MISSED_REACTION = "김아라는 끝내 채우지 못한 중계 기록을 서지훈에게 떠넘기지 않고, 둘 사이 바닥에 내려놓는다.";
+const SIGNAL_RELAY_MISSED_BEATS = [
+  "구조 신호가 짧게 살아났다가 다시 끊겼다. 중계 임무는 끝나지 않았고, 회선을 잠근 사람도 우회한 사람도 없었다.",
+  "김아라는 앞으로 회선을 어떻게 다룰지 혼자 정하지 않았다. 서지훈과 생존자들이 보는 앞에서 정할 조건을 함께 적었다.",
+  "끝내지 못한 중계 때문에 놓친 호출이 있을지 모른다는 죄책감이 남았고, 사람들은 들은 호출부호를 잊지 않으려 교대로 반복했다.",
+  "대열 끝에서 작은 수신등이 다시 깜박였다. 회선을 어떻게 할지는 그 불빛 옆에 모인 사람들이 함께 정하기로 했다.",
+] as const;
+
+export function getPart1EndingCoda(endingId: string, options: { truthUndisclosed?: boolean; relayMissed?: boolean } = {}): Part1EndingCoda | null {
   const coda = PART1_ENDING_CODAS[endingId as Part1EndingId] ?? null;
   if (coda && options.truthUndisclosed && coda.endingId === "P1_END_MIRROR_WITNESS") {
     return { ...coda, beats: [coda.beats[0], coda.beats[1], MIRROR_TRUTH_UNDISCLOSED_BEAT, coda.beats[3]] };
+  }
+  if (coda && options.relayMissed && coda.endingId === "P1_END_CONTROLLED_PASSAGE") {
+    return { ...coda, beats: [CONTROLLED_RELAY_MISSED_BEAT, coda.beats[1], coda.beats[2], coda.beats[3]] };
+  }
+  if (coda && options.relayMissed && coda.endingId === "P1_END_SIGNAL_KEEPERS") {
+    return { ...coda, namedHumanReaction: SIGNAL_RELAY_MISSED_REACTION, beats: SIGNAL_RELAY_MISSED_BEATS };
   }
   return coda;
 }

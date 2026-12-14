@@ -18,7 +18,7 @@ import { markInteraction } from "../utils/telemetry";
 import { checkConditions, describeConditions } from "../engine/conditions";
 import { fastestMapRouteHours, findReachableMapPath, layoutChapterMap } from "../utils/chapterMapLayout";
 import { isItemEligibleForChapter } from "../utils/itemSemantics";
-import { requiredObjectiveEventIdsAt, requiredObjectivesClosedByMove } from "../utils/deadlineEventPolicy";
+import { expiryClosedKeyEvents, requiredObjectiveEventIdsAt, requiredObjectivesClosedByMove } from "../utils/deadlineEventPolicy";
 import { buildLastChoiceSelectorModel } from "../utils/lastChoiceSelector";
 import "../styles/map-polish.css";
 
@@ -737,7 +737,17 @@ export const ChapterMapScreen: React.FC = () => {
   const currentNode = chapter.nodes.find((node) => node.node_id === currentNodeId);
   // The chapter is settled when an END_ route was taken, or when the player stands on an exit node
   // with nothing left to open there (the "지도에서 보완" dead end): offer the way back to the result.
-  const lockedKeyEvents = eventRunner.lockedKeyEvents(chapter, currentNode);
+  // r253: a key scene that a missed deadline has shut for good (「청음」 after the 31 hours of 「배수문 진단」, the exit behind it) is read as closed, not as 「먼저 이곳 「배수문 점검」」.
+  // Before a deadline expires nothing is closed and every reason is eventRunner's own sentence.
+  const expiryClosed = expiryClosedKeyEvents(chapter, store);
+  const readLockedKeyEvents = (node: MapNode | undefined) => eventRunner.lockedKeyEvents(chapter, node).map((entry) => {
+    const why = expiryClosed.get(entry.eventId);
+    return why
+      ? { ...entry, closed: true, reason: why.direct ? `「${why.label}」 기한이 지나 더는 열 수 없음` : `「${why.viaTitle}」 사건이 「${why.label}」 기한 만료로 닫혀 더는 열 수 없음`, short: why.direct ? `「${why.label}」 기한이 지나 더는 열 수 없음` : `「${why.viaTitle}」 닫힘(「${why.label}」 기한 지남)` }
+      : { ...entry, closed: false, short: entry.reason };
+  });
+  const lockedKeyEvents = readLockedKeyEvents(currentNode);
+  const lockedKeyAllClosed = lockedKeyEvents.length > 0 && lockedKeyEvents.every((entry) => entry.closed);
   const exitNodeSettled = Boolean(currentNode && chapter.exit_node_ids?.includes(currentNode.node_id)
     && lockedKeyEvents.length === 0
     && (currentNode.event_ids ?? []).every((eventId) => store.completedEvents.includes(eventId) || !eventRunner.canOpenEvent(eventId)));
@@ -847,13 +857,14 @@ export const ChapterMapScreen: React.FC = () => {
   // UI polish 2026-10-03 (gamer review 47): on a held exit with no road out, 「다음 행동」 said 「밝은 구역을 선택 · 0개 경로가
   // 열려 있습니다」 — there was nothing bright to pick. Name the real choice instead.
   const atExit = Boolean(currentNode && chapter.exit_node_ids?.includes(currentNode.node_id));
+  const exitNames = (chapter.exit_node_ids ?? []).map((id) => chapter.nodes.find((node) => node.node_id === id)?.name).filter(Boolean).join(" · ");
   const exitHeld = atExit && lockedKeyEvents.length > 0;
   const lockedKeyReasons = lockedKeyEvents.map((entry) => ({ ...entry, readable: lockReasonWithPlace(entry.reason, chapter.events, chapter.nodes, { nodeId: currentNode?.node_id, selfTitles: [entry.title] }) }));
   // r182 (row 50): a node card prints its lock sentence in at most three lines, so the whole sentence for every other shut key place sits in this
   // fold in the left panel (the place the player stands on already has its own rows above).
   const otherLockedKeyRows = chapter.nodes.filter((node) => node.node_id !== currentNode?.node_id).flatMap((node) => {
     const keyHere = chapter.events.some((event) => event.node_id === node.node_id && ["boss", "extraction"].includes(String(event.event_type ?? "").toLowerCase()) && !store.completedEvents.includes(event.event_id));
-    const locked = keyHere ? eventRunner.lockedKeyEvents(chapter, node) : [];
+    const locked = keyHere ? readLockedKeyEvents(node) : [];
     if (locked.length === 0) return [];
     const selfTitles = locked.map((entry) => entry.title);
     return [{ nodeId: node.node_id, name: node.name, text: `${selfTitles.map((title) => `「${title}」`).join("·")} 잠김 · ${locked.map((entry) => lockReasonWithPlace(entry.reason, chapter.events, chapter.nodes, { nodeId: node.node_id, selfTitles })).join(" · ")}` }];
@@ -946,6 +957,7 @@ export const ChapterMapScreen: React.FC = () => {
     ? suggestedNode ? `다음 이동 · ${suggestedNode.name}` : targetIsHere ? `도착 · ${travelTarget.name}` : "목표 경로를 확인하세요"
     : openableHere ? "이곳에 남은 사건 · 「이곳 사건 열기」"
     : exitHeld && reachableIds.size === 0 ? "탈출 보류 · 손실을 안고 탈출할지 정하세요"
+    : exitHeld && lockedKeyAllClosed ? "탈출 보류 · 사건이 닫혀 손실을 안고 탈출"
     : exitHeld ? "탈출 보류 · 돌아가 조건을 채우거나 손실을 안고 탈출"
     : atExit ? "탈출 준비 완료 · 「이곳 사건 열기」로 탈출"
     : suggestedNode ? `${suggestedNode.name} 이동 가능` : "밝은 구역을 선택";
@@ -1059,7 +1071,7 @@ export const ChapterMapScreen: React.FC = () => {
               store.appendSurvivalLog(`선택 탐색 보류: ${travelTarget?.name ?? pendingTravel?.targetNodeId} 경로는 지도에 남겼다.`);
               store.setPendingTravel(null);
             }}>선택 탐색 건너뛰기</button> : null}
-            {lockedKeyReasons.map((entry) => <div key={entry.eventId} className="status-chip tactical-frame map-locked-key-row" data-locked-key-event={entry.eventId} title={entry.reason} style={{ width: "100%", background: "rgba(227,75,75,0.12)", color: "#ffb0a8", justifyContent: "start", whiteSpace: "normal" }}><span>잠긴 사건 · {entry.title}</span><span className="map-locked-key-why">열리려면 · {entry.readable}</span></div>)}
+            {lockedKeyReasons.map((entry) => <div key={entry.eventId} className="status-chip tactical-frame map-locked-key-row" data-locked-key-event={entry.eventId} title={entry.reason} style={{ width: "100%", background: "rgba(227,75,75,0.12)", color: "#ffb0a8", justifyContent: "start", whiteSpace: "normal" }}><span>{entry.closed ? "닫힌 사건" : "잠긴 사건"} · {entry.title}</span><span className="map-locked-key-why">{entry.closed ? entry.readable : `열리려면 · ${entry.readable}`}</span>{entry.closed && !atExit && exitNames ? <span className="map-locked-key-why" data-map-closed-next="true">남은 길 · {exitNames}에서 「손실을 안고 탈출」</span> : null}</div>)}
             {otherLockedKeyRows.length > 0 ? <details className="map-lock-full tactical-frame" data-map-lock-full="true"><summary>잠긴 핵심 구역 · 열리는 조건 전문 ({otherLockedKeyRows.length})</summary>{otherLockedKeyRows.map((row) => <p key={row.nodeId} data-map-lock-full-node={row.nodeId}><strong>{row.name}</strong> {row.text}</p>)}</details> : null}
             {canReturnToResult ? <button type="button" className="secondary-action tactical-frame" data-testid="return-to-chapter-result" onClick={() => {
               playChoiceSelect();
@@ -1067,7 +1079,7 @@ export const ChapterMapScreen: React.FC = () => {
             }}>정산으로 돌아가기</button> : null}
             {chapter.exit_node_ids?.includes(currentNodeId ?? "") ? (lockedKeyEvents.length === 0
               ? <div className="status-chip tactical-frame flicker-anim" data-exit-state="ready" style={{ width: "100%", background: "var(--gold-color)", color: "#000", fontWeight: 900 }}>탈출 경로 준비 완료</div>
-              : <div className="status-chip tactical-frame" data-exit-state="held" style={{ width: "100%", background: "rgba(227,75,75,0.14)", color: "#ffb0a8", justifyContent: "start", whiteSpace: "normal" }}>{openableHere ? "탈출 보류 · 핵심 사건이 남았습니다. 「이곳 사건 열기」는 이곳에 남은 사건부터 엽니다 — 그 뒤 다시 누르면 손실을 안고 탈출합니다." : "탈출 보류 · 핵심 사건이 남았습니다. 「손실을 안고 탈출」을 누르면 남은 핵심 사건을 포기하고 이 장을 마칩니다."}</div>) : null}
+              : <div className="status-chip tactical-frame" data-exit-state="held" style={{ width: "100%", background: "rgba(227,75,75,0.14)", color: "#ffb0a8", justifyContent: "start", whiteSpace: "normal" }}>{lockedKeyAllClosed ? (openableHere ? "탈출 보류 · 남은 핵심 사건이 닫혀 더는 열 수 없습니다. 「이곳 사건 열기」는 이곳에 남은 사건부터 엽니다 — 그 뒤 다시 누르면 손실을 안고 탈출합니다." : "탈출 보류 · 남은 핵심 사건이 닫혀 더는 열 수 없습니다. 「손실을 안고 탈출」을 누르면 이 장을 마칩니다.") : openableHere ? "탈출 보류 · 핵심 사건이 남았습니다. 「이곳 사건 열기」는 이곳에 남은 사건부터 엽니다 — 그 뒤 다시 누르면 손실을 안고 탈출합니다." : "탈출 보류 · 핵심 사건이 남았습니다. 「손실을 안고 탈출」을 누르면 남은 핵심 사건을 포기하고 이 장을 마칩니다."}</div>) : null}
           </div>
 
 
@@ -1214,7 +1226,8 @@ export const ChapterMapScreen: React.FC = () => {
             const keyEventsHere = chapter.events.filter((event) => event.node_id === node.node_id
               && ["boss", "extraction"].includes(String(event.event_type ?? "").toLowerCase())
               && !store.completedEvents.includes(event.event_id));
-            const lockedKeyHere = keyEventsHere.length === 0 ? [] : eventRunner.lockedKeyEvents(chapter, node);
+            const lockedKeyHere = keyEventsHere.length === 0 ? [] : readLockedKeyEvents(node);
+            const keyAllClosed = lockedKeyHere.length > 0 && lockedKeyHere.every((entry) => entry.closed);
             // UI polish 2026-10-03 (r124 review 50): 「동작 접근 암거」 read 「핵심 사건 · 잠김」 yet its other scenes opened the
             // moment the player arrived. When something else here can open, the card says that first and names the shut
             // key event as a note, so the map agrees with what arrival does.
@@ -1226,16 +1239,16 @@ export const ChapterMapScreen: React.FC = () => {
               : otherOpenableHere ? "partial" : "locked";
             // UI polish 2026-10-03 (gamer review 50): a locked key node also says what opens it, and where that is.
             const keyLockWhyFull = lockedKeyHere.length > 0 ? lockedKeyHere.map((entry) => lockReasonWithPlace(entry.reason, chapter.events, chapter.nodes, { nodeId: node.node_id, selfTitles: lockedKeyHere.map((row) => row.title) })).join(" · ") : null;
-            const keyLockWhy = lockedKeyHere.length > 0 ? lockedKeyHere.map((entry) => lockReasonWithPlace(entry.reason, chapter.events, chapter.nodes, { nodeId: node.node_id, selfTitles: lockedKeyHere.map((row) => row.title), maxNames: 2 })).join(" · ") : null;
+            const keyLockWhy = lockedKeyHere.length > 0 ? lockedKeyHere.map((entry) => entry.closed ? entry.short : lockReasonWithPlace(entry.reason, chapter.events, chapter.nodes, { nodeId: node.node_id, selfTitles: lockedKeyHere.map((row) => row.title), maxNames: 2 })).join(" · ") : null;
             // r125 bug 3 (2026-10-03): on the first CH01 map 「샛강 비상계단」 read 「열 수 있는 사건 있음」 though no road led there
             // yet. The 「아직 갈 수 없음」 line (reachLine, above) now covers every place, key or not.
             const keyLockShort = keyLockWhy ? compactLockReason(keyLockWhy, lockedKeyHere.map((entry) => entry.title)) : null;
             const keyLockLine = !keyLockShort ? null
-              : keyEventState === "partial" ? `${lockedKeyHere.length === 1 && lockedKeyHere[0].title.length <= 8 ? `「${lockedKeyHere[0].title}」` : `사건 ${lockedKeyHere.length}개`} 잠김 · ${keyLockShort}`
-              : `열리려면 · ${keyLockShort}`;
+              : keyEventState === "partial" ? `${lockedKeyHere.length === 1 && lockedKeyHere[0].title.length <= 8 ? `「${lockedKeyHere[0].title}」` : `사건 ${lockedKeyHere.length}개`} ${keyAllClosed ? "닫힘" : "잠김"} · ${keyLockShort}`
+              : keyAllClosed ? keyLockShort : `열리려면 · ${keyLockShort}`;
             const keyLockLineFull = !keyLockWhyFull ? null
-              : keyEventState === "partial" ? `${lockedKeyHere.map((entry) => `「${entry.title}」`).join("·")} 잠김 · ${keyLockWhyFull}`
-              : `열리려면 · ${keyLockWhyFull}`;
+              : keyEventState === "partial" ? `${lockedKeyHere.map((entry) => `「${entry.title}」`).join("·")} ${keyAllClosed ? "닫힘" : "잠김"} · ${keyLockWhyFull}`
+              : keyAllClosed ? keyLockWhyFull : `열리려면 · ${keyLockWhyFull}`;
             const deadlinesHere = activeDeadlines.filter((row) => row.placeId === node.node_id);
             // A safehouse is never "spent": resting there is its own reason to walk back.
             const nodeEvents = chapter.events.filter((event) => event.node_id === node.node_id);
@@ -1262,7 +1275,7 @@ export const ChapterMapScreen: React.FC = () => {
             const moveInfectionWarning = isReachable ? travelInfectionWarning(moveCost, infectionNow) : null;
             // r233 (rubric 48): the button read the place name twice and every state/deadline/lock phrase twice (a visible line and the sr-only line).
             // The name is the visible span only; this one list is the states, and the visible lines it covers are aria-hidden below.
-            const srStates = [blockedReason ? `잠긴 경로, 필요 조건: ${blockedReason}` : accessNote ? accessNote : moveRisk ? moveRisk : null, moveInfectionWarning, deadlineWarning?.text, ...deadlinesHere.map((row) => `${row.deadline.label} 기한 장소, ${hoursText(row.hoursLeft)} 남음`), keyLockWhy ? (keyEventState === "partial" ? `${reachLine ? "도착하면 열 사건 있음" : "열 수 있는 사건 있음"}, ${keyLockLineFull}` : `핵심 사건 잠김, 열리려면 ${keyLockWhyFull}`) : null, blockedReason ? reachLine : null, strandsTarget || leavesObjectives ? strandsTextFull : null, isRestEligibleNode(currentChapterId, node) || nodeType === "safehouse" ? "은신처" : null, nothingLeft ? "남은 일 없음" : null].filter((line): line is string => Boolean(line));
+            const srStates = [blockedReason ? `잠긴 경로, 필요 조건: ${blockedReason}` : accessNote ? accessNote : moveRisk ? moveRisk : null, moveInfectionWarning, deadlineWarning?.text, ...deadlinesHere.map((row) => `${row.deadline.label} 기한 장소, ${hoursText(row.hoursLeft)} 남음`), keyLockWhy ? (keyEventState === "partial" ? `${reachLine ? "도착하면 열 사건 있음" : "열 수 있는 사건 있음"}, ${keyLockLineFull}` : keyAllClosed ? `핵심 사건 닫힘, ${keyLockWhyFull}` : `핵심 사건 잠김, 열리려면 ${keyLockWhyFull}`) : null, blockedReason ? reachLine : null, strandsTarget || leavesObjectives ? strandsTextFull : null, isRestEligibleNode(currentChapterId, node) || nodeType === "safehouse" ? "은신처" : null, nothingLeft ? "남은 일 없음" : null].filter((line): line is string => Boolean(line));
             return (
               <button key={node.node_id} type="button" data-map-node-id={node.node_id} aria-current={isCurrent ? "location" : undefined} data-travel-target={isTravelTarget ? "true" : undefined} className={`map-node tactical-frame ${isCurrent ? "current" : ""} ${isVisited ? "visited" : ""} ${isEnabled ? "reachable" : ""} ${isTravelTarget ? "travel-target" : ""} ${nodeType}`} style={{ left: mapLayout.points[node.node_id].x, top: mapLayout.points[node.node_id].y, background: isCurrent ? "var(--accent-color)" : isTravelTarget ? "linear-gradient(rgba(219,176,92,0.24), rgba(219,176,92,0.24)), rgba(8, 10, 11, 0.86)" : isEnabled ? "linear-gradient(rgba(156, 207, 214, 0.2), rgba(156, 207, 214, 0.2)), rgba(8, 10, 11, 0.84)" : "rgba(5, 7, 8, 0.85)", borderColor: isCurrent ? "var(--accent-color)" : isTravelTarget ? "var(--gold-color)" : isEnabled ? "rgba(156, 207, 214, 0.5)" : "rgba(255, 255, 255, 0.15)", color: isCurrent ? "#08262a" : "inherit", boxShadow: isCurrent ? "0 0 20px var(--accent-glow)" : isTravelTarget ? "0 0 18px rgba(219,176,92,0.28)" : isEnabled ? "0 0 10px rgba(156, 207, 214, 0.1)" : "none", width: mapLayout.nodeWidth }} onClick={() => { if (isEnabled) selectMapNode(node); }} disabled={!isEnabled}>
                 {nodeThumb ? <span className="map-node-thumb-frame" aria-hidden="true"><img className="map-node-thumb" src={nodeThumb} alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ transformOrigin: `${thumbFocus(node.node_id).x}% ${thumbFocus(node.node_id).y}%` }} /></span> : null}
@@ -1276,7 +1289,7 @@ export const ChapterMapScreen: React.FC = () => {
                 {canResearch ? <small className="map-node-research" data-map-node-research="true">재수색 가능</small> : null}
                 {canResearch ? <small className="map-node-research-preview" data-map-node-research-preview={researchPreview ? "items" : "count"}>{researchPreview ? `남은 것 · ${researchPreview}` : `추가 탐색 ${repeatActionsRemaining}회 남음`}</small> : null}
                 {isEnabled && !isCurrent && nothingLeft ? <small className="map-node-spent" data-map-node-spent="true" aria-hidden="true">남은 일 없음</small> : null}
-                {keyEventState ? <small className="map-node-key" data-map-node-key={keyEventState} aria-hidden={keyLockWhy ? "true" : undefined}>{keyEventState === "open" ? "핵심 사건" : keyEventState === "partial" ? (reachLine ? "도착하면 열 사건 있음" : "열 수 있는 사건 있음") : "핵심 사건 · 잠김"}</small> : null}
+                {keyEventState ? <small className="map-node-key" data-map-node-key={keyEventState} aria-hidden={keyLockWhy ? "true" : undefined}>{keyEventState === "open" ? "핵심 사건" : keyEventState === "partial" ? (reachLine ? "도착하면 열 사건 있음" : "열 수 있는 사건 있음") : keyAllClosed ? "핵심 사건 · 닫힘" : "핵심 사건 · 잠김"}</small> : null}
                 {reachLine ? <small className="map-node-reach" aria-hidden="true" data-map-node-reach={reachVia > 0 || (isTravelTarget && targetNeedsIntermediateStep) ? "via" : "none"}><span className="map-node-reach-state" style={{ display: "block" }}>{reachLabel}</span><span className="map-node-reach-way" style={{ display: "block", fontWeight: 600 }}>{reachDetail}</span></small> : null}
                 {keyLockLine ? <small className="map-node-key-why" data-map-node-key-why="true" aria-hidden="true" title={keyLockLineFull ?? undefined}>{keyLockLine}</small> : null}
                 {deadlinesHere.map((row) => <small key={row.deadline.questId} className={`map-node-deadline-place${row.urgent ? " is-urgent" : ""}`} data-map-node-deadline-place={row.deadline.questId}><span aria-hidden="true">기한 장소</span> <strong aria-hidden="true">{hoursText(row.hoursLeft)} 남음</strong>{isVisited && !isCurrent && eventRunner.canOpenEvent(row.deadline.completionEventId) ? <span className="map-node-deadline-open" data-map-node-deadline-open={row.deadline.questId}>기한 의뢰 사건 남음</span> : null}</small>)}

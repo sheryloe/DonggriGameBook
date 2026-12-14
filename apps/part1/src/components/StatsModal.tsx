@@ -5,6 +5,7 @@ import { RelationshipLedger } from "./RelationshipLedger";
 import { ROUTE_AXIS_LABELS, routeValueLabel, strainDisplayName, strainThresholdFromEndingTable, TERM_GUIDE } from "../utils/koreanLabels";
 import { contentLoader } from "../loaders/contentLoader";
 import { SAFEHOUSE_REST_BUDGET_MAX } from "../utils/safehouseRest";
+import { captureOpenerFocus } from "./InventoryModal";
 
 type StatRow = { label: string; value: string; color: string };
 
@@ -32,7 +33,7 @@ export const StatsModal: React.FC = () => {
 
   React.useEffect(() => {
     if (!isStatsOpen) return;
-    previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    previousFocusRef.current = captureOpenerFocus();
     window.setTimeout(() => dialogRef.current?.focus(), 0);
     return () => previousFocusRef.current?.focus();
   }, [isStatsOpen]);
@@ -106,13 +107,14 @@ export const StatsModal: React.FC = () => {
     <div className="modal-overlay" onClick={toggleStats} style={{ backdropFilter: "blur(8px)" }}>
       <section ref={dialogRef} className="modal-content glass-panel tactical-frame" role="dialog" aria-modal="true" aria-labelledby="stats-title" tabIndex={-1} onKeyDown={handleDialogKeyDown} onClick={(event) => event.stopPropagation()} style={{ border: "none", background: "rgba(5, 7, 8, 0.95)", maxWidth: "620px", maxHeight: "90vh", overflowY: "auto" }}>
         <div className="scanline-overlay" />
-        <header className="modal-header">
+        {/* r250: a div, not a header. A header inside a role="dialog" section is exposed as a second banner landmark next to the HUD's (axe landmark-no-duplicate-banner / landmark-unique); the dialog's name comes from aria-labelledby="stats-title", the look from .modal-header. */}
+        <div className="modal-header">
           <div>
             <p className="eyebrow" data-text="생존 상태 기록">생존 상태 기록</p>
             <h2 id="stats-title" style={{ fontFamily: "var(--heading-font)", textTransform: "none" }}>내 정보</h2>
           </div>
           <button className="close-btn tactical-frame" type="button" onClick={toggleStats} style={{ border: "none", background: "rgba(227, 75, 75, 0.1)", color: "#ffb0a8" }}>닫기</button>
-        </header>
+        </div>
 
         {/* r158 (rescore r153 rows 6, 59): the rules block is the first block of the window, so a tap on the HUD noise / contamination / infection number shows it
             without scrolling (it used to sit at y=1022 of a 2,986px window at 375). Text unchanged. */}

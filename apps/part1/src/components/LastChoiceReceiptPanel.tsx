@@ -5,6 +5,7 @@ import { describeConditions } from "../engine/conditions";
 import { buildLastChoiceSelectorModel, type LastChoiceSelectorRow } from "../utils/lastChoiceSelector";
 import { resolveChoiceTargetLabel } from "../utils/choiceEconomy";
 import { routeAxisLabel, routeValueLabel } from "../utils/koreanLabels";
+import { questDisplayTitle } from "../utils/survival";
 import { Part1AtmosphereFoldLine } from "./AmbientFX";
 import "../styles/receipt-polish.css";
 
@@ -66,7 +67,7 @@ export function ReceiptRow({ row, itemLabel = (itemId) => contentLoader.getItem(
   );
   const { quest, status, completedObjectives, totalObjectives, resolutionOutcome } = row.quest;
   const completedByReceipt = status === "completed" && resolutionOutcome === "successful";
-  const displayTitle = quest.title;
+  const displayTitle = questDisplayTitle(quest);
   return (
     <li data-selector-row="quest" data-quest-kind={quest.kind}>
       <b>{quest.kind === "main" ? "주 임무" : "인근 의뢰"}</b>

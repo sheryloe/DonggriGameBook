@@ -423,6 +423,27 @@
   .hud-container .hud-mini-stats > button.hud-mini-card[data-hud-explain="noise"] .hud-mini-limit { display: none; }
   .hud-container .hud-mini-stats > button.hud-mini-card[data-hud-explain="noise"]:has(.hud-mini-sub) { grid-template-columns: auto; row-gap: 0; }
 }
+/* r250 (hud-a11y lane + smallwidth follow-up): 「−N%p」 is what the noise costs a fight's success chance; on a phone 360px or wider the line says so (「성공−8%p」, the word the battle cards use for the chance).
+   The word is 24px and the bar must neither wrap nor crowd its right edge. Beside the value the word took the room: at 375px with infection 100, a two-digit day and noise 150+ the bar wrapped (119 -> 172px),
+   at 380-399px the room at noise 200 fell from 20-44px to 2-20px, and at 360-374px it was 4-12px at noise 48/96 (wrap at 150+). So at 360-399px (non-large) the line is stacked under the value
+   (one column, the layout 320px has used since r223): chip 73.5-80.4px against 70.7-109.8px, bar 119 -> 122px (the 320px height), room left 26-72px (12-18px with infection 100 and a two-digit day, DEV, 2026-12-09).
+   400-640px keeps the line beside the value (room 22px and more). At 331-359px the word does not go beside the value either (room 0-34px against its 24px, 350px with infection 100 has 2px, stacked it wraps at 340px
+   from noise 48 with infection 100): r250 continuation puts 「성공」 on its own line above 「−N%p」 in the same grid cell, so the chip does not get wider (62.6-85.8px as before) and the bar is 1px higher (119 -> 120px, DEV 2026-12-09,
+   331-359px x infection 9/100 x noise 6-200; 340px at infection 100 / day 12 and noise 96+ and 350px at noise 200 were already wrapped and stay so). r250 stamp-320 lane: 320-330px gets the same two lines (the user asked for it before the human check):
+   chip 57.4 -> 68.1px, the map's bar 122 -> 133px (183 -> 193px where infection 100 / day 12 at noise 96+ already wrapped it) and the opened event bar 277 -> 288px with the 설정 panel 10-11px lower under it; chip width, overflow, overlaps and 44px targets unchanged
+   (DEV, 320x568 and 330x640, states injury/infection/contamination 13/9/12, 0/0, 88/100/100, 100/100/100 + day 12, noise 6/48/96/150/200; 331+ and large text identical to before). In large text and on the desktop bars the line stays 「−N%p」 or hidden as before
+   (tooltip, 내 정보 and the accessible name carry the meaning; large text hides the line altogether). */
+.hud-container .hud-mini-sub-lead { display: none; }
+@media (min-width: 360px) and (max-width: 640px) {
+  .hud-container .hud-mini-stats > button.hud-mini-card[data-hud-explain="noise"] .hud-mini-sub-lead { display: inline; }
+}
+@media (max-width: 359px) {
+  :root:not([data-font-scale="large"]) .hud-container .hud-mini-stats > button.hud-mini-card[data-hud-explain="noise"] .hud-mini-sub-lead { display: block; }
+  :root:not([data-font-scale="large"]) .hud-container .hud-mini-stats > button.hud-mini-card[data-hud-explain="noise"] .hud-mini-sub { line-height: 1.02; }
+}
+@media (min-width: 360px) and (max-width: 399px) {
+  :root:not([data-font-scale="large"]) .hud-container .hud-mini-stats > button.hud-mini-card[data-hud-explain="noise"]:has(.hud-mini-sub) { grid-template-columns: auto; row-gap: 0; }
+}
 /* r219 (rubric 40): 저장 내보내기 / 가져오기 — two 44px buttons side by side, the note and the confirm row under them. */
 .settings-save-transfer { margin-top: 8px; display: grid; gap: 6px; }
 .settings-save-transfer__row { display: flex; flex-wrap: wrap; gap: 8px; }

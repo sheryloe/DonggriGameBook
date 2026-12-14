@@ -170,8 +170,10 @@ export const AXIS_VS_STAT_FIRST_MOVE_TAIL = "부상·감염 위험·오염·시�
  * r245 (USER-20261206-P1-R245-LARGE-TEXT-TERMS, rubric 27): three short cause -> effect examples that follow the note above wherever it is opened (the phone HUD's opened bar, the map's 「이동 규칙 더 보기」). Engine facts:
  * contamination +N raises 감염 위험 by ceil(N x 0.25) (eventRunner.applyEffect add_stat contamination; the travel cost does the same), stamina 0 is 탈진: -10%p success (EXHAUSTION_CHANCE_PENALTY) and a card whose stamina cost is above
  * the stamina left cannot be pressed (canAffordEncounterPattern), and a deadline that runs out marks its quest failed (survival.expireDeadlinesForState: deadline flag "expired", fail flag, failedQuestIds, 「기한 실패」 log line).
+ * r250 (boss/HUD/image lane): the sentence is about 12 characters shorter (「교전」 once, in the noise example that the following 「성공률」 refers to; 「기력 쓰는 카드」; 「그 기한 의뢰 실패」) - one line less in about half of the opened phone HUDs and map rule folds; all four examples and their numbers are kept.
+ * r250 continuation: 소음 +6 → 교전 성공률 −1%p (the HUD chip's 「−N%p」, encounterResolver.resolvePatternChance, stops at −16%p from noise 96; 내 정보 has the whole rule) - the phone widths and the large text that do not draw the chip's line can read it here.
  */
-export const STAT_CAUSE_EXAMPLES = "예: 오염 +4 → 감염 위험 +1 · 기력 0 → 탈진(교전 성공률 −10%p, 기력이 드는 카드는 잠김) · 기한 0시간 → 그 기한의 의뢰는 실패로 남음";
+export const STAT_CAUSE_EXAMPLES = "예: 오염 +4 → 감염 위험 +1 · 소음 +6 → 교전 성공률 −1%p · 기력 0 → 탈진(성공률 −10%p, 기력 쓰는 카드 잠김) · 기한 0시간 → 그 기한 의뢰 실패";
 
 /** r216: the smallest 「route.strain>=N」 an ending of the chapter 5 table asks for (one calculation for the map bar and the 용어 풀이); null while the table is not loaded. */
 export function strainThresholdFromEndingTable(matrix: ReadonlyArray<{ conditions?: ReadonlyArray<unknown> }> | null | undefined): number | null {

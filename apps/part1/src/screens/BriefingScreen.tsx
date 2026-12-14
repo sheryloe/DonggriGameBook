@@ -3,7 +3,7 @@ import { useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
 import { chapterLabel } from "../utils/koreanLabels";
-import { PART1_DEADLINES } from "../utils/survival";
+import { PART1_DEADLINES, questDisplayTitle } from "../utils/survival";
 import { playSignalBurst, startEmergencyHum, unlockAudio } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
 import { runFrameCue, SIGNAL_CUT_MS } from "../utils/frameFx";
@@ -156,7 +156,8 @@ export const BriefingScreen: React.FC = () => {
                 {/* Panels review 11: the deadline's own label differed from the quest title the journal and the deadline screen use
                     (「수몰시장 조류 기록」 vs 「수위 지표 측정」); name the quest so the two read as one thing. */}
                 기한: {chapterDeadlines.map((deadline) => {
-                  const questTitle = chapter.quest_tracks?.find((quest) => quest.quest_track_id === deadline.questId)?.title;
+                  const questTrack = chapter.quest_tracks?.find((quest) => quest.quest_track_id === deadline.questId);
+                  const questTitle = questTrack ? questDisplayTitle(questTrack) : undefined;
                   return `${questTitle && !deadline.label.includes(questTitle) && !questTitle.includes(deadline.label) ? `${questTitle}(${deadline.label})` : deadline.label} — 진입 뒤 ${deadline.hoursAfterChapterEntry}시간 안`;
                 }).join(" · ")}. 휴식과 이동에도 시간이 흐른다.
               </p>

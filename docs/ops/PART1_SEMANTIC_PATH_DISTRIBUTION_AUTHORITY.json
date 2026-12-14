@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-12-02T03:35:51.252Z",
+  "frozen_at_utc": "2026-12-12T04:38:18.243Z",
   "approval": "USER-20261127-P1-R221-UNLOCK-BATTLE-ENDING",
   "status": "decision-h8-frozen",
   "source_files": [
@@ -56,8 +56,8 @@
     },
     {
       "relative": "apps/part1/src/utils/survival.ts",
-      "bytes": 26996,
-      "sha256": "ed0251ce0665bde6fe670c511eeebc208ded2bc37960376ce812e9f52655f5bf"
+      "bytes": 31518,
+      "sha256": "ef3a3cc84e663b6f15d502655e6dbe1e612b7664e0719b6d8c03a8fa1820a1b8"
     },
     {
       "relative": "apps/part1/src/store/gameStore.ts",
@@ -65,7 +65,7 @@
       "sha256": "8745131626f2aa7b593b40d53dc87cf992b84a2732f555dd64dadc3a6e0d3baf"
     }
   ],
-  "source_fingerprint_sha256": "834410c90c3aea1da5ae228bae1bda2e0c81a7cad4e8d15da54a9c29d66b5f4f",
+  "source_fingerprint_sha256": "818efbe6b01f5210fefa3e9ccf03febaf1b1ee083ba9575533afac6350fbdd96",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -422,7 +422,7 @@
     "reason": "with the closest-ending fallback the counts move from [24, 64, 64, 128, 232] (152 default-ending paths) to the declared distribution; the default ending is reached by at most 40 of 512 paths and every ending holds at least 5 % and at most 40 %."
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v59 source refresh after the 2026-12-02 r228 lane (approval USER-20261202-P1-R228-NARROW-BATTLE-MAP): the summary and first body line of one unrecorded chapter 3 outcome event (군락체 -> 유리정원, the scene-block lines are untouched); the rest of the lane is app UI/CSS/copy. No ending condition, priority, id, default, choice or event count, effect value, probability, reward or random-number order changed. Endings stay [92,64,84,160,112].",
-  "supersedes_authority_sha256": "11036bd6fef8260f06be21b372fd93f5ace51a691b261259996b9156caf977f9",
-  "authority_sha256": "79b3d7264997bcb50250bc994dd35a8fb43731749c57f64d75bdb52d7289f607"
+  "refresh_reason": "P1 v60 source refresh after the 2026-12-12 r251~r253 lanes (direct user approval 2026-12-12, r253 semantic authority re-freeze; no approval id recorded): the only drifted source is apps/part1/src/utils/survival.ts (26,996 -> 31,518 bytes): the quest display title of qt_ch05_relay (아크-P 중계 기록, r251), the controlled-passage closing lines over a failed CH05 relay (r252) and the signal-keepers closing lines over a failed CH05 relay plus a secondRelationship field and the matching ending-selection branch (r253). Text and display only: no ending condition, priority, id, default, choice or event count, effect value, probability, reward or random-number order changed. Measured before the refresh with the survival.ts drift check bypassed (read-only copy of the counter) and after with the repo counter: 512 paths, endings [92,64,84,160,112], fallback 152 (closest 120, default 32), all inside the declared ranges; ending_matrix selector projection unchanged.",
+  "supersedes_authority_sha256": "79b3d7264997bcb50250bc994dd35a8fb43731749c57f64d75bdb52d7289f607",
+  "authority_sha256": "28c6815c11e07ea8404ea05b9362a0410c39d3bd947ecac76f13beeeafac873b"
 }

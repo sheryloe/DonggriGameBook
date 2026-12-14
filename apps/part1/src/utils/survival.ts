@@ -5,6 +5,7 @@ import { resolvePart1EndingRule, type EndingMatrixRule } from "@donggrol/app-run
 import { checkConditions } from "../engine/conditions";
 import { effectiveQuestReceipt } from "./questReceipt";
 import { resolveItemUseEffect, type ItemUseEffect } from "./itemSemantics";
+import { ch05RelayMissed } from "./endingReceipt";
 
 export type { ItemUseEffect } from "./itemSemantics";
 
@@ -179,6 +180,20 @@ export const PART1_DEADLINES: SurvivalDeadline[] = [
     },
   },
 ];
+
+/**
+ * r251: the name a player reads for a quest. qt_ch05_relay's chapter title 「김아라 회수」 (locked chapter content) named the
+ * rescue, but this quest's clock, failure and receipts are the Arc-P relay record — the rescue itself is the separate
+ * flag ch05_kim_ara_alive. Quest-name surfaces (journal, deadline screen, briefing, choice cards) read this, not the raw title.
+ */
+const QUEST_DISPLAY_TITLES: Record<string, string> = { qt_ch05_relay: "아크-P 중계 기록" };
+export function questDisplayTitle(quest: { quest_track_id: string; title: string }): string {
+  return QUEST_DISPLAY_TITLES[quest.quest_track_id] ?? quest.title;
+}
+/** r251: the same rename inside a chapter-authored label (the relay bypass card's 「닫히는 것 · 김아라 회수」). */
+export function withQuestDisplayTitles(text: string): string {
+  return text.replace("닫히는 것 · 김아라 회수", `닫히는 것 · ${QUEST_DISPLAY_TITLES.qt_ch05_relay}`);
+}
 
 export function survivalClockFromElapsedHours(elapsedHours: number): { day: number; timeBlock: TimeBlock } {
   const normalized = Math.max(0, Math.floor(elapsedHours));
@@ -363,7 +378,30 @@ const SMUGGLER_TRUTH_DISCLOSED_TEXT = {
   summary: "위조와 뒷길로 살아남았다. 진실은 이미 알려졌지만, 위조 통행권의 흔적 때문에 그 말을 공식 기록으로 받아 줄 곳이 거의 없다.",
   humanCost: "위조와 우회로 일행은 살았다. 진실을 공개했지만 위조 통행권이 함께 남아, 공식 증거로 내밀 수 있는 기록에도 공동체의 신뢰에도 되돌리기 어려운 흠이 남았다. 살아남은 사람들의 이름은 이제 어느 명단에도 정식으로 오르지 않는다.",
 } as const;
-interface ClosestEndingText { summary: string; humanCost: string; firstRelationship?: string; carryQuestion?: string }
+/**
+ * r252: the controlled passage over a record whose CH05 relay quest failed with neither lock nor bypass chosen (`ch05RelayMissed`, the state the
+ * ending receipt reads as 「중계 임무 실패」). route.control=lock came from earlier choices, so these lines do not say the party locked the line.
+ */
+const CONTROLLED_RELAY_MISSED_TEXT = {
+  humanCost: "명단을 정리한 덕에 대열은 살았다. 중계 임무는 완수하지 못했고, 회선을 잠그거나 우회한 기록도 남지 않았다. 명단 밖에서 기다리던 사람들은 문 바깥에 그대로 남았다. 다음 검문선에도 같은 사정으로 기다리는 사람들이 있을 것이다.",
+} as const;
+const CONTROLLED_RELAY_MISSED_TRUTH_DISCLOSED_TEXT = {
+  summary: "질서를 지켰고 통로도 확보했다. 진실은 이미 바깥으로 나갔지만, 그 뒤의 일은 명단을 쥔 쪽이 먼저 알게 된다.",
+  humanCost: "명단을 정리한 덕에 대열은 살았다. 진실은 이미 공개됐지만 중계 임무는 완수하지 못했고, 회선을 잠그거나 우회한 기록도 남지 않았다. 명단 밖에서 기다리던 사람들은 문 바깥에 그대로 남았다. 다음 검문선에도 같은 사정으로 기다리는 사람들이 있을 것이다.",
+} as const;
+/**
+ * r253: the signal keepers over a record whose CH05 relay quest failed with neither lock nor bypass chosen (`ch05RelayMissed`). The authored matrix text says the party
+ * locked the selection line and carries the key; route.control=lock here came from CH01~CH04. Every line that said so is rewritten around the failed relay; the
+ * rescue of Kim Ara and the kept signal (the ending's own conditions) stay, and the lines about who decides next stay with the line instead of the key.
+ */
+const SIGNAL_RELAY_MISSED_TEXT = {
+  summary: "사람을 살렸고 구조 신호도 지켰다. 다만 중계 임무는 끝내지 못했고, 회선을 잠그거나 우회한 기록도 남지 않았다.",
+  humanCost: "사람과 신호를 함께 지켰다. 하지만 중계 임무를 끝내지 못했고, 회선을 잠그거나 우회한 기록도 남지 않았다. 구조 요청이 들어오는 회선을 앞으로 어떻게 다룰지는 정하지 못한 채 길을 나섰다.",
+  firstRelationship: "김아라는 지켜 낸 신호를 안고 서지훈 일행과 함께 남쪽으로 내려간다. 다시는 한 사람이 구조 순서를 혼자 정하게 두지 않겠다고 했다. 듣던 사람들은 대답 대신 각자 들은 호출부호를 한 번씩 소리 내어 읊었다.",
+  secondRelationship: "이들은 아직 서로를 다 믿지 않는다. 그래서 회선을 어떻게 다룰지는 누구 한 사람이 정하지 않고, 조건을 모두가 보는 앞에서 적어 두고 정하기로 한다.",
+  carryQuestion: "하항의 통로는 좁다. 일행은 입구에서 끝내지 못한 중계 임무부터 말하고, 회선을 어떻게 할지는 그 자리에서 벽에 적어 정하기로 했다.",
+} as const;
+interface ClosestEndingText { summary: string; humanCost: string; firstRelationship?: string; secondRelationship?: string; carryQuestion?: string }
 export function closestEndingText(endingId: string, basis: string, unmetConditions: readonly string[], routeTruth?: unknown): ClosestEndingText | null {
   if (basis !== "closest") return null;
   const unmetTruth = unmetConditions.some((condition) => /^route\.truth=/u.test(condition));
@@ -440,7 +478,13 @@ export function selectPart1Ending(
     : "잃은 증거와 생존 부담이 다음 지역에서 치러야 할 대가를 설명한다.";
 
   const ashenRecord = rule.ending_id === "P1_END_ASHEN_ESCAPE" ? ashenRecordText(endingState.flags) : null;
-  const closestText = closestEndingText(rule.ending_id, resolution.basis, resolution.unmetConditions, state.stats["route.truth"]);
+  const authoredClosestText = closestEndingText(rule.ending_id, resolution.basis, resolution.unmetConditions, state.stats["route.truth"]);
+  const relayMissed = ch05RelayMissed(state);
+  const closestText: ClosestEndingText | null = rule.ending_id === "P1_END_CONTROLLED_PASSAGE" && relayMissed
+    ? authoredClosestText ? CONTROLLED_RELAY_MISSED_TRUTH_DISCLOSED_TEXT : { summary: rule.summary, ...CONTROLLED_RELAY_MISSED_TEXT }
+    : rule.ending_id === "P1_END_SIGNAL_KEEPERS" && relayMissed
+      ? SIGNAL_RELAY_MISSED_TEXT
+      : authoredClosestText;
   const unmetText = resolution.unmetConditions.map(unmetEndingConditionText).join(" · ");
   // r221: when no ending's conditions were all met, say so once and name what the record lacked. The closest ending is chosen by the shared resolver (fewest unmet conditions, a person/relay/forgery
   // condition never unmet, ties by priority); the default ending is only taken when none is near.
@@ -457,7 +501,7 @@ export function selectPart1Ending(
     unmetConditions: [...resolution.unmetConditions],
     summary: ashenRecord?.summary ?? closestText?.summary ?? rule.summary,
     closingScene: rule.closing_scene
-      ? [ashenRecord?.humanCost ?? closestText?.humanCost ?? rule.closing_scene.human_cost, ...rule.closing_scene.surviving_relationship.map((line, index) => (index === 0 && closestText?.firstRelationship) || line), closestText?.carryQuestion ?? rule.closing_scene.carry_question]
+      ? [ashenRecord?.humanCost ?? closestText?.humanCost ?? rule.closing_scene.human_cost, ...rule.closing_scene.surviving_relationship.map((line, index) => (index === 0 && closestText?.firstRelationship) || (index === 1 && closestText?.secondRelationship) || line), closestText?.carryQuestion ?? rule.closing_scene.carry_question]
       : [],
     reasons: [
       ...commonReasons,

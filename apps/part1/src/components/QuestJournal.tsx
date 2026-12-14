@@ -3,6 +3,7 @@ import { useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
 import { getQuestStates, type QuestStatus } from "../utils/questState";
 import { getCompactQuestJournalEntries, QUEST_TAG_LABELS } from "../utils/questJournalModel";
+import { questDisplayTitle } from "../utils/survival";
 
 const STATUS_LABEL: Record<QuestStatus, string> = {
   locked: "잠김",
@@ -72,9 +73,12 @@ export const QuestJournal: React.FC<{ variant?: "journal" | "result" }> = ({ var
       <ol className="quest-journal__list" data-compact={mobile && !expanded ? "true" : "false"}>
         {listedQuests.map(({ quest, status, objectives, completedObjectives, totalObjectives, resolutionOutcome, failureText, payoffText }) => {
           const locked = status === "locked";
-          const tag = quest.player_surface?.primary_tag;
+          // r251: the relay card is the record, not the rescue (its locked meta tag is rescue); the rescue gets its own row below.
+          const tag = quest.quest_track_id === "qt_ch05_relay" ? "evidence" : quest.player_surface?.primary_tag;
           const isArcRelay = quest.quest_track_id === "qt_ch05_relay";
-          const displayTitle = quest.title;
+          const displayTitle = questDisplayTitle(quest);
+          // r251: Kim Ara's rescue (ch05_kim_ara_alive) is its own row under the relay record, so a relay failure never reads as a failed rescue.
+          const araRescued = !locked && isArcRelay && store.flags.ch05_kim_ara_alive === true;
           const displaySummary = isArcRelay ? "중계 기록을 확보할지 우회할지 결정합니다." : quest.summary;
           const completedByReceipt = status === "completed" && resolutionOutcome === "successful";
           const receipt = completedByReceipt ? store.questResolutionReceipts[quest.quest_track_id] : undefined;
@@ -83,7 +87,8 @@ export const QuestJournal: React.FC<{ variant?: "journal" | "result" }> = ({ var
               && choice.quest_receipts?.some((entry) => entry.quest_track_id === quest.quest_track_id && entry.outcome === "successful"))
             : undefined;
           return (
-            <li key={quest.quest_track_id} className="quest-journal__item" data-quest-id={quest.quest_track_id} data-quest-kind={quest.kind} data-quest-status={status} style={{ borderLeftColor: STATUS_COLOR[status] }}>
+            <React.Fragment key={quest.quest_track_id}>
+            <li className="quest-journal__item" data-quest-id={quest.quest_track_id} data-quest-kind={quest.kind} data-quest-status={status} style={{ borderLeftColor: STATUS_COLOR[status] }}>
               <div className="quest-journal__title-row">
                 <strong style={{ color: locked ? "var(--text-muted)" : "var(--text-main)" }}>{locked ? "미확인 의뢰" : displayTitle}</strong>
                 <div className="quest-journal__chips">
@@ -92,7 +97,6 @@ export const QuestJournal: React.FC<{ variant?: "journal" | "result" }> = ({ var
                 </div>
               </div>
               <p className="quest-journal__summary">{locked ? "현장 조건을 충족하면 세부 정보가 열립니다." : displaySummary}</p>
-              {!locked && isArcRelay && store.flags.ch05_kim_ara_alive === true ? <p className="quest-journal__truth"><b>인물 상태</b><span>김아라 생존 확인</span></p> : null}
               {completedByReceipt ? <p className="quest-journal__truth"><b>{completionChoice ? "완료한 선택" : "완료 기록"}</b><span>{completionChoice?.label ?? payoffText ?? "선택 이행으로 의뢰를 완료했습니다."}</span></p> : null}
               {!locked && !completedByReceipt && totalObjectives > 0 && settled ? (
                 <small className="quest-journal__progress">목표 {completedObjectives}/{totalObjectives}</small>
@@ -113,6 +117,16 @@ export const QuestJournal: React.FC<{ variant?: "journal" | "result" }> = ({ var
               {!locked && failureText && status !== "completed" && status !== "declined" && (!settled || status === "failed" || status === "missed") ? <p className="quest-journal__truth"><b>{status === "failed" || status === "missed" ? "실패 사유" : "실패 조건"}</b><span>{failureText}</span></p> : null}
               {!locked && payoffText && (!completedByReceipt || completionChoice) ? <p className="quest-journal__truth"><b>결산 영향</b><span>{payoffText}</span></p> : null}
             </li>
+            {araRescued ? (
+              <li className="quest-journal__item" data-quest-rescue="ch05_kim_ara_alive" data-rescue-status="rescued" style={{ borderLeftColor: STATUS_COLOR.completed }}>
+                <div className="quest-journal__title-row">
+                  <strong style={{ color: "var(--text-main)" }}>김아라 구조</strong>
+                  <div className="quest-journal__chips"><span className="quest-status" style={{ color: STATUS_COLOR.completed }}>구조 성공</span></div>
+                </div>
+                <p className="quest-journal__summary">김아라를 살려 데려왔습니다. 위 중계 기록 의뢰와 따로 기록됩니다.</p>
+              </li>
+            ) : null}
+            </React.Fragment>
           );
         })}
         {foldedLockedCount > 0 ? (

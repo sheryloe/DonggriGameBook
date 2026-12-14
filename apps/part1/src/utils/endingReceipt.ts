@@ -230,12 +230,18 @@ function ashenVerdict(input: EndingReceiptInput): { strain: number; alive: boole
   return { strain, alive, ruleMatched: strain >= 7 && !alive };
 }
 
+/**
+ * r252: the CH05 relay quest failed and neither the lock nor the bypass was chosen. route.control can still read "lock"
+ * from earlier chapters; ending text that says the party locked the line reads this instead of the route axis.
+ */
+export function ch05RelayMissed(input: Pick<GameState, "completedEvents" | "failedQuestIds">): boolean {
+  return input.failedQuestIds.includes("qt_ch05_relay") && !groups.relay.some((eventId) => input.completedEvents.includes(eventId));
+}
+
 // A recorded quest failure is an actual state witness, not a synthetic relay choice.
 // All other missing/duplicate event groups retain their existing rejection.
 function failedRelayRef(input: EndingReceiptInput): EndingReceiptRef | null {
-  if (!input.failedQuestIds.includes("qt_ch05_relay")) return null;
-  if (groups.relay.some((eventId) => input.completedEvents.includes(eventId))) return null;
-  return { kind: "failed_quest", key: "qt_ch05_relay", observed: true };
+  return ch05RelayMissed(input) ? { kind: "failed_quest", key: "qt_ch05_relay", observed: true } : null;
 }
 
 function decisiveRows(input: EndingReceiptInput, endingId: string, rule: EndingReceiptRule): EndingReceiptEvidenceRow[] {
@@ -356,8 +362,13 @@ function carryRow(input: EndingReceiptInput, rule: EndingReceiptRule): EndingRec
     const first = opened ? "공개한 증언" : "아직 공개하지 않은 증언";
     text = `${withObjectParticle(second ? `${withAndParticle(first)} ${second}` : first)} 하항에서 누구에게 맡겨야 다시 선별 명단이 되지 않을까?`;
   }
-  if (rule.carry === "controlled" && !corePreserved) {
+  if (rule.carry === "controlled" && !corePreserved && !relayFailure) {
     text = "잠근 회선과 비공개 기록을 하항에서도 유지한다면, 누가 명단 밖의 이름과 부서진 코어의 책임을 질까?";
+  }
+  if (rule.carry === "controlled" && relayFailure) {
+    // r252: no line was locked; the question names the failed relay and the data and core this record actually holds.
+    const data = dataRecorded ? "비공개로 둔 기록" : input.completedEvents.includes(EVENT.dataLimited) ? "제한 공개한 기록" : "공개한 기록";
+    text = `완수하지 못한 중계 임무와 ${data}을 하항으로 가져갑니다. 누가 명단 밖의 이름과 ${corePreserved ? "보존한" : "부서진"} 코어의 책임을 질까?`;
   }
   if (rule.carry === "smuggler" && !relayFailure) {
     const forged = input.completedEvents.includes(EVENT.badgeForge);
@@ -367,7 +378,7 @@ function carryRow(input: EndingReceiptInput, rule: EndingReceiptRule): EndingRec
       text = `${debt}으로 진 빚을 하항에서 누구에게 갚아야 비공식 통로가 또 다른 선별권이 되지 않을까?`;
     }
   }
-  if (rule.carry === "signal" && dataRecorded) {
+  if (rule.carry === "signal" && dataRecorded && !relayFailure) {
     text = "송출하지 않고 보관한 신호를 하항에 가져갔을 때, 누가 열쇠를 맡고 언제 회선을 다시 열어야 할까?";
   }
   if (rule.carry === "ashen") {

@@ -37,6 +37,25 @@ function categoryIcon(category: string | null | undefined): string {
   }
 }
 
+// r250: where a dialog gives the focus back when it closes. Safari (macOS and iOS) does not focus a button that a mouse or touch press landed on, so at the moment a dialog opens
+// document.activeElement is BODY and the old return (previous element .focus()) had nothing to return to; the next Tab then started from wherever the browser kept its own start point.
+// The opener is the focused element when there is one, else the button pressed a moment ago. Opening by keyboard is unchanged (the focused button is the opener).
+let lastPress: { element: HTMLElement; at: number } | null = null;
+
+if (typeof window !== "undefined") {
+  window.addEventListener("pointerdown", (event) => {
+    const target = event.target instanceof Element ? event.target.closest<HTMLElement>("button, a[href], summary, [role='button']") : null;
+    lastPress = target ? { element: target, at: performance.now() } : null;
+  }, true);
+}
+
+export function captureOpenerFocus(): HTMLElement | null {
+  const active = document.activeElement;
+  if (active instanceof HTMLElement && active !== document.body && active !== document.documentElement) return active;
+  if (lastPress && lastPress.element.isConnected && performance.now() - lastPress.at < 1500) return lastPress.element;
+  return null;
+}
+
 export const InventoryModal: React.FC = () => {
   const { inventory, equippedItems, evidenceArchive, isInventoryOpen, toggleInventory, useInventoryItem, useRuntimeRoleItem, toggleEquipment, currentChapterId, currentEventId, flags, stats, executeContextualItemTransaction } = useGameStore();
   const [filter, setFilter] = React.useState("all");
@@ -46,7 +65,7 @@ export const InventoryModal: React.FC = () => {
 
   React.useEffect(() => {
     if (!isInventoryOpen) return;
-    previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    previousFocusRef.current = captureOpenerFocus();
     window.setTimeout(() => dialogRef.current?.focus(), 0);
     return () => previousFocusRef.current?.focus();
   }, [isInventoryOpen]);
@@ -115,14 +134,15 @@ export const InventoryModal: React.FC = () => {
     <div className="modal-overlay" onClick={toggleInventory} style={{ backdropFilter: "blur(12px)" }}>
       <section ref={dialogRef} className="modal-content glass-panel tactical-frame scrollbar-hide" role="dialog" aria-modal="true" aria-labelledby="inventory-title" tabIndex={-1} onKeyDown={handleDialogKeyDown} onClick={(event) => event.stopPropagation()} style={{ border: "none", background: "rgba(5, 7, 8, 0.98)", maxWidth: "800px", animation: "fadeIn 0.3s both" }}>
         <div className="scanline-overlay" />
-        <header className="modal-header">
+        {/* r250: a div, not a header. A header inside a role="dialog" section is exposed as a second banner landmark next to the HUD's (axe landmark-no-duplicate-banner / landmark-unique); the dialog's name comes from aria-labelledby="inventory-title", the look from .modal-header. */}
+        <div className="modal-header">
           <div>
             <p className="eyebrow" data-text="보관함">보관함</p>
             <h2 id="inventory-title" style={{ fontFamily: "var(--heading-font)", textTransform: "none" }}>{view === "inventory" ? "회수 물자" : "회수 기록"}</h2>
             {view === "inventory" ? <p style={{ marginTop: "6px", color: "var(--text-muted)", lineHeight: 1.5 }}>탈출에 성공하면 이 물자를 들고 다음 구역으로 갑니다. 무게와 회복 수단, 거래할 수 있는 값이 다음 판단을 바꿉니다.</p> : null}
           </div>
           <button className="close-btn tactical-frame" type="button" onClick={toggleInventory} style={{ border: "none", background: "rgba(227, 75, 75, 0.15)", color: "#ffb0a8" }}>닫기</button>
-        </header>
+        </div>
 
         <div className="inventory-tabs" role="tablist" aria-label="보관함 보기" style={{ marginBottom: "18px" }}>
           <button type="button" role="tab" aria-selected={view === "inventory"} className={`tab-btn tactical-frame ${view === "inventory" ? "active" : ""}`} onClick={() => setView("inventory")}>회수 물자</button>

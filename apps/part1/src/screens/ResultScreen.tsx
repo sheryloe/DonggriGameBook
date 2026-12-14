@@ -11,7 +11,7 @@ import { persistPart1CampaignHandoff } from "../utils/campaignHandoff";
 import { resolvePart1CampaignHandoffAdvance } from "../utils/campaignHandoffAdvance";
 import { checkConditions } from "../engine/conditions";
 import { buildPart1ResultReceipt, part1ReceiptDecisionReached } from "../utils/resultReceipt";
-import { tryBuildPart1EndingReceipt } from "../utils/endingReceipt";
+import { ch05RelayMissed, tryBuildPart1EndingReceipt } from "../utils/endingReceipt";
 import { QuestJournal } from "../components/QuestJournal";
 import { RelationshipLedger } from "../components/RelationshipLedger";
 import { EvidenceArchive } from "../components/EvidenceArchive";
@@ -243,7 +243,8 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   // r94: active play time (visible + recently touched) when it has accrued; wall-clock only for records that predate it.
   const playedMinutes = React.useMemo(() => activeMinutes() ?? runMinutes(), []);
   const chapterMinutes = React.useMemo(() => activeMinutes(currentChapterId), [currentChapterId]);
-  const endingCoda = ending ? getPart1EndingCoda(ending.endingId, { truthUndisclosed: ending.basis === "closest" && (ending.unmetConditions ?? []).some((condition) => /^route\.truth=/u.test(condition)) }) : null;
+  const relayMissedHere = ch05RelayMissed(store);
+  const endingCoda = ending ? getPart1EndingCoda(ending.endingId, { truthUndisclosed: ending.basis === "closest" && (ending.unmetConditions ?? []).some((condition) => /^route\.truth=/u.test(condition)), relayMissed: relayMissedHere }) : null;
   const endingCodaTrack = part1EndingCodaTrack(endingCoda?.audioSlot);
   // J4: reached endings persist per browser so the gallery can show what this player has and has not seen.
   const endingsSeen = React.useMemo(() => {
@@ -683,7 +684,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                 return (
                   <li key={entry.ending_id} data-ending-seen={seen ? "true" : "false"} data-ending-current={entry.ending_id === ending.endingId ? "true" : undefined}>
                     <strong>{seen ? entry.title : "미발견 결말"}</strong>
-                    <span>{seen ? entry.summary : leanWords.length ? `${leanWords.join(" · ")} 쪽으로 기울면 열립니다` : axes.length ? `${axes.join(" · ")} 조합이 달라지면 열립니다` : "다른 경로 조합에서 열립니다"}</span>
+                    <span>{seen ? (relayMissedHere && entry.ending_id === ending.endingId ? ending.summary : entry.summary) : leanWords.length ? `${leanWords.join(" · ")} 쪽으로 기울면 열립니다` : axes.length ? `${axes.join(" · ")} 조합이 달라지면 열립니다` : "다른 경로 조합에서 열립니다"}</span>
                     {!seen && ENDING_SCENE_HINT[entry.ending_id] ? <em className="ending-gallery-scene" data-ending-scene-hint={entry.ending_id}>{ENDING_SCENE_HINT[entry.ending_id]}</em> : null}
                   </li>
                 );
@@ -805,7 +806,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
             <details className="result-record-fold" data-result-fold="quests">
               <summary>
                 <span className="result-record-fold__title">{isLastChapter ? "제5장 의뢰 기록" : "의뢰 기록 전체"}</span>
-                <span className="result-record-fold__meta">완료 {questCount("completed")} · 진행 {questCount("active")} · 놓침 {questCount("missed")} · 실패 {questCount("failed")}</span>
+                <span className="result-record-fold__meta">완료 {questCount("completed")} · 진행 {questCount("active")} · 포기 {questCount("declined")} · 놓침 {questCount("missed")} · 실패 {questCount("failed")}</span>
               </summary>
               <QuestJournal variant="result" />
             </details>

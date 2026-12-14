@@ -15,7 +15,7 @@ import { checkConditions, describeCondition, evaluateCondition, stripConditionPr
 import type { Choice, GameState, SceneBlock } from "../types/game";
 import { resolvePart1RuntimeAssetUrl } from "@donggrol/app-runtime/part1-assets";
 import { approvedVoiceCueForEvent, approvedVoiceCuesForEventLines, isNarrationVoiceCue, orderLineCuesByScene } from "../content/approvedVoiceManifest";
-import { getActiveDeadlines, type SurvivalDeadline } from "../utils/survival";
+import { getActiveDeadlines, questDisplayTitle, withQuestDisplayTitles, type SurvivalDeadline } from "../utils/survival";
 import { playVoiceLine, stopActiveVoiceLine } from "../utils/audio";
 import speakerVisualAuthority from "../content/speakerVisualAuthority.json";
 import { outcomePresentationKind } from "../content/outcomePresentationManifest";
@@ -198,7 +198,7 @@ function chipList(
   const authored = [
     choice.gain_label ? { label: "얻는 것", value: strainDisplayName(choice.gain_label), tone: "gain" } : null,
     choice.cost_label ? { label: "대가", value: strainDisplayName(choice.cost_label), tone: "cost" } : null,
-    choice.risk_label ? { label: "주의", value: strainDisplayName(choice.risk_label), tone: "risk" } : null,
+    choice.risk_label ? { label: "주의", value: strainDisplayName(withQuestDisplayTitles(choice.risk_label)), tone: "risk" } : null,
   ].filter(Boolean) as Array<{ label: string; value: string; tone: string }>;
   const computed = resolveChoiceEconomyChips(event, choice, state, (target) => contentLoader.getItem(target.replace(/^item:/u, ""))?.name_ko ?? null, repeatAttempt);
   // 「소음 +3」 (computed) and an authored 「대가 · 소음 3」 are the same cost; compare without spaces and signs.
@@ -303,7 +303,7 @@ function previewLead(preview: string): string {
 function compactChoicePreview(choice: Choice): string {
   if (choice.preview) return compactText(previewLead(strainDisplayName(choice.preview)), 56);
   const gain = compactText(strainDisplayName(choice.gain_label ?? ""), 15);
-  const risk = compactText(strainDisplayName(choice.risk_label ?? ""), 15);
+  const risk = compactText(strainDisplayName(withQuestDisplayTitles(choice.risk_label ?? "")), 15);
   const cost = compactText(strainDisplayName(choice.cost_label ?? ""), 15);
   if (gain && risk) return `얻음 ${gain} / 주의 ${risk}`;
   if (gain && cost) return `얻음 ${gain} / 대가 ${cost}`;
@@ -1737,7 +1737,8 @@ const EventScreenBody: React.FC = () => {
                   {enabled && endingShift && !endingShift.silent ? <span className="choice-ending-shift" data-choice-ending-shift={endingShift.verdict}>{endingShift.text}</span> : null}
                   {enabled && deadlineLeads.has(choice.choice_id) ? (() => {
                     const lead = deadlineLeads.get(choice.choice_id)!;
-                    const title = chapter?.quest_tracks?.find((quest) => quest.quest_track_id === lead.questId)?.title ?? lead.label;
+                    const quest = chapter?.quest_tracks?.find((entry) => entry.quest_track_id === lead.questId);
+                    const title = quest ? questDisplayTitle(quest) : lead.label;
                     return <span className="choice-deadline-lead" data-deadline-lead={lead.questId}>기한 의뢰({title})로 이어짐</span>;
                   })() : null}
                   {/* Gamer review 22: a card locked by its own conditions printed the lock twice — 「잠김: 앞선 단서: 강민재 동반
