@@ -77,9 +77,9 @@ for (const core of [CORE_PRESERVE, CORE_BREAK]) {
   check(!ch05RelayMissed(s) && v.closingScene[0] === authored.P1_END_CONTROLLED_PASSAGE.closing_scene.human_cost && coda.beats[0] === PART1_ENDING_CODAS.P1_END_CONTROLLED_PASSAGE.beats[0] && receipt === null, "old save: authored + receipt null");
 }
 
-// 5. Other endings: the relayMissed option does not change their coda (r253: the signal keepers is the second ending that reads it, see unit_signal_relay_missed_r253.ts).
-for (const id of Object.keys(PART1_ENDING_CODAS).filter((id) => id !== "P1_END_CONTROLLED_PASSAGE" && id !== "P1_END_SIGNAL_KEEPERS")) {
-  check(JSON.stringify(getPart1EndingCoda(id, { relayMissed: true })) === JSON.stringify(getPart1EndingCoda(id)), `other ${id}: coda unchanged`);
-}
+// 5. unit_signal_relay_missed_r253.ts covers the signal, mirror and smuggler endings
+// for missed and recorded relay choices. Ashen escape has no relay-specific coda.
+const ashen = "P1_END_ASHEN_ESCAPE";
+check(getPart1EndingCoda(ashen, { relayMissed: true }) === getPart1EndingCoda(ashen), "ashen coda unchanged");
 
 console.log(JSON.stringify({ status: "PASS", checks }));

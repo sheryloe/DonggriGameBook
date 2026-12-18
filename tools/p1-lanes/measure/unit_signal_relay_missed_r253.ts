@@ -1,6 +1,6 @@
 // r253 (read-only): 「신호 수호자」 line-lock facts. The summary, closing lines, coda, receipt and carry question say the party locked the line only
 // when the CH05 relay lock was actually chosen. route.control=lock inherited from CH01~CH04 with the relay quest failed (no lock/bypass event)
-// reads the failed relay instead. A confirmed lock, an old save without a failure record and every other ending keep the authored text.
+// reads the failed relay instead. A confirmed lock and an old save without a failure record keep the authored outcome. r256 also covers inherited bypass.
 // Run from the repo root: npx tsx tools/p1-lanes/measure/unit_signal_relay_missed_r253.ts
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -22,7 +22,7 @@ const base = { completedEvents: p.completed, failedQuestIds: p.failed, flags: p.
 const variant = (edit: (s: GameState) => void): GameState => { const s = structuredClone(base); edit(s); return s; };
 const view = (s: GameState) => {
   const v = selectPart1Ending(s, matrix);
-  const coda = getPart1EndingCoda(v.endingId, { relayMissed: ch05RelayMissed(s) })!;
+  const coda = getPart1EndingCoda(v.endingId, { relayMissed: ch05RelayMissed(s), truthUndisclosed: v.basis === "closest" && (v.unmetConditions ?? []).some((condition) => /^route\.truth=/u.test(condition)) })!;
   return { v, coda, receipt: tryBuildPart1EndingReceipt(s, v.endingId) };
 };
 let checks = 0;
@@ -38,6 +38,8 @@ const surfaces = (v: ReturnType<typeof selectPart1Ending>, coda: NonNullable<Ret
   check(!LOCK_CLAIM.test(surfaces(v, coda)), `missed: no lock claim on screen (${LOCK_CLAIM.exec(surfaces(v, coda))?.[0]})`);
   check(v.summary.includes("중계 임무는 끝내지 못했고") && v.closingScene[0].includes("중계 임무를 끝내지 못했고"), "missed: summary + cost name the failed relay");
   check(v.summary.startsWith("사람을 살렸고 구조 신호도 지켰다."), "missed: the ending's own claim (people and signal) stays");
+  check(coda.beats[0].includes("구조 신호는 계속 들렸다") && coda.beats[0].includes("중계 기록이 닫혀"), "missed: the signal survives but the relay record is closed");
+  check(!/신호[^.]*끊겼/u.test(surfaces(v, coda)), "missed: no conflicting loss of the rescue signal");
   check(v.closingScene.length === 4 && v.closingScene[1].startsWith("김아라는 지켜 낸 신호를 안고"), "missed: Kim Ara line kept (rescue is the ending's condition)");
   check(coda.beats.length === 4 && coda.namedHumanReaction.startsWith("김아라는") && coda.beats.every((beat, index) => beat !== PART1_ENDING_CODAS[SIGNAL].beats[index]), "missed: all four coda beats and the reaction are rewritten");
   check(coda.audioSlot === PART1_ENDING_CODAS[SIGNAL].audioSlot && coda.visualSlot === PART1_ENDING_CODAS[SIGNAL].visualSlot && coda.durationSeconds === 60, "missed: coda slots unchanged");
@@ -60,6 +62,8 @@ for (const data of DATA) {
   check(v.summary === authored[SIGNAL].summary, "lock: authored summary");
   check(v.closingScene.join("|") === [authored[SIGNAL].closing_scene.human_cost, ...authored[SIGNAL].closing_scene.surviving_relationship, authored[SIGNAL].closing_scene.carry_question].join("|"), "lock: authored closing scene");
   check(JSON.stringify(coda) === JSON.stringify(PART1_ENDING_CODAS[SIGNAL]), "lock: authored coda");
+  check(coda.beats[0].includes("구조 신호는 계속 들렸다") && coda.beats[0].includes("잠긴 회선 밖에서 온 호출"), "lock: the signal survives while a call outside the lock goes unanswered");
+  check(!/신호[^.]*끊겼|중계 기록이 닫혀/u.test(coda.beats.join(" ")), "lock: no lost signal or expired relay in the coda");
   check(receipt !== null && receipt.decisive.some((row) => row.label === "회선 잠금") && receipt.carryQuestion.text.includes("열쇠"), "lock: receipt lock row + key carry");
   const stored = variant((x) => { x.completedEvents = [...x.completedEvents.filter((id) => !DATA.includes(id)), DATA[0], LOCK]; x.failedQuestIds = []; });
   check(buildPart1EndingReceipt(stored, SIGNAL).carryQuestion.text.startsWith("송출하지 않고 보관한 신호를 하항에 가져갔을 때"), "lock + stored data: authored carry");
@@ -72,9 +76,54 @@ for (const data of DATA) {
   check(!ch05RelayMissed(s) && v.summary === authored[SIGNAL].summary && JSON.stringify(coda) === JSON.stringify(PART1_ENDING_CODAS[SIGNAL]) && receipt === null, "old save: authored + receipt null");
 }
 
-// 4. Other endings: the relayMissed option changes only the coda of the controlled passage and the signal keepers.
-for (const id of Object.keys(PART1_ENDING_CODAS).filter((id) => id !== SIGNAL && id !== "P1_END_CONTROLLED_PASSAGE")) {
-  check(JSON.stringify(getPart1EndingCoda(id, { relayMissed: true })) === JSON.stringify(getPart1EndingCoda(id)), `other ${id}: coda unchanged`);
+// 4. The CH04 bypass route and the actual CH05 relay choice are separate facts.
+const MIRROR = "P1_END_MIRROR_WITNESS";
+const SMUGGLER = "P1_END_SMUGGLER_TIDE";
+const BYPASS = "EV_CH05_ARC_RELAY_OUTCOME_CH05_RELAY_BYPASS";
+const missed = (id: string): GameState => {
+  const projection = JSON.parse(readFileSync(`output/part1-five-ending-dispatch/${id}/result.json`, "utf8")).signature_projection_before;
+  return { completedEvents: projection.completed, failedQuestIds: projection.failed, flags: projection.flags, stats: projection.stats, restCount: 1 } as unknown as GameState;
+};
+for (const id of [MIRROR, SMUGGLER]) {
+  const s = missed(id);
+  const { v, coda, receipt } = view(s);
+  check(ch05RelayMissed(s) && v.endingId === id && v.basis === "conditions", id + ": direct match without relay");
+  check(!/우회 회선|회선을 우회했|우회로 일행/u.test(surfaces(v, coda)), id + ": no fictitious bypass");
+  check(coda.beats.length === 4 && coda.beats.some((line) => line.includes("중계 기록")), id + ": coda acknowledges missing record");
+  check(receipt !== null && receipt.decisive.some((row) => row.label === "중계 임무 실패") && !receipt.carryQuestion.text.includes("우회 회선"), id + ": receipt");
+  const old = structuredClone(s);
+  old.failedQuestIds = [];
+  const oldView = view(old);
+  check(oldView.v.summary === authored[id].summary && oldView.coda === PART1_ENDING_CODAS[id] && oldView.receipt === null, id + ": legacy save");
+  old.completedEvents.push(BYPASS);
+  const actual = view(old);
+  check(actual.v.closingScene[0] === authored[id].closing_scene.human_cost && actual.coda === PART1_ENDING_CODAS[id], id + ": recorded bypass preserved");
+  check(actual.receipt !== null && actual.receipt.decisive.some((row) => row.label === "회선 우회"), id + ": recorded bypass receipt");
 }
+for (const truth of ["truth", "silence"]) {
+  for (const evidence of [true, false]) {
+    const s = missed(MIRROR);
+    s.stats["route.truth"] = truth;
+    s.flags.part1_hidden_evidence_ch05 = evidence;
+    s.flags.part1_evidence_ch01 = false;
+    s.stats["campaign.P1.axis.record"] = 0;
+    if (truth === "silence") s.completedEvents = [...s.completedEvents.filter((id) => !DATA.includes(id)), DATA[0]];
+    const { v, coda } = view(s);
+    const all = surfaces(v, coda);
+    check(v.endingId === MIRROR && !all.includes("우회 회선"), "mirror: missing relay with truth/evidence variants");
+    check(/증거[도는] 다 챙기지 못했다/u.test(v.summary) === !evidence, "mirror: evidence accurate");
+    check(truth === "truth" ? all.includes("증언은 바깥으로 나갔지만") : all.includes("알리지 못") && !/증언|공개한 진실/u.test(all), "mirror: disclosure accurate");
+  }
+}
+{
+  const s = missed(SMUGGLER);
+  s.stats["route.truth"] = "truth";
+  s.flags.ch05_kim_ara_alive = false;
+  const { v, coda } = view(s);
+  check(v.endingId === SMUGGLER && v.summary.includes("진실은 이미 알려졌지만") && !surfaces(v, coda).includes("우회 회선"), "smuggler: disclosed truth, missing relay");
+}
+check(!PART1_ENDING_CODAS[SIGNAL].beats.join(" ").includes("김아라가 잠가"), "lock: no unsupported actor");
+const ashen = "P1_END_ASHEN_ESCAPE";
+check(getPart1EndingCoda(ashen, { relayMissed: true }) === getPart1EndingCoda(ashen), "ashen coda unchanged");
 
 console.log(JSON.stringify({ status: "PASS", checks }));

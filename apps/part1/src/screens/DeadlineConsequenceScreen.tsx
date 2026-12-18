@@ -65,9 +65,9 @@ export const DeadlineConsequenceScreen: React.FC = () => {
   const spentHours = Math.max(0, Math.round(Number(elapsedHours ?? 0) - enteredAt));
   const leftEarly = Boolean(deadlineRule && spentHours < deadlineRule.hoursAfterChapterEntry);
   const lateSummary = deadlineRule && leftEarly
-    ? `기한(진입 후 ${deadlineRule.hoursAfterChapterEntry}시간)이 오기 전, ${spentHours}시간 만에 이 장을 떠나면서 이 신호를 두고 왔다. 장을 나서면 끝내지 못한 기한 의뢰는 그 자리에서 실패로 남는다. 다음 장에서는 출구로 가기 전에 브리핑의 기한 의뢰부터 확인한다.`
+    ? `기한(진입 후 ${deadlineRule.hoursAfterChapterEntry}시간)이 오기 전, ${spentHours}시간 만에 이 장을 떠나면서 이 신호를 두고 왔다. 장을 나서면 끝내지 못한 기한 의뢰는 그 자리에서 실패로 남는다. 다음에는 출구로 가기 전에 브리핑의 기한 의뢰부터 확인한다.`
     : deadlineRule
-    ? `이 장에 들어온 뒤 ${spentHours}시간이 흘렀고, 이 신호의 기한은 진입 후 ${deadlineRule.hoursAfterChapterEntry}시간이었다. 이동·선택마다 1~4시간, 휴식은 2~10시간이 흐른다(이 장에서 휴식 ${chapterRests}회, 거친 구역 ${visitedNodes.length}곳). 다음 장에서는 브리핑의 기한 예고를 보고 이동 순서를 먼저 정한다.`
+    ? `이 장에 들어온 뒤 ${spentHours}시간이 흘렀고, 이 신호의 기한은 진입 후 ${deadlineRule.hoursAfterChapterEntry}시간이었다. 이동·선택마다 1~4시간, 휴식은 2~10시간이 흐른다(이 장에서 휴식 ${chapterRests}회, 거친 구역 ${visitedNodes.length}곳). 다음에는 브리핑에서 기한을 확인하고, 기한이 되기 전에 도착하도록 이동 순서를 정한다.`
     : null;
   const lateLine = deadlineRule
     ? leftEarly

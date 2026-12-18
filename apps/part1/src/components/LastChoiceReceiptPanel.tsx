@@ -4,6 +4,7 @@ import { useGameStore } from "../store/gameStore";
 import { describeConditions } from "../engine/conditions";
 import { buildLastChoiceSelectorModel, type LastChoiceSelectorRow } from "../utils/lastChoiceSelector";
 import { resolveChoiceTargetLabel } from "../utils/choiceEconomy";
+import { choiceCardLabel } from "../utils/deadlineEventPolicy";
 import { routeAxisLabel, routeValueLabel } from "../utils/koreanLabels";
 import { questDisplayTitle } from "../utils/survival";
 import { Part1AtmosphereFoldLine } from "./AmbientFX";
@@ -67,11 +68,12 @@ export function ReceiptRow({ row, itemLabel = (itemId) => contentLoader.getItem(
   );
   const { quest, status, completedObjectives, totalObjectives, resolutionOutcome } = row.quest;
   const completedByReceipt = status === "completed" && resolutionOutcome === "successful";
-  const displayTitle = questDisplayTitle(quest);
+  const riverExit = completedByReceipt && quest.quest_track_id === "qt_ch02_main";
+  const displayTitle = riverExit ? "검은 수로 탈출" : questDisplayTitle(quest);
   return (
     <li data-selector-row="quest" data-quest-kind={quest.kind}>
       <b>{quest.kind === "main" ? "주 임무" : "인근 의뢰"}</b>
-      <span>{displayTitle} · {questStatusLabel(status)}{!completedByReceipt && totalObjectives > 0 ? ` ${completedObjectives}/${totalObjectives}` : ""}</span>
+      <span>{displayTitle} · {questStatusLabel(status)}{riverExit ? ` · 필수 목표 ${completedObjectives}/${totalObjectives}` : !completedByReceipt && totalObjectives > 0 ? ` ${completedObjectives}/${totalObjectives}` : ""}</span>
     </li>
   );
 }
@@ -86,6 +88,7 @@ export const LastChoiceReceiptPanel: React.FC = () => {
   const receiptSequence = model.receipt?.sequence ?? null;
   useEffect(() => { setCollapsed(true); setExpanded(false); }, [receiptSequence]);
   if (!model.receipt || model.stale) return null;
+  const choiceLabel = model.receipt.choiceId === "ch02_finish" ? "회수 기록을 봉인하고 수로를 떠난다" : choiceCardLabel(model.receipt.choiceId, model.receipt.choiceLabel);
   const rows = expanded ? model.allRows : model.rows;
   const open = collapsed === false;
   const axisRow = model.allRows.find((row) => row.kind === "axes");
@@ -114,7 +117,7 @@ export const LastChoiceReceiptPanel: React.FC = () => {
   return (
     <aside className="last-choice-receipt receipt-panel tactical-frame" data-testid="part1-last-choice-receipt" data-selector-input-hash={model.inputHash} data-collapsed={open ? undefined : "true"} aria-label="방금 선택 결과">
       <header>
-        <div><p className="eyebrow">방금 선택</p><strong title={model.receipt.choiceLabel}>{model.receipt.choiceLabel}</strong>{!open && (axisSummary || statSummary || survivalSummary) ? <small className="receipt-axis-summary" data-receipt-axis-summary="true"><span className="receipt-summary-survival">{survivalSummary}</span>{statSummary ? <span className="receipt-summary-items">{survivalSummary ? " · " : ""}{statSummary}</span> : null}{axisSummary ? <span className="receipt-summary-route">{survivalSummary || statSummary ? " · " : ""}{axisSummary}</span> : null}</small> : null}</div>
+        <div><p className="eyebrow">방금 선택</p><strong title={choiceLabel}>{choiceLabel}</strong>{!open && (axisSummary || statSummary || survivalSummary) ? <small className="receipt-axis-summary" data-receipt-axis-summary="true"><span className="receipt-summary-survival">{survivalSummary}</span>{statSummary ? <span className="receipt-summary-items">{survivalSummary ? " · " : ""}{statSummary}</span> : null}{axisSummary ? <span className="receipt-summary-route">{survivalSummary || statSummary ? " · " : ""}{axisSummary}</span> : null}</small> : null}</div>
         <button type="button" className="receipt-toggle" aria-expanded={open} onClick={() => setCollapsed((value) => !value)}>{open ? "접기" : model.allRows.length > 1 ? `자세히 ${model.allRows.length}줄` : "자세히"}</button>
       </header>
       {/* r219 (rubric 26): on a phone's event screen the 「현장 감각」 strip is folded away (CSS) and shows here, in the opened panel. */}

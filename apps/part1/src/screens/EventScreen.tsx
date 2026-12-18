@@ -10,7 +10,7 @@ import { playFrameCue } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
 import { applyFrameTone, part1FrameTone, prefersReducedMotion, runFrameCue, SIGNAL_CUT_MS } from "../utils/frameFx";
 import { cancelNarration, eventNarrationText, playAuthoredOrBrowserTts } from "../utils/narration";
-import { applyConditionalSceneLines } from "../utils/deadlineEventPolicy";
+import { applyConditionalSceneLines, ch02Recovery, choiceCardLabel, requiredObjectiveEventIdsAt } from "../utils/deadlineEventPolicy";
 import { markInteraction } from "../utils/telemetry";
 import { checkConditions, describeCondition, evaluateCondition, stripConditionPrefix } from "../engine/conditions";
 import type { Choice, GameState, SceneBlock } from "../types/game";
@@ -190,6 +190,26 @@ function choiceStartsEncounter(event: { combat?: unknown; event_type?: string; c
   return false;
 }
 
+// The lobby gives a lead, not the broadcast log itself. The exit choice leads to extraction prep either way.
+function choiceCardCopy(choice: Choice): Choice {
+  switch (choice.choice_id) {
+    case "ch01_escape_skip":
+      return { ...choice, label: choiceCardLabel(choice.choice_id, choice.label), preview: "출구에서 마지막 방송 순서를 복원한 뒤 철수를 준비한다. 안쪽으로 돌아가지는 않는다.", gain_label: "방송 순서 복원" };
+    case "ch01_lobby_archive":
+      return { ...choice, label: choiceCardLabel(choice.choice_id, choice.label), preview: "여기서는 위치만 찾고 방송 로그는 침수 자료실에서 회수한다. 먼지 때문에 오염이 2 오른다." };
+    case "ch01_security_to_archive":
+    case "ch01_locker_archive_open":
+    case "ch01_locker_archive_skip":
+      return { ...choice, label: choiceCardLabel(choice.choice_id, choice.label), condition_hint: "로비에서 방송 로그의 단서를 찾으면 열린다. 로그는 침수 자료실에서 회수한다." };
+    case "ch02_market_trade":
+      return { ...choice, label: choiceCardLabel(choice.choice_id, choice.label), preview: choice.preview?.replace("위조 검역패스", "위조 검역 패스"), gain_label: "위조 검역 패스 1장" };
+    case "ch01_lobby_corridor":
+      return { ...choice, risk_label: "방송 로그 단서를 놓침" };
+    default:
+      return choice;
+  }
+}
+
 function chipList(
   choice: Choice,
   event: NonNullable<ReturnType<typeof contentLoader.getChapter>>["events"][number],
@@ -198,10 +218,18 @@ function chipList(
 ): Array<{ label: string; value: string; tone: string }> {
   const authored = [
     choice.gain_label ? { label: "얻는 것", value: strainDisplayName(choice.gain_label), tone: "gain" } : null,
-    choice.cost_label ? { label: "대가", value: strainDisplayName(choice.cost_label), tone: "cost" } : null,
+    choice.cost_label ? { label: "대가", value: strainDisplayName(choice.cost_label).replace(/소리(?=\s*[+-]?\d)/gu, "소음").replace(/경로 부담/gu, "누적 부담"), tone: "cost" } : null,
     choice.risk_label ? { label: "주의", value: strainDisplayName(withQuestDisplayTitles(choice.risk_label)), tone: "risk" } : null,
   ].filter(Boolean) as Array<{ label: string; value: string; tone: string }>;
-  const computed = resolveChoiceEconomyChips(event, choice, state, (target) => contentLoader.getItem(target.replace(/^item:/u, ""))?.name_ko ?? null, repeatAttempt);
+  const computed: ReturnType<typeof resolveChoiceEconomyChips> = [];
+  for (const chip of resolveChoiceEconomyChips(event, choice, state, (target) => contentLoader.getItem(target.replace(/^item:/u, ""))?.name_ko ?? null, repeatAttempt)) {
+    // The rooftop can give the same reputation once outright and once for testimony. Combine only positive gains.
+    const previous = chip.tone === "gain" && /^\+\d+$/u.test(chip.value)
+      ? computed.find((entry) => entry.tone === "gain" && entry.label === chip.label && /^\+\d+$/u.test(entry.value))
+      : undefined;
+    if (previous) previous.value = `+${Number(previous.value) + Number(chip.value)}`;
+    else computed.push(chip);
+  }
   // 「소음 +3」 (computed) and an authored 「대가 · 소음 3」 are the same cost; compare without spaces and signs.
   const flat = (text: string) => text.replace(/[\s+]+/gu, "");
   const computedTexts = new Set(computed.map((chip) => flat(`${chip.label}${chip.value}`)));
@@ -213,7 +241,8 @@ function chipList(
   // r125 review 44 (2026-10-03): the warning starts at eight hours left (was six), as on the map and HUD.
   // r125 review 29: a 부상·감염 cost that lands the gauge at 60% or more says where it lands — the failure screen's
   // 「다음엔」 advice, shown before the choice instead of after the run ends.
-  const gaugeNow: Record<string, number> = { 부상: Number(state.stats?.injury ?? 0), 감염: Number(state.stats?.infection ?? state.stats?.contamination ?? 0) };
+  const infectionNow = Number(state.stats?.infection ?? state.stats?.contamination ?? 0);
+  const gaugeNow: Record<string, number> = { 부상: Number(state.stats?.injury ?? 0), 감염: infectionNow, "감염 위험": infectionNow };
   const timed = computed.map((chip) => {
     if (chip.tone === "cost" && chip.label in gaugeNow) {
       const delta = Number(/^\+(\d+)$/u.exec(chip.value)?.[1] ?? 0);
@@ -246,12 +275,12 @@ function chipList(
   };
   // 「얻는 것 · 소음 -1·물자 수색」 at 소음 0: lowering a burden that is already 0 gains nothing (the computed chip is
   // already hidden) — drop that part from the authored chip too.
-  const BURDEN_NAMES: Record<string, string> = { 소음: "noise", 오염: "contamination", 부상: "injury", 감염: "infection" };
+  const BURDEN_NAMES: Record<string, string> = { 소음: "noise", 오염: "contamination", 부상: "injury", 감염: "infection", "감염 위험": "infection" };
   const withoutEmptyRelief = (chip: { label: string; value: string; tone: string }) => {
     if (chip.tone !== "gain") return chip;
     const parts = chip.value.split("·").map((part) => part.trim());
     const kept = parts.filter((part) => {
-      const match = /^(소음|오염|부상|감염)\s*-\d+$/u.exec(part);
+      const match = /^(소음|오염|부상|감염(?: 위험)?)\s*-\d+$/u.exec(part);
       return !match || Number(state.stats?.[BURDEN_NAMES[match[1]]] ?? 0) > 0;
     });
     return kept.length === parts.length ? chip : kept.length ? { ...chip, value: kept.join("·") } : null;
@@ -262,8 +291,8 @@ function chipList(
     if (chip.tone === "gain") return chip;
     const parts = chip.value.split("·").map((part) => part.trim());
     const kept = parts.filter((part) => {
-      const match = /(시간|소음|오염|부상|감염)\s*(?:증가|상승|늘어남)$/u.exec(part);
-      return !match || /\d/u.test(part) || !computed.some((entry) => flat(entry.label) === match[1]);
+      const match = /(시간|소음|오염|부상|감염(?: 위험)?)\s*(?:증가|상승|늘어남)$/u.exec(part);
+      return !match || /\d/u.test(part) || !computed.some((entry) => entry.label === match[1] || (match[1] === "감염" && entry.label === "감염 위험"));
     });
     return kept.length === parts.length ? chip : kept.length ? { ...chip, value: kept.join("·") } : null;
   };
@@ -322,6 +351,7 @@ function firstThreeCue(chapterId: string | null | undefined, eventId: string | n
 }
 
 function conditionHint(condition: string, flags?: Record<string, boolean>): string {
+  if (condition === "flag:ch01_route_archive") return "로비에서 방송 로그 단서 찾기";
   return describeCondition(condition, (itemId) => contentLoader.getItem(stripConditionPrefix(itemId))?.name_ko ?? stripConditionPrefix(itemId), flags);
 }
 
@@ -403,7 +433,14 @@ function choiceConditionNote(choice: Choice, stats: Record<string, unknown>, fla
   // a plain stat threshold, say the threshold and where the player stands instead.
   const numericHint = statThresholdHint(choice.conditions ?? [], stats);
   const hint = numericHint && (!flavour || STAT_TEMPLATE_HINTS.has(flavour)) ? numericHint : flavour;
-  const current = lockReason && choice.current_label ? ` · ${choice.current_label}` : "";
+  // For relationship gates show the unmet thresholds here, without sending players to a separate ledger.
+  const currentLabel = lockReason && choice.current_label?.includes("원장")
+    ? choice.conditions.filter((condition) => !evaluateCondition(condition, { stats, flags, inventory })).map((condition) => {
+      const key = condition.split(/[<>=]/u)[0].trim();
+      return `${conditionHint(condition, flags)}(지금 ${stats[key] ?? 0})`;
+    }).join(" · ")
+    : choice.current_label;
+  const current = lockReason && currentLabel ? ` · ${currentLabel}` : "";
   // Beta playtest (2026-10-21): an enabled card that still read 「유리정원에서 고용량 축전기를 챙겨 왔어야 한다」 looked locked
   // to a player who did carry the item. A met inventory requirement now says so; other met hints stay as authored.
   if (!lockReason) return hint && (choice.conditions ?? []).some((condition) => condition.startsWith("item:")) ? `${state} · ${hint}` : hint || null;
@@ -582,8 +619,30 @@ export const EventScreen: React.FC = () => {
   return folded && currentEventId ? <FoldedOutcome key={currentEventId} eventId={currentEventId} choice={folded} /> : <EventScreenBody />;
 };
 
+// Keep the recorded discussion separate from the decisions actually available on this screen.
+// The core's old closing line asserted a suit handoff that neither choice performs.
+function sceneDecisionNotes(blocks: SceneBlock[]): SceneBlock[] {
+  return blocks.filter((block) => block.block_id !== "EV_CH05_CORE_PREP_lit_consequence").map((block) => {
+    switch (block.block_id) {
+      case "EV_CH05_LOBBY_CHECKPOINT_lit_dialogue":
+        return { ...block, emphasis: "이름을 넘기는 대신 교신을 짧게 끊거나, 검문대를 피해 돌아갈 수 있다." };
+      case "EV_CH05_CORE_PREP_lit_dialogue":
+        return { ...block, emphasis: "상처부터 고정할지, 소음을 감수하고 바로 돌파할지 정한다." };
+      case "EV_CH05_DATA_ACCESS_lit_dialogue":
+        return { ...block, emphasis: "단말에는 규칙만 따로 보내는 기능이 없다. 판교에만 알리면 바깥에는 공개되지 않는다." };
+      case "EV_CH05_ENTRY_han_somyeong_boundary":
+      case "EV_CH05_ENTRY_kim_reply":
+      case "EV_CH05_COOLING_ROUTE_lit_dialogue":
+      case "EV_CH05_KIM_ARA_lit_dialogue":
+        return { ...block, emphasis: undefined };
+      default:
+        return block;
+    }
+  });
+}
+
 const EventScreenBody: React.FC = () => {
-  const { currentChapterId, currentEventId, stats, flags, inventory, deadlineFlags, questTerminalStates, questResolutionReceipts, completedEvents } = useGameStore();
+  const { currentChapterId, currentNodeId, currentEventId, stats, flags, inventory, evidenceArchive, deadlineFlags, questTerminalStates, questResolutionReceipts, completedEvents } = useGameStore();
   const [pendingChoiceId, setPendingChoiceId] = React.useState<string | null>(null);
   const [revealCompleted, setRevealCompleted] = React.useState(0);
   const [revealSkipped, setRevealSkipped] = React.useState(false);
@@ -610,7 +669,20 @@ const EventScreenBody: React.FC = () => {
   const voiceLinesPending = voiceHold === "pending";
   const choiceListRef = React.useRef<HTMLElement | null>(null);
   const chapter = contentLoader.getChapter(currentChapterId ?? "");
-  const event = chapter?.events.find((entry) => entry.event_id === currentEventId);
+  const authoredEvent = chapter?.events.find((entry) => entry.event_id === currentEventId);
+  const recovery = currentEventId === "EV_CH02_EXTRACTION" ? ch02Recovery({ inventory, evidenceArchive }) : null;
+  const incompleteRecovery = recovery && !recovery.both ? recovery.summary : null;
+  const event = React.useMemo(() => {
+    if (!incompleteRecovery || !authoredEvent?.text) return authoredEvent;
+    const text = authoredEvent.text;
+    return { ...authoredEvent, text: {
+      ...text,
+      summary: incompleteRecovery,
+      carry_line: `${incompleteRecovery}. 지금 가진 물자와 수로에서 남긴 기록을 들고 유리정원으로 간다.`,
+      scene_blocks: text.scene_blocks?.map((block) => block.block_id === "EV_CH02_EXTRACTION_lit_dialogue"
+        ? { ...block, emphasis: incompleteRecovery } : block),
+    } };
+  }, [authoredEvent, incompleteRecovery]);
   React.useLayoutEffect(() => {
     eventRunner.resumeExpiredDeadlineEvent();
   }, [currentEventId, deadlineFlags, questTerminalStates, questResolutionReceipts]);
@@ -632,7 +704,7 @@ const EventScreenBody: React.FC = () => {
   const authoredSceneBlocks = event?.text?.scene_blocks;
   const hasConditionalSceneBlocks = authoredSceneBlocks?.some((block) => (block.conditions?.length ?? 0) > 0) ?? false;
   const { blocks: visibleSceneBlocks, replaced: replacedSceneLines } = React.useMemo(
-    () => applyConditionalSceneLines(event?.event_id, filterVisibleSceneBlocks(authoredSceneBlocks ?? [], { stats, flags, inventory }), { stats, flags, inventory }),
+    () => applyConditionalSceneLines(event?.event_id, sceneDecisionNotes(filterVisibleSceneBlocks(authoredSceneBlocks ?? [], { stats, flags, inventory })), { stats, flags, inventory }),
     [authoredSceneBlocks, event?.event_id, flags, inventory, stats],
   );
   // Using an item mid-scene rebuilds stats/inventory; when the visible blocks are the same, keep the same array so the
@@ -890,7 +962,7 @@ const EventScreenBody: React.FC = () => {
   }
   const shiftEntries = [...endingShifts.values()].filter((shift): shift is ChoiceEndingShift => Boolean(shift));
   const silentShiftCount = shiftEntries.filter((shift) => shift.silent).length;
-  const endingShiftNote = silentShiftCount > 0 ? `${silentShiftCount === shiftEntries.length ? "이 장면의 선택은" : "줄이 없는 선택은"} 지금 가장 가까운 결말(${shiftEntries[0].endingName})까지의 거리를 바꾸지 않음` : null;
+  const endingShiftNote = silentShiftCount > 0 ? `${silentShiftCount === shiftEntries.length ? "이 장면의 선택은" : "줄이 없는 선택은"} 예상 결말을 바꾸지 않음 · ${shiftEntries[0].endingName}` : null;
   const singlePathFallbackDelay = Math.min(
     SINGLE_PATH_FALLBACK_MAX_MS,
     SINGLE_PATH_FALLBACK_MIN_MS + Math.ceil(narrationText.length / 120) * 420,
@@ -1128,7 +1200,7 @@ const EventScreenBody: React.FC = () => {
           const baseBottom = voice ? viewport : viewport - 8;
           // r230 (rubric 26): a line that is being typed is text too: when it sits where the bar is (measured up to 49px of overlap in the 320 runs), the bar steps aside until the text has moved on
           // (a control under the bar lifts it, text cannot be lifted over, so the bar is hidden; 건너뛰기 stays at the top of the text).
-          const textRects = Array.from(document.querySelectorAll<HTMLElement>(".event-screen .scene-block .typing-container, .event-screen .event-title")).map((node) => node.getBoundingClientRect()).filter((rect) => rect.width >= 2 && rect.height >= 2);
+          const textRects = Array.from(document.querySelectorAll<HTMLElement>(".event-screen .scene-block .typing-container, .event-screen .event-title, .event-screen .ch01-key-lines")).map((node) => node.getBoundingClientRect()).filter((rect) => rect.width >= 2 && rect.height >= 2);
           const textHits = (zoneTop: number, zoneBottom: number) => textRects.some((rect) => rect.bottom > zoneTop && rect.top < zoneBottom);
           // r247: the article's text lines, read once per check and only for the voice shortcut (each text node's line boxes, as r246 read them for the lifted box).
           let lineCache: DOMRect[] | null = null;
@@ -1200,6 +1272,7 @@ const EventScreenBody: React.FC = () => {
                   if (edge < hudBottom + 8 || hits(edge - 2, stripTop).length > 0) break;
                   if (!lineCrosses(edge)) { stripExtra = raise; stripCross = false; }
                 }
+                if (document.querySelector(".event-screen .ch01-key-lines") && textHits(stripTop - stripExtra, stripBottom)) show = false;
               }
             }
           } else if (voice) {
@@ -1337,6 +1410,12 @@ const EventScreenBody: React.FC = () => {
     );
   }
   const repeatVisit = Boolean(event.repeatable && useGameStore.getState().completedEvents.includes(event.event_id));
+  // r260: a repeat visit says what it costs before a card is picked. Every card, the one that stops searching included, spends one extra search (eventRunner.settleRepeatAction).
+  const searchesLeft = Math.min(Math.max(0, Math.floor(Number(chapter?.field_action_budget) || 0)), Math.max(0, Math.floor(Number(useGameStore.getState().fieldActionBudget) || 0)));
+  const searchHasGoal = repeatVisit && chapter ? (() => {
+    const state = useGameStore.getState();
+    return requiredObjectiveEventIdsAt(chapter, event.node_id, { ...state, completedEvents: state.completedEvents.filter((id) => id !== event.event_id) }, (id) => id === event.event_id).length > 0;
+  })() : false;
   const termNote = !isOutcome && (event.choices?.length ?? 0) > 0
     ? TERM_GUIDE.find((term) => term.short !== "" && !termNotesSeen.includes(term.key) && (event.choices ?? []).some((choice) => chipList(choice, event, { stats, flags, inventory }, repeatVisit).some((chip) => term.chips.includes(chip.label))))
     : undefined;
@@ -1344,12 +1423,22 @@ const EventScreenBody: React.FC = () => {
   const deadlineLeads = chapter ? deadlineLeadChoices(chapter.events, event, { stats, flags, inventory }, getActiveDeadlines(useGameStore.getState(), currentChapterId)) : new Map<string, { questId: string; label: string }>();
 
   const fallbackBg = currentChapterId ? CH_BG[currentChapterId] : null;
-  const bgImage = contentLoader.resolveImageUrl(currentChapterId, event.presentation?.art_key, fallbackBg);
+  const bgImage = contentLoader.resolveEventImageUrl(currentChapterId, event, fallbackBg);
+  const artStripFocus = contentLoader.getEventArtStripFocus(event.event_id);
   const ch01Cue = firstThreeCue(currentChapterId, event.event_id);
-  const keySceneLines = (hasAuthoredSceneBlocks ? coreSceneBlocks.flatMap((block) => block.lines) : bodyLines)
-    .map((line) => String(line).trim())
-    .filter(Boolean)
+  const keySceneLines = (hasAuthoredSceneBlocks ? coreSceneBlocks.flatMap((block) => {
+    const speaker = block.kind === "dialogue" ? block.speaker_label ?? speakerVisual(block.speaker_id).label : null;
+    return block.lines.map((line) => ({ line, speaker }));
+  }) : bodyLines.map((line) => ({ line, speaker: null })))
+    .filter(({ line }) => line.trim())
     .slice(0, 3);
+  // A loot roll and a fixed reward can grant the same item. Show the inventory change once per item.
+  const itemTotals = new Map<string, number>();
+  if (outcomeKind === "numeric-only-receipt" && lastChoiceReceipt?.nextEventId === event.event_id) {
+    for (const { itemId, delta } of lastChoiceReceipt.itemMutations) itemTotals.set(itemId, (itemTotals.get(itemId) ?? 0) + delta);
+  }
+  const outcomeItems = Array.from(itemTotals).filter(([, delta]) => delta !== 0).map(([itemId, delta]) =>
+    `${contentLoader.getItem(itemId)?.name_ko ?? "물자"} ${delta > 0 ? "+" : ""}${delta}`).join(" · ");
   const foldedSummary = foldBody
     ? coreSceneBlocks.find((block) => block.emphasis)?.emphasis ??
       (hasConditionalSceneBlocks ? undefined : event.text?.summary?.trim())
@@ -1410,14 +1499,18 @@ const EventScreenBody: React.FC = () => {
   const activeSpeakerVisual = speakerVisual(activeSpeakerId);
   const activeSpeakerLabel = activeDialogue?.speaker_label ?? activeSpeakerVisual.label;
   const activeTrustBand = activeSpeakerId ? speakerTrustPresentation(activeSpeakerId, stats).band : null;
-  const nextEventId = outcomeChoice?.next_event_id ?? event.next_event_id ?? null;
+  // Completed and expired targets can be rerouted by eventRunner. Never promise their title or a specific destination.
+  const nextEventId = (outcomeChoice ?? singlePathChoice)?.next_event_id ?? event.next_event_id;
+  const target = nextEventId && !completedEvents.includes(nextEventId) && eventRunner.canOpenEvent(nextEventId)
+    ? chapter?.events.find((entry) => entry.event_id === nextEventId) : null;
+  const opensMap = Boolean(target?.node_id && target.node_id !== currentNodeId);
   const singlePathFork = (() => {
-    const next = singlePathChoice?.next_event_id ? chapter?.events.find((entry) => entry.event_id === singlePathChoice.next_event_id) : null;
+    const next = singlePathChoice && !opensMap ? target : null;
     if (!next || next.event_type === "outcome" || next.combat || (next.choices?.length ?? 0) < 2) return null;
-    const labels = next.choices.map((choice) => choice.label).filter(Boolean);
+    const labels = next.choices.map((choice) => choiceCardCopy(choice).label).filter(Boolean);
     return labels.length >= 2 ? { labels: labels.slice(0, 2), more: labels.length - 2 } : null;
   })();
-  const nextEventTitle = nextEventId ? chapter?.events.find((entry) => entry.event_id === nextEventId)?.title ?? null : null;
+  const nextEventTitle = opensMap ? null : target?.title ?? null;
 
   // Gamer review S4: the header names the thing that ends this scene badly — the nearest clock, or a vital near 100.
   const failChip = (() => {
@@ -1426,7 +1519,7 @@ const EventScreenBody: React.FC = () => {
     const injuryNow = Number(state.stats.injury ?? 0);
     const infectionNow = Number(state.stats.infection ?? 0);
     if (injuryNow >= 60 || infectionNow >= 60) {
-      const worst = injuryNow >= infectionNow ? { label: "부상", value: injuryNow } : { label: "감염", value: infectionNow };
+      const worst = injuryNow >= infectionNow ? { label: "부상", value: injuryNow } : { label: "감염 위험", value: infectionNow };
       return { kind: "vital", text: `${worst.label} ${Math.ceil(worst.value)}% · 100이면 종료`, title: "부상·감염 위험이 100%가 되면 이 기록은 끝납니다." };
     }
     if (nearest) return { kind: "deadline", text: `기한 · ${nearest.deadline.label} ${nearest.hoursLeft}시간`, title: "이 시간이 지나면 신호가 끊깁니다. 이동·선택마다 시간이 흐릅니다." };
@@ -1445,6 +1538,9 @@ const EventScreenBody: React.FC = () => {
       style={{ backgroundImage: bgImage ? `linear-gradient(rgba(5,7,8,0.38), rgba(5,7,8,0.78)), url('${bgImage}')` : undefined }}
     >
       <div className="scanline-overlay" />
+      {/* r264: on a phone the cover backdrop shows only a quarter of the picture, behind the text. The same URL is drawn again as a
+          full-width strip above the card (CSS shows it up to 560px only). */}
+      {bgImage && artStripFocus !== null ? <div className="event-art-strip" data-event-art-strip="true" aria-hidden="true" style={{ backgroundImage: `url('${bgImage}')`, backgroundPosition: `center ${artStripFocus}%` }} /> : null}
       <section className="event-layout novel-event-layout" data-vertical-slice={isCh01VerticalSlice ? "ch01" : undefined}>
         <article className={`event-copy glass-panel tactical-frame event-pressure-${event.event_type}${isOutcome && outcomeKind !== "unique-emotional-beat" ? " is-outcome-compact" : ""}`} onClick={skipReveal} onKeyDown={(keyEvent) => { if (!revealDone && (keyEvent.key === "Enter" || keyEvent.key === " ")) { keyEvent.preventDefault(); skipReveal(); } }}>
           {!revealDone ? <button type="button" className="event-reveal-skip" data-reveal-skip="true" aria-label="건너뛰기 — 본문 표시를 건너뛰고 선택지를 바로 엽니다" onClick={(clickEvent) => { clickEvent.stopPropagation(); skipReveal(); }}>건너뛰기</button> : null}
@@ -1475,7 +1571,7 @@ const EventScreenBody: React.FC = () => {
           {isCompactOutcome && outcomeChoice && autoAdvance ? (
             <div className="outcome-auto-meter" data-outcome-auto-meter={outcomeAutoArmed ? "armed" : outcomeHeld ? "held" : "paused"} onClick={(clickEvent) => clickEvent.stopPropagation()}>
               {outcomeAutoArmed ? <span key={`armed-${event.event_id}-${routineOutcomeAdvanceMs}`} className="outcome-auto-bar" aria-hidden="true" style={{ animationDuration: `${routineOutcomeAdvanceMs}ms` }} /> : <span className="outcome-auto-bar is-idle" aria-hidden="true" />}
-              <small>{outcomeHeld ? "멈춤 · 「이어서」를 누르면 다시 넘어갑니다" : !outcomeAutoArmed ? "잠시 멈춤" : `${Math.ceil(routineOutcomeAdvanceMs / 1000)}초 뒤 다음 장면으로`}</small>
+              <small>{outcomeHeld ? "멈춤 · 「이어서」를 누르면 다시 넘어갑니다" : !outcomeAutoArmed ? "잠시 멈춤" : `${Math.ceil(routineOutcomeAdvanceMs / 1000)}초 뒤 ${opensMap ? "지도가 열립니다" : "자동으로 계속합니다"}`}</small>
               {/* Beta playtest (2026-10-21): 8-9 s results with only 「멈춤」 broke the pace; the 「지금 이동」 control is below the fold on a phone. */}
               <span className="outcome-meter-actions">
                 <button type="button" className="outcome-hold-toggle" aria-pressed={outcomeHeld} data-outcome-hold="true" onClick={() => setOutcomeHeld((value) => !value)}>
@@ -1504,7 +1600,11 @@ const EventScreenBody: React.FC = () => {
               </div>
               <div className="ch01-key-lines" aria-label="핵심 현장 기록">
                 {foldedSummary ? <p data-event-fold-summary="true">{foldedSummary}</p> : null}
-                {keySceneLines.map((line, index) => <p key={`${event.event_id}-key-${index}`} style={foldBody && (foldedSummary || index > 0) ? { display: "none" } : undefined}>{line}</p>)}
+                {keySceneLines.map(({ line, speaker }, index) => (
+                  <p key={`${event.event_id}-key-${index}`} style={foldBody && (foldedSummary || index > 0) ? { display: "none" } : undefined}>
+                    {speaker ? <><strong style={{ color: "var(--gold-color)" }}>{speaker}</strong> “{line}”</> : line}
+                  </p>
+                ))}
               </div>
             </section>
           ) : null}
@@ -1671,6 +1771,8 @@ const EventScreenBody: React.FC = () => {
           {isOutcome && outcomeChoice ? (
             <OutcomeProgressionControl
               kind={outcomeKind ?? "merge-safe"}
+              itemChanges={outcomeItems}
+              opensMap={opensMap}
               nextEventTitle={nextEventTitle}
               disabled={pendingChoiceId !== null}
               revealing={!revealDone}
@@ -1697,6 +1799,11 @@ const EventScreenBody: React.FC = () => {
                 고르면 되돌릴 수 없다. 카드에 적힌 시간·소음·물자가 이 선택으로 치를 값이다.
               </p>
             ) : null}
+            {repeatVisit && !isOutcome && searchesLeft > 0 ? (
+              <p className="choice-coach tactical-frame" data-part1-repeat-search="true" role="note">
+                다시 수색 · 어느 카드를 골라도 추가 탐색 1회를 씁니다(수색을 멈추는 카드 포함). {searchesLeft}회 → {searchesLeft - 1}회 · {searchHasGoal ? "필수 목표에 관련된 카드가 있습니다" : "필수 목표는 늘지 않습니다"}
+              </p>
+            ) : null}
             {termNote ? <p className="choice-coach choice-term-note tactical-frame" data-part1-term-note={termNote.key} role="note">{termNote.short}</p> : null}
             {endingShiftNote ? <p className="choice-ending-shift-note" data-choice-ending-shift-note="true">{endingShiftNote}</p> : null}
             <nav
@@ -1705,8 +1812,11 @@ const EventScreenBody: React.FC = () => {
               className={`choice-list choice-list-${event.event_type}${isCh01VerticalSlice ? ` ch01-choice-list ${choicesRevealed ? "is-revealed" : "is-concealed"}` : ""}`}
               aria-label="현장 선택"
             >
-              {event.choices?.map((choice, idx) => {
-              const enabled = eventRunner.canSelectChoice(choice);
+              {event.choices?.map((authoredChoice, idx) => {
+              const choice = incompleteRecovery && authoredChoice.choice_id === "ch02_finish"
+                ? { ...authoredChoice, label: "회수 기록을 봉인하고 수로를 떠난다", preview: incompleteRecovery, gain_label: "유리정원 진입" }
+                : choiceCardCopy(authoredChoice);
+              const enabled = eventRunner.canSelectChoice(authoredChoice);
               const lockReason = enabled ? null : choiceLockReason(choice, stats, flags, inventory);
               const conditionNote = choiceConditionNote(choice, stats, flags, inventory, event.title);
               const isPending = pendingChoiceId === choice.choice_id;
@@ -1728,7 +1838,7 @@ const EventScreenBody: React.FC = () => {
                   data-choice-kind={isSinglePathCard ? "single-path" : "branch"}
                   data-single-path-continue={isSinglePathCard ? "true" : undefined}
                   className={`choice-card novel-choice-card fx-choice-enter ${isSinglePathCard ? "is-single-path" : ""} ${!revealDone ? "is-locked" : ""} ${isPending ? "is-pending" : ""} ${enabled ? "is-available" : "is-unavailable"}`}
-                  onClick={() => { if (revealing) { skipReveal(); return; } selectChoice(choice); }}
+                  onClick={() => { if (revealing) { skipReveal(); return; } selectChoice(authoredChoice); }}
                   onFocus={() => { if (isSinglePathCard) setSinglePathFocused(true); }}
                   onBlur={() => { if (isSinglePathCard) setSinglePathFocused(false); }}
                   disabled={disabled}

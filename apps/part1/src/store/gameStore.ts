@@ -148,6 +148,39 @@ const initialState: GameState = {
 
 const CHECKPOINT_KEYS = ["currentChapterId", "currentNodeId", "currentEventId", "prologueSeen", "stats", "flags", "inventory", "equippedItems", "inventoryQuarantineDiagnostics", "itemRuntimeReceipts", "evidenceArchive", "day", "timeBlock", "elapsedHours", "chapterEnteredAt", "deadlineFlags", "failedQuestIds", "missedQuestIds", "questTerminalStates", "questResolutionReceipts", "questReceiptSchemaVersion", "lastChoiceReceipt", "lastChoiceSequence", "lastCombatRewardReceipt", "combatRewardSequence", "restCount", "survivalLog", "pendingTravel", "visitedNodes", "completedEvents", "chapterProgress", "fieldActionBudget", "safehouseRestBudgets", "chapterPeakStats"] as const;
 
+/** r260: the run as it stood at the boss scene, just before the choice that opened the fight. Tab memory only (the save format is unchanged), so a reload
+ *  drops it. It is restored exactly, without the chapter restart's breather, so dying on purpose never heals. */
+const PRE_BATTLE_KEYS = [...CHECKPOINT_KEYS, "pendingDeadlineEvent", "deadlineReturnScreen", "deadlineReturnEventId"] as const;
+let preBattle: { chapterId: string; eventId: string; runMark: number | null; state: Partial<GameState> } | null = null;
+
+export function capturePreBattle(): void {
+  const state = useGameStore.getState();
+  if (!state.currentChapterId || !state.currentEventId) return;
+  const snapshot: Record<string, unknown> = {};
+  for (const key of PRE_BATTLE_KEYS) snapshot[key] = JSON.parse(JSON.stringify(state[key] ?? null));
+  preBattle = { chapterId: state.currentChapterId, eventId: state.currentEventId, runMark: state.chapterCheckpoint?.takenAt ?? null, state: snapshot as Partial<GameState> };
+}
+
+export function forgetPreBattle(): void {
+  preBattle = null;
+}
+
+/** The kept state, only while the failure on screen is the death in that very fight of that very run (same chapter, event and chapter checkpoint). */
+export function preBattleRetryState(state: Pick<GameState, "currentScreenId" | "failureState" | "chapterCheckpoint">): Partial<GameState> | null {
+  if (!preBattle || state.currentScreenId !== "FAILURE") return null;
+  const same = state.failureState?.chapterId === preBattle.chapterId && state.failureState.eventId === preBattle.eventId && (state.chapterCheckpoint?.takenAt ?? null) === preBattle.runMark;
+  return same ? preBattle.state : null;
+}
+
+/** Back to the boss scene with its choices open. Single use: choosing the fight again takes a new one. */
+export function restorePreBattle(): boolean {
+  const snapshot = preBattleRetryState(useGameStore.getState());
+  if (!snapshot) return false;
+  preBattle = null;
+  useGameStore.setState({ ...snapshot, currentScreenId: "EVENT", battleState: null, failureState: null, interruptedFightEventId: null, interruptedFightProgress: null, isInventoryOpen: false, isStatsOpen: false });
+  return true;
+}
+
 function normalizeKey(value: string): string {
   return value.replace(/^(flag|item|loot):/u, "");
 }
@@ -467,7 +500,7 @@ export const useGameStore = create<GameStore>()(
       }),
       markNodeVisited: (nodeId) => set((state) => ({ visitedNodes: state.visitedNodes.includes(nodeId) ? state.visitedNodes : [...state.visitedNodes, nodeId] })),
       completeEvent: (eventId) => set((state) => ({ completedEvents: state.completedEvents.includes(eventId) ? state.completedEvents : [...state.completedEvents, eventId], chapterProgress: state.completedEvents.includes(eventId) ? state.chapterProgress : state.chapterProgress + 1 })),
-      resetChapterState: (fieldActionBudget) => set({ visitedNodes: [], chapterProgress: 0, fieldActionBudget: Math.max(0, Math.floor(Number(fieldActionBudget) || 0)), currentNodeId: null, currentEventId: null, battleState: null, failureState: null, pendingDeadlineEvent: null, deadlineReturnScreen: null, deadlineReturnEventId: null, pendingTravel: null }),
+      resetChapterState: (fieldActionBudget) => { forgetPreBattle(); set({ visitedNodes: [], chapterProgress: 0, fieldActionBudget: Math.max(0, Math.floor(Number(fieldActionBudget) || 0)), currentNodeId: null, currentEventId: null, battleState: null, failureState: null, pendingDeadlineEvent: null, deadlineReturnScreen: null, deadlineReturnEventId: null, pendingTravel: null }); },
       consumeFieldAction: (authoredMax, eventId) => set((state) => {
         const safeMax = Math.max(0, Math.floor(Number(authoredMax) || 0));
         const current = Math.min(safeMax, Math.max(0, Math.floor(Number(state.fieldActionBudget) || 0)));
@@ -683,7 +716,7 @@ export const useGameStore = create<GameStore>()(
       setPendingTravel: (pendingTravel) => set({ pendingTravel }),
       toggleInventory: () => set((state) => { const nextOpen = !state.isInventoryOpen; playPanelToggle(nextOpen); return { isInventoryOpen: nextOpen, isStatsOpen: false }; }),
       toggleStats: () => set((state) => { const nextOpen = !state.isStatsOpen; playPanelToggle(nextOpen); return { isStatsOpen: nextOpen, isInventoryOpen: false }; }),
-      resetRun: () => set({ ...initialState }),
+      resetRun: () => { forgetPreBattle(); set({ ...initialState }); },
       saveChapterCheckpoint: () => set((state) => {
         if (!state.currentChapterId) return {};
         const snapshot: Record<string, unknown> = {};
@@ -693,6 +726,7 @@ export const useGameStore = create<GameStore>()(
       restoreChapterCheckpoint: () => {
         const checkpoint = useGameStore.getState().chapterCheckpoint;
         if (!checkpoint) return false;
+        forgetPreBattle();
         const snapshot = checkpoint.state as Partial<GameState>;
         // Snapshots taken before chapterPeakStats existed carry none: the peak restarts from the snapshot's own stats, so a
         // failed attempt's high-water mark never survives the retry (the tracker only raises, so it stays put).
@@ -738,6 +772,7 @@ export const useGameStore = create<GameStore>()(
         return { ...equipmentMigrated, pendingTravel: null };
       },
       merge: (persisted, current) => {
+        forgetPreBattle(); // r260: a loaded save is another point in time.
         const saved = (persisted ?? {}) as Partial<GameState>;
         const prologueSeen = saved.prologueSeen === true;
         const normalizedInventory = normalizeInventoryState(saved.inventory ?? [], (itemId) => contentLoader.getItem(itemId));

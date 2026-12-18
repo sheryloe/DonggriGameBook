@@ -13,7 +13,7 @@ export function resolveRouteSummary(
   if (!event.presentation?.widget_overrides?.includes("route_summary")) return null;
   const value = stats[ROUTE_SUMMARY_STAT_KEY];
   if (typeof value !== "string" || value.trim().length === 0) return null;
-  const summary = value.trim();
+  const summary = value.trim().replace("여의도를 곧장 빠져나와 보급은 두고 왔다. 그 서두름은 검문선의 소음 기록으로 남았다.", "야광 화살표를 따라 여의도를 빠져나왔다.");
   if (!summary.includes("누적 부담과 한소명의 불신이 따라왔다.")) return summary;
   const key = "trust.npc_han_somyeong";
   const score = clampRelationshipValue(key, Number(stats[key] ?? 0));

@@ -6,6 +6,7 @@ import { ROUTE_AXIS_LABELS, routeValueLabel, strainDisplayName, strainThresholdF
 import { contentLoader } from "../loaders/contentLoader";
 import { SAFEHOUSE_REST_BUDGET_MAX } from "../utils/safehouseRest";
 import { captureOpenerFocus } from "./InventoryModal";
+import { MENTAL_RULE_LINES, NOISE_RULE_LINES, noiseRuleFacts } from "./HUD";
 
 type StatRow = { label: string; value: string; color: string };
 
@@ -54,7 +55,8 @@ export const StatsModal: React.FC = () => {
   const strainThreshold = strainThresholdFromEndingTable(contentLoader.getChapter("CH05")?.ending_matrix);
   const injury = Number(stats.injury ?? 0);
   const infection = Number(stats.infection ?? stats.contamination ?? 0);
-  const chapterRestsLeft = currentChapterId ? Number(safehouseRestBudgets[currentChapterId] ?? SAFEHOUSE_REST_BUDGET_MAX) : SAFEHOUSE_REST_BUDGET_MAX;
+  const noiseFacts = noiseRuleFacts(Number(stats.noise ?? 0));
+  const chapterRestsLeft =currentChapterId ? Number(safehouseRestBudgets[currentChapterId] ?? SAFEHOUSE_REST_BUDGET_MAX) : SAFEHOUSE_REST_BUDGET_MAX;
   const rows = [
     { label: "부상", value: `${injury} / ${stats.maxInjury ?? 100}`, color: injury > 70 ? "var(--primary-color)" : "var(--gold-color)" },
     { label: "감염 위험", value: `${infection} / ${stats.maxInfection ?? 100}`, color: infection > 70 ? "var(--primary-color)" : "var(--accent-color)" },
@@ -62,7 +64,8 @@ export const StatsModal: React.FC = () => {
     { label: "판단력", value: `${stats.mental ?? 0} / ${stats.maxMental ?? 100}`, color: "var(--accent-color)" },
     { label: "오염", value: String(Math.round(Number(stats.contamination ?? 0))), color: Number(stats.contamination ?? 0) > 70 ? "var(--primary-color)" : "var(--text-muted)" },
     // 9. Same warning line as the HUD (above 70).
-    { label: "소음", value: String(stats.noise ?? 0), color: Number(stats.noise) > 70 ? "var(--primary-color)" : "var(--text-muted)" },
+    // r258: the number carries what it costs now (the success part stops at −16%p; the engine adds more past 96, see the rules above).
+    { label: "소음", value: noiseFacts.points > 0 ? `${stats.noise ?? 0} · 성공 −${noiseFacts.points}%p${noiseFacts.atLimit ? " 한도" : ""}` : String(stats.noise ?? 0), color: Number(stats.noise) > 70 ? "var(--primary-color)" : "var(--text-muted)" },
     // r216: same number and same threshold as the map bar (「누적 부담 N / 기준」); the 용어 풀이 fold below says what builds it.
     { label: "누적 부담", value: strainThreshold !== null ? `${strainNow} / ${strainThreshold}` : String(strainNow), color: strainThreshold !== null && strainNow >= strainThreshold ? "var(--primary-color)" : "var(--text-main)" },
     { label: "현재 시간", value: `Day ${day} · ${timeBlock}`, color: "var(--accent-color)" },
@@ -122,7 +125,16 @@ export const StatsModal: React.FC = () => {
             The rules below are the engine's own: encounterResolver.resolvePatternChance, eventRunner contamination/infection split,
             and the first-arrival relief in eventRunner.stabilizeOnFirstArrival. */}
         <div data-stat-rules="noise-contamination" style={{ marginTop: "4px", padding: "12px", border: "1px dashed rgba(156,207,214,0.2)", fontSize: "0.78rem", fontFamily: "var(--mono-family)", opacity: 0.72, lineHeight: "1.5" }}>
-          소음 6마다 교전 성공률이 1%p 내려갑니다. 96에서 멈춥니다(최대 -16%p).
+          {/* r258 (r257 eval B 1·2): the −16%p stop is for the success rate only; what noise still costs past 96, the choice lock at 140, how it comes down and what 판단력 locks are said here (HUD.tsx NOISE_RULE_LINES / MENTAL_RULE_LINES). */}
+          <span data-stat-rule="noise-odds">{NOISE_RULE_LINES.odds}</span>
+          <br />
+          <span data-stat-rule="noise-injury">{NOISE_RULE_LINES.injury}</span>
+          <br />
+          <span data-stat-rule="noise-lock">{NOISE_RULE_LINES.lock}</span>
+          <br />
+          <span data-stat-rule="noise-lower">{NOISE_RULE_LINES.lower}</span>
+          <br />
+          <span data-stat-rule="mental-lock">{MENTAL_RULE_LINES.lock} {MENTAL_RULE_LINES.change}</span>
           <br />
           오염이 오르면 그 4분의 1만큼 감염 위험도 오릅니다.
           <br />
@@ -147,7 +159,7 @@ export const StatsModal: React.FC = () => {
         </div>
 
         {/* r216 (gap #15): one place that says what the words mean; closed by default, the first card that carries one of them points here. */}
-        <StatsFold title="용어 풀이" hint="누적 부담 · 경로 축 · 접근 압박 · 오염 · 기력">
+        <StatsFold title="용어 풀이" hint="누적 부담 · 경로 축 · 압박 · 오염 · 기력">
           <dl className="stats-terms" data-part1-term-guide="true">
             {TERM_GUIDE.map((term) => (
               <div key={term.key} data-term={term.key}>

@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-12-12T04:38:18.243Z",
+  "frozen_at_utc": "2026-12-14T23:47:42.393Z",
   "approval": "USER-20261127-P1-R221-UNLOCK-BATTLE-ENDING",
   "status": "decision-h8-frozen",
   "source_files": [
@@ -56,8 +56,8 @@
     },
     {
       "relative": "apps/part1/src/utils/survival.ts",
-      "bytes": 31518,
-      "sha256": "ef3a3cc84e663b6f15d502655e6dbe1e612b7664e0719b6d8c03a8fa1820a1b8"
+      "bytes": 33508,
+      "sha256": "d508fb76c3bdd90992f4d2e103feb0e0e4bc8aa2a379adbd8fe9c4dd7cbcbf38"
     },
     {
       "relative": "apps/part1/src/store/gameStore.ts",
@@ -65,7 +65,7 @@
       "sha256": "8745131626f2aa7b593b40d53dc87cf992b84a2732f555dd64dadc3a6e0d3baf"
     }
   ],
-  "source_fingerprint_sha256": "818efbe6b01f5210fefa3e9ccf03febaf1b1ee083ba9575533afac6350fbdd96",
+  "source_fingerprint_sha256": "8b0e4c88fae4c0f4c223d405a5ee3c17cd6b4d9cf2fcfb09646eebd9a4e494a8",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -422,7 +422,7 @@
     "reason": "with the closest-ending fallback the counts move from [24, 64, 64, 128, 232] (152 default-ending paths) to the declared distribution; the default ending is reached by at most 40 of 512 paths and every ending holds at least 5 % and at most 40 %."
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v60 source refresh after the 2026-12-12 r251~r253 lanes (direct user approval 2026-12-12, r253 semantic authority re-freeze; no approval id recorded): the only drifted source is apps/part1/src/utils/survival.ts (26,996 -> 31,518 bytes): the quest display title of qt_ch05_relay (아크-P 중계 기록, r251), the controlled-passage closing lines over a failed CH05 relay (r252) and the signal-keepers closing lines over a failed CH05 relay plus a secondRelationship field and the matching ending-selection branch (r253). Text and display only: no ending condition, priority, id, default, choice or event count, effect value, probability, reward or random-number order changed. Measured before the refresh with the survival.ts drift check bypassed (read-only copy of the counter) and after with the repo counter: 512 paths, endings [92,64,84,160,112], fallback 152 (closest 120, default 32), all inside the declared ranges; ending_matrix selector projection unchanged.",
-  "supersedes_authority_sha256": "79b3d7264997bcb50250bc994dd35a8fb43731749c57f64d75bdb52d7289f607",
-  "authority_sha256": "28c6815c11e07ea8404ea05b9362a0410c39d3bd947ecac76f13beeeafac873b"
+  "refresh_reason": "P1 v61 r256b local refreeze, 2026-12-15. Only apps/part1/src/utils/survival.ts drifted. CH05 missed-relay closing text and unmet condition display were revised. Selector, calibration and thresholds are unchanged. Preflight comparison covered 512 paths [92,64,84,160,112], closest 120, default 32, population ea398f3871d9461000d09cbcfc0927ae4de4a195ec40055b1cf0131cd8c9bae0.",
+  "supersedes_authority_sha256": "28c6815c11e07ea8404ea05b9362a0410c39d3bd947ecac76f13beeeafac873b",
+  "authority_sha256": "d3d10d8782096d4ee00d2653d74a2dce3ff5a4948fb9d5acfc31eee2756b7e0b"
 }

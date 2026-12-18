@@ -314,7 +314,7 @@ function interruptedFightDestination(store: ReturnType<typeof useGameStore.getSt
   const encounterId = event.combat?.encounter_table_id ?? "default_enemy";
   const canRestore = snapshot && snapshot.sourceEventId === event.event_id && snapshot.enemyGroupId === encounterId &&
     (!snapshot.pendingChoiceId || event.choices?.some((choice) => choice.choice_id === snapshot.pendingChoiceId));
-  return { event, screen: canRestore || !event.choices?.length ? "BATTLE" : "EVENT" };
+  return { event, canRestore, screen: canRestore || !event.choices?.length ? "BATTLE" : "EVENT" };
 }
 
 // r216 (gap #25): the settings panel's 「만든 것 · 버전」. The release number is the one hand-kept value here; the content and media ids come from the build's own runtimeClosure.json,
@@ -439,6 +439,19 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
   const [bootRetryNonce, setBootRetryNonce] = useState(0);
   const [audioMixerOpen, setAudioMixerOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  useEffect(() => {
+    if (!settingsOpen && !audioMixerOpen) return;
+    const closePanel = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      event.preventDefault();
+      event.stopPropagation();
+      setSettingsOpen(false);
+      setAudioMixerOpen(false);
+      document.querySelector<HTMLButtonElement>(settingsOpen ? "[data-part1-settings-toggle]" : "[data-part1-audio-mixer-toggle]")?.focus();
+    };
+    document.addEventListener("keydown", closePanel, true);
+    return () => document.removeEventListener("keydown", closePanel, true);
+  }, [settingsOpen, audioMixerOpen]);
   const audioBarAway = useScrollAwayBar(settingsOpen || audioMixerOpen);
   // Gamer review 62 (2026-10-03): on phones the two buttons live in the HUD row (see useHudDockSlot in components/AutosaveBadge.tsx).
   const hudDockSlot = useHudDockSlot(currentScreenId);
@@ -808,9 +821,11 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
       if (detail?.kind && !blockedKinds.includes(detail.kind)) {
         return;
       }
-      setAudioWarning(
-        "브라우저가 오디오 재생을 막았습니다. 소리 잠금을 해제하려면 다시 시도하세요.",
-      );
+      if (!navigator.onLine) {
+        setAudioWarning(null);
+        return;
+      }
+      setAudioWarning("소리가 재생되지 않았습니다. 연결 상태와 브라우저 소리 설정을 확인한 뒤 다시 시도하세요.");
       retryOnNextGesture();
     };
     window.addEventListener("part1-audio-state", handleAudioState);
@@ -918,7 +933,8 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
     );
   }
 
-  const resumeScreenId = interruptedFightDestination(store)?.screen ?? currentScreenId;
+  const resumeFight = interruptedFightDestination(store);
+  const resumeScreenId = resumeFight?.screen ?? currentScreenId;
 
   const renderScreen = () => {
     if (currentScreenId === "BRIEFING" && !prologueSeen) return <PrologueScreen releaseLabel={PART1_RELEASE_LABEL} saveNotice={bootSaveNotice} />;
@@ -1152,7 +1168,7 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
             : <button type="button" onClick={() => useGameStore.setState((state) => ({ ...state }))}>저장 다시 시도</button>}
         </section>
       ) : null}
-      {!showResumeGate && !isCinematicPrologue && audioWarning ? (
+      {!showResumeGate && !isCinematicPrologue && audioWarning && !Object.values(resourceNotices).some((notice) => notice?.status === "offline") ? (
         <div className="audio-status-banner tactical-frame" role="alert">
           <span>{audioWarning}</span>
           <button
@@ -1207,8 +1223,11 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
                 <h1 id="resume-operation-title">작전 재개</h1>
                 {/* Gamer review 19/92: the returning player reads where the record stopped, not engine ids or WebView audio notes. */}
                 <p>
-                  지난번에 멈춘 자리부터 이어서 할 수 있습니다. 계속하면 소리도
-                  함께 다시 켜집니다.
+                  {resumeFight && !resumeFight.canRestore
+                    ? resumeFight.screen === "EVENT"
+                      ? "교전 중 손패 기록이 없어 사건의 선택으로 돌아갑니다. 진입 비용은 다시 들지 않습니다."
+                      : "교전 중 손패 기록이 없어 첫 손패부터 다시 시작합니다. 진입 비용은 다시 들지 않습니다."
+                    : "지난번에 멈춘 자리부터 이어서 할 수 있습니다."} 계속하면 소리도 함께 다시 켜집니다.
                 </p>
                 {reopenedForNewRelease ? <p role="status" data-part1-reopened-for-release="true">새 버전이 올라와 화면을 새로 열었습니다. 저장된 진행은 그대로입니다.</p> : null}
                 {bootSaveNotice ? <p role="status" data-part1-save-recovery="true">{bootSaveNotice}</p> : null}

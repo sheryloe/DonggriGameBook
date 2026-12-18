@@ -48,6 +48,11 @@ const EVENT = {
   coreBreak: "EV_CH05_BOSS_LINES_OUTCOME_CH05_CORE_BREAK",
 } as const;
 
+// Keep replay fingerprints stable. The CH04 forged badges are distinct from the CH02 quarantine pass.
+export function endingChoiceLabel(row: EndingReceiptEvidenceRow): string {
+  return row.refs[0]?.key === EVENT.badgeForge ? "위조 배지" : row.label;
+}
+
 const groups = {
   archive: [EVENT.archiveOpen, EVENT.archiveSkip],
   market: [EVENT.marketTrade, EVENT.marketRob],
@@ -238,6 +243,17 @@ export function ch05RelayMissed(input: Pick<GameState, "completedEvents" | "fail
   return input.failedQuestIds.includes("qt_ch05_relay") && !groups.relay.some((eventId) => input.completedEvents.includes(eventId));
 }
 
+// The lobby skip goes straight to the relay room, so the companion choice never opens. The visited lobby with no
+// lobby outcome and no companion event is the witness; a missing ara record on any other route is still rejected.
+const LOBBY_EVENT = "EV_CH05_LOBBY_MAPPING";
+
+function skippedAraRef(input: EndingReceiptInput): EndingReceiptRef | null {
+  const skipped = input.completedEvents.includes(LOBBY_EVENT)
+    && !input.completedEvents.some((id) => id.startsWith(`${LOBBY_EVENT}_OUTCOME_`) || id.startsWith("EV_CH05_KIM_ARA"))
+    && input.flags.ch05_kim_ara_alive !== true;
+  return skipped ? { kind: "completed_event", key: LOBBY_EVENT, observed: true } : null;
+}
+
 // A recorded quest failure is an actual state witness, not a synthetic relay choice.
 // All other missing/duplicate event groups retain their existing rejection.
 function failedRelayRef(input: EndingReceiptInput): EndingReceiptRef | null {
@@ -254,8 +270,9 @@ function decisiveRows(input: EndingReceiptInput, endingId: string, rule: EndingR
         refs: [relayFailure],
       };
     }
-    const { eventId, ref } = groupRef(input, row.group);
-    const text = row.texts[eventId];
+    const araSkip = row.group === "ara" && endingId === "P1_END_ASHEN_ESCAPE" ? skippedAraRef(input) : null;
+    const { eventId, ref } = araSkip ? { eventId: LOBBY_EVENT, ref: araSkip } : groupRef(input, row.group);
+    const text = araSkip ? "로비 수색을 접고 중계실로 직행해 김아라와 마주치지 않았습니다." : row.texts[eventId];
     if (!text) fail(`decisive_text:${endingId}:${eventId}`);
     if (endingId === "P1_END_ASHEN_ESCAPE" && index === 0) {
       const { strain, alive, ruleMatched } = ashenVerdict(input);
@@ -347,7 +364,9 @@ const CARRY_TEXT: Record<EndingReceiptRule["carry"], string> = {
 
 function carryRow(input: EndingReceiptInput, rule: EndingReceiptRule): EndingReceiptEvidenceRow {
   const relayFailure = rule.decisive.some((row) => row.group === "relay") ? failedRelayRef(input) : null;
-  const refs = rule.decisive.map((row) => row.group === "relay" && relayFailure ? relayFailure : groupRef(input, row.group).ref);
+  const refs = rule.decisive.map((row) => row.group === "relay" && relayFailure
+    ? relayFailure
+    : (row.group === "ara" && rule.carry === "ashen" ? skippedAraRef(input) : null) ?? groupRef(input, row.group).ref);
   let text = relayFailure
     ? "기록에 남은 선택과 완수하지 못한 중계 임무를 하항으로 가져갑니다. 끝내 결정하지 못한 회선의 향방을 누구와 다시 논의해야 할까?"
     : CARRY_TEXT[rule.carry];
@@ -423,7 +442,7 @@ export function buildPart1EndingReceipt(input: EndingReceiptInput, endingId: str
   const strain = statRef(input, "route.strain");
   const humanCost: EndingReceiptEvidenceRow = {
     label: "남은 인적 비용",
-    text: `기한 실패 ${failedCount}건, 부상 ${injury.observed}%, 감염 ${infection.observed}%, 오염 ${Math.min(100, Number(contamination.observed))}%, 누적 부담 ${withSubjectParticle(String(strain.observed))} 이 결말의 실제 비용으로 남았습니다.`,
+    text: `의뢰 실패 ${failedCount}건, 부상 ${injury.observed}%, 감염 위험 ${infection.observed}%, 오염 ${contamination.observed}, 누적 부담 ${withSubjectParticle(String(strain.observed))} 이 결말의 실제 비용으로 남았습니다.`,
     refs: [
       { kind: "failed_quest_count", key: "failedQuestIds.length", observed: failedCount },
       injury,

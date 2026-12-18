@@ -3,6 +3,7 @@ import { medicalStrength, useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
 import { describeDeadline, getActiveDeadlines, getItemUseEffect } from "../utils/survival";
+import { expiryClosedKeyEvents, requiredObjectiveEventIdsAt } from "../utils/deadlineEventPolicy";
 import { chapterLabel, strainDisplayName } from "../utils/koreanLabels";
 import { playChoiceSelect, stopEmergencyHum } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
@@ -10,17 +11,13 @@ import { isMedicalSupply } from "../utils/itemSemantics";
 import { getSafehouseRestAvailability, recoveryWarningText, SAFEHOUSE_REST_BUDGET_MAX } from "../utils/safehouseRest";
 import "../styles/ending-safehouse-polish.css";
 
-// Gamer review 46/37: each rest says what it returns. These mirror restSpec in gameStore.restAtSafehouse — keep them in step.
-const REST_PREVIEW = {
-  short: "부상 -12 · 기력 +24 · 판단력 +8 · 소음 -4",
-  // gamer review 46: rest lowers infection and contamination together (gameStore restSpec), and the night also clears
-  // 15 noise — the previews named only 「오염」 and dropped the noise the two longer rests remove.
-  medical: "부상 -25 · 감염·오염 -10 · 기력 +12 · 판단력 +6 · 소음 -2",
-  overnight: "부상 -35 · 감염·오염 -8 · 기력 +48 · 판단력 +28 · 소음 -15",
-} as const;
-
-// r150: the hours each rest spends (restSpec in gameStore.restAtSafehouse — keep in step), for the line each card keeps about the running deadlines.
-const REST_HOURS = { short: 2, medical: 3, overnight: 10 } as const;
+// Mirror gameStore.restAtSafehouse. Show only changes that fit within the current stat limits.
+const REST_OPTIONS = [
+  { kind: "short", label: "짧은 휴식", hours: 2, injury: 12, infection: 0, stamina: 24, mental: 8, noise: 4 },
+  { kind: "medical", label: "응급 처치", hours: 3, injury: 25, infection: 10, stamina: 12, mental: 6, noise: 2 },
+  { kind: "overnight", label: "하룻밤 쉼", hours: 10, injury: 35, infection: 8, stamina: 48, mental: 28, noise: 15 },
+] as const;
+type RestOption = (typeof REST_OPTIONS)[number];
 
 // Gamer review 37/46: with no medical supply the card only said "의료 물자 1개가 필요하다" — not what counts, where it
 // comes from, or what it would cost in time, while the other two cards state their hours.
@@ -54,24 +51,25 @@ function safehouseBackdrop(chapterId: string | null, nodeId: string | null): str
 }
 
 export const SafehouseScreen: React.FC = () => {
-  const { currentChapterId, currentNodeId, stats, inventory, day, timeBlock, elapsedHours, chapterEnteredAt, survivalLog, safehouseRestBudgets, pendingDeadlineEvent, restAtSafehouse, setScreen } = useGameStore();
+  const { currentChapterId, currentNodeId, stats, inventory, day, timeBlock, elapsedHours, chapterEnteredAt, survivalLog, pendingDeadlineEvent, restAtSafehouse, setScreen } = useGameStore();
   const chapter = contentLoader.getChapter(currentChapterId ?? "");
   const node = chapter?.nodes.find((entry) => entry.node_id === currentNodeId);
   const pendingTravel = useGameStore((state) => state.pendingTravel);
   // The pending travel target belongs on this screen even when the node's event_ids omit it (WI-150).
   const pendingHereId = pendingTravel?.chapterId === currentChapterId && pendingTravel.targetNodeId === currentNodeId ? pendingTravel.eventId : null;
   const nodeEventIds = [...new Set([...(pendingHereId ? [pendingHereId] : []), ...(node?.event_ids ?? [])])];
-  const nodeEvents = nodeEventIds.map((eventId) => chapter?.events.find((event) => event.event_id === eventId)).filter((event) => Boolean(event && eventRunner.canOpenEvent(event.event_id)));
+  const nodeEvents = nodeEventIds.map((eventId) => chapter?.events.find((event) => event.event_id === eventId))
+    .filter((event): event is NonNullable<typeof event> => Boolean(event && eventRunner.canOpenEvent(event.event_id)));
   // r125 review 44 (2026-10-03): 「기한 임박」 from eight hours left (was six), as on the map, HUD and choice cards.
-  const deadline = getActiveDeadlines(useGameStore.getState(), currentChapterId).find((row) => row.hoursLeft <= 8)?.deadline ?? null;
-  const hasMedical = inventory.some((entry) => entry.quantity > 0 && isMedicalSupply(contentLoader.getItem(entry.item_id)));
+  const runningDeadlines = getActiveDeadlines(useGameStore.getState(), currentChapterId);
+  const deadline = runningDeadlines.find((row) => row.hoursLeft <= 8)?.deadline ?? null;
   // The first-aid rest spends the weakest medical supply first (gameStore); say which one before it is spent.
   const medicalToUse = inventory
     .filter((entry) => entry.quantity > 0 && isMedicalSupply(contentLoader.getItem(entry.item_id)))
     .sort((left, right) => medicalStrength(getItemUseEffect(contentLoader.getItem(left.item_id))) - medicalStrength(getItemUseEffect(contentLoader.getItem(right.item_id))) || left.item_id.localeCompare(right.item_id))[0];
   const medicalToUseName = medicalToUse ? contentLoader.getItem(medicalToUse.item_id)?.name_ko ?? "의료 물자" : "의료 물자";
   const injury = Number(stats.injury ?? 0);
-  const infection = Number(stats.infection ?? stats.contamination ?? 0);
+  const infection = Number(stats.infection ?? 0);
   const stamina = Number(stats.stamina ?? 0);
   const mental = Number(stats.mental ?? 0);
   const availability = {
@@ -82,12 +80,25 @@ export const SafehouseScreen: React.FC = () => {
   // r211 (B2): the rests below that can be taken now are the ways to recover; the warning appears from 부상 80% or 기력 0.
   const recoveryWarning = recoveryWarningText(stats, [
     availability.short.allowed ? "짧은 휴식" : "",
-    availability.medical.allowed && hasMedical ? "응급 처치" : "",
+    availability.medical.allowed ? "응급 처치" : "",
     availability.overnight.allowed ? "하룻밤 쉼" : "",
   ].filter(Boolean));
   // Only when the missing supply is the blocker; a spent rest budget keeps its own reason.
-  const medicalMissing = !hasMedical && (availability.medical.allowed || /의료/u.test(availability.medical.reason ?? ""));
-  const restRemaining = currentChapterId ? Number(safehouseRestBudgets[currentChapterId] ?? SAFEHOUSE_REST_BUDGET_MAX) : 0;
+  const medicalMissing = !medicalToUse && /의료/u.test(availability.medical.reason);
+  const restRemaining = availability.short.remaining;
+  const [armedRest, setArmedRest] = React.useState<RestOption["kind"] | null>(null);
+  const restEffects = (option: RestOption) => {
+    const changes = [
+      ["부상", -Math.min(injury, option.injury)],
+      ["감염 위험", -Math.min(infection, option.infection)],
+      ["오염", -Math.min(Number(stats.contamination ?? 0), option.infection)],
+      ["기력", Math.min(Number(stats.maxStamina ?? 100) - stamina, option.stamina)],
+      ["판단력", Math.min(Number(stats.maxMental ?? 100) - mental, option.mental)],
+      ["소음", -Math.min(Number(stats.noise ?? 0), option.noise)],
+    ] as const;
+    return changes.filter(([, delta]) => delta !== 0)
+      .map(([label, delta]) => `${label} ${delta > 0 ? "+" : ""}${delta}`).join(" · ");
+  };
 
   useEffect(() => {
     stopEmergencyHum();
@@ -104,10 +115,15 @@ export const SafehouseScreen: React.FC = () => {
 
   // A double click on a rest card used to spend two rest charges (and 20 hours for the night) before the screen changed.
   const restInFlightRef = React.useRef(false);
-  const runRest = (kind: "short" | "medical" | "overnight") => {
-    if (restInFlightRef.current) return;
+  const runRest = (kind: RestOption["kind"], noEffect: boolean) => {
+    if (restInFlightRef.current || !availability[kind].allowed) return;
     restInFlightRef.current = true;
     window.setTimeout(() => { restInFlightRef.current = false; }, 600);
+    if (noEffect && armedRest !== kind) {
+      setArmedRest(kind);
+      return;
+    }
+    setArmedRest(null);
     playChoiceSelect();
     if (!restAtSafehouse(kind)) return;
     showPendingDeadlineIfNeeded();
@@ -126,18 +142,31 @@ export const SafehouseScreen: React.FC = () => {
   };
   const pendingTargetEventId = pendingHereId;
   // E2: the rest cards are a time decision; say what each one does to the nearest clock.
-  const nearestDeadline = getActiveDeadlines(useGameStore.getState(), currentChapterId)[0] ?? null;
-  const restLeft = (hours: number) => { const left = (nearestDeadline?.hoursLeft ?? 0) - hours; return left > 0 ? `${left}시간` : "기한 실패"; };
-  // r150 (row 46): every rest card says what it does to the running deadlines — the nearest clock's hours after the rest, or which clock it passes.
-  const runningDeadlines = getActiveDeadlines(useGameStore.getState(), currentChapterId);
-  const restDeadlineNote = (hours: number): { text: string; over: boolean } | null => {
-    if (runningDeadlines.length === 0) return null;
-    const passed = runningDeadlines.find((row) => row.hoursLeft - hours <= 0);
-    return passed ? { text: `휴식하면 기한 실패 · ${passed.deadline.label}`, over: true } : { text: `휴식하면 기한 ${Number((runningDeadlines[0].hoursLeft - hours).toFixed(1))}시간 남음`, over: false };
+  const nearestDeadline = runningDeadlines[0];
+  const restDeadlineNote = ({ kind, hours }: RestOption) => {
+    if (!runningDeadlines.length || !availability[kind].allowed) return null;
+    const passed = runningDeadlines.filter((row) => row.hoursLeft <= hours);
+    const state = useGameStore.getState();
+    const deadlineFlags = { ...state.deadlineFlags };
+    for (const { deadline } of passed) deadlineFlags[deadline.questId] = "expired";
+    const closed = chapter && passed.length ? expiryClosedKeyEvents(chapter, { ...state, deadlineFlags }) : null;
+    const labels = passed.map((row) => row.deadline.label);
+    const lost = closed && chapter ? chapter.events.filter((event) => {
+      const why = closed.get(event.event_id);
+      return why && labels.includes(why.label);
+    }).map((event) => `「${event.title}」`) : [];
+    return <small className={`rest-deadline-line${passed.length ? " is-over" : ""}`} data-rest-deadline={kind}>
+      {passed.length ? `휴식하면 기한 실패 · ${labels.join(" · ")}` : `휴식하면 기한 ${Number((runningDeadlines[0].hoursLeft - hours).toFixed(1))}시간 남음`}
+      {lost.length ? ` · 핵심 사건 ${lost.join("·")} 닫힘` : ""}
+    </small>;
   };
   // r150: an event of a running deadline quest (its entry or completion event) is listed above the rest cards, not under them (CH04 hub: the vendor meeting sat under three rest cards).
   const deadlineOfEvent = (eventId: string) => runningDeadlines.find((row) => (chapter?.quest_tracks ?? []).some((quest) => quest.quest_track_id === row.deadline.questId && (quest.entry_event_id === eventId || quest.completion_event_id === eventId))) ?? null;
-  const deadlineEventRows = nodeEvents.map((event) => ({ event: event!, row: deadlineOfEvent(event!.event_id) })).filter((entry) => entry.row !== null);
+  const requiredIds = chapter ? requiredObjectiveEventIdsAt(chapter, currentNodeId, useGameStore.getState(), (id) => eventRunner.canOpenEvent(id)) : [];
+  const eventRows = nodeEvents.map((event) => ({
+    event, row: deadlineOfEvent(event.event_id), required: requiredIds.includes(event.event_id),
+  }));
+  const priorityEvents = eventRows.filter(({ row, required }) => row || required);
 
   const backdrop = safehouseBackdrop(currentChapterId, currentNodeId);
 
@@ -160,7 +189,11 @@ export const SafehouseScreen: React.FC = () => {
         {recoveryWarning ? <p className="safehouse-recovery-warning" data-safehouse-recovery-warning="true" role="note" style={{ margin: "12px 0 0", color: "var(--primary-color)", fontSize: "0.9rem", lineHeight: 1.6 }}>{recoveryWarning}</p> : null}
         {nearestDeadline ? (
           <p className="safehouse-deadline-hint" data-safehouse-deadline-hint="true" style={{ margin: "12px 0 0", color: "var(--gold-color)", fontSize: "0.9rem", lineHeight: 1.6 }}>
-            가장 급한 기한 · {nearestDeadline.deadline.label} {nearestDeadline.hoursLeft}시간 남음 — 짧은 휴식 뒤 {restLeft(2)} · 응급 처치 뒤 {restLeft(3)} · 하룻밤 뒤 {restLeft(10)}
+            가장 급한 기한 · {nearestDeadline.deadline.label} {nearestDeadline.hoursLeft}시간 남음
+            {REST_OPTIONS.filter(({ kind }) => availability[kind].allowed).map(({ kind, label, hours }) => {
+              const left = nearestDeadline.hoursLeft - hours;
+              return <span key={kind}> · {label} 뒤 {left > 0 ? `${Number(left.toFixed(1))}시간` : "기한 실패"}</span>;
+            })}
           </p>
         ) : null}
 
@@ -174,25 +207,45 @@ export const SafehouseScreen: React.FC = () => {
         {deadline ? <div className="tactical-frame flicker-anim" style={{ marginTop: "20px", border: "none", background: "rgba(227, 75, 75, 0.13)", padding: "14px 16px", color: "#ffb0a8" }}>기한 임박: {describeDeadline(deadline, elapsedHours, chapterEnteredAt)}</div> : null}
         <div className="status-chip tactical-frame" style={{ marginTop: "16px", background: restRemaining > 0 && !pendingDeadlineEvent ? "rgba(156, 207, 214, 0.12)" : "rgba(227,75,75,0.10)" }}>이 장의 휴식: {restRemaining}/{SAFEHOUSE_REST_BUDGET_MAX}</div>
 
-        {deadlineEventRows.length > 0 ? (
-          <section className="safehouse-deadline-actions tactical-frame" data-safehouse-deadline-actions="true" aria-label="기한 의뢰 사건">
-            {deadlineEventRows.map(({ event, row }) => (
+        {priorityEvents.length > 0 ? (
+          <section className="safehouse-deadline-actions tactical-frame" data-safehouse-deadline-actions="true" aria-label="필수 목표와 기한 의뢰">
+            {priorityEvents.map(({ event, row, required }) => (
               <div key={event.event_id} className="safehouse-deadline-action">
-                <small className="safehouse-deadline-action-note">{/* r208: the summary line above already gives this clock's name and hours; only another deadline repeats them here. r210: the same deadline says so. */}기한 의뢰{row!.deadline.questId === nearestDeadline?.deadline.questId ? " · 위 기한" : ` · ${row!.deadline.label} · ${Number(row!.hoursLeft.toFixed(1))}시간 남음`}</small>
-                <button className="primary-action tactical-frame" type="button" data-safehouse-event-id={event.event_id} data-deadline-event={row!.deadline.questId} data-pending-travel-target={event.event_id === pendingTargetEventId ? "true" : undefined} onClick={() => enterEvent(event.event_id)}>{event.event_id === pendingTargetEventId ? `이동 목표 진행: ${event.title}` : event.title}</button>
+                <small className="safehouse-deadline-action-note">
+                  {required ? "필수 목표를 진행할 수 있는 사건" : "기한 의뢰"}
+                  {row ? ` · ${row.deadline.label} · ${Number(row.hoursLeft.toFixed(1))}시간 남음` : ""}
+                </small>
+                <button className="primary-action tactical-frame" type="button" data-safehouse-event-id={event.event_id} data-deadline-event={row?.deadline.questId} data-pending-travel-target={event.event_id === pendingTargetEventId ? "true" : undefined} onClick={() => enterEvent(event.event_id)}>{event.event_id === pendingTargetEventId ? `이동 목표 진행: ${event.title}` : event.title}</button>
               </div>
             ))}
           </section>
         ) : null}
         <div className="choice-list" style={{ marginTop: "28px", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
-          <button className={`choice-card tactical-frame ${availability.short.allowed ? "is-available" : "is-unavailable"}`} type="button" onClick={() => runRest("short")} disabled={!availability.short.allowed}><span>짧은 휴식</span><small className="rest-effect-line" data-rest-effect="short">{REST_PREVIEW.short}</small><small>{availability.short.allowed ? "2시간 소모. 부상을 조금 낮추고 기력을 채웁니다." : availability.short.reason}</small>{restDeadlineNote(REST_HOURS.short) ? <small className={`rest-deadline-line${restDeadlineNote(REST_HOURS.short)!.over ? " is-over" : ""}`} data-rest-deadline="short">{restDeadlineNote(REST_HOURS.short)!.text}</small> : null}</button>
-          <button className={`choice-card tactical-frame ${availability.medical.allowed ? "is-available" : "is-unavailable"}`} type="button" onClick={() => runRest("medical")} disabled={!availability.medical.allowed}><span>응급 처치</span><small className="rest-effect-line" data-rest-effect="medical">{REST_PREVIEW.medical}</small><small>{availability.medical.allowed && hasMedical ? `3시간 소모. ${medicalToUseName} 1개로 부상과 감염을 낮춥니다.` : medicalMissing ? MEDICAL_MISSING_NOTE : availability.medical.reason}</small>{restDeadlineNote(REST_HOURS.medical) ? <small className={`rest-deadline-line${restDeadlineNote(REST_HOURS.medical)!.over ? " is-over" : ""}`} data-rest-deadline="medical">{restDeadlineNote(REST_HOURS.medical)!.text}</small> : null}</button>
-          <button className={`choice-card tactical-frame ${availability.overnight.allowed ? "is-available" : "is-unavailable"}`} type="button" onClick={() => runRest("overnight")} disabled={!availability.overnight.allowed}><span>하룻밤 쉼</span><small className="rest-effect-line" data-rest-effect="overnight">{REST_PREVIEW.overnight}</small><small>{availability.overnight.allowed ? "10시간 소모. 크게 회복하지만 일부 기한은 실패할 수 있습니다." : availability.overnight.reason}</small>{restDeadlineNote(REST_HOURS.overnight) ? <small className={`rest-deadline-line${restDeadlineNote(REST_HOURS.overnight)!.over ? " is-over" : ""}`} data-rest-deadline="overnight">{restDeadlineNote(REST_HOURS.overnight)!.text}</small> : null}</button>
+          {REST_OPTIONS.map((option) => {
+            const { kind, label, hours } = option;
+            const { allowed, reason } = availability[kind];
+            const effects = restEffects(option);
+            const confirm = allowed && !effects && armedRest === kind;
+            return (
+              <button key={kind} className={`choice-card tactical-frame ${allowed ? "is-available" : "is-unavailable"}`} type="button"
+                onClick={() => runRest(kind, !effects)} disabled={!allowed} onBlur={() => setArmedRest(null)}>
+                <span>{label}</span>
+                {allowed ? (
+                  <>
+                    <small className="rest-effect-line" data-rest-effect={kind}>{effects || "지금은 회복되는 수치가 없습니다."}</small>
+                    <small>{hours}시간 · 휴식 1회{kind === "medical" ? ` · ${medicalToUseName} 1개` : ""} 소모</small>
+                    {!effects ? <small className="rest-deadline-line is-over" aria-live="polite">{confirm ? "한 번 더 누르면 시간을 보냅니다." : "회복 없이 시간을 보내시겠습니까?"}</small> : null}
+                    {restDeadlineNote(option)}
+                  </>
+                ) : <small>{kind === "medical" && medicalMissing ? MEDICAL_MISSING_NOTE : reason}</small>}
+              </button>
+            );
+          })}
         </div>
 
         <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "24px" }}>
+          {eventRows.filter(({ row, required }) => !row && !required).map(({ event }) => <button key={event.event_id} className="primary-action tactical-frame" type="button" data-safehouse-event-id={event.event_id} data-pending-travel-target={event.event_id === pendingTargetEventId ? "true" : undefined} onClick={() => enterEvent(event.event_id)}>{event.event_id === pendingTargetEventId ? `이동 목표 진행: ${event.title}` : event.title}</button>)}
           <button className="secondary-action tactical-frame" type="button" onClick={() => setScreen("CHAPTER_MAP")}>지도로 나가기</button>
-          {nodeEvents.filter((event) => !deadlineOfEvent(event!.event_id)).map((event) => <button key={event!.event_id} className="primary-action tactical-frame" type="button" data-safehouse-event-id={event!.event_id} data-pending-travel-target={event!.event_id === pendingTargetEventId ? "true" : undefined} onClick={() => enterEvent(event!.event_id)}>{event!.event_id === pendingTargetEventId ? `이동 목표 진행: ${event!.title}` : event!.title}</button>)}
         </div>
 
         <section className="objective-panel tactical-frame" style={{ marginTop: "24px", border: "none", background: "rgba(0,0,0,0.28)" }}>

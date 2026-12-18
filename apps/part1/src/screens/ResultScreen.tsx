@@ -11,20 +11,21 @@ import { persistPart1CampaignHandoff } from "../utils/campaignHandoff";
 import { resolvePart1CampaignHandoffAdvance } from "../utils/campaignHandoffAdvance";
 import { checkConditions } from "../engine/conditions";
 import { buildPart1ResultReceipt, part1ReceiptDecisionReached } from "../utils/resultReceipt";
-import { ch05RelayMissed, tryBuildPart1EndingReceipt } from "../utils/endingReceipt";
+import { ch05RelayMissed, endingChoiceLabel, tryBuildPart1EndingReceipt } from "../utils/endingReceipt";
 import { QuestJournal } from "../components/QuestJournal";
 import { RelationshipLedger } from "../components/RelationshipLedger";
 import { EvidenceArchive } from "../components/EvidenceArchive";
 import { ReplayDiscoveryArchive } from "../components/ReplayDiscoveryArchive";
 import { recordPart1ReplayDiscovery } from "../utils/replayDiscovery";
 import { getPart1EndingCoda } from "../content/part1EndingCoda";
-import { EndingCompass, ENDING_SCENE_HINT } from "../components/EndingCompass";
+import { EndingCompass, ENDING_SCENE_HINT, endingLean, endingRecordFacts } from "../components/EndingCompass";
 import { activeMinutes, formatMinutes, markRunStarted, runMinutes } from "../utils/runClock";
 import { EndingCodaPanel } from "../components/EndingCodaPanel";
 import { findReachableMapPath } from "../utils/chapterMapLayout";
 import { getQuestStates } from "../utils/questState";
 import { requiredObjectivesFillableFrom } from "../utils/deadlineEventPolicy";
 import { getCarryLedgerEntries, getRelationshipEntries } from "../utils/relationshipLedger";
+import { NOISE_CHOICE_LOCK_AT, noiseInjuryClause, noiseRuleFacts } from "../components/HUD";
 import "../styles/result-polish.css";
 import "../styles/ending-safehouse-polish.css";
 
@@ -123,6 +124,28 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
 
   const isLastChapter = currentChapterId === "CH05";
   const ending = isLastChapter ? selectPart1Ending(store, chapter.ending_matrix ?? []) : null;
+  const endingRoute = ending && endingLean(chapter.ending_matrix ?? [], ending.endingId);
+  // r261: the facts beside the route words (김아라, 증거) that the reached ending's own conditions asked for.
+  const endingFacts = ending?.basis === "conditions" ? endingRecordFacts(chapter.ending_matrix ?? [], ending.endingId, stats, false) : [];
+  const endingReasonRows = ending?.reasons.map((reason) => {
+    // Faction backing and route scores describe the aftermath, not the ending conditions.
+    if (reason.endsWith("이후 실행력을 설명한다.")) return null;
+    let text = reason;
+    if (reason === "미러센터에서 고른 것들이 이 결말을 정했다.") {
+      text = "여기까지 온 길과 미러센터에서 내린 결정이 이 결말을 정했다.";
+    } else if (reason === "배를 내줄 시장이 있어야 바깥으로 나간다.") {
+      // r261: the 「이 결말을 연 기록」 line just above already names the three route values.
+      text = "정노아의 표식이 붙은 트럭이 일행을 뒷길로 실어 날랐다.";
+    } else if (reason === "P1의 손실은 끝났지만, 선별 체계를 추적할 이유는 남는다.") {
+      text = "판교를 떠나도 누가 사람을 골라냈는지 밝혀야 한다.";
+    }
+    if (reason === "이 결말의 조건을 채웠다.") {
+      const facts = endingRecordFacts(chapter.ending_matrix ?? [], ending.endingId, stats);
+      if (facts.length) text = `이 결말을 연 기록: ${facts.join(" · ")}.`;
+    }
+    return { reason, node: <li key={reason}>{text}</li> };
+  }).filter((row): row is NonNullable<typeof row> => row !== null) ?? [];
+  const endingReasons = endingReasonRows.map((row) => row.node);
   const bgImage = currentChapterId
     ? contentLoader.resolveImageUrl(currentChapterId, `teaser_${currentChapterId.toLowerCase()}_preclimax`, CH_PRECLIMAX[currentChapterId])
     : null;
@@ -137,6 +160,13 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const infection = Number(stats.infection ?? stats.contamination ?? 0);
   const mental = Number(stats.mental ?? 0);
   const stamina = Number(stats.stamina ?? 0);
+  const noise = Math.round(Number(stats.noise ?? 0));
+  const noiseFacts = noiseRuleFacts(noise);
+  // The success-rate stop (−16%p at 96) is not the whole price: past 96 a failed card hurts more and 「소음 140 미만」 choices lock; the note says both without calling the stop a ceiling on everything.
+  const noiseCarryNote = noise <= 0 ? null
+    : noiseFacts.atLimit
+      ? `소음 ${noise}: 다음 장으로 그대로 이어집니다. 성공률 감점은 −16%p에서 멈춥니다. ${noiseInjuryClause(noise)}${noiseFacts.locksChoices ? `「소음 ${NOISE_CHOICE_LOCK_AT} 미만」 선택지가 잠겨 있습니다.` : `${NOISE_CHOICE_LOCK_AT} 이상이면 「소음 ${NOISE_CHOICE_LOCK_AT} 미만」 선택지가 잠깁니다.`} 소음 감소가 표시된 은신 카드로 성공하거나 은신처에서 쉬면 줄어듭니다.`
+      : `소음 ${noise}: 다음 장으로 이어집니다(교전 성공률 −${noiseFacts.points}%p). 소음 감소가 표시된 은신 카드나 은신처 휴식을 활용하세요.`;
   // Gamer review 20/66: the tiles say where the run stands and the chapter's high-water mark (the store raises it on every write).
   const peakInjury = Math.max(injury, Math.round(Number(store.chapterPeakStats?.injury ?? 0)));
   const peakInfection = Math.max(infection, Math.round(Number(store.chapterPeakStats?.infection ?? 0)));
@@ -168,9 +198,9 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const failedByMission = failedQuests.filter((entry) => entry.terminalReason === "mission_failure").length;
   const failedByDeadline = failedQuests.length - failedByMission;
   const closedSummary = closedCount > 0
-    ? `이 장에서 거절·놓침·실패로 닫힌 의뢰 ${closedCount}건${[declinedQuests.length ? ` · 거절 ${declinedQuests.length}` : "", missedQuests.length ? ` · 놓침 ${missedQuests.length}` : "", failedByDeadline ? ` · 기한 실패 ${failedByDeadline}` : "", failedByMission ? ` · 작전 실패 ${failedByMission}` : ""].join("")}`
+    ? `이 장에서 포기·놓침·실패로 닫힌 의뢰 ${closedCount}건${[declinedQuests.length ? ` · 포기 ${declinedQuests.length}` : "", missedQuests.length ? ` · 놓침 ${missedQuests.length}` : "", failedByDeadline ? ` · 기한 실패 ${failedByDeadline}` : "", failedByMission ? ` · 작전 실패 ${failedByMission}` : ""].join("")}`
     : "";
-  const closedNames = [declinedQuests.length ? `거절한 의뢰 ${declinedQuests.length}건` : "", missedQuests.length ? `놓친 의뢰 ${missedQuests.length}건` : "", failedByDeadline ? `기한 실패한 의뢰 ${failedByDeadline}건` : "", failedByMission ? `작전 실패로 끝난 의뢰 ${failedByMission}건` : ""].filter(Boolean).join(", ");
+  const closedNames = [declinedQuests.length ? `포기한 의뢰 ${declinedQuests.length}건` : "", missedQuests.length ? `놓친 의뢰 ${missedQuests.length}건` : "", failedByDeadline ? `기한 실패한 의뢰 ${failedByDeadline}건` : "", failedByMission ? `작전 실패로 끝난 의뢰 ${failedByMission}건` : ""].filter(Boolean).join(", ");
   const questCount = (status: string) => questStates.filter((entry) => entry.status === status).length;
   const relationships = getRelationshipEntries(stats, currentChapterId);
   const carryRows = getCarryLedgerEntries(flags, currentChapterId);
@@ -244,10 +274,11 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
     </ol>
   );
   // r94: active play time (visible + recently touched) when it has accrued; wall-clock only for records that predate it.
-  const playedMinutes = React.useMemo(() => activeMinutes() ?? runMinutes(), []);
+  const activeRunMinutes = React.useMemo(() => activeMinutes(), []);
+  const playedMinutes = React.useMemo(() => activeRunMinutes ?? runMinutes(), [activeRunMinutes]);
   const chapterMinutes = React.useMemo(() => activeMinutes(currentChapterId), [currentChapterId]);
   const relayMissedHere = ch05RelayMissed(store);
-  const endingCoda = ending ? getPart1EndingCoda(ending.endingId, { truthUndisclosed: ending.basis === "closest" && (ending.unmetConditions ?? []).some((condition) => /^route\.truth=/u.test(condition)), relayMissed: relayMissedHere }) : null;
+  const endingCoda = ending ? getPart1EndingCoda(ending.endingId, { truthUndisclosed: ending.basis === "closest" && (ending.unmetConditions ?? []).some((condition) => /^route\.truth=/u.test(condition)), relayMissed: relayMissedHere, kimAraAlive: store.flags.ch05_kim_ara_alive === true }) : null;
   const endingCodaTrack = part1EndingCodaTrack(endingCoda?.audioSlot);
   // J4: reached endings persist per browser so the gallery can show what this player has and has not seen.
   const endingsSeen = React.useMemo(() => {
@@ -424,6 +455,13 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         <strong style={{ fontSize: "1.8rem" }}>{stamina}%</strong>
         {chapterDelta("stamina", stamina) ? <small className="result-stat-delta">{chapterDelta("stamina", stamina)}</small> : null}
       </div>
+      {/* r258 (r257 eval B 1): 소음 was on no settlement tile although it carries into the next chapter; same tile shape as the others (number, this chapter's move, what it costs now). */}
+      <div className="tactical-frame shimmer-sweep" data-part1-result-noise="true" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
+        <span className="eyebrow">소음</span>
+        <strong style={{ fontSize: "1.8rem", color: noise > 70 ? "#e34b4b" : "inherit" }}>{noise}</strong>
+        {chapterDelta("noise", noise) ? <small className="result-stat-delta">{chapterDelta("noise", noise)}</small> : null}
+        <small className="result-stat-peak" data-part1-noise-cost="true">{noiseFacts.points > 0 ? `성공 −${noiseFacts.points}%p${noiseFacts.atLimit ? " 한도" : ""}` : "성공 감점 없음"}</small>
+      </div>
       <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
         <span className="eyebrow">전체 기한 실패</span>
         <strong style={{ fontSize: "1.8rem", color: deadlineFailures.length ? "#e34b4b" : "inherit" }}>{deadlineFailures.length}건</strong>
@@ -505,7 +543,14 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           >
             {title}
           </h1>
+          {endingRoute ? <p className="muted-copy">{ending?.basis === "closest" ? "결말 안내 · 모든 조건을 채우지 못해 가장 가까운 결말로 정해졌습니다" : [`결말 안내 · ${endingRoute} 결말`, ...endingFacts].join(" · ")}</p> : null}
           {ending ? <h2 style={{ opacity: 0.8, marginTop: "8px" }}>{ending.summary}</h2> : null}
+          {/* r261: only when the 「… 쪽 결말」 line above names a control route (통제 유지·우회) while the server-hall line was never touched. */}
+          {ending?.basis === "conditions" && relayMissedHere && endingRecordFacts(chapter.ending_matrix ?? [], ending.endingId, stats).some((fact) => fact.startsWith("통제 경로")) ? (
+            <p className="muted-copy" data-relay-missed-note="true">
+              위의 ‘{routeValueLabel(stats["route.control"])}’는 앞서 일행이 택해 온 길입니다. 서버홀의 회선은 잠그지도, 우회하지도 못했습니다.
+            </p>
+          ) : null}
           {ending ? <p className="muted-copy">하항은 판교를 떠난 일행이 기록을 들고 향하는 다음 목적지입니다.</p> : null}
           {ending?.closestNote ? <p className="result-ending-basis" data-part1-ending-basis={ending.basis} style={{ margin: "6px 0 0", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)" }}>{ending.closestNote}</p> : null}
           {/* Gamer review 75: the coda track is named under the ending title, with a way to hear it again from the top. */}
@@ -547,12 +592,12 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           {/* Gamer review 100: a finished record says how long it took and how much of the ending set it leaves open. */}
           {isLastChapter && ending && playedMinutes !== null ? (
             <p className="result-run-length" data-part1-run-minutes={playedMinutes} style={{ marginTop: "10px", color: "var(--text-muted)", fontSize: "0.9rem" }}>
-              이번 기록 {formatMinutes(playedMinutes)} · 게임 안에서 {Math.round(Number(store.elapsedHours ?? 0))}시간
+              이번 기록 {activeRunMinutes === null ? "경과" : "활동"} {formatMinutes(playedMinutes)} · 게임 안에서 {Math.round(Number(store.elapsedHours ?? 0))}시간
             </p>
           ) : null}
           {!isLastChapter && chapterMinutes !== null ? (
             <p className="result-run-length" data-part1-chapter-minutes={chapterMinutes} style={{ marginTop: "10px", color: "var(--text-muted)", fontSize: "0.9rem" }}>
-              이 장 {formatMinutes(chapterMinutes)} · 게임 안에서 {Math.max(0, Math.round(Number(store.elapsedHours ?? 0) - Number(store.chapterEnteredAt?.[chapter.chapter_id] ?? 0)))}시간
+              이 장 활동 {formatMinutes(chapterMinutes)} · 게임 안에서 {Math.max(0, Math.round(Number(store.elapsedHours ?? 0) - Number(store.chapterEnteredAt?.[chapter.chapter_id] ?? 0)))}시간
             </p>
           ) : null}
         </header>
@@ -585,6 +630,9 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
             <p className="ending-next__goal" data-complete={hasIncompleteRequired ? "false" : "true"}>
               <b>{readinessTitle}</b> · 필수 목표 {completedRequiredCount}/{requiredObjectives.length || 0}
             </p>
+            {relayMissedHere ? (
+              <p className="ending-next__copy">필수 목표와 따로, 서버홀의 「아크-P 중계 기록」은 {store.questTerminalStates.qt_ch05_relay?.reason === "mission_failure" ? "작전 실패로" : "기한이 지나"} 닫혔습니다.</p>
+            ) : null}
             {hasIncompleteRequired ? (
               <>
                 <ul className="result-readiness-missing" aria-label="남은 필수 목표">
@@ -632,12 +680,14 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                 and these three cards say them again from the record (counts and percentages). On a phone the two blocks were 1,130px in a row at 320. The closing scene stays open; the cards fold behind one 44px row there
                 (closed on phones, open from 721px like the gallery and the discovery record). Nothing is removed: the three cards are in the DOM, one press shows them, and 「후일담·최종 기록 전체 보기」 opens this fold too. */}
             <details className="ending-gallery-fold ending-snapshot-fold" data-part1-ending-snapshot-fold="true" open={metaOpenByDefault}>
-            <summary className="panel-label">결말 스냅샷 · 3장<span className="ending-gallery-fold__hint"> · 사람·관계·다음 문을 기록의 숫자로</span></summary>
+              <summary className="panel-label">결말 스냅샷 · 3장<span className="ending-gallery-fold__hint"> · 생존 상태와 신뢰, 마지막 장의 기록</span></summary>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "12px", marginTop: "10px" }}>
               {([
-                ["사람", endingReceipt.humanCost.text],
-                ["관계", endingReceipt.survivingRelationship.text],
-                ["다음 문", endingReceipt.carryQuestion.text],
+                ["사람", `부상 ${injury}% · 감염 위험 ${infection}% · 기력 ${stamina}`],
+                ["관계", store.flags.ch05_kim_ara_alive
+                  ? `김아라 생존 · 신뢰 ${stats["trust.npc_kim_ara"] ?? 0}`
+                  : `정노아 신뢰 ${stats["trust.npc_jung_noah"] ?? 0}`],
+                ["회수 기록", `이 장에서 확보한 증거 ${evidenceCount}건 · 완료한 의뢰 ${questCount("completed")}건`],
               ] as const).map(([label, text]) => (
                 <article key={label} className="tactical-frame" data-ending-snapshot={label} style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
                   <strong style={{ display: "block", color: "var(--accent-color)" }}>{label}</strong>
@@ -651,8 +701,8 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
 
         {ending && !endingReceipt ? (
           <section className="objective-panel tactical-frame" role="status" data-testid="part1-ending-state-receipt-unavailable" style={{ background: "rgba(0,0,0,0.44)", border: "1px solid rgba(255,176,110,0.28)", marginTop: "16px" }}>
-            <p className="panel-label">결정 요약 생략</p>
-            <p>이 결말로 오는 동안 몇몇 갈림길(예: 공개 자료 접속)을 건너뛰어, 결정 카드 세 장을 채울 기록이 없습니다. 지어낸 요약 대신 위의 후일담과 아래 선택 기록을 남깁니다.</p>
+            <p className="panel-label">이번에 내린 결정</p>
+            <p>아래에서 의뢰와 선택 기록을 펼치면 이번에 고른 길과 그 결과를 볼 수 있습니다.</p>
           </section>
         ) : null}
 
@@ -689,6 +739,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         {phase >= 1 && !isLastChapter ? statTiles : null}
         {/* Row 29 (2026-10-03): the failure line was only in tooltips and the death screen; the settlement says it once, next
             to the two numbers it is about, and louder when either is already past half. */}
+        {phase >= 1 && !isLastChapter && noiseCarryNote ? <p className="result-stats-limit" data-risk={noiseFacts.atLimit ? "high" : "low"} data-part1-result-noise-note="true">{noiseCarryNote}</p> : null}
         {phase >= 1 && !isLastChapter ? (
           <p className="result-stats-limit" data-risk={vitalsPeak >= 50 ? "high" : "low"}>
             {vitalsPeak >= 50
@@ -717,7 +768,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                 <p className="panel-label" data-part1-closed-summary="true">{closedSummary}</p>
                 <ul>
                   {declinedQuests.length ? (
-                    <li data-loss="declined"><b>거절한 의뢰 {declinedQuests.length}건</b><span>{declinedQuests.map(({ quest }) => quest.title).join(" · ")}</span></li>
+                    <li data-loss="declined"><b>포기한 의뢰 {declinedQuests.length}건</b><span>{declinedQuests.map(({ quest }) => quest.title).join(" · ")}</span></li>
                   ) : null}
                   {failedQuests.map(({ quest, failureText }) => (
                     <li key={quest.quest_track_id} data-loss="failed"><b>{quest.title}</b><span>{failureText ?? "실패"}</span></li>
@@ -796,7 +847,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
             <details className="result-record-fold" data-result-fold="quests">
               <summary>
                 <span className="result-record-fold__title">{isLastChapter ? "제5장 의뢰 기록" : "이 장의 의뢰 기록"}</span>
-                <span className="result-record-fold__meta">완료 {questCount("completed")} · 진행 {questCount("active")} · 거절 {questCount("declined")} · 놓침 {questCount("missed")} · 실패 {questCount("failed")}</span>
+                <span className="result-record-fold__meta">완료 {questCount("completed")} · 미완료 {questCount("active")} · 포기 {questCount("declined")} · 놓침 {questCount("missed")} · 실패 {questCount("failed")}</span>
               </summary>
               <QuestJournal variant="result" />
             </details>
@@ -826,7 +877,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
               <summary>선택·판정 기록 전체 보기</summary>
               {phase >= 2 && decisionReceipt.length > 0 ? (
                 <div className="result-audit-part" data-testid="part1-decision-receipt">
-                  <h3 className="result-audit-part__title">선택 계보 · 비용 영수증</h3>
+                  <h3 className="result-audit-part__title">마지막 장에서 고른 것과 치른 값</h3>
                   {decisionReceiptList}
                 </div>
               ) : null}
@@ -835,7 +886,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                 <ol style={{ margin: "10px 0 0", paddingLeft: "22px", display: "grid", gap: "10px" }}>
                   {endingReceipt.decisive.map((row, index) => (
                     <li key={row.refs[0]?.key ?? index} data-decisive={index} data-ref-count={row.refs.length}>
-                      <strong style={{ display: "block", color: "#ffb06e" }}>{row.label}</strong>
+                      <strong style={{ display: "block", color: "#ffb06e" }}>{endingChoiceLabel(row)}</strong>
                       <span>{row.text}</span>
                     </li>
                   ))}
@@ -857,7 +908,8 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                 <div className="result-audit-part" data-audit-part="ending-reasons">
                   <h3 className="result-audit-part__title">결말 판정 근거</h3>
                   <ul style={{ margin: "10px 0 0", paddingLeft: "18px", lineHeight: 1.7, color: "var(--text-muted)" }}>
-                    {ending.reasons.map((reason) => <li key={reason}>{reason}</li>)}
+                    {/* r261: 「남은 인적 비용」 in this fold and the basis line under the title already say these two. */}
+                    {endingReasonRows.filter((row) => !row.reason.startsWith("휴식 ") && row.reason !== ending.closestNote).map((row) => row.node)}
                   </ul>
                 </div>
               ) : null}
@@ -870,14 +922,14 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
               <summary>선택·판정 기록 전체 보기</summary>
               {phase >= 2 && decisionReceipt.length > 0 ? (
                 <div className="result-audit-part" data-testid="part1-decision-receipt">
-                  <h3 className="result-audit-part__title">선택 계보 · 비용 영수증</h3>
+                  <h3 className="result-audit-part__title">마지막 장에서 고른 것과 치른 값</h3>
                   {decisionReceiptList}
                 </div>
               ) : null}
               <div className="result-audit-part" data-audit-part="ending-reasons">
                 <h3 className="result-audit-part__title">결말 판정 근거</h3>
                 <ul style={{ margin: "10px 0 0", paddingLeft: "18px", lineHeight: 1.7, color: "var(--text-muted)" }}>
-                  {ending.reasons.map((reason) => <li key={reason}>{reason}</li>)}
+                  {endingReasons}
                 </ul>
               </div>
             </details>

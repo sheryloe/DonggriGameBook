@@ -1,7 +1,7 @@
 // r215 gap #2: a good save passes the shape check; broken copies are rejected and the last good copy is restored.
 async function main() {
   const R = "file:///G:/Donggri_DevDrive/repos/DonggrolGameBook";
-  const { part1SaveShapeProblem, createPart1SafeStateStorage } = await import(`${R}/apps/part1/src/store/part1SafeStorage`);
+  const { part1SaveShapeProblem, createPart1SafeStateStorage, part1SaveFileProblem, importPart1SaveFile, getPart1SaveState, getPart1LastSaveFailed } = await import(`${R}/apps/part1/src/store/part1SafeStorage`);
   // r253 (regression repair): the original run walked real saves under F:/temp/eval-r214 and F:/temp/r215/saves, which no longer exist, and used one of them as the "good" copy.
   // Those files are not reproduced here and no real save is read: the good copy is built in this test from the current save contract (version-8 envelope, every core field the
   // engine reads without a guard, in the kind it reads), so the shape check, the broken-copy rejection and the restore are checked against the contract, not against a player's file.
@@ -47,6 +47,53 @@ async function main() {
   if (!normal) failures.push("normal_path_touched");
   const brokenProblems = [["completedEvents", (st: any) => { st.completedEvents = "BROKEN"; }], ["inventory", (st: any) => { st.inventory = {}; }], ["stats", (st: any) => { st.stats = null; }], ["flags", (st: any) => { st.flags = []; }], ["elapsedHours", (st: any) => { st.elapsedHours = "12"; }], ["day", (st: any) => { st.day = null; }], ["visitedNodes", (st: any) => { st.visitedNodes = 3; }]] as Array<[string, (s: any) => void]>;
   for (const [field, mutate] of brokenProblems) { const st = structuredClone(goodState) as any; mutate(st); if (part1SaveShapeProblem(st) !== field) failures.push(`shape_problem_not_named:${field}`); }
+  // r262: a chapter outside Part 1 is a broken record; no chapter (null or absent) and CH01~CH05 are not.
+  for (const id of [null, undefined, "CH01", "CH02", "CH03", "CH04", "CH05"]) if (part1SaveShapeProblem({ ...goodState, currentChapterId: id }) !== null) failures.push(`chapter_rejected:${id}`);
+  for (const id of ["CH99", "CH00", "CH06", "ch01", "", 2]) {
+    const bad = JSON.stringify({ state: { ...goodState, currentChapterId: id }, version: 8 });
+    for (const k of Object.keys(mem)) delete mem[k]; mem["save"] = bad; mem["save:last-valid"] = goodStr;
+    if (part1SaveShapeProblem(JSON.parse(bad).state) !== "currentChapterId") failures.push(`chapter_accepted:${id}`);
+    if (safe.getItem("save") !== goodStr) failures.push(`chapter_backup_not_restored:${id}`);
+    if (part1SaveFileProblem(bad) === null) failures.push(`chapter_import_accepted:${id}`);
+    safe.setItem("save", goodStr);
+    if (mem["save:quarantine"] !== bad || mem["save:last-valid"] !== goodStr) failures.push(`chapter_original_lost:${id}`);
+  }
+  // r262: an unreadable record is never replaced unless one of the two quarantine slots holds it.
+  const older = "{older-broken", newer = JSON.stringify({ state: goodState, version: 9 }), third = "{third-broken";
+  const reset = (entries: Record<string, string>) => { for (const k of Object.keys(mem)) delete mem[k]; Object.assign(mem, entries); };
+  const slots = () => Object.keys(mem).filter((k) => k.includes("quarantine")).sort().join(",");
+  // slot 1 already full, no backup: start-up keeps both, and the new run's writes add no more copies
+  reset({ save: newer, "save:quarantine": older });
+  safe.getItem("save"); safe.getItem("save"); safe.setItem("save", goodStr); safe.setItem("save", goodStr);
+  if (mem["save:quarantine"] !== older || mem["save:quarantine-2"] !== newer || mem["save"] !== goodStr || slots() !== "save:quarantine,save:quarantine-2") failures.push("second_original_not_kept");
+  // the same, restored from a backup: the first write keeps the unreadable record
+  reset({ save: newer, "save:quarantine": older, "save:last-valid": goodStr });
+  safe.getItem("save"); safe.setItem("save", goodStr);
+  if (mem["save:quarantine"] !== older || mem["save:quarantine-2"] !== newer) failures.push("second_original_not_kept_with_backup");
+  // already kept: no duplicate
+  reset({ save: older, "save:quarantine": older });
+  safe.getItem("save"); safe.setItem("save", goodStr);
+  if (slots() !== "save:quarantine" || mem["save"] !== goodStr) failures.push("duplicate_quarantine");
+  // both slots full: nothing is written, the player is told, and it stays that way on retry
+  reset({ save: third, "save:quarantine": older, "save:quarantine-2": newer });
+  safe.getItem("save");
+  const bootMessage = getPart1SaveState().message;
+  safe.setItem("save", goodStr); safe.setItem("save", goodStr);
+  if (mem["save"] !== third || mem["save:quarantine"] !== older || mem["save:quarantine-2"] !== newer || Object.keys(mem).length !== 3) failures.push("full_slots_overwritten");
+  if (getPart1SaveState().status !== "degraded" || getPart1SaveState().code !== "readback" || !getPart1LastSaveFailed() || !bootMessage.includes("보관하지 못해")) failures.push("full_slots_silent");
+  // import goes through the same rule
+  if (importPart1SaveFile(storage, "save", goodStr).ok || mem["save"] !== third) failures.push("import_overwrote_unkept");
+  // storage refuses the copy (quota) or drops it silently: the record stays
+  for (const mode of ["quota", "ignored"]) {
+    reset({ save: third });
+    const refusing = { getItem: (k: string) => mem[k] ?? null, removeItem: (k: string) => { delete mem[k]; }, setItem: (k: string, v: string) => { if (!k.includes("quarantine")) mem[k] = v; else if (mode === "quota") throw Object.assign(new Error("full"), { name: "QuotaExceededError" }); } } as unknown as Storage;
+    const limited = createPart1SafeStateStorage(refusing);
+    limited.getItem("save"); limited.setItem("save", goodStr);
+    if (mem["save"] !== third || getPart1SaveState().status !== "degraded" || (mode === "quota" && getPart1SaveState().code !== "quota")) failures.push(`refused_copy_overwritten:${mode}`);
+  }
+  // import with a free slot keeps the unreadable record first (last: a successful import stops this page's writes)
+  reset({ save: third, "save:quarantine": older });
+  if (!importPart1SaveFile(storage, "save", goodStr).ok || mem["save:quarantine-2"] !== third || mem["save"] !== goodStr) failures.push("import_lost_unreadable");
   console.log(JSON.stringify({ files, envelopes, rejected, bare, bareRejected, results, normalPathUntouched: normal, fixture: "in-test version-8 contract fixture; no real save read", failures }, null, 1));
   if (failures.length) { console.error(`[safe-storage-r215] FAIL ${failures.join(",")}`); process.exitCode = 1; }
 }

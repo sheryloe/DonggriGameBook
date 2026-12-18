@@ -219,6 +219,26 @@ export function surePriceDeltas(pattern: EncounterPattern, chance: number, floor
   return points > 0 ? { [SURE_PRICE.stat]: SURE_PRICE.sign * points } : {};
 }
 
+/**
+ * r259: in the first two chapters a missed read in an ordinary fight hurts less. The two base observation cards lead the first hand, and watch_cycle's failure was +33 injury / +17 infection
+ * beside +3..5 on the other cards, so a new player's first press could cost a third of the gauge. Injury and infection of their failed or partial result are multiplied by this
+ * (watch_cycle failure: CH01 +17 / +8, CH02 +25 / +12). Bosses and chapters 3-5 keep the full price; the fatal severity and noise are untouched.
+ */
+export const EARLY_READ_EXPOSURE_FACTOR: Readonly<Record<string, number>> = { CH01: 0.5, CH02: 0.75 };
+
+/**
+ * r259: noise could only be taken off by resting. A card that hides (stealth tag, not a boss weakness card) now takes some off when it succeeds; the long-odds ones
+ * (base chance under QUIET_LONG_ODDS_UNDER) take off more, so the quiet card is a choice against the surest card of the hand. It never takes off more than there is.
+ * It is part of the success statDeltas, so the card face, the applied result and the settlement read the same number.
+ */
+export const QUIET_NOISE_RELIEF = 2;
+export const QUIET_LONG_ODDS_NOISE_RELIEF = 5;
+export const QUIET_LONG_ODDS_UNDER = 0.6;
+export function quietNoiseRelief(pattern: EncounterPattern, noise: number): number {
+  if (!pattern.tags.includes("stealth") || pattern.bossProfile) return 0;
+  return Math.min(Math.max(0, noise || 0), pattern.baseChance < QUIET_LONG_ODDS_UNDER ? QUIET_LONG_ODDS_NOISE_RELIEF : QUIET_NOISE_RELIEF);
+}
+
 /** WI-187 (C-20): stamina 0 is a real cost — worse odds and heavier exposure — while listen_direction stays the zero-cost fallback. */
 export const EXHAUSTION_CHANCE_PENALTY = 0.1;
 export const EXHAUSTION_EXPOSURE_MULTIPLIER = 1.5;
@@ -659,6 +679,11 @@ export function resolveEncounterPattern(
   if (adjusted.exposure && pattern.id === "listen_direction") {
     adjusted.exposure.infection = Math.min(adjusted.exposure.infection, 4 + Math.max(0, context.stamina ?? 100));
   }
+  const earlyRead = !context.isBoss && BASE_OBSERVATION_PATTERN_SET.has(pattern.id) ? EARLY_READ_EXPOSURE_FACTOR[context.chapterId ?? ""] : undefined;
+  if (adjusted.exposure && earlyRead !== undefined) {
+    adjusted.exposure.injury = Math.ceil(adjusted.exposure.injury * earlyRead);
+    adjusted.exposure.infection = Math.ceil(adjusted.exposure.infection * earlyRead);
+  }
   adjusted.exposure = exhaustionAdjustedExposure(adjusted.exposure, context);
   const exposureStatDeltas = exposureDeltas(adjusted.exposure, context);
   const stateOutcome = encounterPatternStateOutcome(pattern.id, outcome);
@@ -667,6 +692,7 @@ export function resolveEncounterPattern(
     exposureStatDeltas,
     stateOutcome.statDeltas,
     outcome === "success" ? surePriceDeltas(pattern, chance, context.sureFloor, context.stamina) : {},
+    outcome === "success" ? { noise: -quietNoiseRelief(pattern, context.noise) } : {},
   );
   const nextInjury = context.injury + (statDeltas.injury ?? 0);
   const nextInfection = context.infection + (statDeltas.infection ?? 0);

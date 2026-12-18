@@ -156,7 +156,10 @@ export function withDirectionParticle(noun: string): string {
 export function strainDisplayName(text: string): string {
   // r245 (rubric 30): two chapter-3 previews call reputation.jamsil_lower 「지하층 평판」 while every card chip, 내 정보 and the other 20 chapter lines call it 「(잠실) 아래층 평판」 (PART1_NAME_CONCORDANCE_R220.md: 화면 표기 「아래층」).
   // Display only, like the line above: the stored text is not rewritten, and 「지하층」 as the name of a floor (without 「평판」) is left alone.
-  return text.replace(/긴장(?=(?:이|가|은|는)?\s*[+-]?\d)/gu, "누적 부담").replace(/지하층 평판/gu, "아래층 평판").replace(/연민 점수|연민 성향/gu, "구조 성향").replace(/부상 누적/gu, "부상").replace(/기력 여분/gu, "기력");
+  return text.replace(/긴장(?=(?:이|가|은|는)?\s*[+-]?\d)/gu, "누적 부담").replace(/지하층 평판/gu, "아래층 평판").replace(/(연민|진실) (?:점수|성향)([가와는를])?/gu, (_, axis: string, particle: string) => {
+    const suffix: Record<string, string> = { 가: "이", 와: "과", 는: "은", 를: "을" };
+    return (axis === "연민" ? "구조 성향" : "진실 성향") + (suffix[particle] ?? "");
+  }).replace(/정신력/gu, "판단력").replace(/진실 루트/gu, "진실 경로").replace(/부상 누적/gu, "부상").replace(/기력 여분/gu, "기력");
 }
 
 /**
@@ -221,10 +224,10 @@ export const TERM_GUIDE: readonly TermGuideEntry[] = [
   },
   {
     key: "pressure",
-    label: "접근 압박",
+    label: "압박",
     chips: [],
     short: "",
-    body: () => "교전에서 감염체가 얼마나 가까이 왔는지 보여 주는 막대입니다. 0이 되면 빠져나가고 교전이 끝납니다. 카드가 실패하거나 숨을 고르는 동안에는 올라갑니다. 전투 화면의 막대에 「접근 압박 · 0이면 이탈」이라고 적혀 있습니다.",
+    body: () => "교전에서 감염체가 얼마나 가까이 왔는지 보여 주는 막대입니다. 압박이 0%가 되면 이탈해 교전이 끝납니다. 카드가 실패하거나 숨을 고르는 동안에는 올라갑니다.",
   },
   {
     key: "contamination",
@@ -245,6 +248,6 @@ export const TERM_GUIDE: readonly TermGuideEntry[] = [
     label: "기력",
     chips: [],
     short: "",
-    body: () => "교전 카드와 무리한 행동을 쓸 때 줄어듭니다. 손패에서 성공률이 가장 낮은 카드보다 4%p 넘게 높은 카드는 성공해도 기력이 더 듭니다(카드에 「성공해도 기력 −N」, 그 위로 약 3%p마다 1, 6부터는 10%p마다 1, 많아야 8, 기력이 40 아래로 내려가면 줄어 10 이하에서는 없습니다). 손패에는 값이 없는 카드가 늘 하나 있습니다. 0이 되면 탈진해서 쓸 수 있는 카드가 줄어듭니다. 교전 중 숨 고르기, 은신처 휴식, 장이 바뀔 때의 하룻밤으로 회복합니다.",
+    body: () => "교전 카드와 무리한 행동을 쓸 때 줄어듭니다. 손패에서 성공률이 가장 낮은 카드보다 4%p 넘게 높은 카드는 성공해도 기력이 더 듭니다(카드에 「성공해도 기력 −N」, 그 위로 약 3%p마다 1, 6부터는 10%p마다 1, 많아야 8, 기력이 40 아래로 내려가면 줄어 10 이하에서는 없습니다). 가장 낮은 카드는 추가 비용이 없습니다. 「성공해도 기력 −N」은 기본 비용과 추가 비용을 합친 값입니다. 0이 되면 탈진해서 쓸 수 있는 카드가 줄어듭니다. 교전 중 숨 고르기, 은신처 휴식, 장이 바뀔 때의 하룻밤으로 회복합니다.",
   },
 ];

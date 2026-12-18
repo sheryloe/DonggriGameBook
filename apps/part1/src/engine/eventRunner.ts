@@ -1,4 +1,4 @@
-import { killedFailureBody, turnedFailureBody, useGameStore } from "../store/gameStore";
+import { capturePreBattle, forgetPreBattle, killedFailureBody, turnedFailureBody, useGameStore } from "../store/gameStore";
 import { BattleState, Chapter, Choice, CriticalFailureSource, Effect, EvidenceArchiveSource, GameEvent, LastChoiceMutationSource, LastChoiceReceipt, LootTable, MapNode } from "../types/game";
 import { contentLoader } from "../loaders/contentLoader";
 import { isRestEligibleNode } from "../utils/survival";
@@ -157,15 +157,22 @@ class EventRunner {
       return;
     }
 
-    const availableEvents = (node.event_ids ?? []).map((eventId) => chapter.events.find((event) => event.event_id === eventId)).filter((event): event is GameEvent => Boolean(event && this.canTriggerEvent(event))).sort((left, right) => right.priority - left.priority);
-    if (availableEvents.length > 0) {
-      this.triggerEvent(availableEvents[0].event_id);
+    const [first] = this.openableEvents(chapter, node);
+    // r260: walking into a place where only a finished search is left does not spend one; a press on the current place opens it.
+    const passingSearch = Boolean(first && previousNode && previousNode.node_id !== nodeId && useGameStore.getState().completedEvents.includes(first.event_id));
+    if (first && !passingSearch) {
+      this.triggerEvent(first.event_id);
       return;
     }
-    // Nothing openable here: say why a gated key event stays shut instead of returning silently.
+    // Nothing opens here: say why a gated key event stays shut instead of returning silently.
     const lockedHere = this.lockedKeyEvents(chapter, node);
     for (const locked of lockedHere) {
       store.appendSurvivalLog(`잠긴 사건: ${locked.title} — ${locked.reason}`);
+    }
+    if (passingSearch) {
+      store.appendSurvivalLog(`선택 탐색 보류: ${node.name}에서는 아직 다시 수색하지 않았다. 현재 위치를 다시 누르면 수색한다(추가 탐색 1회).`);
+      store.setScreen("CHAPTER_MAP");
+      return;
     }
     if (chapter.exit_node_ids?.includes(nodeId)) {
       // WI-156: arriving at the exit with the boss/extraction still gated defers once; only the
@@ -180,6 +187,15 @@ class EventRunner {
       return;
     }
     store.setScreen("CHAPTER_MAP");
+  }
+
+  /** The scenes a place can open now, first one first: unfinished scenes before a finished repeat search, then by priority. The map reads the same order. */
+  openableEvents(chapter: Chapter, node: MapNode | undefined): GameEvent[] {
+    const done = useGameStore.getState().completedEvents;
+    return (node?.event_ids ?? [])
+      .map((eventId) => chapter.events.find((event) => event.event_id === eventId))
+      .filter((event): event is GameEvent => Boolean(event && this.canTriggerEvent(event)))
+      .sort((left, right) => Number(done.includes(left.event_id)) - Number(done.includes(right.event_id)) || right.priority - left.priority);
   }
 
   /** Key events (boss/extraction priority ≥ 70) at a node that exist but currently fail their conditions. */
@@ -348,6 +364,7 @@ class EventRunner {
       store.completeEvent(event.event_id);
       this.settleRepeatAction(event, wasRepeatAttempt);
       store.endBattle();
+      forgetPreBattle(); // r260: a settled fight is never rewound.
       const nextEventId = battle.pendingChoiceId
         ? battle.pendingNextEventId ?? pendingChoice?.next_event_id ?? event.next_event_id ?? null
         : event.next_event_id ?? event.choices?.[0]?.next_event_id ?? null;
@@ -375,6 +392,7 @@ class EventRunner {
       latestStore.failRun({ kind: "killed", title: "움직임이 끊긴 기록", body: killedFailureBody(latestStore.currentChapterId, latestStore.currentNodeId) });
       return;
     }
+    forgetPreBattle(); // r260: the run survived the defeat, so its cost stays.
     if (keyDefeat) {
       latestStore.appendSurvivalLog(`조우 패배: ${event.title} — 상처를 안고 물러났다. 숨을 고른 뒤 다시 도전할 수 있다.`);
       if (this.presentDeadlineConsequence("CHAPTER_MAP")) return;
@@ -419,6 +437,8 @@ class EventRunner {
     const store = useGameStore.getState();
     const wasRepeatAttempt = Boolean(event?.repeatable && store.completedEvents.includes(event.event_id));
     if (event && this.isCombatEvent(event) && choice.resolution_mode !== "bypass") {
+      // r260: every boss scene opens its fight from a choice, so this is the one place a boss retry point is taken (not after a reload's resume).
+      if (event.event_type === "boss") capturePreBattle();
       this.startBattle(event.combat?.encounter_table_id ?? "default_enemy", {
         sourceEventId: event.event_id,
         pendingChoiceId: choice.choice_id,
@@ -520,10 +540,8 @@ class EventRunner {
     const store = useGameStore.getState();
     const chapter = contentLoader.getChapter(store.currentChapterId ?? "");
     const node = chapter?.nodes.find((entry) => entry.node_id === store.currentNodeId);
-    const nextMandatory = (node?.event_ids ?? [])
-      .map((eventId) => chapter?.events.find((event) => event.event_id === eventId))
-      .filter((event): event is GameEvent => Boolean(event && Number(event.priority ?? 0) >= 70 && this.canTriggerEvent(event)))
-      .sort((left, right) => right.priority - left.priority)[0];
+    // A finished repeat search is never mandatory, whatever its priority.
+    const nextMandatory = chapter ? this.openableEvents(chapter, node).find((event) => Number(event.priority ?? 0) >= 70 && !store.completedEvents.includes(event.event_id)) : undefined;
     store.setEvent(null);
     if (nextMandatory) {
       this.triggerEvent(nextMandatory.event_id);

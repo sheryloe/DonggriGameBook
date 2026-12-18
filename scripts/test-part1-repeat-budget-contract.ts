@@ -85,4 +85,25 @@ assert.equal(useGameStore.getState().fieldActionBudget, 1, "legacy placeholder 1
 await eventRunner.enterChapter("CH02");
 assert.equal(useGameStore.getState().fieldActionBudget, 2, "chapter entry must initialize authored budget");
 
+// r260: a finished repeat search (p85) must not hide an unfinished scene of the same place (p80/p60), and walking into a place with only the finished search left must not open it.
+const serverHall = await contentLoader.ensureChapter("CH05");
+const purge = serverHall.events.find((event) => event.event_id === "EV_CH05_SERVER_PURGE") as GameEvent;
+const hall = serverHall.nodes.find((node) => node.node_id === purge.node_id)!;
+const neighbor = serverHall.nodes.find((node) => node.connections.some((edge) => edge.to === hall.node_id))!;
+function enterHall(from: string, completedEvents: string[]) {
+  useGameStore.setState({ currentChapterId: "CH05", currentNodeId: from, currentEventId: null, currentScreenId: "CHAPTER_MAP", visitedNodes: [from, hall.node_id], completedEvents, flags: {}, fieldActionBudget: 2, pendingTravel: null, pendingDeadlineEvent: null, battleState: null, failureState: null });
+  eventRunner.enterNode(hall.node_id);
+}
+for (const from of [hall.node_id, neighbor.node_id]) {
+  enterHall(from, [purge.event_id]);
+  assert.equal(useGameStore.getState().currentEventId, "EV_CH05_DATA_ACCESS", "unfinished scene opens before the finished search");
+}
+const onlySearch = [purge.event_id, "EV_CH05_DATA_ACCESS", "EV_CH05_DATA_SANITIZE"];
+enterHall(neighbor.node_id, onlySearch);
+assert.equal(useGameStore.getState().currentScreenId, "CHAPTER_MAP", "walking in must not start a repeat search");
+assert.equal(useGameStore.getState().currentNodeId, hall.node_id);
+assert.equal(useGameStore.getState().fieldActionBudget, 2);
+eventRunner.enterNode(hall.node_id);
+assert.equal(useGameStore.getState().currentEventId, purge.event_id, "a second press opens the repeat search");
+
 console.log("[part1-repeat-budget-contract] PASS first=free repeats=2 exhausted=closed legacy100=clamped chapter-entry=2");

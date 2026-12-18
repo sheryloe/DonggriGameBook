@@ -14,7 +14,7 @@ const {eventRunner}=await import('../apps/part1/src/engine/eventRunner');
 await contentLoader.loadAll();
 for (const id of ['CH01','CH02','CH03','CH04','CH05']) await contentLoader.ensureChapter(id);
 Object.defineProperty(globalThis,'window',{configurable:true,value:{setTimeout,clearTimeout,dispatchEvent:()=>true,addEventListener:()=>{},removeEventListener:()=>{}}});
-Object.defineProperty(globalThis,'document',{configurable:true,value:{hidden:true,visibilityState:'hidden',addEventListener:()=>{},removeEventListener:()=>{}}});
+Object.defineProperty(globalThis,'document',{configurable:true,value:{baseURI:'http://localhost/',hidden:true,visibilityState:'hidden',addEventListener:()=>{},removeEventListener:()=>{}}});
 const initial=structuredClone(Object.fromEntries(Object.entries(useGameStore.getState()).filter(([,v])=>typeof v!=='function')));
 const S=()=>useGameStore.getState();
 const rows:any[]=[];

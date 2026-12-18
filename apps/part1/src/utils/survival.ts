@@ -401,11 +401,23 @@ const SIGNAL_RELAY_MISSED_TEXT = {
   secondRelationship: "이들은 아직 서로를 다 믿지 않는다. 그래서 회선을 어떻게 다룰지는 누구 한 사람이 정하지 않고, 조건을 모두가 보는 앞에서 적어 두고 정하기로 한다.",
   carryQuestion: "하항의 통로는 좁다. 일행은 입구에서 끝내지 못한 중계 임무부터 말하고, 회선을 어떻게 할지는 그 자리에서 벽에 적어 정하기로 했다.",
 } as const;
+// A bypass on the route axis can come from the CH04 sorting line. It does not prove a CH05 relay decision.
+const MIRROR_RELAY_MISSED_TEXT = {
+  summary: "기록을 들고 김아라와 함께 빠져나왔다. 중계 임무는 끝내지 못했다.",
+  humanCost: "김아라는 중계 기록의 빈칸 앞에서 펜을 멈췄다. 회선을 잠그거나 우회한 기록이 없어, 그 뒤로 누구에게 연락이 닿았는지 적을 수 없었다.",
+} as const;
+const SMUGGLER_RELAY_MISSED_TEXT = {
+  summary: "위조 통행권을 들고 뒷길로 살아 나왔다. 중계 임무는 끝내지 못했고 정노아에게 빚이 남았다.",
+  humanCost: "위조 통행권으로 검문소는 지났지만, 중계 기록은 끝내 채우지 못했다. 다음 검문소에서도 일행의 이름을 확인하려면 정노아에게 손을 벌려야 했다.",
+  firstRelationship: "정노아와는 서로의 약점을 아는 거래 상대로 남았다. 빚이 얼마인지는 정노아의 장부에만 적혀 있다.",
+} as const;
 interface ClosestEndingText { summary: string; humanCost: string; firstRelationship?: string; secondRelationship?: string; carryQuestion?: string }
+const isTruthCondition = (condition: string) => /^route\.truth=/u.test(condition);
+const isEvidenceCondition = (condition: string) => /part1_evidence_bundle_complete|part1_hidden_evidence_ch05/u.test(condition);
 export function closestEndingText(endingId: string, basis: string, unmetConditions: readonly string[], routeTruth?: unknown): ClosestEndingText | null {
   if (basis !== "closest") return null;
-  const unmetTruth = unmetConditions.some((condition) => /^route\.truth=/u.test(condition));
-  const unmetEvidence = unmetConditions.some((condition) => /part1_evidence_bundle_complete|part1_hidden_evidence_ch05/u.test(condition));
+  const unmetTruth = unmetConditions.some(isTruthCondition);
+  const unmetEvidence = unmetConditions.some(isEvidenceCondition);
   if (endingId === "P1_END_MIRROR_WITNESS") {
     if (unmetTruth) return unmetEvidence
       ? { summary: MIRROR_WITHOUT_TRUTH_TEXT.summaryAndEvidence, humanCost: MIRROR_WITHOUT_TRUTH_TEXT.humanCostAndEvidence, firstRelationship: MIRROR_WITHOUT_TRUTH_TEXT.firstRelationship, carryQuestion: MIRROR_WITHOUT_TRUTH_TEXT.carryQuestion }
@@ -478,13 +490,33 @@ export function selectPart1Ending(
     : "잃은 증거와 생존 부담이 다음 지역에서 치러야 할 대가를 설명한다.";
 
   const ashenRecord = rule.ending_id === "P1_END_ASHEN_ESCAPE" ? ashenRecordText(endingState.flags) : null;
-  const authoredClosestText = closestEndingText(rule.ending_id, resolution.basis, resolution.unmetConditions, state.stats["route.truth"]);
-  const relayMissed = ch05RelayMissed(state);
-  const closestText: ClosestEndingText | null = rule.ending_id === "P1_END_CONTROLLED_PASSAGE" && relayMissed
-    ? authoredClosestText ? CONTROLLED_RELAY_MISSED_TRUTH_DISCLOSED_TEXT : { summary: rule.summary, ...CONTROLLED_RELAY_MISSED_TEXT }
-    : rule.ending_id === "P1_END_SIGNAL_KEEPERS" && relayMissed
-      ? SIGNAL_RELAY_MISSED_TEXT
-      : authoredClosestText;
+  let closestText = closestEndingText(rule.ending_id, resolution.basis, resolution.unmetConditions, state.stats["route.truth"]);
+  if (ch05RelayMissed(state)) {
+    switch (rule.ending_id) {
+      case "P1_END_CONTROLLED_PASSAGE":
+        closestText = closestText ? CONTROLLED_RELAY_MISSED_TRUTH_DISCLOSED_TEXT : { summary: rule.summary, ...CONTROLLED_RELAY_MISSED_TEXT };
+        break;
+      case "P1_END_SIGNAL_KEEPERS":
+        closestText = SIGNAL_RELAY_MISSED_TEXT;
+        break;
+      case "P1_END_MIRROR_WITNESS": {
+        const missingTruth = resolution.unmetConditions.some(isTruthCondition);
+        const missingEvidence = resolution.unmetConditions.some(isEvidenceCondition);
+        const loss = missingTruth
+          ? missingEvidence ? "진실은 바깥에 알리지 못했고 증거도 다 챙기지 못했다." : "진실은 바깥에 알리지 못했다."
+          : missingEvidence ? "증거는 다 챙기지 못했다." : null;
+        closestText = {
+          ...closestText,
+          ...MIRROR_RELAY_MISSED_TEXT,
+          summary: loss ? `김아라와 함께 빠져나왔다. ${loss} 중계 임무도 끝내지 못했다.` : MIRROR_RELAY_MISSED_TEXT.summary,
+        };
+        break;
+      }
+      case "P1_END_SMUGGLER_TIDE":
+        closestText = closestText ? { ...SMUGGLER_RELAY_MISSED_TEXT, summary: closestText.summary } : SMUGGLER_RELAY_MISSED_TEXT;
+        break;
+    }
+  }
   const unmetText = resolution.unmetConditions.map(unmetEndingConditionText).join(" · ");
   // r221: when no ending's conditions were all met, say so once and name what the record lacked. The closest ending is chosen by the shared resolver (fewest unmet conditions, a person/relay/forgery
   // condition never unmet, ties by priority); the default ending is only taken when none is near.

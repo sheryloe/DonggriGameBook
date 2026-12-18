@@ -13,18 +13,36 @@ const chapters = Object.fromEntries(await Promise.all(chapterIds.map(async (chap
   const body = await fs.readFile(path.join("private", "content", "data", "chapters", `${chapterId.toLowerCase()}.json`), "utf8");
   return [chapterId, JSON.parse(body)];
 })));
-// r252/r253: when the chapter 5 relay quest expired with neither lock nor bypass, the app replaces some closing lines. These routes never open the relay, so the expectation reads the app's own texts.
-const survivalSource = await fs.readFile(path.join("apps", "part1", "src", "utils", "survival.ts"), "utf8");
-const relayMissedText = (name) => {
-  const match = survivalSource.match(new RegExp(`const ${name} = (\\{[\\s\\S]*?\\}) as const;`, "u"));
-  if (!match) throw new Error(`relay_missed_text_not_found:${name}`);
-  return new Function(`return (${match[1]});`)();
-};
-const RELAY_MISSED_VARIANTS = {
-  P1_END_SIGNAL_KEEPERS: [relayMissedText("SIGNAL_RELAY_MISSED_TEXT")],
-  P1_END_CONTROLLED_PASSAGE: [relayMissedText("CONTROLLED_RELAY_MISSED_TEXT"), relayMissedText("CONTROLLED_RELAY_MISSED_TRUTH_DISCLOSED_TEXT")],
-};
-const relayMissedScene = (authored, variant) => [variant.humanCost ?? authored[0], variant.firstRelationship ?? authored[1], variant.secondRelationship ?? authored[2], variant.carryQuestion ?? authored.at(-1)];
+// Independent expectations for these five dispatch plans. A route axis inherited from
+// an earlier chapter cannot stand in for the player's CH05 relay decision.
+function expectedScene(endingId, authored, state) {
+  if (!state.failed.includes("qt_ch05_relay") || state.completed.some((id) =>
+    id === "EV_CH05_ARC_RELAY_OUTCOME_CH05_RELAY_LOCK" || id === "EV_CH05_ARC_RELAY_OUTCOME_CH05_RELAY_BYPASS"
+  )) return authored;
+  const scene = [...authored];
+  switch (endingId) {
+    case "P1_END_MIRROR_WITNESS":
+      scene[0] = "김아라는 중계 기록의 빈칸 앞에서 펜을 멈췄다. 회선을 잠그거나 우회한 기록이 없어, 그 뒤로 누구에게 연락이 닿았는지 적을 수 없었다.";
+      break;
+    case "P1_END_SMUGGLER_TIDE":
+      scene[0] = "위조 통행권으로 검문소는 지났지만, 중계 기록은 끝내 채우지 못했다. 다음 검문소에서도 일행의 이름을 확인하려면 정노아에게 손을 벌려야 했다.";
+      scene[1] = "정노아와는 서로의 약점을 아는 거래 상대로 남았다. 빚이 얼마인지는 정노아의 장부에만 적혀 있다.";
+      break;
+    case "P1_END_SIGNAL_KEEPERS":
+      return [
+        "사람과 신호를 함께 지켰다. 하지만 중계 임무를 끝내지 못했고, 회선을 잠그거나 우회한 기록도 남지 않았다. 구조 요청이 들어오는 회선을 앞으로 어떻게 다룰지는 정하지 못한 채 길을 나섰다.",
+        "김아라는 지켜 낸 신호를 안고 서지훈 일행과 함께 남쪽으로 내려간다. 다시는 한 사람이 구조 순서를 혼자 정하게 두지 않겠다고 했다. 듣던 사람들은 대답 대신 각자 들은 호출부호를 한 번씩 소리 내어 읊었다.",
+        "이들은 아직 서로를 다 믿지 않는다. 그래서 회선을 어떻게 다룰지는 누구 한 사람이 정하지 않고, 조건을 모두가 보는 앞에서 적어 두고 정하기로 한다.",
+        "하항의 통로는 좁다. 일행은 입구에서 끝내지 못한 중계 임무부터 말하고, 회선을 어떻게 할지는 그 자리에서 벽에 적어 정하기로 했다.",
+      ];
+    case "P1_END_CONTROLLED_PASSAGE":
+      scene[0] = state.stats["route.truth"] === "truth"
+        ? "명단을 정리한 덕에 대열은 살았다. 진실은 이미 공개됐지만 중계 임무는 완수하지 못했고, 회선을 잠그거나 우회한 기록도 남지 않았다. 명단 밖에서 기다리던 사람들은 문 바깥에 그대로 남았다. 다음 검문선에도 같은 사정으로 기다리는 사람들이 있을 것이다."
+        : "명단을 정리한 덕에 대열은 살았다. 중계 임무는 완수하지 못했고, 회선을 잠그거나 우회한 기록도 남지 않았다. 명단 밖에서 기다리던 사람들은 문 바깥에 그대로 남았다. 다음 검문선에도 같은 사정으로 기다리는 사람들이 있을 것이다.";
+      break;
+  }
+  return scene;
+}
 const eventById = new Map(Object.values(chapters).flatMap((chapter) => chapter.events).map((event) => [event.event_id, event]));
 const titleToEnding = new Map(chapters.CH05.ending_matrix.map((rule) => [rule.title, rule.ending_id]));
 function canonicalize(value) {
@@ -458,11 +476,7 @@ async function runEnding(browser, endingId, expectedDiscoveryCount, verifyNewGam
   const closingSceneLocator = page.locator('[data-testid="part1-ending-closing-scene"] > div > p');
   await closingSceneLocator.first().waitFor({ state: "visible", timeout: 5000 });
   const visibleClosingScene = (await closingSceneLocator.allTextContents()).map((line) => line.trim());
-  const relayMissed = finalBefore.failed.includes("qt_ch05_relay") && !finalBefore.completed.some((id) => id.startsWith("EV_CH05_ARC_RELAY"));
-  const variants = relayMissed ? RELAY_MISSED_VARIANTS[endingId] : null;
-  const expectedClosingScene = variants
-    ? (variants.map((variant) => relayMissedScene(authoredClosingScene, variant)).find((scene) => JSON.stringify(scene) === JSON.stringify(visibleClosingScene)) ?? relayMissedScene(authoredClosingScene, variants[0]))
-    : authoredClosingScene;
+  const expectedClosingScene = expectedScene(endingId, authoredClosingScene, finalBefore);
   const visibleEndingReceipt = await readEndingReceipt(page);
   if (!visibleEndingReceipt) throw new Error(`ending_receipt_missing:${endingId}`);
   await page.waitForFunction((count) => Number(document.querySelector('[data-testid="part1-replay-discovery-archive"]')?.getAttribute("data-discovered-count")) === count, expectedDiscoveryCount, { timeout: 5000 });

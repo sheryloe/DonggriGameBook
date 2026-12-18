@@ -206,7 +206,7 @@ export const InventoryModal: React.FC = () => {
                       <span className="item-name" style={{ color: rarityColor, fontWeight: 900, fontSize: "1.1rem" }}>{itemData?.name_ko ?? item.item_id}</span>
                       <span className="item-qty" style={{ fontFamily: "var(--mono-family)", color: "var(--accent-color)" }}>x{item.quantity}</span>
                     </div>
-                    <p className="item-desc" style={{ fontSize: "0.9rem", marginTop: "4px", color: "var(--text-muted)" }}>{itemData?.description ?? "물자 설명이 아직 기록되지 않았습니다."}</p>
+                    <p className="item-desc" style={{ fontSize: "0.9rem", marginTop: "4px", color: "var(--text-muted)" }}>{itemData?.description?.replace(/^기록국 기록국 /u, "기록국 ") ?? "물자 설명이 아직 기록되지 않았습니다."}</p>
                     <div className="item-meta" style={{ marginTop: "10px", display: "flex", gap: "6px 12px", flexWrap: "wrap", fontSize: "0.7rem", fontFamily: "var(--mono-family)", color: "var(--text-muted)" }}>
                       <span style={{ color: rarityColor }}>[{rarityLabel(rarity)}]</span>
                       {itemData?.weight ? <span>무게: {itemData.weight}kg</span> : null}

@@ -1,5 +1,5 @@
 ﻿import React, { useEffect, useState } from "react";
-import { deathRestartRecovery, hardResetPart1Run, useGameStore } from "../store/gameStore";
+import { deathRestartRecovery, hardResetPart1Run, preBattleRetryState, restorePreBattle, useGameStore } from "../store/gameStore";
 import { eventRunner } from "../engine/eventRunner";
 import { chapterLabel } from "../utils/koreanLabels";
 import { resolveChoiceTargetLabel } from "../utils/choiceEconomy";
@@ -51,6 +51,7 @@ export const FailureScreen: React.FC = () => {
   }, [acknowledged]);
   const [confirmWipe, setConfirmWipe] = useState(false);
   const checkpoint = useGameStore((state) => state.chapterCheckpoint);
+  const battleRetry = useGameStore(preBattleRetryState);
   const checkpointState = checkpoint?.state as { completedEvents?: string[]; questResolutionReceipts?: Record<string, unknown>; evidenceArchive?: Record<string, unknown> } | undefined;
   const failure = failureState ?? {
     kind: "collapsed" as const,
@@ -74,7 +75,12 @@ export const FailureScreen: React.FC = () => {
   const failureChapter = contentLoader.getChapter(failure?.chapterId ?? useGameStore.getState().currentChapterId ?? "");
   const failureNodeName = failureChapter?.nodes.find((node) => node.node_id === failure?.nodeId)?.name ?? "위치 기록 없음";
   // 2026-10-03: a death on the map (no open scene) printed 「마지막 장면: 미확인」; it now reads 「지도 이동 중」.
-  const failureEventTitle = failureChapter?.events.find((event) => event.event_id === failure?.eventId)?.title ?? null;
+  const failureEvent = failureChapter?.events.find((event) => event.event_id === failure?.eventId);
+  const failureEventTitle = failureEvent?.title ?? null;
+  // r260: the boss retry point lives in this tab only; a boss death without it says why the button is missing.
+  // A death on the boss scene without a fight (entry damage, the bypass choice) never had such a point, so it gets no note.
+  const fatalChoice = failureEvent?.choices?.find((choice) => choice.choice_id === failureState?.receipt?.source.choiceId);
+  const battleRetryLost = !battleRetry && failureEvent?.event_type === "boss" && Boolean(checkpoint) && failureState?.receipt?.source.sourceType !== "event_on_enter" && fatalChoice?.resolution_mode !== "bypass";
   const injury = Number(stats.injury ?? 0);
   const receipt = failure.receipt ?? null;
   const fatalAxis = receipt?.exactCause.axis ?? (infection >= 100 ? "infection" : injury >= 100 ? "injury" : null);
@@ -184,6 +190,14 @@ export const FailureScreen: React.FC = () => {
               </section>
               {/* Gamer review 10/93: the chapter restart keeps everything before the chapter; only the fresh run loses it all. */}
               <div className="failure-restart-grid">
+                {battleRetry ? (
+                  <section className="failure-block failure-block--restart" data-failure-battle-retry="true" aria-label="전투 직전에서 다시">
+                    <p className="failure-block__label">전투 직전에서 다시</p>
+                    <p><b>돌아가는 곳</b><span>이 보스전을 고르기 직전. 전투에서 쓴 물자·받은 피해·지난 시간은 되돌아갑니다</span></p>
+                    <p><b>그때 수치</b><span>부상 {Math.ceil(Number(battleRetry.stats?.injury ?? 0))}% · 감염 위험 {Math.ceil(Number(battleRetry.stats?.infection ?? 0))}% · 기력 {Math.round(Number(battleRetry.stats?.stamina ?? 0))} (숨 고르기 회복 없음)</span></p>
+                    <p><b>제한</b><span>이 탭에만 남습니다. 새로고침하거나 닫으면 사라집니다</span></p>
+                  </section>
+                ) : null}
                 {checkpoint ? (
                   <section className="failure-block failure-block--restart" data-failure-checkpoint-loss={checkpointLoss ? "true" : undefined} aria-label="장 시작 지점에서 다시">
                     <p className="failure-block__label">{chapterLabel(checkpoint.chapterId)} 시작 지점에서 다시</p>
@@ -216,6 +230,10 @@ export const FailureScreen: React.FC = () => {
           <button className="primary-action tactical-frame" type="button" onClick={() => { playChoiceSelect(); setAcknowledged(true); }}>손실 내용을 확인했습니다</button>
         ) : (
           <div className="failure-actions" ref={actionsRef} style={{ display: "grid", gap: "10px" }}>
+            {battleRetry ? (
+              <button className="primary-action tactical-frame" type="button" data-failure-retry-battle={failure.eventId} onClick={() => { playChoiceSelect(); if (restorePreBattle()) stopStoryBgm(); }}>전투 직전에서 다시</button>
+            ) : null}
+            {battleRetryLost ? <p data-failure-battle-retry-lost="true">「전투 직전에서 다시」 지점은 남아 있지 않습니다. 이 지점은 저장되지 않아, 새로고침하거나 창을 닫으면 사라집니다.</p> : null}
             {checkpoint ? (
               <button className="primary-action tactical-frame" type="button" data-failure-resume-chapter={checkpoint.chapterId} onClick={() => { playChoiceSelect(); if (useGameStore.getState().restoreChapterCheckpoint() && (useGameStore.setState({ prologueSeen: true }), stopStoryBgm(), true)) void eventRunner.enterChapter(checkpoint.chapterId); }}>
                 {/* 2026-10-03: the card above says what this keeps and loses; the button no longer wraps to two lines on a phone. */}

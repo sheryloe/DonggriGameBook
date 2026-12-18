@@ -116,7 +116,7 @@ export function getCarryLedgerEntries(flags: Record<string, boolean>, currentCha
     const detained = Boolean(flags.baek_dohyeong_detained);
     const expelled = Boolean(flags.baek_dohyeong_expelled);
     const resolved = Boolean(flags.baek_dohyeong_resolved_p1 && flags.baek_dohyeong_network_disabled);
-    rows.push({ id: "baek", label: "백도형 개인선", status: detained ? "구금" : expelled ? "추방" : resolved ? "종결" : "미결", detail: resolved ? "개인 악역은 P1에서 끝났고 책임의 다음 층위만 남습니다." : "위조 유통망의 책임 판정이 남아 있습니다.", resolved });
+    rows.push({ id: "baek", label: "백도형", status: detained ? "구금" : expelled ? "추방" : resolved ? "종결" : "미결", detail: resolved ? "백도형의 위조 유통망은 끊었습니다. 이제 그 뒤에 누가 있었는지 밝혀야 합니다." : "위조 유통망을 누가 움직이는지 더 알아봐야 합니다.", resolved });
     const ledger = Boolean(flags.baek_ledger_seized);
     const forge = Boolean(flags.baek_forge_destroyed);
     rows.push({ id: "baek-evidence", label: "위조 유통 증거", status: ledger ? "장부 압수" : forge ? "설비 파괴" : "미확보", detail: ledger ? "진짜 인증 규격의 접두 단서를 보존했습니다." : forge ? "유통망은 끊었지만 장부 기반 증거 우위는 없습니다." : "장부와 설비의 처분이 확정되지 않았습니다.", resolved: ledger || forge });
@@ -128,7 +128,7 @@ export function getCarryLedgerEntries(flags: Record<string, boolean>, currentCha
     const hidden = Boolean(flags.part1_hidden_evidence_ch05);
     rows.push({ id: "hidden-evidence", label: "미러센터 숨은 증거", status: hidden ? "확보" : "미확보", detail: hidden ? "최종 판정에 쓰일 별도 증거입니다." : "확보되지 않은 증거를 추측하지 않습니다.", resolved: hidden });
     const alive = Boolean(flags.ch05_kim_ara_alive);
-    rows.push({ id: "kim-ara", label: "김아라", status: alive ? "생존 확인" : "확인 전", detail: alive ? "생존 상태가 후속 인계에 남습니다." : "비생존을 추정하지 않고 미확정으로 기록합니다.", resolved: alive });
+    rows.push({ id: "kim-ara", label: "김아라", status: alive ? "생존 확인" : "확인 전", detail: alive ? "김아라가 살아 있다는 소식을 다음 거점에 전합니다." : "김아라가 살아 있다는 소식은 아직 닿지 않았습니다.", resolved: alive });
   }
   return rows;
 }

@@ -46,7 +46,7 @@ const receiptChoices: Record<string, { hook: ReceiptChoice[]; decision: ReceiptC
       { outcomeEventId: "EV_CH02_AGENCY_OUTCOME_CH02_MARKET_TENTS", text: "젖은 천막의 생존자부터 살펴, 시장 사람들이 마음을 열었습니다." },
     ],
     decision: [
-      { outcomeEventId: "EV_CH02_AGENCY_OUTCOME_CH02_MARKET_TRADE", text: "정노아와 값을 치르고 거래해, 위조 통행증과 뒤탈 없는 암시장 길을 얻었습니다." },
+      { outcomeEventId: "EV_CH02_AGENCY_OUTCOME_CH02_MARKET_TRADE", text: "정노아에게서 위조 검역 패스를 받고 암시장 사람들의 신뢰를 얻었습니다." },
       { outcomeEventId: "EV_CH02_AGENCY_OUTCOME_CH02_MARKET_ROB", text: "천막을 털어 물자는 챙겼지만, 시장 사람들의 믿음을 잃고 뒤쫓을 흔적을 남겼습니다." },
     ],
   },
@@ -58,7 +58,7 @@ const receiptChoices: Record<string, { hook: ReceiptChoice[]; decision: ReceiptC
     decision: [
       { outcomeEventId: "EV_CH03_POWER_ROUTING_OUTCOME_CH03_POWER_ELEVATOR", text: "전력을 승강기에 몰아 길을 열었지만, 건물 안에 큰 소리를 남겼습니다." },
       { outcomeEventId: "EV_CH03_POWER_ROUTING_OUTCOME_CH03_POWER_LOWER", text: "아래층 급수에 전력을 보내, 지하 사람들이 조금 더 버틸 수 있게 됐습니다." },
-      { outcomeEventId: "EV_CH03_POWER_ROUTING_OUTCOME_CH03_POWER_UPPER", text: "상층 설비에 전력을 보내, 상층 사람들의 손을 들어 주었습니다." },
+      { outcomeEventId: "EV_CH03_POWER_ROUTING_OUTCOME_CH03_POWER_UPPER", text: "상층 설비에 전력을 보내 류세온의 신뢰를 얻었습니다." },
     ],
   },
   CH04: {
@@ -67,8 +67,8 @@ const receiptChoices: Record<string, { hook: ReceiptChoice[]; decision: ReceiptC
       { outcomeEventId: "EV_CH04_COLD_ALLOC_OUTCOME_CH04_COLD_LOCALS", text: "약품을 문정 생존자에게 바로 보내, 눈앞의 목숨부터 붙잡았습니다." },
     ],
     decision: [
-      { outcomeEventId: "EV_CH04_LINE_DECISION_OUTCOME_CH04_LINE_ON", text: "물류선을 켜 의료품을 먼저 보냈지만, 정전 위험과 소리를 키웠습니다." },
-      { outcomeEventId: "EV_CH04_LINE_DECISION_OUTCOME_CH04_LINE_OFF", text: "물류선을 끄고 사람들을 먼저 내보내는 대신, 냉동 물자는 포기했습니다." },
+      { outcomeEventId: "EV_CH04_LINE_DECISION_OUTCOME_CH04_LINE_ON", text: "처음에는 물류선을 켜 의료품부터 보냈습니다." },
+      { outcomeEventId: "EV_CH04_LINE_DECISION_OUTCOME_CH04_LINE_OFF", text: "처음에는 물류선을 끄고 생존자에게 길을 내줬습니다." },
     ],
   },
   CH05: {
@@ -94,6 +94,18 @@ function completedChoice(
   const matches = choices.filter((candidate) => completed.has(candidate.outcomeEventId));
   if (matches.length === 1) return matches[0].text;
   if (matches.length === 0) {
+    if (chapterId === "CH05" && stage === "hook") {
+      if (completed.has("EV_CH05_ENTRY_OUTCOME_BADGE")) return "배지와 진입권을 내고 미러센터에 들어갔습니다.";
+      if (completed.has("EV_CH05_ENTRY_OUTCOME_DUCT")) return "판독기 옆 정비 덕트로 미러센터에 들어갔습니다.";
+    }
+    if (chapterId === "CH05" && stage === "decision") {
+      const decisions = [
+        completed.has("EV_CH05_ARC_RELAY_OUTCOME_CH05_RELAY_LOCK") && "중계 회선을 잠갔습니다.",
+        completed.has("EV_CH05_ARC_RELAY_OUTCOME_CH05_RELAY_BYPASS") && "중계 회선을 우회했습니다.",
+        completed.has("EV_CH05_KIM_ARA_OUTCOME_CH05_ARA_FIRST") && "김아라를 먼저 구했습니다.",
+      ].filter(Boolean);
+      return [...decisions, "공개 자료의 처리 방식은 선택하지 않았습니다."].join(" ");
+    }
     return stage === "hook"
       ? `${chapterLabel(chapterId)}에 들어설 때는 따로 위험을 고를 갈림길을 만나지 않았습니다.`
       : `${chapterLabel(chapterId)}의 큰 갈림길까지 가지 않고 다른 길로 빠져나왔습니다. 그 대가는 아래 줄에 적혀 있습니다.`;
@@ -123,8 +135,11 @@ function bossCallback(input: ReceiptInput): string {
     if (flags.ch03_boss_route_lens) return "유리정원을 밀어내고 렌즈와 키 파편을 바로 회수했습니다.";
   }
   if (chapterId === "CH04") {
-    if (flags.ch04_boss_route_keep_line) return "피커의 분류 라인을 살려, 물류 우선으로 일을 매듭지었습니다.";
-    if (flags.ch04_boss_route_stop) return "피커의 순서 센서를 끊어 라인과 선별 공식을 함께 멈췄습니다.";
+    const kept = flags.ch04_boss_route_keep_line || input.completedEvents.includes("EV_CH04_BOSS_PICKER_OUTCOME_KEEP");
+    const stopped = flags.ch04_boss_route_stop || input.completedEvents.includes("EV_CH04_BOSS_PICKER_OUTCOME_CUT");
+    if (kept !== stopped) return kept
+      ? "피커의 분류 라인을 물류 우선으로 가동해 물자를 빼냈습니다."
+      : "피커의 순서 센서를 끊어 라인과 선별 공식을 함께 멈췄습니다.";
   }
   if (chapterId === "CH05") {
     if (flags.ch05_core_damaged) return "하강 코어를 깨 숨은 증거를 꺼냈지만, 짊어질 부담도 둘 늘었습니다.";
@@ -169,7 +184,17 @@ function requiredObjectiveLine(chapterId: string, required: { id: string; done: 
     : `필수 목표는 ${done}/${required.length}만 채우고 나왔습니다. 놓친 것은 ${missedGoalList(missed)}입니다.`;
 }
 
-function carryoverBase(input: ReceiptInput): string {
+// The first line switch, the picker and the loading order are independent decisions.
+function ch04Departure({ flags, completedEvents }: ReceiptInput) {
+  const medicine = flags.ch04_medical_crates_first || completedEvents.includes("EV_CH04_EXTRACTION_PREP_OUTCOME_CH04_EXTRACT_SORT");
+  const people = flags.ch04_survivors_first || completedEvents.includes("EV_CH04_EXTRACTION_PREP_OUTCOME_CH04_EXTRACT_RUN");
+  if (medicine === people) return null;
+  return medicine
+    ? { choice: "떠날 때는 의료 상자를 먼저 실었습니다.", cost: "치료 물자를 지키는 동안 대피 줄이 멈췄습니다." }
+    : { choice: "떠날 때는 명단 순서대로 생존자를 먼저 태웠습니다.", cost: "대피를 서두르다 냉장 상자 두 개가 깨졌습니다." };
+}
+
+function carryoverBase(input: ReceiptInput, departureCost?: string): string {
   const { chapterId, flags, stats } = input;
   if (chapterId === "CH01") {
     if (flags.ch01_archive_opened) return `방송 로그는 챙겼지만, 몸에 밴 ${withSubjectParticle(`오염 ${Math.min(100, Number(stats.contamination ?? 0))}`)} 수몰시장까지 따라갑니다.`;
@@ -193,10 +218,9 @@ function carryoverBase(input: ReceiptInput): string {
     if (flags.ch03_elevator_powered) return `승강기 길은 열렸지만, ${withSubjectParticle(`소음 ${Number(stats.noise ?? 0)}`)} 뒤쫓을 흔적으로 남습니다.`;
   }
   if (chapterId === "CH04") {
-    const allocation = flags.ch04_med_to_locals ? "약품은 문정 생존자에게 갔고" : flags.ch04_med_to_record ? "약품은 기록국으로 갔고" : null;
-    const priority = flags.ch04_survivor_priority ? "물류선은 사람을 먼저 내보내는 쪽으로 정리됐습니다" : flags.ch04_medical_priority ? "물류선은 의료품을 먼저 보내는 쪽으로 정리됐습니다" : null;
-    const head = allocation && priority ? `${allocation}, ${priority}.` : allocation ? `${allocation.replace(/고$/u, "습니다")}.` : priority ? `${priority}.` : "";
-    return `${head ? `${head} ` : ""}이 선택은 미러센터에 들고 갈 물자와 사람들의 믿음으로 이어집니다.`;
+    const allocation = Boolean(flags.ch04_med_to_locals) === Boolean(flags.ch04_med_to_record) ? ""
+      : flags.ch04_med_to_locals ? "앞서 약품은 문정 생존자에게 보냈습니다." : "앞서 약품은 기록국에 보냈습니다.";
+    return [allocation, departureCost, "남은 물자와 사람들의 신뢰는 미러센터까지 이어집니다."].filter(Boolean).join(" ");
   }
   if (chapterId === "CH05") {
     const access = flags.ch05_data_broadcasted ? "데이터를 모두에게 내보냈습니다" : flags.ch05_data_limited ? "데이터를 판교 생존자에게만 알렸습니다" : flags.ch05_data_record_only ? "데이터를 바깥에 알리지 않고 보관했습니다" : "데이터는 손대지 않았습니다";
@@ -207,12 +231,12 @@ function carryoverBase(input: ReceiptInput): string {
   return requiredObjectiveLine(chapterId, input.requiredObjectives) ?? "여기서 고른 것들이 다음 구역의 출발점이 됩니다.";
 }
 
-function carryover(input: ReceiptInput): string {
-  const callback = bossCallback(input);
-  const base = carryoverBase(input);
+function carryover(input: ReceiptInput, callback: string, departureCost?: string): string {
+  const base = carryoverBase(input, departureCost);
   // r211 (E5): chapters 2 and 4 always end on their own sentence (market trust, medicine and line priority), so a missing required goal was named only in the panel below. The same 「놓친 것은 …」 line follows it.
-  const missLine = input.chapterId === "CH02" || input.chapterId === "CH04" ? requiredObjectiveLine(input.chapterId, input.requiredObjectives) : null;
-  const tail = missLine && missLine.startsWith("필수 목표는 ") ? ` ${missLine}` : "";
+  const missLine = (input.chapterId === "CH02" || input.chapterId === "CH04") && input.requiredObjectives?.some(goal => !goal.done)
+    ? requiredObjectiveLine(input.chapterId, input.requiredObjectives) : null;
+  const tail = missLine ? ` ${missLine}` : "";
   return `${callback ? `${callback} ` : ""}${base}${tail}`;
 }
 
@@ -221,9 +245,21 @@ function carryover(input: ReceiptInput): string {
 export function buildPart1ResultReceipt(input: ReceiptInput): Part1ResultReceiptRow[] {
   const choices = receiptChoices[input.chapterId];
   if (!choices) return [];
+  let decision = input.chapterId === "CH01" && !choices.decision.some((choice) => input.completedEvents.includes(choice.outcomeEventId)) && input.requiredObjectives?.some((goal) => goal.id === "obj_ch01_02" && goal.done)
+    ? "방송 로그를 확보해 여의도에서 무슨 일이 있었는지 확인할 단서를 남겼습니다."
+    : completedChoice(input.chapterId, "decision", input.completedEvents, choices.decision);
+  // The generator routes power. The separate lounge negotiation sets the shelters' rules.
+  if (input.chapterId === "CH03" && input.requiredObjectives?.some(goal => goal.id === "obj_ch03_03" && !goal.done)
+    && part1ReceiptDecisionReached(input.chapterId, input.completedEvents)) {
+    decision += " 상층 라운지에서 정할 대피소 규칙은 미정입니다.";
+  }
+  // ResultScreen highlights the decision when reached, otherwise the payoff. Tell the sequence once.
+  const departure = input.chapterId === "CH04" ? ch04Departure(input) : null;
+  const callback = [bossCallback(input), departure?.choice].filter(Boolean).join(" ");
+  const showInDecision = input.chapterId === "CH04" && part1ReceiptDecisionReached(input.chapterId, input.completedEvents);
   return [
     { stage: "hook", label: "진입 때 감수한 위험", text: completedChoice(input.chapterId, "hook", input.completedEvents, choices.hook), tone: "warning" },
-    { stage: "decision", label: "되돌릴 수 없는 결정", text: completedChoice(input.chapterId, "decision", input.completedEvents, choices.decision), tone: "cost" },
-    { stage: "payoff", label: input.chapterId === "CH05" ? "다음 파트로 넘어가는 것" : "다음 장에 남는 비용", text: carryover(input), tone: "carry" },
+    { stage: "decision", label: "되돌릴 수 없는 결정", text: showInDecision && callback ? `${decision} ${callback}` : decision, tone: "cost" },
+    { stage: "payoff", label: input.chapterId === "CH05" ? "다음 파트로 넘어가는 것" : "다음 장에 남는 비용", text: carryover(input, showInDecision ? "" : callback, departure?.cost), tone: "carry" },
   ];
 }

@@ -246,6 +246,9 @@
   .hud-container { padding-inline: 6px !important; }
 }
 
+/* Keep the bottom edge under the pointer so hover cannot repeatedly cancel itself. */
+.briefing-screen .primary-action:hover { transform: none; }
+
 /* r163 (rescore r159 rows 4 / 67): the 375 briefing was 1,547px (chapter 1) to 1,894px (chapters 2-4) against a 1,400px line. On phones the three facts (time, zones,
    extra searches) sit in one row instead of three stacked tiles, the poster is a 21:9 strip instead of a 4:5 block, the title is a size smaller and the blocks are 6px closer.
    Nothing is removed; the poster's chapter focus (object-position) still picks the part that shows. */

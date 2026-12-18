@@ -33,6 +33,25 @@
   }
 }
 
+/* r264: the re-connected scene art as a thin strip between the HUD rows and the card, phones only. It is in the flow (it covers
+   nothing and scrolls away). The meta row under it is 24px, so the title clears the 「건너뛰기」 chip. */
+.event-art-strip { display: none; }
+@media (max-width: 560px) {
+  .event-screen .event-art-strip {
+    position: relative;
+    z-index: 1;
+    display: block;
+    flex: none;
+    height: 108px;
+    margin: 0 12px;
+    border: 1px solid var(--line-soft);
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: brightness(1.35);
+  }
+  .event-screen .event-art-strip + .event-layout .novel-event-meta { min-height: 24px; align-content: flex-start; }
+}
+
 /* Gamer review 22 — the single record tag is quiet context, not a framed control. */
 .event-screen .novel-event-meta .event-record-tag {
   color: var(--text-muted);
@@ -519,6 +538,8 @@
    「다음 행동」 pointer, and 22 of the 245 scenes with choices had their first card start below a 640 px window. Only the spacing changes here (no row, sentence or number is removed); pages wider than 340 px keep theirs. */
 @media (max-width: 340px) {
   main.event-screen .event-layout.novel-event-layout { gap: 6px; }
+  :root[data-font-scale="large"] main.event-screen .event-layout.novel-event-layout[data-vertical-slice="ch01"] { padding-top: 4px !important; }
+  :root[data-font-scale="large"] main.event-screen .ch01-scene-focus { gap: 8px; }
   main.event-screen .event-layout.novel-event-layout > .event-copy { gap: 8px; }
   main.event-screen .event-body-actions > .event-body-toggle { margin-top: 2px; }
   main.event-screen .event-copy > .event-carry-line { margin-top: 0; }

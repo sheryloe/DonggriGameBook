@@ -182,7 +182,7 @@
     align-items: center;
     gap: 8px;
     padding: 7px 8px 7px 12px;
-    background: rgba(5, 7, 8, 0.94);
+    background: #050708;
     border: 1px solid var(--line-soft);
     box-shadow: none;
     transform: translateY(0);
@@ -239,7 +239,7 @@
   scroll-margin-bottom: 12px;
 }
 @media (max-width: 720px) {
-  .map-canvas [data-map-node-id] { scroll-margin-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .map-canvas [data-map-node-id] { scroll-margin-bottom: calc(var(--map-bar-height, 68px) + 16px + env(safe-area-inset-bottom, 0px)); }
 }
 
 /* ---- r149 (2026-10-21): deadline guidance on the map ---- */
@@ -454,6 +454,7 @@
 /* r244 (r243 report ⑥-5): at 340px and below the fixed bar under the map gives back 14px (4px under it instead of 10px, 3px of padding above and below instead of 7px; its two 44px buttons and its lines are unchanged), so the band between the HUD
    and the bar (405px at 320x640) holds the own card whole together with the name row of a place the player can move to at NR-04 and PG-04 (r243: the own card's last 3-5px were behind the bar). */
 @media (max-width: 340px) {
+  .map-canvas .map-node small.map-current-description { word-break: normal; line-height: 1.25; }
   .map-mobile-next.map-screen-mobile-next { bottom: calc(4px + env(safe-area-inset-bottom, 0px)); padding-block: 3px; }
 }
 
@@ -484,3 +485,10 @@
 
 /* r254: the unfinished required goals and their places, above the fold rows on every width. */
 .map-required-places { margin: 4px 0; font-size: max(12px, 0.82rem); line-height: 1.45; color: var(--gold-color); }
+
+/* r262 (r258 eval A defect 1: WebKit map node clicks timed out). The nodes never moved; the two looping background layers of AmbientFX (falling particles, the light sweep) stretched a headless WebKit frame to 275-690ms, so a click
+   waited 2-3s for two stable frames. With both stopped a frame is about 20ms and the click about 130ms (stopping only one does not help). Phone widths, map screen only; other screens and desktop keep them. */
+@media (max-width: 720px) {
+  .part1-app[data-screen-id="CHAPTER_MAP"] .ambient-container .particle,
+  .part1-app[data-screen-id="CHAPTER_MAP"] .ambient-container .ambient-field::before { content: none; animation: none; }
+}

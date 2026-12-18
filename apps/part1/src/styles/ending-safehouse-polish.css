@@ -62,14 +62,14 @@
 .result-screen--ending [data-testid="part1-ending-result-snapshots"] { margin-top: 0 !important; }
 .result-screen--ending [data-testid="part1-ending-result-snapshots"] article p { font-size: 0.9rem; line-height: 1.6; word-break: keep-all; }
 
-/* Gallery: the ending just reached is marked; unseen rows are one line each. */
+/* The current ending is marked. Let each unseen hint wrap in full. */
 .result-screen--ending .ending-gallery-list li[data-ending-current="true"] { border-color: var(--ending-accent); background: color-mix(in srgb, var(--ending-accent) 10%, transparent); }
 .result-screen--ending .ending-gallery-list li[data-ending-current="true"] strong::after { content: " · 이번 결말"; color: var(--text-muted); font-weight: 400; font-size: 0.8rem; }
 @media (max-width: 720px) {
   .result-screen--ending .ending-gallery-list { gap: 6px; }
   .result-screen--ending .ending-gallery-list li { padding: 8px 10px; font-size: 0.82rem; gap: 2px; }
   .result-screen--ending .ending-gallery-list li[data-ending-seen="false"] { grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
-  .result-screen--ending .ending-gallery-list li[data-ending-seen="false"] span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; white-space: normal; word-break: keep-all; }
+  .result-screen--ending .ending-gallery-list li[data-ending-seen="false"] span { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
   /* r166: the scene hint (r164) sat in the narrow 「auto」 column of row 2 and squeezed the direction line beside the title to ~21px; it takes its own full-width row. */
   .result-screen--ending .ending-gallery-list li[data-ending-seen="false"] .ending-gallery-scene { grid-column: 1 / -1; }
 }

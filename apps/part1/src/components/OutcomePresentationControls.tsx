@@ -28,18 +28,21 @@ export const OutcomeCopyReceipt: React.FC<{
 
 export const OutcomeProgressionControl: React.FC<{
   kind: OutcomePresentationKind;
+  itemChanges?: string;
+  opensMap?: boolean;
   nextEventTitle: string | null;
   disabled: boolean;
   /** The text is still typing out: the button looks locked, answers a tap by finishing the text and does not continue (r165). */
   revealing?: boolean;
   autoAdvance?: boolean;
   onContinue: () => void;
-}> = ({ kind, nextEventTitle, disabled, revealing = false, autoAdvance = false, onContinue }) => (
+}> = ({ kind, itemChanges, opensMap = false, nextEventTitle, disabled, revealing = false, autoAdvance = false, onContinue }) => (
   <section className={`outcome-receipt outcome-receipt-${kind}`} aria-label="결과 확인" data-outcome-affordance="progression-only" data-auto-advance={autoAdvance ? "routine" : "manual"}>
     <div className="outcome-receipt-heading">
       <span className="eyebrow">선택 결과</span>
-      <strong>{kind === "unique-emotional-beat" ? "인물 장면" : kind === "numeric-only-receipt" ? "달라진 것" : "이어지는 길"}</strong>
+      <strong>{kind === "unique-emotional-beat" ? "인물 장면" : itemChanges ? "물자 변화" : "이어지는 길"}</strong>
     </div>
+    {itemChanges ? <span>{itemChanges}</span> : null}
     <button
       type="button"
       className={`outcome-progression-control fx-choice-enter ${disabled || revealing ? "is-locked" : ""}`}
@@ -48,9 +51,9 @@ export const OutcomeProgressionControl: React.FC<{
       aria-disabled={disabled || revealing}
       data-testid="outcome-progression-control"
     >
-      <span>{autoAdvance ? "지금 이동" : "다음 기록으로"}</span>
+      <span>{opensMap ? "지도에서 길 선택" : nextEventTitle ? "다음 기록으로" : "계속하기"}</span>
       {nextEventTitle ? <small>{nextEventTitle}</small> : null}
     </button>
-    {autoAdvance ? <small role="status" aria-live="polite">결과를 읽은 뒤 자동으로 다음 기록으로 이동합니다.</small> : null}
+    {autoAdvance ? <small role="status" aria-live="polite">{opensMap ? "잠시 뒤 지도가 열립니다. 이동할 곳은 직접 고르세요." : "결과를 읽은 뒤 자동으로 계속합니다."}</small> : null}
   </section>
 );

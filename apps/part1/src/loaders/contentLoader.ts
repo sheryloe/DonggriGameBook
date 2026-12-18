@@ -121,6 +121,48 @@ const PART1_WIDE_ART: Readonly<Record<string, string>> = {
   "/generated/images/bg_ch01_yeouido_ash_primary_v02.webp": "/generated/images/bg_ch01_yeouido_ash_primary_v02_d1024.webp",
   "/generated/images/bg_ch01_yeouido_ash_primary.webp": "/generated/images/bg_ch01_yeouido_ash_primary_d1024.webp",
 };
+// r264: event scene art for these events only. The chapter files keep their art_key, which the map and the battle screen read too.
+// A value is an existing art key (resolved for the event's chapter) or a literal image path.
+const PART1_EVENT_ART: Readonly<Record<string, string>> = {
+  EV_CH01_BOSS_BROADCAST_OUTCOME_FIGHT: "p1_ch01_yellow_radio_record_warning",
+  EV_CH01_BRIEFING: "/generated/images/bg_ch01_hub_scheduling_room_v01.webp",
+  EV_CH01_LOBBY_LOCKDOWN: "p1_ch01_abandoned_broadcast_lobby",
+  EV_CH02_BLACKMARKET: "/generated/images/bg_ch02_blackmarket_tent_v01.webp",
+  EV_CH02_BLACKMARKET_LEDGER: "/generated/images/bg_ch02_blackmarket_tent_v01.webp",
+  EV_CH02_CHANNEL_CLEAR: "bg_cold_storage",
+  EV_CH02_DROWNED_AMBUSH: "bg_flooded_pier",
+  EV_CH02_DROWNED_AMBUSH_OUTCOME_PUSH: "bg_flooded_pier",
+  EV_CH02_DROWNED_AMBUSH_OUTCOME_WAIT: "bg_flooded_pier",
+  EV_CH02_ENTRY: "bg_saetgang_entry",
+  EV_CH02_GATE_ASSAULT: "bg_sluice_control",
+  EV_CH02_GATE_ASSAULT_OUTCOME_ASSAULT: "bg_sluice_control",
+  EV_CH02_GATE_ASSAULT_OUTCOME_NEGOTIATE: "bg_sluice_control",
+  EV_CH02_SLUICE_DIAGNOSTIC: "bg_sluice_control",
+  EV_CH03_BOSS_GARDEN_OUTCOME_LENS: "bg_rooftop_escape",
+  EV_CH03_BOSS_GARDEN_OUTCOME_PEOPLE: "bg_rooftop_escape",
+  EV_CH03_GARDEN_APPROACH: "/generated/images/teaser_ch03_preclimax.webp",
+  EV_CH03_GARDEN_APPROACH_OUTCOME_CROSSCHECK: "/generated/images/teaser_ch03_preclimax.webp",
+  EV_CH03_GARDEN_APPROACH_OUTCOME_RECORD: "/generated/images/teaser_ch03_preclimax.webp",
+  EV_CH04_BOSS_PICKER_OUTCOME_CUT: "briefing_p1_ch04",
+  EV_CH04_ENTRY: "bg_delivery_tunnel",
+  EV_CH04_ENTRY_OUTCOME_CAPACITOR: "bg_delivery_tunnel",
+  EV_CH04_ENTRY_OUTCOME_GO: "bg_delivery_tunnel",
+  EV_CH04_ENTRY_OUTCOME_LENS: "bg_delivery_tunnel",
+  EV_CH05_ENTRY: "bg_pangyo_interchange",
+  EV_CH05_ENTRY_OUTCOME_BADGE: "bg_pangyo_lobby",
+  EV_CH05_KIM_ARA_OUTCOME_CH05_ARA_FIRST: "p1_ch05_isolation_window",
+  EV_CH05_KIM_ARA_OUTCOME_CH05_ARA_WAIT: "p1_ch05_isolation_window",
+  EV_CH05_PREP_FINAL: "bg_arkp_exit",
+};
+// r264: vertical focus (%) of the phone art strip, by art value: where the place or prop sits in the source picture. Others use 55.
+const PART1_ART_STRIP_FOCUS: Readonly<Record<string, number>> = {
+  bg_flooded_pier: 75,
+  "/generated/images/teaser_ch03_preclimax.webp": 65,
+  bg_delivery_tunnel: 45,
+  bg_pangyo_interchange: 45,
+  bg_rooftop_escape: 25,
+  p1_ch05_isolation_window: 20,
+};
 const lightArtByUrl = new Map<string, { original: string; copy: string }>();
 const brokenLightArt = new Set<string>();
 let lightArtGuardInstalled = false;
@@ -327,6 +369,17 @@ class ContentLoader {
     return preferLightArt(this.resolveOriginalImageUrl(chapterId, artKey, fallback));
   }
 
+  /** r264: the phone art strip's vertical focus; null for an event without re-connected art (no strip). */
+  getEventArtStripFocus(eventId: string): number | null {
+    const art = PART1_EVENT_ART[eventId];
+    return art ? PART1_ART_STRIP_FOCUS[art] ?? 55 : null;
+  }
+
+  /** The one choice of an event's scene art, shared by the event screen and preloadEventMedia. */
+  resolveEventImageUrl(chapterId: string | null | undefined, event: { event_id: string; presentation?: { art_key?: string | null } | null }, fallback?: string | null): string | null {
+    return this.resolveImageUrl(chapterId, PART1_EVENT_ART[event.event_id] ?? event.presentation?.art_key, fallback);
+  }
+
   private resolveOriginalImageUrl(chapterId: string | null | undefined, artKey: string | null | undefined, fallback?: string | null): string | null {
     const key = normalizeKey(artKey);
     if (!key) return fallback ? resolvePart1RuntimeAssetUrl(fallback) : null;
@@ -347,7 +400,7 @@ class ContentLoader {
     const images = new Set<string>();
     const audio = new Set<string>();
     for (const event of events) {
-      const art = this.resolveImageUrl(chapterId, event.presentation?.art_key);
+      const art = this.resolveEventImageUrl(chapterId, event);
       if (art) images.add(art);
       for (const npcId of event.npc_ids ?? []) {
         const portrait = this.resolveImageUrl(chapterId, `portrait_${npcId.replace(/^npc_/u, "")}`);

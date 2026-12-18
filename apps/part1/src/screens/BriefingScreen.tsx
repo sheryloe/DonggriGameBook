@@ -10,6 +10,7 @@ import { runFrameCue, SIGNAL_CUT_MS } from "../utils/frameFx";
 import { CarryOverPanel } from "../components/CarryOverPanel";
 import { EndingCompass, closestEndingBriefingLine, endingIfEndedNowLine, settledFinalChapterFlags } from "../components/EndingCompass";
 import { P1_RELATION_AXES } from "../utils/relationshipLedger";
+import { MENTAL_CHOICE_MIN, NOISE_CHOICE_LOCK_AT, noiseRuleFacts } from "../components/HUD";
 
 const CH_POSTER: Record<string, string> = {
   CH01: "/generated/images/poster_ch01_yeouido_ash.webp",
@@ -92,6 +93,10 @@ export const BriefingScreen: React.FC = () => {
   const maxInjury = Math.round(Number(stats.maxInjury ?? 100));
   const currentInfection = Math.round(Number(stats.infection ?? stats.contamination ?? 0));
   const maxInfection = Math.round(Number(stats.maxInfection ?? 100));
+  const carriedNoise = Math.round(Number(stats.noise ?? 0));
+  const carriedNoiseFacts = noiseRuleFacts(carriedNoise);
+  const carriedMental = Math.round(Number(stats.mental ?? 0));
+  const maxMental = Math.round(Number(stats.maxMental ?? 100));
   const chapterDeadlines = PART1_DEADLINES.filter((deadline) => deadline.chapterId === chapter.chapter_id);
   // r208 (C1): the last chapter's briefing says which ending the record leans to now and one condition it still lacks.
   const settledEndingFlags = chapter.chapter_id === "CH05" ? settledFinalChapterFlags(chapter.ending_matrix, chapter.events, completedEvents, flags) : undefined;
@@ -130,7 +135,7 @@ export const BriefingScreen: React.FC = () => {
           <header>
             <p className="eyebrow" data-text={`작전 기록: ${chapter.chapter_id}`}>{chapterLabel(chapter.chapter_id)} // {chapter.title}</p>
             <h1 style={{ fontFamily: "var(--heading-font)", fontSize: "3.5rem", letterSpacing: "-0.02em" }}>{chapter.title}</h1>
-            <p className="chapter-role" style={{ fontSize: "1.1rem", borderLeft: "2px solid var(--accent-color)", paddingLeft: "16px", marginTop: "12px" }}>{chapter.quest_tracks?.find((quest) => quest.kind === "main")?.summary ?? ""}</p>
+            <p className="chapter-role" style={{ fontSize: "1.1rem", borderLeft: "2px solid var(--accent-color)", paddingLeft: "16px", marginTop: "12px" }}>{chapter.chapter_id === "CH02" ? "강변 중계배터리와 수로 지도를 확보하고 배수문의 개폐를 결정한다." : chapter.quest_tracks?.find((quest) => quest.kind === "main")?.summary ?? ""}</p>
             {hookTitle ? <p className="briefing-hook" data-briefing-hook="true">첫 갈림길 — 「{hookTitle}」</p> : null}
           </header>
           {chapter.chapter_id === "CH01" ? <EndingCompass phoneFold /> : null}
@@ -163,7 +168,7 @@ export const BriefingScreen: React.FC = () => {
             <details className="briefing-conditions-fold" data-briefing-conditions-fold={conditionsOpen ? "open" : "closed"} open={conditionsOpen}>
               <summary aria-expanded={conditionsOpen} onClick={(event) => { event.preventDefault(); setConditionsToggled(!conditionsOpen); }}>
                 <span>{conditionsOpen ? "기한·끊김 조건 접기" : "기한·끊김 조건 보기"}</span>
-                <span className="briefing-conditions-fold__meta">{chapterDeadlines.length > 0 ? `기한 ${chapterDeadlines.length}건 · ` : ""}부상 {currentInjury}% · 감염 {currentInfection}%</span>
+                <span className="briefing-conditions-fold__meta">{chapterDeadlines.length > 0 ? `기한 ${chapterDeadlines.length}건 · ` : ""}부상 {currentInjury}% · 감염 위험 {currentInfection}%</span>
               </summary>
             {chapterDeadlines.length > 0 ? (
               <p className="briefing-deadline-note" data-briefing-deadlines={chapterDeadlines.length} style={{ marginTop: "12px", color: "var(--gold-color)", fontSize: "0.9rem", lineHeight: 1.6 }}>
@@ -181,6 +186,12 @@ export const BriefingScreen: React.FC = () => {
               기록이 끝나는 조건: 부상 {maxInjury}%(현재 {currentInjury}%) 또는 감염 위험 {maxInfection}%(현재 {currentInfection}%)
               {chapterDeadlines.length > 0 ? " · 기한을 넘기면 그 의뢰는 실패로 닫힙니다" : ""}.
             </p>
+            {/* r258 (r257 eval B 1·2): noise and 판단력 carry into the chapter like 부상 and 감염 위험 do; the briefing says what they are now and what they lock (numbers and rules: HUD.tsx noiseRuleFacts, NOISE_CHOICE_LOCK_AT, MENTAL_CHOICE_MIN). */}
+            {carriedNoise > 0 || carriedMental < maxMental ? (
+              <p className="briefing-carry-note" data-briefing-carry-note="true" style={{ marginTop: "6px", color: "var(--text-muted)", fontSize: "0.86rem", lineHeight: 1.6 }}>
+                {`이어받는 상태: ${carriedNoise > 0 ? `소음 ${carriedNoise}(교전 성공률 −${carriedNoiseFacts.points}%p${carriedNoiseFacts.atLimit ? ", 이 감점은 −16%p가 한도" : ""}${carriedNoiseFacts.locksChoices ? `, 「소음 ${NOISE_CHOICE_LOCK_AT} 미만」 선택지 잠김` : ""})` : ""}${carriedNoise > 0 && carriedMental < maxMental ? " · " : ""}${carriedMental < maxMental ? `판단력 ${carriedMental}(${MENTAL_CHOICE_MIN} 미만이면 「판단력 ${MENTAL_CHOICE_MIN} 이상」 선택지 잠김)` : ""}.`}
+              </p>
+            ) : null}
             </details>
           </div>
 

@@ -120,6 +120,24 @@ checkFailure(() => assert.equal(tryBuildPart1EndingReceipt(noCore, "P1_END_ASHEN
 noCore.completedEvents.push(...coreEvents);
 checkFailure(() => assert.equal(tryBuildPart1EndingReceipt(noCore, "P1_END_ASHEN_ESCAPE"), null));
 
+// ch05_skip_lobby bypasses the companion decision entirely.
+const skipped = witnessState("P1_END_ASHEN_ESCAPE");
+const lobby = "EV_CH05_LOBBY_MAPPING";
+skipped.completedEvents = skipped.completedEvents.filter((id) => !id.startsWith(lobby) && !id.startsWith("EV_CH05_KIM_ARA"));
+skipped.flags.ch05_kim_ara_alive = false;
+const ashenId = "P1_END_ASHEN_ESCAPE";
+assert.equal(tryBuildPart1EndingReceipt(skipped, ashenId), null);
+skipped.completedEvents.push(lobby);
+const skippedReceipt = buildPart1EndingReceipt(skipped, ashenId);
+assert.match(skippedReceipt.decisive[0].text, /중계실로 직행/);
+assert.equal(skippedReceipt.decisive[0].refs[0].key, lobby);
+assert.ok(skippedReceipt.carryQuestion.refs.some((ref) => ref.key === lobby));
+for (const event of [lobby + "_OUTCOME_CH05_LOBBY_MAP", "EV_CH05_KIM_ARA"]) {
+  assert.equal(tryBuildPart1EndingReceipt({ ...skipped, completedEvents: [...skipped.completedEvents, event] }, ashenId), null);
+}
+skipped.flags.ch05_kim_ara_alive = true;
+assert.equal(tryBuildPart1EndingReceipt(skipped, ashenId), null);
+
 console.log(JSON.stringify({
   status: "PASS",
   endings: endings.length,

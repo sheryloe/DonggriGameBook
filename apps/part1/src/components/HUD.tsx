@@ -5,11 +5,40 @@ import { AXIS_VS_STAT_LONG, AXIS_VS_STAT_SHORT, chapterLabel, STAT_CAUSE_EXAMPLE
 import { getActiveDeadlines, getItemUseEffect, isRestEligibleNode } from "../utils/survival";
 import { itemUseHelpsNow } from "../utils/itemUseAvailability";
 import { getSafehouseRestAvailability } from "../utils/safehouseRest";
+import { NOISE_ODDS_CAP_AT, noiseInjuryFactor } from "../utils/encounterResolver";
 
 function clampPercent(value: number, max: number): number {
   if (!max) return 0;
   return Math.max(0, Math.min(100, (value / max) * 100));
 }
+
+/** r258 (r257 eval B 1·2): what noise and 판단력 really cost, in one place for the HUD, 내 정보 and the chapter result. Engine/data facts: the odds term stops at -16%p from noise 96 (encounterResolver.resolvePatternChance);
+ *  past 96 a failed card's injury grows 0.4% per point up to +40% (noiseInjuryFactor); chapter data holds 「noise<140」 (13 choices) and 「mental>=5」 (25 choices) as choice conditions (EventScreen.statThresholdHint draws them);
+ *  rest -4/-15 noise, +8/+28 판단력 (gameStore safehouse rest), first arrival at a safehouse -15 noise (eventRunner.stabilizeOnFirstArrival). Nothing here changes a number. */
+export const NOISE_CHOICE_LOCK_AT = 140;
+export const MENTAL_CHOICE_MIN = 5;
+export function noiseRuleFacts(noise: number): { points: number; atLimit: boolean; injuryStarted: boolean; extraInjuryPct: number; locksChoices: boolean } {
+  const value = Math.max(0, Number(noise) || 0);
+  // extraInjuryPct is the factor the engine multiplies a failed card's injury by (noiseInjuryFactor), to one decimal: 97 is +0.4%, 140 is +17.6%. It is not a rounded injury amount (the engine rounds the injury and subtracts armor afterwards).
+  return { points: Math.min(16, Math.floor(value / 6)), atLimit: value >= NOISE_ODDS_CAP_AT, injuryStarted: value > NOISE_ODDS_CAP_AT, extraInjuryPct: Math.round((noiseInjuryFactor(value) - 1) * 1000) / 10, locksChoices: value >= NOISE_CHOICE_LOCK_AT };
+}
+/** r258 boundary: at exactly 96 only the odds term is at its limit and the injury factor has not started; from 97 it is +0.4% and rises 0.4% per point. One sentence for the HUD, 내 정보 and the result so no surface rounds 97 to 0%. */
+export function noiseInjuryClause(noise: number): string {
+  const facts = noiseRuleFacts(noise);
+  if (facts.injuryStarted) return `96을 넘어 실패한 대응의 부상 계수가 +${facts.extraInjuryPct}% 커져 있습니다(반올림·방어 장비 적용 전 계수).`;
+  if (facts.atLimit) return "정확히 96이라 성공률 감점만 한도에 닿았고, 실패한 대응의 부상 가중은 96을 넘는 소음 1마다 시작합니다.";
+  return "96을 넘으면 실패한 대응의 부상 계수가 소음 1마다 0.4%씩(최대 +40%) 커집니다.";
+}
+export const NOISE_RULE_LINES = {
+  odds: "소음 6마다 교전 성공률 −1%p, 96에서 −16%p로 멈춥니다(성공률만 해당).",
+  injury: "96을 넘으면 실패한 대응의 부상이 소음 1마다 0.4%씩(최대 +40%) 커집니다.",
+  lock: `소음 ${NOISE_CHOICE_LOCK_AT} 이상이면 「소음 ${NOISE_CHOICE_LOCK_AT} 미만」 선택지가 잠깁니다.`,
+  lower: "소음은 다음 장에도 이어집니다. 소음 감소가 표시된 은신 카드로 성공하거나 은신처에서 줄일 수 있습니다(첫 도착 −15, 짧은 휴식 −4, 하룻밤 −15).",
+} as const;
+export const MENTAL_RULE_LINES = {
+  lock: `판단력 ${MENTAL_CHOICE_MIN} 미만이면 「판단력 ${MENTAL_CHOICE_MIN} 이상」 선택지가 잠깁니다.`,
+  change: "실패한 대응·일부 선택으로 깎이고 은신처 휴식(+8, 하룻밤 +28)·회복 물자로 오릅니다.",
+} as const;
 
 /** r234 (rubric 10/27): 「경로 축은 결말이 읽는 값, 부상·감염 위험·오염·시간은 따로 움직이는 수치」 in one note, shown where something has just been opened (the folded phone HUD, the map's rule fold). Long the first time this browser shows it,
  *  short after. Read once on mount; written after the first commit (a render-time write is read back by StrictMode's second render and drops the long text). Nothing is stored in the save. */
@@ -155,8 +184,15 @@ export const HUD: React.FC = () => {
   const showNoise = noise > 0 || isHighNoise;
   // r219 (rubric 27): the engine takes 1%p off a fight's success chance per 6 noise and stops at 16%p (noise 96, encounterResolver.resolvePatternChance);
   // the number keeps rising after that, so the chip says what it costs now and that the cost is at its limit.
-  const noisePenaltyPoints = Math.min(16, Math.floor(Math.max(0, noise) / 6));
-  const noiseAtLimit = noise >= 96;
+  const { points: noisePenaltyPoints, atLimit: noiseAtLimit, injuryStarted: noiseInjuryStarted, extraInjuryPct: noiseExtraInjuryPct, locksChoices: noiseLocksChoices } = noiseRuleFacts(noise);
+  // r258: 판단력 is on the bar from the first point it drops (the lock is at MENTAL_CHOICE_MIN); red when one more bad card could cross it.
+  const mental = Math.round(Number(stats.mental ?? 0));
+  const maxMental = Number(stats.maxMental ?? 100);
+  const showMental = mental < maxMental;
+  const isLowMental = mental <= MENTAL_CHOICE_MIN + 10;
+  const mentalTitle = `판단력 ${mental}/${maxMental} — ${MENTAL_RULE_LINES.lock} ${MENTAL_RULE_LINES.change}`;
+  const noiseTitle = `${NOISE_RULE_LINES.odds} ${noiseInjuryClause(noise)}${NOISE_RULE_LINES.lock} 눌러서 규칙 보기`;
+  const showPressureNote = noiseAtLimit || mental <= MENTAL_CHOICE_MIN + 15;
   const showContamination = contamination > 0;
   const isHighContamination = contamination > 70;
   const showInfection = infection > 0 || isHighInfection;
@@ -174,7 +210,7 @@ export const HUD: React.FC = () => {
   const dangerNotice = dangerAxis ? (
     <div className="hud-danger-notice tactical-frame" role="alert" data-hud-danger={dangerAxis}>
       <span>{dangerAxis === "injury"
-        ? `부상 ${injury}% — 100%가 되면 이 기록이 끝납니다. 은신처 휴식(응급 처치)이나 보관함의 의료품으로 낮추세요.`
+        ? `부상 ${injury}% — 100%가 되면 이 기록이 끝납니다. 보관함의 의료품을 확인하세요. 갈 수 있는 은신처가 있으면 응급 처치도 가능합니다.`
         : `감염 위험 ${infection}% — 100%가 되면 감염으로 기록이 끝납니다. 오염 구간을 피하고 소독·의료품이나 휴식으로 낮추세요.`}</span>
       <button type="button" onClick={() => { DANGER_ACKED.add(dangerAxis); setDangerAck((value) => value + 1); }}>확인</button>
     </div>
@@ -191,8 +227,9 @@ export const HUD: React.FC = () => {
               <span className="hud-fold-vitals">
                 <span className="hud-fold-token" data-hud-fold-danger={isHighInjury ? "true" : undefined}>부상 {injury}%</span>
                 {showInfection ? <span className="hud-fold-token" data-hud-fold-danger={isHighInfection ? "true" : undefined}>감염 위험 {Math.round(clampPercent(infection, maxInfection))}%</span> : null}
-                {showNoise ? <span className="hud-fold-token" data-hud-fold-danger={isHighNoise ? "true" : undefined}>소음 {noise}{noisePenaltyPoints > 0 ? ` (−${noisePenaltyPoints}%p${noiseAtLimit ? " 최대" : ""})` : ""}</span> : null}
+                {showNoise ? <span className="hud-fold-token" data-hud-fold-danger={isHighNoise ? "true" : undefined}>소음 {noise}{noisePenaltyPoints > 0 ? ` (성공 −${noisePenaltyPoints}%p${noiseAtLimit ? " 한도" : ""})` : ""}</span> : null}
                 {showStamina ? <span className="hud-fold-token" data-hud-fold-danger={isLowStamina ? "true" : undefined}>기력 {Math.floor(stamina)}</span> : null}
+                {showMental && isLowMental ? <span className="hud-fold-token" data-hud-fold-danger="true" data-hud-fold-mental="true">판단력 {mental}</span> : null}
               </span>
               <span className="hud-fold-clock">
                 <span className="hud-fold-token">{foldClock}</span>
@@ -215,17 +252,18 @@ export const HUD: React.FC = () => {
             <span className="stat-bar-fill" style={{ width: `${clampPercent(injury, maxInjury)}%`, background: isHighInjury ? "var(--primary-color)" : "var(--gold-color)", boxShadow: isHighInjury ? "0 0 10px var(--primary-color)" : "none" }} />
           </span>
           {/* r185 (row 51): 기력 is the second line of the body card (it was its own card) — same data-hud-stamina states as before. */}
-          {showStamina ? <span className={`hud-stat-sub ${stamina <= 0 ? "flicker-anim" : ""}`} data-hud-stamina={stamina <= 0 ? "exhausted" : isLowStamina ? "low" : "ok"} title="교전에서 대응을 고를 때 쓰고, 은신처 휴식으로 회복합니다. 0이면 탈진 — 교전 성공률이 10%p 내려가고 기력이 드는 카드는 잠깁니다." style={{ color: isLowStamina ? "var(--primary-color)" : undefined }}>기력 {Math.floor(stamina)}</span> : null}
+          {/* r258: 판단력 shares the 기력 line (one row, the card keeps its height) from the first point it drops; the lock rule is its tooltip and the screen-reader name. */}
+          {showStamina ? <span className={`hud-stat-sub ${stamina <= 0 ? "flicker-anim" : ""}`} data-hud-stamina={stamina <= 0 ? "exhausted" : isLowStamina ? "low" : "ok"} title={`기력: 교전에서 대응을 고를 때 쓰고 은신처 휴식으로 회복합니다. 0이면 탈진 — 성공률 −10%p, 기력이 드는 카드 잠김.${showMental ? ` ${mentalTitle}` : ""}`} style={{ color: isLowStamina ? "var(--primary-color)" : undefined }}>기력 {Math.floor(stamina)}{showMental ? <span className="hud-stat-mental" data-hud-mental={isLowMental ? "low" : "ok"} style={{ color: isLowMental ? "var(--primary-color)" : undefined }}><span className="hud-stat-sep" aria-hidden="true">{" · "}</span>{`판단력 ${mental}`}</span> : null}</span> : showMental ? <span className="hud-stat-sub" data-hud-mental={isLowMental ? "low" : "ok"} title={mentalTitle} style={{ color: isLowMental ? "var(--primary-color)" : undefined }}>판단력 {mental}</span> : null}
         </button>
 
         <div className="hud-mini-stats" style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
           {showNoise ? (
             <button type="button" className={`hud-mini-card tactical-frame ${isHighNoise ? "flicker-anim" : ""}`} onClick={toggleStats}  data-hud-explain="noise" data-hud-noise-limit={noiseAtLimit ? "true" : undefined} style={{ padding: "10px 14px", background: "rgba(255,255,255,0.02)", border: "none", minWidth: "76px", textAlign: "center", color: isHighNoise ? "var(--primary-color)" : "inherit" }}>
-              <div className="hud-mini-label" title="소음 6마다 교전 성공률이 1%p 내려가고 96에서 멈춥니다(최대 -16%p). 숫자는 그 뒤에도 오르지만 성공률은 더 내려가지 않습니다. 눌러서 규칙 보기">소음{noiseAtLimit ? <span className="hud-mini-limit">·최대</span> : null}</div>
+              <div className="hud-mini-label" title={noiseTitle}>소음</div>
               <div className="hud-mini-value">{noise}</div>
               {/* r250 (hud-a11y): 「성공」 in front of 「−N%p」 says what the number is the cost of; chrome-polish.css draws it from 331px up (stacked under the value at 360-399px, on its own line above 「−N%p」 at 331-359px); 330px and narrower and large text keep 「−N%p」 alone, the examples of the opened phone HUD say it too (STAT_CAUSE_EXAMPLES). aria-hidden like the line, the sr-only sentence below carries the meaning. */}
               {noisePenaltyPoints > 0 ? <div className="hud-mini-sub" aria-hidden="true" data-hud-explain="noise-penalty" style={{ color: noiseAtLimit ? "var(--primary-color)" : undefined }}><span className="hud-mini-sub-lead" data-hud-explain="noise-effect">성공</span>{`−${noisePenaltyPoints}%p`}</div> : null}
-              <span className="sr-only">{`${noisePenaltyPoints > 0 ? `교전 성공률 ${noisePenaltyPoints}%p 감소${noiseAtLimit ? "(96부터 같음)" : ""} ` : ""}— 눌러서 규칙 보기`}</span>
+              <span className="sr-only">{`${noisePenaltyPoints > 0 ? `교전 성공률 ${noisePenaltyPoints}%p 감소${noiseAtLimit ? `(성공률 감소는 96에서 한도${noiseInjuryStarted ? `, 실패한 대응의 부상 계수 +${noiseExtraInjuryPct}%` : ", 부상 가중은 96을 넘으면 시작"}${noiseLocksChoices ? `, 소음 ${NOISE_CHOICE_LOCK_AT} 미만 선택지 잠김` : ""})` : ""} ` : ""}— 눌러서 규칙 보기`}</span>
             </button>
           ) : null}
           {showInfection || showContamination ? (
@@ -267,6 +305,14 @@ export const HUD: React.FC = () => {
               <span aria-hidden="true">{examplesOpen ? "예 접기 ▴" : "예 보기 ▾"}</span>
             </button>
           ) : null}
+        </div>
+      ) : null}
+
+      {/* r258: the opened phone HUD says what the capped noise number and a low 판단력 still cost; it is drawn only while one of them is in play, inside the already-opened bar (the closed bar keeps its height). */}
+      {foldable && !folded && showPressureNote ? (
+        <div className="hud-pressure-note" role="note" data-hud-pressure-note="true">
+          {noiseAtLimit ? <p data-hud-pressure="noise">{`소음 ${noise}: 성공률 −16%p는 여기서 멈춥니다. ${noiseInjuryClause(noise)}${noiseLocksChoices ? `「소음 ${NOISE_CHOICE_LOCK_AT} 미만」 선택지가 잠겨 있습니다.` : `${NOISE_CHOICE_LOCK_AT}부터 「소음 ${NOISE_CHOICE_LOCK_AT} 미만」 선택지가 잠깁니다.`}`}</p> : null}
+          {mental <= MENTAL_CHOICE_MIN + 15 ? <p data-hud-pressure="mental">{`판단력 ${mental}: ${mental < MENTAL_CHOICE_MIN ? `「판단력 ${MENTAL_CHOICE_MIN} 이상」 선택지가 잠겨 있습니다.` : `${MENTAL_CHOICE_MIN} 미만이면 「판단력 ${MENTAL_CHOICE_MIN} 이상」 선택지가 잠깁니다.`}`}</p> : null}
         </div>
       ) : null}
 

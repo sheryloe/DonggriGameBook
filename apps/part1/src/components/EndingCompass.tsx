@@ -4,7 +4,7 @@ import { checkConditions } from "../engine/conditions";
 import { useGameStore } from "../store/gameStore";
 import { shouldApplyEffect } from "../engine/effectConditions";
 import type { Effect, GameState } from "../types/game";
-import { routeAxisLabel, routeValueLabel, withDirectionParticle, withObjectParticle, withTopicParticle } from "../utils/koreanLabels";
+import { routeAxisLabel, routeValueLabel, withDirectionParticle, withObjectParticle, withSubjectParticle, withTopicParticle } from "../utils/koreanLabels";
 import { resolvePart1EndingRule } from "@donggrol/app-runtime/ending-resolver";
 import type { EndingMatrixRule } from "@donggrol/app-runtime/ending-resolver";
 import { hasCompletePart1Evidence } from "@donggrol/app-runtime/campaign-handoff";
@@ -98,20 +98,55 @@ const CONDITION_HINTS: Record<string, string> = {
   "!flag:ch05_kim_ara_alive": "김아라를 잃음",
 };
 
-// `now` is the word before the record value ("지금" between chapters, "이번 기록" on the ending screen). r88-r89 shadowed
-// it with the raw stat, so the screen printed "(lock 통제 유지)" — keep the stat in `raw`.
-function conditionHint(condition: string, stats: Record<string, unknown>, now = "지금"): string {
+// r88-r89 shadowed the value word with the raw stat, so the screen printed "(lock 통제 유지)" — keep the stat in `raw`.
+function conditionHint(condition: string, stats: Record<string, unknown>): string {
   const alternatives = condition.split("|");
-  if (alternatives.length > 1) return alternatives.map((part) => conditionHint(part, stats, now)).join(" 또는 ");
+  if (alternatives.length > 1) return alternatives.map((part) => conditionHint(part, stats)).join(" 또는 ");
   const routeValue = /^(route\.[a-z_]+)=([a-z_]+)$/u.exec(condition);
   if (routeValue) {
     const raw = stats[routeValue[1]];
     const current = raw == null || raw === "" ? "미정" : routeValueLabel(raw);
-    return `${routeAxisLabel(routeValue[1]) ?? "경로"} → ${routeValueLabel(routeValue[2])} (${now} ${current})`;
+    return `${routeAxisLabel(routeValue[1]) ?? "경로"} → ${routeValueLabel(routeValue[2])} (지금 ${current})`;
   }
   const strain = /^route\.strain>=(\d+)$/u.exec(condition);
-  if (strain) return `누적 부담 ${strain[1]} 이상 (${now} ${Number(stats["route.strain"] ?? 0)})`;
+  if (strain) return `누적 부담 ${strain[1]} 이상 (지금 ${Number(stats["route.strain"] ?? 0)})`;
   return CONDITION_HINTS[condition] ?? "숨은 조건";
+}
+
+/** r261: on the ending screen the run is over, so an unmet condition reads as what happened instead of 「경로 → 값 (이번 기록 값)」. */
+const MISS_STORY: Record<string, string> = {
+  "flag:part1_evidence_bundle_complete": "증거 묶음을 완성하지 못했습니다",
+  "flag:part1_hidden_evidence_ch05": "숨은 증거를 회수하지 못했습니다",
+  "flag:ch05_kim_ara_alive": "김아라를 구하지 못했습니다",
+  "!flag:ch05_kim_ara_alive": "이번에는 김아라가 살았습니다",
+};
+
+function conditionMissStory(condition: string, stats: Record<string, unknown>): string {
+  const alternatives = condition.split("|");
+  if (alternatives.length > 1 && alternatives.every((part) => CONDITION_HINTS[part])) return `${alternatives.map((part) => CONDITION_HINTS[part]).join(", ")} 중 어느 것도 채우지 못했습니다`;
+  const routeValue = /^(route\.[a-z_]+)=([a-z_]+)$/u.exec(condition);
+  if (routeValue) {
+    const axis = routeAxisLabel(routeValue[1]) ?? "경로";
+    const want = routeValueLabel(routeValue[2]);
+    const raw = stats[routeValue[1]];
+    return raw == null || raw === "" ? `${withObjectParticle(axis)} 「${want}」 쪽으로 정하지 않았습니다` : `${withSubjectParticle(axis)} 「${want}」 쪽이 아니라 「${routeValueLabel(raw)}」 쪽이었습니다`;
+  }
+  const strain = /^route\.strain>=(\d+)$/u.exec(condition);
+  if (strain) return `누적 부담이 ${strain[1]}까지 쌓이지 않았습니다(이번 ${Number(stats["route.strain"] ?? 0)})`;
+  return MISS_STORY[condition] ?? conditionHint(condition, stats);
+}
+
+/** r261: what a reached ending's conditions say the record held, for the result screen. `routes: false` leaves out the values the 「… 쪽 결말」 name already carries. */
+export function endingRecordFacts(matrix: readonly EndingMatrixRule[], id: string, stats: Record<string, unknown>, routes = true): string[] {
+  return (matrix.find((rule) => rule.ending_id === id)?.conditions ?? []).map(String).flatMap((condition) => {
+    if (/^route\./u.test(condition)) {
+      if (!routes) return [];
+      const routeValue = /^(route\.[a-z_]+)=([a-z_]+)$/u.exec(condition);
+      return routeValue ? [`${routeAxisLabel(routeValue[1]) ?? "경로"} 「${routeValueLabel(routeValue[2])}」`] : [`누적 부담 ${Number(stats["route.strain"] ?? 0)}`];
+    }
+    if (condition.includes("|")) return /evidence/u.test(condition) ? ["증거 확보"] : [];
+    return CONDITION_HINTS[condition] ? [CONDITION_HINTS[condition]] : [];
+  });
 }
 
 /** What the record held for one condition of an ending, as a value (not what the ending asks for). Alternatives (「a|b」) name no single value and are left out. */
@@ -138,10 +173,10 @@ function buildEndingRows(matrix: readonly EndingMatrixRule[], stats: Record<stri
     const decidable = retrospectiveEndingId || includeFinalChapter ? conditions : conditions.filter((condition: string) => !isUndecidedFinalChapter(condition, settledFlags));
     const unmet = decidable.filter((condition: string) => !checkConditions([condition], state));
     const met = decidable.length - unmet.length;
-    const needs = unmet.map((condition: string) => conditionHint(condition, stats, retrospectiveEndingId ? "이번 기록" : "지금"));
+    const needs = unmet.map((condition: string) => (retrospectiveEndingId ? conditionMissStory : conditionHint)(condition, stats));
     const reached = rule.ending_id === retrospectiveEndingId;
     // Conditions only chapter 5 can settle: named for the briefing line, never counted as misses.
-    const pendingNeeds = conditions.filter((condition: string) => !decidable.includes(condition) && !checkConditions([condition], state)).map((condition: string) => conditionHint(condition, stats, "지금"));
+    const pendingNeeds = conditions.filter((condition: string) => !decidable.includes(condition) && !checkConditions([condition], state)).map((condition: string) => conditionHint(condition, stats));
     // r221: the reached ending keeps its list when its own conditions were not all met (it was the closest ending, not a match).
     return { id: rule.ending_id, title: seen.includes(rule.ending_id) || reached ? rule.title : "미발견 결말", met, total: decidable.length, pending: conditions.length - decidable.length, needs: reached && unmet.length === 0 ? [] : needs, pendingNeeds, reached };
   });
@@ -170,7 +205,7 @@ function closestForecastRow(rows: EndingRow[]): EndingRow {
 }
 
 /** The route words an ending leans on, for an ending whose title the player has not seen yet. */
-function endingLean(matrix: readonly EndingMatrixRule[], id: string): string | null {
+export function endingLean(matrix: readonly EndingMatrixRule[], id: string): string | null {
   const rule = matrix.find((entry) => entry.ending_id === id);
   const words = (rule?.conditions ?? []).flatMap((condition: unknown) => {
     const text = String(condition);
@@ -258,20 +293,27 @@ export function choiceEndingShiftLine(matrix: readonly EndingMatrixRule[] | null
       if (!label) continue;
       const was = checkConditions([part], stateBefore);
       const now = checkConditions([part], stateAfter);
-      if (was !== now) shifts.push(`${label} 조건${now ? "을 채움" : "이 깨짐"}`);
+      if (was !== now) shifts.push(`「${label}」 조건 ${now ? "충족" : "불충족"}`);
       else if (parts.length === 1 && !was && part.startsWith("flag:") && context.closedFlags?.has(part.slice(5))) { shifts.push(`${label} 조건을 닫음`); closes = true; }
     }
   }
   const direction = closes || metAfter < metBefore ? "farther" : metAfter > metBefore ? "closer" : "same";
-  const tail = direction === "farther" ? "에서 멀어짐" : direction === "closer" ? "에 가까워짐" : "까지 거리 그대로";
   const endingName = endingNameFor(matrix, best.id);
   // The strain ending is what the record falls to when nothing else is reached; moving toward or away from it is told but never coloured as a gain or a loss.
   const strainEnding = conditions.some((condition) => /^route\.strain>=/u.test(condition));
+  const after = resolvePart1EndingRule(matrix, (condition) => checkConditions([condition], stateAfter));
+  const changedEnding = after.rule && after.rule.ending_id !== best.id ? endingNameFor(matrix, after.rule.ending_id) : null;
+  const prediction = changedEnding
+    ? `이대로 끝나면 ${endingName} → ${changedEnding}${after.basis === "conditions" ? " (조건 충족)" : " (예상)"}`
+    : after.basis === "conditions"
+      ? `${endingName} 조건을 ${metBefore === conditions.length ? "계속 " : ""}충족`
+      : direction === "same" ? `예상 결말 유지 · ${endingName} (조건 ${metAfter}/${conditions.length})`
+      : `${endingName}${direction === "farther" ? "에서 멀어짐" : "에 가까워짐"} (조건 ${metAfter}/${conditions.length})`;
   return {
-    text: `이 선택은 ${shifts.join(" · ")} · 지금 가장 가까운 결말(${endingName})${tail}`,
+    text: [...shifts, prediction].join(" · "),
     verdict: strainEnding ? "same" : direction,
     endingName,
-    silent: direction === "same" && shifts.length === 0,
+    silent: !changedEnding && direction === "same" && shifts.length === 0,
   };
 }
 
@@ -324,7 +366,7 @@ export function closestEndingBriefingLine(matrix: readonly EndingMatrixRule[] | 
     : best.pending > 0 ? ` · 이 장에서 ${best.pending}개 결정` : "";
   // r210 (final review N4): chapter 5's choices also move the truth and control routes, so an ending that asks for one of them can change before the end. r211 (E10): the rescue (compassion) and trade (underworld) routes move there too.
   const routeTail = (matrix.find((rule) => rule.ending_id === best.id)?.conditions ?? []).some((condition: unknown) => /^route\.(truth|control|compassion|underworld)=/u.test(String(condition))) ? " · 이 장의 선택으로 경로가 바뀌면 달라짐" : "";
-  return `지금 기록이 가장 가까운 결말: ${name} · 조건 ${best.met}/${best.total + best.pending}${best.needs.length ? ` · 모자란 조건: ${best.needs[0]}` : pendingTail}${routeTail}`;
+  return `지금 기록에 가장 가까운 결말: ${name} · 조건 ${best.met}/${best.total + best.pending}${best.needs.length ? ` · 모자란 조건: ${best.needs[0]}` : pendingTail}${routeTail}`;
 }
 
 /** r215 (decision 2-2): the ending the result screen would pick if the run ended with the record as it is (the resolver's own rule; nothing unmet is hidden). The default ending is named as it is. */
@@ -374,6 +416,7 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: 
   if (!matrix || matrix.length === 0) return null;
   const rows = buildEndingRows(matrix, stats, flags, inventory, retrospectiveEndingId);
   const best = retrospectiveEndingId ? rows.find((row) => row.reached) ?? rows[0] : resolverLeadRow(rows, matrix, stats, flags, inventory);
+  const defaultEnding = Boolean(retrospectiveEndingId) && resolvePart1EndingRule(matrix, (condition) => checkConditions([condition], stateOf(stats, flags, inventory))).basis === "default";
   const foldableNeeds = rows.filter((row) => row.id !== best.id && row.needs.length > 0).length;
   // Gamer review 17 (2026-10-03): between chapters five rows all read 「미발견 결말」 — nothing told them apart. Each unseen
   // ending now carries the route words it leans on, and the closest one is listed first. The ending screen keeps its order.
@@ -393,16 +436,18 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: 
   // r214 (N10): the fold line names the winning ending only; its facts (「통제 경로 → 통제 유지 · …」) stay in the opened row (overrideLine), which kept the 360 fold at 6 lines.
   const foldMeta = nearest
     ? nearestOverride
-      ? `다른 결말 ${rows.length - 1}곳 · 그중 가장 가까웠던 ${withTopicParticle(nearestName)} 조건을 모두 채웠지만, 우선순위가 앞선 「${nearestOverride.title}」 조건이 먼저 적용됐습니다`
-      : `다른 결말 ${rows.length - 1}곳 · 그중 가장 가까웠던 ${nearestName} 조건 ${nearest.met}/${nearest.total}${nearest.needs.length ? ` — ${nearest.needs[0]}` : ""}`
+      ? `다른 결말 ${rows.length - 1}곳 · 그중 가장 가까웠던 ${withTopicParticle(nearestName)} 조건을 모두 채웠지만, 「${nearestOverride.title}」의 조건도 갖춰져 그쪽이 먼저였습니다`
+      : `다른 결말 ${rows.length - 1}곳 중 가장 가까웠던 것: ${nearestName} · 조건 ${nearest.met}/${nearest.total}${nearest.needs.length ? ` — ${nearest.needs[0]}` : ""}`
     : `다른 결말 ${rows.length - 1}곳`;
   const overrideLine = (id: string): string => {
     const reason = retrospectiveEndingId ? overriddenBy(matrix, id, retrospectiveEndingId, stats) : null;
-    return reason ? `조건은 모두 채웠지만, 우선순위가 앞선 「${reason.title}」 조건${reason.facts ? `(${reason.facts})` : ""}이 먼저 적용됐습니다` : "조건은 모두 채웠지만 이번 기록의 다른 흐름이 더 강했습니다";
+    return reason ? `조건은 모두 채웠지만, 「${reason.title}」의 조건${reason.facts ? `(${reason.facts})` : ""}도 갖춰져 그쪽이 먼저였습니다` : "조건은 모두 채웠지만 이번 기록의 다른 흐름이 더 강했습니다";
   };
   const label = <p className="panel-label">{retrospectiveEndingId ? "다른 결말까지 이번 기록에 모자랐던 것" : "결말 조건"}</p>;
   const asFold = Boolean(retrospectiveEndingId && folded) || Boolean(phoneFold && isPhone && !retrospectiveEndingId);
-  const forecastFoldMeta = best.total > 0
+  const forecastFoldMeta = best.met === 0 && best.total > 0
+    ? "아직 뚜렷한 결말이 없습니다. 조건을 펼쳐 보세요."
+    : best.total > 0
     ? `지금은 ${endingNameFor(matrix, best.id)} · 조건 ${best.met}/${best.total + best.pending}`
     : `마지막 장에서 ${best.pending}개 결정`;
 
@@ -425,13 +470,13 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: 
             </span>
             <small>
               {row.reached
-                ? (row.needs.length > 0 ? `이번 결말 · 조건 ${row.met}/${row.total} · 조건을 다 채우지 못해 가장 가까운 결말로 정해짐` : "이번 결말")
+                ? (row.needs.length > 0 ? `이번 결말 · 조건 ${row.met}/${row.total} · 조건을 다 채운 결말이 없어 ${defaultEnding ? "기본 결말인" : "가장 가까운"} 이곳으로 이어졌습니다` : "이번 결말")
                 : row.total > 0
                   ? `${row.met}/${row.total + row.pending}${row.pending ? ` · 마지막 장에서 ${row.pending}개 결정` : ""}`
                   : `마지막 장에서 ${row.pending}개 결정`}
             </small>
             {row.title === "미발견 결말" && ENDING_SCENE_HINT[row.id] ? <small className="ending-compass-scene" data-ending-scene-hint={row.id}>{ENDING_SCENE_HINT[row.id]}</small> : null}
-            {row.needs.length && (retrospectiveEndingId || showAllNeeds || row.id === best.id) ? <small className="ending-compass-need" data-need-count={row.needs.length}>{row.reached ? "못 채운 조건" : "필요"} · {row.needs.join(" · ")}</small> : null}
+            {row.needs.length && (retrospectiveEndingId || showAllNeeds || row.id === best.id) ? <small className="ending-compass-need" data-need-count={row.needs.length}>{row.reached ? "못 채운 조건" : retrospectiveEndingId ? "갈린 지점" : "필요"} · {row.needs.join(" · ")}</small> : null}
             {!retrospectiveEndingId && row.pendingNeeds.length > 0 ? <small className="ending-compass-need">제5장에서 결정 · {row.pendingNeeds.join(" · ")}</small> : null}
             {retrospectiveEndingId && !row.reached && row.needs.length === 0 && row.total > 0 ? <small className="ending-compass-need" data-need-count="0">{overrideLine(row.id)}</small> : null}
           </li>

@@ -115,8 +115,12 @@ const ARRAY_FIELDS = ["completedEvents", "inventory", "visitedNodes", "failedQue
 const OBJECT_FIELDS = ["stats", "flags"] as const;
 const NUMBER_FIELDS = ["day", "elapsedHours", "restCount"] as const;
 
-/** The first core field of a saved state that holds the wrong kind of value, or null when every core field present is the right kind. */
+// r262: a chapter outside Part 1 (「CH99」) passed the check and left the player on the download-retry card with the good copy unused.
+const CHAPTER_IDS: readonly unknown[] = ["CH01", "CH02", "CH03", "CH04", "CH05"];
+
+/** The first core field of a saved state that holds the wrong kind of value (or a chapter this part does not have), or null when every core field present is usable. */
 export function part1SaveShapeProblem(state: Record<string, unknown>): string | null {
+  if (state.currentChapterId !== undefined && state.currentChapterId !== null && !CHAPTER_IDS.includes(state.currentChapterId)) return "currentChapterId";
   for (const key of ARRAY_FIELDS) if (state[key] !== undefined && !Array.isArray(state[key])) return key;
   for (const key of OBJECT_FIELDS) if (state[key] !== undefined && !(state[key] !== null && typeof state[key] === "object" && !Array.isArray(state[key]))) return key;
   for (const key of NUMBER_FIELDS) if (state[key] !== undefined && !(typeof state[key] === "number" && Number.isFinite(state[key]))) return key;
@@ -136,6 +140,16 @@ function envelope(raw: string | null): { valid: boolean; unsupported: boolean } 
   }
 }
 
+// r262: an unreadable record can be the player's only copy of that run, so it is kept in one of two fixed slots before anything replaces it. A filled slot is never rewritten and
+// the same text is kept once. When neither slot can take it this throws, and the caller leaves the record where it is.
+function keepUnreadable(storage: Storage, name: string, raw: string): void {
+  const keys = [`${name}:quarantine`, `${name}:quarantine-2`];
+  if (keys.some((key) => storage.getItem(key) === raw)) return;
+  const free = keys.find((key) => storage.getItem(key) === null);
+  if (free !== undefined) storage.setItem(free, raw);
+  if (free === undefined || storage.getItem(free) !== raw) throw Object.assign(new Error("part1_quarantine_unavailable"), { name: "QuarantineError" });
+}
+
 function failure(error: unknown, fallback: Part1SaveStateDetail["code"]): Part1SaveStateDetail {
   const name = error instanceof Error ? error.name : "";
   const code = name === "QuotaExceededError" ? "quota" : name === "SecurityError" || name === "NotAllowedError" ? "access-denied" : fallback;
@@ -146,7 +160,9 @@ function failure(error: unknown, fallback: Part1SaveStateDetail["code"]): Part1S
       ? "기기 저장 공간이 부족해 현재 진행을 저장하지 못했습니다."
       : code === "access-denied"
         ? "기기 저장 권한이 없어 현재 진행을 저장하지 못했습니다."
-        : "진행 기록 저장을 확인하지 못했습니다. 앱을 닫기 전에 다시 시도해 주세요.",
+        : name === "QuarantineError"
+          ? "열 수 없는 기존 기록을 따로 보관하지 못해, 덮어쓰지 않으려고 저장하지 않았습니다."
+          : "진행 기록 저장을 확인하지 못했습니다. 앱을 닫기 전에 다시 시도해 주세요.",
   };
 }
 
@@ -185,6 +201,7 @@ export function importPart1SaveFile(storage: Storage, name: string, raw: string)
     previous = storage.getItem(name);
     // The usual 「last-valid」 copy is replaced by the first write after the reload, so the record in use is also kept under its own key (`:before-import`) until the next import.
     if (envelope(previous).valid) { storage.setItem(backupKey, previous!); storage.setItem(`${name}:before-import`, previous!); }
+    else if (previous !== null) keepUnreadable(storage, name, previous);
     storage.setItem(name, raw);
     if (storage.getItem(name) !== raw) throw Object.assign(new Error("part1_import_readback_mismatch"), { name: "ReadbackError" });
     staleBecauseOfOtherTab = true;
@@ -213,14 +230,13 @@ export function createPart1SafeStateStorage(storage: Storage): StateStorage {
           return backup;
         }
         // Keep the unreadable record before the new run's first write replaces it (the message used to promise this).
-        const quarantineKey = `${name}:quarantine`;
-        let quarantined = false;
+        let kept = false;
         try {
-          if (storage.getItem(quarantineKey) === null) storage.setItem(quarantineKey, active);
-          quarantined = storage.getItem(quarantineKey) === active;
-        } catch { /* Storage is unavailable. */ }
+          keepUnreadable(storage, name, active);
+          kept = true;
+        } catch { /* No free slot or storage refused: setItem will not replace the record either. */ }
         const reason = activeEnvelope.unsupported ? "이 화면 버전에서 저장 기록을 열 수 없습니다." : "저장 기록이 손상되어 열 수 없습니다.";
-        emit({ status: "degraded", code: activeEnvelope.unsupported ? "unsupported-schema" : "malformed", message: `${reason} ${quarantined ? "기존 기록을 따로 보관했습니다." : "복구 사본을 확인할 수 없습니다."}` });
+        emit({ status: "degraded", code: activeEnvelope.unsupported ? "unsupported-schema" : "malformed", message: `${reason} ${kept ? "기존 기록을 따로 보관했습니다." : "기존 기록을 따로 보관하지 못해 덮어쓰지 않습니다."}` });
         return null;
       } catch (error) {
         emit(failure(error, "malformed"));
@@ -233,7 +249,7 @@ export function createPart1SafeStateStorage(storage: Storage): StateStorage {
       try {
         const previous = storage.getItem(name);
         if (envelope(previous).valid) storage.setItem(backupKey, previous!);
-        else if (previous !== null && storage.getItem(`${name}:quarantine`) === null) storage.setItem(`${name}:quarantine`, previous);
+        else if (previous !== null) keepUnreadable(storage, name, previous);
         storage.setItem(name, value);
         if (storage.getItem(name) !== value) throw Object.assign(new Error("part1_save_readback_mismatch"), { name: "ReadbackError" });
         lastSaveFailed = false;
