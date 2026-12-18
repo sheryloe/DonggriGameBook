@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-12-14T23:47:42.393Z",
+  "frozen_at_utc": "2026-12-18T14:03:39.011Z",
   "approval": "USER-20261127-P1-R221-UNLOCK-BATTLE-ENDING",
   "status": "decision-h8-frozen",
   "source_files": [
@@ -31,8 +31,8 @@
     },
     {
       "relative": "apps/part1/src/engine/eventRunner.ts",
-      "bytes": 45853,
-      "sha256": "15d2d7b3226b0e733166a54ca32713a04c9f246ef4a3f1f03f5b849a1b343d62"
+      "bytes": 47152,
+      "sha256": "293311b26e7548432b168d9482a4d14c2d2b6d22c966d23fb45f6fb148707543"
     },
     {
       "relative": "apps/part1/src/engine/conditions.ts",
@@ -61,11 +61,11 @@
     },
     {
       "relative": "apps/part1/src/store/gameStore.ts",
-      "bytes": 53479,
-      "sha256": "8745131626f2aa7b593b40d53dc87cf992b84a2732f555dd64dadc3a6e0d3baf"
+      "bytes": 55789,
+      "sha256": "8888e21e909e6141db55acf1170a3945253b166625b44f8c2d40c5cdd48d2c23"
     }
   ],
-  "source_fingerprint_sha256": "8b0e4c88fae4c0f4c223d405a5ee3c17cd6b4d9cf2fcfb09646eebd9a4e494a8",
+  "source_fingerprint_sha256": "cda0126feefcbe21e50d33e50b499e1690361618a67692c7829f0c5ff239bfe9",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -422,7 +422,7 @@
     "reason": "with the closest-ending fallback the counts move from [24, 64, 64, 128, 232] (152 default-ending paths) to the declared distribution; the default ending is reached by at most 40 of 512 paths and every ending holds at least 5 % and at most 40 %."
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v61 r256b local refreeze, 2026-12-15. Only apps/part1/src/utils/survival.ts drifted. CH05 missed-relay closing text and unmet condition display were revised. Selector, calibration and thresholds are unchanged. Preflight comparison covered 512 paths [92,64,84,160,112], closest 120, default 32, population ea398f3871d9461000d09cbcfc0927ae4de4a195ec40055b1cf0131cd8c9bae0.",
-  "supersedes_authority_sha256": "28c6815c11e07ea8404ea05b9362a0410c39d3bd947ecac76f13beeeafac873b",
-  "authority_sha256": "d3d10d8782096d4ee00d2653d74a2dce3ff5a4948fb9d5acfc31eee2756b7e0b"
+  "refresh_reason": "P1 v62 r265 local refreeze, 2026-12-18. Only apps/part1/src/engine/eventRunner.ts and apps/part1/src/store/gameStore.ts drifted (r260 boss pre-battle retry, repeat-search ordering). Selector, calibration and thresholds are unchanged. Preflight comparison covered 512 paths [92,64,84,160,112], closest 120, default 32, population ea398f3871d9461000d09cbcfc0927ae4de4a195ec40055b1cf0131cd8c9bae0.",
+  "supersedes_authority_sha256": "d3d10d8782096d4ee00d2653d74a2dce3ff5a4948fb9d5acfc31eee2756b7e0b",
+  "authority_sha256": "0f96799b61fae56c7b8588d3ee2d1b6170a26a534661c84bffd2f0a268cf0eb5"
 }
