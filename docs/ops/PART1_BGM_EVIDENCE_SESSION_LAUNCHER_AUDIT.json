@@ -1,0 +1,81 @@
+{
+  "schema": "donggrol.part1.bgm_evidence_session_launcher_audit.v1",
+  "generated_at": "2026-07-14T07:21:25.444Z",
+  "pass": true,
+  "report_pass": true,
+  "status": "bgm_evidence_session_launcher_ready",
+  "expected_rejected": null,
+  "self_test": null,
+  "public_go_allowed": false,
+  "app_go_allowed": false,
+  "release_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "substitutes_tts_or_mobile_proof": false,
+  "failed": [],
+  "errors": [],
+  "metrics": {
+    "command_count": 8,
+    "open_first_count": 3,
+    "pending_manual_count": 4,
+    "download_candidate_count": 0,
+    "html_network_write_surface": false,
+    "default_input_bypass": false
+  },
+  "checks": [
+    {
+      "id": "BGM-LAUNCH-001",
+      "title": "Launcher is current with scorecard, doctor, BGM technical preflight, importer, run sheet, and listening console.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "scorecard=2026-07-14T03:04:05.270Z, doctor=2026-07-14T07:18:29.645Z, bgm=2026-07-14T07:18:16.709Z"
+    },
+    {
+      "id": "BGM-LAUNCH-002",
+      "title": "Score semantics keep release evidence below 950 and tracking total separate.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "release=787, conservative=954, usage=product_value_tracking_not_release_readiness"
+    },
+    {
+      "id": "BGM-LAUNCH-003",
+      "title": "Launcher preserves the four pending manual ids.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "pending=950-05,950-14,950-17,950-20"
+    },
+    {
+      "id": "BGM-LAUNCH-004",
+      "title": "Launcher links the BGM run sheet and chronological listening console.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "open_first=docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER.html,docs/ops/PART1_BGM_CONTEXT_RUN_SHEET.html,docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.html"
+    },
+    {
+      "id": "BGM-LAUNCH-005",
+      "title": "Launcher audit and default BGM command use closeout-runner routing.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "defaultInputBypass=false"
+    },
+    {
+      "id": "BGM-LAUNCH-006",
+      "title": "Launcher remains context-only with no GO, score lift, autofill, or proof substitution.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "policy={\"context_only\":true,\"proof_generated\":false,\"public_go_allowed\":false,\"app_go_allowed\":false,\"release_go_allowed\":false,\"manual_score_autofill_allowed\":false,\"substitutes_tts_or_mobile_proof\":false,\"score_lift_allowed\":false,\"final_goal_proof_allowed\":false}"
+    },
+    {
+      "id": "BGM-LAUNCH-007",
+      "title": "HTML is a static launch surface with no network/storage/message writes.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "network=false"
+    }
+  ],
+  "artifacts": {
+    "source_json": "docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER.json",
+    "source_html": "docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER.html",
+    "json": "docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER_AUDIT.json",
+    "markdown": "docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER_AUDIT.md"
+  }
+}

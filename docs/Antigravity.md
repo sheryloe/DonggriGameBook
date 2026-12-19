@@ -37,7 +37,7 @@
 
 ## 4) 실행 명령 (PowerShell)
 ```powershell
-Set-Location D:\Donggri_Platform\DonggrolGameBook
+Set-Location G:\Donggri_DevDrive\repos\DonggrolGameBook
 
 # 1) private 콘텐츠 검증
 npm run private:check

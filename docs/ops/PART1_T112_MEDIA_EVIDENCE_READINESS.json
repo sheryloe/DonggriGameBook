@@ -1,0 +1,95 @@
+{
+  "schema": "donggrol.part1.t112_media_evidence_readiness_audit.v1",
+  "generated_at": "2026-08-01T15:43:55.090Z",
+  "task_id": "T112",
+  "part_id": "P1",
+  "status": "technical_packet_ready_human_evidence_pending",
+  "pass": true,
+  "release_ready": false,
+  "public_go_allowed": false,
+  "app_go_allowed": false,
+  "release_go_allowed": false,
+  "source_fingerprint_sha256": "5c3fbf5f952095ef2f84112d2eb64463e6711295a008d626f55b52048bbce9b3",
+  "packet": {
+    "path": "docs/ops/PART1_T112_MEDIA_EVIDENCE_PACKET.template.json",
+    "bytes": 73154,
+    "sha256": "7a86bfd02b7f19c2e3b3ee43542c5f5f94afd10dfe54dc70b86949b8079a2631",
+    "template_only": true,
+    "use_as_proof": false
+  },
+  "automatic_state": {
+    "voice": {
+      "anchor_count": 14,
+      "generated_count": 0,
+      "runtime_file_count": 0,
+      "human_listening_approved": false,
+      "casting_approved": false,
+      "release_approved": false
+    },
+    "bgm": {
+      "track_count": 8,
+      "runtime_binding_count": 9,
+      "exact_hash_tracks": 8,
+      "technical_preflight_pass": true,
+      "full_length_listening_complete": false,
+      "human_listening_approved": false,
+      "release_approved": false
+    },
+    "visual": {
+      "candidate_count": 26,
+      "exact_hash_ready_count": 26,
+      "technical_exact_hash_ready": true,
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    "evidence_templates": {
+      "blind_session_rows": 3,
+      "web_pwa_device_rows": 1,
+      "toss_webview_device_rows": 1,
+      "completed_rows": 0,
+      "proof_eligible_rows": 0
+    },
+    "score": {
+      "candidate_product_score": 954,
+      "release_evidence_score": 787,
+      "release_gap_to_950": 163,
+      "floor_proven_rows": 16,
+      "pending_item_ids": [
+        "950-05",
+        "950-14",
+        "950-17",
+        "950-20"
+      ],
+      "score_uplift_applied": false
+    }
+  },
+  "protected_false_state": {
+    "voice_generated": false,
+    "voice_human_listening": false,
+    "voice_casting": false,
+    "voice_release": false,
+    "bgm_full_length_listening": false,
+    "bgm_human_listening": false,
+    "visual_human_review": false,
+    "blind_play_complete": false,
+    "web_physical_device_complete": false,
+    "toss_physical_device_complete": false,
+    "score_uplift": false,
+    "release_go": false,
+    "bundle_or_ait": false
+  },
+  "blockers": [
+    "voice_generation_pending_14",
+    "voice_full_length_human_listening_pending",
+    "voice_casting_and_release_approval_pending",
+    "bgm_full_length_human_listening_pending_8_tracks",
+    "visual_exact_hash_human_review_pending_26",
+    "blind_play_human_sessions_pending",
+    "web_pwa_physical_device_session_pending",
+    "toss_webview_physical_device_session_pending",
+    "score_rows_pending:950-05,950-14,950-17,950-20",
+    "release_score_787_below_950"
+  ],
+  "errors": [],
+  "next_safe_action": "Run the separate real operator listening, exact-hash visual review, blind play, and physical Web/Toss device sessions; import only their exact evidence through separately approved state transitions."
+}

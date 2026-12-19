@@ -1,0 +1,59 @@
+{
+  "schema": "donggrol.part2.game_identity_audit.v2",
+  "generated_at": "2026-07-15T22:03:26.532Z",
+  "pass": true,
+  "status": "automatic_checks_passed_manual_playtest_pending",
+  "checks": [
+    {
+      "id": "P2-ID-001",
+      "pass": true,
+      "detail": "chapters=5"
+    },
+    {
+      "id": "P2-ID-002",
+      "pass": true,
+      "detail": "events=20,17,17,17,17"
+    },
+    {
+      "id": "P2-ID-003",
+      "pass": true,
+      "detail": "each chapter has a boss"
+    },
+    {
+      "id": "P2-ID-004",
+      "pass": true,
+      "detail": "[{\"chapter_id\":\"CH06\",\"choices\":5,\"distinct_next\":3},{\"chapter_id\":\"CH07\",\"choices\":5,\"distinct_next\":3},{\"chapter_id\":\"CH08\",\"choices\":5,\"distinct_next\":3},{\"chapter_id\":\"CH09\",\"choices\":5,\"distinct_next\":3},{\"chapter_id\":\"CH10\",\"choices\":5,\"distinct_next\":3}]"
+    },
+    {
+      "id": "P2-ID-005",
+      "pass": true,
+      "detail": "widgets=broker_lane,field_actions_remaining,flood_pressure,gate_stability,official_lane,pursuit_meter,queue_pressure,stamp_auth,witness_chain"
+    },
+    {
+      "id": "P2-ID-006",
+      "pass": true,
+      "detail": "long_copy_repeated_across_4plus_chapters=0"
+    },
+    {
+      "id": "P2-ID-007",
+      "pass": true,
+      "detail": "sameNext=34/50, weakConvergence=0"
+    },
+    {
+      "id": "P2-ID-008",
+      "pass": true,
+      "detail": "partEndings=5"
+    }
+  ],
+  "template_findings": [],
+  "weak_convergence_findings": [],
+  "same_next_ratio": 0.68,
+  "felt_agency_proven": false,
+  "manual_quality_still_required": [
+    "first-10-minute playtest",
+    "fairness",
+    "BGM/SFX/TTS",
+    "physical mobile/Toss",
+    "release evidence"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "donggrol.part1_4.missing_visual_asset_queue.v1",
+  "generated_at": "2026-07-14T23:05:22.094Z",
+  "status": "no_missing_runtime_visuals",
+  "task_count": 0,
+  "tasks": [],
+  "release_go_allowed": false
+}

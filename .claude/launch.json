@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev:part1"],
       "port": 5173
+    },
+    {
+      "name": "part1-qa-5181",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "--config", "apps/part1/vite.config.ts", "--port", "5181", "--strictPort", "--host", "127.0.0.1"],
+      "port": 5181
     }
   ]
 }

@@ -1,0 +1,84 @@
+{
+  "schema": "donggrol.apr027.ch10_route_image_candidates.v1",
+  "approval_id": "APR-027",
+  "generated_at": "2026-08-02T01:34:54+09:00",
+  "part_id": "P2",
+  "chapter_id": "CH10",
+  "generation_contract": {
+    "requested_routes": 3,
+    "successful_versioned_assets": 3,
+    "blocked_attempts": 1,
+    "retry_calls": 1,
+    "one_call_per_versioned_asset": true,
+    "cli_or_api_fallback_used": false,
+    "existing_asset_overwrite": false
+  },
+  "blocked_attempts": [
+    {
+      "route_id": "broker",
+      "result": "output_moderation_blocked_no_asset_created",
+      "request_id": "4380b0a5-3d05-449b-a025-fbeb4d8aacea",
+      "retry_authorized_by": "user_failed_retry_instruction",
+      "evidence_state": "preserved_in_codex_tool_transcript"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "P2-APR027-IMG-001",
+      "route_id": "official",
+      "event_id": "EV_CH10_RESULT_OFFICIAL",
+      "runtime_art_key": "ch10_result_official",
+      "runtime_music_key": "ch10_result_official",
+      "runtime_target": "public/generated/images/p2_apr027_ch10_harbor_result_official_v01.png",
+      "runtime_src": "/generated/images/p2_apr027_ch10_harbor_result_official_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fa59d-c1d7-7801-af87-8293fabec64f/exec-ba7921a3-2d1e-41c6-bc32-053d1be752d3.png",
+      "bytes": 2420490,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "dcf224b561dc72647de8254ab90b9ac3dfbb45c9fe196bf8a233a53566aa23a2",
+      "review_id": "visual:dcf224b561dc",
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "candidate_id": "P2-APR027-IMG-002",
+      "route_id": "broker",
+      "event_id": "EV_CH10_RESULT_BROKER",
+      "runtime_art_key": "ch10_result_broker",
+      "runtime_music_key": "ch10_result_broker",
+      "runtime_target": "public/generated/images/p2_apr027_ch10_harbor_result_broker_v01.png",
+      "runtime_src": "/generated/images/p2_apr027_ch10_harbor_result_broker_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fa59d-c1d7-7801-af87-8293fabec64f/exec-08639858-4e55-42d8-bb17-d0062cac56e4.png",
+      "bytes": 2573526,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "c78991d757fb2c68a90dc86db6aa60bbab723ba2aa1f19b2fea5d999a49e4c9d",
+      "review_id": "visual:c78991d757fb",
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "candidate_id": "P2-APR027-IMG-003",
+      "route_id": "witness",
+      "event_id": "EV_CH10_RESULT_WITNESS",
+      "runtime_art_key": "ch10_result_witness",
+      "runtime_music_key": "ch10_result_witness",
+      "runtime_target": "public/generated/images/p2_apr027_ch10_harbor_result_witness_v01.png",
+      "runtime_src": "/generated/images/p2_apr027_ch10_harbor_result_witness_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fa59d-c1d7-7801-af87-8293fabec64f/exec-008695de-f17e-47f6-bd3e-80c9e1829197.png",
+      "bytes": 2161949,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "1e996524fd8631b6efc0b7674950587a05474bfe57e2da1dbd1e0bd8cc405a13",
+      "review_id": "visual:1e996524fd86",
+      "human_visual_approval": false,
+      "release_approved": false
+    }
+  ],
+  "approval_state": {
+    "technical_imported": true,
+    "human_visual_approval": false,
+    "release_approved": false,
+    "technical_import_evidence": "docs/ops/APR027_CH10_ROUTE_MEDIA_AUDIT.json"
+  }
+}

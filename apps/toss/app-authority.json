@@ -1,0 +1,17 @@
+{
+  "schema": "donggrol.toss_app_authority.v1",
+  "app_name": "donggrolgamebook",
+  "candidate_root": "apps/toss",
+  "granite_config": "apps/toss/granite.config.ts",
+  "ait_entry": "apps/toss/.granite/app.json",
+  "ait_archive_basename": "donggrolgamebook.ait",
+  "console": {
+    "expected_app_name": "donggrolgamebook",
+    "readback_status": "external_pending",
+    "owner_gate": "K-02"
+  },
+  "excluded_legacy_authorities": [
+    "apps/part1/granite.config.ts"
+  ],
+  "p2_p4_write_allowed": false
+}

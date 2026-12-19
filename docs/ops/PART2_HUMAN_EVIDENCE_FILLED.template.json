@@ -1,0 +1,1535 @@
+{
+  "schema": "donggrol.part2_4.human_evidence_export.v1",
+  "template_only": true,
+  "use_as_proof": false,
+  "release_go_allowed": false,
+  "part_id": "P2",
+  "source_packet": {
+    "schema": "donggrol.part2_4.human_evidence_packet.v1",
+    "generated_at": "2026-08-02T04:33:17.983Z",
+    "packet_fingerprint": "7b818357b3ad2fd7b913851ab5566dadc7a9f8b5a69af7ba57469f05fdb8ef51",
+    "audio_manifest_sha256": "2da167c28e465536a19de7eced54aaad04bf427f87ed6e47c82e6ef185a153ec",
+    "voice_profiles_sha256": "8a5572e3b151ec16eb6817623c0ea2171044b13e8f3ca2649ea6548b8304e094",
+    "music_making_sha256": "22e430c416d2940ac548d29183b71364a4c234b62c121839ca484fe87c4d1efa",
+    "visual_workbench_sha256": "2cfc0648978ba55c2546a1a81681fdeef1be7092e7f95c38edc6038c21920846",
+    "content_pack_sha256": "f521368999a510b2780523b5ef585c406b141c52cf8769afe52f215f1d4f60dc",
+    "scorecard_sha256": "2c2ea69de0dd4c0b9ed2440e5da11773a20f16b2288ca6f31c1658871c419f4e"
+  },
+  "operator": {
+    "operator_id": "",
+    "role": "pending",
+    "real_person_confirmation": false,
+    "declaration": ""
+  },
+  "exported_at": "",
+  "evidence_assets": [],
+  "lanes": {
+    "audio_listening": {
+      "completed": false,
+      "session_started_at": "",
+      "session_ended_at": "",
+      "playback_device": "",
+      "evidence_asset_ids": [],
+      "rows": [
+        {
+          "cue_id": "cue_p2_checkpoint",
+          "asset_id": "bgm_p2_checkpoint",
+          "channel": "bgm",
+          "runtime_path": "/generated/audio/bgm/P2/CH06/bgm_p2_checkpoint.mp3",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "not_applicable",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "cue_p2_red_corridor",
+          "asset_id": "bgm_p2_red_corridor",
+          "channel": "bgm",
+          "runtime_path": "/generated/audio/bgm/P2/CH07/bgm_p2_red_corridor.mp3",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "not_applicable",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "cue_p2_smoke_hold",
+          "asset_id": "bgm_p2_smoke_hold",
+          "channel": "bgm",
+          "runtime_path": "/generated/audio/bgm/P2/CH09/bgm_p2_smoke_hold.mp3",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "not_applicable",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "cue_p2_sunken_contract",
+          "asset_id": "bgm_p2_sunken_contract",
+          "channel": "bgm",
+          "runtime_path": "/generated/audio/bgm/P2/CH10/bgm_p2_sunken_contract.mp3",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "not_applicable",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "cue_p2_ledger_lock",
+          "asset_id": "bgm_p2_ledger_lock",
+          "channel": "bgm",
+          "runtime_path": "/generated/audio/bgm/P2/CH08/bgm_p2_ledger_lock.mp3",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "not_applicable",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "cue_p2_broker_wake",
+          "asset_id": "bgm_p2_broker_wake",
+          "channel": "bgm",
+          "runtime_path": "/generated/audio/bgm/P2/CH10/bgm_p2_broker_wake_v01.mp3",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "not_applicable",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "cue_p2_witness_ferry",
+          "asset_id": "bgm_p2_witness_ferry",
+          "channel": "bgm",
+          "runtime_path": "/generated/audio/bgm/P2/CH10/bgm_p2_witness_ferry_v01.mp3",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "not_applicable",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "cue_p2_checkpoint",
+          "asset_id": "sfx_p2_checkpoint_state",
+          "channel": "sfx",
+          "runtime_path": "/generated/audio/sfx/P2/CH06/sfx_p2_checkpoint_state.wav",
+          "expected_sha256": "e0e8948aeba636315c3ae0d11d8ba42834860369233ce8e6aab7e777a18f8081",
+          "duration_seconds": 1.85,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "not_applicable",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "cue_p2_red_corridor",
+          "asset_id": "sfx_p2_red_corridor_state",
+          "channel": "sfx",
+          "runtime_path": "/generated/audio/sfx/P2/CH07/sfx_p2_red_corridor_state.wav",
+          "expected_sha256": "232de597ce20f58969144426b6cc1bd3a72a62c0396ff36c9a756ca5f44ad81c",
+          "duration_seconds": 1.6,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "not_applicable",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "cue_p2_smoke_hold",
+          "asset_id": "sfx_p2_smoke_hold_state",
+          "channel": "sfx",
+          "runtime_path": "/generated/audio/sfx/P2/CH09/sfx_p2_smoke_hold_state.wav",
+          "expected_sha256": "cc2552abf82c395f1db901d94e6f0ec35d9bbcba9c54b8b8d7ec16c4da1ac456",
+          "duration_seconds": 2.1,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "not_applicable",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "cue_p2_sunken_contract",
+          "asset_id": "sfx_p2_sunken_contract_state",
+          "channel": "sfx",
+          "runtime_path": "/generated/audio/sfx/P2/CH10/sfx_p2_sunken_contract_state.wav",
+          "expected_sha256": "05aeee2c69bae7de464b5bdd1f77ca0f96bc1c5d0aad3f2448dfd0e5a9e9c81d",
+          "duration_seconds": 2.35,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "not_applicable",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_w11_003_seo_jinseo_ch10_entry",
+          "asset_id": "tts_w11_003_seo_jinseo_ch10_entry",
+          "channel": "voice",
+          "runtime_path": "/generated/audio/tts/wave11/P2/CH10/tts_w11_003_seo_jinseo_ch10_entry.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_w11_011_do_jaeyoon_entry",
+          "asset_id": "tts_w11_011_do_jaeyoon_entry",
+          "channel": "voice",
+          "runtime_path": "/generated/audio/tts/wave11/P2/CH06/tts_w11_011_do_jaeyoon_entry.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_w11_012_yoo_minha_registry",
+          "asset_id": "tts_w11_012_yoo_minha_registry",
+          "channel": "voice",
+          "runtime_path": "/generated/audio/tts/wave11/P2/CH06/tts_w11_012_yoo_minha_registry.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_w11_013_sim_gyuseok_registry",
+          "asset_id": "tts_w11_013_sim_gyuseok_registry",
+          "channel": "voice",
+          "runtime_path": "/generated/audio/tts/wave11/P2/CH08/tts_w11_013_sim_gyuseok_registry.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_w11_014_jang_taehun_registry",
+          "asset_id": "tts_w11_014_jang_taehun_registry",
+          "channel": "voice",
+          "runtime_path": "/generated/audio/tts/wave11/P2/CH07/tts_w11_014_jang_taehun_registry.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_w11_015_bae_suhyeon_registry",
+          "asset_id": "tts_w11_015_bae_suhyeon_registry",
+          "channel": "voice",
+          "runtime_path": "/generated/audio/tts/wave11/P2/CH08/tts_w11_015_bae_suhyeon_registry.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_w11_016_lee_soran_registry",
+          "asset_id": "tts_w11_016_lee_soran_registry",
+          "channel": "voice",
+          "runtime_path": "/generated/audio/tts/wave11/P2/CH09/tts_w11_016_lee_soran_registry.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_w11_017_nam_jaewook_registry",
+          "asset_id": "tts_w11_017_nam_jaewook_registry",
+          "channel": "voice",
+          "runtime_path": "/generated/audio/tts/wave11/P2/CH10/tts_w11_017_nam_jaewook_registry.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_w11_027_seo_jinseo_ch10_route",
+          "asset_id": "tts_w11_027_seo_jinseo_ch10_route",
+          "channel": "voice",
+          "runtime_path": "/generated/audio/tts/wave11/P2/CH10/tts_w11_027_seo_jinseo_ch10_route.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_w11_028_seo_jinseo_ch10_official",
+          "asset_id": "tts_w11_028_seo_jinseo_ch10_official",
+          "channel": "voice",
+          "runtime_path": "/generated/audio/tts/wave11/P2/CH10/tts_w11_028_seo_jinseo_ch10_official.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_w11_032_do_jaeyoon_route",
+          "asset_id": "tts_w11_032_do_jaeyoon_route",
+          "channel": "voice",
+          "runtime_path": "/generated/audio/tts/wave11/P2/CH06/tts_w11_032_do_jaeyoon_route.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_w11_033_do_jaeyoon_official",
+          "asset_id": "tts_w11_033_do_jaeyoon_official",
+          "channel": "voice",
+          "runtime_path": "/generated/audio/tts/wave11/P2/CH06/tts_w11_033_do_jaeyoon_official.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_apr028_p2_ch06_decision",
+          "asset_id": "tts_apr028_p2_ch06_decision",
+          "channel": "scene_voice",
+          "runtime_path": "/generated/audio/tts/apr028/P2/CH06/tts_apr028_p2_ch06_decision_v01.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_apr028_p2_ch06_payoff",
+          "asset_id": "tts_apr028_p2_ch06_payoff",
+          "channel": "scene_voice",
+          "runtime_path": "/generated/audio/tts/apr028/P2/CH06/tts_apr028_p2_ch06_payoff_v01.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_apr028_p2_ch07_hook",
+          "asset_id": "tts_apr028_p2_ch07_hook",
+          "channel": "scene_voice",
+          "runtime_path": "/generated/audio/tts/apr028/P2/CH07/tts_apr028_p2_ch07_hook_v01.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_apr028_p2_ch07_decision",
+          "asset_id": "tts_apr028_p2_ch07_decision",
+          "channel": "scene_voice",
+          "runtime_path": "/generated/audio/tts/apr028/P2/CH07/tts_apr028_p2_ch07_decision_v01.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_apr028_p2_ch07_payoff",
+          "asset_id": "tts_apr028_p2_ch07_payoff",
+          "channel": "scene_voice",
+          "runtime_path": "/generated/audio/tts/apr028/P2/CH07/tts_apr028_p2_ch07_payoff_v01.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_apr028_p2_ch08_hook",
+          "asset_id": "tts_apr028_p2_ch08_hook",
+          "channel": "scene_voice",
+          "runtime_path": "/generated/audio/tts/apr028/P2/CH08/tts_apr028_p2_ch08_hook_v01.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_apr028_p2_ch08_decision",
+          "asset_id": "tts_apr028_p2_ch08_decision",
+          "channel": "scene_voice",
+          "runtime_path": "/generated/audio/tts/apr028/P2/CH08/tts_apr028_p2_ch08_decision_v01.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_apr028_p2_ch08_payoff",
+          "asset_id": "tts_apr028_p2_ch08_payoff",
+          "channel": "scene_voice",
+          "runtime_path": "/generated/audio/tts/apr028/P2/CH08/tts_apr028_p2_ch08_payoff_v01.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_apr028_p2_ch09_hook",
+          "asset_id": "tts_apr028_p2_ch09_hook",
+          "channel": "scene_voice",
+          "runtime_path": "/generated/audio/tts/apr028/P2/CH09/tts_apr028_p2_ch09_hook_v01.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_apr028_p2_ch09_decision",
+          "asset_id": "tts_apr028_p2_ch09_decision",
+          "channel": "scene_voice",
+          "runtime_path": "/generated/audio/tts/apr028/P2/CH09/tts_apr028_p2_ch09_decision_v01.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_apr028_p2_ch09_payoff",
+          "asset_id": "tts_apr028_p2_ch09_payoff",
+          "channel": "scene_voice",
+          "runtime_path": "/generated/audio/tts/apr028/P2/CH09/tts_apr028_p2_ch09_payoff_v01.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        },
+        {
+          "cue_id": "tts_apr028_p2_ch10_payoff",
+          "asset_id": "tts_apr028_p2_ch10_payoff",
+          "channel": "scene_voice",
+          "runtime_path": "/generated/audio/tts/apr028/P2/CH10/tts_apr028_p2_ch10_payoff_v01.wav",
+          "expected_sha256": "",
+          "duration_seconds": null,
+          "listened_seconds": 0,
+          "scores": {
+            "scene_fit": null,
+            "clarity": null,
+            "distinctiveness": null,
+            "fatigue_control": null,
+            "mobile_speaker_translation": null
+          },
+          "decision": "pending",
+          "casting_decision": "pending",
+          "critical_defect": false,
+          "notes": ""
+        }
+      ],
+      "part_summary": {
+        "bgm_variety": null,
+        "mix_readability": null,
+        "voice_casting_consistency": null,
+        "notes": ""
+      }
+    },
+    "blind_playtest": {
+      "completed": false,
+      "sessions": [
+        {
+          "session_id": "P2-BLIND-01",
+          "participant_id": "",
+          "facilitator_id": "",
+          "no_coaching": false,
+          "facilitator_interventions": 0,
+          "started_at": "",
+          "ended_at": "",
+          "duration_seconds": 0,
+          "route_id": "",
+          "reached_ending_id": "",
+          "metrics": [
+            {
+              "scorecard_id": "950-01",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-02",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-03",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-04",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-05",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-06",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-07",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-08",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-09",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-10",
+              "score": null,
+              "note": ""
+            }
+          ],
+          "part_questions": [
+            {
+              "question_id": "P2-FLOOD-READABLE",
+              "score": null,
+              "note": ""
+            },
+            {
+              "question_id": "P2-ROUTE-AGENCY",
+              "score": null,
+              "note": ""
+            },
+            {
+              "question_id": "P2-QUEUE-FAIR",
+              "score": null,
+              "note": ""
+            }
+          ],
+          "critical_blockers": [],
+          "session_observation": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "session_id": "P2-BLIND-02",
+          "participant_id": "",
+          "facilitator_id": "",
+          "no_coaching": false,
+          "facilitator_interventions": 0,
+          "started_at": "",
+          "ended_at": "",
+          "duration_seconds": 0,
+          "route_id": "",
+          "reached_ending_id": "",
+          "metrics": [
+            {
+              "scorecard_id": "950-01",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-02",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-03",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-04",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-05",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-06",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-07",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-08",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-09",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-10",
+              "score": null,
+              "note": ""
+            }
+          ],
+          "part_questions": [
+            {
+              "question_id": "P2-FLOOD-READABLE",
+              "score": null,
+              "note": ""
+            },
+            {
+              "question_id": "P2-ROUTE-AGENCY",
+              "score": null,
+              "note": ""
+            },
+            {
+              "question_id": "P2-QUEUE-FAIR",
+              "score": null,
+              "note": ""
+            }
+          ],
+          "critical_blockers": [],
+          "session_observation": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "session_id": "P2-BLIND-03",
+          "participant_id": "",
+          "facilitator_id": "",
+          "no_coaching": false,
+          "facilitator_interventions": 0,
+          "started_at": "",
+          "ended_at": "",
+          "duration_seconds": 0,
+          "route_id": "",
+          "reached_ending_id": "",
+          "metrics": [
+            {
+              "scorecard_id": "950-01",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-02",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-03",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-04",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-05",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-06",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-07",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-08",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-09",
+              "score": null,
+              "note": ""
+            },
+            {
+              "scorecard_id": "950-10",
+              "score": null,
+              "note": ""
+            }
+          ],
+          "part_questions": [
+            {
+              "question_id": "P2-FLOOD-READABLE",
+              "score": null,
+              "note": ""
+            },
+            {
+              "question_id": "P2-ROUTE-AGENCY",
+              "score": null,
+              "note": ""
+            },
+            {
+              "question_id": "P2-QUEUE-FAIR",
+              "score": null,
+              "note": ""
+            }
+          ],
+          "critical_blockers": [],
+          "session_observation": "",
+          "evidence_asset_ids": []
+        }
+      ]
+    },
+    "visual_review": {
+      "completed": false,
+      "review_display": "",
+      "rows": [
+        {
+          "review_id": "visual:470f209ef946",
+          "resolved_file": "public/generated/images/bg_ch07_red_corridor_sprint_secondary.webp",
+          "expected_sha256": "1675d383e86b4b02637045af7df6b8e70ae65a6cb7e62f2c0b9d8cd5a96bd8f5",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:11736bea0076",
+          "resolved_file": "public/generated/images/bg_ch08_broker_midnight_market_secondary.webp",
+          "expected_sha256": "97f33a7bd5cf5a70d667ebeb31cdd5a385743d0249b708e11ced964132e233b0",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:f88dbb72aaa1",
+          "resolved_file": "public/generated/images/bg_ch09_mooring_warehouse_pressure_secondary.webp",
+          "expected_sha256": "1b9d2e0be6659737c40f58fb6e68735a4568910eca996043ece46bbe728400ef",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:3790d84e823f",
+          "resolved_file": "public/generated/images/bg_ch10_sunken_harbor_contract_secondary.webp",
+          "expected_sha256": "b80f2020cf345ef69c9be140c0d8ed57a18496da3a446382ddc27b336395ecae",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:c201a8f136ec",
+          "resolved_file": "public/generated/images/ch06_boss.svg",
+          "expected_sha256": "3cec349c4471b5b4eb90af451f38021bef6dced150274d13c3d530c10fef3eda",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:3de7f596c3af",
+          "resolved_file": "public/generated/images/ch06_entry.svg",
+          "expected_sha256": "861a0d666cd4db90efec7f90a0c01d1b5e5a871c7855f70593ac1e4d96315ff3",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:50b8fb029432",
+          "resolved_file": "public/generated/images/ch06_route.svg",
+          "expected_sha256": "1758d4a7f9489f6a5c174c3949c9e534b076c38dc0d681a3d8f3243528e1f917",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:1620a011a651",
+          "resolved_file": "public/generated/images/p2_wave12_ch06_gate_approach_bg_v01.png",
+          "expected_sha256": "7c544cdcc3a47c6b3767f57e7cbb3d83a7314f73ab9b141a6657c7b8ad4ce7cf",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:f8cbb177b73a",
+          "resolved_file": "public/generated/images/p2_wave12_ch06_gate_result_card_v01.png",
+          "expected_sha256": "903cd7c19125f74ef2703a76d52abb65b452a0206f25d3887fd9e38163c7c1d7",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:61d3ef88a036",
+          "resolved_file": "public/generated/images/p2_wave12_ch06_sluice_service_bg_v01.png",
+          "expected_sha256": "da12eb637203393eadda70864146c37fce5ca8d94a7e4039c16ceb1cee99b8c0",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:02715a5e3613",
+          "resolved_file": "public/generated/images/p2_wave12_ch07_corridor_result_card_v01.png",
+          "expected_sha256": "6b6fe88792565352c7128ede415fcf4120d6258ad831e22ddc86a538daabb4a7",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:c76d06f920ac",
+          "resolved_file": "public/generated/images/p2_wave12_ch07_red_corridor_entry_bg_v01.png",
+          "expected_sha256": "b3dee88dbe36768fa3e91173467961576ee0dd3bd68ec5ae625e11978b3e990c",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:d88bc3adc4ae",
+          "resolved_file": "public/generated/images/p2_wave12_ch07_red_corridor_support_bg_v01.png",
+          "expected_sha256": "67662694549ce9e95832b1d35798d42c2d88db3ea972e0cba30a298671e360ed",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:f1881536a3a5",
+          "resolved_file": "public/generated/images/p2_wave12_ch07_red_tracker_threat_v02.png",
+          "expected_sha256": "ca0af0caf9852ba69223016a93bff352f75bf2f7380e6d650d25b795e1d1ed04",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:cdfd755a5eb2",
+          "resolved_file": "public/generated/images/p2_wave12_ch08_ledger_passes_bg_v01.png",
+          "expected_sha256": "898a4457516be71800e3913bdea5510dd391a432602c14c267dfdc70d6edad45",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:446a629ce84f",
+          "resolved_file": "public/generated/images/p2_wave12_ch08_market_result_card_v01.png",
+          "expected_sha256": "98f2f9e221fe75d20b5bd1697a60d04a76b601b1cf46af5ddaeb0f798d5af405",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:6fdb189eede3",
+          "resolved_file": "public/generated/images/p2_wave12_ch08_midnight_market_entry_bg_v01.png",
+          "expected_sha256": "51b78530cc52c5c2895af144e2e392e64fede68bd2076e9294cadd7dfcc551b5",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:53d055cda77e",
+          "resolved_file": "public/generated/images/p2_wave12_ch08_seal_guardian_threat_v01.png",
+          "expected_sha256": "ec9ce5d4e10b92d49cc9c70ead7c4ae4c41c611afda1cdf33dbed56f7551eb0e",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:af4b45a92b86",
+          "resolved_file": "public/generated/images/p2_wave12_ch09_manifest_supply_bg_v01.png",
+          "expected_sha256": "b5b17c6811a1ede3f1be845ab3a85755ad2ff5d817d56b46f674f2cd4c8cf905",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:2d8969db46a0",
+          "resolved_file": "public/generated/images/p2_wave12_ch09_mooring_warehouse_entry_bg_v01.png",
+          "expected_sha256": "c7ec77445052700894472bcda63a6136adc1de93045d5ed8a337969f34e76d98",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:93cae3ef185f",
+          "resolved_file": "public/generated/images/p2_wave12_ch09_smoke_warehouse_mass_threat_v01.png",
+          "expected_sha256": "efb2ddbff8fec85051bde073738d5c36a05504ce6b9cd5251369167c5fab2a90",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:b44790388a11",
+          "resolved_file": "public/generated/images/p2_wave12_ch09_warehouse_result_card_v01.png",
+          "expected_sha256": "01dea5073877a1feac0765eeee60bacc258118c6e49a2f99e84372b065f214b2",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:17665e4c18a0",
+          "resolved_file": "public/generated/images/p2_wave12_ch10_harbor_result_card_v01.png",
+          "expected_sha256": "c33d0fa6a47f6ae6cb659cfafdde1a652d5f3cc7e21202cd9da59342c33b213e",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:44bd9e99fe48",
+          "resolved_file": "public/generated/images/p2_wave12_ch10_notice_lifeline_bg_v01.png",
+          "expected_sha256": "2aa540fb459ffeb0ad7490802a56b3968bc599d25c9306948d543293cbd40f79",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:4a4d2961f516",
+          "resolved_file": "public/generated/images/p2_wave12_ch10_sinking_dock_hauler_threat_v01.png",
+          "expected_sha256": "fa46c6de19f273c34fd623a43d9cf156c1699516f9a284dda4d67b35cb906aca",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        },
+        {
+          "review_id": "visual:39a9bdc262f9",
+          "resolved_file": "public/generated/images/p2_wave12_ch10_sunken_harbor_entry_bg_v01.png",
+          "expected_sha256": "17c3cec436ff9dada9c60a9a2013ae738e8a25d77dc7f650c1fb0a543a98f6a8",
+          "scores": {
+            "composition": null,
+            "readability": null,
+            "originality": null,
+            "mobile_legibility": null
+          },
+          "decision": "pending",
+          "notes": "",
+          "evidence_asset_ids": []
+        }
+      ]
+    },
+    "physical_device": {
+      "completed": false,
+      "sessions": [
+        {
+          "session_id": "P2-DEVICE-WEB-01",
+          "platform_mode": "web_pwa",
+          "is_physical_device": false,
+          "is_emulator": false,
+          "device_model": "",
+          "os_version": "",
+          "browser_or_container": "",
+          "viewport_width": 0,
+          "viewport_height": 0,
+          "started_at": "",
+          "ended_at": "",
+          "duration_seconds": 0,
+          "checks": [
+            {
+              "check_id": "mobile_layout",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "no_horizontal_overflow",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "hardware_back",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "background_audio_pause",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "resume_requires_gesture",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "save_restore",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "audio_unlock",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "container_exit",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            }
+          ],
+          "evidence_asset_ids": []
+        },
+        {
+          "session_id": "P2-DEVICE-TOSS-01",
+          "platform_mode": "toss_webview",
+          "is_physical_device": false,
+          "is_emulator": false,
+          "device_model": "",
+          "os_version": "",
+          "browser_or_container": "",
+          "viewport_width": 0,
+          "viewport_height": 0,
+          "started_at": "",
+          "ended_at": "",
+          "duration_seconds": 0,
+          "checks": [
+            {
+              "check_id": "mobile_layout",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "no_horizontal_overflow",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "hardware_back",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "background_audio_pause",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "resume_requires_gesture",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "save_restore",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "audio_unlock",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "container_exit",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "toss_ad_callback",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            },
+            {
+              "check_id": "ad_blackout",
+              "pass": false,
+              "observed_at": "",
+              "note": "",
+              "evidence_asset_ids": []
+            }
+          ],
+          "evidence_asset_ids": []
+        }
+      ]
+    }
+  }
+}

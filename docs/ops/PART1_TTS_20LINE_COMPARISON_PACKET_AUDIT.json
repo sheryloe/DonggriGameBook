@@ -1,0 +1,76 @@
+{
+  "schema": "donggrol.part1.tts_20line_comparison_packet_audit.v1",
+  "generated_at": "2026-08-12T22:15:39.551Z",
+  "pass": true,
+  "metrics": {
+    "packet_generated_at": "2026-08-12T22:15:39.419Z",
+    "readiness_generated_at": "2026-08-12T22:15:39.272Z",
+    "lines": 20,
+    "runtime_ready": 20,
+    "chatterbox_ready": 20,
+    "audio_tags": 40,
+    "runtime_audio_set_fingerprint": "f50b39a7dbdf132df11e3c5e2ddd892a1def802d3a161c353e013ecb12c0d86a"
+  },
+  "checks": [
+    {
+      "id": "COMPARE-001",
+      "pass": true,
+      "evidence": "schema=donggrol.part1.tts_20line_comparison_packet.v1"
+    },
+    {
+      "id": "COMPARE-002",
+      "pass": true,
+      "evidence": "lines=20"
+    },
+    {
+      "id": "COMPARE-003",
+      "pass": true,
+      "evidence": "runtime=20/20"
+    },
+    {
+      "id": "COMPARE-004",
+      "pass": true,
+      "evidence": "chatterboxFiles=20/20, summary=20"
+    },
+    {
+      "id": "COMPARE-005",
+      "pass": true,
+      "evidence": "audioTags=40"
+    },
+    {
+      "id": "COMPARE-006",
+      "pass": true,
+      "evidence": "decisions=4/4"
+    },
+    {
+      "id": "COMPARE-007",
+      "pass": true,
+      "evidence": "false GO boundary text present"
+    },
+    {
+      "id": "COMPARE-008",
+      "pass": true,
+      "evidence": "no replacement/CJK mojibake codepoints"
+    },
+    {
+      "id": "COMPARE-009",
+      "pass": true,
+      "evidence": "scriptErrors=0"
+    },
+    {
+      "id": "COMPARE-010",
+      "pass": true,
+      "evidence": "packet=f50b39a7dbdf132df11e3c5e2ddd892a1def802d3a161c353e013ecb12c0d86a, readiness=f50b39a7dbdf132df11e3c5e2ddd892a1def802d3a161c353e013ecb12c0d86a"
+    },
+    {
+      "id": "COMPARE-011",
+      "pass": true,
+      "evidence": "runtimeHashes=20/20"
+    }
+  ],
+  "artifacts": {
+    "packet_json": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.json",
+    "packet_md": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.md",
+    "packet_html": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.html"
+  }
+}

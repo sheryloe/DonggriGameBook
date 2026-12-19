@@ -1,0 +1,58 @@
+{
+  "schema": "donggrol.part1.manual_evidence_asset_proof_binder_audit.v1",
+  "generated_at": "2026-08-12T22:15:48.145Z",
+  "pass": true,
+  "status": "waiting_for_assets",
+  "public_go_allowed": false,
+  "self_test_missing_confirm": false,
+  "self_test_missing_phrase": false,
+  "self_test_false_go": false,
+  "expected_self_test_rejected": null,
+  "failed": [],
+  "checks": [
+    {
+      "id": "BINDER-001",
+      "requirement": "Asset proof binder must use the fixed schema.",
+      "status": "pass",
+      "evidence": "schema=donggrol.part1.manual_evidence_asset_proof_binder.v1"
+    },
+    {
+      "id": "BINDER-002",
+      "requirement": "Asset proof binder must never open Public GO or permit manual score autofill.",
+      "status": "pass",
+      "evidence": "public_go_allowed=false, manual_score_autofill_allowed=false"
+    },
+    {
+      "id": "BINDER-003",
+      "requirement": "Status must be one of the explicit binder states and must carry validation.",
+      "status": "pass",
+      "evidence": "status=waiting_for_assets, validation_pass=true"
+    },
+    {
+      "id": "BINDER-004",
+      "requirement": "Default waiting mode must not write completed proof sidecars.",
+      "status": "pass",
+      "evidence": "status=waiting_for_assets, write_requested=false, writes=false, claimWritten=false"
+    },
+    {
+      "id": "BINDER-005",
+      "requirement": "Any ready/written sidecar state must require explicit operator input and a selected asset sidecar path.",
+      "status": "pass",
+      "evidence": "status=waiting_for_assets, selected=, sidecar=, validation=true, errors=0"
+    },
+    {
+      "id": "BINDER-006",
+      "requirement": "Binder must point at the current challenge and asset manifest artifacts.",
+      "status": "pass",
+      "evidence": "challenge=docs/ops/PART1_MANUAL_SESSION_CHALLENGE.json, manifest=docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json"
+    },
+    {
+      "id": "BINDER-007",
+      "requirement": "Invalid operator input must not pass as ready or written proof.",
+      "status": "pass",
+      "evidence": "status=waiting_for_assets, report_pass=true, validation=true, errors="
+    }
+  ],
+  "json": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER_AUDIT.json",
+  "markdown": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER_AUDIT.md"
+}

@@ -168,7 +168,8 @@ function cloneSnapshot(runtime: RuntimeSnapshot): RuntimeSnapshot {
         )
       : undefined,
     media_seen: { ...runtime.media_seen },
-    part1_carry_flags: runtime.part1_carry_flags ? { ...runtime.part1_carry_flags } : null
+    part1_carry_flags: runtime.part1_carry_flags ? { ...runtime.part1_carry_flags } : null,
+    campaign_lineage: runtime.campaign_lineage ? structuredClone(runtime.campaign_lineage) : null
   };
 }
 

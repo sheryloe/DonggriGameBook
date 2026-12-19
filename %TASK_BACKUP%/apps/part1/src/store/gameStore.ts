@@ -1,0 +1,534 @@
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
+import { contentLoader } from "../loaders/contentLoader";
+import { playInventoryGain, playInventoryRemove, playPanelToggle } from "../utils/audio";
+import type { BattleState, Chapter, Choice, CombatRewardReceipt, CriticalFailureSource, EvidenceArchiveSource, GameEvent, GameState, LastChoiceReceipt, RestKind } from "../types/game";
+import { expireDeadlinesForState, getItemUseEffect, PART1_DEADLINES, survivalClockFromElapsedHours } from "../utils/survival";
+import { clampRelationshipValue, isRelationshipStatKey } from "../utils/relationshipLedger";
+import { closeChapterQuestLifecycle, failCurrentMainQuest } from "../utils/questLifecycle";
+import { applyChoiceQuestReceipts, reconcileLegacyQuestReceipts } from "../utils/questReceipt";
+import { isMedicalSupply } from "../utils/itemSemantics";
+import { addInventoryQuantity, applyContextualItemTransaction, canonicalItemId, normalizeEquippedItems, normalizeInventoryState, removeInventoryQuantity, toggleEquippedItem, validInventoryQuantity } from "../utils/inventoryResourceSafety";
+import { markEvidenceArchiveRead, migrateHeldEvidenceArchive, normalizeEvidenceArchive, recordEvidenceAcquisition } from "../utils/evidenceArchive";
+import { ensureChapterSafehouseRestBudget, getSafehouseRestAvailability, initializeLegacySafehouseRestBudgets, normalizeSafehouseRestBudgets, SAFEHOUSE_REST_BUDGET_MAX } from "../utils/safehouseRest";
+import { commitLastChoiceTransaction, normalizeLastChoiceReceipt, validateLastChoiceReceipt, type LastChoiceTransaction } from "../utils/lastChoiceReceipt";
+import { commitCombatRewardTransaction, normalizeCombatRewardReceipt, validateCombatRewardReceipt, type CombatRewardTransaction } from "../utils/combatRewardReceipt";
+import { createPart1SafeStateStorage, removePart1PersistedState } from "./part1SafeStorage";
+import { buildTerminalFailureReceipt } from "../utils/terminalFailure";
+
+interface GameStore extends GameState {
+  setChapter: (chapterId: string) => void;
+  setNode: (nodeId: string | null) => void;
+  setEvent: (eventId: string | null) => void;
+  setScreen: (screenId: string) => void;
+  markPrologueSeen: () => void;
+  addInventoryItem: (itemId: string, quantity: number) => void;
+  recordEvidenceAcquisition: (itemId: string, quantity: number, source: EvidenceArchiveSource) => void;
+  markEvidenceRead: (itemId: string) => void;
+  removeInventoryItem: (itemId: string, quantity: number) => void;
+  toggleEquipment: (itemId: string) => boolean;
+  executeContextualItemTransaction: (transactionId: string) => boolean;
+  consumeEncounterResource: (itemId: string, outcome: "success" | "partial", patternId: string) => boolean;
+  setFlag: (key: string, value: boolean) => void;
+  updateStat: (key: string, delta: number, source?: CriticalFailureSource) => void;
+  setValue: (key: string, value: unknown) => void;
+  markNodeVisited: (nodeId: string) => void;
+  completeEvent: (eventId: string) => void;
+  resetChapterState: (fieldActionBudget: number) => void;
+  consumeFieldAction: (authoredMax: number, eventId: string) => void;
+  startBattle: (enemyGroupId: string, context?: Partial<Pick<BattleState, "sourceEventId" | "pendingChoiceId" | "pendingChoiceEffects" | "pendingNextEventId">>) => void;
+  endBattle: () => void;
+  failRun: (failure: { kind: "turned" | "killed" | "collapsed"; title: string; body: string }) => void;
+  addBattleLog: (message: string) => void;
+  updateThreatPressure: (delta: number) => void;
+  advanceTime: (hours: number, reason?: string) => void;
+  restAtSafehouse: (kind: RestKind) => boolean;
+  useInventoryItem: (itemId: string) => boolean;
+  useRuntimeRoleItem: (itemId: string) => boolean;
+  failQuest: (questId: string, reason?: string) => void;
+  closeChapterQuests: (chapter: Chapter) => void;
+  recordQuestReceipts: (event: GameEvent, choice: Choice) => void;
+  reconcileQuestReceipts: (chapters: Chapter[]) => void;
+  commitLastChoiceReceipt: (transaction: LastChoiceTransaction, resolution: LastChoiceReceipt["resolution"]) => LastChoiceReceipt;
+  reconcileLastChoiceReceipt: (chapters: Chapter[]) => void;
+  commitCombatRewardReceipt: (transaction: CombatRewardTransaction) => CombatRewardReceipt;
+  reconcileCombatRewardReceipt: (chapters: Chapter[]) => void;
+  expireDeadlines: () => void;
+  appendSurvivalLog: (message: string) => void;
+  setDeadlineReturn: (screenId: string, eventId?: string | null) => void;
+  clearDeadlineEvent: () => void;
+  toggleInventory: () => void;
+  toggleStats: () => void;
+  resetRun: () => void;
+}
+
+export const PART1_SAVE_KEY = "donggri-part1-survival-save-v1";
+
+const initialState: GameState = {
+  currentChapterId: null,
+  currentNodeId: null,
+  currentEventId: null,
+  currentScreenId: "PROLOGUE",
+  prologueSeen: false,
+  stats: {
+    injury: 0,
+    maxInjury: 100,
+    infection: 0,
+    maxInfection: 100,
+    stamina: 100,
+    maxStamina: 100,
+    mental: 100,
+    maxMental: 100,
+    level: 1,
+    exp: 0,
+    noise: 0,
+    contamination: 0,
+    battery_charge: 100,
+    filter_integrity: 100,
+    heat: 0,
+    temporary_resistance: 0,
+    stagger: 0,
+  },
+  flags: {},
+  inventory: [],
+  equippedItems: {},
+  inventoryQuarantineDiagnostics: [],
+  itemRuntimeReceipts: [],
+  evidenceArchive: {},
+  day: 1,
+  timeBlock: "새벽",
+  elapsedHours: 0,
+  chapterEnteredAt: {},
+  deadlineFlags: {},
+  failedQuestIds: [],
+  missedQuestIds: [],
+  questTerminalStates: {},
+  questResolutionReceipts: {},
+  questReceiptSchemaVersion: 3,
+  lastChoiceReceipt: null,
+  lastChoiceSequence: 0,
+  lastCombatRewardReceipt: null,
+  combatRewardSequence: 0,
+  restCount: 0,
+  survivalLog: ["Day 1 새벽: 방송동 진입 준비"],
+  pendingDeadlineEvent: null,
+  deadlineReturnScreen: null,
+  deadlineReturnEventId: null,
+  visitedNodes: [],
+  completedEvents: [],
+  chapterProgress: 0,
+  fieldActionBudget: 0,
+  safehouseRestBudgets: {},
+  battleState: null,
+  failureState: null,
+  saveSlots: {},
+  isInventoryOpen: false,
+  isStatsOpen: false,
+};
+
+function normalizeKey(value: string): string {
+  return value.replace(/^(flag|item|loot):/u, "");
+}
+
+function clampStat(key: string, value: number, state: GameState): number {
+  if (key === "injury") return Math.max(0, Math.min(Number(state.stats.maxInjury ?? 100), value));
+  if (key === "infection") return Math.max(0, Math.min(Number(state.stats.maxInfection ?? 100), value));
+  if (key === "stamina") return Math.max(0, Math.min(Number(state.stats.maxStamina ?? 100), value));
+  if (key === "mental") return Math.max(0, Math.min(Number(state.stats.maxMental ?? 100), value));
+  if (key === "noise" || key === "contamination" || key === "heat" || key === "temporary_resistance" || key === "stagger") return Math.max(0, value);
+  if (key === "battery_charge" || key === "filter_integrity") return Math.max(0, Math.min(100, value));
+  if (isRelationshipStatKey(key)) return clampRelationshipValue(key, value);
+  return value;
+}
+
+function applyItemEffectStats(state: GameState, effect: NonNullable<ReturnType<typeof getItemUseEffect>>): GameState["stats"] {
+  const stats = { ...state.stats };
+  for (const [key, delta] of Object.entries(effect.statDeltas)) {
+    stats[key] = clampStat(key, Number(stats[key] ?? 0) + Number(delta), state);
+  }
+  for (const [key, value] of Object.entries(effect.statSets)) {
+    stats[key] = clampStat(key, Number(value), state);
+  }
+  return stats;
+}
+
+function normalizeRelationshipStats(stats: GameState["stats"]): GameState["stats"] {
+  return Object.fromEntries(Object.entries(stats).map(([key, value]) => {
+    const numeric = Number(value);
+    return [key, isRelationshipStatKey(key) && Number.isFinite(numeric) ? clampRelationshipValue(key, numeric) : value];
+  }));
+}
+
+function criticalFailurePatch(state: GameState, stats: GameState["stats"], source: CriticalFailureSource | undefined): Partial<GameState> {
+  const lifecycle = () => failCurrentMainQuest(contentLoader.getChapter(state.currentChapterId ?? ""), { ...state, stats });
+  if (Number(stats.infection ?? 0) >= Number(stats.maxInfection ?? 100)) {
+    return {
+      ...lifecycle(),
+      battleState: null,
+      currentScreenId: "FAILURE",
+      failureState: {
+        kind: "turned",
+        title: "오염 전환",
+        body: "상처 안쪽의 열이 이름을 밀어냈다. 기록은 남았지만, 그 기록을 읽을 사람이 더는 같은 박자로 숨 쉬지 않는다.",
+        chapterId: state.currentChapterId,
+        eventId: state.currentEventId,
+        nodeId: state.currentNodeId,
+        receipt: buildTerminalFailureReceipt(state, source, "infection", Number(state.stats.infection ?? 0), Number(stats.infection ?? 0) - Number(state.stats.infection ?? 0), Number(stats.infection ?? 0)),
+      },
+    };
+  }
+  if (Number(stats.injury ?? 0) >= Number(stats.maxInjury ?? 100)) {
+    return {
+      ...lifecycle(),
+      battleState: null,
+      currentScreenId: "FAILURE",
+      failureState: {
+        kind: "killed",
+        title: "움직임이 끊긴 기록",
+        body: "몸이 먼저 멈췄다. 마지막 신호는 벽과 물소리 사이에 걸려, 누군가의 회수만을 기다린다.",
+        chapterId: state.currentChapterId,
+        eventId: state.currentEventId,
+        nodeId: state.currentNodeId,
+        receipt: buildTerminalFailureReceipt(state, source, "injury", Number(state.stats.injury ?? 0), Number(stats.injury ?? 0) - Number(state.stats.injury ?? 0), Number(stats.injury ?? 0)),
+      },
+    };
+  }
+  return {};
+}
+
+function applyDeadlineState(state: GameState): Pick<GameState, "deadlineFlags" | "failedQuestIds" | "questTerminalStates" | "flags" | "survivalLog" | "pendingDeadlineEvent"> {
+  const expired = expireDeadlinesForState(state);
+  const questTerminalStates = { ...state.questTerminalStates };
+  for (const questId of expired.failedQuestIds) {
+    if (questTerminalStates[questId]) continue;
+    const deadline = PART1_DEADLINES.find((entry) => entry.questId === questId);
+    if (!deadline) continue;
+    questTerminalStates[questId] = {
+      status: "failed",
+      reason: "deadline",
+      chapterId: deadline.chapterId,
+      elapsedHours: Number(state.elapsedHours ?? 0),
+    };
+  }
+  return {
+    deadlineFlags: expired.deadlineFlags,
+    failedQuestIds: expired.failedQuestIds,
+    questTerminalStates,
+    flags: expired.flags,
+    survivalLog: expired.survivalLog,
+    pendingDeadlineEvent: expired.pendingDeadlineEvent,
+  };
+}
+
+function normalizeHydratedScreen(screenId: string | null | undefined): string {
+  if (!screenId || screenId === "BATTLE") return "CHAPTER_MAP";
+  return screenId;
+}
+
+export const useGameStore = create<GameStore>()(
+  persist(
+    (set) => ({
+      ...initialState,
+      // Stamp the entry hour once per chapter so its deadlines start here and a
+      // later chapter's quest can never expire before the player reaches it.
+      setChapter: (chapterId) => set((state) => ({
+        currentChapterId: chapterId,
+        chapterEnteredAt: state.chapterEnteredAt?.[chapterId] === undefined
+          ? { ...(state.chapterEnteredAt ?? {}), [chapterId]: Number(state.elapsedHours ?? 0) }
+          : state.chapterEnteredAt,
+        safehouseRestBudgets: ensureChapterSafehouseRestBudget(state.safehouseRestBudgets, chapterId),
+      })),
+      setNode: (nodeId) => set({ currentNodeId: nodeId }),
+      setEvent: (eventId) => set({ currentEventId: eventId }),
+      setScreen: (screenId) => set({ currentScreenId: screenId }),
+      markPrologueSeen: () => set({ prologueSeen: true, currentScreenId: "BRIEFING" }),
+      addInventoryItem: (itemId, quantity) => set((state) => {
+        const inventory = addInventoryQuantity(state.inventory, itemId, quantity);
+        if (!inventory) return {};
+        playInventoryGain();
+        return { inventory };
+      }),
+      recordEvidenceAcquisition: (itemId, quantity, source) => set((state) => ({ evidenceArchive: recordEvidenceAcquisition(state.evidenceArchive, itemId, quantity, source, state.elapsedHours) })),
+      markEvidenceRead: (itemId) => set((state) => ({ evidenceArchive: markEvidenceArchiveRead(state.evidenceArchive, itemId) })),
+      removeInventoryItem: (itemId, quantity) => set((state) => {
+        const inventory = removeInventoryQuantity(state.inventory, itemId, quantity);
+        if (!inventory) return {};
+        playInventoryRemove();
+        return { inventory, equippedItems: normalizeEquippedItems(state.equippedItems, inventory, (candidateId) => contentLoader.getItem(candidateId)) };
+      }),
+      toggleEquipment: (itemId) => {
+        let toggled = false;
+        set((state) => {
+          const equippedItems = toggleEquippedItem(state.equippedItems, state.inventory, itemId, (candidateId) => contentLoader.getItem(candidateId));
+          if (!equippedItems) return {};
+          toggled = true;
+          return { equippedItems, survivalLog: [...state.survivalLog, `장비 변경: ${contentLoader.getItem(itemId)?.name_ko ?? itemId}`].slice(-30) };
+        });
+        return toggled;
+      },
+      executeContextualItemTransaction: (transactionId) => {
+        let applied = false;
+        set((state) => {
+          const patch = applyContextualItemTransaction(state, transactionId);
+          if (!patch) return {};
+          applied = true;
+          playInventoryRemove();
+          if ((patch.inventory?.length ?? 0) >= state.inventory.length) playInventoryGain();
+          return patch;
+        });
+        return applied;
+      },
+      consumeEncounterResource: (itemId, outcome, patternId) => {
+        let consumed = false;
+        set((state) => {
+          const normalizedItemId = canonicalItemId(itemId);
+          if (!normalizedItemId || validInventoryQuantity(1) === null || !state.inventory.some((entry) => entry.item_id === normalizedItemId && entry.quantity > 0)) return {};
+          const inventory = removeInventoryQuantity(state.inventory, normalizedItemId, 1);
+          if (!inventory) return {};
+          consumed = true;
+          playInventoryRemove();
+          return {
+            inventory,
+            itemRuntimeReceipts: [...state.itemRuntimeReceipts, { id: `${patternId}:${state.itemRuntimeReceipts.length}`, kind: "encounter_resource" as const, itemIds: [normalizedItemId], outcome, chapterId: state.currentChapterId, eventId: state.currentEventId }].slice(-100),
+          };
+        });
+        return consumed;
+      },
+      setFlag: (key, value) => set((state) => ({ flags: { ...state.flags, [normalizeKey(key)]: value } })),
+      updateStat: (key, delta, source) => set((state) => {
+        const current = Number(state.stats[key] ?? 0);
+        const stats = { ...state.stats, [key]: clampStat(key, current + delta, state) };
+        return { stats, ...criticalFailurePatch(state, stats, source) };
+      }),
+      setValue: (key, value) => set((state) => {
+        const normalizedKey = normalizeKey(key);
+        const numeric = Number(value);
+        const nextValue = isRelationshipStatKey(normalizedKey) && Number.isFinite(numeric) ? clampRelationshipValue(normalizedKey, numeric) : value;
+        return { stats: { ...state.stats, [normalizedKey]: nextValue } };
+      }),
+      markNodeVisited: (nodeId) => set((state) => ({ visitedNodes: state.visitedNodes.includes(nodeId) ? state.visitedNodes : [...state.visitedNodes, nodeId] })),
+      completeEvent: (eventId) => set((state) => ({ completedEvents: state.completedEvents.includes(eventId) ? state.completedEvents : [...state.completedEvents, eventId], chapterProgress: state.completedEvents.includes(eventId) ? state.chapterProgress : state.chapterProgress + 1 })),
+      resetChapterState: (fieldActionBudget) => set({ visitedNodes: [], chapterProgress: 0, fieldActionBudget: Math.max(0, Math.floor(Number(fieldActionBudget) || 0)), currentNodeId: null, currentEventId: null, battleState: null, failureState: null, pendingDeadlineEvent: null, deadlineReturnScreen: null, deadlineReturnEventId: null }),
+      consumeFieldAction: (authoredMax, eventId) => set((state) => {
+        const safeMax = Math.max(0, Math.floor(Number(authoredMax) || 0));
+        const current = Math.min(safeMax, Math.max(0, Math.floor(Number(state.fieldActionBudget) || 0)));
+        const next = Math.max(0, current - 1);
+        return {
+          fieldActionBudget: next,
+          survivalLog: [...state.survivalLog, `추가 현장 행동: ${eventId} (남은 횟수 ${next}/${safeMax})`].slice(-30),
+        };
+      }),
+      startBattle: (enemyGroupId, context = {}) => {
+        const { enemyId, enemy } = contentLoader.getPrimaryEnemy(enemyGroupId);
+        const basePressure = Number(enemy?.base_stats?.noise_response ?? enemy?.speed ?? enemy?.level ?? 12);
+        const initialPressure = Math.max(70, Math.min(120, 82 + basePressure));
+        const archetype = String(enemy?.archetype ?? enemyId).toLowerCase();
+        const encounterKind = archetype.includes("human") || archetype.includes("raider") || archetype.includes("survivor") ? "human" : "infected";
+        set({ battleState: {
+          active: true,
+          enemyGroupId,
+          primaryEnemyId: enemyId,
+          turn: 1,
+          log: ["[조우] 소리가 먼저 닿았다. 위협과의 거리를 다시 재야 한다."],
+          threatPressure: initialPressure,
+          maxThreatPressure: initialPressure,
+          encounterKind,
+          sourceEventId: context.sourceEventId,
+          pendingChoiceId: context.pendingChoiceId,
+          pendingChoiceEffects: [...(context.pendingChoiceEffects ?? [])],
+          pendingNextEventId: context.pendingNextEventId ?? null,
+        } });
+      },
+      endBattle: () => set({ battleState: null }),
+      failRun: (failure) => set((state) => ({ ...failCurrentMainQuest(contentLoader.getChapter(state.currentChapterId ?? ""), state), battleState: null, currentScreenId: "FAILURE", failureState: { ...failure, chapterId: state.currentChapterId, eventId: state.currentEventId, nodeId: state.currentNodeId } })),
+      addBattleLog: (message) => set((state) => ({ battleState: state.battleState ? { ...state.battleState, log: [...state.battleState.log, message] } : null })),
+      updateThreatPressure: (delta) => set((state) => {
+        if (!state.battleState) return { battleState: null };
+        return { battleState: { ...state.battleState, threatPressure: Math.max(0, Number(state.battleState.threatPressure ?? 0) + delta) } };
+      }),
+      advanceTime: (hours, reason) => set((state) => {
+        const elapsedHours = Math.max(0, Number(state.elapsedHours ?? 0) + Math.max(0, hours));
+        const { day, timeBlock } = survivalClockFromElapsedHours(elapsedHours);
+        const survivalLog = reason ? [...state.survivalLog, `Day ${day} ${timeBlock}: ${reason} (+${hours}시간)`].slice(-30) : state.survivalLog;
+        const nextState: GameState = { ...state, elapsedHours, day, timeBlock, survivalLog };
+        return { elapsedHours, day, timeBlock, ...applyDeadlineState(nextState) };
+      }),
+      restAtSafehouse: (kind) => {
+        let rested = false;
+        set((state) => {
+          const availability = getSafehouseRestAvailability(kind, state, (itemId) => contentLoader.getItem(itemId));
+          if (!availability.allowed || !state.currentChapterId) return {};
+          const medicalEntry = kind === "medical" ? state.inventory.find((entry) => entry.quantity > 0 && isMedicalSupply(contentLoader.getItem(entry.item_id))) : undefined;
+          const restSpec = {
+            short: { hours: 2, injury: -12, infection: 0, stamina: 15, mental: 8, noise: -4, label: "짧은 휴식" },
+            medical: { hours: 3, injury: -25, infection: -10, stamina: 8, mental: 6, noise: -2, label: "응급 처치" },
+            overnight: { hours: 10, injury: -35, infection: -8, stamina: 35, mental: 28, noise: -15, label: "하룻밤 쉼" },
+          }[kind];
+          const elapsedHours = Math.max(0, Number(state.elapsedHours ?? 0) + restSpec.hours);
+          const { day, timeBlock } = survivalClockFromElapsedHours(elapsedHours);
+          const stats = {
+            ...state.stats,
+            injury: clampStat("injury", Number(state.stats.injury ?? 0) + restSpec.injury, state),
+            infection: clampStat("infection", Number(state.stats.infection ?? 0) + restSpec.infection, state),
+            contamination: clampStat("contamination", Number(state.stats.contamination ?? 0) + restSpec.infection, state),
+            stamina: clampStat("stamina", Number(state.stats.stamina ?? 0) + restSpec.stamina, state),
+            mental: clampStat("mental", Number(state.stats.mental ?? 0) + restSpec.mental, state),
+            noise: clampStat("noise", Number(state.stats.noise ?? 0) + restSpec.noise, state),
+          };
+          const inventory = medicalEntry ? removeInventoryQuantity(state.inventory, medicalEntry.item_id, 1) ?? state.inventory : state.inventory;
+          const remaining = Math.max(0, availability.remaining - 1);
+          const safehouseRestBudgets = { ...state.safehouseRestBudgets, [state.currentChapterId]: remaining };
+          const restCount = state.restCount + 1;
+          const medicalLabel = medicalEntry ? ` · ${contentLoader.getItem(medicalEntry.item_id)?.name_ko ?? medicalEntry.item_id} 1개 소모` : "";
+          const survivalLog = [...state.survivalLog, `Day ${day} ${timeBlock}: ${restSpec.label}으로 몸을 추슬렀다. (+${restSpec.hours}시간) · 휴식 ${remaining}/${SAFEHOUSE_REST_BUDGET_MAX} 남음${medicalLabel}`].slice(-30);
+          if (medicalEntry) playInventoryRemove();
+          rested = true;
+          const nextState: GameState = { ...state, elapsedHours, day, timeBlock, stats, inventory, restCount, safehouseRestBudgets, survivalLog };
+          return { elapsedHours, day, timeBlock, stats, inventory, restCount, safehouseRestBudgets, ...applyDeadlineState(nextState), ...criticalFailurePatch(nextState, stats, undefined) };
+        });
+        return rested;
+      },
+      useInventoryItem: (itemId) => {
+        let used = false;
+        set((state) => {
+          const normalizedItemId = normalizeKey(itemId);
+          const entry = state.inventory.find((item) => item.item_id === normalizedItemId);
+          const itemData = contentLoader.getItem(normalizedItemId);
+          const effect = getItemUseEffect(itemData);
+          if (!entry || !effect) return {};
+          const stats = applyItemEffectStats(state, effect);
+          const changed = Object.keys({ ...effect.statDeltas, ...effect.statSets }).some((key) => Number(stats[key] ?? 0) !== Number(state.stats[key] ?? 0));
+          if (!changed) return {};
+          used = true;
+          const inventory = effect.consume ? removeInventoryQuantity(state.inventory, normalizedItemId, 1) : state.inventory;
+          if (!inventory) return {};
+          const survivalLog = [...state.survivalLog, `물자 사용: ${itemData?.name_ko ?? normalizedItemId} (${effect.label})`].slice(-30);
+          if (effect.consume) playInventoryRemove();
+          const nextState: GameState = { ...state, stats, inventory, survivalLog };
+          const receipt = { id: `use:${normalizedItemId}:${state.itemRuntimeReceipts.length}`, kind: "typed_item_use" as const, itemIds: [normalizedItemId], outcome: "success" as const, chapterId: state.currentChapterId, eventId: state.currentEventId };
+          return { stats, inventory, survivalLog, itemRuntimeReceipts: [...state.itemRuntimeReceipts, receipt].slice(-100), ...criticalFailurePatch(nextState, stats, undefined) };
+        });
+        return used;
+      },
+      useRuntimeRoleItem: (itemId) => {
+        let used = false;
+        set((state) => {
+          const normalizedItemId = canonicalItemId(itemId);
+          if (normalizedItemId !== "itm_portable_charger" || Number(state.stats.battery_charge ?? 0) >= 100) return {};
+          if (!state.inventory.some((entry) => entry.item_id === normalizedItemId && entry.quantity > 0)) return {};
+          const inventory = removeInventoryQuantity(state.inventory, normalizedItemId, 1);
+          if (!inventory) return {};
+          used = true;
+          playInventoryRemove();
+          const stats = { ...state.stats, battery_charge: Math.min(100, Number(state.stats.battery_charge ?? 0) + 25) };
+          const receipt = { id: `runtime-use:${normalizedItemId}:${state.itemRuntimeReceipts.length}`, kind: "typed_item_use" as const, itemIds: [normalizedItemId], outcome: "success" as const, chapterId: state.currentChapterId, eventId: state.currentEventId };
+          return { inventory, stats, itemRuntimeReceipts: [...state.itemRuntimeReceipts, receipt].slice(-100), survivalLog: [...state.survivalLog, "물자 사용: 휴대 충전기 (배터리 +25)"].slice(-30) };
+        });
+        return used;
+      },
+      failQuest: (questId, reason) => set((state) => {
+        const deadline = PART1_DEADLINES.find((entry) => entry.questId === questId);
+        return {
+          failedQuestIds: state.failedQuestIds.includes(questId) ? state.failedQuestIds : [...state.failedQuestIds, questId],
+          deadlineFlags: { ...state.deadlineFlags, [questId]: "expired" },
+          questTerminalStates: {
+            ...state.questTerminalStates,
+            [questId]: state.questTerminalStates[questId] ?? {
+              status: "failed",
+              reason: "deadline",
+              chapterId: deadline?.chapterId ?? state.currentChapterId ?? "",
+              elapsedHours: Number(state.elapsedHours ?? 0),
+            },
+          },
+          survivalLog: [...state.survivalLog, `기한 실패: ${reason ?? questId}`].slice(-30),
+        };
+      }),
+      closeChapterQuests: (chapter) => set((state) => closeChapterQuestLifecycle(chapter, state)),
+      recordQuestReceipts: (event, choice) => set((state) => applyChoiceQuestReceipts(state, event, choice, state.currentChapterId ?? "")),
+      reconcileQuestReceipts: (chapters) => set((state) => reconcileLegacyQuestReceipts(chapters, state)),
+      commitLastChoiceReceipt: (transaction, resolution) => {
+        let committed!: LastChoiceReceipt;
+        set((state) => {
+          const sequence = Math.max(0, Math.floor(Number(state.lastChoiceSequence) || 0)) + 1;
+          committed = commitLastChoiceTransaction(transaction, sequence, state.elapsedHours, resolution);
+          return { lastChoiceReceipt: committed, lastChoiceSequence: sequence };
+        });
+        return committed;
+      },
+      reconcileLastChoiceReceipt: (chapters) => set((state) => {
+        const normalized = normalizeLastChoiceReceipt(state.lastChoiceReceipt);
+        const chapter = chapters.find((entry) => entry.chapter_id === state.currentChapterId);
+        const validated = validateLastChoiceReceipt(normalized, chapter, contentLoader);
+        const completed = validated?.resolution === "interrupted_failure" || Boolean(validated && state.completedEvents.includes(validated.sourceEventId));
+        const temporal = Boolean(validated && validated.sequence <= Math.max(0, Number(state.lastChoiceSequence) || 0) && validated.committedAtElapsedHours <= Number(state.elapsedHours ?? 0));
+        const lastChoiceReceipt = completed && temporal ? validated : null;
+        return lastChoiceReceipt === state.lastChoiceReceipt ? {} : { lastChoiceReceipt };
+      }),
+      commitCombatRewardReceipt: (transaction) => {
+        let committed!: CombatRewardReceipt;
+        set((state) => {
+          const sequence = Math.max(0, Math.floor(Number(state.combatRewardSequence) || 0)) + 1;
+          committed = commitCombatRewardTransaction(transaction, sequence, state.elapsedHours);
+          return { lastCombatRewardReceipt: committed, combatRewardSequence: sequence };
+        });
+        return committed;
+      },
+      reconcileCombatRewardReceipt: (chapters) => set((state) => {
+        const normalized = normalizeCombatRewardReceipt(state.lastCombatRewardReceipt);
+        const chapter = chapters.find((entry) => entry.chapter_id === normalized?.chapterId);
+        const validated = validateCombatRewardReceipt(normalized, chapter);
+        const completed = Boolean(validated && state.completedEvents.includes(validated.sourceEventId));
+        const temporal = Boolean(validated && validated.sequence <= Math.max(0, Number(state.combatRewardSequence) || 0) && validated.committedAtElapsedHours <= Number(state.elapsedHours ?? 0));
+        const lastCombatRewardReceipt = completed && temporal ? validated : null;
+        return lastCombatRewardReceipt === state.lastCombatRewardReceipt ? {} : { lastCombatRewardReceipt };
+      }),
+      expireDeadlines: () => set((state) => applyDeadlineState(state)),
+      appendSurvivalLog: (message) => set((state) => ({ survivalLog: [...state.survivalLog, message].slice(-30) })),
+      setDeadlineReturn: (screenId, eventId = null) => set({ deadlineReturnScreen: screenId, deadlineReturnEventId: eventId }),
+      clearDeadlineEvent: () => set({ pendingDeadlineEvent: null, deadlineReturnScreen: null, deadlineReturnEventId: null }),
+      toggleInventory: () => set((state) => { const nextOpen = !state.isInventoryOpen; playPanelToggle(nextOpen); return { isInventoryOpen: nextOpen, isStatsOpen: false }; }),
+      toggleStats: () => set((state) => { const nextOpen = !state.isStatsOpen; playPanelToggle(nextOpen); return { isStatsOpen: nextOpen, isInventoryOpen: false }; }),
+      resetRun: () => set({ ...initialState }),
+    }),
+    {
+      name: PART1_SAVE_KEY,
+      version: 7,
+      storage: createJSONStorage(() => createPart1SafeStateStorage(localStorage)),
+      partialize: (state) => ({ currentChapterId: state.currentChapterId, currentNodeId: state.currentNodeId, currentEventId: state.currentEventId, currentScreenId: normalizeHydratedScreen(state.currentScreenId), prologueSeen: state.prologueSeen, stats: state.stats, flags: state.flags, inventory: state.inventory, equippedItems: state.equippedItems, inventoryQuarantineDiagnostics: state.inventoryQuarantineDiagnostics, itemRuntimeReceipts: state.itemRuntimeReceipts, evidenceArchive: state.evidenceArchive, day: state.day, timeBlock: state.timeBlock, elapsedHours: state.elapsedHours, chapterEnteredAt: state.chapterEnteredAt, deadlineFlags: state.deadlineFlags, failedQuestIds: state.failedQuestIds, missedQuestIds: state.missedQuestIds, questTerminalStates: state.questTerminalStates, questResolutionReceipts: state.questResolutionReceipts, questReceiptSchemaVersion: state.questReceiptSchemaVersion, lastChoiceReceipt: state.lastChoiceReceipt, lastChoiceSequence: state.lastChoiceSequence, lastCombatRewardReceipt: state.lastCombatRewardReceipt, combatRewardSequence: state.combatRewardSequence, restCount: state.restCount, survivalLog: state.survivalLog, pendingDeadlineEvent: state.pendingDeadlineEvent, deadlineReturnScreen: state.deadlineReturnScreen, deadlineReturnEventId: state.deadlineReturnEventId, visitedNodes: state.visitedNodes, completedEvents: state.completedEvents, chapterProgress: state.chapterProgress, fieldActionBudget: state.fieldActionBudget, safehouseRestBudgets: state.safehouseRestBudgets, failureState: state.failureState, saveSlots: state.saveSlots, battleState: null, isInventoryOpen: false, isStatsOpen: false }),
+      migrate: (persisted, version) => {
+        const saved = persisted as Partial<GameState>;
+        const currentChapterId = saved.currentChapterId ?? null;
+        const elapsedHours = Number(saved.elapsedHours ?? 0);
+        const failedQuestIds = [...(saved.failedQuestIds ?? [])];
+        const lifecycleMigrated = version >= 2 ? saved : {
+          ...saved,
+          chapterEnteredAt: saved.chapterEnteredAt ?? (currentChapterId ? { [currentChapterId]: elapsedHours } : {}),
+          missedQuestIds: [],
+          questTerminalStates: Object.fromEntries(failedQuestIds.map((questId) => {
+            const deadline = PART1_DEADLINES.find((entry) => entry.questId === questId);
+            return [questId, { status: "failed", reason: deadline ? "deadline" : "mission_failure", chapterId: deadline?.chapterId ?? currentChapterId ?? "", elapsedHours }];
+          })),
+        };
+        const receiptMigrated = version >= 3 ? lifecycleMigrated : { ...lifecycleMigrated, questResolutionReceipts: {}, questReceiptSchemaVersion: 0 };
+        const archiveMigrated = version >= 4 ? receiptMigrated : { ...receiptMigrated, evidenceArchive: migrateHeldEvidenceArchive(saved.inventory ?? [], elapsedHours) };
+        const safehouseMigrated = version >= 5 ? archiveMigrated : { ...archiveMigrated, safehouseRestBudgets: initializeLegacySafehouseRestBudgets(currentChapterId) };
+        const choiceMigrated = version >= 6 ? safehouseMigrated : { ...safehouseMigrated, lastChoiceReceipt: null, lastChoiceSequence: 0 };
+        if (version >= 7) return choiceMigrated;
+        return { ...choiceMigrated, equippedItems: {} };
+      },
+      merge: (persisted, current) => {
+        const saved = persisted as Partial<GameState>;
+        const prologueSeen = saved.prologueSeen === true;
+        const normalizedInventory = normalizeInventoryState(saved.inventory ?? [], (itemId) => contentLoader.getItem(itemId));
+        return { ...current, ...saved, inventory: normalizedInventory.inventory, equippedItems: normalizeEquippedItems(saved.equippedItems, normalizedInventory.inventory, (itemId) => contentLoader.getItem(itemId)), inventoryQuarantineDiagnostics: [...(saved.inventoryQuarantineDiagnostics ?? []), ...normalizedInventory.quarantine].slice(-100), itemRuntimeReceipts: saved.itemRuntimeReceipts ?? [], evidenceArchive: normalizeEvidenceArchive(saved.evidenceArchive), chapterEnteredAt: saved.chapterEnteredAt ?? current.chapterEnteredAt, missedQuestIds: saved.missedQuestIds ?? [], questTerminalStates: saved.questTerminalStates ?? {}, questResolutionReceipts: saved.questResolutionReceipts ?? {}, questReceiptSchemaVersion: saved.questReceiptSchemaVersion ?? 0, lastChoiceReceipt: normalizeLastChoiceReceipt(saved.lastChoiceReceipt), lastChoiceSequence: Math.max(0, Math.floor(Number(saved.lastChoiceSequence) || 0)), lastCombatRewardReceipt: normalizeCombatRewardReceipt(saved.lastCombatRewardReceipt), combatRewardSequence: Math.max(0, Math.floor(Number(saved.combatRewardSequence) || 0)), safehouseRestBudgets: normalizeSafehouseRestBudgets(saved.safehouseRestBudgets), stats: normalizeRelationshipStats(saved.stats ?? current.stats), prologueSeen, currentScreenId: prologueSeen ? normalizeHydratedScreen(saved.currentScreenId ?? current.currentScreenId) : "PROLOGUE", battleState: null, isInventoryOpen: false, isStatsOpen: false };
+      },
+    },
+  ),
+);
+
+export function hardResetPart1Run(): boolean {
+  if (typeof window === "undefined") return false;
+  if (!removePart1PersistedState(window.localStorage, PART1_SAVE_KEY)) return false;
+  useGameStore.getState().resetRun();
+  return true;
+}

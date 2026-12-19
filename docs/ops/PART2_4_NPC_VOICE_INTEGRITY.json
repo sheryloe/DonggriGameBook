@@ -1,0 +1,76 @@
+{
+  "schema": "donggrol.part2_4.npc_voice_integrity.v1",
+  "generated_at": "2026-09-04T16:27:02.841Z",
+  "pass": true,
+  "checks": [
+    {
+      "id": "NPC-VOICE-001",
+      "pass": true,
+      "detail": "dialogue blocks=299"
+    },
+    {
+      "id": "NPC-VOICE-002",
+      "pass": true,
+      "detail": "unregistered non-empty speaker IDs=0"
+    },
+    {
+      "id": "NPC-VOICE-003",
+      "pass": true,
+      "detail": "speaker label/registry drift=0"
+    },
+    {
+      "id": "NPC-VOICE-004",
+      "pass": true,
+      "detail": "private/runtime dialogue speaker rows are hash-identical"
+    },
+    {
+      "id": "NPC-VOICE-P2",
+      "pass": true,
+      "detail": "P2 invalid=0 fallback=0"
+    },
+    {
+      "id": "NPC-VOICE-P3",
+      "pass": true,
+      "detail": "P3 invalid=0 fallback=0"
+    },
+    {
+      "id": "NPC-VOICE-P4",
+      "pass": true,
+      "detail": "P4 invalid=0 fallback=0"
+    },
+    {
+      "id": "NPC-VOICE-008",
+      "pass": true,
+      "detail": "empty speaker IDs remain explicit fallback rows; final casting still requires human approval"
+    }
+  ],
+  "part_summary": [
+    {
+      "part_id": "P2",
+      "dialogue_blocks": 99,
+      "identified_speakers": 99,
+      "fallback_speakers": 0,
+      "invalid_speakers": 0
+    },
+    {
+      "part_id": "P3",
+      "dialogue_blocks": 93,
+      "identified_speakers": 93,
+      "fallback_speakers": 0,
+      "invalid_speakers": 0
+    },
+    {
+      "part_id": "P4",
+      "dialogue_blocks": 107,
+      "identified_speakers": 107,
+      "fallback_speakers": 0,
+      "invalid_speakers": 0
+    }
+  ],
+  "unknown_speakers": [],
+  "label_drift": [],
+  "fallback_speaker_count": 0,
+  "final_casting_proven": false,
+  "human_voice_quality_proven": false,
+  "release_go_allowed": false
+}

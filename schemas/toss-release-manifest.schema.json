@@ -1,0 +1,398 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "donggrol.toss_release_manifest.v1",
+  "title": "DonggrolGameBook Toss Release Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "generated_at",
+    "release_id",
+    "release_stage",
+    "release_candidate",
+    "allowed_parts",
+    "source_fingerprint",
+    "rubric_sha256",
+    "asset_closure_sha256",
+    "part_seals",
+    "ad",
+    "bundle",
+    "campaign",
+    "staged_ait_eligible",
+    "release_go",
+    "blockers"
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "partId": {
+      "enum": ["P1", "P2", "P3", "P4"]
+    },
+    "evidenceBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["proven", "evidence_ids"],
+      "properties": {
+        "proven": { "type": "boolean" },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "proven": { "const": true } },
+            "required": ["proven"]
+          },
+          "then": {
+            "properties": { "evidence_ids": { "minItems": 1 } }
+          }
+        },
+        {
+          "if": {
+            "properties": { "proven": { "const": false } },
+            "required": ["proven"]
+          },
+          "then": {
+            "properties": { "evidence_ids": { "maxItems": 0 } }
+          }
+        }
+      ]
+    },
+    "partSeal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "part_id",
+        "included",
+        "completion_seal_sha256",
+        "seal_state",
+        "seal_go_status",
+        "source_fingerprint_sha256",
+        "asset_closure_sha256",
+        "scorecard",
+        "human_evidence",
+        "physical_device_evidence"
+      ],
+      "properties": {
+        "part_id": { "$ref": "#/$defs/partId" },
+        "included": { "type": "boolean" },
+        "completion_seal_sha256": { "$ref": "#/$defs/sha256" },
+        "seal_state": { "enum": ["draft", "bundle_eligible", "sealed"] },
+        "seal_go_status": { "enum": ["GO", "NO_GO"] },
+        "source_fingerprint_sha256": { "$ref": "#/$defs/sha256" },
+        "asset_closure_sha256": { "$ref": "#/$defs/sha256" },
+        "scorecard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rubric_sha256",
+            "row_count",
+            "maximum_score",
+            "release_evidence_score",
+            "rows_48_plus",
+            "every_row_48_plus",
+            "ad_score_contribution"
+          ],
+          "properties": {
+            "rubric_sha256": { "$ref": "#/$defs/sha256" },
+            "row_count": { "const": 20 },
+            "maximum_score": { "const": 1000 },
+            "release_evidence_score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "rows_48_plus": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "every_row_48_plus": { "type": "boolean" },
+            "ad_score_contribution": { "const": 0 }
+          }
+        },
+        "human_evidence": { "$ref": "#/$defs/evidenceBinding" },
+        "physical_device_evidence": { "$ref": "#/$defs/evidenceBinding" }
+      }
+    }
+  },
+  "properties": {
+    "schema": { "const": "donggrol.toss_release_manifest.v1" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "release_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "release_stage": {
+      "enum": ["draft", "P1", "P1_P2", "P1_P3", "P1_P4_FINAL"]
+    },
+    "release_candidate": { "type": "boolean" },
+    "allowed_parts": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/partId" }
+    },
+    "source_fingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "sha256"],
+      "properties": {
+        "algorithm": { "const": "sha256-part-seal-source-set-v1" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "rubric_sha256": { "$ref": "#/$defs/sha256" },
+    "asset_closure_sha256": { "$ref": "#/$defs/sha256" },
+    "part_seals": {
+      "type": "array",
+      "prefixItems": [
+        { "allOf": [{ "$ref": "#/$defs/partSeal" }, { "properties": { "part_id": { "const": "P1" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/partSeal" }, { "properties": { "part_id": { "const": "P2" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/partSeal" }, { "properties": { "part_id": { "const": "P3" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/partSeal" }, { "properties": { "part_id": { "const": "P4" } } }] }
+      ],
+      "items": false,
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "ad": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "id_class",
+        "ad_group_id",
+        "score_contribution",
+        "go_contribution",
+        "gameplay_continues_on_failure",
+        "completion_independent"
+      ],
+      "properties": {
+        "mode": { "enum": ["disabled", "test", "production"] },
+        "id_class": { "enum": ["none", "official_test", "production"] },
+        "ad_group_id": { "type": ["string", "null"], "minLength": 1 },
+        "score_contribution": { "const": 0 },
+        "go_contribution": { "const": false },
+        "gameplay_continues_on_failure": { "const": true },
+        "completion_independent": { "const": true }
+      }
+    },
+    "bundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "included_parts", "path", "bytes", "sha256", "deployed"],
+      "properties": {
+        "kind": { "enum": ["none", "staged_ait"] },
+        "included_parts": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/partId" }
+        },
+        "path": { "type": ["string", "null"], "minLength": 1 },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 94371840
+        },
+        "sha256": {
+          "anyOf": [
+            { "$ref": "#/$defs/sha256" },
+            { "type": "null" }
+          ]
+        },
+        "deployed": { "const": false }
+      }
+    },
+    "campaign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["release_evidence_score", "campaign_970_proven"],
+      "properties": {
+        "release_evidence_score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "campaign_970_proven": { "type": "boolean" }
+      }
+    },
+    "staged_ait_eligible": { "type": "boolean" },
+    "release_go": { "enum": ["GO", "NO_GO"] },
+    "blockers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "release_candidate": { "const": true } }, "required": ["release_candidate"] },
+      "then": {
+        "properties": {
+          "allowed_parts": { "minItems": 1 },
+          "ad": {
+            "properties": {
+              "mode": { "const": "production" },
+              "id_class": { "const": "production" },
+              "ad_group_id": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "release_candidate": { "const": false } }, "required": ["release_candidate"] },
+      "then": { "properties": { "release_go": { "const": "NO_GO" } } }
+    },
+    {
+      "if": { "properties": { "release_stage": { "const": "draft" } }, "required": ["release_stage"] },
+      "then": { "properties": { "allowed_parts": { "maxItems": 0 } } }
+    },
+    {
+      "if": { "properties": { "release_stage": { "const": "P1" } }, "required": ["release_stage"] },
+      "then": { "properties": { "allowed_parts": { "prefixItems": [{ "const": "P1" }], "items": false, "minItems": 1, "maxItems": 1 } } }
+    },
+    {
+      "if": { "properties": { "release_stage": { "const": "P1_P2" } }, "required": ["release_stage"] },
+      "then": { "properties": { "allowed_parts": { "prefixItems": [{ "const": "P1" }, { "const": "P2" }], "items": false, "minItems": 2, "maxItems": 2 } } }
+    },
+    {
+      "if": { "properties": { "release_stage": { "const": "P1_P3" } }, "required": ["release_stage"] },
+      "then": { "properties": { "allowed_parts": { "prefixItems": [{ "const": "P1" }, { "const": "P2" }, { "const": "P3" }], "items": false, "minItems": 3, "maxItems": 3 } } }
+    },
+    {
+      "if": { "properties": { "release_stage": { "const": "P1_P4_FINAL" } }, "required": ["release_stage"] },
+      "then": {
+        "properties": {
+          "allowed_parts": {
+            "prefixItems": [{ "const": "P1" }, { "const": "P2" }, { "const": "P3" }, { "const": "P4" }],
+            "items": false,
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "campaign": {
+            "properties": {
+              "release_evidence_score": { "minimum": 970 },
+              "campaign_970_proven": { "const": true }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ad": {
+            "properties": { "mode": { "const": "disabled" } },
+            "required": ["mode"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ad": {
+            "properties": {
+              "id_class": { "const": "none" },
+              "ad_group_id": { "type": "null" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ad": {
+            "properties": { "mode": { "const": "test" } },
+            "required": ["mode"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ad": {
+            "properties": {
+              "id_class": { "const": "official_test" },
+              "ad_group_id": { "const": "ait-ad-test-banner-id" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ad": {
+            "properties": { "mode": { "const": "production" } },
+            "required": ["mode"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ad": {
+            "properties": {
+              "id_class": { "const": "production" },
+              "ad_group_id": {
+                "type": "string",
+                "minLength": 1,
+                "not": { "const": "ait-ad-test-banner-id" }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "bundle": { "properties": { "kind": { "const": "none" } }, "required": ["kind"] } } },
+      "then": {
+        "properties": {
+          "bundle": {
+            "properties": {
+              "included_parts": { "maxItems": 0 },
+              "path": { "type": "null" },
+              "bytes": { "const": 0 },
+              "sha256": { "type": "null" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "bundle": { "properties": { "kind": { "const": "staged_ait" } }, "required": ["kind"] } } },
+      "then": {
+        "properties": {
+          "bundle": {
+            "properties": {
+              "included_parts": { "minItems": 1 },
+              "path": { "type": "string", "minLength": 1 },
+              "bytes": { "minimum": 1 },
+              "sha256": { "$ref": "#/$defs/sha256" }
+            }
+          },
+          "staged_ait_eligible": { "const": true }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "release_go": { "const": "GO" } }, "required": ["release_go"] },
+      "then": {
+        "properties": {
+          "release_candidate": { "const": true },
+          "staged_ait_eligible": { "const": true },
+          "bundle": { "properties": { "kind": { "const": "staged_ait" } } },
+          "blockers": { "maxItems": 0 }
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,14 @@
-import { chromium } from "playwright";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { runRepresentativeFallback } from "./part1-no-playwright-qa.mjs";
+
+let chromium = null;
+let playwrightLoadError = null;
+try {
+  ({ chromium } = await import("playwright"));
+} catch (error) {
+  playwrightLoadError = error;
+}
 
 const baseUrl = process.argv[2] ?? "http://127.0.0.1:5171/";
 const outDir = path.join("output", "part1-representative-qa");
@@ -23,6 +31,11 @@ function hasBrokenText(text) {
 }
 
 await fs.mkdir(outDir, { recursive: true });
+
+if (!chromium) {
+  await runRepresentativeFallback({ baseUrl, outDir, error: playwrightLoadError });
+  process.exit();
+}
 
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -111,16 +124,57 @@ const summary = {
 
 await fs.writeFile(path.join(outDir, "result.json"), `${JSON.stringify(summary, null, 2)}\n`, "utf8");
 
-console.log(JSON.stringify({
+const brokenTextCases = snapshots.filter((item) => item.hasBrokenText).map((item) => item.label);
+const missingChoiceCases = snapshots.filter((item) => item.screen === "EVENT" && item.choiceCount === 0).map((item) => item.label);
+const failedJumpCases = snapshots.filter((item) => !item.jumpResult?.ok).map((item) => item.label);
+const emptyHeadingCases = snapshots.filter((item) => !item.heading).map((item) => item.label);
+
+const result = {
   consoleErrors: issues.consoleErrors.length,
   pageErrors: issues.pageErrors.length,
   badResponses: issues.badResponses.length,
   failedRequests: issues.failedRequests.length,
   cases: snapshots.length,
-  brokenTextCases: snapshots.filter((item) => item.hasBrokenText).map((item) => item.label),
-  missingChoiceCases: snapshots.filter((item) => item.screen === "EVENT" && item.choiceCount === 0).map((item) => item.label),
+  brokenTextCases,
+  missingChoiceCases,
+  failedJumpCases,
+  emptyHeadingCases,
   resultScreen: summary.resultScreen,
   output: outDir,
-}, null, 2));
+};
+
+const failReasons = [];
+if (result.consoleErrors || result.pageErrors || result.badResponses || result.failedRequests) {
+  failReasons.push("runtime issues detected");
+}
+if (result.cases !== cases.length) {
+  failReasons.push(`expected ${cases.length} cases, got ${result.cases}`);
+}
+if (failedJumpCases.length > 0) {
+  failReasons.push(`failed jumps: ${failedJumpCases.join(", ")}`);
+}
+if (emptyHeadingCases.length > 0) {
+  failReasons.push(`empty headings: ${emptyHeadingCases.join(", ")}`);
+}
+if (brokenTextCases.length > 0) {
+  failReasons.push(`broken text cases: ${brokenTextCases.join(", ")}`);
+}
+if (missingChoiceCases.length > 0) {
+  failReasons.push(`event cases without choices: ${missingChoiceCases.join(", ")}`);
+}
+if (summary.resultScreen.screen !== "RESULT") {
+  failReasons.push(`result screen is not RESULT: ${summary.resultScreen.screen}`);
+}
+if (!summary.resultScreen.hasTitle) {
+  failReasons.push("result screen title was not detected");
+}
+if (summary.resultScreen.hasBrokenText) {
+  failReasons.push("result screen has broken text");
+}
+
+console.log(JSON.stringify({ ...result, pass: failReasons.length === 0, failReasons }, null, 2));
 
 await browser.close();
+if (failReasons.length > 0) {
+  process.exitCode = 1;
+}

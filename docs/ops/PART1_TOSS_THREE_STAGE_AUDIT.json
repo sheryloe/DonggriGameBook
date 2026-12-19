@@ -1,0 +1,457 @@
+{
+  "schema": "donggrol.part1_toss_three_stage.audit.v1",
+  "part_id": "P1",
+  "task_id": "T-110",
+  "automatic_status": "automatic_authored_contract_passed_human_timing_and_play_pending",
+  "automatic_passed": true,
+  "first_choice_target_seconds": 60,
+  "observed_seconds": null,
+  "human_evidence_imported": false,
+  "human_timing_proven": false,
+  "score_uplift_claimed": false,
+  "release_go": false,
+  "score_950_gate_satisfied": false,
+  "every_item_48_gate_satisfied": false,
+  "campaign_970_gate_satisfied": false,
+  "toss_bottom_banner_contract": {
+    "placement": "bottom_banner_only",
+    "no_fill_or_failure": "continue_adless",
+    "blackout_during_critical_moments": true
+  },
+  "chapter_metrics": {
+    "CH01": {
+      "first_choice_target_seconds": 60,
+      "observed_seconds": null,
+      "human_timing_proven": false,
+      "path": [
+        "EV_CH01_BRIEFING",
+        "EV_CH01_APPROACH"
+      ],
+      "reveal_units": 4,
+      "bridge_combat_count": 0,
+      "receipt_choice_count": 9,
+      "stage_event_ids": [
+        "EV_CH01_APPROACH",
+        "EV_CH01_ARCHIVE_DECISION",
+        "EV_CH01_EXTRACTION"
+      ],
+      "critical_ad_windows": [
+        {
+          "from": "EV_CH01_BRIEFING",
+          "to": "EV_CH01_APPROACH",
+          "reason": "첫 교신과 첫 선택 영수증"
+        },
+        {
+          "from": "EV_CH01_ARCHIVE_DECISION",
+          "to": "EV_CH01_ROOFTOP_SIGNAL",
+          "reason": "기록·구조·방송의 연속 결정"
+        },
+        {
+          "from": "EV_CH01_BOSS_BROADCAST",
+          "to": "EV_CH01_EXTRACTION",
+          "reason": "보스 결산과 첫 귀환"
+        }
+      ]
+    },
+    "CH02": {
+      "first_choice_target_seconds": 60,
+      "observed_seconds": null,
+      "human_timing_proven": false,
+      "path": [
+        "EV_CH02_ENTRY",
+        "EV_CH02_FLOOD_AMBUSH",
+        "EV_CH02_MARKET_SWEEP"
+      ],
+      "reveal_units": 8,
+      "bridge_combat_count": 1,
+      "receipt_choice_count": 11,
+      "stage_event_ids": [
+        "EV_CH02_MARKET_SWEEP",
+        "EV_CH02_BLACKMARKET",
+        "EV_CH02_EXTRACTION"
+      ],
+      "critical_ad_windows": [
+        {
+          "from": "EV_CH02_ENTRY",
+          "to": "EV_CH02_MARKET_SWEEP",
+          "reason": "침수 진입과 첫 수로 선택"
+        },
+        {
+          "from": "EV_CH02_BLACKMARKET",
+          "to": "EV_CH02_DRAINAGE_CTRL",
+          "reason": "거래·이동선·수문 책임"
+        },
+        {
+          "from": "EV_CH02_SLUICE_BOSS",
+          "to": "EV_CH02_EXTRACTION",
+          "reason": "청음 전투와 젖은 명단 결산"
+        }
+      ]
+    },
+    "CH03": {
+      "first_choice_target_seconds": 60,
+      "observed_seconds": null,
+      "human_timing_proven": false,
+      "path": [
+        "EV_CH03_ENTRY",
+        "EV_CH03_BASEMENT_MEET"
+      ],
+      "reveal_units": 4,
+      "bridge_combat_count": 0,
+      "receipt_choice_count": 14,
+      "stage_event_ids": [
+        "EV_CH03_BASEMENT_MEET",
+        "EV_CH03_POWER_ROUTING",
+        "EV_CH03_EXTRACTION"
+      ],
+      "critical_ad_windows": [
+        {
+          "from": "EV_CH03_ENTRY",
+          "to": "EV_CH03_BASEMENT_MEET",
+          "reason": "두 대피소 소개와 첫 신뢰 선택"
+        },
+        {
+          "from": "EV_CH03_POWER_ROUTING",
+          "to": "EV_CH03_SKYBRIDGE",
+          "reason": "전력 배분과 구조 신호의 연속 결정"
+        },
+        {
+          "from": "EV_CH03_BOSS_GARDEN",
+          "to": "EV_CH03_EXTRACTION",
+          "reason": "보스 결산과 두 지도자 결과 회수"
+        }
+      ]
+    },
+    "CH04": {
+      "first_choice_target_seconds": 60,
+      "observed_seconds": null,
+      "human_timing_proven": false,
+      "path": [
+        "EV_CH04_ENTRY",
+        "EV_CH04_TUNNEL_AMBUSH",
+        "EV_CH04_COLD_ALLOC"
+      ],
+      "reveal_units": 8,
+      "bridge_combat_count": 1,
+      "receipt_choice_count": 9,
+      "stage_event_ids": [
+        "EV_CH04_COLD_ALLOC",
+        "EV_CH04_LINE_DECISION",
+        "EV_CH04_EXTRACTION"
+      ],
+      "critical_ad_windows": [
+        {
+          "from": "EV_CH04_ENTRY",
+          "to": "EV_CH04_COLD_ALLOC",
+          "reason": "터널 매복과 첫 의약품 배분"
+        },
+        {
+          "from": "EV_CH04_SECURITY_BADGES",
+          "to": "EV_CH04_LINE_DECISION",
+          "reason": "출입 수단과 물류선 우선순위 결정"
+        },
+        {
+          "from": "EV_CH04_BOSS_PICKER",
+          "to": "EV_CH04_EXTRACTION",
+          "reason": "보스 결산과 판교 진입권 회수"
+        }
+      ]
+    },
+    "CH05": {
+      "first_choice_target_seconds": 60,
+      "observed_seconds": null,
+      "human_timing_proven": false,
+      "path": [
+        "EV_CH05_ENTRY",
+        "EV_CH05_RAMP_SWARM",
+        "EV_CH05_LOBBY_MAPPING"
+      ],
+      "reveal_units": 8,
+      "bridge_combat_count": 1,
+      "receipt_choice_count": 12,
+      "stage_event_ids": [
+        "EV_CH05_LOBBY_MAPPING",
+        "EV_CH05_DATA_ACCESS",
+        "EV_CH05_EXTRACTION"
+      ],
+      "critical_ad_windows": [
+        {
+          "from": "EV_CH05_ENTRY",
+          "to": "EV_CH05_LOBBY_MAPPING",
+          "reason": "미러센터 진입 전투와 첫 정보 선택"
+        },
+        {
+          "from": "EV_CH05_KIM_ARA",
+          "to": "EV_CH05_DATA_ACCESS",
+          "reason": "김아라 구조와 데이터 공개 결정"
+        },
+        {
+          "from": "EV_CH05_BOSS_LINES",
+          "to": "EV_CH05_EXTRACTION",
+          "reason": "코어 결말과 파트 1 인계"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "CH01_identity_hash",
+      "passed": true,
+      "detail": "expected=b3ac65800d976cb6f325e39bf88b5857878d4540d16db9c7087894ac01bdafd6 actual=b3ac65800d976cb6f325e39bf88b5857878d4540d16db9c7087894ac01bdafd6"
+    },
+    {
+      "id": "CH01_gameplay_hash",
+      "passed": true,
+      "detail": "expected=7f4355d9d96dccfbb8f006da5a4b5599bbc240ea50cd754ee375b612fe923a6a actual=7f4355d9d96dccfbb8f006da5a4b5599bbc240ea50cd754ee375b612fe923a6a"
+    },
+    {
+      "id": "CH01_stage_contract",
+      "passed": true,
+      "detail": "beats=hook->decision->payoff scenes=EV_CH01_APPROACH->EV_CH01_ARCHIVE_DECISION->EV_CH01_EXTRACTION"
+    },
+    {
+      "id": "CH01_first_choice_authored_proxy",
+      "passed": true,
+      "detail": "path=EV_CH01_BRIEFING->EV_CH01_APPROACH choices=2 reveal_units=4 bridge_combats=0"
+    },
+    {
+      "id": "CH01_receipt_metadata",
+      "passed": true,
+      "detail": "complete_receipts=9"
+    },
+    {
+      "id": "CH01_natural_korean_guard",
+      "passed": true,
+      "detail": "known machine-copy patterns absent"
+    },
+    {
+      "id": "CH01_numeric_effect_visibility",
+      "passed": true,
+      "detail": "all numeric choice effects are visible in authored receipts"
+    },
+    {
+      "id": "CH01_named_numeric_payoff",
+      "passed": true,
+      "detail": "missing_carry=none missing_payoff=none"
+    },
+    {
+      "id": "CH01_critical_ad_windows",
+      "passed": true,
+      "detail": "bottom-banner-blackout-windows=3"
+    },
+    {
+      "id": "CH02_identity_hash",
+      "passed": true,
+      "detail": "expected=ef76daa499e12bd02118a96db1cbcf76b6afa26439a085a27b1318c621ca05af actual=ef76daa499e12bd02118a96db1cbcf76b6afa26439a085a27b1318c621ca05af"
+    },
+    {
+      "id": "CH02_gameplay_hash",
+      "passed": true,
+      "detail": "expected=9725aa5da76b7e50abb24d9884b281ea926e76803817509657153e34c18a3f12 actual=9725aa5da76b7e50abb24d9884b281ea926e76803817509657153e34c18a3f12"
+    },
+    {
+      "id": "CH02_stage_contract",
+      "passed": true,
+      "detail": "beats=hook->decision->payoff scenes=EV_CH02_MARKET_SWEEP->EV_CH02_BLACKMARKET->EV_CH02_EXTRACTION"
+    },
+    {
+      "id": "CH02_first_choice_authored_proxy",
+      "passed": true,
+      "detail": "path=EV_CH02_ENTRY->EV_CH02_FLOOD_AMBUSH->EV_CH02_MARKET_SWEEP choices=2 reveal_units=8 bridge_combats=1"
+    },
+    {
+      "id": "CH02_receipt_metadata",
+      "passed": true,
+      "detail": "complete_receipts=11"
+    },
+    {
+      "id": "CH02_natural_korean_guard",
+      "passed": true,
+      "detail": "known machine-copy patterns absent"
+    },
+    {
+      "id": "CH02_numeric_effect_visibility",
+      "passed": true,
+      "detail": "all numeric choice effects are visible in authored receipts"
+    },
+    {
+      "id": "CH02_named_numeric_payoff",
+      "passed": true,
+      "detail": "missing_carry=none missing_payoff=none"
+    },
+    {
+      "id": "CH02_critical_ad_windows",
+      "passed": true,
+      "detail": "bottom-banner-blackout-windows=3"
+    },
+    {
+      "id": "CH03_identity_hash",
+      "passed": true,
+      "detail": "expected=522431f2343ad149d44e65709adfe932a8dc045a73fe7c6de7bb39e94ac809c0 actual=522431f2343ad149d44e65709adfe932a8dc045a73fe7c6de7bb39e94ac809c0"
+    },
+    {
+      "id": "CH03_gameplay_hash",
+      "passed": true,
+      "detail": "expected=f1895cfb3cd3d72233ad88b6daf93721d2445d6510b412d2d192068dd2a9fe00 actual=f1895cfb3cd3d72233ad88b6daf93721d2445d6510b412d2d192068dd2a9fe00"
+    },
+    {
+      "id": "CH03_stage_contract",
+      "passed": true,
+      "detail": "beats=hook->decision->payoff scenes=EV_CH03_BASEMENT_MEET->EV_CH03_POWER_ROUTING->EV_CH03_EXTRACTION"
+    },
+    {
+      "id": "CH03_first_choice_authored_proxy",
+      "passed": true,
+      "detail": "path=EV_CH03_ENTRY->EV_CH03_BASEMENT_MEET choices=2 reveal_units=4 bridge_combats=0"
+    },
+    {
+      "id": "CH03_receipt_metadata",
+      "passed": true,
+      "detail": "complete_receipts=14"
+    },
+    {
+      "id": "CH03_natural_korean_guard",
+      "passed": true,
+      "detail": "known machine-copy patterns absent"
+    },
+    {
+      "id": "CH03_numeric_effect_visibility",
+      "passed": true,
+      "detail": "all numeric choice effects are visible in authored receipts"
+    },
+    {
+      "id": "CH03_named_numeric_payoff",
+      "passed": true,
+      "detail": "missing_carry=none missing_payoff=none"
+    },
+    {
+      "id": "CH03_critical_ad_windows",
+      "passed": true,
+      "detail": "bottom-banner-blackout-windows=3"
+    },
+    {
+      "id": "CH04_identity_hash",
+      "passed": true,
+      "detail": "expected=b0f8b1613d6f8afc464e9bcf8f2f8da16138c6ee6bd1d8c8ea273de602d961c2 actual=b0f8b1613d6f8afc464e9bcf8f2f8da16138c6ee6bd1d8c8ea273de602d961c2"
+    },
+    {
+      "id": "CH04_gameplay_hash",
+      "passed": true,
+      "detail": "expected=493bcd0ed85a155c4a10c0a0e32f71c700912f858a184d82bfe5b177d7ea810e actual=493bcd0ed85a155c4a10c0a0e32f71c700912f858a184d82bfe5b177d7ea810e"
+    },
+    {
+      "id": "CH04_stage_contract",
+      "passed": true,
+      "detail": "beats=hook->decision->payoff scenes=EV_CH04_COLD_ALLOC->EV_CH04_LINE_DECISION->EV_CH04_EXTRACTION"
+    },
+    {
+      "id": "CH04_first_choice_authored_proxy",
+      "passed": true,
+      "detail": "path=EV_CH04_ENTRY->EV_CH04_TUNNEL_AMBUSH->EV_CH04_COLD_ALLOC choices=2 reveal_units=8 bridge_combats=1"
+    },
+    {
+      "id": "CH04_receipt_metadata",
+      "passed": true,
+      "detail": "complete_receipts=9"
+    },
+    {
+      "id": "CH04_natural_korean_guard",
+      "passed": true,
+      "detail": "known machine-copy patterns absent"
+    },
+    {
+      "id": "CH04_numeric_effect_visibility",
+      "passed": true,
+      "detail": "all numeric choice effects are visible in authored receipts"
+    },
+    {
+      "id": "CH04_named_numeric_payoff",
+      "passed": true,
+      "detail": "missing_carry=none missing_payoff=none"
+    },
+    {
+      "id": "CH04_critical_ad_windows",
+      "passed": true,
+      "detail": "bottom-banner-blackout-windows=3"
+    },
+    {
+      "id": "CH05_identity_hash",
+      "passed": true,
+      "detail": "expected=eb889b8341d5ffaa6c35fa106f21f8fdf6657e0466d0635a32874eb30914fdae actual=eb889b8341d5ffaa6c35fa106f21f8fdf6657e0466d0635a32874eb30914fdae"
+    },
+    {
+      "id": "CH05_gameplay_hash",
+      "passed": true,
+      "detail": "expected=4dc930a47775d427af991d7c082876791914f559f6e0230295d8f21b161dd8f1 actual=4dc930a47775d427af991d7c082876791914f559f6e0230295d8f21b161dd8f1"
+    },
+    {
+      "id": "CH05_stage_contract",
+      "passed": true,
+      "detail": "beats=hook->decision->payoff scenes=EV_CH05_LOBBY_MAPPING->EV_CH05_DATA_ACCESS->EV_CH05_EXTRACTION"
+    },
+    {
+      "id": "CH05_first_choice_authored_proxy",
+      "passed": true,
+      "detail": "path=EV_CH05_ENTRY->EV_CH05_RAMP_SWARM->EV_CH05_LOBBY_MAPPING choices=2 reveal_units=8 bridge_combats=1"
+    },
+    {
+      "id": "CH05_receipt_metadata",
+      "passed": true,
+      "detail": "complete_receipts=12"
+    },
+    {
+      "id": "CH05_natural_korean_guard",
+      "passed": true,
+      "detail": "known machine-copy patterns absent"
+    },
+    {
+      "id": "CH05_numeric_effect_visibility",
+      "passed": true,
+      "detail": "all numeric choice effects are visible in authored receipts"
+    },
+    {
+      "id": "CH05_named_numeric_payoff",
+      "passed": true,
+      "detail": "missing_carry=none missing_payoff=none"
+    },
+    {
+      "id": "CH05_critical_ad_windows",
+      "passed": true,
+      "detail": "bottom-banner-blackout-windows=3"
+    },
+    {
+      "id": "human_claims_protected",
+      "passed": true,
+      "detail": "{\"human_evidence_imported\":false,\"human_timing_proven\":false,\"score_uplift_claimed\":false,\"release_go\":false}"
+    },
+    {
+      "id": "CH01_runtime_export_parity",
+      "passed": true,
+      "detail": "all private source fields match the exported runtime chapter"
+    },
+    {
+      "id": "CH02_runtime_export_parity",
+      "passed": true,
+      "detail": "all private source fields match the exported runtime chapter"
+    },
+    {
+      "id": "CH03_runtime_export_parity",
+      "passed": true,
+      "detail": "all private source fields match the exported runtime chapter"
+    },
+    {
+      "id": "CH04_runtime_export_parity",
+      "passed": true,
+      "detail": "all private source fields match the exported runtime chapter"
+    },
+    {
+      "id": "CH05_runtime_export_parity",
+      "passed": true,
+      "detail": "all private source fields match the exported runtime chapter"
+    }
+  ],
+  "runtime_export": {
+    "path": "public/runtime-content/game-content-pack.json",
+    "chapter_source_field_parity": true
+  }
+}

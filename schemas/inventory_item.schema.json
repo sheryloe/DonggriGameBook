@@ -177,6 +177,30 @@
         },
         "description": {
           "type": "string"
+        },
+        "runtime_sacrificable": {
+          "type": "boolean"
+        },
+        "runtime_roles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role_id"
+            ],
+            "properties": {
+              "role_id": {
+                "type": "string"
+              },
+              "chance_bonus": {
+                "type": "number"
+              },
+              "ammo_item_id": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     }

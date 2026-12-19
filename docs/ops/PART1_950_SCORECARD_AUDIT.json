@@ -1,9 +1,9 @@
 {
   "schema": "donggrol.part1.scorecard_950_audit.v1",
-  "generated_at": "2026-08-08T12:51:25.437Z",
+  "generated_at": "2026-09-02T03:41:05.515Z",
   "self_test_mode": null,
-  "pass": true,
-  "scorecard_tracking_pass": true,
+  "pass": false,
+  "scorecard_tracking_pass": false,
   "manual_action_routing_pass": true,
   "manual_action_routing_checks": [
     {
@@ -69,14 +69,14 @@
   "score_assumption_guard_errors": [],
   "score_semantics": {
     "status_headline": "RELEASE BLOCKED: 4 manual evidence lanes pending (950-05, 950-14, 950-17, 950-20)",
-    "release_evidence_score": 787,
+    "release_evidence_score": 542,
     "release_evidence_meets_950": false,
-    "proven_score": 787,
-    "proven_score_max": 800,
-    "proven_items": 16,
+    "proven_score": 542,
+    "proven_score_max": 550,
+    "proven_items": 11,
     "unverified_pending_score": 167,
-    "unverified_pending_score_max": 200,
-    "unverified_pending_items": 4,
+    "unverified_pending_score_max": 450,
+    "unverified_pending_items": 9,
     "pending_manual_ids": [
       "950-05",
       "950-14",
@@ -90,14 +90,14 @@
   "score_max_total": 1000,
   "target_item_floor": 48,
   "item_count": 20,
-  "conservative_total": 954,
-  "conservative_total_meets_950": true,
+  "conservative_total": 709,
+  "conservative_total_meets_950": false,
   "agy_followup_reported_total": 972,
   "agy_followup_note": "AGY Pro follow-up timed out after partial output, but the readable partial response assessed the Wave B state as 972/1000 with no remaining Codex-fixable automatic blocker.",
-  "items_at_or_above_floor_by_score": 16,
-  "items_floor_proven": 16,
+  "items_at_or_above_floor_by_score": 11,
+  "items_floor_proven": 11,
   "all_items_48_plus_proven": false,
-  "automatic_items_below_floor": 0,
+  "automatic_items_below_floor": 5,
   "manual_only_items_below_floor": 4,
   "public_go_allowed": false,
   "completion_proven": false,
@@ -114,7 +114,7 @@
       "status": "proven",
       "floor_met_by_score": true,
       "floor_proven": true,
-      "evidence": "CH01 first10=true, choices=17, mobileAudio=true",
+      "evidence": "CH01 first10=true, choices=18, mobileAudio=true",
       "source_artifacts": [
         "docs/ops/PART1_CH01_FIRST10_AUDIT.json",
         "output/part1-mobile-cdp/summary.json"
@@ -145,11 +145,11 @@
       "proof_class": "automatic",
       "max_score": 50,
       "floor": 48,
-      "score": 50,
-      "status": "proven",
-      "floor_met_by_score": true,
-      "floor_proven": true,
-      "evidence": "first10=true, splitChoices=211, extraction=true",
+      "score": 0,
+      "status": "fail",
+      "floor_met_by_score": false,
+      "floor_proven": false,
+      "evidence": "first10=true, splitChoices=211, extraction=false",
       "source_artifacts": [
         "docs/ops/PART1_CH01_FIRST10_AUDIT.json",
         "docs/ops/PART1_AGENCY_OUTCOME_AUDIT.json",
@@ -164,11 +164,11 @@
       "proof_class": "automatic",
       "max_score": 50,
       "floor": 48,
-      "score": 49,
-      "status": "proven",
-      "floor_met_by_score": true,
-      "floor_proven": true,
-      "evidence": "splitChoices=211, outcomeEvents=211, sameNext=0",
+      "score": 0,
+      "status": "fail",
+      "floor_met_by_score": false,
+      "floor_proven": false,
+      "evidence": "splitChoices=211, outcomeEvents=211, sameNext=2",
       "source_artifacts": [
         "docs/ops/PART1_AGENCY_OUTCOME_AUDIT.json"
       ],
@@ -199,10 +199,10 @@
       "proof_class": "automatic",
       "max_score": 50,
       "floor": 48,
-      "score": 50,
-      "status": "proven",
-      "floor_met_by_score": true,
-      "floor_proven": true,
+      "score": 0,
+      "status": "fail",
+      "floor_met_by_score": false,
+      "floor_proven": false,
       "evidence": "narrative950=true, splitSourceEvents=96",
       "source_artifacts": [
         "docs/ops/PART1_NARRATIVE_FORMULA_950_AUDIT.json",
@@ -269,10 +269,10 @@
       "proof_class": "automatic",
       "max_score": 50,
       "floor": 48,
-      "score": 48,
-      "status": "proven",
-      "floor_met_by_score": true,
-      "floor_proven": true,
+      "score": 0,
+      "status": "fail",
+      "floor_met_by_score": false,
+      "floor_proven": false,
       "evidence": "splitChoices=211, rewrittenOutcomes=211, bossLock=true",
       "source_artifacts": [
         "docs/ops/PART1_AGENCY_OUTCOME_AUDIT.json",
@@ -308,7 +308,7 @@
       "status": "proven",
       "floor_met_by_score": true,
       "floor_proven": true,
-      "evidence": "usedTracks=8, maxShare=0.234375",
+      "evidence": "usedTracks=8, maxShare=0.23529411764705882",
       "source_artifacts": [
         "docs/ops/PART1_BGM_SYSTEM_AUDIT.json"
       ],
@@ -321,11 +321,11 @@
       "proof_class": "automatic",
       "max_score": 50,
       "floor": 48,
-      "score": 48,
-      "status": "proven",
-      "floor_met_by_score": true,
-      "floor_proven": true,
-      "evidence": "textTicks=44, choiceSelects=2, blockingAudio=0",
+      "score": 0,
+      "status": "fail",
+      "floor_met_by_score": false,
+      "floor_proven": false,
+      "evidence": "textTicks=3, choiceSelects=2, blockingAudio=0",
       "source_artifacts": [
         "output/part1-mobile-cdp/summary.json"
       ],
@@ -431,7 +431,7 @@
       "status": "proven",
       "floor_met_by_score": true,
       "floor_proven": true,
-      "evidence": "resumeGate=true, unlock=true, finalScreen=RESULT",
+      "evidence": "resumeGate=true, unlock=true, finalScreen=DEADLINE_CONSEQUENCE",
       "source_artifacts": [
         "apps/part1/src/App.tsx",
         "output/part1-mobile-cdp/summary.json"
@@ -459,12 +459,52 @@
   ],
   "items_below_floor_or_unproven": [
     {
+      "id": "950-03",
+      "title": "Choice clarity",
+      "proof_class": "automatic",
+      "score": 0,
+      "status": "fail",
+      "next_action": ""
+    },
+    {
+      "id": "950-04",
+      "title": "Felt agency",
+      "proof_class": "automatic",
+      "score": 0,
+      "status": "fail",
+      "next_action": ""
+    },
+    {
       "id": "950-05",
       "title": "Fairness and trust parity",
       "proof_class": "manual_required",
       "score": 40,
       "status": "pending_manual",
       "next_action": "After BGM, TTS, and Mobile/Toss exports are imported/applied, run npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json, then npm run qa:part1:post-manual-98 -- --require-ready, then npm run qa:part1:950-scorecard."
+    },
+    {
+      "id": "950-06",
+      "title": "Chapter variety",
+      "proof_class": "automatic",
+      "score": 0,
+      "status": "fail",
+      "next_action": ""
+    },
+    {
+      "id": "950-10",
+      "title": "Replay motivation",
+      "proof_class": "automatic",
+      "score": 0,
+      "status": "fail",
+      "next_action": ""
+    },
+    {
+      "id": "950-13",
+      "title": "SFX weight and responsiveness",
+      "proof_class": "automatic",
+      "score": 0,
+      "status": "fail",
+      "next_action": ""
     },
     {
       "id": "950-14",

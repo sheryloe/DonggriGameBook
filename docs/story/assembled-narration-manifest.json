@@ -1,0 +1,12 @@
+{
+  "generated_by": "scripts/story/assembled-narration-manifest.mjs",
+  "note": "장소 이름만 갈아 끼우는 조각으로 조립된 내레이션. emphasis 와 같은 병이고 이번엔 P1 에만 있다 - 우리가 P1 을 기준선으로 삼아 온 자리라 아무도 안 봤다.",
+  "predicate": "문장에서 그 챕터의 장소 이름과 이벤트 제목을 자리표시자로 바꾼 뒤, 같은 골격이 두 번 이상 나오는 것",
+  "totals": {
+    "fragments": 0,
+    "uses": 0,
+    "events": 0,
+    "chapters": []
+  },
+  "fragments": []
+}

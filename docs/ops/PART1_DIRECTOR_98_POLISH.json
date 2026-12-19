@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-05-29T08:37:28.165Z",
+  "scope": "Part 1 CH01-CH05 director 98+ polish",
+  "rewrittenChoices": 21,
+  "bossLines": 5,
+  "normalizedOutcomeContinuations": 0,
+  "addedOutcomeEvents": 0,
+  "rewrittenOutcomeEvents": 211,
+  "files": [
+    "private\\content\\data\\chapters\\ch01.json",
+    "private\\content\\data\\chapters\\ch02.json",
+    "private\\content\\data\\chapters\\ch03.json",
+    "private\\content\\data\\chapters\\ch04.json",
+    "private\\content\\data\\chapters\\ch05.json"
+  ]
+}

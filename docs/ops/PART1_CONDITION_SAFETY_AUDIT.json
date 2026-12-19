@@ -1,0 +1,49 @@
+{
+  "schema": "donggrol.part1.condition_safety_audit.v1",
+  "generated_at": "2026-10-20T14:42:37.710Z",
+  "pass": true,
+  "condition_entry_count": 675,
+  "condition_token_count": 724,
+  "unknown_condition_count": 0,
+  "known_counts": {
+    "flags": 272,
+    "stats": 43,
+    "items": 128,
+    "loot_tables": 18
+  },
+  "checks": [
+    {
+      "id": "CONDITION-001",
+      "requirement": "CH01~CH05 원본과 runtime pack의 조건 토큰은 등록된 flag/stat/item/loot만 사용한다.",
+      "status": "pass",
+      "evidence": "entries=675, tokens=724, unknown=0",
+      "artifact": "private/content/data/chapters/ch01~ch05.json; public/runtime-content/game-content-pack.json"
+    },
+    {
+      "id": "CONDITION-002",
+      "requirement": "조건 평가기는 미등록 unprefixed 조건을 기본 통과시키지 않는다.",
+      "status": "pass",
+      "evidence": "flagFallback=true, statFinite=true",
+      "artifact": "apps/part1/src/engine/conditions.ts"
+    },
+    {
+      "id": "CONDITION-003",
+      "requirement": "eventRunner.enterNode는 Connection.requires를 공통 조건 평가와 잠금 로그로 막는다.",
+      "status": "pass",
+      "evidence": "eventRunnerRequires=true, describe=true",
+      "artifact": "apps/part1/src/engine/eventRunner.ts"
+    },
+    {
+      "id": "CONDITION-004",
+      "requirement": "map UI는 Connection.requires로 reachable/locked 상태와 한국어 필요 조건 안내를 표시한다.",
+      "status": "pass",
+      "evidence": "mapRequires=true, lockedKorean=true",
+      "artifact": "apps/part1/src/screens/ChapterMapScreen.tsx"
+    }
+  ],
+  "unknown_conditions": [],
+  "artifacts": {
+    "json": "docs/ops/PART1_CONDITION_SAFETY_AUDIT.json",
+    "markdown": "docs/ops/PART1_CONDITION_SAFETY_AUDIT.md"
+  }
+}

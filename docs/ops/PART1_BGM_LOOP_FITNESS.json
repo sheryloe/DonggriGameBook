@@ -1,0 +1,138 @@
+{
+  "generated_by": "scripts/audit-part1-bgm-loop-fitness.mjs",
+  "note": "런타임이 loop=true 로 재생한다는 전제에서 잰다. 예술적 적합성은 재지 않는다 - 사람이 듣는다.",
+  "limits": {
+    "clip_dbfs": -0.3,
+    "seam_db": 12,
+    "presence_pct": 20,
+    "range_db": 18
+  },
+  "track_count": 9,
+  "failing_tracks": 0,
+  "counts": {
+    "CLIP": 0,
+    "SEAM": 0,
+    "PRESENCE": 0,
+    "RANGE": 0
+  },
+  "tracks": [
+    {
+      "file": "public/generated/audio/bgm/P1/CH01/P1_CH01_ABANDONED_BROADCAST_BGM.mp3",
+      "duration_s": 78.8,
+      "peak_dbfs": -1.25,
+      "rms_dbfs": -19.7,
+      "range_db": 9.7,
+      "head_dbfs": -26,
+      "tail_dbfs": -23.9,
+      "seam_db": 2.1,
+      "presence_pct": 19.1,
+      "centroid_hz": 2594,
+      "fails": []
+    },
+    {
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_01_BENEATH_THE_CONCRETE.mp3",
+      "duration_s": 80.8,
+      "peak_dbfs": -1.21,
+      "rms_dbfs": -19.3,
+      "range_db": 6.6,
+      "head_dbfs": -19.8,
+      "tail_dbfs": -18,
+      "seam_db": 1.8,
+      "presence_pct": 12.8,
+      "centroid_hz": 2386,
+      "fails": []
+    },
+    {
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_02_TERMINAL_ROOM.mp3",
+      "duration_s": 67.4,
+      "peak_dbfs": -4.56,
+      "rms_dbfs": -20,
+      "range_db": 4.1,
+      "head_dbfs": -21.5,
+      "tail_dbfs": -16.5,
+      "seam_db": 5,
+      "presence_pct": 4.7,
+      "centroid_hz": 1122,
+      "fails": []
+    },
+    {
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_03_UNDER_OBSERVATION.mp3",
+      "duration_s": 109.6,
+      "peak_dbfs": -0.75,
+      "rms_dbfs": -20.2,
+      "range_db": 4.7,
+      "head_dbfs": -22,
+      "tail_dbfs": -22.5,
+      "seam_db": 0.5,
+      "presence_pct": 8.4,
+      "centroid_hz": 1630,
+      "fails": []
+    },
+    {
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_04_HYDRAULIC_STALKING.mp3",
+      "duration_s": 82.6,
+      "peak_dbfs": -0.64,
+      "rms_dbfs": -20.2,
+      "range_db": 6.8,
+      "head_dbfs": -16.1,
+      "tail_dbfs": -23.5,
+      "seam_db": 7.3,
+      "presence_pct": 23.9,
+      "centroid_hz": 3368,
+      "fails": [],
+      "presence_exempt": "battle-threat / boss 큐 (apps/part1/src/utils/bgm.ts resolvePart1BgmCue). 전투 화면에는 발화 블록이 재생되지 않는다 - 대사는 교전 앞뒤에 있다"
+    },
+    {
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_05_QUIET_AT_THIRTY_STORIES.mp3",
+      "duration_s": 80.8,
+      "peak_dbfs": -5.13,
+      "rms_dbfs": -18.7,
+      "range_db": 2.8,
+      "head_dbfs": -17.1,
+      "tail_dbfs": -17.9,
+      "seam_db": 0.8,
+      "presence_pct": 7.9,
+      "centroid_hz": 1794,
+      "fails": []
+    },
+    {
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_06_BENEATH_THE_SURFACE.mp3",
+      "duration_s": 66.6,
+      "peak_dbfs": -2.02,
+      "rms_dbfs": -18.5,
+      "range_db": 6,
+      "head_dbfs": -16.8,
+      "tail_dbfs": -17.8,
+      "seam_db": 1,
+      "presence_pct": 12.1,
+      "centroid_hz": 2167,
+      "fails": []
+    },
+    {
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_07_ONE_QUIET_ROOM.mp3",
+      "duration_s": 105.4,
+      "peak_dbfs": -2.45,
+      "rms_dbfs": -19.8,
+      "range_db": 6.6,
+      "head_dbfs": -23.8,
+      "tail_dbfs": -25,
+      "seam_db": 1.2,
+      "presence_pct": 5.5,
+      "centroid_hz": 1163,
+      "fails": []
+    },
+    {
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_08_THE_MIDNIGHT_BROADCAST.mp3",
+      "duration_s": 77.2,
+      "peak_dbfs": -2.37,
+      "rms_dbfs": -18.9,
+      "range_db": 7,
+      "head_dbfs": -17.2,
+      "tail_dbfs": -17.7,
+      "seam_db": 0.5,
+      "presence_pct": 11.9,
+      "centroid_hz": 2290,
+      "fails": []
+    }
+  ]
+}

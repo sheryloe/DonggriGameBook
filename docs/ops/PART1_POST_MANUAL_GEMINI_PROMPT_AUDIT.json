@@ -1,0 +1,66 @@
+{
+  "schema": "donggrol.part1.post_manual_gemini_prompt_audit.v1",
+  "generated_at": "2026-08-12T22:17:18.904Z",
+  "pass": true,
+  "ready_for_post_manual_review": false,
+  "checks": [
+    {
+      "id": "GEMINI-PROMPT-001",
+      "status": "pass",
+      "requirement": "plan schema, packet 입력, status 출력, usage log 대상이 고정되어 있다.",
+      "evidence": "schema=donggrol.part1.post_manual_gemini_prompt_plan.v1, input=docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.json, output=docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json",
+      "artifact": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.json",
+      "errors": []
+    },
+    {
+      "id": "GEMINI-PROMPT-002",
+      "status": "pass",
+      "requirement": "Flash, fallback, Pro 모델 명령이 있으며 plan approval과 skip-trust를 사용한다.",
+      "evidence": "gemini -m gemini-3-flash-preview --approval-mode plan --skip-trust < docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.md > docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_POST_MANUAL.md 2> docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_POST_MANUAL.err.txt\n# If the CLI rejects gemini-3-flash-preview, retry with gemini-2.5-flash and record the fallback in the usage log.\ngemini -m gemini-3.1-pro-preview --approval-mode plan --skip-trust < docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.md > docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_POST_MANUAL.md 2> docs/ops/PART1_GEMINI_PRO_DIRECTOR_98_POST_MANUAL.err.txt",
+      "artifact": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.json",
+      "errors": []
+    },
+    {
+      "id": "GEMINI-PROMPT-003",
+      "status": "pass",
+      "requirement": "출력 산출물 목록에 Flash, Pro, meta, error, final status 파일이 모두 포함되어 있다.",
+      "evidence": "files=7",
+      "artifact": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.json",
+      "errors": []
+    },
+    {
+      "id": "GEMINI-PROMPT-004",
+      "status": "pass",
+      "requirement": "usage log 계약이 run metadata, artifacts, CLI version, exit code, usage를 요구한다.",
+      "evidence": "fields=run_id,model,prompt_scope,input_artifact,output_artifact,error_artifact,meta_artifact,started_at,ended_at,cli_version,exit_code,usage, usageUnavailable=true",
+      "artifact": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.json",
+      "errors": []
+    },
+    {
+      "id": "GEMINI-PROMPT-005",
+      "status": "pass",
+      "requirement": "수동 증거 장벽이 실제 증거 준비 전 post-manual Gemini 리뷰 실행을 막는다.",
+      "evidence": "ready=false, packetReady=false",
+      "artifact": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.json",
+      "errors": []
+    },
+    {
+      "id": "GEMINI-PROMPT-006",
+      "status": "pass",
+      "requirement": "정확한 6개 lens 정책과 추가 lens 금지 규칙이 Gemini plan에 포함되어 있다.",
+      "evidence": "lenses=6, noAdditional=true",
+      "artifact": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.json",
+      "errors": []
+    },
+    {
+      "id": "GEMINI-PROMPT-007",
+      "status": "pass",
+      "requirement": "review source fingerprint와 evidence anchor가 자동 QA, TTS, mobile/audio, director, release freshness를 포함한다.",
+      "evidence": "fingerprintMatch=true",
+      "artifact": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.json",
+      "errors": []
+    }
+  ],
+  "plan": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.json",
+  "markdown": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.md"
+}

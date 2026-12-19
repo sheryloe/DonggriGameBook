@@ -1,0 +1,17 @@
+﻿{
+    "usage":  {
+                  "status":  "usage_unavailable",
+                  "note":  "Gemini CLI text output did not include token usage."
+              },
+    "error_artifact":  "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_MANUAL_GATE_V2.err.txt",
+    "cli_version":  "0.44.1",
+    "started_at":  "2026-05-29T09:18:15.5014606Z",
+    "meta_artifact":  "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_MANUAL_GATE_V2.meta.json",
+    "prompt_scope":  "manual-gate v2 director 98 reassessment",
+    "input_artifact":  "manual gate v2 docs, goal audit, CDP mobile audio summary",
+    "model":  "gemini-3-flash-preview",
+    "run_id":  "flash-director-98-manual-gate-v2-20260529-181815",
+    "exit_code":  0,
+    "output_artifact":  "docs/ops/PART1_GEMINI_FLASH_DIRECTOR_98_MANUAL_GATE_V2.md",
+    "ended_at":  "2026-05-29T09:18:43.4037744Z"
+}

@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
-import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, copyFileSync } from "node:fs";
-import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
+import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, copyFileSync, writeFileSync } from "node:fs";
+import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { defineConfig, type Plugin, type UserConfigExport } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -17,6 +17,12 @@ function normalizeModuleId(id: string): string {
 
 function createManualChunks(id: string): string | undefined {
   const normalized = normalizeModuleId(id);
+
+  // r169: the P1 approved-voice manifest (755 cues, ~317KB packed) was 83% of the entry chunk and changes only when a voice is promoted. In its own chunk the entry script that changes
+  // with every release is ~65KB, and a returning player keeps the manifest from cache.
+  if (normalized.startsWith("\0part1-runtime-json-slim:voice")) {
+    return "voice-manifest";
+  }
 
   if (normalized.includes("/node_modules/react/") || normalized.includes("/node_modules/react-dom/")) {
     return "vendor-react";
@@ -74,7 +80,7 @@ function createManualChunks(id: string): string | undefined {
 
 function isInside(parent: string, child: string): boolean {
   const rel = relative(parent, child);
-  return Boolean(rel) && !rel.startsWith("..") && !rel.startsWith(sep);
+  return Boolean(rel) && !isAbsolute(rel) && !rel.startsWith("..") && !rel.startsWith(sep);
 }
 
 function mimeType(filePath: string): string {
@@ -200,9 +206,15 @@ function shouldCopyGeneratedImage(
   );
 }
 
-function copyPartPublicAssets(workspaceRoot: string, outDirName: string, partId: PartConfigInput["partId"]): void {
+function copyPartPublicAssets(
+  workspaceRoot: string,
+  outRoot: string,
+  partId: PartConfigInput["partId"],
+  remoteMediaOnly: boolean,
+  sameOriginPages: boolean,
+  publicAssetBaseUrl: string
+): void {
   const publicRoot = resolve(workspaceRoot, "public");
-  const outRoot = resolve(workspaceRoot, `dist/${outDirName}`);
   const partNumber = partId.slice(1);
   const partChapterIds = new Set(chapterIdsForPart(partId).map((chapterId) => chapterId.toUpperCase()));
   const runtimeManifestPath = join(publicRoot, "runtime-content", "runtime-asset-manifest.json");
@@ -230,13 +242,40 @@ function copyPartPublicAssets(workspaceRoot: string, outDirName: string, partId:
     }
   }
 
-  for (const fileName of ["manifest.json", "robots.txt", "_headers", "_redirects"]) {
+  for (const fileName of ["manifest.json", "robots.txt", "_headers", "_redirects", "service-info.html", "third-party-notices.json", "media-rights.json", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png"]) {
     const source = join(publicRoot, fileName);
     if (existsSync(source)) {
       copyFile(source, join(outRoot, fileName));
     }
   }
 
+  if (partId === "P1" && publicAssetBaseUrl) {
+    const headersPath = join(outRoot, "_headers");
+    const origin = new URL(publicAssetBaseUrl).origin;
+    const headers = readFileSync(headersPath, "utf8")
+      .replace("img-src 'self' data:;", `img-src 'self' data: ${origin};`)
+      .replace("media-src 'self' blob:;", `media-src 'self' blob: ${origin};`);
+    writeFileSync(headersPath, headers, "utf8");
+  }
+
+  if (remoteMediaOnly) {
+    copyDir(join(publicRoot, "runtime-content", "part1"), join(outRoot, "runtime-content", "part1"));
+    if (sameOriginPages) {
+      const immutable = JSON.parse(readFileSync(resolve(workspaceRoot, "packages/app-runtime/src/assets/part1ImmutableMediaIndex.json"), "utf8")) as {
+        rows: Array<{ runtime_path: string; object_key: string }>;
+      };
+      for (const row of immutable.rows) {
+        const source = resolve(publicRoot, `.${row.runtime_path}`);
+        const target = resolve(outRoot, row.object_key);
+        if (!isInside(publicRoot, source) || !isInside(outRoot, target) || !existsSync(source)) throw new Error(`part1_immutable_package_source_invalid:${row.runtime_path}`);
+        copyFile(source, target);
+      }
+      console.log(`[part-public-assets] copied ${immutable.rows.length} immutable P1 objectKey media files`);
+    } else {
+      console.log(`[part-public-assets] copied ${partId} scoped runtime content; media remains remote`);
+    }
+    return;
+  }
   copyDir(join(publicRoot, "runtime-content"), join(outRoot, "runtime-content"));
   copyDir(join(publicRoot, "audio"), join(outRoot, "audio"));
   const ttsSource = join(publicRoot, "generated", "audio", "tts", partId);
@@ -277,7 +316,14 @@ function copyPartPublicAssets(workspaceRoot: string, outDirName: string, partId:
   console.log(`[part-public-assets] copied ${partId} assets for part${partNumber}`);
 }
 
-function createPartPublicAssetsPlugin(workspaceRoot: string, input: PartConfigInput): Plugin {
+function createPartPublicAssetsPlugin(
+  workspaceRoot: string,
+  input: PartConfigInput,
+  remoteMediaOnly: boolean,
+  outRoot: string,
+  sameOriginPages: boolean,
+  publicAssetBaseUrl: string,
+): Plugin {
   const publicRoot = resolve(workspaceRoot, "public");
 
   return {
@@ -289,7 +335,7 @@ function createPartPublicAssetsPlugin(workspaceRoot: string, input: PartConfigIn
           urlPath.startsWith("/generated/") ||
           urlPath.startsWith("/runtime-content/") ||
           urlPath.startsWith("/audio/") ||
-          ["/manifest.json", "/robots.txt", "/_headers", "/_redirects"].includes(urlPath);
+          ["/manifest.json", "/robots.txt", "/_headers", "/_redirects", "/service-info.html", "/third-party-notices.json", "/media-rights.json"].includes(urlPath);
 
         if (!shouldServe) {
           next();
@@ -307,38 +353,242 @@ function createPartPublicAssetsPlugin(workspaceRoot: string, input: PartConfigIn
       });
     },
     closeBundle() {
-      copyPartPublicAssets(workspaceRoot, input.outDirName, input.partId);
+      copyPartPublicAssets(workspaceRoot, outRoot, input.partId, remoteMediaOnly, sameOriginPages, publicAssetBaseUrl);
     }
   };
+}
+
+/**
+ * P1 production builds inline two pinned JSON authorities into the entry chunk. In build mode the imports of
+ * those two files are redirected to compact generated modules that rebuild, at module evaluation, objects with
+ * exactly the same values for every field the browser reads. The source JSON files are untouched; the dev server
+ * and tests still import them in full. Every generated module is decoded once at build time and compared with
+ * the expected objects; any difference fails the build.
+ *
+ * approvedVoiceManifest.json — read by apps/part1/src/content/approvedVoiceManifest.ts and its callers
+ * (contentLoader preload, EventScreen, PrologueScreen, utils/prologueVoice). Kept per cue: voiceId, eventId,
+ * prologueBeatId, blockId, lineIndex, speakerId, function, runtimePath, durationSeconds; transcript only on cues
+ * without blockId (event-level and prologue cues: EventScreen narration text, PrologueScreen caption; line cues are
+ * never displayed from the manifest). Dropped (never read in the browser): sourceTextSha256, sha256, bytes,
+ * runtimeApproved, approval (the module still spreads `approval`, which becomes an empty frozen object).
+ *
+ * part1ImmutableMediaIndex.json — every field is kept. Rows are packed as tuples; object_key is rebuilt as
+ * object_prefix + runtime_path when that equals the stored key (otherwise the stored key is emitted).
+ */
+const PART1_VOICE_CUE_RUNTIME_FIELDS = ["voiceId", "eventId", "prologueBeatId", "blockId", "lineIndex", "speakerId", "function", "runtimePath", "durationSeconds"] as const;
+const PART1_SLIM_JSON_SOURCES = {
+  voice: "/apps/part1/src/content/approvedVoiceManifest.json",
+  media: "/packages/app-runtime/src/assets/part1ImmutableMediaIndex.json",
+} as const;
+
+const PART1_VOICE_DECODER = `(head, keys, rows) => ({ ...head, cues: rows.map((row) => {
+  const cue = {};
+  for (let i = 0; i < keys.length; i += 1) if (row[i] !== null) cue[keys[i]] = row[i];
+  if (row.length > keys.length) cue.transcript = row[keys.length];
+  return cue;
+}) })`;
+
+const PART1_MEDIA_DECODER = `(head, mimes, rows) => ({ ...head, rows: rows.map((row) => ({
+  runtime_path: row[0],
+  object_key: row.length > 4 ? row[4] : head.object_prefix + row[0],
+  bytes: row[1],
+  sha256: row[2],
+  mime: mimes[row[3]],
+})) })`;
+
+type JsonRecord = Record<string, unknown>;
+
+function encodePart1VoiceManifest(raw: JsonRecord): { args: unknown[]; expected: unknown } {
+  if (!Array.isArray(raw.cues)) throw new Error("part1_runtime_json_slim_voice_manifest_shape");
+  const { cues, ...head } = raw as JsonRecord & { cues: JsonRecord[] };
+  const keys = [...PART1_VOICE_CUE_RUNTIME_FIELDS];
+  const expectedCues: JsonRecord[] = [];
+  const rows = cues.map((cue) => {
+    const expectedCue: JsonRecord = {};
+    const row: unknown[] = keys.map((key) => {
+      if (!Object.prototype.hasOwnProperty.call(cue, key)) return null;
+      if (cue[key] === null) throw new Error(`part1_runtime_json_slim_voice_null_field:${key}`);
+      expectedCue[key] = cue[key];
+      return cue[key];
+    });
+    if (!cue.blockId && Object.prototype.hasOwnProperty.call(cue, "transcript")) {
+      expectedCue.transcript = cue.transcript;
+      row.push(cue.transcript);
+    }
+    expectedCues.push(expectedCue);
+    return row;
+  });
+  return { args: [head, keys, rows], expected: { ...head, cues: expectedCues } };
+}
+
+function encodePart1MediaIndex(raw: JsonRecord): { args: unknown[]; expected: unknown } {
+  if (!Array.isArray(raw.rows) || typeof raw.object_prefix !== "string") throw new Error("part1_runtime_json_slim_media_index_shape");
+  const { rows, ...head } = raw as JsonRecord & { rows: JsonRecord[]; object_prefix: string };
+  const mimes = [...new Set(rows.map((row) => row.mime))];
+  const fields = ["runtime_path", "object_key", "bytes", "sha256", "mime"];
+  const packed = rows.map((row) => {
+    if (Object.keys(row).some((key) => !fields.includes(key))) throw new Error("part1_runtime_json_slim_media_row_unknown_field");
+    const tuple: unknown[] = [row.runtime_path, row.bytes, row.sha256, mimes.indexOf(row.mime)];
+    if (row.object_key !== head.object_prefix + String(row.runtime_path)) tuple.push(row.object_key);
+    return tuple;
+  });
+  return { args: [head, mimes, packed], expected: raw };
+}
+
+function canonicalJson(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
+  if (value && typeof value === "object") {
+    return `{${Object.keys(value as JsonRecord).sort().map((key) => `${JSON.stringify(key)}:${canonicalJson((value as JsonRecord)[key])}`).join(",")}}`;
+  }
+  return JSON.stringify(value);
+}
+
+function emitPart1SlimModule(decoder: string, encoded: { args: unknown[]; expected: unknown }, label: string): string {
+  const decoded = (new Function(`return (${decoder});`)() as (...args: unknown[]) => unknown)(...encoded.args);
+  if (canonicalJson(decoded) !== canonicalJson(encoded.expected)) {
+    throw new Error(`part1_runtime_json_slim_roundtrip_mismatch:${label}`);
+  }
+  return `export default (${decoder})(${encoded.args.map((arg) => JSON.stringify(arg)).join(",")});\n`;
+}
+
+function createPart1RuntimeJsonSlimPlugin(): Plugin {
+  const virtualPrefix = "\0part1-runtime-json-slim:";
+  const sourcePaths = new Map<string, string>();
+  return {
+    name: "part1-runtime-json-slim",
+    enforce: "pre",
+    apply: "build",
+    async resolveId(source, importer, options) {
+      if (!source.endsWith(".json") || !importer) return null;
+      const resolved = await this.resolve(source, importer, { ...options, skipSelf: true });
+      if (!resolved) return null;
+      const path = normalizeModuleId(resolved.id).split("?")[0] ?? "";
+      for (const [label, suffix] of Object.entries(PART1_SLIM_JSON_SOURCES)) {
+        if (path.endsWith(suffix)) {
+          sourcePaths.set(label, path);
+          return `${virtualPrefix}${label}.js`;
+        }
+      }
+      return null;
+    },
+    load(id) {
+      if (!id.startsWith(virtualPrefix)) return null;
+      const label = id.slice(virtualPrefix.length).replace(/\.js$/u, "");
+      const path = sourcePaths.get(label);
+      if (!path) throw new Error(`part1_runtime_json_slim_unresolved:${label}`);
+      const raw = JSON.parse(readFileSync(path, "utf8")) as JsonRecord;
+      if (label === "voice") return emitPart1SlimModule(PART1_VOICE_DECODER, encodePart1VoiceManifest(raw), label);
+      if (label === "media") return emitPart1SlimModule(PART1_MEDIA_DECODER, encodePart1MediaIndex(raw), label);
+      throw new Error(`part1_runtime_json_slim_unknown_label:${label}`);
+    },
+  };
+}
+
+/**
+ * r171: the page named no share image (rescore r167 row 2). The share image is the approved chapter-one poster, addressed the way the player's browser addresses it: the hashed,
+ * immutable object key of the media index row (object_prefix changes only when the media set changes, so a hard-coded path in index.html would rot). Production origin; build only.
+ */
+const PART1_OG_ORIGIN = "https://donggrolgamebook.pages.dev";
+const PART1_OG_IMAGE_RUNTIME_PATH = "/generated/images/poster_ch01_yeouido_ash.webp";
+function createPart1OgImagePlugin(workspaceRoot: string): Plugin {
+  return {
+    name: "part1-og-image",
+    apply: "build",
+    transformIndexHtml(html) {
+      const index = JSON.parse(readFileSync(resolve(workspaceRoot, "packages/app-runtime/src/assets/part1ImmutableMediaIndex.json"), "utf8")) as { rows: Array<{ runtime_path: string; object_key: string }> };
+      const row = index.rows.find((entry) => entry.runtime_path === PART1_OG_IMAGE_RUNTIME_PATH);
+      if (!row) throw new Error("part1_og_image_row_missing");
+      const url = `${PART1_OG_ORIGIN}/${row.object_key}`;
+      const tags = [
+        `<meta property="og:image" content="${url}" />`,
+        `<meta property="og:image:alt" content="무너진 여의도 거리를 담은 동그롤 게임북 제1장 포스터" />`,
+        `<meta name="twitter:card" content="summary" />`,
+        `<meta name="twitter:image" content="${url}" />`,
+      ];
+      return html.replace("</head>", `    ${tags.join("\n    ")}\n  </head>`);
+    },
+  };
+}
+
+function resolveBuildOutDir(workspaceRoot: string, input: PartConfigInput): string {
+  const defaultOutDir = resolve(workspaceRoot, `dist/${input.outDirName}`);
+  const requested = input.partId === "P1"
+    ? process.env.VITE_PART1_STAGING_OUT_DIR?.trim() ?? ""
+    : "";
+  if (!requested) return defaultOutDir;
+
+  const stagingRoot = resolve(String.raw`F:\DonggriPlatform_Asset\staging\DonggrolGameBook\p1-production-builds`);
+  const candidate = resolve(requested);
+  if (!isInside(stagingRoot, candidate)) {
+    throw new Error("part1_staging_out_dir_outside_approved_boundary");
+  }
+  if (existsSync(candidate)) {
+    throw new Error("part1_staging_out_dir_must_be_fresh");
+  }
+  return candidate;
 }
 
 export function createGameViteConfig(input: PartConfigInput): UserConfigExport {
   const appRoot = fileURLToPath(new URL(".", input.appUrl));
   const workspaceRoot = resolve(appRoot, "../..");
 
-  return defineConfig({
-    root: appRoot,
-    publicDir: false,
-    plugins: [react(), createPartPublicAssetsPlugin(workspaceRoot, input)],
-    define: {
-      "import.meta.env.VITE_PART_ID": JSON.stringify(input.partId),
-      "import.meta.env.VITE_APP_ID": JSON.stringify(input.appId),
-      "import.meta.env.VITE_SAVE_SLOT": JSON.stringify("main")
-    },
-    server: {
-      fs: {
-        allow: [workspaceRoot]
+  return defineConfig(({ command }) => {
+    const publicAssetBaseUrl = process.env.VITE_PUBLIC_ASSET_BASE_URL?.trim() ?? "";
+    const assetDelivery = process.env.VITE_PART1_ASSET_DELIVERY?.trim() ?? "";
+    const sameOriginPages = assetDelivery === "same-origin-pages";
+    const remoteMediaOnly = command === "build" && input.partId === "P1";
+    if (remoteMediaOnly && assetDelivery && !sameOriginPages) {
+      throw new Error("part1_production_build_asset_delivery_mode_invalid");
+    }
+    if (remoteMediaOnly && Boolean(publicAssetBaseUrl) === sameOriginPages) {
+      throw new Error("part1_production_build_requires_exactly_one_asset_delivery_mode");
+    }
+    if (remoteMediaOnly && publicAssetBaseUrl) {
+      let parsedAssetBase: URL;
+      try {
+        parsedAssetBase = new URL(publicAssetBaseUrl);
+      } catch {
+        throw new Error("part1_production_build_requires_valid_asset_base_url");
       }
-    },
-    build: {
-      outDir: resolve(workspaceRoot, `dist/${input.outDirName}`),
-      emptyOutDir: true,
-      chunkSizeWarningLimit: 650,
-      rollupOptions: {
-        output: {
-          manualChunks: createManualChunks
-        }
+      if (
+        parsedAssetBase.protocol !== "https:" ||
+        parsedAssetBase.username ||
+        parsedAssetBase.password ||
+        parsedAssetBase.search ||
+        parsedAssetBase.hash ||
+        parsedAssetBase.pathname !== "/"
+      ) {
+        throw new Error("part1_production_build_requires_safe_https_asset_base_url");
       }
     }
+    const buildOutDir = resolveBuildOutDir(workspaceRoot, input);
+
+    return {
+      root: appRoot,
+      publicDir: false,
+      plugins: [react(), ...(input.partId === "P1" ? [createPart1RuntimeJsonSlimPlugin(), createPart1OgImagePlugin(workspaceRoot)] : []), createPartPublicAssetsPlugin(workspaceRoot, input, remoteMediaOnly, buildOutDir, sameOriginPages, publicAssetBaseUrl)],
+      define: {
+        "import.meta.env.VITE_PART_ID": JSON.stringify(input.partId),
+        "import.meta.env.VITE_APP_ID": JSON.stringify(input.appId),
+        "import.meta.env.VITE_SAVE_SLOT": JSON.stringify("main"),
+        "import.meta.env.VITE_PUBLIC_ASSET_BASE_URL": JSON.stringify(publicAssetBaseUrl),
+        "import.meta.env.VITE_PART1_ASSET_DELIVERY": JSON.stringify(assetDelivery)
+      },
+      server: {
+        fs: {
+          allow: [workspaceRoot]
+        }
+      },
+      build: {
+        outDir: buildOutDir,
+        emptyOutDir: true,
+        chunkSizeWarningLimit: 650,
+        rollupOptions: {
+          output: {
+            manualChunks: createManualChunks
+          }
+        }
+      }
+    };
   });
 }

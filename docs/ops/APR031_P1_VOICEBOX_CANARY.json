@@ -1,0 +1,285 @@
+{
+  "schema": "donggrol.apr031.p1_voicebox_two_line_canary.v1",
+  "generated_at": "2026-08-05T17:00:54.724Z",
+  "attempt_id": "20260805T165648901Z-20fd4af4c0",
+  "attempt_root": "F:\\DonggriPlatform_Asset\\codex\\logs\\DonggrolGameBook\\20260806-apr031-p1-closeout\\p1-voicebox-canary\\20260805T165648901Z-20fd4af4c0",
+  "pass": true,
+  "state": "technical_pass_human_review_pending",
+  "source_manifest_sha256": "8a5572e3b151ec16eb6817623c0ea2171044b13e8f3ca2649ea6548b8304e094",
+  "casting_manifest_sha256": "5883f399177abe1fb5383fe0c8135c2596fff8603fed70b687a9e03f91508bad",
+  "smoke_sha256": "e1bd590d89e4d8f81ed9b5260e29a705202074c78ac00e848a80f50dbf641fd7",
+  "model_id": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+  "model_revision": "8f9ebcf8826db6eeb9cdd4caa09d575a7f9ce4bd",
+  "dtype": "float32",
+  "probe": {
+    "gpu": "NVIDIA GeForce GTX 1660 Ti",
+    "capability": [
+      7,
+      5
+    ],
+    "dtype": "float32",
+    "pre_free_vram_bytes": 5383389184,
+    "pre_total_vram_bytes": 6442123264,
+    "rows": [
+      {
+        "anchor_id": "tts_w11_001_yoon_haein_briefing",
+        "preset_voice_id": "Sohee",
+        "bytes": 433964,
+        "sample_rate": 24000,
+        "duration_seconds": 9.04,
+        "peak": 0.6826019883155823,
+        "rms": 0.11169659346342087
+      },
+      {
+        "anchor_id": "tts_w11_006_han_somyeong_line_decision",
+        "preset_voice_id": "Eric",
+        "bytes": 453164,
+        "sample_rate": 24000,
+        "duration_seconds": 9.44,
+        "peak": 0.8078725337982178,
+        "rms": 0.08075173199176788
+      }
+    ]
+  },
+  "process": {
+    "exit_code": 0,
+    "signal": null,
+    "error": null,
+    "stdout": "\r\n********\r\nWarning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.\r\n********\r\n \r\nDONGGROL_P1_CANARY_RESULT={\"gpu\": \"NVIDIA GeForce GTX 1660 Ti\", \"capability\": [7, 5], \"dtype\": \"float32\", \"pre_free_vram_bytes\": 5383389184, \"pre_total_vram_bytes\": 6442123264, \"rows\": [{\"anchor_id\": \"tts_w11_001_yoon_haein_briefing\", \"preset_voice_id\": \"Sohee\", \"bytes\": 433964, \"sample_rate\": 24000, \"duration_seconds\": 9.04, \"peak\": 0.6826019883155823, \"rms\": 0.11169659346342087}, {\"anchor_id\": \"tts_w11_006_han_somyeong_line_decision\", \"preset_voice_id\": \"Eric\", \"bytes\": 453164, \"sample_rate\": 24000, \"duration_seconds\": 9.44, \"peak\": 0.8078725337982178, \"rms\": 0.08075173199176788}]}\r\n",
+    "stderr": "'sox'��(��) ���� �Ǵ� �ܺ� ����, ������ �� �ִ� ���α׷�, �Ǵ�\r\n��ġ ������ �ƴմϴ�.\r\nSoX could not be found!\r\n\r\n    If you do not have SoX, proceed here:\r\n     - - - http://sox.sourceforge.net/ - - -\r\n\r\n    If you do (or think that you should) have SoX, double-check your\r\n    path variables.\r\n    \r\n`torch_dtype` is deprecated! Use `dtype` instead!\r\nSetting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\r\nSetting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\r\n"
+  },
+  "rows": [
+    {
+      "sequence": 1,
+      "anchor_id": "tts_w11_001_yoon_haein_briefing",
+      "part_id": "P1",
+      "chapter_id": "CH01",
+      "event_id": "EV_CH01_BRIEFING",
+      "speaker_id": "npc_yoon_haein",
+      "speaker_label": "윤해인",
+      "preset_voice_id": "Sohee",
+      "text": "들었지? 살아 있어. 기록을 건질지 사람부터 찾을지, 안에 들어가면 바로 정해야 해.",
+      "text_sha256": "688912c2ece063b0131f0559237d7efa328de0e76a490e9e19c869f6ce0e87d2",
+      "seed": 2026080601,
+      "filename": "tts_w11_001_yoon_haein_briefing.apr031-canary.v01.wav",
+      "repo_output": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\public\\generated\\audio\\tts\\wave12\\p1-canary\\v01\\tts_w11_001_yoon_haein_briefing.apr031-canary.v01.wav",
+      "runtime_path": "/generated/audio/tts/wave12/p1-canary/v01/tts_w11_001_yoon_haein_briefing.apr031-canary.v01.wav",
+      "attempt_output": "F:\\DonggriPlatform_Asset\\codex\\logs\\DonggrolGameBook\\20260806-apr031-p1-closeout\\p1-voicebox-canary\\20260805T165648901Z-20fd4af4c0\\tts_w11_001_yoon_haein_briefing.apr031-canary.v01.wav",
+      "attempt_file": {
+        "path": "20260805T165648901Z-20fd4af4c0/tts_w11_001_yoon_haein_briefing.apr031-canary.v01.wav",
+        "bytes": 433964,
+        "sha256": "aeae22fc64d2363abac76b5f322bbde4ab0eb9294c2f53c0da89e5f3c9157ba6"
+      },
+      "technical": {
+        "metrics": {
+          "bytes": 433964,
+          "sha256": "aeae22fc64d2363abac76b5f322bbde4ab0eb9294c2f53c0da89e5f3c9157ba6",
+          "audio_format": 1,
+          "channels": 1,
+          "sample_rate_hz": 24000,
+          "byte_rate": 48000,
+          "block_align": 2,
+          "bits_per_sample": 16,
+          "sample_count": 216960,
+          "duration_seconds": 9.04,
+          "peak_amplitude": 0.682587,
+          "peak_dbfs": -3.317,
+          "rms_amplitude": 0.111697,
+          "rms_dbfs": -19.039,
+          "dc_offset": 0.000012,
+          "clipping_ratio": 0,
+          "non_silent_ratio": 0.544617,
+          "leading_silence_seconds": 0.679,
+          "trailing_silence_seconds": 0.938
+        },
+        "checks": {
+          "exact_bytes": true,
+          "exact_sha256": true,
+          "pcm16_mono_24khz": true,
+          "duration_bounded": true,
+          "useful_level": true,
+          "clipping_safe": true,
+          "dc_offset_safe": true,
+          "speech_activity_present": true,
+          "edge_silence_bounded": true
+        },
+        "pass": true,
+        "thresholds": {
+          "peak_amplitude_min": 0.02,
+          "rms_amplitude_min": 0.002,
+          "clipping_ratio_max": 0.001,
+          "absolute_dc_offset_max": 0.05,
+          "non_silent_ratio_min": 0.12,
+          "leading_trailing_silence_seconds_max": 2
+        }
+      },
+      "repo_file": {
+        "path": "public/generated/audio/tts/wave12/p1-canary/v01/tts_w11_001_yoon_haein_briefing.apr031-canary.v01.wav",
+        "bytes": 433964,
+        "sha256": "aeae22fc64d2363abac76b5f322bbde4ab0eb9294c2f53c0da89e5f3c9157ba6"
+      },
+      "repo_technical": {
+        "metrics": {
+          "bytes": 433964,
+          "sha256": "aeae22fc64d2363abac76b5f322bbde4ab0eb9294c2f53c0da89e5f3c9157ba6",
+          "audio_format": 1,
+          "channels": 1,
+          "sample_rate_hz": 24000,
+          "byte_rate": 48000,
+          "block_align": 2,
+          "bits_per_sample": 16,
+          "sample_count": 216960,
+          "duration_seconds": 9.04,
+          "peak_amplitude": 0.682587,
+          "peak_dbfs": -3.317,
+          "rms_amplitude": 0.111697,
+          "rms_dbfs": -19.039,
+          "dc_offset": 0.000012,
+          "clipping_ratio": 0,
+          "non_silent_ratio": 0.544617,
+          "leading_silence_seconds": 0.679,
+          "trailing_silence_seconds": 0.938
+        },
+        "checks": {
+          "exact_bytes": true,
+          "exact_sha256": true,
+          "pcm16_mono_24khz": true,
+          "duration_bounded": true,
+          "useful_level": true,
+          "clipping_safe": true,
+          "dc_offset_safe": true,
+          "speech_activity_present": true,
+          "edge_silence_bounded": true
+        },
+        "pass": true,
+        "thresholds": {
+          "peak_amplitude_min": 0.02,
+          "rms_amplitude_min": 0.002,
+          "clipping_ratio_max": 0.001,
+          "absolute_dc_offset_max": 0.05,
+          "non_silent_ratio_min": 0.12,
+          "leading_trailing_silence_seconds_max": 2
+        }
+      }
+    },
+    {
+      "sequence": 2,
+      "anchor_id": "tts_w11_006_han_somyeong_line_decision",
+      "part_id": "P1",
+      "chapter_id": "CH04",
+      "event_id": "EV_CH04_LINE_DECISION",
+      "speaker_id": "npc_han_somyeong",
+      "speaker_label": "한소명",
+      "preset_voice_id": "Eric",
+      "text": "선을 켜면 약이 먼저 가요. 대신 여기 있는 사람들은 그 소리를 견뎌야 해요. 끄면 사람부터 보낼 수 있지만 의료품은 멈춥니다.",
+      "text_sha256": "2dc04018ab23754ee223bf1f678c8b1fce96b0a691a0bd5b5f107e1071cb5027",
+      "seed": 2026080602,
+      "filename": "tts_w11_006_han_somyeong_line_decision.apr031-canary.v01.wav",
+      "repo_output": "G:\\Donggri_DevDrive\\repos\\DonggrolGameBook\\public\\generated\\audio\\tts\\wave12\\p1-canary\\v01\\tts_w11_006_han_somyeong_line_decision.apr031-canary.v01.wav",
+      "runtime_path": "/generated/audio/tts/wave12/p1-canary/v01/tts_w11_006_han_somyeong_line_decision.apr031-canary.v01.wav",
+      "attempt_output": "F:\\DonggriPlatform_Asset\\codex\\logs\\DonggrolGameBook\\20260806-apr031-p1-closeout\\p1-voicebox-canary\\20260805T165648901Z-20fd4af4c0\\tts_w11_006_han_somyeong_line_decision.apr031-canary.v01.wav",
+      "attempt_file": {
+        "path": "20260805T165648901Z-20fd4af4c0/tts_w11_006_han_somyeong_line_decision.apr031-canary.v01.wav",
+        "bytes": 453164,
+        "sha256": "3d71ffaeead35a310927d9c42b0b27e54df07b08eb423e31e17399cb2edbe697"
+      },
+      "technical": {
+        "metrics": {
+          "bytes": 453164,
+          "sha256": "3d71ffaeead35a310927d9c42b0b27e54df07b08eb423e31e17399cb2edbe697",
+          "audio_format": 1,
+          "channels": 1,
+          "sample_rate_hz": 24000,
+          "byte_rate": 48000,
+          "block_align": 2,
+          "bits_per_sample": 16,
+          "sample_count": 226560,
+          "duration_seconds": 9.44,
+          "peak_amplitude": 0.807861,
+          "peak_dbfs": -1.853,
+          "rms_amplitude": 0.080752,
+          "rms_dbfs": -21.857,
+          "dc_offset": 0.000002,
+          "clipping_ratio": 0,
+          "non_silent_ratio": 0.647466,
+          "leading_silence_seconds": 0.207,
+          "trailing_silence_seconds": 0.621
+        },
+        "checks": {
+          "exact_bytes": true,
+          "exact_sha256": true,
+          "pcm16_mono_24khz": true,
+          "duration_bounded": true,
+          "useful_level": true,
+          "clipping_safe": true,
+          "dc_offset_safe": true,
+          "speech_activity_present": true,
+          "edge_silence_bounded": true
+        },
+        "pass": true,
+        "thresholds": {
+          "peak_amplitude_min": 0.02,
+          "rms_amplitude_min": 0.002,
+          "clipping_ratio_max": 0.001,
+          "absolute_dc_offset_max": 0.05,
+          "non_silent_ratio_min": 0.12,
+          "leading_trailing_silence_seconds_max": 2
+        }
+      },
+      "repo_file": {
+        "path": "public/generated/audio/tts/wave12/p1-canary/v01/tts_w11_006_han_somyeong_line_decision.apr031-canary.v01.wav",
+        "bytes": 453164,
+        "sha256": "3d71ffaeead35a310927d9c42b0b27e54df07b08eb423e31e17399cb2edbe697"
+      },
+      "repo_technical": {
+        "metrics": {
+          "bytes": 453164,
+          "sha256": "3d71ffaeead35a310927d9c42b0b27e54df07b08eb423e31e17399cb2edbe697",
+          "audio_format": 1,
+          "channels": 1,
+          "sample_rate_hz": 24000,
+          "byte_rate": 48000,
+          "block_align": 2,
+          "bits_per_sample": 16,
+          "sample_count": 226560,
+          "duration_seconds": 9.44,
+          "peak_amplitude": 0.807861,
+          "peak_dbfs": -1.853,
+          "rms_amplitude": 0.080752,
+          "rms_dbfs": -21.857,
+          "dc_offset": 0.000002,
+          "clipping_ratio": 0,
+          "non_silent_ratio": 0.647466,
+          "leading_silence_seconds": 0.207,
+          "trailing_silence_seconds": 0.621
+        },
+        "checks": {
+          "exact_bytes": true,
+          "exact_sha256": true,
+          "pcm16_mono_24khz": true,
+          "duration_bounded": true,
+          "useful_level": true,
+          "clipping_safe": true,
+          "dc_offset_safe": true,
+          "speech_activity_present": true,
+          "edge_silence_bounded": true
+        },
+        "pass": true,
+        "thresholds": {
+          "peak_amplitude_min": 0.02,
+          "rms_amplitude_min": 0.002,
+          "clipping_ratio_max": 0.001,
+          "absolute_dc_offset_max": 0.05,
+          "non_silent_ratio_min": 0.12,
+          "leading_trailing_silence_seconds_max": 2
+        }
+      }
+    }
+  ],
+  "repo_import_performed": true,
+  "human_listening_approved": false,
+  "casting_approved": false,
+  "p1_batch_14_allowed": false,
+  "automatic_retry_allowed": false,
+  "release_go_allowed": false
+}

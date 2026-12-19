@@ -1,0 +1,33 @@
+import { createHash, randomUUID } from "node:crypto";
+import { spawnSync } from "node:child_process";
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),".."),STAGING=String.raw`F:\DonggriPlatform_Asset\staging\DonggrolGameBook\p1-production-builds`,BACKUP=String.raw`E:\DonggriPlatform_Asset\backups\DonggrolGameBook\2026-08-22\p1-web-noads-step16-core-build`;
+const APPLY=process.argv.includes("--apply"),CONFIRM=process.argv.includes("--confirm-p1-web-noads-step16-core-build");if(APPLY!==CONFIRM)throw new Error("apply_requires_exact_confirmation");
+const sha=b=>createHash("sha256").update(b).digest("hex"),attempt=()=>`${new Date().toISOString().replace(/[-:.]/g,"")}-${randomUUID().slice(0,8)}`;
+function walk(dir,base=dir){if(!existsSync(dir))return[];const rows=[];for(const e of readdirSync(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isSymbolicLink()||lstatSync(p).isSymbolicLink())throw new Error(`symlink_forbidden:${p}`);if(e.isDirectory())rows.push(...walk(p,base));else if(e.isFile()){const b=readFileSync(p);rows.push({relative:relative(base,p).replaceAll("\\","/"),bytes:b.length,sha256:sha(b)});}}return rows.sort((a,b)=>a.relative.localeCompare(b.relative));}
+function build(env){return spawnSync("cmd.exe",["/d","/c","npm","run","build:part1"],{cwd:ROOT,env:{...process.env,VITE_PUBLIC_ASSET_BASE_URL:"",VITE_PART1_ASSET_DELIVERY:"",...env},encoding:"utf8",windowsHide:false,maxBuffer:64*1024*1024});}
+const immutable=JSON.parse(readFileSync(resolve(ROOT,"packages/app-runtime/src/assets/part1ImmutableMediaIndex.json"),"utf8"));
+if(immutable.schema!=="donggrol.p1_immutable_media_index.v1"||immutable.files!==immutable.rows?.length||immutable.files!==164)throw new Error("immutable_media_index_contract_failed");
+const planned=join(STAGING,attempt()),report={schema:"donggrol.p1_web_noads_step16_core_build.v1",mode:APPLY?"apply":"plan",status:APPLY?"applying":"preflight",planned_attempt:planned,asset_delivery:"same-origin-pages",immutable_media:{files:immutable.files,bytes:immutable.bytes,closure_sha256:immutable.closure_sha256}};
+if(!APPLY){console.log(JSON.stringify(report,null,2));process.exit(0);}
+mkdirSync(STAGING,{recursive:true});const core=join(planned,"core"),backup=join(BACKUP,attempt());
+const authority=["apps/shared/createGameViteConfig.ts","packages/app-runtime/src/assets/part1RuntimeAssetUrls.ts","packages/app-runtime/src/assets/part1ImmutableMediaIndex.json","public/_headers","package.json","scripts/ops-part1-web-noads-step16-core-build.mjs","scripts/ops-part1-web-noads-step16-core-build.bat"],backupRows=[];
+for(const rel of authority){const src=resolve(ROOT,rel),b=readFileSync(src),dest=join(backup,"files",...rel.split("/"));mkdirSync(dirname(dest),{recursive:true});copyFileSync(src,dest);if(sha(b)!==sha(readFileSync(dest)))throw new Error(`backup_hash_mismatch:${rel}`);backupRows.push({path:rel,bytes:b.length,sha256:sha(b)});}mkdirSync(backup,{recursive:true});writeFileSync(join(backup,"manifest.json"),`${JSON.stringify({schema:"donggrol.p1_step16_core_backup.v1",rows:backupRows},null,2)}\n`);
+const negatives=[
+  ["missing-mode",{VITE_PART1_STAGING_OUT_DIR:join(planned,"negative-missing-mode")}],
+  ["invalid-mode",{VITE_PART1_ASSET_DELIVERY:"same-origin-preview",VITE_PART1_STAGING_OUT_DIR:join(planned,"negative-invalid-mode")}],
+  ["dual-mode",{VITE_PART1_ASSET_DELIVERY:"same-origin-pages",VITE_PUBLIC_ASSET_BASE_URL:"https://example.com/assets",VITE_PART1_STAGING_OUT_DIR:join(planned,"negative-dual-mode")}],
+  ["outside-boundary",{VITE_PART1_ASSET_DELIVERY:"same-origin-pages",VITE_PART1_STAGING_OUT_DIR:resolve(ROOT,"dist",`forbidden-step16-${randomUUID().slice(0,8)}`)}],
+];
+const negativeResults={};for(const [name,env]of negatives){const target=env.VITE_PART1_STAGING_OUT_DIR,r=build(env);if(r.status===0||existsSync(target))throw new Error(`negative_fixture_failed:${name}:${r.status}`);negativeResults[name]={exit_code:r.status,output_created:false};}
+const result=build({VITE_PART1_ASSET_DELIVERY:"same-origin-pages",VITE_PART1_STAGING_OUT_DIR:core});process.stdout.write(result.stdout??"");process.stderr.write(result.stderr??"");if(result.status!==0)throw new Error(`core_build_failed:${result.status}`);
+const rows=walk(core),total=rows.reduce((n,r)=>n+r.bytes,0),ceiling=60*1024*1024,media=rows.filter(r=>/\.(?:png|jpe?g|webp|gif|svg|mp3|wav|ogg|m4a|aac|flac|mp4|webm|mov|mkv)$/i.test(r.relative)),maps=rows.filter(r=>/\.map$/i.test(r.relative));
+if(total>ceiling)throw new Error(`core_size_exceeded:${total}`);if(media.length)throw new Error(`core_media_binary_count:${media.length}`);if(maps.length)throw new Error(`core_source_map_count:${maps.length}`);
+for(const required of ["index.html","_headers","runtime-content/part1/content-index.json","service-info.html","third-party-notices.json","media-rights.json"])if(!rows.some(r=>r.relative===required))throw new Error(`core_required_file_missing:${required}`);
+const text=rows.filter(r=>/\.(?:html|js|css)$/i.test(r.relative)).map(r=>readFileSync(join(core,...r.relative.split("/")),"utf8")).join("\n");if(rows.some(r=>/(?:^|\/)(?:part[234]|p[234])(?:\/|[-_.])/i.test(r.relative)))throw new Error("core_p2_p4_path_exposed");
+const forbidden=["assets.invalid","localhost","127.0.0.1","sourceMappingURL=","apps/toss","@apps-in-toss","doubleclick.net","googletagmanager.com","googlesyndication.com","adsbygoogle","private/"];for(const token of forbidden)if(text.toLowerCase().includes(token.toLowerCase()))throw new Error(`core_forbidden_token:${token}`);
+report.status="terminal-verified";report.attempt_directory=planned;report.output_directory=core;report.recovery_authority=backup;report.negative_fixtures=negativeResults;report.production={files:rows.length,bytes:total,ceiling_bytes:ceiling,media_binary_files:0,source_maps:0,forbidden_tokens:0,inventory_sha256:sha(rows.map(r=>`${r.relative}|${r.bytes}|${r.sha256}`).join("\n")),rows};
+mkdirSync(planned,{recursive:true});const reportPath=join(planned,"report.json");writeFileSync(reportPath,`${JSON.stringify(report,null,2)}\n`);const evidenceDir=String.raw`G:\Donggri_DevDrive\storage\codex-control\specs\20260821-donggrolgamebook-p1-web-noads-public-v1\evidence\DonggrolGameBook\2026-08-22\step-16-core-build`;mkdirSync(evidenceDir,{recursive:true});copyFileSync(reportPath,join(evidenceDir,`${report.production.inventory_sha256}.json`));console.log(JSON.stringify({...report,production:{...report.production,rows:undefined},report_path:reportPath,report_sha256:sha(readFileSync(reportPath))},null,2));

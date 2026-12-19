@@ -1,0 +1,58 @@
+{
+  "schema": "donggrol.part1.tts_listening_export_importer_status.v1",
+  "generated_at": "2026-07-14T07:21:23.391Z",
+  "pass": true,
+  "status": "waiting_for_operator_download",
+  "input_path": "C:\\Users\\wlflq\\Downloads\\PART1_TTS_20LINE_COMPARISON_EXPORT.json",
+  "input_present": false,
+  "input_valid": false,
+  "target_export_path": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT.json",
+  "target_present_before": false,
+  "wrote_export": false,
+  "dry_run": false,
+  "confirm_real_listening": false,
+  "replace_existing": false,
+  "bgm_context_ready": false,
+  "allow_before_bgm": false,
+  "public_go_allowed": false,
+  "app_go_allowed": false,
+  "release_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "validation_metrics": null,
+  "download_candidate_inspection": {
+    "download_dir": "C:\\Users\\wlflq\\Downloads",
+    "expected_name": "PART1_TTS_20LINE_COMPARISON_EXPORT.json",
+    "checked_names": [
+      "PART1_TTS_20LINE_COMPARISON_EXPORT.json",
+      "PART1_TTS_20LINE_COMPARISON_EXPORT (1).json",
+      "PART1_TTS_20LINE_COMPARISON_EXPORT (2).json",
+      "PART1_TTS_20LINE_COMPARISON_EXPORT (3).json",
+      "PART1_TTS_20LINE_COMPARISON_EXPORT (4).json",
+      "PART1_TTS_20LINE_COMPARISON_EXPORT (5).json"
+    ],
+    "present_count": 0,
+    "canonical_present": false,
+    "numbered_present": false,
+    "ambiguous": false,
+    "candidates": []
+  },
+  "warnings": [],
+  "errors": [],
+  "next_commands": [
+    "open docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.html",
+    "npm run ops:part1:tts-evidence-closeout -- --confirm-real-listening",
+    "npm run qa:part1:tts-evidence-closeout"
+  ],
+  "no_fabrication_policy": [
+    "No-argument run is status-only and never writes proof.",
+    "Import requires a real operator-created JSON file and --confirm-real-listening.",
+    "--allow-before-bgm is diagnostic-only and cannot write the repo export.",
+    "If a canonical export already exists, replacement requires an explicit --replace-existing flag.",
+    "The importer validates but does not create listening scores, decisions, or notes.",
+    "The imported TTS export still does not open Public GO until filled evidence and downstream manual gates pass."
+  ],
+  "artifacts": {
+    "json": "docs/ops/PART1_TTS_LISTENING_EXPORT_IMPORTER_STATUS.json",
+    "markdown": "docs/ops/PART1_TTS_LISTENING_EXPORT_IMPORTER_STATUS.md"
+  }
+}

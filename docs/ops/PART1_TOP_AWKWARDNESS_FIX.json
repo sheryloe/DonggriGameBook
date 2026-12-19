@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-05-19T15:20:21.649Z",
+  "changedChoices": [
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ARCHIVE_AMBUSH",
+      "choiceId": "ch01_archive_fight",
+      "before": {
+        "label": "윤해인의 이름으로 조건을 낮춘다",
+        "preview": "손을 낮추고 표식을 먼저 내민다. 싸움은 피하지만, 그 표식의 값은 다음 밤에 다시 청구된다.",
+        "gain_label": "동행 신뢰",
+        "cost_label": "거친 호흡",
+        "risk_label": "부상 압박"
+      },
+      "after": {
+        "label": "윤해인의 이름을 내밀어 길을 연다",
+        "preview": "손을 낮추고 표식을 먼저 내민다. 싸움은 피하지만, 그 표식의 값은 다음 밤에 다시 청구된다.",
+        "gain_label": "동행 신뢰",
+        "cost_label": "거친 호흡",
+        "risk_label": "부상 압박"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_SLUICE_OVERRIDE",
+      "choiceId": "ch02_sluice_reset",
+      "before": {
+        "label": "정노아의 이름으로 조건을 낮춘다",
+        "preview": "상대의 조건을 끝까지 듣는다. 문은 조용히 열릴 수 있지만, 서지훈 쪽에서 잃을 것도 분명해진다. 길은 열렸지만, 물 아래에서 따라오는 울림은 아직 멀어지지 않았다.",
+        "gain_label": "협상 여지",
+        "cost_label": "소리 잔향",
+        "risk_label": "수면 반향"
+      },
+      "after": {
+        "label": "정노아의 이름으로 수문 키를 맞춘다",
+        "preview": "상대의 조건을 끝까지 듣는다. 문은 조용히 열릴 수 있지만, 서지훈 쪽에서 잃을 것도 분명해진다. 길은 열렸지만, 물 아래에서 따라오는 울림은 아직 멀어지지 않았다.",
+        "gain_label": "협상 여지",
+        "cost_label": "소리 잔향",
+        "risk_label": "수면 반향"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_PREP_GLASS",
+      "choiceId": "ch03_prep_ready",
+      "before": {
+        "label": "안보경의 이름으로 조건을 낮춘다",
+        "preview": "유리정원 준비의 반사광이 낮아질 때 손을 내밀어 호흡을 맞춘다. 반사광이 뒤늦게 방향을 잃는다.",
+        "gain_label": "협상 여지",
+        "cost_label": "드러난 패",
+        "risk_label": "정보 누수"
+      },
+      "after": {
+        "label": "안보경의 표식으로 유리문을 연다",
+        "preview": "유리정원 준비의 반사광이 낮아질 때 손을 내밀어 호흡을 맞춘다. 반사광이 뒤늦게 방향을 잃는다.",
+        "gain_label": "협상 여지",
+        "cost_label": "드러난 패",
+        "risk_label": "정보 누수"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_COLD_ALLOC",
+      "choiceId": "ch04_cold_record",
+      "before": {
+        "label": "한소명의 이름으로 조건을 낮춘다",
+        "preview": "의료 상자의 컨베이어 소음이 낮아질 때 손을 내밀어 호흡을 맞춘다. 컨베이어 소음이 빈 상자 사이로 흩어진다.",
+        "gain_label": "물자 확보",
+        "cost_label": "드러난 패",
+        "risk_label": "정보 누수"
+      },
+      "after": {
+        "label": "한소명의 기록으로 냉장 라인을 통과한다",
+        "preview": "의료 상자의 컨베이어 소음이 낮아질 때 손을 내밀어 호흡을 맞춘다. 컨베이어 소음이 빈 상자 사이로 흩어진다.",
+        "gain_label": "물자 확보",
+        "cost_label": "드러난 패",
+        "risk_label": "정보 누수"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_CONTAINMENT_BREACH",
+      "choiceId": "ch05_breach_clear",
+      "before": {
+        "label": "김아라의 이름으로 조건을 낮춘다",
+        "preview": "공개 범위의 냉각 팬이 낮아질 때 손을 내밀어 호흡을 맞춘다. 회선이 늦게 이쪽을 듣는다.",
+        "gain_label": "동행 신뢰",
+        "cost_label": "거친 호흡",
+        "risk_label": "부상 압박"
+      },
+      "after": {
+        "label": "김아라의 인증으로 격리선을 넘는다",
+        "preview": "공개 범위의 냉각 팬이 낮아질 때 손을 내밀어 호흡을 맞춘다. 회선이 늦게 이쪽을 듣는다.",
+        "gain_label": "동행 신뢰",
+        "cost_label": "거친 호흡",
+        "risk_label": "부상 압박"
+      }
+    }
+  ],
+  "changedTextFields": 0,
+  "changedChipSets": 0
+}

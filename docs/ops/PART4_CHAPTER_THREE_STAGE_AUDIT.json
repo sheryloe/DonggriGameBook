@@ -1,0 +1,356 @@
+{
+  "schema": "donggrol.part4.chapter_three_stage_audit.v1",
+  "generated_at": "2026-08-02T13:25:01.566Z",
+  "approval_ref": "APR-026",
+  "task_id": "T-115-preflight-review",
+  "pass": true,
+  "status": "automatic_part4_three_stage_preflight_passed_t115_pending",
+  "t115_complete": false,
+  "content_mutation_performed": false,
+  "chapter_order": [
+    "CH16",
+    "CH17",
+    "CH18",
+    "CH19",
+    "CH20"
+  ],
+  "stage_contract": [
+    "Hook",
+    "Decision",
+    "Payoff"
+  ],
+  "stages": [
+    {
+      "chapter_id": "CH16",
+      "stage": "Hook",
+      "event_ids": [
+        "EV_CH16_ENTRY"
+      ],
+      "pass": true,
+      "detail": "P3 handoff or explicit standalone entry frames inherited responsibility."
+    },
+    {
+      "chapter_id": "CH16",
+      "stage": "Decision",
+      "event_ids": [
+        "EV_CH16_ROUTE"
+      ],
+      "pass": true,
+      "detail": "Three successor mandates lock order, witness, or solidarity authority."
+    },
+    {
+      "chapter_id": "CH16",
+      "stage": "Payoff",
+      "event_ids": [
+        "EV_CH16_RESULT_ORDER",
+        "EV_CH16_RESULT_WITNESS",
+        "EV_CH16_RESULT_SOLIDARITY"
+      ],
+      "pass": true,
+      "detail": "Shin Dogyeom pays off each inherited mandate and carries its debt to CH17."
+    },
+    {
+      "chapter_id": "CH17",
+      "stage": "Hook",
+      "event_ids": [
+        "EV_CH17_ENTRY"
+      ],
+      "pass": true,
+      "detail": "Capacity 120, manifest 120, actual 152, and overflow 32 are explicit state."
+    },
+    {
+      "chapter_id": "CH17",
+      "stage": "Decision",
+      "event_ids": [
+        "EV_CH17_ROUTE"
+      ],
+      "pass": true,
+      "detail": "Each route binds a closure policy and named responsibility."
+    },
+    {
+      "chapter_id": "CH17",
+      "stage": "Payoff",
+      "event_ids": [
+        "EV_CH17_RESULT_ORDER",
+        "EV_CH17_RESULT_WITNESS",
+        "EV_CH17_RESULT_SOLIDARITY"
+      ],
+      "pass": true,
+      "detail": "Paid gate responsibility is recorded and carried into the hearing."
+    },
+    {
+      "chapter_id": "CH18",
+      "stage": "Hook",
+      "event_ids": [
+        "EV_CH18_ENTRY"
+      ],
+      "pass": true,
+      "detail": "CH17 paid responsibility is read back when the public hearing opens."
+    },
+    {
+      "chapter_id": "CH18",
+      "stage": "Decision",
+      "event_ids": [
+        "EV_CH18_HEARING",
+        "EV_CH18_VOTE"
+      ],
+      "pass": true,
+      "detail": "Procedure and three verdict seeds are separate irreversible decisions."
+    },
+    {
+      "chapter_id": "CH18",
+      "stage": "Payoff",
+      "event_ids": [
+        "EV_CH18_RESULT_ORDER",
+        "EV_CH18_RESULT_WITNESS",
+        "EV_CH18_RESULT_SOLIDARITY",
+        "EV_CH19_VERDICT_DRAFT"
+      ],
+      "pass": true,
+      "detail": "Hearing procedure and seed are carried into every CH19 draft branch."
+    },
+    {
+      "chapter_id": "CH19",
+      "stage": "Hook",
+      "event_ids": [
+        "EV_CH19_ENTRY",
+        "EV_CH19_ROUTE"
+      ],
+      "pass": true,
+      "detail": "The political confrontation opens with CH18 evidence and no re-negotiation promise."
+    },
+    {
+      "chapter_id": "CH19",
+      "stage": "Decision",
+      "event_ids": [
+        "EV_CH19_VERDICT_DRAFT"
+      ],
+      "pass": true,
+      "detail": "Each seed locks one irreversible execution key."
+    },
+    {
+      "chapter_id": "CH19",
+      "stage": "Payoff",
+      "event_ids": [
+        "EV_CH19_RESULT_ORDER",
+        "EV_CH19_RESULT_WITNESS",
+        "EV_CH19_RESULT_SOLIDARITY",
+        "EV_CH20_ROUTE"
+      ],
+      "pass": true,
+      "detail": "Each result previews and confirms the matching CH20 execution lock."
+    },
+    {
+      "chapter_id": "CH20",
+      "stage": "Hook",
+      "event_ids": [
+        "EV_CH20_ENTRY",
+        "EV_CH20_RECALL_P1",
+        "EV_CH20_RECALL_P2",
+        "EV_CH20_RECALL_P3"
+      ],
+      "pass": true,
+      "detail": "P1-P3 lineage returns in a fixed recall chain before final execution."
+    },
+    {
+      "chapter_id": "CH20",
+      "stage": "Decision",
+      "event_ids": [
+        "EV_CH20_ROUTE",
+        "EV_CH20_VERDICT"
+      ],
+      "pass": true,
+      "detail": "Only the CH19-locked route is confirmed before one of five verdicts is executed."
+    },
+    {
+      "chapter_id": "CH20",
+      "stage": "Payoff",
+      "event_ids": [
+        "EV_CH20_VERDICT",
+        "ending_matrix",
+        "runtime ending playback"
+      ],
+      "pass": true,
+      "detail": "Five endings preserve exact order and distinct epilogue/audio/voice keys; playback is ad-free."
+    }
+  ],
+  "checks": [
+    {
+      "id": "P4-3STAGE-001",
+      "pass": true,
+      "detail": "chapter stage rows 15/15"
+    },
+    {
+      "id": "P4-3STAGE-002",
+      "pass": true,
+      "detail": "CH16 successor authority has distinct handoff, mandate, and Shin Dogyeom payoff stages"
+    },
+    {
+      "id": "P4-3STAGE-003",
+      "pass": true,
+      "detail": "CH17 gate capacity/manifest/actual/overflow=120/120/152/32"
+    },
+    {
+      "id": "P4-3STAGE-004",
+      "pass": true,
+      "detail": "CH18 procedure and verdict seed are consumed by every CH19 draft branch"
+    },
+    {
+      "id": "P4-3STAGE-005",
+      "pass": true,
+      "detail": "CH19 irreversible lock preview is confirmed by the matching CH20 route"
+    },
+    {
+      "id": "P4-3STAGE-006",
+      "pass": true,
+      "detail": "CH20 ending IDs/order and unique epilogue/audio/voice bindings=5"
+    },
+    {
+      "id": "P4-3STAGE-007",
+      "pass": true,
+      "detail": "CH20 result/gallery media or voice-sensitive playback sets cutscene state and rejects ad_eligible=true"
+    },
+    {
+      "id": "P4-3STAGE-008",
+      "pass": true,
+      "detail": "existing Wave12 12/12 closeout and CH20 finale audits remain passing inputs"
+    },
+    {
+      "id": "P4-3STAGE-009",
+      "pass": true,
+      "detail": "human/listening/device/950/release remain false/pending; current score=0; seal=draft"
+    },
+    {
+      "id": "P4-3STAGE-010",
+      "pass": true,
+      "detail": "audit is read-only against content/runtime inputs and does not claim T-115 completion"
+    }
+  ],
+  "metrics": {
+    "gate_facts": {
+      "capacity": 120,
+      "manifest": 120,
+      "actual": 152,
+      "over": 32
+    },
+    "ending_ids": [
+      "P4_END_ORDERED_SELECTION",
+      "P4_END_GATE_BROKEN",
+      "P4_END_WITNESSED_REDESIGN",
+      "P4_END_ARCHIVE_OF_ABSENCE",
+      "P4_END_LAST_RECEIVER"
+    ],
+    "ending_bindings": [
+      {
+        "choice_id": "ch20_verdict_order",
+        "epilogue": "epilogue_p4_ordered_selection",
+        "audio": "p4_end_ordered_selection",
+        "voice": "voice_p4_end_ordered_selection"
+      },
+      {
+        "choice_id": "ch20_verdict_gate",
+        "epilogue": "epilogue_p4_gate_broken",
+        "audio": "p4_end_gate_broken",
+        "voice": "voice_p4_end_gate_broken"
+      },
+      {
+        "choice_id": "ch20_verdict_witness",
+        "epilogue": "epilogue_p4_witnessed_redesign",
+        "audio": "p4_end_witnessed_redesign",
+        "voice": "voice_p4_end_witnessed_redesign"
+      },
+      {
+        "choice_id": "ch20_verdict_archive",
+        "epilogue": "epilogue_p4_archive_of_absence",
+        "audio": "p4_end_archive_of_absence",
+        "voice": "voice_p4_end_archive_of_absence"
+      },
+      {
+        "choice_id": "ch20_verdict_receiver",
+        "epilogue": "epilogue_p4_last_receiver",
+        "audio": "p4_end_last_receiver",
+        "voice": "voice_p4_end_last_receiver"
+      }
+    ],
+    "ending_playback_ad_blocked": true,
+    "ending_playback_diagnostics": {
+      "schema_accepts_blocked_state": true,
+      "schema_rejects_ad_true": true,
+      "app_tracks_media_playback": true,
+      "app_tracks_ending_voice": true,
+      "app_binds_result_or_gallery_voice": true,
+      "app_captures_media_lifecycle": true,
+      "surface_maps_reveal_to_cutscene": true,
+      "surface_blocks_cutscene_ad": true
+    },
+    "release_evidence_score": 0,
+    "seal_state": "draft"
+  },
+  "evidence_boundary": {
+    "human_immersion_proven": false,
+    "human_listening_proven": false,
+    "physical_device_proven": false,
+    "score_950_proven": false,
+    "release_go_allowed": false,
+    "reason": "automatic preflight cannot create human, listening, device, 950, or release proof"
+  },
+  "negative_mutations": [
+    {
+      "id": "ch16_succession_payoff",
+      "expected_check": "P4-3STAGE-002",
+      "caught": true
+    },
+    {
+      "id": "ch17_gate_capacity",
+      "expected_check": "P4-3STAGE-003",
+      "caught": true
+    },
+    {
+      "id": "ch18_hearing_carry",
+      "expected_check": "P4-3STAGE-004",
+      "caught": true
+    },
+    {
+      "id": "ch19_lock_preview",
+      "expected_check": "P4-3STAGE-005",
+      "caught": true
+    },
+    {
+      "id": "ch20_ending_order",
+      "expected_check": "P4-3STAGE-006",
+      "caught": true
+    },
+    {
+      "id": "ch20_ending_media_binding",
+      "expected_check": "P4-3STAGE-006",
+      "caught": true
+    },
+    {
+      "id": "ending_playback_ad",
+      "expected_check": "P4-3STAGE-007",
+      "caught": true
+    },
+    {
+      "id": "ending_voice_screen_binding",
+      "expected_check": "P4-3STAGE-007",
+      "caught": true
+    },
+    {
+      "id": "false_release_proof",
+      "expected_check": "P4-3STAGE-009",
+      "caught": true
+    }
+  ],
+  "source_hashes": {
+    "private/content/data/chapters/ch16.json": "98824dd59b31f7b3fe53207d5deb4ddbbe71a56ff9fcd809b7edcd346d81bf5f",
+    "private/content/data/chapters/ch17.json": "b26e4768520a101fd761c7959ed6b30ecdb7c013d74611b35c9a42e8334b5c27",
+    "private/content/data/chapters/ch18.json": "93fc459368ec24da3aa157bc71e0c5b3ea464b072ecead2f5b4edcc4696e2dfc",
+    "private/content/data/chapters/ch19.json": "4a57430285e3a428de37e119f4c73ddf5f99e0897fec218334f9817c22e6a87b",
+    "private/content/data/chapters/ch20.json": "5f8862d207af7c1ba2fcd9cc40821bccb7832de3e94dac90d3c65b9705e15763",
+    "docs/ops/PART4_WAVE12_CLOSEOUT.json": "5e10dd6fc7411a7e7a521db818001137b432bf291f127ec68ccc8cc46c6bc68e",
+    "docs/ops/PART4_CH20_FINALE_AUDIT.json": "ed019bfdeac34031b31f5b10e4bd77ea0fdbeb92af51c437b09112347ce6e4fe",
+    "packages/app-runtime/src/App.tsx": "75c5a7317d21f6565ef6dcb51909d0698a950a7659971579f4c3dc9427797fb7",
+    "packages/app-runtime/src/toss/surfaceState.ts": "95aceed768ee39b3edde5913b8bc08c6c916f16df300e7ccfcb7df30252e5e10",
+    "schemas/toss-surface-state.schema.json": "495c7ff972a1144ebec9dd14f72ba7fbafb0a8086f2b5d364c81fb7d2d3d15d5"
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Part 1 BGM Operator Open Packet</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#0f1115;color:#f7f7f7;line-height:1.5}
+main{max-width:1080px;margin:0 auto;padding:28px}
+section{border-top:1px solid #3f4652;padding:20px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.box{border:1px solid #4a5260;background:#171b22;padding:12px;border-radius:6px}
+a{color:#86d5ff}
+code{background:#242a33;padding:2px 5px;border-radius:4px}
+li{margin:8px 0}
+.warn{color:#ffd18c}
+</style>
+</head>
+<body>
+<main>
+<h1>Part 1 BGM Operator Open Packet</h1>
+<p class="warn">The assumption problem is solved only by converting the next pending assumption into a real BGM operator export, then TTS listening, physical Mobile/Toss capture, filled evidence, post-manual review, and final completion checks.</p>
+<div class="grid">
+<div class="box">Operator can start<br><strong>true</strong></div>
+<div class="box">Release evidence<br><strong>787/1000</strong></div>
+<div class="box">Tracking total<br><strong>954/1000</strong></div>
+<div class="box">Floor proven<br><strong>16/20</strong></div>
+<div class="box">Browser playback proof<br><strong>false</strong></div>
+</div>
+<section>
+<h2>Open Targets</h2>
+<ol>
+<li><a href="file:///G:/Donggri_DevDrive/repos/DonggrolGameBook/docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET.html">BGM operator open packet</a><br><code>G:\Donggri_DevDrive\repos\DonggrolGameBook\docs\ops\PART1_BGM_OPERATOR_OPEN_PACKET.html</code><br>Start here so the BGM listening/export work has one visible cockpit.</li>
+<li><a href="file:///G:/Donggri_DevDrive/repos/DonggrolGameBook/docs/ops/PART1_REAL_EVIDENCE_CURRENT_ACTION.html">Current real evidence action</a><br><code>G:\Donggri_DevDrive\repos\DonggrolGameBook\docs\ops\PART1_REAL_EVIDENCE_CURRENT_ACTION.html</code><br>Confirms the single allowed next action and score boundary.</li>
+<li><a href="file:///G:/Donggri_DevDrive/repos/DonggrolGameBook/docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER.html">BGM evidence session launcher</a><br><code>G:\Donggri_DevDrive\repos\DonggrolGameBook\docs\ops\PART1_BGM_EVIDENCE_SESSION_LAUNCHER.html</code><br>Shows BGM readiness, command order, and no-fabrication rules.</li>
+<li><a href="file:///G:/Donggri_DevDrive/repos/DonggrolGameBook/docs/ops/PART1_BGM_CONTEXT_RUN_SHEET.html">BGM context run sheet</a><br><code>G:\Donggri_DevDrive\repos\DonggrolGameBook\docs\ops\PART1_BGM_CONTEXT_RUN_SHEET.html</code><br>Gives the chronological context before scoring the music.</li>
+<li><a href="file:///G:/Donggri_DevDrive/repos/DonggrolGameBook/docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.html">BGM chronological listening console</a><br><code>G:\Donggri_DevDrive\repos\DonggrolGameBook\docs\ops\PART1_BGM_CHRONO_LISTENING_CONSOLE.html</code><br>The only place to human-listen the 8 tracks and download the real BGM export.</li>
+</ol>
+</section>
+<section>
+<h2>Command Order</h2>
+<ol>
+<li><code>npm run ops:part1:bgm-operator-open-packet</code><br>This packet is refreshed from the current scorecard, BGM console audit, launcher, technical preflight, closeout runner, and current-action cockpit.</li>
+<li><code>npm run qa:part1:bgm-operator-open-packet</code><br>The packet proves it did not claim browser playback, score lift, or GO.</li>
+<li><code>npm run ops:part1:bgm-evidence-session</code><br>BGM session launcher and listening console are refreshed.</li>
+<li><code>npm run qa:part1:bgm-evidence-session</code><br>Launcher routing and BGM evidence session guards pass.</li>
+<li><code>open docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.html</code><br>The operator listens to all 8 tracks until playback, scene-fit rationale, and all fields pass, then downloads PART1_BGM_CHRONO_LISTENING_EXPORT.json.</li>
+<li><code>npm run ops:part1:bgm-evidence-closeout -- --confirm-real-listening</code><br>Only after the real browser export exists, the closeout runner may import context and advance to TTS.</li>
+<li><code>npm run qa:part1:bgm-evidence-closeout</code><br>The closeout runner status is audited before any TTS step starts.</li>
+</ol>
+</section>
+<section>
+<h2>Hard Stops</h2>
+<ul>
+<li>Do not claim all-items 48+/50 until the scorecard says all_items_48_plus_proven=true.</li>
+<li>Do not treat conservative_total as release readiness.</li>
+<li>Do not claim browser playback proof from this static packet.</li>
+<li>Do not create or edit BGM/TTS/Mobile/manual operator exports without real operator action.</li>
+<li>Do not mark Public GO, app GO, release GO, or goal completion from this packet.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

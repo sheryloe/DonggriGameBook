@@ -1,0 +1,531 @@
+:root {
+  color: #f4f0e8;
+  background: #080c12;
+  --toss-system-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Segoe UI", sans-serif;
+  --toss-system-mono: ui-monospace, "SFMono-Regular", Consolas, "D2Coding", monospace;
+  font-family: var(--toss-system-sans);
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 76% 8%, rgba(194, 71, 50, 0.2), transparent 32rem),
+    linear-gradient(160deg, #111925 0%, #080c12 65%);
+}
+
+button {
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid #f2b06e;
+  outline-offset: 2px;
+}
+
+.toss-page-frame {
+  --toss-safe-top: env(safe-area-inset-top, 0px);
+  --toss-safe-right: env(safe-area-inset-right, 0px);
+  --toss-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --toss-safe-left: env(safe-area-inset-left, 0px);
+  --toss-decision-rail-height: 0px;
+  --toss-ad-rail-height: 0px;
+  --toss-bottom-rails-height: calc(var(--toss-decision-rail-height) + var(--toss-ad-rail-height) + var(--toss-safe-bottom));
+  --toss-fixed-bottom-clearance: 12px;
+  display: grid;
+  grid-template-rows:
+    var(--toss-safe-top)
+    auto
+    minmax(0, 1fr)
+    var(--toss-decision-rail-height)
+    var(--toss-ad-rail-height)
+    calc(4px + var(--toss-safe-bottom));
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #080c12;
+}
+
+.toss-safe-top,
+.toss-safe-bottom {
+  pointer-events: none;
+}
+
+.toss-page-header {
+  z-index: 20;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 56px;
+  padding: 6px max(12px, var(--toss-safe-right)) 6px max(12px, var(--toss-safe-left));
+  border-bottom: 1px solid #263241;
+  background: rgba(17, 25, 37, 0.98);
+}
+
+.toss-page-content {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.toss-page-content--part {
+  contain: layout paint;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.toss-runtime-mount {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  overscroll-behavior: none;
+}
+
+.toss-runtime-mount button {
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+
+.toss-page-frame[data-toss-part-id="P1"] .toss-runtime-mount {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.toss-page-content--part .part1-app {
+  min-height: 100%;
+}
+
+.toss-decision-rail {
+  z-index: 29;
+  display: none;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  height: var(--toss-decision-rail-height);
+  min-height: 0;
+  overflow: hidden;
+  padding: 8px max(12px, var(--toss-safe-right)) 8px max(12px, var(--toss-safe-left));
+  border-top: 1px solid #344457;
+  background: linear-gradient(90deg, rgba(38, 26, 23, 0.99), rgba(17, 25, 37, 0.99));
+}
+
+.toss-decision-rail[data-toss-decision-visible="true"] {
+  display: grid;
+}
+
+.toss-decision-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.toss-decision-copy strong,
+.toss-decision-copy span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toss-decision-copy strong {
+  color: #fff0df;
+  font-size: 13px;
+}
+
+.toss-decision-copy span {
+  color: #aeb7c3;
+  font-size: 11px;
+}
+
+.toss-decision-button {
+  min-width: 104px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #df795c;
+  border-radius: 999px;
+  color: #fff7ee;
+  background: #a94834;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.toss-decision-rail[data-toss-decision-mode="feedback"] {
+  border-top-color: #65ae78;
+  background: linear-gradient(90deg, rgba(23, 48, 34, 0.99), rgba(17, 25, 37, 0.99));
+}
+
+.toss-ad-rail {
+  z-index: 30;
+  width: 100%;
+  height: var(--toss-ad-rail-height);
+  overflow: hidden;
+  border-top: 0 solid #263241;
+  background: #080c12;
+}
+
+.toss-ad-rail[data-toss-ad-visible="true"] {
+  border-top-width: 1px;
+}
+
+.toss-ad-slot {
+  width: 100%;
+  height: 96px;
+}
+
+.toss-back-button,
+.toss-primary-button,
+.toss-secondary-button,
+.toss-part-card button {
+  border: 1px solid #a94834;
+  border-radius: 999px;
+  color: #fff7ee;
+  background: #a94834;
+  cursor: pointer;
+}
+
+.toss-back-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 13px;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.toss-part-heading,
+.toss-catalog-heading {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.toss-part-heading strong,
+.toss-catalog-heading strong {
+  overflow: hidden;
+  color: #f3eee6;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toss-part-heading span,
+.toss-catalog-heading span {
+  color: #8390a0;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.toss-catalog-shell {
+  width: min(100%, 48rem);
+  margin: 0 auto;
+  padding: 18px max(13px, var(--toss-safe-right)) 28px max(13px, var(--toss-safe-left));
+}
+
+.toss-catalog-hero {
+  padding: 18px 0 22px;
+}
+
+.toss-eyebrow {
+  margin: 0 0 10px;
+  color: #e48d69;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.toss-catalog-hero h1 {
+  margin: 0;
+  font-family: var(--toss-system-sans);
+  font-size: clamp(32px, 9vw, 54px);
+  line-height: 1.12;
+}
+
+.toss-catalog-hero > p:last-child {
+  max-width: 34rem;
+  margin: 14px 0 0;
+  color: #aeb7c3;
+  line-height: 1.6;
+}
+
+.toss-campaign-status {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  border: 1px solid #263241;
+  border-radius: 12px;
+  background: #263241;
+}
+
+.toss-campaign-status > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 12px;
+  background: rgba(14, 21, 31, 0.96);
+}
+
+.toss-campaign-status span {
+  color: #8994a2;
+  font-size: 11px;
+}
+
+.toss-campaign-status strong {
+  overflow: hidden;
+  color: #f0e7d9;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toss-catalog-notice,
+.toss-save-warning {
+  margin: 0 0 14px;
+  padding: 11px 12px;
+  border: 1px solid rgba(227, 189, 134, 0.45);
+  border-radius: 10px;
+  color: #e3bd86;
+  background: rgba(75, 56, 30, 0.28);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.toss-part-list {
+  display: grid;
+  gap: 12px;
+}
+
+.toss-part-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid #2b3746;
+  border-radius: 14px;
+  background: linear-gradient(120deg, rgba(24, 34, 47, 0.96), rgba(13, 20, 30, 0.98));
+}
+
+.toss-part-card--locked {
+  opacity: 0.58;
+}
+
+.toss-part-card--completed {
+  border-color: #607868;
+}
+
+.toss-part-index {
+  align-self: start;
+  color: #d16b4e;
+  font: 800 12px/1 ui-monospace, monospace;
+}
+
+.toss-part-copy {
+  min-width: 0;
+}
+
+.toss-part-copy p {
+  margin: 0 0 4px;
+  color: #758394;
+  font-size: 11px;
+}
+
+.toss-part-copy h2 {
+  margin: 0;
+  color: #f3eee6;
+  font-size: 16px;
+}
+
+.toss-part-copy span {
+  display: block;
+  margin-top: 6px;
+  color: #9da8b5;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.toss-part-card button {
+  min-width: 92px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.toss-part-card button:disabled {
+  border-color: #47515f;
+  color: #8993a0;
+  background: transparent;
+  cursor: not-allowed;
+}
+
+.toss-modal-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: end center;
+  padding: 18px;
+  background: rgba(2, 5, 9, 0.78);
+}
+
+.toss-exit-dialog {
+  width: min(100%, 420px);
+  padding: 22px;
+  border: 1px solid #3a4859;
+  border-radius: 18px;
+  background: #111925;
+  box-shadow: 0 22px 72px rgba(0, 0, 0, 0.46);
+}
+
+.toss-exit-dialog h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.toss-exit-dialog > p:not(.toss-eyebrow) {
+  margin: 10px 0 18px;
+  color: #aeb7c3;
+  line-height: 1.55;
+}
+
+.toss-dialog-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.toss-primary-button,
+.toss-secondary-button {
+  padding: 10px 14px;
+  font-weight: 750;
+}
+
+.toss-secondary-button {
+  border-color: #47515f;
+  color: #d9dfe7;
+  background: transparent;
+}
+
+.toss-redirect-screen {
+  display: grid;
+  gap: 8px;
+  place-content: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px;
+  color: #f4f0e8;
+  text-align: center;
+  background: #080c12;
+}
+
+.toss-redirect-screen span {
+  color: #9da8b5;
+  line-height: 1.5;
+}
+
+@media (max-width: 430px) {
+  .toss-page-header {
+    padding-inline: max(10px, var(--toss-safe-left)) max(10px, var(--toss-safe-right));
+  }
+
+  .toss-catalog-shell {
+    padding-inline: max(12px, var(--toss-safe-left)) max(12px, var(--toss-safe-right));
+  }
+
+  .toss-part-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 14px;
+  }
+
+  .toss-part-card button {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .toss-campaign-status > div {
+    padding: 10px 7px;
+  }
+
+  .toss-decision-rail {
+    min-height: 56px;
+    padding-inline: max(10px, var(--toss-safe-left)) max(10px, var(--toss-safe-right));
+  }
+
+  .toss-decision-copy span {
+    display: none;
+  }
+
+  .toss-decision-button {
+    min-width: 96px;
+  }
+}
+
+@media (max-height: 620px) {
+  .toss-page-header {
+    min-height: 50px;
+  }
+
+  .toss-catalog-hero {
+    padding-top: 10px;
+  }
+}
+
+
+/* P1_TOSS_SHELL_SAFE_AREA_V1 */
+.toss-page-frame--part .toss-part-heading strong {
+  display: none;
+}
+
+.toss-page-frame--part .toss-part-heading span {
+  color: #b8c2cf;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.toss-page-frame--part .toss-runtime-mount {
+  scroll-padding-bottom: 12px;
+}
+
+.toss-page-frame--part .audio-mixer-shell {
+  bottom: var(--toss-fixed-bottom-clearance);
+}
+
+/* P1_TOSS_SYSTEM_FONT_POLICY_V1: OS-provided fonts only; Web font policy remains separate. */
+.toss-page-frame {
+  --heading-font: var(--toss-system-sans);
+  --body-font: var(--toss-system-sans);
+  --mono-font: var(--toss-system-mono);
+  --font-family: var(--toss-system-sans);
+  --heading-family: var(--toss-system-sans);
+  --mono-family: var(--toss-system-mono);
+  font-family: var(--toss-system-sans);
+  font-synthesis: none;
+}

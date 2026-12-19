@@ -1,0 +1,207 @@
+{
+  "schema": "donggrol.part1.real_evidence_session_runway.v1",
+  "generated_at": "2026-07-14T07:21:30.638Z",
+  "pass": true,
+  "status": "runway_ready_waiting_for_real_bgm_export",
+  "public_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "score_boundary": {
+    "release_evidence_score": 787,
+    "conservative_total": 954,
+    "release_gap_to_950": 163,
+    "item_count": 20,
+    "items_floor_proven": 16,
+    "all_items_48_plus_proven": false,
+    "pending_item_ids": [
+      "950-05",
+      "950-14",
+      "950-17",
+      "950-20"
+    ]
+  },
+  "go_boundaries": {
+    "public_go_allowed": false,
+    "app_go_allowed": false,
+    "release_go_allowed": false,
+    "goal_achieved": false,
+    "completion_path_status": "path_verified_real_evidence_pending",
+    "release_candidate_fresh": true
+  },
+  "current_action": {
+    "single_next_action_enforced": true,
+    "current_action": "create_bgm_context_export",
+    "open_artifact": "docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET.html",
+    "required_export": "PART1_BGM_CHRONO_LISTENING_EXPORT.json"
+  },
+  "export_watch": [
+    {
+      "lane": "bgm",
+      "canonical_name": "PART1_BGM_CHRONO_LISTENING_EXPORT.json",
+      "repo": {
+        "path": "docs/ops/PART1_BGM_CHRONO_LISTENING_EXPORT.json",
+        "exists": false,
+        "bytes": 0,
+        "modified_at": null
+      },
+      "downloads": {
+        "path": "C:\\Users\\wlflq\\Downloads\\PART1_BGM_CHRONO_LISTENING_EXPORT.json",
+        "exists": false,
+        "bytes": 0,
+        "modified_at": null
+      }
+    },
+    {
+      "lane": "tts",
+      "canonical_name": "PART1_TTS_20LINE_COMPARISON_EXPORT.json",
+      "repo": {
+        "path": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT.json",
+        "exists": false,
+        "bytes": 0,
+        "modified_at": null
+      },
+      "downloads": {
+        "path": "C:\\Users\\wlflq\\Downloads\\PART1_TTS_20LINE_COMPARISON_EXPORT.json",
+        "exists": false,
+        "bytes": 0,
+        "modified_at": null
+      }
+    },
+    {
+      "lane": "mobile",
+      "canonical_name": "PART1_MOBILE_TOSS_CAPTURE_EXPORT.json",
+      "repo": {
+        "path": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_EXPORT.json",
+        "exists": false,
+        "bytes": 0,
+        "modified_at": null
+      },
+      "downloads": {
+        "path": "C:\\Users\\wlflq\\Downloads\\PART1_MOBILE_TOSS_CAPTURE_EXPORT.json",
+        "exists": false,
+        "bytes": 0,
+        "modified_at": null
+      }
+    },
+    {
+      "lane": "manualFilled",
+      "canonical_name": "PART1_MANUAL_EVIDENCE_FILLED.json",
+      "repo": {
+        "path": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+        "exists": false,
+        "bytes": 0,
+        "modified_at": null
+      },
+      "downloads": {
+        "path": "C:\\Users\\wlflq\\Downloads\\PART1_MANUAL_EVIDENCE_FILLED.json",
+        "exists": false,
+        "bytes": 0,
+        "modified_at": null
+      }
+    }
+  ],
+  "runner_status": {
+    "bgm": "waiting_for_operator_download",
+    "tts": "waiting_for_bgm_context",
+    "mobile_toss": "waiting_for_tts_filled_evidence"
+  },
+  "runway_steps": [
+    {
+      "order": 1,
+      "id": "BGM_CONTEXT",
+      "title": "BGM chronological context export",
+      "state": "unlocked",
+      "open_artifact": "docs/ops/PART1_BGM_OPERATOR_OPEN_PACKET.html",
+      "expected_export": "PART1_BGM_CHRONO_LISTENING_EXPORT.json",
+      "export_present": false,
+      "runner_status": "waiting_for_operator_download",
+      "operator_action": "Open the BGM operator packet, listen through all 8 BGM rows, complete guarded fields, and download the BGM context export.",
+      "closeout_command": "npm run ops:part1:bgm-evidence-closeout -- --confirm-real-listening",
+      "qa_command": "npm run qa:part1:bgm-evidence-closeout",
+      "unlocks": [
+        "TTS_HUMAN_LISTENING"
+      ]
+    },
+    {
+      "order": 2,
+      "id": "TTS_HUMAN_LISTENING",
+      "title": "TTS 20-line human listening export",
+      "state": "locked",
+      "open_artifact": "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.html",
+      "expected_export": "PART1_TTS_20LINE_COMPARISON_EXPORT.json",
+      "export_present": false,
+      "runner_status": "waiting_for_bgm_context",
+      "operator_action": "Listen to all 20 locked TTS lines, require average 90+, critical defects 0, and owner decisions.",
+      "closeout_command": "npm run ops:part1:tts-evidence-closeout -- --confirm-real-listening",
+      "qa_command": "npm run qa:part1:tts-evidence-closeout",
+      "unlocks": [
+        "MOBILE_TOSS_PHYSICAL"
+      ]
+    },
+    {
+      "order": 3,
+      "id": "MOBILE_TOSS_PHYSICAL",
+      "title": "Physical Mobile/Toss capture export",
+      "state": "locked",
+      "open_artifact": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.html",
+      "expected_export": "PART1_MOBILE_TOSS_CAPTURE_EXPORT.json",
+      "export_present": false,
+      "runner_status": "waiting_for_tts_filled_evidence",
+      "operator_action": "Run a real 360-430px phone or Toss-like WebView session with audio unlock, scroll, back, challenge, and asset hash proof.",
+      "closeout_command": "npm run ops:part1:mobile-toss-evidence-closeout -- --confirm-real-capture",
+      "qa_command": "npm run qa:part1:mobile-toss-evidence-closeout",
+      "unlocks": [
+        "MANUAL_FILLED_EVIDENCE"
+      ]
+    },
+    {
+      "order": 4,
+      "id": "MANUAL_FILLED_EVIDENCE",
+      "title": "Filled manual evidence import",
+      "state": "locked",
+      "open_artifact": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.html",
+      "expected_export": "PART1_MANUAL_EVIDENCE_FILLED.json",
+      "export_present": false,
+      "runner_status": "waiting_for_bgm_tts_mobile",
+      "operator_action": "Import the filled manual evidence only after BGM, TTS, and Mobile/Toss exports validate.",
+      "closeout_command": "npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+      "qa_command": "npm run qa:part1:gates",
+      "unlocks": [
+        "POST_MANUAL_REVIEW"
+      ]
+    },
+    {
+      "order": 5,
+      "id": "POST_MANUAL_FINAL_PROOF",
+      "title": "Post-manual review and final proof",
+      "state": "locked",
+      "open_artifact": "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.md",
+      "expected_export": "PART1_DIRECTOR_98_POST_MANUAL_STATUS.json",
+      "export_present": false,
+      "runner_status": "path_verified_real_evidence_pending",
+      "operator_action": "Run post-manual review, scorecard, final evidence closure, completion path, release manifest, and release freshness after real manual evidence passes.",
+      "closeout_command": "npm run ops:part1:post-manual-gemini-review -- --execute && npm run qa:part1:post-manual-98 -- --require-ready && npm run qa:part1:950-scorecard && npm run qa:part1:final-evidence-closure && npm run qa:part1:completion-path",
+      "qa_command": "npm run qa:part1:release-candidate",
+      "unlocks": [
+        "PUBLIC_GO_REVIEW"
+      ]
+    }
+  ],
+  "hard_stops": [
+    "Do not create or edit operator exports without real operator action.",
+    "Do not unlock TTS until BGM closeout validates a real BGM export.",
+    "Do not unlock Mobile/Toss until TTS closeout validates real human listening evidence.",
+    "Do not import filled evidence until BGM, TTS, and Mobile/Toss exports validate.",
+    "Do not claim Public GO, app GO, release GO, or goal completion from conservative_total."
+  ],
+  "source_artifacts": {
+    "scorecard": "docs/ops/PART1_950_SCORECARD_AUDIT.json",
+    "assumptionClosure": "docs/ops/PART1_950_ASSUMPTION_CLOSURE_STRATEGY.json",
+    "currentAction": "docs/ops/PART1_REAL_EVIDENCE_CURRENT_ACTION.json",
+    "bgmCloseout": "docs/ops/PART1_BGM_EVIDENCE_CLOSEOUT_RUNNER_STATUS.json",
+    "ttsCloseout": "docs/ops/PART1_TTS_EVIDENCE_CLOSEOUT_RUNNER_STATUS.json",
+    "mobileCloseout": "docs/ops/PART1_MOBILE_TOSS_EVIDENCE_CLOSEOUT_RUNNER_STATUS.json",
+    "manualSessionPacket": "docs/ops/PART1_950_MANUAL_SESSION_PACKET.json",
+    "completionPath": "docs/ops/PART1_COMPLETION_PATH_AUDIT.json",
+    "releaseFreshness": "docs/ops/PART1_RELEASE_CANDIDATE_FRESHNESS_AUDIT.json"
+  }
+}

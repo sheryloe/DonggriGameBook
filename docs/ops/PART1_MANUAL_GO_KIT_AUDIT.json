@@ -1,0 +1,184 @@
+{
+  "schema": "donggrol.part1.manual_go_kit_audit.v1",
+  "generated_at": "2026-09-02T04:25:59.027Z",
+  "pass": false,
+  "public_go_allowed": false,
+  "self_test_autofill": false,
+  "self_test_stale_launch_surface": false,
+  "expected_self_test_rejected": null,
+  "failed": [
+    "GOKIT-013"
+  ],
+  "checks": [
+    {
+      "id": "GOKIT-001",
+      "requirement": "GO kit must keep Public GO closed.",
+      "status": "pass",
+      "evidence": "public_go_allowed=false"
+    },
+    {
+      "id": "GOKIT-002",
+      "requirement": "GO kit must not permit automatic human/mobile score autofill.",
+      "status": "pass",
+      "evidence": "manual_score_autofill_allowed=false, hasAutofill=false"
+    },
+    {
+      "id": "GOKIT-003",
+      "requirement": "TTS comparison must expose 20 runtime and 20 Chatterbox candidates.",
+      "status": "pass",
+      "evidence": "runtime=20, chatterbox=20"
+    },
+    {
+      "id": "GOKIT-004",
+      "requirement": "Manual workbench must cover 20 evidence rows.",
+      "status": "pass",
+      "evidence": "workbench=20"
+    },
+    {
+      "id": "GOKIT-005",
+      "requirement": "Physical mobile lane must require 360-430px, score >=90, and audio unlock.",
+      "status": "pass",
+      "evidence": "{\"dev_server_command\":\"npm run dev:part1 -- --host 0.0.0.0\",\"dev_server_urls\":[\"http://localhost:5173/\",\"http://192.168.219.105:5173/\",\"http://172.26.64.1:5173/\"],\"viewport_min\":360,\"viewport_max\":430,\"first_three_minute_score_min\":90,\"audio_unlock_required\":true,\"asset_manifest\":\"docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json\",\"asset_proof_templates\":\"docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_TEMPLATES.json\",\"asset_proof_binder\":\"docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER.json\",\"mobile_toss_capture_console\":\"docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.html\",\"session_launcher\":{\"launcher_artifact\":\"docs/ops/PART1_MANUAL_GO_KIT.html\",\"primary_mobile_url\":\"http://192.168.219.105:5173/\",\"copy_buttons\":true,\"checklist\":[\"Open the primary mobile URL on a physical phone connected to the same LAN.\",\"Confirm the physical viewport width is between 360 and 430px.\",\"Play the first 3 minutes by hand and enter the human score in the manual evidence file.\",\"Confirm mobile audio unlock passes after a real tap on the physical device.\",\"Open the mobile URL with ?manualCapture=1 so the current challenge phrase is visible in the actual game capture.\",\"Open docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.html and export the mobile/Toss capture draft only from observed physical-device facts.\",\"Run npm run qa:part1:mobile-toss-capture-export to verify the exported draft before applying it.\",\"Run npm run ops:part1:apply-mobile-toss-capture only after the TTS filled evidence file is ready; the apply guard must stay waiting before then.\",\"Run npm run qa:part1:mobile-toss-capture-apply before importing manual evidence.\",\"Attach screenshot/video SHA-256 through the asset manifest before importing manual evidence.\",\"Run npm run ops:part1:evidence-asset-proof-templates and copy the matching blank template only after real visual inspection.\",\"Prefer npm run ops:part1:evidence-asset-proof-bind -- --asset <asset> --visible-text <transcript> --operator <name> --note <note> --confirm-visual after real visual inspection.\",\"Confirm the resulting <asset>.proof.json keeps the current challenge phrase in visible_text_transcript before importing manual evidence.\"]}}"
+    },
+    {
+      "id": "GOKIT-006",
+      "requirement": "Kit must include a LAN-capable dev server command.",
+      "status": "pass",
+      "evidence": "urls=http://localhost:5173/,http://192.168.219.105:5173/,http://172.26.64.1:5173/"
+    },
+    {
+      "id": "GOKIT-007",
+      "requirement": "Kit must include manual evidence doctor, import, post-manual Gemini, post-manual 98, and final completion commands.",
+      "status": "pass",
+      "evidence": "commands=52"
+    },
+    {
+      "id": "GOKIT-008",
+      "requirement": "Kit must explicitly require SHA-256 asset evidence for physical mobile proof.",
+      "status": "pass",
+      "evidence": "rules=18, asset=docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json"
+    },
+    {
+      "id": "GOKIT-008A",
+      "requirement": "Mobile session launcher must expose a primary physical-device URL and copy buttons.",
+      "status": "pass",
+      "evidence": "primary=http://192.168.219.105:5173/, copy=true, hasCopyMarkup=true"
+    },
+    {
+      "id": "GOKIT-008B",
+      "requirement": "Mobile session launcher checklist must keep physical phone, viewport, audio unlock, and SHA-256 proof explicit.",
+      "status": "pass",
+      "evidence": "checklist=13"
+    },
+    {
+      "id": "GOKIT-008C",
+      "requirement": "Kit must require a proof sidecar transcript binding the current challenge phrase to the matched screenshot/video hash.",
+      "status": "pass",
+      "evidence": "checklist=13, rules=18, asset=docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json, sidecar=true"
+    },
+    {
+      "id": "GOKIT-008D",
+      "requirement": "Kit must expose proof-template assistance without treating templates as completed proof.",
+      "status": "pass",
+      "evidence": "artifact=docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_TEMPLATES.json, audit=docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_TEMPLATES_AUDIT.json, pass=true, publicGo=false, autofill=false, writes=false, mobile=docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_TEMPLATES.json"
+    },
+    {
+      "id": "GOKIT-008E",
+      "requirement": "Kit must expose the asset proof binder without letting a default refresh write completed proof sidecars.",
+      "status": "pass",
+      "evidence": "artifact=docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER.json, audit=docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER_AUDIT.json, pass=true, status=waiting_for_assets, publicGo=false, autofill=false, write=false, writes=false, mobile=docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER.json"
+    },
+    {
+      "id": "GOKIT-008F",
+      "requirement": "Kit must expose the Mobile/Toss capture console without treating the draft as physical proof.",
+      "status": "pass",
+      "evidence": "artifact=docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.json, audit=docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE_AUDIT.json, pass=true, status=console_ready_for_operator_capture, primary=http://192.168.219.105:5173/?manualCapture=1, ready=false, physical=false, publicGo=false, autofill=false"
+    },
+    {
+      "id": "GOKIT-008G",
+      "requirement": "Kit must expose the Mobile/Toss capture export audit without letting it write proof or open Public GO.",
+      "status": "pass",
+      "evidence": "audit=docs/ops/PART1_MOBILE_TOSS_CAPTURE_EXPORT_AUDIT.json, pass=true, status=waiting_for_operator_export, present=false, ready=false, publicGo=false, autofill=false, physical=false"
+    },
+    {
+      "id": "GOKIT-008H",
+      "requirement": "Kit must expose the Mobile/Toss capture apply guard and keep writes gated behind valid mobile export plus TTS filled evidence readiness.",
+      "status": "pass",
+      "evidence": "audit=docs/ops/PART1_MOBILE_TOSS_CAPTURE_APPLY_AUDIT.json, pass=true, status=waiting_for_operator_export, export=false, ttsReady=false, writes=false, publicGo=false, autofill=false, physical=false"
+    },
+    {
+      "id": "GOKIT-009",
+      "requirement": "Kit source artifacts must all exist.",
+      "status": "pass",
+      "evidence": "sourceArtifacts=36, missing="
+    },
+    {
+      "id": "GOKIT-010",
+      "requirement": "Self-test must reject firstThreeScore autofill.",
+      "status": "pass",
+      "evidence": "selfTestAutofill=false, hasAutofill=false"
+    },
+    {
+      "id": "GOKIT-011",
+      "requirement": "Kit must expose the current 950 manual session packet, manual execution preflight, and scorecard as first-class launch links.",
+      "status": "pass",
+      "evidence": "session=docs/ops/PART1_950_MANUAL_SESSION_PACKET.html, preflight=docs/ops/PART1_950_MANUAL_EXECUTION_PREFLIGHT.md, scorecard=docs/ops/PART1_950_SCORECARD_AUDIT.md, runbook=docs/ops/PART1_MANUAL_EVIDENCE_SESSION_RUNBOOK.md, intake=docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_STATUS.md, board=docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_BOARD.html, challenge=docs/ops/PART1_MANUAL_SESSION_CHALLENGE.md, mobileConsole=docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.html, mobileExport=docs/ops/PART1_MOBILE_TOSS_CAPTURE_EXPORT_AUDIT.md, proofTemplates=docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_TEMPLATES.md, proofBinder=docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER.md, ttsTemplate=docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT_TEMPLATE.md, ttsTemplateAudit=docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT_TEMPLATE_AUDIT.md, ttsConsole=docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.html, ttsConsoleAudit=docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE_AUDIT.md, ttsExport=docs/ops/PART1_TTS_HUMAN_LISTENING_EXPORT_AUDIT.md"
+    },
+    {
+      "id": "GOKIT-012",
+      "requirement": "Kit launch surface must be current with the 950 session packet and manual execution preflight while keeping Public GO closed.",
+      "status": "pass",
+      "evidence": "session=true/true, preflight=true/true, publicGo=false, tts=true/true, physical=true"
+    },
+    {
+      "id": "GOKIT-013",
+      "requirement": "Kit scorecard summary must preserve the 20-item 950 target without claiming all items are floor-proven before real evidence.",
+      "status": "fail",
+      "evidence": "total=709, floor=11/20, pending=950-03,950-04,950-05,950-06,950-10,950-13,950-14,950-17,950-20"
+    },
+    {
+      "id": "GOKIT-014",
+      "requirement": "Kit must expose the current manual evidence doctor intake state before import without opening Public GO.",
+      "status": "pass",
+      "evidence": "status=missing_input, pass=true, importReady=false, realReady=false, publicGo=false, unsafe=false, missing=4, errors=0, checklist=15/15, substance=false/0"
+    },
+    {
+      "id": "GOKIT-015",
+      "requirement": "Kit must expose the manual evidence intake status without scanning external folders or unlocking import falsely.",
+      "status": "pass",
+      "evidence": "status=waiting_for_filled_file, pass=true, filled=false, import=false, publicGo=false, autofill=false, downloads=false, target=docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json"
+    },
+    {
+      "id": "GOKIT-016",
+      "requirement": "Kit must expose the current manual session challenge without opening Public GO or autofill.",
+      "status": "pass",
+      "evidence": "phrase=DGB-P1-B984E97145B90D1B, audit=true, publicGo=false, autofill=false"
+    },
+    {
+      "id": "GOKIT-017",
+      "requirement": "Kit must expose the manual evidence intake board as a non-writing operator routing surface.",
+      "status": "pass",
+      "evidence": "artifact=docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_BOARD.json, audit=docs/ops/PART1_MANUAL_EVIDENCE_INTAKE_BOARD_AUDIT.json, auditPass=true, publicGo=false, autofill=false, writes=false, checklist=15/15, pending=950-05,950-14,950-17,950-20"
+    },
+    {
+      "id": "GOKIT-018",
+      "requirement": "Kit must expose the TTS human listening export audit without treating it as Public GO or automatic 950-14 proof.",
+      "status": "pass",
+      "evidence": "artifact=docs/ops/PART1_TTS_HUMAN_LISTENING_EXPORT_AUDIT.json, status=waiting_for_operator_export, pass=true, present=false, ready=false, publicGo=false, autofill=false, scorecard95014=pending_manual"
+    },
+    {
+      "id": "GOKIT-018A",
+      "requirement": "Kit must expose the TTS export template as a blank operator-entry skeleton, not as completed proof.",
+      "status": "pass",
+      "evidence": "artifact=docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT.template.json, status=template_ready_for_operator_entry, pass=true, rows=20, pending=20, scored=0, decided=0, ready=false, publicGo=false, autofill=false, scorecard95014=pending_manual"
+    },
+    {
+      "id": "GOKIT-018B",
+      "requirement": "Kit must expose the TTS listening console as a blank browser-only export assistant, not as proof.",
+      "status": "pass",
+      "evidence": "artifact=docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.json, status=console_ready_for_operator_listening, pass=true, rows=20, pending=20, scored=0, audio=40, ready=false, publicGo=false, autofill=false, scorecard95014=pending_manual"
+    }
+  ],
+  "json": "docs/ops/PART1_MANUAL_GO_KIT_AUDIT.json",
+  "markdown": "docs/ops/PART1_MANUAL_GO_KIT_AUDIT.md"
+}

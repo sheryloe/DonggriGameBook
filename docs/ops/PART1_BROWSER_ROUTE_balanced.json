@@ -1,0 +1,561 @@
+{
+  "mode": "balanced",
+  "ok": false,
+  "marker": "LOOP_LIMIT",
+  "last": {
+    "h1": "회랑",
+    "h2": "",
+    "mainClass": "screen-container event-screen",
+    "text": "부상 누적\n100%\n소음도\n196\n감염 위험\n79\n시간\nDay 3 · 오후\n치료 가능\n보관함\n내 정보\n제1장\n현장 기록 // 제1장\n시점 // 기록국 현장 회수자 서지훈\n회랑 \n\n국회 앞 잿\n\n[윤해인]\n\n가져간 만큼 버틸 수 있어도, 남은 시간은 더는 숨겨 주지 않는다.\n\n수색 / 단서\n회랑물자더 바깥을 살핀다\n서지훈이 회랑물자더 바깥을 살핀다. 회랑물자문틈가 희미하게꺼지고, 편집괴회랑물자은 난간밑으로 가려진다. 회랑물자문틈가 손에 걸린다.\n잠김: 아직 조건이 맞지 않음\n상황 조건 · 잠김: 아직 조건이 맞지 않음 · 현재 루트와 상태가 맞아야 열린다. · 상태 확인\n얻는 것\n회랑물자 깊은 보급\n대가\n회랑물자 깊은 피로\n위험\n회랑물자 깊은 경보\n관찰 / 판단\n회랑물자더 좁은틈너머를 듣는다\n회랑물자더 좁은틈너머를 듣는다. 회랑물자바닥가 짧게흔들리고, 편집괴회랑물자은 오른쪽으로 비껴간다. 그 틈에 회랑물자좌표가 열린다.\n얻는 것\n회랑물자 왼편 단서\n대가\n회랑물자 왼편 망설임\n위험\n회랑물자 왼편 균열\n강행 / 노출\n회랑물자더 전선흔들림을 밀어붙인다\n서지훈이 회랑물자더 전선흔들림을 밀어붙인다. 회랑물자패널가 뒤늦게떨리고, 편집괴회랑물자은 뒤편으로 접힌다. 회랑물자눈짓가 손에 걸린다.\n잠김: 오염 <= 6 필요\n오염 수치 조건 · 잠김: 오염 <= 6 필요 · 오염이 기준을 넘으면 안전하게 시도할 수 없다. · 오염/감염 확인\n얻는 것\n회랑물자 안쪽 보급\n대가\n회랑물자 안쪽 틈값\n위험\n회랑물자 안쪽 잠복\n수색 / 단서\n회랑물자더 바깥불빛을 읽는다\n회랑물자더 바깥불빛을 읽는다. 회랑물자그림자가 희미하게꺼지고, 편집괴회랑물자은 천장쪽으로 늦어진다. 그 틈에 회랑물자열쇠가 열린다.\n오염 수치 조건 · 조건 충족 · 오염이 기준을 넘으면 안전하게 시도할 수 없다. · 오염/감염 확인\n얻는 것\n회랑물자 끊긴 보급\n대가\n회랑물자 끊긴 지연\n위험\n회랑물자 끊긴 감청\n관찰 / 판단\n회랑물자더 문틈을 살핀다\n서지훈이 회랑물자더 문틈을 살핀다. 회랑물자문틈가 짧게흔들리고, 편집괴회랑물자은 난간밑으로 가려진다. 회랑물자길가 손에 걸린다.\n장비 조건 · 조건 충족 · 필요한 장비를 확보해야 선택할 수 있다. · 인벤토리 확인\n얻는 것\n회랑물자 흐린 보급\n대가\n회랑물자 흐린 소리\n위험\n회랑물자 흐린 폐쇄"
+  },
+  "clicks": 94,
+  "uniqueStates": 113,
+  "elapsedMs": 103596,
+  "consoleErrors": [],
+  "events": [
+    {
+      "step": 265,
+      "h1": "수문",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 266,
+      "h1": "수문 탈출의",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 267,
+      "h1": "수문 탈출의 여파",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 268,
+      "h1": "수문 탈출의 여파의 여",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 269,
+      "h1": "수문 탈출의 여파의 여파의",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 270,
+      "h1": "수문 탈출의 여파의 여파의 여파",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 275,
+      "click": 63,
+      "h1": "수문 탈출의 여파의 여파의 여파",
+      "selected": 0,
+      "count": 1,
+      "text": "전진수문탈출의 좁은틈을 살핀다수문탈출의 좁은틈을 살핀다. 수문탈출수면가 가늘게갈라지고, 포낭체수문탈출은 문밖으로 밀린다. 그 틈에 수문탈출사각가 열린다.얻는 것수문탈출 오른편 보급"
+    },
+    {
+      "step": 276,
+      "h1": "동작",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 277,
+      "h1": "동작 접근선",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 278,
+      "h1": "동작 접근선 확",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 279,
+      "h1": "동작 접근선 확보",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 292,
+      "click": 64,
+      "h1": "동작 접근선 확보",
+      "selected": 0,
+      "count": 1,
+      "text": "수색 / 단서동작접근선 낮은턱을 살핀다서지훈은 동작접근선 낮은턱을 살핀다. 동작접근철문가 뒤늦게떨리고, 포낭체동작접근은 뒤편으로 접힌다. 동작접근손끝만 뒤에 남는다.얻는 것동작접근"
+    },
+    {
+      "step": 293,
+      "h1": "작전 정산",
+      "h2": "검은 수로",
+      "mainClass": "screen-container result-screen"
+    },
+    {
+      "step": 302,
+      "click": 65,
+      "h1": "작전 정산",
+      "selected": 0,
+      "count": 1,
+      "text": "다음 구역으로 이동"
+    },
+    {
+      "step": 303,
+      "h1": "유리정원",
+      "h2": "",
+      "mainClass": "screen-container briefing-screen"
+    },
+    {
+      "step": 303,
+      "click": 66,
+      "h1": "유리정원",
+      "selected": 0,
+      "count": 1,
+      "text": "작전 지역 진입"
+    },
+    {
+      "step": 304,
+      "h1": "유리정",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 305,
+      "h1": "유리정원 진",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 306,
+      "h1": "유리정원 진입",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 321,
+      "click": 67,
+      "h1": "유리정원 진입",
+      "selected": 0,
+      "count": 1,
+      "text": "관찰 / 판단유리정원진 패널을 살핀다서지훈이 유리정원진 패널을 살핀다. 유리정원계단가 희미하게꺼지고, 유리정원유리정원은 뒤편으로 접힌다. 유리정원길가 손에 걸린다.얻는 것유리정원 "
+    },
+    {
+      "step": 322,
+      "h1": "안보경",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 323,
+      "h1": "안보경의",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 324,
+      "h1": "안보경의 지하",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 335,
+      "click": 68,
+      "h1": "안보경의 지하",
+      "selected": 1,
+      "count": 2,
+      "text": "관찰 / 판단안보경의지 좁은틈너머를 듣는다서지훈이 안보경의지 좁은틈너머를 듣는다. 안보경의유리턱가 작게밀리고, 유리정원안보경의은 왼쪽으로 멎는다. 안보경의문틈가 손에 걸린다.오염 "
+    },
+    {
+      "step": 337,
+      "h1": "안보경의 지",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 338,
+      "h1": "안보경의 지하의",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 339,
+      "h1": "안보경의 지하의 여파",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 340,
+      "h1": "안보경의 지하의 여파의",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 341,
+      "h1": "안보경의 지하의 여파의 여파의",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 342,
+      "h1": "안보경의 지하의 여파의 여파의 여",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 343,
+      "h1": "안보경의 지하의 여파의 여파의 여파",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 346,
+      "click": 69,
+      "h1": "안보경의 지하의 여파의 여파의 여파",
+      "selected": 0,
+      "count": 1,
+      "text": "전진안보경의지 계단을 살핀다서지훈은 숨을 고른 뒤 안보경의지 계단을 살핀다. 안보경의전원함가 짧게흔들리고, 유리정원안보경의은 천장쪽으로 늦어진다. 안보경의시선은 남는다.얻는 것안보"
+    },
+    {
+      "step": 347,
+      "h1": "지하",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 348,
+      "h1": "지하 구역",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 349,
+      "h1": "지하 구역 정찰",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 370,
+      "click": 70,
+      "h1": "지하 구역 정찰",
+      "selected": 0,
+      "count": 1,
+      "text": "협상 / 신뢰지하구역정 안쪽약속을 묻는다지하구역정 안쪽약속을 묻는다. 지하구역틈새가 낮게울고, 유리정원지하구역은 수면위으로 흩어진다. 그래도 지하구역약속를 치른다.얻는 것지하구역 "
+    },
+    {
+      "step": 372,
+      "h1": "지하 은닉",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 373,
+      "h1": "지하 은닉 물자",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 392,
+      "click": 71,
+      "h1": "지하 은닉 물자",
+      "selected": 0,
+      "count": 1,
+      "text": "포기 / 절단지하은닉물 하단미련을 끊는다서지훈은 지하은닉물 하단미련을 끊는다. 지하은닉전선가 가늘게갈라지고, 유리정원지하은닉은 아래층으로 흐려진다. 지하은닉거리만 뒤에 남는다.얻는"
+    },
+    {
+      "step": 395,
+      "h1": "지하 은닉 물자의",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 396,
+      "h1": "지하 은닉 물자의 여",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 397,
+      "h1": "지하 은닉 물자의 여파의",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 398,
+      "h1": "지하 은닉 물자의 여파의 여파",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 399,
+      "h1": "지하 은닉 물자의 여파의 여파의 여",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 400,
+      "h1": "지하 은닉 물자의 여파의 여파의 여파",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 403,
+      "click": 72,
+      "h1": "지하 은닉 물자의 여파의 여파의 여파",
+      "selected": 0,
+      "count": 1,
+      "text": "전진지하은닉물 전선을 살핀다서지훈이 지하은닉물 전선을 살핀다. 지하은닉반사면가 희미하게꺼지고, 유리정원지하은닉은 난간밑으로 가려진다. 지하은닉문틈가 손에 걸린다.얻는 것지하은닉 안"
+    },
+    {
+      "step": 404,
+      "h1": "창가체",
+      "h2": "",
+      "mainClass": "battle-screen encounter-screen encounter-critical"
+    },
+    {
+      "step": 404,
+      "click": 73,
+      "h1": "창가체",
+      "selected": 2,
+      "count": 4,
+      "text": "[03] 강한 빛으로 시선을 묶는다조명을 켜 반사광을 미끼로 만든다.성공27%확보거리 34-56소모기력 3실패오염 2 / 소리 8"
+    },
+    {
+      "step": 411,
+      "click": 74,
+      "h1": "창가체",
+      "selected": 0,
+      "count": 1,
+      "text": "CH01부터 다시 시작"
+    },
+    {
+      "step": 412,
+      "h1": "잿빛 개장",
+      "h2": "",
+      "mainClass": "screen-container briefing-screen"
+    },
+    {
+      "step": 412,
+      "click": 75,
+      "h1": "잿빛 개장",
+      "selected": 0,
+      "count": 1,
+      "text": "작전 지역 진입"
+    },
+    {
+      "step": 413,
+      "h1": "기록국 지하편성실",
+      "h2": "",
+      "mainClass": "screen-container map-screen"
+    },
+    {
+      "step": 413,
+      "click": 76,
+      "h1": "기록국 지하편성실",
+      "selected": 1,
+      "count": 2,
+      "text": "국회 앞 잿길"
+    },
+    {
+      "step": 414,
+      "h1": "회랑 잔",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 415,
+      "h1": "회랑 잔해 수",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 416,
+      "h1": "회랑 잔해 수색",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 430,
+      "click": 77,
+      "h1": "회랑 잔해 수색",
+      "selected": 1,
+      "count": 2,
+      "text": "포기 / 절단회랑잔해수 바깥미련을 끊는다회랑잔해수 바깥미련을 끊는다. 회랑잔해문틈가 희미하게꺼지고, 편집괴회랑잔해은 난간밑으로 가려진다. 그래도 회랑잔해약속를 치른다.오염 수치 조"
+    },
+    {
+      "step": 431,
+      "h1": "분류센터 거래선 이탈",
+      "h2": "",
+      "mainClass": "screen-container deadline-consequence-screen"
+    },
+    {
+      "step": 431,
+      "click": 78,
+      "h1": "분류센터 거래선 이탈",
+      "selected": 0,
+      "count": 1,
+      "text": "기록을 묶고 계속 이동"
+    },
+    {
+      "step": 432,
+      "h1": "국회 앞 잿길",
+      "h2": "",
+      "mainClass": "screen-container map-screen"
+    },
+    {
+      "step": 432,
+      "click": 79,
+      "h1": "국회 앞 잿길",
+      "selected": 1,
+      "count": 3,
+      "text": "국회 앞 잿길"
+    },
+    {
+      "step": 433,
+      "h1": "회랑",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 434,
+      "h1": "회랑 물자",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 435,
+      "h1": "회랑 물자 더미",
+      "h2": "",
+      "mainClass": "screen-container event-screen"
+    },
+    {
+      "step": 449,
+      "click": 80,
+      "h1": "회랑 물자 더미",
+      "selected": 1,
+      "count": 3,
+      "text": "수색 / 단서회랑물자더 바깥불빛을 읽는다회랑물자더 바깥불빛을 읽는다. 회랑물자그림자가 희미하게꺼지고, 편집괴회랑물자은 천장쪽으로 늦어진다. 그 틈에 회랑물자열쇠가 열린다.오염 수치"
+    },
+    {
+      "step": 450,
+      "click": 81,
+      "h1": "국회 앞 잿길",
+      "selected": 1,
+      "count": 3,
+      "text": "국회 앞 잿길"
+    },
+    {
+      "step": 467,
+      "click": 82,
+      "h1": "회랑 물자 더미",
+      "selected": 1,
+      "count": 3,
+      "text": "수색 / 단서회랑물자더 바깥불빛을 읽는다회랑물자더 바깥불빛을 읽는다. 회랑물자그림자가 희미하게꺼지고, 편집괴회랑물자은 천장쪽으로 늦어진다. 그 틈에 회랑물자열쇠가 열린다.오염 수치"
+    },
+    {
+      "step": 468,
+      "click": 83,
+      "h1": "국회 앞 잿길",
+      "selected": 1,
+      "count": 3,
+      "text": "국회 앞 잿길"
+    },
+    {
+      "step": 485,
+      "click": 84,
+      "h1": "회랑 물자 더미",
+      "selected": 1,
+      "count": 3,
+      "text": "수색 / 단서회랑물자더 바깥불빛을 읽는다회랑물자더 바깥불빛을 읽는다. 회랑물자그림자가 희미하게꺼지고, 편집괴회랑물자은 천장쪽으로 늦어진다. 그 틈에 회랑물자열쇠가 열린다.오염 수치"
+    },
+    {
+      "step": 486,
+      "click": 85,
+      "h1": "국회 앞 잿길",
+      "selected": 1,
+      "count": 3,
+      "text": "국회 앞 잿길"
+    },
+    {
+      "step": 503,
+      "click": 86,
+      "h1": "회랑 물자 더미",
+      "selected": 1,
+      "count": 3,
+      "text": "수색 / 단서회랑물자더 바깥불빛을 읽는다회랑물자더 바깥불빛을 읽는다. 회랑물자그림자가 희미하게꺼지고, 편집괴회랑물자은 천장쪽으로 늦어진다. 그 틈에 회랑물자열쇠가 열린다.오염 수치"
+    },
+    {
+      "step": 504,
+      "click": 87,
+      "h1": "국회 앞 잿길",
+      "selected": 1,
+      "count": 3,
+      "text": "국회 앞 잿길"
+    },
+    {
+      "step": 521,
+      "click": 88,
+      "h1": "회랑 물자 더미",
+      "selected": 1,
+      "count": 3,
+      "text": "수색 / 단서회랑물자더 바깥불빛을 읽는다회랑물자더 바깥불빛을 읽는다. 회랑물자그림자가 희미하게꺼지고, 편집괴회랑물자은 천장쪽으로 늦어진다. 그 틈에 회랑물자열쇠가 열린다.오염 수치"
+    },
+    {
+      "step": 522,
+      "click": 89,
+      "h1": "국회 앞 잿길",
+      "selected": 1,
+      "count": 3,
+      "text": "국회 앞 잿길"
+    },
+    {
+      "step": 539,
+      "click": 90,
+      "h1": "회랑 물자 더미",
+      "selected": 1,
+      "count": 3,
+      "text": "수색 / 단서회랑물자더 바깥불빛을 읽는다회랑물자더 바깥불빛을 읽는다. 회랑물자그림자가 희미하게꺼지고, 편집괴회랑물자은 천장쪽으로 늦어진다. 그 틈에 회랑물자열쇠가 열린다.오염 수치"
+    },
+    {
+      "step": 540,
+      "h1": "ARC-P 봉인 절차 개시",
+      "h2": "",
+      "mainClass": "screen-container deadline-consequence-screen"
+    },
+    {
+      "step": 540,
+      "click": 91,
+      "h1": "ARC-P 봉인 절차 개시",
+      "selected": 0,
+      "count": 1,
+      "text": "기록을 묶고 계속 이동"
+    },
+    {
+      "step": 541,
+      "click": 92,
+      "h1": "국회 앞 잿길",
+      "selected": 1,
+      "count": 3,
+      "text": "국회 앞 잿길"
+    },
+    {
+      "step": 558,
+      "click": 93,
+      "h1": "회랑 물자 더미",
+      "selected": 1,
+      "count": 3,
+      "text": "수색 / 단서회랑물자더 바깥불빛을 읽는다회랑물자더 바깥불빛을 읽는다. 회랑물자그림자가 희미하게꺼지고, 편집괴회랑물자은 천장쪽으로 늦어진다. 그 틈에 회랑물자열쇠가 열린다.오염 수치"
+    },
+    {
+      "step": 559,
+      "click": 94,
+      "h1": "국회 앞 잿길",
+      "selected": 1,
+      "count": 3,
+      "text": "국회 앞 잿길"
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "schema": "donggrol.apr031.p2_p4_post_p1_direction.v1",
+  "frozen_at": "2026-08-06T00:00:00+09:00",
+  "source_fingerprint_sha256": "13810d39aa5e2a0eff2e99b64d0bd179a69edbbe0eacdb6225458779e72bb5e7",
+  "source_music_contract": "public/runtime-content/music-making.json",
+  "source_music_contract_sha256": "22e430c416d2940ac548d29183b71364a4c234b62c121839ca484fe87c4d1efa",
+  "runtime_audio_contract": "packages/app-runtime/src/audio/runtimeAudioManifest.ts",
+  "runtime_audio_contract_sha256": "19c4d3d4a590a2e1b04985a88dccf20d1a44259980bdfe4a9eac988eea22b0ff",
+  "status": "direction_frozen_waiting_for_p1_seal_and_qa_bundle",
+  "implementation_allowed": false,
+  "generation_allowed": false,
+  "runtime_mapping_allowed": false,
+  "required_predecessors": [
+    "P1 donggrol.part_completion_seal.v1 state=sealed and GO=true",
+    "P1 non-deployed Web QA bundle verified and exact hash bound"
+  ],
+  "part_order": ["P2", "P3", "P4"],
+  "long_track_count": 24,
+  "part_counts": { "P2": 7, "P3": 5, "P4": 12 },
+  "chapter_counts": {
+    "CH06": 1,
+    "CH07": 2,
+    "CH08": 1,
+    "CH09": 1,
+    "CH10": 2,
+    "CH11": 1,
+    "CH12": 1,
+    "CH13": 1,
+    "CH14": 1,
+    "CH15": 1,
+    "CH16": 1,
+    "CH17": 2,
+    "CH18": 2,
+    "CH19": 2,
+    "CH20": 5
+  },
+  "cues": [
+    {
+      "sequence": 1,
+      "asset_id": "bgm_p2_checkpoint",
+      "exact_filename": "bgm_p2_checkpoint.mp3",
+      "part_id": "P2",
+      "post_p1_chapter": "CH06",
+      "direction": "억류 명령 직후의 뜨거운 침묵과 검문소의 억눌린 압력"
+    },
+    {
+      "sequence": 2,
+      "asset_id": "bgm_p2_red_corridor",
+      "exact_filename": "bgm_p2_red_corridor.mp3",
+      "part_id": "P2",
+      "post_p1_chapter": "CH07",
+      "direction": "추격 meter 상승과 좁아지는 붉은 통로의 장면 박자"
+    },
+    {
+      "sequence": 3,
+      "asset_id": "bgm_p2_sunken_contract",
+      "exact_filename": "bgm_p2_sunken_contract.mp3",
+      "part_id": "P2",
+      "post_p1_chapter": "CH07",
+      "direction": "boss 임계치와 도주 판정이 잠기는 두 번째 추격 국면"
+    },
+    {
+      "sequence": 4,
+      "asset_id": "bgm_p2_ledger_lock",
+      "exact_filename": "bgm_p2_ledger_lock.mp3",
+      "part_id": "P2",
+      "post_p1_chapter": "CH08",
+      "direction": "장부 훼손과 위조가 복구 불가 조사 상태로 굳는 종이·기계 리듬"
+    },
+    {
+      "sequence": 5,
+      "asset_id": "bgm_p2_smoke_hold",
+      "exact_filename": "bgm_p2_smoke_hold.mp3",
+      "part_id": "P2",
+      "post_p1_chapter": "CH09",
+      "direction": "무성 구역에서 밸브·기침·이소란 대사 사이를 비워 두는 압박"
+    },
+    {
+      "sequence": 6,
+      "asset_id": "bgm_p2_broker_wake",
+      "exact_filename": "bgm_p2_broker_wake_v01.mp3",
+      "part_id": "P2",
+      "post_p1_chapter": "CH10",
+      "direction": "broker 선택의 대가와 불완전한 후일담"
+    },
+    {
+      "sequence": 7,
+      "asset_id": "bgm_p2_witness_ferry",
+      "exact_filename": "bgm_p2_witness_ferry_v01.mp3",
+      "part_id": "P2",
+      "post_p1_chapter": "CH10",
+      "direction": "order·witness 계보를 회수하는 증언과 이탈의 후일담"
+    },
+    {
+      "sequence": 8,
+      "asset_id": "bgm_p3_frozen_relay",
+      "exact_filename": "bgm_p3_frozen_relay.mp3",
+      "part_id": "P3",
+      "post_p1_chapter": "CH11",
+      "direction": "조사 신호를 찾아 증거 순서를 정렬하는 차가운 릴레이"
+    },
+    {
+      "sequence": 9,
+      "asset_id": "bgm_p3_bias_evidence",
+      "exact_filename": "bgm_p3_bias_evidence.mp3",
+      "part_id": "P3",
+      "post_p1_chapter": "CH12",
+      "direction": "대기열과 편향 점수 조작이 드러나는 비대칭 펄스"
+    },
+    {
+      "sequence": 10,
+      "asset_id": "bgm_p3_white_archive",
+      "exact_filename": "bgm_p3_white_archive.mp3",
+      "part_id": "P3",
+      "post_p1_chapter": "CH13",
+      "direction": "해동·온도 제한 시계와 증거 보존의 비가역 선택"
+    },
+    {
+      "sequence": 11,
+      "asset_id": "bgm_p3_power_sacrifice",
+      "exact_filename": "bgm_p3_power_sacrifice.mp3",
+      "part_id": "P3",
+      "post_p1_chapter": "CH14",
+      "direction": "연쇄 전력망이 끊길 때 화면에 남는 희생 비용"
+    },
+    {
+      "sequence": 12,
+      "asset_id": "bgm_p3_sealed_relay_climax",
+      "exact_filename": "bgm_p3_sealed_relay_climax.mp3",
+      "part_id": "P3",
+      "post_p1_chapter": "CH15",
+      "direction": "CH11~14의 증거·전력·희생을 하나의 누적 결말로 회수"
+    },
+    {
+      "sequence": 13,
+      "asset_id": "bgm_p4_fracture_harbor",
+      "exact_filename": "bgm_p4_fracture_harbor.mp3",
+      "part_id": "P4",
+      "post_p1_chapter": "CH16",
+      "direction": "승계 선택과 후계자에게 넘어가는 책임의 무게"
+    },
+    {
+      "sequence": 14,
+      "asset_id": "bgm_p4_sluice_capacity",
+      "exact_filename": "bgm_p4_sluice_capacity.mp3",
+      "part_id": "P4",
+      "post_p1_chapter": "CH17",
+      "direction": "게이트 수용량·명부 불일치가 숫자로 압박하는 첫 국면"
+    },
+    {
+      "sequence": 15,
+      "asset_id": "bgm_p4_gate_core",
+      "exact_filename": "bgm_p4_gate_core.mp3",
+      "part_id": "P4",
+      "post_p1_chapter": "CH17",
+      "direction": "폐쇄 압력과 책임 충돌이 임계치에 닿는 두 번째 국면"
+    },
+    {
+      "sequence": 16,
+      "asset_id": "bgm_p4_public_hearing",
+      "exact_filename": "bgm_p4_public_hearing.mp3",
+      "part_id": "P4",
+      "post_p1_chapter": "CH18",
+      "direction": "자백과 공개 청문이 군중에게 번지는 첫 국면"
+    },
+    {
+      "sequence": 17,
+      "asset_id": "bgm_p4_route_solidarity",
+      "exact_filename": "bgm_p4_route_solidarity.mp3",
+      "part_id": "P4",
+      "post_p1_chapter": "CH18",
+      "direction": "마이크 차단과 군중 개입이 CH19 판결 초안으로 이월되는 두 번째 국면"
+    },
+    {
+      "sequence": 18,
+      "asset_id": "bgm_p4_outpost_draft",
+      "exact_filename": "bgm_p4_outpost_draft.mp3",
+      "part_id": "P4",
+      "post_p1_chapter": "CH19",
+      "direction": "반론을 허용하지만 되돌릴 수 없는 판결 잠금의 예고"
+    },
+    {
+      "sequence": 19,
+      "asset_id": "bgm_p4_route_order",
+      "exact_filename": "bgm_p4_route_order.mp3",
+      "part_id": "P4",
+      "post_p1_chapter": "CH19",
+      "direction": "최종 반론과 책임 서명이 충돌하는 비가역 판결 국면"
+    },
+    {
+      "sequence": 20,
+      "asset_id": "bgm_p4_result_order",
+      "exact_filename": "bgm_p4_result_order.mp3",
+      "part_id": "P4",
+      "post_p1_chapter": "CH20",
+      "ending_sequence": 1,
+      "ending_id": "P4_END_ORDERED_SELECTION",
+      "direction": "질서 있는 선별의 독립 후일담"
+    },
+    {
+      "sequence": 21,
+      "asset_id": "bgm_p4_result_solidarity",
+      "exact_filename": "bgm_p4_result_solidarity.mp3",
+      "part_id": "P4",
+      "post_p1_chapter": "CH20",
+      "ending_sequence": 2,
+      "ending_id": "P4_END_GATE_BROKEN",
+      "direction": "부서진 게이트와 연대의 독립 후일담"
+    },
+    {
+      "sequence": 22,
+      "asset_id": "bgm_p4_result_witness",
+      "exact_filename": "bgm_p4_result_witness.mp3",
+      "part_id": "P4",
+      "post_p1_chapter": "CH20",
+      "ending_sequence": 3,
+      "ending_id": "P4_END_WITNESSED_REDESIGN",
+      "direction": "증언으로 다시 설계된 체계의 독립 후일담"
+    },
+    {
+      "sequence": 23,
+      "asset_id": "bgm_p4_final_verdict",
+      "exact_filename": "bgm_p4_final_verdict.mp3",
+      "part_id": "P4",
+      "post_p1_chapter": "CH20",
+      "ending_sequence": 4,
+      "ending_id": "P4_END_ARCHIVE_OF_ABSENCE",
+      "direction": "부재의 기록만 남은 독립 후일담"
+    },
+    {
+      "sequence": 24,
+      "asset_id": "bgm_p4_route_witness",
+      "exact_filename": "bgm_p4_route_witness.mp3",
+      "part_id": "P4",
+      "post_p1_chapter": "CH20",
+      "ending_sequence": 5,
+      "ending_id": "P4_END_LAST_RECEIVER",
+      "direction": "마지막 수신자가 홀로 신호를 이어 가는 독립 후일담"
+    }
+  ],
+  "derived_transition_cues": {
+    "counted_as_long_tracks": false,
+    "allowed_only_after_master_approval": true,
+    "source_relation_required": [
+      "source_asset_id",
+      "source_master_sha256",
+      "exact_edit_recipe",
+      "derived_file_sha256"
+    ],
+    "use": "결정·판결 직전 3~8초 전환 신호",
+    "new_generation_forbidden": true
+  },
+  "toss_ad_blackout": [
+    "critical_choice",
+    "battle",
+    "cutscene",
+    "authored_voice",
+    "ending"
+  ],
+  "preserved_interfaces": [
+    "existing JSON IDs",
+    "chapter order",
+    "SaveV2",
+    "P4 five ending IDs and order",
+    "24 existing long-track asset IDs"
+  ],
+  "human_listening_approved": false,
+  "release_approved": false
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "donggrol.part4.campaign_recall_assets.v1",
+  "generated_at": "2026-07-15T22:03:05.649Z",
+  "status": "three_campaign_recall_assets_bound_human_review_pending",
+  "assets": [
+    {
+      "asset_id": "ch20_recall_p1",
+      "chapter_id": "CH20",
+      "runtime_art_keys": [
+        "ch20_recall_p1"
+      ],
+      "src": "/generated/images/ch20_recall_p1.svg",
+      "width": 1600,
+      "height": 900,
+      "embedded_text_nodes": 0,
+      "shape_nodes": 47,
+      "bytes": 4630,
+      "sha256": "9e523d7f7cf1172b6c52b2e2e9728abac6d9fd278969cadbfde63ba562ba5aab",
+      "human_visual_quality_proven": false
+    },
+    {
+      "asset_id": "ch20_recall_p2",
+      "chapter_id": "CH20",
+      "runtime_art_keys": [
+        "ch20_recall_p2"
+      ],
+      "src": "/generated/images/ch20_recall_p2.svg",
+      "width": 1600,
+      "height": 900,
+      "embedded_text_nodes": 0,
+      "shape_nodes": 49,
+      "bytes": 5986,
+      "sha256": "7066f34fa8ed1fd40042e316cc5097df21c105db00b8b7fb15dd9b35d6e6e6b9",
+      "human_visual_quality_proven": false
+    },
+    {
+      "asset_id": "ch20_recall_p3",
+      "chapter_id": "CH20",
+      "runtime_art_keys": [
+        "ch20_recall_p3"
+      ],
+      "src": "/generated/images/ch20_recall_p3.svg",
+      "width": 1600,
+      "height": 900,
+      "embedded_text_nodes": 0,
+      "shape_nodes": 52,
+      "bytes": 5875,
+      "sha256": "d77d0e968fd32baa434d2ea546b66492ab2aa12ed43923a9b7162a8dcf8ffbc7",
+      "human_visual_quality_proven": false
+    }
+  ],
+  "human_visual_quality_proven": false,
+  "release_go_allowed": false
+}

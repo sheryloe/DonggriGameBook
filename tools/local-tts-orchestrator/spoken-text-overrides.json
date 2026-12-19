@@ -1,0 +1,31 @@
+{
+  "schema": "donggrol.local_tts_spoken_text_overrides.v1",
+  "source_text_mutation_allowed": false,
+  "overrides": [],
+  "retired": [
+    {
+      "ordinal": 98,
+      "source_sha256": "40fe33e17f1b2807dc7d3fa5952628ef54a3ea48f4f3d80f428fd92df8ba4ebc",
+      "spoken_text": "배송 터널은 빠르지만 오염 사를 몸으로 받아야 해.",
+      "reason": "game_stat_number_pronunciation",
+      "retired_at": "2026-09-08",
+      "retired_reason": "원문이 7단계(APR-DGB-QUEST-006)에서 숫자 없는 문장으로 재작성되어 source_sha256 가 잠금에 없음"
+    },
+    {
+      "ordinal": 118,
+      "source_sha256": "289f1cf7a7a6a1ee1827b19bb5b54158594c9711f5e6a7fa7474534e06f31812",
+      "spoken_text": "우회하면 빠르지만 소음 삼이 센터 아래까지 내려갈 거야.",
+      "reason": "game_stat_number_pronunciation",
+      "retired_at": "2026-09-08",
+      "retired_reason": "원문이 7단계(APR-DGB-QUEST-006)에서 숫자 없는 문장으로 재작성되어 source_sha256 가 잠금에 없음"
+    },
+    {
+      "ordinal": 122,
+      "source_sha256": "77f391b81d1a20debc96f0fe5e6551c0894e684bc99594f0fbee7df184fd54e4",
+      "spoken_text": "숨기면 조용하고, 모두에게 보내면 소음 칠을 각오해야 해.",
+      "reason": "game_stat_number_pronunciation",
+      "retired_at": "2026-09-08",
+      "retired_reason": "원문이 7단계(APR-DGB-QUEST-006)에서 숫자 없는 문장으로 재작성되어 source_sha256 가 잠금에 없음"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "schema": "donggrol.p4.voicebox_six_line_canary_listening_audit.v1",
+  "generated_at": "2026-08-02T06:29:19.823Z",
+  "status": "guarded_console_ready_human_listening_pending",
+  "pass": true,
+  "source_authority": {
+    "manifest_path": "F:\\DonggriPlatform_Asset\\codex\\logs\\DonggrolGameBook\\20260729-wave12-closeout\\P4_SIX_LINE_CANARY_V1.json",
+    "manifest_bytes": 13468,
+    "manifest_sha256": "245d4e69fbf018f41d8524686add4a4af3eeaff061058cd1f7daf86b1ac24b07",
+    "read_only": true
+  },
+  "technical_state": {
+    "row_count": 6,
+    "authority_exact_hash_count": 6,
+    "repo_exact_hash_count": 6,
+    "wav_parse_count": 6,
+    "sample_rate_hz": [
+      24000
+    ],
+    "channels": [
+      1
+    ],
+    "bits_per_sample": [
+      16
+    ],
+    "total_duration_seconds": 58.48,
+    "rows": [
+      {
+        "anchor_id": "tts_w11_021_shin_dogyeom_entry",
+        "speaker_label": "신도겸",
+        "preset_voice_id": "Uncle_Fu",
+        "filename": "tts_w11_021_shin_dogyeom_entry.v01.wav",
+        "bytes": 549164,
+        "sha256": "090a1680d0c76838a2f96cacbc6d95718e02e2f7aaa8f7e703771c5f02a522c0",
+        "duration_seconds": 11.44,
+        "sample_rate_hz": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "authority_exact_match": true,
+        "repo_exact_match": true
+      },
+      {
+        "anchor_id": "tts_w11_022_mo_eunjae_registry",
+        "speaker_label": "모은재",
+        "preset_voice_id": "Serena",
+        "filename": "tts_w11_022_mo_eunjae_registry.v01.wav",
+        "bytes": 142124,
+        "sha256": "02377cd5d69b51ba46c411e4b59e4a34d2c5b45a7ef02db4052cf4be03212977",
+        "duration_seconds": 2.96,
+        "sample_rate_hz": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "authority_exact_match": true,
+        "repo_exact_match": true
+      },
+      {
+        "anchor_id": "tts_w11_023_moon_rahee_registry",
+        "speaker_label": "문라희",
+        "preset_voice_id": "Sohee",
+        "filename": "tts_w11_023_moon_rahee_registry.v01.wav",
+        "bytes": 211244,
+        "sha256": "8d04594150e6dd99de68071f8e1ccd091aac311fdc3d80121d50a3bfc56cc77d",
+        "duration_seconds": 4.4,
+        "sample_rate_hz": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "authority_exact_match": true,
+        "repo_exact_match": true
+      },
+      {
+        "anchor_id": "tts_w11_037_shin_dogyeom_route",
+        "speaker_label": "신도겸",
+        "preset_voice_id": "Uncle_Fu",
+        "filename": "tts_w11_037_shin_dogyeom_route.v01.wav",
+        "bytes": 641324,
+        "sha256": "68d5974a28a0c1028332ea4926045ea7dcf7c994f48aa2294515096bff145916",
+        "duration_seconds": 13.36,
+        "sample_rate_hz": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "authority_exact_match": true,
+        "repo_exact_match": true
+      },
+      {
+        "anchor_id": "tts_w11_024_cha_munsik_entry",
+        "speaker_label": "차문식",
+        "preset_voice_id": "Uncle_Fu",
+        "filename": "tts_w11_024_cha_munsik_entry.v01.wav",
+        "bytes": 579884,
+        "sha256": "d05efdfb32b236ebcccee8beaaa012febfd88f145005aed3ef2d6343041ff832",
+        "duration_seconds": 12.08,
+        "sample_rate_hz": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "authority_exact_match": true,
+        "repo_exact_match": true
+      },
+      {
+        "anchor_id": "tts_w11_038_yoon_haein_ch19_route",
+        "speaker_label": "윤해인",
+        "preset_voice_id": "Sohee",
+        "filename": "tts_w11_038_yoon_haein_ch19_route.v01.wav",
+        "bytes": 683564,
+        "sha256": "687cdef192d7eff18669cfca04c20fe8ae2632bffb16c30d17cfc9f360443e0e",
+        "duration_seconds": 14.24,
+        "sample_rate_hz": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "authority_exact_match": true,
+        "repo_exact_match": true
+      }
+    ]
+  },
+  "artifacts": {
+    "console": {
+      "path": "docs/ops/P4_VOICEBOX_SIX_LINE_CANARY_LISTENING_CONSOLE.html",
+      "bytes": 32640,
+      "sha256": "bd6eb2c806ae49d6b4db664ccfd84840e5e7156ebd3217726ad7c88a8bf76dd6"
+    },
+    "blank_export_template": {
+      "path": "docs/ops/P4_VOICEBOX_SIX_LINE_CANARY_LISTENING_EXPORT.template.json",
+      "bytes": 12251,
+      "sha256": "5e0f43ed49e096fdd31415f15fa154e1a19c3efc89531ca69828971aad6b6159",
+      "template_only": true,
+      "use_as_proof": false
+    }
+  },
+  "required_human_fields_per_row": [
+    "full playback duration/ended",
+    "Korean pronunciation",
+    "emotion fit",
+    "role/preset conflict",
+    "critical defect count and notes",
+    "scene/casting notes",
+    "keep/regen decision"
+  ],
+  "protected_state": {
+    "completed_playback_count": 0,
+    "completed_assessment_count": 0,
+    "human_listening_completed": false,
+    "human_listening_approved": false,
+    "casting_approved": false,
+    "release_approved": false,
+    "next_batch_allowed": false,
+    "automatic_score_allowed": false,
+    "import_performed": false
+  },
+  "errors": [],
+  "next_safe_action": "Open the offline console, select the six exact WAVs from the read-only F canary directory, listen to every file end-to-end, enter independent human notes and keep/regen decisions, then submit the downloaded observation export for a separately approved review/import transition."
+}

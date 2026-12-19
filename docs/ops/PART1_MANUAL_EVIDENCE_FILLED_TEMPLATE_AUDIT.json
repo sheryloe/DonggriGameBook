@@ -1,0 +1,60 @@
+{
+  "schema": "donggrol.part1.manual_filled_template_audit.v1",
+  "generated_at": "2026-08-12T22:15:44.264Z",
+  "pass": true,
+  "template": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED.template.json",
+  "guide": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE.md",
+  "public_go_allowed": false,
+  "checks": [
+    {
+      "id": "TEMPLATE-001",
+      "requirement": "템플릿 schema, source packet, source fingerprint가 importer 계약과 일치한다.",
+      "pass": true,
+      "evidence": "schema=donggrol.part1.manual_evidence_export.v1, source=docs/ops/PART1_MANUAL_EVIDENCE_PACKET.html, generatedMatches=true, fingerprintMatches=true"
+    },
+    {
+      "id": "TEMPLATE-002",
+      "requirement": "TTS 20개 행은 준비되어 있지만 실제 점수는 비어 있다.",
+      "pass": true,
+      "evidence": "rows=20, scored=0"
+    },
+    {
+      "id": "TEMPLATE-003",
+      "requirement": "재생성 결정과 모바일 실증거는 pending/blank 상태라 GO로 오인되지 않는다.",
+      "pass": true,
+      "evidence": "regen=pending, assetManifest=docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json, assetFile=, firstThreeCompleted=, audio=pending, decision=pending, ready=false"
+    },
+    {
+      "id": "TEMPLATE-003A",
+      "requirement": "Manual session challenge fields must be copied from the current challenge packet but remain operator-locked.",
+      "pass": true,
+      "evidence": "nonce=31983E35192E8AF8, phrase=DGB-P1-31983E35192E8AF8, ack=false, visible=false, sidecar=true"
+    },
+    {
+      "id": "TEMPLATE-004",
+      "requirement": "가이드는 복사, template_only 전환, fingerprint 보존, 청취 점수, 비교 병합, asset manifest, doctor, import, 템플릿 금지선을 설명한다.",
+      "pass": true,
+      "evidence": "guideBytes=3618, missing="
+    },
+    {
+      "id": "TEMPLATE-005",
+      "requirement": "importer는 실제처럼 채워져도 template_only=true 입력을 거부한다.",
+      "pass": true,
+      "evidence": "exit=0, expectedRejected=true, valid=false, errors=3"
+    },
+    {
+      "id": "TEMPLATE-006",
+      "requirement": "템플릿은 현재 TTS 비교 packet을 참조하고 20/20 결정 입력을 요구한다.",
+      "pass": true,
+      "evidence": "comparisonPacket=docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.html, generatedMatches=true, decidedRows=0"
+    },
+    {
+      "id": "TEMPLATE-007",
+      "requirement": "사용자-facing 템플릿 안내와 JSON 안전 문구는 한국어로 읽히고 깨진 이전 문구를 포함하지 않는다.",
+      "pass": true,
+      "evidence": "importCommand=복사본을 docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json으로 저장한 뒤 npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json, safetyNote=이 파일은 입력 템플릿이다. 실제 인간 청취 점수, 실제 모바일 오디오 증거, 증거 파일 SHA-256, 수동 증거 후 리뷰가 채워지기 전에는 공개 테스트 GO 증거가 아니다., mojibakeSentinelsChecked=3"
+    }
+  ],
+  "failed": 0,
+  "note": "이 감사는 수동 증거 입력 템플릿이 현재 packet과 맞고, 실제 증거 없이 GO로 오인되지 않으며, 사용자-facing 안내가 한국어로 읽히는지 확인한다."
+}

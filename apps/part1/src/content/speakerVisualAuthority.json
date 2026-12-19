@@ -1,0 +1,59 @@
+{
+  "schema": "donggrol.p1_speaker_visual_authority.v1",
+  "fallback": {
+    "kind": "neutral-silhouette",
+    "label_ko": "신원 미확인 화자 실루엣"
+  },
+  "speakers": {
+    "npc_yoon_haein": {
+      "subject_id": "npc_yoon_haein",
+      "kind": "bust",
+      "runtime_path": "/generated/images/portrait_npc_yoon_haein_ch01_anchor.webp"
+    },
+    "npc_jung_noah": {
+      "subject_id": "npc_jung_noah",
+      "kind": "bust",
+      "runtime_path": "/generated/images/portrait_npc_jung_noah_ch01_support_v02.webp"
+    },
+    "npc_seo_jinseo": {
+      "subject_id": "npc_seo_jinseo",
+      "kind": "bust",
+      "runtime_path": "/generated/images/portrait_npc_seo_jinseo_ch02_support_v02.webp"
+    },
+    "npc_ahn_bogyeong": {
+      "subject_id": "npc_ahn_bogyeong",
+      "kind": "bust",
+      "runtime_path": "/generated/images/portrait_npc_ahn_bogyeong_ch03_anchor_v02.webp"
+    },
+    "npc_ryu_seon": {
+      "subject_id": "npc_ryu_seon",
+      "kind": "bust",
+      "runtime_path": "/generated/images/portrait_npc_ryu_seon_ch03_support_v02.webp"
+    },
+    "npc_han_somyeong": {
+      "subject_id": "npc_han_somyeong",
+      "kind": "bust",
+      "runtime_path": "/generated/images/portrait_npc_han_somyeong_ch04_anchor_v02.webp"
+    },
+    "npc_kim_ara": {
+      "subject_id": "npc_kim_ara",
+      "kind": "bust",
+      "runtime_path": "/generated/images/portrait_npc_kim_ara_ch05_anchor_v02.webp"
+    },
+    "npc_oh_taesik": {
+      "subject_id": "npc_oh_taesik",
+      "kind": "bust",
+      "runtime_path": "/generated/images/bust_npc_oh_taesik.png"
+    },
+    "npc_han_yeji": {
+      "subject_id": "npc_han_yeji",
+      "kind": "bust",
+      "runtime_path": "/generated/images/portrait_npc_han_yeji_ch01_support_v02.webp"
+    },
+    "npc_baek_dohyeong": {
+      "subject_id": "npc_baek_dohyeong",
+      "kind": "bust",
+      "runtime_path": "/generated/images/portrait_npc_baek_dohyeong_ch02_support_v02.webp"
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "schema": "donggrol.part2_3.visual_replacements.v1",
+  "generated_at": "2026-07-15T16:04:58.027Z",
+  "status": "runtime_replacements_generated_human_visual_review_pending",
+  "embedded_production_copy_remaining_in_replacements": false,
+  "human_visual_quality_proven": false,
+  "release_go_allowed": false,
+  "assets": [
+    {
+      "asset_id": "ch06_entry",
+      "part_id": "P2",
+      "chapter_id": "CH06",
+      "role": "entry",
+      "runtime_keys": [
+        "ch06_entry"
+      ],
+      "path": "public/generated/images/ch06_entry.svg",
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "visible_text_nodes": 0,
+      "shape_nodes": 60,
+      "sha256": "861a0d666cd4db90efec7f90a0c01d1b5e5a871c7855f70593ac1e4d96315ff3",
+      "bytes": 6893,
+      "human_visual_quality_proven": false,
+      "release_go_allowed": false
+    },
+    {
+      "asset_id": "ch06_route",
+      "part_id": "P2",
+      "chapter_id": "CH06",
+      "role": "route",
+      "runtime_keys": [
+        "ch06_route"
+      ],
+      "path": "public/generated/images/ch06_route.svg",
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "visible_text_nodes": 0,
+      "shape_nodes": 55,
+      "sha256": "1758d4a7f9489f6a5c174c3949c9e534b076c38dc0d681a3d8f3243528e1f917",
+      "bytes": 6114,
+      "human_visual_quality_proven": false,
+      "release_go_allowed": false
+    },
+    {
+      "asset_id": "ch06_boss",
+      "part_id": "P2",
+      "chapter_id": "CH06",
+      "role": "boss",
+      "runtime_keys": [
+        "ch06_boss"
+      ],
+      "path": "public/generated/images/ch06_boss.svg",
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "visible_text_nodes": 0,
+      "shape_nodes": 59,
+      "sha256": "3cec349c4471b5b4eb90af451f38021bef6dced150274d13c3d530c10fef3eda",
+      "bytes": 6453,
+      "human_visual_quality_proven": false,
+      "release_go_allowed": false
+    },
+    {
+      "asset_id": "ch11_entry",
+      "part_id": "P3",
+      "chapter_id": "CH11",
+      "role": "entry",
+      "runtime_keys": [
+        "ch11_entry"
+      ],
+      "path": "public/generated/images/ch11_entry.svg",
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "visible_text_nodes": 0,
+      "shape_nodes": 53,
+      "sha256": "a9618e539930d2f6f8622e4ce3f89912f459897d63d4bef6862837bb61216bab",
+      "bytes": 6251,
+      "human_visual_quality_proven": false,
+      "release_go_allowed": false
+    },
+    {
+      "asset_id": "ch11_route",
+      "part_id": "P3",
+      "chapter_id": "CH11",
+      "role": "route",
+      "runtime_keys": [
+        "ch11_route"
+      ],
+      "path": "public/generated/images/ch11_route.svg",
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "visible_text_nodes": 0,
+      "shape_nodes": 50,
+      "sha256": "fde29ec84e9142583fbd18825f9bb50a403d588412deafa3e26afc720228a3d6",
+      "bytes": 5711,
+      "human_visual_quality_proven": false,
+      "release_go_allowed": false
+    },
+    {
+      "asset_id": "ch11_boss",
+      "part_id": "P3",
+      "chapter_id": "CH11",
+      "role": "boss",
+      "runtime_keys": [
+        "ch11_boss"
+      ],
+      "path": "public/generated/images/ch11_boss.svg",
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "visible_text_nodes": 0,
+      "shape_nodes": 59,
+      "sha256": "5515dc05af664e0963a4e62a9ff6b514607251e00ec25cae2e2f38de3c796868",
+      "bytes": 6609,
+      "human_visual_quality_proven": false,
+      "release_go_allowed": false
+    }
+  ]
+}

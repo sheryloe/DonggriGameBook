@@ -1,0 +1,16 @@
+{
+  "schema": "donggrol.apr031.part1_lyria_bgm_review_surface.v2",
+  "generated_at": "2026-08-05T17:17:49.943Z",
+  "pass": true,
+  "host": "127.0.0.1",
+  "port": 43191,
+  "manifest_sha256": "7145d7904388a905c121841360aeba76f27723ff54303c096e9605ae73da76b6",
+  "slot_count": 8,
+  "baseline_audio_routes": 8,
+  "candidate_audio_routes_ready": 0,
+  "post_routes": 0,
+  "playback_telemetry_exported": true,
+  "accountable_human_export_ready": true,
+  "guarded_human_import_available": true,
+  "release_go_allowed": false
+}

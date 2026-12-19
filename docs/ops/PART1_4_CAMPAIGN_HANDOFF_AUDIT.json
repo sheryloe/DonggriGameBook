@@ -1,0 +1,110 @@
+{
+  "schema": "donggrol.part1_4.campaign_handoff_audit.v1",
+  "generated_at": "2026-09-18T03:53:41.624Z",
+  "pass": true,
+  "status": "same_origin_web_pwa_handoff_ready_toss_unproven",
+  "checks": [
+    {
+      "id": "HANDOFF-001",
+      "pass": true,
+      "detail": "same-origin Web/PWA shared handoff key exists"
+    },
+    {
+      "id": "HANDOFF-002",
+      "pass": true,
+      "detail": "record creation and target-part guard are explicit"
+    },
+    {
+      "id": "HANDOFF-003",
+      "pass": true,
+      "detail": "shared runtime terminal results persist and bootstrap/new run hydrate"
+    },
+    {
+      "id": "HANDOFF-004",
+      "pass": true,
+      "detail": "CH05->CH06:missing=none | CH10->CH11:missing=none | CH15->CH16:missing=none"
+    },
+    {
+      "id": "HANDOFF-005",
+      "pass": true,
+      "detail": "P2/P3/P4 keep one explicit standalone start path"
+    },
+    {
+      "id": "HANDOFF-006",
+      "pass": true,
+      "detail": "P1 custom runtime writes the shared schema from the CH05 final-result action"
+    },
+    {
+      "id": "HANDOFF-007",
+      "pass": true,
+      "detail": "P2 entry gates inherited categorical routes by handoff presence and uses string comparisons"
+    },
+    {
+      "id": "HANDOFF-008",
+      "pass": true,
+      "detail": "P3 entry partitions low/high inherited queue pressure while preserving exclusive standalone start"
+    }
+  ],
+  "boundaries": [
+    {
+      "source": "CH05",
+      "target": "CH06",
+      "targetPart": "P2",
+      "entry": "EV_CH06_ENTRY",
+      "carryover_keys": [
+        "route.truth",
+        "route.compassion",
+        "route.control",
+        "route.underworld",
+        "route.strain",
+        "campaign.P1.axis.record",
+        "campaign.P1.axis.rescue",
+        "campaign.P1.axis.order",
+        "campaign.P1.axis.debt"
+      ],
+      "missing_consumers": [],
+      "standalone_choice_count": 1,
+      "pass": true
+    },
+    {
+      "source": "CH10",
+      "target": "CH11",
+      "targetPart": "P3",
+      "entry": "EV_CH11_ENTRY",
+      "carryover_keys": [
+        "official_lane",
+        "broker_lane",
+        "witness_chain",
+        "capacity_ethics",
+        "harbor_force",
+        "flood_pressure",
+        "queue_pressure",
+        "pursuit_meter",
+        "stamp_auth"
+      ],
+      "missing_consumers": [],
+      "standalone_choice_count": 1,
+      "pass": true
+    },
+    {
+      "source": "CH15",
+      "target": "CH16",
+      "targetPart": "P4",
+      "entry": "EV_CH16_ENTRY",
+      "carryover_keys": [
+        "p3.route_access",
+        "p3.public_evidence",
+        "p3.medical_reserve",
+        "p3.power_margin",
+        "p3.sacrifice_load"
+      ],
+      "missing_consumers": [],
+      "standalone_choice_count": 1,
+      "pass": true
+    }
+  ],
+  "web_pwa_same_origin_ready": true,
+  "toss_cross_container_proven": false,
+  "toss_requirement": "Toss/WebView needs physical-device proof or a server/account handoff contract; localStorage evidence cannot satisfy it.",
+  "release_go_allowed": false
+}

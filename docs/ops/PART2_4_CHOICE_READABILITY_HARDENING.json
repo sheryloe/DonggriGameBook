@@ -1,0 +1,92 @@
+{
+  "schema": "donggrol.part2_4.choice_readability_hardening.v1",
+  "generated_at": "2026-07-15T22:03:06.256Z",
+  "changed_files": [],
+  "chapters": {
+    "CH06": {
+      "part_id": "P2",
+      "decision_choices": 31,
+      "label_fields_written": 0
+    },
+    "CH07": {
+      "part_id": "P2",
+      "decision_choices": 24,
+      "label_fields_written": 0
+    },
+    "CH08": {
+      "part_id": "P2",
+      "decision_choices": 24,
+      "label_fields_written": 0
+    },
+    "CH09": {
+      "part_id": "P2",
+      "decision_choices": 24,
+      "label_fields_written": 0
+    },
+    "CH10": {
+      "part_id": "P2",
+      "decision_choices": 36,
+      "label_fields_written": 0
+    },
+    "CH11": {
+      "part_id": "P3",
+      "decision_choices": 28,
+      "label_fields_written": 0
+    },
+    "CH12": {
+      "part_id": "P3",
+      "decision_choices": 22,
+      "label_fields_written": 0
+    },
+    "CH13": {
+      "part_id": "P3",
+      "decision_choices": 22,
+      "label_fields_written": 0
+    },
+    "CH14": {
+      "part_id": "P3",
+      "decision_choices": 22,
+      "label_fields_written": 0
+    },
+    "CH15": {
+      "part_id": "P3",
+      "decision_choices": 27,
+      "label_fields_written": 0
+    },
+    "CH16": {
+      "part_id": "P4",
+      "decision_choices": 26,
+      "label_fields_written": 0
+    },
+    "CH17": {
+      "part_id": "P4",
+      "decision_choices": 22,
+      "label_fields_written": 0
+    },
+    "CH18": {
+      "part_id": "P4",
+      "decision_choices": 27,
+      "label_fields_written": 0
+    },
+    "CH19": {
+      "part_id": "P4",
+      "decision_choices": 25,
+      "label_fields_written": 0
+    },
+    "CH20": {
+      "part_id": "P4",
+      "decision_choices": 45,
+      "label_fields_written": 0
+    }
+  },
+  "protected_contract": [
+    "chapter IDs",
+    "event IDs",
+    "choice IDs",
+    "existing authored consequence labels outside explicit CH06/CH11 overrides",
+    "all next-event destinations",
+    "all existing effects except explicit CH06 fairness additions, P3 route-boundary consolidation, and P4 duplicate merges"
+  ],
+  "human_agency_proven": false,
+  "release_go_allowed": false
+}

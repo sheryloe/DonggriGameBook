@@ -1,0 +1,10 @@
+{
+  "generated_by": "scripts/story/placeholder-leak-manifest.mjs",
+  "note": "조립기가 장소를 못 찾았을 때 쓴 폴백 「그곳」 이 렌더 문자열에 그대로 남은 자리. 한 줄은 템플릿 콜론까지 남아 원래 슬롯이 「<장소>: …」 였음을 보여 준다.",
+  "totals": {
+    "lines": 0,
+    "by_kind": {},
+    "by_chapter": {}
+  },
+  "rows": []
+}

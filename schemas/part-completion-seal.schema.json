@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "donggrol.part_completion_seal.v1",
+  "title": "DonggrolGameBook Part Completion Seal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "generated_at",
+    "seal_state",
+    "part_id",
+    "chapter_range",
+    "source_fingerprint",
+    "manifest_hashes",
+    "automatic_qa_hash",
+    "human_evidence_ids",
+    "human_evidence_lanes",
+    "score_950",
+    "items_48_plus",
+    "bundle_path",
+    "bundle_hash",
+    "bundle_bytes",
+    "go_status",
+    "blockers"
+  ],
+  "properties": {
+    "schema": {
+      "const": "donggrol.part_completion_seal.v1"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "seal_state": {
+      "enum": ["draft", "bundle_eligible", "sealed"]
+    },
+    "part_id": {
+      "enum": ["P1", "P2", "P3", "P4"]
+    },
+    "chapter_range": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "string", "pattern": "^CH(0[1-9]|1[0-9]|20)$" },
+        { "type": "string", "pattern": "^CH(0[1-9]|1[0-9]|20)$" }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "source_fingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "sha256", "files"],
+      "properties": {
+        "algorithm": { "const": "sha256-stable-path-content-v1" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "bytes", "sha256"],
+            "properties": {
+              "path": { "type": "string", "minLength": 1 },
+              "bytes": { "type": "integer", "minimum": 0 },
+              "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            }
+          }
+        }
+      }
+    },
+    "manifest_hashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["content", "image", "voice", "bgm"],
+      "properties": {
+        "content": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "image": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "voice": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "bgm": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "automatic_qa_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "human_evidence_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "human_evidence_lanes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["audio", "visual", "blind_playtest", "physical_device", "web_pwa", "toss_webview", "toss_ad_blackout", "save_restore", "hardware_back"],
+      "properties": {
+        "audio": { "$ref": "#/$defs/humanLane" },
+        "visual": { "$ref": "#/$defs/humanLane" },
+        "blind_playtest": { "$ref": "#/$defs/humanLane" },
+        "physical_device": { "$ref": "#/$defs/humanLane" },
+        "web_pwa": { "$ref": "#/$defs/humanLane" },
+        "toss_webview": { "$ref": "#/$defs/humanLane" },
+        "toss_ad_blackout": { "$ref": "#/$defs/humanLane" },
+        "save_restore": { "$ref": "#/$defs/humanLane" },
+        "hardware_back": { "$ref": "#/$defs/humanLane" }
+      }
+    },
+    "score_950": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "items_48_plus": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "bundle_path": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "bundle_hash": {
+      "type": ["string", "null"],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "bundle_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "go_status": {
+      "enum": ["GO", "NO_GO"]
+    },
+    "blockers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "$defs": {
+    "humanLane": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["proven", "evidence_ids"],
+      "properties": {
+        "proven": { "type": "boolean" },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "allOf": [{
+        "if": { "properties": { "proven": { "const": true } }, "required": ["proven"] },
+        "then": { "properties": { "evidence_ids": { "minItems": 1 } } }
+      }]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "go_status": { "const": "GO" }
+        },
+        "required": ["go_status"]
+      },
+      "then": {
+        "properties": {
+          "seal_state": { "const": "sealed" },
+          "score_950": { "minimum": 950 },
+          "items_48_plus": { "const": 20 },
+          "bundle_path": { "type": "string", "minLength": 1 },
+          "bundle_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "bundle_bytes": { "minimum": 1 },
+          "human_evidence_ids": { "minItems": 1 },
+          "blockers": { "maxItems": 0 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "seal_state": { "const": "draft" }
+        },
+        "required": ["seal_state"]
+      },
+      "then": {
+        "properties": {
+          "go_status": { "const": "NO_GO" },
+          "bundle_path": { "type": "null" },
+          "bundle_hash": { "type": "null" },
+          "bundle_bytes": { "const": 0 },
+          "blockers": {
+            "minItems": 1,
+            "not": { "contains": { "const": "web_qa_bundle_pending" } }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "seal_state": { "const": "bundle_eligible" }
+        },
+        "required": ["seal_state"]
+      },
+      "then": {
+        "properties": {
+          "go_status": { "const": "NO_GO" },
+          "bundle_path": { "type": "null" },
+          "bundle_hash": { "type": "null" },
+          "bundle_bytes": { "const": 0 },
+          "blockers": {
+            "prefixItems": [{ "const": "web_qa_bundle_pending" }],
+            "items": false,
+            "minItems": 1,
+            "maxItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

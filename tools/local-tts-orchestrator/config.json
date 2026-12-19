@@ -1,0 +1,67 @@
+{
+  "schema": "donggrol.local_tts_orchestrator.v1",
+  "name": "Donggrol TriVoice v1",
+  "mode": "local_only",
+  "line_lock": "docs/ops/PART1_TTS_DIALOGUE_LINE_LOCK.json",
+  "speaker_profiles": "tools/local-tts-orchestrator/speaker-profiles.json",
+  "spoken_text_overrides": "tools/local-tts-orchestrator/spoken-text-overrides.json",
+  "candidate_root": "F:\\DonggriPlatform_Asset\\runtime\\DonggrolGameBook\\tts-orchestrator\\trivoice-v1",
+  "generation_authorized": false,
+  "production_routing_authorized": false,
+  "runtime_promotion_authorized": false,
+  "hardware": {
+    "gpu": "NVIDIA GeForce GTX 1660 Ti",
+    "vram_mib": 6144,
+    "max_concurrent_gpu_engines": 1,
+    "batch_size": 1
+  },
+  "engines": [
+    {
+      "id": "qwen3-tts-0.6b-base",
+      "rank": 1,
+      "role": "default_and_instructional_acting",
+      "python": "F:\\DonggriPlatform_Asset\\tools\\voice\\Qwen3TTS06B\\.venv\\Scripts\\python.exe",
+      "model_root": "E:\\DonggriPlatform_Asset\\models\\tts\\Qwen3-TTS-12Hz-0.6B-Base\\model",
+      "model_id": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+      "expected_package": "qwen-tts",
+      "precision": "runtime_probe_required",
+      "local_only": true,
+      "model_revision": "local-snapshot-2026-09 (E:\\...\\Qwen3-TTS-12Hz-0.6B-Base\\model, config.json sha 2e714c787c8edb98)",
+      "pinned_by": "APR-DGB-QWEN-002"
+    },
+    {
+      "id": "cosyvoice3-0.5b",
+      "rank": 2,
+      "role": "long_line_and_prosody_specialist",
+      "python": "F:\\DonggriPlatform_Asset\\tools\\voice\\CosyVoice3-P1-v1\\venv\\Scripts\\python.exe",
+      "model_root": "E:\\DonggriPlatform_Asset\\models\\tts\\Fun-CosyVoice3-0.5B-2512\\29e01c4e8d000f4bcd70751be16fa94bf3d85a18",
+      "source_root": "F:\\DonggriPlatform_Asset\\tools\\voice\\CosyVoice3-P1-v1\\source",
+      "model_id": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+      "expected_package": "cosyvoice",
+      "precision": "runtime_probe_required",
+      "local_only": true
+    },
+    {
+      "id": "gpt-sovits-v2",
+      "rank": 3,
+      "role": "speaker_identity_and_emotional_reference_specialist",
+      "python": "F:\\DonggriPlatform_Asset\\tools\\voice\\GPT-SoVITS-V2\\venv\\Scripts\\python.exe",
+      "model_root": "E:\\DonggriPlatform_Asset\\models\\tts\\GPT-SoVITS-V2",
+      "source_root": "F:\\DonggriPlatform_Asset\\tools\\voice\\GPT-SoVITS-V2\\source",
+      "model_id": "GPT-SoVITS/V2",
+      "expected_package": "GPT_SoVITS",
+      "precision": "runtime_probe_required",
+      "local_only": true
+    }
+  ],
+  "candidate_policy": {
+    "canary_mode": "all_three_engines_per_line",
+    "production_mode": "speaker_primary_with_ordered_fallback",
+    "output_collision": "fail_closed",
+    "require_source_sha256": true,
+    "require_reference_sha256": true,
+    "require_fixed_seed": true,
+    "require_human_listening_for_selection": true,
+    "allow_waveform_blending": false
+  }
+}

@@ -1,0 +1,426 @@
+{
+  "schema": "donggrol.toss_first_release_contract_audit.v1",
+  "generated_at": "2026-08-02T13:24:33.743Z",
+  "pass": true,
+  "approval_ref": "APR-026",
+  "task_id": "T-111",
+  "surface_contract": {
+    "event_name": "donggrol:toss-surface-state",
+    "schema": "donggrol.toss_surface_state.v1",
+    "fail_closed_default": true
+  },
+  "release_contract": {
+    "schema": "donggrol.toss_release_manifest.v1",
+    "manifest_sha256": "25467d05558e0db50f2356f70f97353b3049d9f4c100831ee5d22fdf55fe3d78",
+    "allowed_parts": [],
+    "release_stage": "draft",
+    "staged_ait_eligible": false,
+    "release_go": "NO_GO"
+  },
+  "rubric": {
+    "row_count": 20,
+    "maximum_score": 1000,
+    "per_row_floor": 48,
+    "sha256": "9f1d73bae50503b7627493b75c6db0633aac036763cd65d4cbf439f2b0154884",
+    "rows": [
+      {
+        "id": "950-01",
+        "title": "First 30-second hook",
+        "lens": "early retention",
+        "proof_class": "automatic",
+        "maximum_score": 50,
+        "release_floor": 48
+      },
+      {
+        "id": "950-02",
+        "title": "First 3-minute retention",
+        "lens": "early retention",
+        "proof_class": "automatic",
+        "maximum_score": 50,
+        "release_floor": 48
+      },
+      {
+        "id": "950-03",
+        "title": "Choice clarity",
+        "lens": "choice UX",
+        "proof_class": "automatic",
+        "maximum_score": 50,
+        "release_floor": 48
+      },
+      {
+        "id": "950-04",
+        "title": "Felt agency",
+        "lens": "systems narrative",
+        "proof_class": "automatic",
+        "maximum_score": 50,
+        "release_floor": 48
+      },
+      {
+        "id": "950-05",
+        "title": "Fairness and trust parity",
+        "lens": "player trust",
+        "proof_class": "manual_required",
+        "maximum_score": 50,
+        "release_floor": 48
+      },
+      {
+        "id": "950-06",
+        "title": "Chapter variety",
+        "lens": "story structure",
+        "proof_class": "automatic",
+        "maximum_score": 50,
+        "release_floor": 48
+      },
+      {
+        "id": "950-07",
+        "title": "Boss and climax freshness",
+        "lens": "climax design",
+        "proof_class": "automatic",
+        "maximum_score": 50,
+        "release_floor": 48
+      },
+      {
+        "id": "950-08",
+        "title": "Horror atmosphere",
+        "lens": "mood and sensory writing",
+        "proof_class": "automatic",
+        "maximum_score": 50,
+        "release_floor": 48
+      },
+      {
+        "id": "950-09",
+        "title": "NPC voice and text cadence",
+        "lens": "app-game writing",
+        "proof_class": "automatic",
+        "maximum_score": 50,
+        "release_floor": 48
+      },
+      {
+        "id": "950-10",
+        "title": "Replay motivation",
+        "lens": "replay value",
+        "proof_class": "automatic",
+        "maximum_score": 50,
+        "release_floor": 48
+      },
+      {
+        "id": "950-11",
+        "title": "BGM fit",
+        "lens": "audio direction",
+        "proof_class": "automatic",
+        "maximum_score": 50,
+        "release_floor": 48
+      },
+      {
+        "id": "950-12",
+        "title": "BGM variety and distribution",
+        "lens": "audio direction",
+        "proof_class": "automatic",
+        "maximum_score": 50,
+        "release_floor": 48
+      },
+      {
+        "id": "950-13",
+        "title": "SFX weight and responsiveness",
+        "lens": "audio feedback",
+        "proof_class": "automatic",
+        "maximum_score": 50,
+        "release_floor": 48
+      },
+      {
+        "id": "950-14",
+        "title": "TTS human listening readiness",
+        "lens": "voice quality",
+        "proof_class": "manual_required",
+        "maximum_score": 50,
+        "release_floor": 48
+      },
+      {
+        "id": "950-15",
+        "title": "Audio controls",
+        "lens": "mobile audio UX",
+        "proof_class": "automatic",
+        "maximum_score": 50,
+        "release_floor": 48
+      },
+      {
+        "id": "950-16",
+        "title": "Mobile layout",
+        "lens": "mobile UX",
+        "proof_class": "automatic",
+        "maximum_score": 50,
+        "release_floor": 48
+      },
+      {
+        "id": "950-17",
+        "title": "Toss/WebView back behavior",
+        "lens": "Toss in-app feasibility",
+        "proof_class": "manual_required",
+        "maximum_score": 50,
+        "release_floor": 48
+      },
+      {
+        "id": "950-18",
+        "title": "Background lifecycle",
+        "lens": "Toss in-app feasibility",
+        "proof_class": "automatic",
+        "maximum_score": 50,
+        "release_floor": 48
+      },
+      {
+        "id": "950-19",
+        "title": "Saved-session resume",
+        "lens": "Toss in-app feasibility",
+        "proof_class": "automatic",
+        "maximum_score": 50,
+        "release_floor": 48
+      },
+      {
+        "id": "950-20",
+        "title": "Release evidence and no-false-GO boundary",
+        "lens": "release readiness",
+        "proof_class": "manual_required",
+        "maximum_score": 50,
+        "release_floor": 48
+      }
+    ]
+  },
+  "current_part_states": [
+    {
+      "part_id": "P1",
+      "seal_state": "draft",
+      "release_evidence_score": 787,
+      "rows_48_plus": 16,
+      "human_evidence_proven": false,
+      "physical_device_proven": false,
+      "included": false
+    },
+    {
+      "part_id": "P2",
+      "seal_state": "draft",
+      "release_evidence_score": 0,
+      "rows_48_plus": 0,
+      "human_evidence_proven": false,
+      "physical_device_proven": false,
+      "included": false
+    },
+    {
+      "part_id": "P3",
+      "seal_state": "draft",
+      "release_evidence_score": 0,
+      "rows_48_plus": 0,
+      "human_evidence_proven": false,
+      "physical_device_proven": false,
+      "included": false
+    },
+    {
+      "part_id": "P4",
+      "seal_state": "draft",
+      "release_evidence_score": 0,
+      "rows_48_plus": 0,
+      "human_evidence_proven": false,
+      "physical_device_proven": false,
+      "included": false
+    }
+  ],
+  "locked_routes": {
+    "P1": {
+      "allowed": false,
+      "requested_part_id": "P1",
+      "redirect_to": "/",
+      "reason": "locked_or_unsealed_part"
+    },
+    "P2": {
+      "allowed": false,
+      "requested_part_id": "P2",
+      "redirect_to": "/",
+      "reason": "locked_or_unsealed_part"
+    },
+    "P3": {
+      "allowed": false,
+      "requested_part_id": "P3",
+      "redirect_to": "/",
+      "reason": "locked_or_unsealed_part"
+    },
+    "P4": {
+      "allowed": false,
+      "requested_part_id": "P4",
+      "redirect_to": "/",
+      "reason": "locked_or_unsealed_part"
+    }
+  },
+  "checks": [
+    {
+      "id": "TOSS-REL-001",
+      "pass": true,
+      "detail": "event=donggrol:toss-surface-state; schema=donggrol.toss_surface_state.v1"
+    },
+    {
+      "id": "TOSS-REL-002",
+      "pass": true,
+      "detail": "missing, forged-name, loading/cutscene/combat/event-blackout/modal, and ineligible-screen states default to ad_eligible=false"
+    },
+    {
+      "id": "TOSS-REL-003",
+      "pass": true,
+      "detail": "schema=donggrol.toss_release_manifest.v1; semanticErrors=0"
+    },
+    {
+      "id": "TOSS-REL-004",
+      "pass": true,
+      "detail": "rows=20; maximum=1000; floor=48; rubricSha256=9f1d73bae50503b7627493b75c6db0633aac036763cd65d4cbf439f2b0154884"
+    },
+    {
+      "id": "TOSS-REL-005",
+      "pass": true,
+      "detail": "unsealed/direct-link Parts are redirected to the locked catalog"
+    },
+    {
+      "id": "TOSS-REL-006",
+      "pass": true,
+      "detail": "current human and physical-device proof remains false and empty"
+    },
+    {
+      "id": "TOSS-REL-007",
+      "pass": true,
+      "detail": "ad state cannot add score/GO and unsupported/no-fill/failure leaves gameplay independent"
+    },
+    {
+      "id": "TOSS-REL-008",
+      "pass": true,
+      "detail": "no staged AIT or campaign-final GO exists before sealed prefix and campaign 970"
+    },
+    {
+      "id": "TOSS-REL-009",
+      "pass": true,
+      "detail": "negativeMutations=9/9"
+    },
+    {
+      "id": "TOSS-REL-010",
+      "pass": true,
+      "detail": "Part seal, source-set, and asset-closure hashes are bound with SHA-256"
+    }
+  ],
+  "negative_mutations": [
+    {
+      "id": "false_release_score",
+      "caught": true,
+      "schema_pass": true,
+      "semantic_errors": [
+        "P1_part_seal_binding_mismatch"
+      ],
+      "expected_signals": [
+        "P1_part_seal_binding_mismatch"
+      ]
+    },
+    {
+      "id": "forged_human_proof",
+      "caught": true,
+      "schema_pass": true,
+      "semantic_errors": [
+        "P1_part_seal_binding_mismatch"
+      ],
+      "expected_signals": [
+        "P1_part_seal_binding_mismatch"
+      ]
+    },
+    {
+      "id": "forged_physical_device_proof",
+      "caught": true,
+      "schema_pass": true,
+      "semantic_errors": [
+        "P1_part_seal_binding_mismatch"
+      ],
+      "expected_signals": [
+        "P1_part_seal_binding_mismatch"
+      ]
+    },
+    {
+      "id": "direct_link_unsealed_part",
+      "caught": true,
+      "schema_pass": true,
+      "semantic_errors": [
+        "P1_unsealed_or_evidence_incomplete",
+        "release_candidate_state_mismatch",
+        "release_blockers_mismatch"
+      ],
+      "expected_signals": [
+        "P1_unsealed_or_evidence_incomplete",
+        "staged_ait_eligibility_mismatch"
+      ]
+    },
+    {
+      "id": "test_id_in_release",
+      "caught": true,
+      "schema_pass": false,
+      "semantic_errors": [
+        "release_candidate_requires_production_ad",
+        "release_candidate_state_mismatch"
+      ],
+      "expected_signals": [
+        "release_candidate_requires_production_ad"
+      ]
+    },
+    {
+      "id": "missing_production_id",
+      "caught": true,
+      "schema_pass": false,
+      "semantic_errors": [
+        "release_candidate_requires_production_ad",
+        "production_ad_id_invalid",
+        "release_candidate_state_mismatch"
+      ],
+      "expected_signals": [
+        "release_candidate_requires_production_ad",
+        "production_ad_id_invalid"
+      ]
+    },
+    {
+      "id": "ad_derived_score_and_go",
+      "caught": true,
+      "schema_pass": false,
+      "semantic_errors": [
+        "ad_score_contribution_forbidden",
+        "ad_go_contribution_forbidden"
+      ],
+      "expected_signals": [
+        "ad_score_contribution_forbidden",
+        "ad_go_contribution_forbidden"
+      ]
+    },
+    {
+      "id": "premature_staged_ait",
+      "caught": true,
+      "schema_pass": true,
+      "semantic_errors": [
+        "release_candidate_requires_production_ad",
+        "staged_ait_eligibility_mismatch",
+        "premature_staged_ait",
+        "bundle_part_set_mismatch",
+        "bundle_file_missing"
+      ],
+      "expected_signals": [
+        "premature_staged_ait"
+      ]
+    },
+    {
+      "id": "campaign_final_before_four_seals_and_970",
+      "caught": true,
+      "schema_pass": true,
+      "semantic_errors": [
+        "P1_unsealed_or_evidence_incomplete",
+        "P2_unsealed_or_evidence_incomplete",
+        "P3_unsealed_or_evidence_incomplete",
+        "P4_unsealed_or_evidence_incomplete",
+        "campaign_970_authority_mismatch",
+        "campaign_final_before_four_seals_and_970",
+        "release_candidate_state_mismatch",
+        "release_blockers_mismatch"
+      ],
+      "expected_signals": [
+        "campaign_970_authority_mismatch",
+        "campaign_final_before_four_seals_and_970"
+      ]
+    }
+  ]
+}

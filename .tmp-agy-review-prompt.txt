@@ -1,0 +1,19 @@
+You are reviewing a Korean apocalypse text web gamebook ("동그롤 게임북 · 서울 기록선", Part 1, apps/part1). The reviewer's lens is a first-time PLAYER on a phone (375px) and on desktop. The project scores player impression on a 100-row scorecard (currently ~8,170/10,000, target 9,500). Your job: find player-visible defects in the attached React/TypeScript source that would make a player frown, and propose minimal fixes. Read-only: propose, do not edit.
+
+Look specifically for:
+1. Korean UI copy that reads as system/designer vocabulary rather than in-world language (예: 「선택지」「루트」「수치」「플래그」「판정」「진행」「확정」「스탯」「슬롯」「런타임」 in player-facing strings), or English identifiers leaking into the UI (event ids, item ids, stat keys like route.truth, npc_ ids).
+2. Values that can render as "+0", "-0", "NaN", "undefined", "null", "0/0", "0시간", empty parentheses, or a label with no value.
+3. The same fact shown twice on one screen.
+4. Buttons/labels that don't say what will happen, or whose wording contradicts what the handler does.
+5. Dead-end states: places where the player cannot tell what to do next, or a control disappears without explanation.
+6. Phone-width (375px) layout risks: fixed pixel widths, grids with min widths > 340px, nowrap on long Korean, buttons that will overflow.
+7. Feedback gaps: an action that changes state without any on-screen confirmation.
+8. Inconsistent naming for the same thing across screens (e.g. 「감염 위험」 vs 「감염 노출」; 「추가 탐색」 vs 「다시 뒤지기」; 「은신처」 vs 「거점」).
+9. Generated sentences (template literals) that can produce broken Korean grammar or particles (은/는, 이/가, 을/를) when a variable is substituted.
+
+Output format (Korean or English, be concrete): up to 15 findings ranked by player impact. For each:
+- file:line (approximate line ok) and the exact string or expression
+- What the player sees
+- Why it hurts
+- Minimal fix (one or two sentences, code snippet optional)
+Skip anything you cannot ground in the attached source. Do not report things that are clearly intentional design. Do not claim tests or builds pass.

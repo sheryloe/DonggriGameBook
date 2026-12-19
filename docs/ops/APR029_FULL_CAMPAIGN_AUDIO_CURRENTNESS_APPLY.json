@@ -1,0 +1,15 @@
+{
+  "schema": "donggrol.apr029.full_campaign_audio_currentness_apply.v1",
+  "mode": "apply",
+  "pass": true,
+  "before_sha256": "c3dec7534820ceaeb30dfbc6279ed3d947116b1962839e8b71e0191438d94d81",
+  "after_sha256": "24ec883303001e6413a2dc85af4c7f6a09493d31fd1c0a48031de62eefe30005",
+  "checks": {
+    "four_channel_detail": true,
+    "generated_bgm_no_longer_breaks_truth": true,
+    "human_gate_explicit": true,
+    "required_files_reported": true
+  },
+  "human_evidence_created": false,
+  "release_go_allowed": false
+}

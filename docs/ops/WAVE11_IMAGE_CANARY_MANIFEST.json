@@ -1,0 +1,76 @@
+{
+  "schema": "donggrol.wave11.image_canary_manifest.v1",
+  "created_at": "2026-07-28",
+  "generator": "openai-built-in-imagegen",
+  "style_contract": {
+    "direction": "cinematic photorealistic Korean coastal disaster thriller",
+    "reference_asset": "public/generated/images/bg_ch01_yeouido_ash_primary.webp",
+    "visible_text_allowed": false,
+    "logos_allowed": false,
+    "human_visual_approval": true
+  },
+  "human_approval": {
+    "approved_at": "2026-07-29T13:25:57+09:00",
+    "approval_source": "explicit-user-approval",
+    "scope": "exact-runtime-path-byte-count-and-sha256",
+    "approved_asset_count": 3
+  },
+  "assets": [
+    {
+      "asset_id": "wave11_ch18_hearing_canary",
+      "part_id": "P4",
+      "chapter_id": "CH18",
+      "scene_purpose": "public hearing environment and multi-NPC testimony focal point",
+      "runtime_art_keys": [
+        "ch18_hearing"
+      ],
+      "source_generation_path": "C:/Users/wlflq/.codex/generated_images/019fa59d-c1d7-7801-af87-8293fabec64f/call_4DJ9kro4gN4yx1NY5biVVI9i.png",
+      "runtime_path": "public/generated/images/p4_wave11_ch18_hearing_canary_v01.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2665587,
+      "sha256": "aacf45ba1e81b02c7c04db525b2ed538c792ec8ebf318699f7f3663b2fa1fbb1",
+      "technical_inspection": "passed",
+      "human_visual_approval": true
+    },
+    {
+      "asset_id": "wave11_ch19_cha_munsik_canary",
+      "part_id": "P4",
+      "chapter_id": "CH19",
+      "scene_purpose": "Cha Munsik political confrontation portrait",
+      "runtime_art_keys": [
+        "portrait_cha_munsik"
+      ],
+      "source_generation_path": "C:/Users/wlflq/.codex/generated_images/019fa59d-c1d7-7801-af87-8293fabec64f/call_kqvi1EjYo7Sw5ScjzzLNQmxr.png",
+      "runtime_path": "public/generated/images/p4_wave11_cha_munsik_portrait_canary_v01.png",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 1912570,
+      "sha256": "76739a99a80d3890d726403a26507c932b10721dda7e9e6d526d2eab72b9ad80",
+      "technical_inspection": "passed",
+      "human_visual_approval": true
+    },
+    {
+      "asset_id": "wave11_ch20_gate_warden_canary",
+      "part_id": "P4",
+      "chapter_id": "CH20",
+      "scene_purpose": "final gate-enforcement threat and boss splash",
+      "runtime_art_keys": [
+        "ch20_boss",
+        "boss_gate_executor",
+        "threat_dokdo_gate_warden"
+      ],
+      "source_generation_path": "C:/Users/wlflq/.codex/generated_images/019fa59d-c1d7-7801-af87-8293fabec64f/call_GTet4bBEULlkeQ9qpGkDoXt7.png",
+      "runtime_path": "public/generated/images/p4_wave11_gate_warden_canary_v01.png",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 2461786,
+      "sha256": "161b64d29c77108f9f7ef8ac0fb854ead69dce4551ea9740510143a71d29b9de",
+      "technical_inspection": "passed",
+      "human_visual_approval": true
+    }
+  ],
+  "technical_ready": true,
+  "visual_quality_proven": true,
+  "release_go_allowed": false
+}

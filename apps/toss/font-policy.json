@@ -1,0 +1,26 @@
+{
+  "schema": "donggrol.toss_font_policy.v1",
+  "scope": "apps/toss",
+  "strategy": "os-system-stack",
+  "external_font_requests_allowed": [],
+  "bundled_font_files": [],
+  "korean_stack": [
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    "맑은 고딕",
+    "Segoe UI",
+    "sans-serif"
+  ],
+  "mono_stack": [
+    "ui-monospace",
+    "SFMono-Regular",
+    "Consolas",
+    "D2Coding",
+    "monospace"
+  ],
+  "license": {
+    "kind": "system-provided-no-redistribution",
+    "distribution_notice_required": false
+  },
+  "web_later_boundary": "apps/part1/index.html Google font links are outside the Toss candidate and intentionally unchanged"
+}

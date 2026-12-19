@@ -1,0 +1,64 @@
+{
+  "schema": "donggrol.part1.tts_evidence_closeout_runner_audit.v1",
+  "generated_at": "2026-07-14T07:18:21.579Z",
+  "pass": true,
+  "report_pass": true,
+  "status": "tts_evidence_closeout_runner_ready",
+  "expected_rejected": null,
+  "self_test": null,
+  "public_go_allowed": false,
+  "app_go_allowed": false,
+  "release_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "errors": [],
+  "failed": [],
+  "checks": [
+    {
+      "id": "TTS-CLOSEOUT-001",
+      "title": "Status schema and status value are recognized.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "schema=donggrol.part1.tts_evidence_closeout_runner_status.v1, status=waiting_for_bgm_context"
+    },
+    {
+      "id": "TTS-CLOSEOUT-002",
+      "title": "Closeout refreshes the TTS listening console, importer, export audit, and doctor.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "ops:part1:tts-listening-console \nqa:part1:tts-listening-console \nops:part1:import-tts-listening \nqa:part1:tts-human-listening-export \nops:part1:970-real-evidence-doctor \nqa:part1:970-real-evidence-doctor \nops:part1:tts-listening-console \nqa:part1:tts-listening-console "
+    },
+    {
+      "id": "TTS-CLOSEOUT-003",
+      "title": "No-fabrication and no-GO boundary remains closed.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "public=false, app=false, release=false, autofill=false, lift=false, substitute=false"
+    },
+    {
+      "id": "TTS-CLOSEOUT-004",
+      "title": "Runner only advances to Mobile/Toss after BGM is ready, TTS export is valid, TTS apply ran, and doctor agrees.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "status=waiting_for_bgm_context, bgm=false, ttsReady=false, apply=false, doctorNext=create_bgm_context_export"
+    },
+    {
+      "id": "TTS-CLOSEOUT-005",
+      "title": "Missing BGM or missing TTS export remains a safe waiting state.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "bgm=false, target=false, status=waiting_for_bgm_context"
+    },
+    {
+      "id": "TTS-CLOSEOUT-006",
+      "title": "Download candidate inspection is present.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "present=0, checked=6"
+    }
+  ],
+  "artifacts": {
+    "source_json": "docs/ops/PART1_TTS_EVIDENCE_CLOSEOUT_RUNNER_STATUS.json",
+    "json": "docs/ops/PART1_TTS_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.json",
+    "markdown": "docs/ops/PART1_TTS_EVIDENCE_CLOSEOUT_RUNNER_AUDIT.md"
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "schema": "donggrol.part1.bgm_technical_preflight.v1",
+  "generated_at": "2026-09-01T13:52:18.677Z",
+  "source_bgm_system_audit": "docs/ops/PART1_BGM_SYSTEM_AUDIT.json",
+  "source_bgm_system_generated_at": "2026-09-01T13:52:18.153Z",
+  "status": "technical_preflight_pass",
+  "pass": true,
+  "track_count": 8,
+  "public_go_allowed": false,
+  "app_go_allowed": false,
+  "release_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "substitutes_human_listening": false,
+  "substitutes_tts_or_mobile_proof": false,
+  "ready_for_operator_bgm_listening": true,
+  "tracks": [
+    {
+      "slot": 1,
+      "title": "Beneath The Concrete",
+      "source": "Beneath_The_Concrete.mp3",
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_01_BENEATH_THE_CONCRETE.mp3",
+      "exists": true,
+      "expected_sha256": "6e4de61fe140b5a0d05befd671f967244f8a670ed32b46b9b66df46ee4f464e5",
+      "actual_sha256": "6e4de61fe140b5a0d05befd671f967244f8a670ed32b46b9b66df46ee4f464e5",
+      "sha256_pass": true,
+      "bytes": 1941046,
+      "expected_bytes": 1941046,
+      "byte_size_pass": true,
+      "id3v2_bytes": 45,
+      "id3v1_bytes": 0,
+      "first_frame_offset": 45,
+      "frame_count": 3096,
+      "parsed_audio_bytes": 1941001,
+      "skipped_scan_bytes": 0,
+      "sync_coverage": 1,
+      "duration_seconds": 80.88,
+      "min_bitrate_kbps": 192,
+      "max_bitrate_kbps": 192,
+      "average_bitrate_kbps": 192,
+      "vbr_detected": false,
+      "sample_rates_hz": [
+        44100
+      ],
+      "mpeg_versions": [
+        1
+      ],
+      "layers": [
+        3
+      ],
+      "channel_modes": [
+        "stereo",
+        "joint_stereo"
+      ],
+      "mp3_technical_pass": true,
+      "errors": []
+    },
+    {
+      "slot": 2,
+      "title": "Terminal Room",
+      "source": "Terminal_Room_.mp3",
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_02_TERMINAL_ROOM.mp3",
+      "exists": true,
+      "expected_sha256": "1a18d499ac713beaea633e0153e5a2323a8a52757448364e661a57f4ca23af93",
+      "actual_sha256": "1a18d499ac713beaea633e0153e5a2323a8a52757448364e661a57f4ca23af93",
+      "sha256_pass": true,
+      "bytes": 1619426,
+      "expected_bytes": 1619426,
+      "byte_size_pass": true,
+      "id3v2_bytes": 45,
+      "id3v1_bytes": 0,
+      "first_frame_offset": 45,
+      "frame_count": 2583,
+      "parsed_audio_bytes": 1619381,
+      "skipped_scan_bytes": 0,
+      "sync_coverage": 1,
+      "duration_seconds": 67.47,
+      "min_bitrate_kbps": 192,
+      "max_bitrate_kbps": 192,
+      "average_bitrate_kbps": 192,
+      "vbr_detected": false,
+      "sample_rates_hz": [
+        44100
+      ],
+      "mpeg_versions": [
+        1
+      ],
+      "layers": [
+        3
+      ],
+      "channel_modes": [
+        "stereo",
+        "joint_stereo"
+      ],
+      "mp3_technical_pass": true,
+      "errors": []
+    },
+    {
+      "slot": 3,
+      "title": "Under Observation",
+      "source": "Under_Observation.mp3",
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_03_UNDER_OBSERVATION.mp3",
+      "exists": true,
+      "expected_sha256": "d0ddc80b11aa8337bd817f04251410f918edc12aa75522b93702aefa20c41fe7",
+      "actual_sha256": "d0ddc80b11aa8337bd817f04251410f918edc12aa75522b93702aefa20c41fe7",
+      "sha256_pass": true,
+      "bytes": 2631933,
+      "expected_bytes": 2631933,
+      "byte_size_pass": true,
+      "id3v2_bytes": 45,
+      "id3v1_bytes": 0,
+      "first_frame_offset": 45,
+      "frame_count": 4198,
+      "parsed_audio_bytes": 2631888,
+      "skipped_scan_bytes": 0,
+      "sync_coverage": 1,
+      "duration_seconds": 109.66,
+      "min_bitrate_kbps": 192,
+      "max_bitrate_kbps": 192,
+      "average_bitrate_kbps": 192,
+      "vbr_detected": false,
+      "sample_rates_hz": [
+        44100
+      ],
+      "mpeg_versions": [
+        1
+      ],
+      "layers": [
+        3
+      ],
+      "channel_modes": [
+        "stereo",
+        "joint_stereo"
+      ],
+      "mp3_technical_pass": true,
+      "errors": []
+    },
+    {
+      "slot": 4,
+      "title": "Hydraulic Stalking",
+      "source": "Hydraulic_Stalking.mp3",
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_04_HYDRAULIC_STALKING.mp3",
+      "exists": true,
+      "expected_sha256": "f04929ed44bd4184656511936357e16f48de38d3b732aa82deaff068bfbce847",
+      "actual_sha256": "f04929ed44bd4184656511936357e16f48de38d3b732aa82deaff068bfbce847",
+      "sha256_pass": true,
+      "bytes": 1984305,
+      "expected_bytes": 1984305,
+      "byte_size_pass": true,
+      "id3v2_bytes": 45,
+      "id3v1_bytes": 0,
+      "first_frame_offset": 45,
+      "frame_count": 3165,
+      "parsed_audio_bytes": 1984260,
+      "skipped_scan_bytes": 0,
+      "sync_coverage": 1,
+      "duration_seconds": 82.68,
+      "min_bitrate_kbps": 192,
+      "max_bitrate_kbps": 192,
+      "average_bitrate_kbps": 192,
+      "vbr_detected": false,
+      "sample_rates_hz": [
+        44100
+      ],
+      "mpeg_versions": [
+        1
+      ],
+      "layers": [
+        3
+      ],
+      "channel_modes": [
+        "stereo",
+        "joint_stereo"
+      ],
+      "mp3_technical_pass": true,
+      "errors": []
+    },
+    {
+      "slot": 5,
+      "title": "Quiet at Thirty Stories",
+      "source": "Quiet_at_Thirty_Stories.mp3",
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_05_QUIET_AT_THIRTY_STORIES.mp3",
+      "exists": true,
+      "expected_sha256": "ba445f64dceee63b615884c822bbf7a214e64aeb9aa5a1916dd6cc36f9bd6db4",
+      "actual_sha256": "ba445f64dceee63b615884c822bbf7a214e64aeb9aa5a1916dd6cc36f9bd6db4",
+      "sha256_pass": true,
+      "bytes": 1941046,
+      "expected_bytes": 1941046,
+      "byte_size_pass": true,
+      "id3v2_bytes": 45,
+      "id3v1_bytes": 0,
+      "first_frame_offset": 45,
+      "frame_count": 3096,
+      "parsed_audio_bytes": 1941001,
+      "skipped_scan_bytes": 0,
+      "sync_coverage": 1,
+      "duration_seconds": 80.88,
+      "min_bitrate_kbps": 192,
+      "max_bitrate_kbps": 192,
+      "average_bitrate_kbps": 192,
+      "vbr_detected": false,
+      "sample_rates_hz": [
+        44100
+      ],
+      "mpeg_versions": [
+        1
+      ],
+      "layers": [
+        3
+      ],
+      "channel_modes": [
+        "stereo",
+        "joint_stereo"
+      ],
+      "mp3_technical_pass": true,
+      "errors": []
+    },
+    {
+      "slot": 6,
+      "title": "Beneath the Surface",
+      "source": "Beneath_the_Surface.mp3",
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_06_BENEATH_THE_SURFACE.mp3",
+      "exists": true,
+      "expected_sha256": "20a34e8423358f13f977e9173ae8b07c7faf4eed0208a3d10128522e7ec6d5a1",
+      "actual_sha256": "20a34e8423358f13f977e9173ae8b07c7faf4eed0208a3d10128522e7ec6d5a1",
+      "sha256_pass": true,
+      "bytes": 1599991,
+      "expected_bytes": 1599991,
+      "byte_size_pass": true,
+      "id3v2_bytes": 45,
+      "id3v1_bytes": 0,
+      "first_frame_offset": 45,
+      "frame_count": 2552,
+      "parsed_audio_bytes": 1599946,
+      "skipped_scan_bytes": 0,
+      "sync_coverage": 1,
+      "duration_seconds": 66.66,
+      "min_bitrate_kbps": 192,
+      "max_bitrate_kbps": 192,
+      "average_bitrate_kbps": 192,
+      "vbr_detected": false,
+      "sample_rates_hz": [
+        44100
+      ],
+      "mpeg_versions": [
+        1
+      ],
+      "layers": [
+        3
+      ],
+      "channel_modes": [
+        "stereo",
+        "joint_stereo"
+      ],
+      "mp3_technical_pass": true,
+      "errors": []
+    },
+    {
+      "slot": 7,
+      "title": "One Quiet Room",
+      "source": "One_Quiet_Room.mp3",
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_07_ONE_QUIET_ROOM.mp3",
+      "exists": true,
+      "expected_sha256": "62d315f8cbac4cc2c303676832d00cbf6c1668e5caf1ec462a9f0a12070deeaf",
+      "actual_sha256": "62d315f8cbac4cc2c303676832d00cbf6c1668e5caf1ec462a9f0a12070deeaf",
+      "sha256_pass": true,
+      "bytes": 2530995,
+      "expected_bytes": 2530995,
+      "byte_size_pass": true,
+      "id3v2_bytes": 45,
+      "id3v1_bytes": 0,
+      "first_frame_offset": 45,
+      "frame_count": 4037,
+      "parsed_audio_bytes": 2530950,
+      "skipped_scan_bytes": 0,
+      "sync_coverage": 1,
+      "duration_seconds": 105.46,
+      "min_bitrate_kbps": 192,
+      "max_bitrate_kbps": 192,
+      "average_bitrate_kbps": 192,
+      "vbr_detected": false,
+      "sample_rates_hz": [
+        44100
+      ],
+      "mpeg_versions": [
+        1
+      ],
+      "layers": [
+        3
+      ],
+      "channel_modes": [
+        "stereo",
+        "joint_stereo"
+      ],
+      "mp3_technical_pass": true,
+      "errors": []
+    },
+    {
+      "slot": 8,
+      "title": "The Midnight Broadcast",
+      "source": "The_Midnight_Broadcast.mp3",
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_08_THE_MIDNIGHT_BROADCAST.mp3",
+      "exists": true,
+      "expected_sha256": "e480cd983d741a5a578acb0c4a9d3625358e05f71403f07bf8109775f885aee6",
+      "actual_sha256": "e480cd983d741a5a578acb0c4a9d3625358e05f71403f07bf8109775f885aee6",
+      "sha256_pass": true,
+      "bytes": 1854529,
+      "expected_bytes": 1854529,
+      "byte_size_pass": true,
+      "id3v2_bytes": 45,
+      "id3v1_bytes": 0,
+      "first_frame_offset": 45,
+      "frame_count": 2958,
+      "parsed_audio_bytes": 1854484,
+      "skipped_scan_bytes": 0,
+      "sync_coverage": 1,
+      "duration_seconds": 77.27,
+      "min_bitrate_kbps": 192,
+      "max_bitrate_kbps": 192,
+      "average_bitrate_kbps": 192,
+      "vbr_detected": false,
+      "sample_rates_hz": [
+        44100
+      ],
+      "mpeg_versions": [
+        1
+      ],
+      "layers": [
+        3
+      ],
+      "channel_modes": [
+        "stereo",
+        "joint_stereo"
+      ],
+      "mp3_technical_pass": true,
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "artifacts": {
+    "json": "docs/ops/PART1_BGM_TECHNICAL_PREFLIGHT.json",
+    "markdown": "docs/ops/PART1_BGM_TECHNICAL_PREFLIGHT.md"
+  }
+}

@@ -1,0 +1,460 @@
+{
+  "schema": "donggrol.part1.bgm_system_audit.v1",
+  "generated_at": "2026-09-18T07:00:48.385Z",
+  "pass": true,
+  "scope": "Part 1 chronological 8-track BGM system",
+  "slot_order_pass": true,
+  "asset_count": 8,
+  "failed_assets": 0,
+  "music_key_count": 53,
+  "unmapped_music_keys": [],
+  "screen_count": 9,
+  "failed_screens": [],
+  "missing_configured_sources": [],
+  "track_distribution_pass": true,
+  "track_distribution": {
+    "used_tracks": 8,
+    "total_references": 72,
+    "max_track_references": 15,
+    "max_track_share": 0.20833333333333334,
+    "counts": {
+      "bgm01": 8,
+      "bgm02": 9,
+      "bgm03": 6,
+      "bgm04": 15,
+      "bgm05": 11,
+      "bgm06": 9,
+      "bgm07": 9,
+      "bgm08": 5
+    }
+  },
+  "audio_mixer_pass": true,
+  "audio_mixer_checks": {
+    "storage_key": true,
+    "exports_get_set": true,
+    "channel_multiplier": true,
+    "app_toggle": true,
+    "app_sliders": true,
+    "css_panel": true
+  },
+  "tracks": [
+    {
+      "slot": 1,
+      "source": "Beneath_The_Concrete.mp3",
+      "title": "Beneath The Concrete",
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_01_BENEATH_THE_CONCRETE.mp3",
+      "sha256": "6e4de61fe140b5a0d05befd671f967244f8a670ed32b46b9b66df46ee4f464e5",
+      "exists": true,
+      "bytes": 1941046,
+      "actual_sha256": "6e4de61fe140b5a0d05befd671f967244f8a670ed32b46b9b66df46ee4f464e5",
+      "sha256_pass": true,
+      "mp3_like": true,
+      "status": "pass"
+    },
+    {
+      "slot": 2,
+      "source": "Terminal_Room_.mp3",
+      "title": "Terminal Room",
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_02_TERMINAL_ROOM.mp3",
+      "sha256": "1a18d499ac713beaea633e0153e5a2323a8a52757448364e661a57f4ca23af93",
+      "exists": true,
+      "bytes": 1619426,
+      "actual_sha256": "1a18d499ac713beaea633e0153e5a2323a8a52757448364e661a57f4ca23af93",
+      "sha256_pass": true,
+      "mp3_like": true,
+      "status": "pass"
+    },
+    {
+      "slot": 3,
+      "source": "Under_Observation.mp3",
+      "title": "Under Observation",
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_03_UNDER_OBSERVATION.mp3",
+      "sha256": "d0ddc80b11aa8337bd817f04251410f918edc12aa75522b93702aefa20c41fe7",
+      "exists": true,
+      "bytes": 2631933,
+      "actual_sha256": "d0ddc80b11aa8337bd817f04251410f918edc12aa75522b93702aefa20c41fe7",
+      "sha256_pass": true,
+      "mp3_like": true,
+      "status": "pass"
+    },
+    {
+      "slot": 4,
+      "source": "Hydraulic_Stalking.mp3",
+      "title": "Hydraulic Stalking",
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_04_HYDRAULIC_STALKING.mp3",
+      "sha256": "f04929ed44bd4184656511936357e16f48de38d3b732aa82deaff068bfbce847",
+      "exists": true,
+      "bytes": 1984305,
+      "actual_sha256": "f04929ed44bd4184656511936357e16f48de38d3b732aa82deaff068bfbce847",
+      "sha256_pass": true,
+      "mp3_like": true,
+      "status": "pass"
+    },
+    {
+      "slot": 5,
+      "source": "Quiet_at_Thirty_Stories.mp3",
+      "title": "Quiet at Thirty Stories",
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_05_QUIET_AT_THIRTY_STORIES.mp3",
+      "sha256": "ba445f64dceee63b615884c822bbf7a214e64aeb9aa5a1916dd6cc36f9bd6db4",
+      "exists": true,
+      "bytes": 1941046,
+      "actual_sha256": "ba445f64dceee63b615884c822bbf7a214e64aeb9aa5a1916dd6cc36f9bd6db4",
+      "sha256_pass": true,
+      "mp3_like": true,
+      "status": "pass"
+    },
+    {
+      "slot": 6,
+      "source": "Beneath_the_Surface.mp3",
+      "title": "Beneath the Surface",
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_06_BENEATH_THE_SURFACE.mp3",
+      "sha256": "20a34e8423358f13f977e9173ae8b07c7faf4eed0208a3d10128522e7ec6d5a1",
+      "exists": true,
+      "bytes": 1599991,
+      "actual_sha256": "20a34e8423358f13f977e9173ae8b07c7faf4eed0208a3d10128522e7ec6d5a1",
+      "sha256_pass": true,
+      "mp3_like": true,
+      "status": "pass"
+    },
+    {
+      "slot": 7,
+      "source": "One_Quiet_Room.mp3",
+      "title": "One Quiet Room",
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_07_ONE_QUIET_ROOM.mp3",
+      "sha256": "62d315f8cbac4cc2c303676832d00cbf6c1668e5caf1ec462a9f0a12070deeaf",
+      "exists": true,
+      "bytes": 2530995,
+      "actual_sha256": "62d315f8cbac4cc2c303676832d00cbf6c1668e5caf1ec462a9f0a12070deeaf",
+      "sha256_pass": true,
+      "mp3_like": true,
+      "status": "pass"
+    },
+    {
+      "slot": 8,
+      "source": "The_Midnight_Broadcast.mp3",
+      "title": "The Midnight Broadcast",
+      "file": "public/generated/audio/bgm/P1/system/P1_BGM_08_THE_MIDNIGHT_BROADCAST.mp3",
+      "sha256": "e480cd983d741a5a578acb0c4a9d3625358e05f71403f07bf8109775f885aee6",
+      "exists": true,
+      "bytes": 1854529,
+      "actual_sha256": "e480cd983d741a5a578acb0c4a9d3625358e05f71403f07bf8109775f885aee6",
+      "sha256_pass": true,
+      "mp3_like": true,
+      "status": "pass"
+    }
+  ],
+  "music_key_checks": [
+    {
+      "chapter_id": "CH01",
+      "music_key": "boss_broadcast",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH01",
+      "music_key": "combat_mid",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH01",
+      "music_key": "safe_bunker",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH01",
+      "music_key": "signal_hiss",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH01",
+      "music_key": "tension_low",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH01",
+      "music_key": "tension_mid",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH01",
+      "music_key": "water_dread",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH02",
+      "music_key": "boss_sluice",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH02",
+      "music_key": "combat_mid",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH02",
+      "music_key": "market_dread",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH02",
+      "music_key": "pier_tension",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH02",
+      "music_key": "safe_bunker",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH02",
+      "music_key": "tension_low",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH02",
+      "music_key": "tension_mid",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH02",
+      "music_key": "under_market",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH02",
+      "music_key": "water_dread",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH03",
+      "music_key": "basement_safe",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH03",
+      "music_key": "boss_glassgarden",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH03",
+      "music_key": "elite_tension",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH03",
+      "music_key": "glass_creak",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH03",
+      "music_key": "power_hum",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH03",
+      "music_key": "safe_bunker",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH03",
+      "music_key": "stair_creak",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH03",
+      "music_key": "tension_low",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH03",
+      "music_key": "tension_mid",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH03",
+      "music_key": "tower_wind",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH03",
+      "music_key": "wind_howl",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH04",
+      "music_key": "boss_picker",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH04",
+      "music_key": "cold_hum",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH04",
+      "music_key": "cold_room",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH04",
+      "music_key": "industrial_low",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH04",
+      "music_key": "industrial_tension",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH04",
+      "music_key": "metal_clank",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH04",
+      "music_key": "open_ground",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH04",
+      "music_key": "printer_static",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH04",
+      "music_key": "safe_bunker",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH04",
+      "music_key": "steel_hum",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH04",
+      "music_key": "tension_low",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH04",
+      "music_key": "tension_mid",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH04",
+      "music_key": "warehouse_safe",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH05",
+      "music_key": "boss_lines",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH05",
+      "music_key": "city_dead",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH05",
+      "music_key": "cold_room",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH05",
+      "music_key": "cooling_hum",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH05",
+      "music_key": "echo_garden",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH05",
+      "music_key": "lab_tension",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH05",
+      "music_key": "safe_bunker",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH05",
+      "music_key": "server_chorus",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH05",
+      "music_key": "signal_hiss",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH05",
+      "music_key": "tension_low",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH05",
+      "music_key": "tension_mid",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH05",
+      "music_key": "terminal_hum",
+      "mapped": true
+    },
+    {
+      "chapter_id": "CH05",
+      "music_key": "wind_high",
+      "mapped": true
+    }
+  ],
+  "screen_checks": [
+    {
+      "file": "apps/part1/src/screens/PrologueScreen.tsx",
+      "calls_startPart1Bgm": true,
+      "imports_bgm": true
+    },
+    {
+      "file": "apps/part1/src/screens/BriefingScreen.tsx",
+      "calls_startPart1Bgm": true,
+      "imports_bgm": true
+    },
+    {
+      "file": "apps/part1/src/screens/ChapterMapScreen.tsx",
+      "calls_startPart1Bgm": true,
+      "imports_bgm": true
+    },
+    {
+      "file": "apps/part1/src/screens/EventScreen.tsx",
+      "calls_startPart1Bgm": true,
+      "imports_bgm": true
+    },
+    {
+      "file": "apps/part1/src/screens/BattleScreen.tsx",
+      "calls_startPart1Bgm": true,
+      "imports_bgm": true
+    },
+    {
+      "file": "apps/part1/src/screens/SafehouseScreen.tsx",
+      "calls_startPart1Bgm": true,
+      "imports_bgm": true
+    },
+    {
+      "file": "apps/part1/src/screens/DeadlineConsequenceScreen.tsx",
+      "calls_startPart1Bgm": true,
+      "imports_bgm": true
+    },
+    {
+      "file": "apps/part1/src/screens/ResultScreen.tsx",
+      "calls_startPart1Bgm": true,
+      "imports_bgm": true
+    },
+    {
+      "file": "apps/part1/src/screens/FailureScreen.tsx",
+      "calls_startPart1Bgm": true,
+      "imports_bgm": true
+    }
+  ]
+}

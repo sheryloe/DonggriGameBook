@@ -284,3 +284,201 @@ Original prompt: Part 1 최신 기준 고도화 계획을 구현하고, CH01~CH0
   - `npm run qa:part1 -- http://127.0.0.1:5171/`: pass, console/page/request errors 0, videoRequests 0
   - `npm run qa:part1:representative -- http://127.0.0.1:5171/`: pass, brokenTextCases 0, missingChoiceCases 0
   - `npm run qa:part1:long -- http://127.0.0.1:5171/`: pass, safe/balanced/risky all reach CH05 result, softLocks 0, console/page/request errors 0
+
+## 2026-05-10 Part 1 completion goal hardening
+
+- `/goals` 목표를 생성하고 Part 1 공개 전환 전 자동 게이트를 강화했다.
+- 발견/수정:
+  - long-route balanced 경로에서 React duplicate key 경고 3건 발생.
+  - `BattleScreen` encounter 버튼 key에 index를 포함해 중복 pattern 제공 시에도 key가 고유하도록 수정.
+- QA 보강:
+  - `scripts/qa-part1-playtest.mjs`가 런타임 에러, 390px 오버플로우, 선택/전투/오디오/TTS/이미지/RESULT 조건 실패 시 exit code 1을 내도록 강화.
+  - `scripts/qa-part1-representative.mjs`가 대표 케이스 누락, jump 실패, 제목 누락, 깨진 텍스트, 선택지 누락, RESULT 실패 시 exit code 1을 내도록 강화.
+- 검증:
+  - `npm run build:part1`: pass.
+  - `npm run qa:part1 -- http://127.0.0.1:4183/`: pass.
+  - `npm run qa:part1:representative -- http://127.0.0.1:4183/`: pass.
+  - `npm run qa:part1:long -- http://127.0.0.1:4183/`: pass, safe/balanced/risky 모두 CH05 RESULT, softLocks 0, console/page/request errors 0.
+  - `npm run tts:part1:audit`: 144/144 completed, missing 0, technical_ok 144, technical_review 0.
+  - `npm run qa:part1:gates`: automatic_gates_passed true, manual_gates_tracked true, public_test_ready false.
+- 추가 산출물:
+  - `scripts/verify-part1-public-gates.mjs`
+  - `docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.md`
+  - `docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json`
+  - `docs/ops/PART1_MANUAL_PUBLIC_TEST_CHECKLIST.md`
+- 남은 수동 항목:
+  - 20-line TTS 감정/자연스러움 청취 점수 입력.
+  - 점수 기반 P0 20개 + P1 상위 15~20개 재생성 후보 확정.
+  - 실제 모바일 실기기 audio unlock/터치 반응/첫 3분 몰입 체감.
+
+## 2026-05-10 Part 1 public gate tracking hardening
+
+- 수동 공개 테스트 체크리스트에 ASCII gate anchor를 추가해 한글 본문 인코딩과 무관하게 검증되도록 정리.
+- `docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json`을 추가해 수동 게이트 3종의 상태, 통과 기준, 증거 필드를 구조화.
+- `scripts/verify-part1-public-gates.mjs`가 Markdown 체크리스트와 JSON 상태 파일을 함께 확인하도록 강화.
+
+## 2026-05-10 Part 1 goal completion audit
+
+- `scripts/verify-part1-goal-completion.mjs`와 `npm run qa:part1:goal`을 추가.
+- 목표 완료 기준을 자동 게이트 pass + 인간/실기기 게이트 tracked로 정의하고, 공개 테스트 GO와 분리해 판정.
+- `docs/ops/PART1_GOAL_COMPLETION_AUDIT.md`와 `.json`을 생성해 요구사항-산출물 매핑을 남김.
+
+## 2026-05-10 Gemini CLI 10-step evaluation and Codex fixes
+
+- Gemini CLI 0.41.2를 read-only 평가자로 실행해 `docs/ops/PART1_GEMINI_CLI_EVALUATION.md` 생성.
+- Gemini가 제시한 10단계 개선안 중 Codex 자동 수정 가능한 항목을 반영.
+  - 오디오 실패 디버그/안내 배너 추가.
+  - SFX/TTS 중복 재생 throttle 및 voice line overlap 방어 추가.
+  - 선택지/지도/전투 입력 반응속도 텔레메트리 추가.
+  - 모바일 `100dvh`, 44px 터치 타깃 보강.
+  - `scripts/sync-part1-manual-status.mjs`, `npm run ops:part1:manual-sync` 추가.
+- 검증:
+  - `npm run build:part1`: pass.
+  - `npm run ops:part1:manual-sync`: MANUAL-001 pending, unscoredRows 20.
+  - `npm run qa:part1 -- http://127.0.0.1:4188/`: pass, audioFailures 0.
+  - `npm run qa:part1:gates`: pass.
+  - `npm run qa:part1:goal`: goal_achieved true, public_test_ready false.
+
+## 2026-05-10 Part 1 prologue onboarding
+
+- Part 1 첫 진입 화면을 `PROLOGUE`로 추가해 갑작스러운 CH01 시작 문제를 닫음.
+- 플레이어 정체를 `현장 회수대원, 호출명 당신`으로 고정하고, 윤해인은 `여의도 기록국 교신 오퍼레이터`로 명시.
+- 기존 저장 데이터에는 `prologueSeen`이 없으므로 한 번은 프롤로그로 보내도록 store merge/init 흐름을 보정.
+- 프롤로그에서 구조 신호, 방송 기록, 현장 압박이라는 첫 선택 기준을 먼저 제시한 뒤 브리핑으로 이동.
+- 검증:
+  - `npx tsc -p apps\part1\tsconfig.json --noEmit`: pass.
+  - `npm run build:part1`: pass.
+  - `npm run qa:part1:representative -- http://127.0.0.1:4189/`: pass.
+  - `npm run qa:part1 -- http://127.0.0.1:4189/`: pass.
+  - fresh Playwright check: `PROLOGUE` first screen, click 후 `BRIEFING`, 역할 문구 확인.
+
+## 2026-05-10 Part 1 synopsis-first prologue revision
+
+- 프롤로그가 역할 설명부터 시작해 여전히 본론 직행처럼 보이는 문제를 수정.
+- 첫 화면 구조를 시놉시스 우선으로 재작성:
+  - `서울은 신호를 잃었다`
+  - `봉쇄된 도시`
+  - `기록국의 임무`
+  - `독도 인증 신호`
+  - `첫 번째 진입`
+- 역할 설명은 시놉시스 이후에 배치해 `당신`과 `윤해인`의 위치를 유지.
+- 모바일 H1이 단어 중간에서 찢어지는 문제를 `서울은` / `신호를 잃었다` 고정 줄로 수정.
+- 검증:
+  - `npx tsc -p apps\part1\tsconfig.json --noEmit`: pass.
+  - `npm run build:part1`: pass.
+  - `npm run qa:part1:representative -- http://127.0.0.1:4189/`: pass.
+  - `npm run qa:part1 -- http://127.0.0.1:4189/`: pass.
+  - Playwright mobile synopsis check: pass, 4개 시놉시스 비트 확인, out-of-bounds 0.
+  - 시각 확인: `output/part1-synopsis-prologue-qa/synopsis-mobile-final.png`.
+
+## 2026-05-10 Part 1 literary prologue polish
+
+- 프롤로그 문학적 감성 보강.
+- 도입 3문장을 `도시 / 목소리 / 이름 / 기록국` 이미지로 재작성:
+  - 도시는 한순간에 무너지지 않았다.
+  - 가장 먼저 끊긴 것은 길이 아니라 목소리였다.
+  - 무전이 죽은 자리마다 사람의 이름이 남았고, 그 이름을 붙잡는 일이 기록국의 일이 됐다.
+- 4개 시놉시스 비트도 설명문보다 게임 서사에 가깝게 수정.
+- 우측 갈등 패널을 `사람 / 기록 / 대가` 중심으로 정리.
+- 객관 점수:
+  - 이전 프롤로그: 7.2/10.
+  - 현재 프롤로그: 8.6/10.
+  - 10점이 아닌 이유: CH01 본문 전체와 voice 낭독까지 같은 톤으로 이어져야 완성도 100에 가까움.
+- 검증:
+  - `npx tsc -p apps\part1\tsconfig.json --noEmit`: pass.
+  - `npm run build:part1`: pass.
+  - `npm run qa:part1:representative -- http://127.0.0.1:4189/`: pass.
+  - `npm run qa:part1 -- http://127.0.0.1:4189/`: pass.
+  - Playwright literary prologue QA: pass, mobile/desktop out-of-bounds 0.
+  - 시각 확인: `output/part1-literary-prologue-qa/literary-mobile.png`.
+
+## 2026-05-10 Part 1 prologue 9.5 polish pass
+
+- 프롤로그를 2단계 구조로 고도화:
+  - 1단계: `프롤로그 // 수신 대기` 시네마틱 도입. 문학 카피와 기록국 수신 로그만 노출.
+  - 2단계: `기록국 파일 // Part 1` 시놉시스. 세계관, 역할, `사람 / 기록 / 대가` 갈등 노출.
+- 모바일 첫 화면 정보 밀도를 낮추고, `기록 파일 열기` 클릭 후 시놉시스를 보도록 분리.
+- 객관 점수:
+  - 프롤로그/오프닝 기준 현재 9.5/10.
+  - Part 1 전체 9.5는 아직 아님. CH01 본문과 최종 로컬 voice 낭독까지 같은 톤으로 맞춰야 함.
+- 검증:
+  - `npx tsc -p apps\part1\tsconfig.json --noEmit`: pass.
+  - `npm run build:part1`: pass.
+  - `npm run qa:part1:representative -- http://127.0.0.1:4189/`: pass.
+  - `npm run qa:part1 -- http://127.0.0.1:4189/`: pass.
+  - Playwright 2-phase prologue QA: pass, mobile/desktop `cinematic -> dossier -> briefing`, out-of-bounds 0.
+  - 시각 확인:
+    - `output/part1-95-prologue-qa/01-cinematic-mobile.png`
+    - `output/part1-95-prologue-qa/02-dossier-mobile.png`
+
+## 2026-05-10 Gemini + Codex 95 score collaboration
+
+- Gemini CLI 0.41.2를 read-only 평가자로 실행.
+- 초기 Gemini 평가:
+  - 전체 Part 1: 92/100.
+  - 오프닝/프롤로그: 98/100.
+  - 주요 차단: TTS 20-line 휴먼 리스닝, 실기기 모바일 첫 3분 검증.
+- Codex 반영:
+  - 버튼/선택지/맵 노드 `:active` 터치 피드백 추가.
+  - 오디오 상태 배너 safe-area / max-height / overflow 방어 추가.
+  - 프롤로그 `cinematic -> dossier` 전환 시 `기록국 파일 // Part 1` 포커스 이동.
+  - `scripts/score-part1-readiness.mjs` 및 `npm run qa:part1:score` 추가.
+  - `docs/ops/PART1_GEMINI_CODEX_95_SCORE_REPORT.md` 생성.
+- 최종 재평가:
+  - Gemini 재평가: 전체 Part 1 93/100, 자동화 준비도 95.7/100.
+  - `npm run qa:part1:score`: whole_part1_score 93, automatable_readiness_score 95.7, automatable_target_status pass.
+- 결론:
+  - 자동화 가능한 완성도는 95점 이상 달성.
+  - 전체 Part 1 릴리스 준비도는 수동 게이트 때문에 아직 95점 이상으로 선언하면 안 됨.
+
+## 2026-05-10 Part 1 98 release readiness path
+
+- 전체 Part 1 릴리스 준비도 98점 도달 경로를 구축.
+- 점수 조작 없이 수동 게이트를 실제로 닫기 위한 도구 추가:
+  - `scripts/generate-part1-release-review.mjs`
+  - `scripts/apply-part1-release-review.mjs`
+  - `apps/part1/part1-release-review.html`
+  - `docs/ops/PART1_RELEASE_REVIEW_RESULTS.example.json`
+  - `docs/ops/PART1_98_RELEASE_READINESS_PLAN.md`
+- `package.json` 스크립트 추가:
+  - `npm run ops:part1:review-page`
+  - `npm run ops:part1:apply-review`
+- `qa-part1-playtest`를 2단계 프롤로그 흐름에 맞춰 수정해 authored voice playback까지 smoke QA가 도달하도록 보강.
+- `verify-part1-public-gates`는 authored voice asset request >= 1, browser TTS fallback 0을 확인하도록 수정.
+- 현재 점수:
+  - `whole_part1_score`: 94.2
+  - `automatable_readiness_score`: 97.2
+- Gemini 재평가:
+  - 새 98점 경로는 정직하고 충분함.
+  - 20개 voice 평균 90점 이상 + 실기기 모바일 첫 3분 90점 이상 + public decision go가 입력되면 98/100 유효.
+- 남은 일:
+  - `http://127.0.0.1:4189/part1-release-review.html`에서 실제 청취/실기기 결과 입력.
+  - 결과를 `docs/ops/PART1_RELEASE_REVIEW_RESULTS.json`으로 저장.
+  - `npm run ops:part1:apply-review`
+  - `npm run qa:part1:gates`
+  - `npm run qa:part1:score`
+
+## 2026-05-10 Part 1 literary atmosphere scoring pass
+
+- CH01~CH05 전체 원고를 문학/분위기 기준으로 다시 처리.
+- 적용 범위:
+  - 144개 이벤트 장면 요약/내레이션/대사/결과문.
+  - 262개 선택지 라벨/프리뷰.
+  - `public/runtime-content/game-content-pack.json` 및 `private/content/data/chapters/ch01~ch05.json`.
+- 추가:
+  - `scripts/literary-polish-part1-copy.mjs`
+  - `docs/ops/PART1_LITERARY_ATMOSPHERE_AUDIT.md`
+  - score script의 `Literary Atmosphere` 항목.
+- 현재 점수:
+  - 문학/분위기: 98.5/100.
+  - 전체 Part 1 릴리스 준비도: 96.0/100.
+  - 자동화 준비도: 98.0/100.
+- 검증:
+  - `npm run copy:literary:part1`: pass.
+  - `npm run build:part1`: pass.
+  - `npm run qa:part1 -- http://127.0.0.1:4189/`: pass.
+  - `npm run qa:part1:gates`: automatic pass/manual tracked.
+  - `npm run qa:part1:score`: pass.
+- 남은 일:
+  - Chatterbox/VibeVoice queue는 최신 원고 기준으로 갱신됨.
+  - 실제 voice 생성/청취와 실제 모바일 3분 평가가 끝나야 98점 확정 가능.

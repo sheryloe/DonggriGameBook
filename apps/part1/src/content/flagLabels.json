@@ -1,0 +1,143 @@
+{
+  "generated_by": "scripts/story/generate-flag-labels.mjs",
+  "note": "플래그 조건의 사람 이름. 그 플래그를 세우는 선택지의 label 에서 뽑았으므로 지어낸 이름이 아니다. 없는 것은 넣지 않는다 - 코드 이름을 보여 주느니 이름이 없는 편이 낫다.",
+  "asked_count": 37,
+  "labeled_count": 36,
+  "labels": {
+    "ch01_broadcast_kept": "방송 유지 구조 요청",
+    "ch01_relay_bypass": "송신기 릴레이 우회 통과",
+    "ch01_relay_repaired": "송신기 릴레이 복구",
+    "ch01_route_archive": "방송 원본 회수",
+    "ch01_route_writer": "흔적 제거 이탈",
+    "ch01_signal_relay_defended": "중계기 방어",
+    "ch02_boat_route": "보트 경로 선택",
+    "ch02_gate_secured": "수문 통제실 돌파",
+    "ch02_land_route": "육로 경로 선택",
+    "ch02_pier_signal": "부두 신호 확인",
+    "ch02_route_blackmarket": "젖은 천막 우선 수색",
+    "ch02_route_cold": "냉동창고 우선 수색",
+    "ch02_sluice_diagnosed": "배수문 점검",
+    "ch02_sluice_prepared": "배수문 채비",
+    "ch02_sluice_rushed": "배수문 통제실 돌파",
+    "ch03_elevator_powered": "승강기 전력 확보",
+    "ch03_power_stable": "정전 복구",
+    "ch04_delivery_badge_converted_to_clearance": "복구 조건 거래",
+    "ch04_delivery_route": "판교 배송 터널 우회",
+    "ch04_line_ready": "라인 준비",
+    "ch04_rail_route": "수서 철로 경유",
+    "ch04_security_cleared": "한소명 기록",
+    "ch04_tunnel_cache": "배송 터널 보관함 개방",
+    "ch04_tunnel_skip": "배송 터널 보관함 보존",
+    "ch05_core_prep_done": "코어 진입 채비",
+    "ch05_core_prep_rushed": "코어 방호 돌파",
+    "ch05_final_ready": "최종 준비",
+    "ch05_server_purged": "서버 정리",
+    "chapter_01_escape_ready": "편집괴",
+    "chapter_02_completed": "배터리·수로 지도 봉인",
+    "chapter_02_escape_ready": "청음",
+    "chapter_03_escape_ready": "유리정원",
+    "chapter_04_completed": "배지·판교 진입권 봉인",
+    "chapter_04_escape_ready": "분류 라인 '피커'",
+    "chapter_05_escape_ready": "미러코어 접합체 '회선'",
+    "rescued_writer": "강민재 동반 탈출"
+  },
+  "label_sources": {
+    "ch01_broadcast_kept": "ch01/EV_CH01_ROOFTOP_SIGNAL/명사형 고정",
+    "ch01_relay_bypass": "ch01/EV_CH01_POWER_RELAY/명사형 고정",
+    "ch01_relay_repaired": "ch01/EV_CH01_POWER_RELAY/명사형 고정",
+    "ch01_route_archive": "ch01/EV_CH01_LOBBY_SEARCH/명사형 고정",
+    "ch01_route_writer": "ch01/EV_CH01_LOBBY_SEARCH/명사형 고정",
+    "ch01_signal_relay_defended": "ch01/EV_CH01_SIGNAL_RELAY_DEFENSE",
+    "ch02_boat_route": "ch02/EV_CH02_PIER_BARGAIN/명사형 고정",
+    "ch02_gate_secured": "ch02/EV_CH02_GATE_ASSAULT",
+    "ch02_land_route": "ch02/EV_CH02_PIER_BARGAIN/명사형 고정",
+    "ch02_pier_signal": "ch02/EV_CH02_PIER_SIGNAL/명사형 고정",
+    "ch02_route_blackmarket": "ch02/EV_CH02_MARKET_SWEEP/명사형 고정",
+    "ch02_route_cold": "ch02/EV_CH02_MARKET_SWEEP/명사형 고정",
+    "ch02_sluice_diagnosed": "ch02/EV_CH02_SLUICE_DIAGNOSTIC#title (세터 2)",
+    "ch02_sluice_prepared": "ch02/EV_CH02_SLUICE_PREP/명사형 고정",
+    "ch02_sluice_rushed": "ch02/EV_CH02_SLUICE_PREP/명사형 고정",
+    "ch03_elevator_powered": "ch03/EV_CH03_POWER_ROUTING/명사형 고정",
+    "ch03_power_stable": "ch03/EV_CH03_BLACKOUT_REPAIR#title (세터 3)",
+    "ch04_delivery_badge_converted_to_clearance": "ch04/EV_CH04_VENDOR_BARTER/명사형 고정",
+    "ch04_delivery_route": "ch04/EV_CH04_ROUTE_SELECTION/명사형 고정",
+    "ch04_line_ready": "ch04/EV_CH04_LINE_PREP#title (세터 2)",
+    "ch04_rail_route": "ch04/EV_CH04_ROUTE_SELECTION/명사형 고정",
+    "ch04_security_cleared": "ch04/EV_CH04_SECURITY_SWEEP",
+    "ch04_tunnel_cache": "ch04/EV_CH04_TUNNEL_CACHE/명사형 고정",
+    "ch04_tunnel_skip": "ch04/EV_CH04_TUNNEL_CACHE/명사형 고정",
+    "ch05_core_prep_done": "ch05/EV_CH05_CORE_PREP/명사형 고정",
+    "ch05_core_prep_rushed": "ch05/EV_CH05_CORE_PREP/명사형 고정",
+    "ch05_final_ready": "ch05/EV_CH05_PREP_FINAL#title (세터 2)",
+    "ch05_server_purged": "ch05/EV_CH05_SERVER_PURGE#title (세터 2)",
+    "chapter_01_escape_ready": "ch01/EV_CH01_BOSS_BROADCAST#title (세터 2)",
+    "chapter_02_completed": "ch02/EV_CH02_EXTRACTION/명사형 고정",
+    "chapter_02_escape_ready": "ch02/EV_CH02_SLUICE_BOSS#title (세터 2)",
+    "chapter_03_escape_ready": "ch03/EV_CH03_BOSS_GARDEN#title (세터 2)",
+    "chapter_04_completed": "ch04/EV_CH04_EXTRACTION/명사형 고정",
+    "chapter_04_escape_ready": "ch04/EV_CH04_BOSS_PICKER#title (세터 3)",
+    "chapter_05_escape_ready": "ch05/EV_CH05_BOSS_LINES#title (세터 2)",
+    "rescued_writer": "ch01/EV_CH01_WRITER_RESCUE/명사형 고정"
+  },
+  "expired_chances": {
+    "deadline_ch01_writer_missed": {
+      "quest_id": "qt_ch01_writer",
+      "chapter": "CH01",
+      "event_id": "EV_CH01_WRITER_RESCUE",
+      "grants": [
+        "rescued_writer"
+      ]
+    },
+    "deadline_ch02_scan_missed": {
+      "quest_id": "qt_ch02_scan",
+      "chapter": "CH02",
+      "event_id": "EV_CH02_TIDE_SCAN",
+      "grants": []
+    },
+    "deadline_ch02_sluice_missed": {
+      "quest_id": "qt_ch02_sluice",
+      "chapter": "CH02",
+      "event_id": "EV_CH02_SLUICE_DIAGNOSTIC",
+      "grants": [
+        "ch02_sluice_diagnosed"
+      ]
+    },
+    "deadline_ch03_rescue_missed": {
+      "quest_id": "qt_ch03_rescue",
+      "chapter": "CH03",
+      "event_id": "EV_CH03_RESCUE_DETOUR",
+      "grants": []
+    },
+    "deadline_ch04_vendor_missed": {
+      "quest_id": "qt_ch04_vendor",
+      "chapter": "CH04",
+      "event_id": "EV_CH04_VENDOR_BARTER",
+      "grants": [
+        "ch04_delivery_badge_converted_to_clearance"
+      ]
+    },
+    "deadline_ch05_relay_missed": {
+      "quest_id": "qt_ch05_relay",
+      "chapter": "CH05",
+      "event_id": "EV_CH05_ARC_RELAY",
+      "grants": []
+    }
+  },
+  "stat_asked_count": 14,
+  "stat_labels": {
+    "contamination": "오염",
+    "infection": "감염",
+    "injury": "부상",
+    "mental": "판단력",
+    "noise": "소음",
+    "reputation.jamsil_lower": "잠실 아래층 평판",
+    "reputation.munjeong_logistics": "문정 물류 평판",
+    "reputation.pangyo_survivors": "판교 생존자 평판",
+    "reputation.record_bureau": "기록국 평판",
+    "reputation.under_market": "지하시장 평판",
+    "stamina": "기력",
+    "trust.npc_han_somyeong": "신뢰",
+    "trust.npc_kim_ara": "신뢰",
+    "trust.npc_yoon_haein": "신뢰"
+  }
+}

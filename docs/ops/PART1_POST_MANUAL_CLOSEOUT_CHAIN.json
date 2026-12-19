@@ -1,0 +1,464 @@
+{
+  "schema": "donggrol.part1.post_manual_closeout_chain.v1",
+  "generated_at": "2026-08-12T22:17:18.469Z",
+  "execute": false,
+  "audit": true,
+  "input": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+  "pass": true,
+  "public_go_allowed": false,
+  "current_status": {
+    "manual_public_test_ready": false,
+    "manual_decision": "pending",
+    "public_gate_ready": false,
+    "post_manual_98_pass": false,
+    "completion_path_status": "path_has_failures",
+    "real_goal_achieved": false,
+    "remaining": [
+      "SDD approval ledger와 implement-start 기록이 현재 /goals continuation과 일치하지 않는다.",
+      "MANUAL-001/002/003 실제 사람 청취/모바일 증거가 아직 pass/go가 아니다.",
+      "수동 증거가 통과하기 전까지 공개 테스트 게이트 감사는 NO-GO 상태다.",
+      "수동 증거 후 98+ 감독단/Gemini 상태가 아직 증명되지 않았다.",
+      "98+ 완료 증거 매트릭스가 실제 공개 테스트 GO 완료를 아직 증명하지 못했다.",
+      "현재 실제 상태에서 goal audit은 아직 완료가 아니다."
+    ]
+  },
+  "checks": [
+    {
+      "id": "CHAIN-001",
+      "status": "pass",
+      "requirement": "기본 모드는 dry-run/audit이며 실제 수동 증거 import는 --execute에서만 실행된다.",
+      "evidence": "execute=false, input=docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json"
+    },
+    {
+      "id": "CHAIN-002",
+      "status": "pass",
+      "requirement": "closeout chain이 참조하는 npm script와 node script가 존재한다.",
+      "evidence": "npmScripts=true, missingNode=none"
+    },
+    {
+      "id": "CHAIN-003",
+      "status": "pass",
+      "requirement": "asset manifest, import, gates, review packet, reviewer status, post-manual 98, final 98-chain 순서가 유지된다.",
+      "evidence": "preReview=21, postReview=11"
+    },
+    {
+      "id": "CHAIN-004",
+      "status": "pass",
+      "requirement": "최종 단계에 qa:part1:98-chain, qa:part1:completion-path, qa:part1:evidence-order가 포함된다.",
+      "evidence": "98chain=true, completionPath=true, evidenceOrder=true"
+    },
+    {
+      "id": "CHAIN-005",
+      "status": "pass",
+      "requirement": "Gemini/director post-manual 98+ status 파일 없이는 post-review 단계를 진행하지 않는다.",
+      "evidence": "requiredArtifact=docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json"
+    }
+  ],
+  "pre_review_steps": [
+    {
+      "id": "manual-workbench-refresh",
+      "type": "npm",
+      "title": "수동 증거 workbench 생성",
+      "script": "ops:part1:manual-workbench",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "ops:part1:manual-workbench"
+      ],
+      "command": "npm run ops:part1:manual-workbench"
+    },
+    {
+      "id": "manual-workbench-audit",
+      "type": "npm",
+      "title": "수동 증거 workbench 감사",
+      "script": "qa:part1:manual-workbench",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:manual-workbench"
+      ],
+      "command": "npm run qa:part1:manual-workbench"
+    },
+    {
+      "id": "manual-workbench-session-audit",
+      "type": "npm",
+      "title": "수동 workbench session 감사",
+      "script": "qa:part1:manual-workbench-session",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:manual-workbench-session"
+      ],
+      "command": "npm run qa:part1:manual-workbench-session"
+    },
+    {
+      "id": "manual-session-runbook-refresh",
+      "type": "npm",
+      "title": "수동 증거 session runbook 생성",
+      "script": "ops:part1:manual-session",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "ops:part1:manual-session"
+      ],
+      "command": "npm run ops:part1:manual-session"
+    },
+    {
+      "id": "manual-session-runbook-audit",
+      "type": "npm",
+      "title": "수동 증거 session runbook 감사",
+      "script": "qa:part1:manual-session",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:manual-session"
+      ],
+      "command": "npm run qa:part1:manual-session"
+    },
+    {
+      "id": "manual-go-kit-refresh",
+      "type": "npm",
+      "title": "manual GO kit 생성",
+      "script": "ops:part1:manual-go-kit",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "ops:part1:manual-go-kit"
+      ],
+      "command": "npm run ops:part1:manual-go-kit"
+    },
+    {
+      "id": "manual-go-kit-audit",
+      "type": "npm",
+      "title": "manual GO kit 감사",
+      "script": "qa:part1:manual-go-kit",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:manual-go-kit"
+      ],
+      "command": "npm run qa:part1:manual-go-kit"
+    },
+    {
+      "id": "manual-asset-manifest-refresh",
+      "type": "npm",
+      "title": "모바일 증거 asset manifest 갱신",
+      "script": "ops:part1:evidence-assets",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "ops:part1:evidence-assets"
+      ],
+      "command": "npm run ops:part1:evidence-assets"
+    },
+    {
+      "id": "manual-asset-manifest-audit",
+      "type": "npm",
+      "title": "모바일 증거 asset manifest 감사",
+      "script": "qa:part1:evidence-assets",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:evidence-assets"
+      ],
+      "command": "npm run qa:part1:evidence-assets"
+    },
+    {
+      "id": "manual-evidence-import",
+      "type": "npm",
+      "title": "채워진 수동 증거 import",
+      "script": "ops:part1:import-evidence",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "ops:part1:import-evidence",
+        "--",
+        "--input",
+        "docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json"
+      ],
+      "command": "npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json"
+    },
+    {
+      "id": "public-gates-after-import",
+      "type": "npm",
+      "title": "수동 증거 import 후 공개 게이트",
+      "script": "qa:part1:gates",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:gates"
+      ],
+      "command": "npm run qa:part1:gates"
+    },
+    {
+      "id": "post-manual-template-refresh",
+      "type": "npm",
+      "title": "post-manual 98+ status 템플릿 생성",
+      "script": "ops:part1:post-manual-template",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "ops:part1:post-manual-template"
+      ],
+      "command": "npm run ops:part1:post-manual-template"
+    },
+    {
+      "id": "post-manual-template-audit",
+      "type": "npm",
+      "title": "post-manual 98+ status 템플릿 감사",
+      "script": "qa:part1:post-manual-template",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:post-manual-template"
+      ],
+      "command": "npm run qa:part1:post-manual-template"
+    },
+    {
+      "id": "release-manifest-before-review",
+      "type": "node",
+      "title": "post-manual review 전 release manifest 갱신",
+      "script": "scripts/write-part1-release-candidate-manifest.mjs",
+      "bin": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "scripts/write-part1-release-candidate-manifest.mjs"
+      ],
+      "command": "node scripts/write-part1-release-candidate-manifest.mjs"
+    },
+    {
+      "id": "release-freshness-before-review",
+      "type": "npm",
+      "title": "post-manual review 전 release freshness 감사",
+      "script": "qa:part1:release-candidate",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:release-candidate"
+      ],
+      "command": "npm run qa:part1:release-candidate"
+    },
+    {
+      "id": "post-manual-contract",
+      "type": "npm",
+      "title": "post-manual 98+ status 계약 확인",
+      "script": "qa:part1:post-manual-contract",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:post-manual-contract"
+      ],
+      "command": "npm run qa:part1:post-manual-contract"
+    },
+    {
+      "id": "post-manual-review-packet-refresh",
+      "type": "npm",
+      "title": "post-manual Gemini/director review packet 생성",
+      "script": "ops:part1:post-manual-review-packet",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "ops:part1:post-manual-review-packet"
+      ],
+      "command": "npm run ops:part1:post-manual-review-packet"
+    },
+    {
+      "id": "post-manual-review-packet-audit",
+      "type": "npm",
+      "title": "post-manual Gemini/director review packet 감사",
+      "script": "qa:part1:post-manual-review-packet",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:post-manual-review-packet"
+      ],
+      "command": "npm run qa:part1:post-manual-review-packet"
+    },
+    {
+      "id": "post-manual-gemini-prompt-refresh",
+      "type": "npm",
+      "title": "post-manual Gemini Flash/Pro prompt plan 생성",
+      "script": "ops:part1:post-manual-gemini-prompt",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "ops:part1:post-manual-gemini-prompt"
+      ],
+      "command": "npm run ops:part1:post-manual-gemini-prompt"
+    },
+    {
+      "id": "post-manual-gemini-prompt-audit",
+      "type": "npm",
+      "title": "post-manual Gemini Flash/Pro prompt plan 감사",
+      "script": "qa:part1:post-manual-gemini-prompt",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:post-manual-gemini-prompt"
+      ],
+      "command": "npm run qa:part1:post-manual-gemini-prompt"
+    },
+    {
+      "id": "post-manual-gemini-review-runner-audit",
+      "type": "npm",
+      "title": "post-manual Gemini review runner hard-stop 감사",
+      "script": "qa:part1:post-manual-gemini-review-runner",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:post-manual-gemini-review-runner"
+      ],
+      "command": "npm run qa:part1:post-manual-gemini-review-runner"
+    }
+  ],
+  "review_barrier": {
+    "id": "post-manual-review-required",
+    "type": "operator",
+    "title": "실제 수동 증거 이후 Gemini/director 98+ status 작성 필요",
+    "command": "create docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json from docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.json using real reviewer evidence",
+    "required_artifact": "docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json"
+  },
+  "post_review_steps": [
+    {
+      "id": "post-manual-stale-fingerprint-negative",
+      "type": "node",
+      "title": "post-manual 98+ status stale fingerprint negative self-test",
+      "script": "scripts/verify-part1-post-manual-98-status.mjs",
+      "bin": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "scripts/verify-part1-post-manual-98-status.mjs",
+        "--self-test-stale-review-fingerprint"
+      ],
+      "command": "node scripts/verify-part1-post-manual-98-status.mjs --self-test-stale-review-fingerprint"
+    },
+    {
+      "id": "post-manual-98-require-ready",
+      "type": "npm",
+      "title": "post-manual 98+ status 검증",
+      "script": "qa:part1:post-manual-98",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:post-manual-98",
+        "--",
+        "--require-ready"
+      ],
+      "command": "npm run qa:part1:post-manual-98 -- --require-ready"
+    },
+    {
+      "id": "public-gates-after-post-manual",
+      "type": "npm",
+      "title": "post-manual 98+ 후 공개 게이트 재검증",
+      "script": "qa:part1:gates",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:gates"
+      ],
+      "command": "npm run qa:part1:gates"
+    },
+    {
+      "id": "release-manifest-after-post-manual",
+      "type": "node",
+      "title": "post-manual 98+ 후 release manifest 갱신",
+      "script": "scripts/write-part1-release-candidate-manifest.mjs",
+      "bin": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "scripts/write-part1-release-candidate-manifest.mjs"
+      ],
+      "command": "node scripts/write-part1-release-candidate-manifest.mjs"
+    },
+    {
+      "id": "release-freshness-after-post-manual",
+      "type": "npm",
+      "title": "post-manual 98+ 후 release freshness 감사",
+      "script": "qa:part1:release-candidate",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:release-candidate"
+      ],
+      "command": "npm run qa:part1:release-candidate"
+    },
+    {
+      "id": "completion-evidence",
+      "type": "npm",
+      "title": "98+ completion evidence 감사",
+      "script": "qa:part1:98-evidence",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:98-evidence"
+      ],
+      "command": "npm run qa:part1:98-evidence"
+    },
+    {
+      "id": "goal-audit",
+      "type": "npm",
+      "title": "goal audit",
+      "script": "qa:part1:goal",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:goal"
+      ],
+      "command": "npm run qa:part1:goal"
+    },
+    {
+      "id": "goal-blocker-audit",
+      "type": "npm",
+      "title": "goal blocker audit",
+      "script": "qa:part1:goal-blockers",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:goal-blockers"
+      ],
+      "command": "npm run qa:part1:goal-blockers"
+    },
+    {
+      "id": "full-98-chain",
+      "type": "npm",
+      "title": "최종 98-chain 재실행",
+      "script": "qa:part1:98-chain",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:98-chain"
+      ],
+      "command": "npm run qa:part1:98-chain"
+    },
+    {
+      "id": "completion-path",
+      "type": "npm",
+      "title": "최종 completion-path 재실행",
+      "script": "qa:part1:completion-path",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:completion-path"
+      ],
+      "command": "npm run qa:part1:completion-path"
+    },
+    {
+      "id": "evidence-order",
+      "type": "npm",
+      "title": "최종 evidence order 감사",
+      "script": "qa:part1:evidence-order",
+      "bin": "npm.cmd",
+      "args": [
+        "run",
+        "qa:part1:evidence-order"
+      ],
+      "command": "npm run qa:part1:evidence-order"
+    }
+  ],
+  "execution": {
+    "results": [],
+    "halted": false,
+    "halt_reason": ""
+  },
+  "artifacts": {
+    "json": "docs/ops/PART1_POST_MANUAL_CLOSEOUT_CHAIN.json",
+    "markdown": "docs/ops/PART1_POST_MANUAL_CLOSEOUT_CHAIN.md"
+  }
+}

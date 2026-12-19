@@ -1,0 +1,92 @@
+{
+  "schema": "donggrol.part1_toss_three_stage.hardening.v1",
+  "task_id": "T-110",
+  "approval_id": "APR-026",
+  "source_ref": "main@76e741cc4ce6eca21ee06772c90c9497c60d2121",
+  "status": "automatic_authored_contract_applied_human_timing_and_play_pending",
+  "last_run_change_count": 0,
+  "first_apply_change_count": 543,
+  "chapter_results": [
+    {
+      "chapter_id": "CH01",
+      "file": "private/content/data/chapters/ch01.json",
+      "changed_paths": 0,
+      "initial_source_sha256": "4f91e6814ea51f50d348757490f7c7c91ad1af976c7a5d6ac7a94c04de41fa84",
+      "source_sha256_before": "0a32a6304be0a005dafc6062d799b9186a6ed4caea02e8b5cd307f3229329d38",
+      "source_sha256_after": "0a32a6304be0a005dafc6062d799b9186a6ed4caea02e8b5cd307f3229329d38",
+      "identity_sha256": "b3ac65800d976cb6f325e39bf88b5857878d4540d16db9c7087894ac01bdafd6",
+      "gameplay_sha256": "209502263f46b1d38361e3e5db13328e5872df21ed5ef9578ae5aad334756d12"
+    },
+    {
+      "chapter_id": "CH02",
+      "file": "private/content/data/chapters/ch02.json",
+      "changed_paths": 0,
+      "initial_source_sha256": "7c5de096954e1c1ba845bcce67550e6864b06f1c718a54f22ec8ed97d3381d3e",
+      "source_sha256_before": "195930cd4feb8b0a0c935d5e9fc6244ae65024f2c88c3a41bfd0445c6dd8e4d9",
+      "source_sha256_after": "195930cd4feb8b0a0c935d5e9fc6244ae65024f2c88c3a41bfd0445c6dd8e4d9",
+      "identity_sha256": "c47fb7e11385dc7af151fc02bbbeaace3002284977fea39a500733b173b61115",
+      "gameplay_sha256": "5c737575c63cc1f1eec424b09656543bdc55aba42ea7f372e81d300cce710dea"
+    },
+    {
+      "chapter_id": "CH03",
+      "file": "private/content/data/chapters/ch03.json",
+      "changed_paths": 0,
+      "initial_source_sha256": "75fa4de9c6ed47688117985780a89495b977b29c7f6b298f1bb8f1964fb3e6a6",
+      "source_sha256_before": "b02e5136738ffad82368223848617f11fa8013da2a94bede9d32eac3e80cd0a9",
+      "source_sha256_after": "b02e5136738ffad82368223848617f11fa8013da2a94bede9d32eac3e80cd0a9",
+      "identity_sha256": "522431f2343ad149d44e65709adfe932a8dc045a73fe7c6de7bb39e94ac809c0",
+      "gameplay_sha256": "1545bf9c7867f1fdd64ec49d07cecf44017d8a4ac5ba603b6e40881349ca7f2e"
+    },
+    {
+      "chapter_id": "CH04",
+      "file": "private/content/data/chapters/ch04.json",
+      "changed_paths": 0,
+      "initial_source_sha256": "8d0172406ee00cd20e7fce3777532ec35b42377c3c49289a614eec42e1114820",
+      "source_sha256_before": "bc5d2ee455b40843be97800e96956b39e0e388706e208896e113e87507e69bc6",
+      "source_sha256_after": "bc5d2ee455b40843be97800e96956b39e0e388706e208896e113e87507e69bc6",
+      "identity_sha256": "b0f8b1613d6f8afc464e9bcf8f2f8da16138c6ee6bd1d8c8ea273de602d961c2",
+      "gameplay_sha256": "dc1400c71934229dcf992d795e46c9ea440d9c7a0cc94dccd30ad9f2cda46a88"
+    },
+    {
+      "chapter_id": "CH05",
+      "file": "private/content/data/chapters/ch05.json",
+      "changed_paths": 0,
+      "initial_source_sha256": "bb1efb80c0346b832b8b5c5aba31158306a7effa846078fd12b9478f19acfbec",
+      "source_sha256_before": "9ce1d36780c4c40732c0bd9a18f09e30ecc8cbdf7a82b8748e14d50bed2f5277",
+      "source_sha256_after": "9ce1d36780c4c40732c0bd9a18f09e30ecc8cbdf7a82b8748e14d50bed2f5277",
+      "identity_sha256": "eb889b8341d5ffaa6c35fa106f21f8fdf6657e0466d0635a32874eb30914fdae",
+      "gameplay_sha256": "05958a8556bb4e93a1563e49a776167eb368790439ec5c62f385965582707a9e"
+    }
+  ],
+  "preserved": {
+    "ids": true,
+    "event_order": true,
+    "chapter_order": true,
+    "requirements": true,
+    "conditions": true,
+    "effects": true,
+    "rewards": true,
+    "flow": true
+  },
+  "first_choice_target_seconds": 60,
+  "observed_seconds": null,
+  "human_evidence_imported": false,
+  "human_timing_proven": false,
+  "score_uplift_claimed": false,
+  "release_go": false,
+  "runtime_ad_sdk_implemented_by_this_task": false,
+  "audit_summary": {
+    "automatic_passed": true,
+    "check_count": 46,
+    "failed_check_count": 0
+  },
+  "known_preserved_issue": {
+    "chapter_id": "CH02",
+    "event_ids": [
+      "EV_CH02_ENTRY",
+      "EV_CH02_SLUICE_BOSS",
+      "EV_CH02_EXTRACTION"
+    ],
+    "detail": "speaker_id npc_han_somyeong remains paired with visible label 정노아; identity repair is outside T-110"
+  }
+}

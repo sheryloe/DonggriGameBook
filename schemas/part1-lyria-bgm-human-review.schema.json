@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "donggrol.apr031.part1_lyria_bgm_human_review.v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "export_id", "session_id", "evidence_id", "reviewer_id",
+    "source_manifest_sha256", "source_fingerprint_sha256", "tts_authority_sha256",
+    "capture_session_id", "challenge_nonce", "playback_session_authority_sha256",
+    "slot_id", "session_started_at", "session_completed_at", "listening_device",
+    "actual_human_session_attested", "rights_review", "track_proofs",
+    "playback_event_log_sha256", "decision", "decision_rationale", "selected_source",
+    "selected_file", "selected_bytes", "selected_sha256", "release_go_allowed"
+  ],
+  "properties": {
+    "schema": { "const": "donggrol.apr031.part1_lyria_bgm_human_review.v2" },
+    "export_id": { "$ref": "#/$defs/evidenceId" },
+    "session_id": { "$ref": "#/$defs/evidenceId" },
+    "evidence_id": { "$ref": "#/$defs/evidenceId" },
+    "reviewer_id": { "$ref": "#/$defs/evidenceId" },
+    "source_manifest_sha256": { "$ref": "#/$defs/sha256" },
+    "source_fingerprint_sha256": { "$ref": "#/$defs/sha256" },
+    "tts_authority_sha256": { "$ref": "#/$defs/sha256" },
+    "capture_session_id": { "$ref": "#/$defs/evidenceId" },
+    "challenge_nonce": { "type": "string", "pattern": "^[a-f0-9]{32}$" },
+    "playback_session_authority_sha256": { "$ref": "#/$defs/sha256" },
+    "slot_id": { "type": "string", "pattern": "^bgm0[1-8]$" },
+    "session_started_at": { "type": "string", "format": "date-time" },
+    "session_completed_at": { "type": "string", "format": "date-time" },
+    "listening_device": { "type": "string", "minLength": 12, "maxLength": 180 },
+    "actual_human_session_attested": { "const": true },
+    "rights_review": { "$ref": "#/$defs/rightsReview" },
+    "track_proofs": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "items": { "$ref": "#/$defs/trackProof" }
+    },
+    "playback_event_log_sha256": { "$ref": "#/$defs/sha256" },
+    "decision": { "enum": ["keep_baseline", "promote_a", "promote_b", "regen"] },
+    "decision_rationale": { "type": "string", "minLength": 30, "maxLength": 1200 },
+    "selected_source": { "enum": ["baseline", "A", "B", null] },
+    "selected_file": { "type": ["string", "null"] },
+    "selected_bytes": { "type": ["integer", "null"], "minimum": 1 },
+    "selected_sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+    "release_go_allowed": { "const": false }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "evidenceId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{5,95}$" },
+    "rightsReview": {
+      "type": "object", "additionalProperties": false,
+      "required": ["authority_url", "terms_snapshot_filename", "terms_snapshot_bytes", "terms_snapshot_sha256", "terms_retrieved_at", "commercial_use_reviewed", "in_app_distribution_reviewed", "decision", "reviewer_id", "reviewed_at"],
+      "properties": {
+        "authority_url": { "enum": ["https://support.google.com/gemini/answer/16901237", "https://ai.google.dev/gemini-api/docs/music-generation"] },
+        "terms_snapshot_filename": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "terms_snapshot_bytes": { "type": "integer", "minimum": 1 },
+        "terms_snapshot_sha256": { "$ref": "#/$defs/sha256" },
+        "terms_retrieved_at": { "type": "string", "format": "date-time" },
+        "commercial_use_reviewed": { "const": true },
+        "in_app_distribution_reviewed": { "const": true },
+        "decision": { "enum": ["approved", "rejected"] },
+        "reviewer_id": { "$ref": "#/$defs/evidenceId" },
+        "reviewed_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "bgmEvent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sequence", "role", "type", "wall_time_ms", "media_time_seconds", "playback_rate"],
+      "properties": {
+        "sequence": { "type": "integer", "minimum": 1 },
+        "role": { "enum": ["baseline", "A", "B"] },
+        "type": { "enum": ["play", "timeupdate", "pause", "ended", "loop_start", "loop_wrap", "loop_stop"] },
+        "wall_time_ms": { "type": "integer", "minimum": 1 },
+        "media_time_seconds": { "type": "number", "minimum": 0 },
+        "playback_rate": { "const": 1 }
+      }
+    },
+    "ttsEvent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sequence", "role", "anchor_id", "tts_sha256", "type", "wall_time_ms", "media_time_seconds", "playback_rate", "bgm_media_time_seconds", "bgm_playing"],
+      "properties": {
+        "sequence": { "type": "integer", "minimum": 1 },
+        "role": { "enum": ["baseline", "A", "B"] },
+        "anchor_id": { "type": "string", "minLength": 3, "maxLength": 96 },
+        "tts_sha256": { "$ref": "#/$defs/sha256" },
+        "type": { "enum": ["play", "timeupdate", "pause", "ended"] },
+        "wall_time_ms": { "type": "integer", "minimum": 1 },
+        "media_time_seconds": { "type": "number", "minimum": 0 },
+        "playback_rate": { "const": 1 },
+        "bgm_media_time_seconds": { "type": "number", "minimum": 0 },
+        "bgm_playing": { "const": true }
+      }
+    },
+    "trackProof": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "role", "file", "bytes", "sha256", "actual_duration_seconds",
+        "covered_playback_seconds", "ended_observed", "full_length_completed",
+        "loop_cycles_observed", "continuous_loop_seconds", "playback_events",
+        "scene_fit_score", "scene_fit_pass", "scene_fit_rationale", "tts_anchor_ids",
+        "tts_playback_events", "tts_masking_pass", "tts_masking_note",
+        "critical_defect_count", "critical_defect_notes", "notes"
+      ],
+      "properties": {
+        "role": { "enum": ["baseline", "A", "B"] },
+        "file": { "type": "string", "minLength": 3 },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "actual_duration_seconds": { "type": "number", "exclusiveMinimum": 0 },
+        "covered_playback_seconds": { "type": "number", "minimum": 0 },
+        "ended_observed": { "type": "boolean" },
+        "full_length_completed": { "type": "boolean" },
+        "loop_cycles_observed": { "type": "integer", "minimum": 0 },
+        "continuous_loop_seconds": { "type": "number", "minimum": 0 },
+        "playback_events": { "type": "array", "minItems": 10, "maxItems": 10000, "items": { "$ref": "#/$defs/bgmEvent" } },
+        "scene_fit_score": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "scene_fit_pass": { "type": "boolean" },
+        "scene_fit_rationale": { "type": "string", "minLength": 30, "maxLength": 1200 },
+        "tts_anchor_ids": { "type": "array", "minItems": 1, "maxItems": 6, "uniqueItems": true, "items": { "type": "string", "minLength": 3, "maxLength": 96 } },
+        "tts_playback_events": { "type": "array", "minItems": 3, "maxItems": 2000, "items": { "$ref": "#/$defs/ttsEvent" } },
+        "tts_masking_pass": { "type": "boolean" },
+        "tts_masking_note": { "type": "string", "minLength": 20, "maxLength": 1200 },
+        "critical_defect_count": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "critical_defect_notes": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "notes": { "type": "string", "minLength": 20, "maxLength": 1200 }
+      }
+    }
+  }
+}
