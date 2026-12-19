@@ -62,7 +62,8 @@ export const PART1_ENDING_CODAS: Record<Part1EndingId, Part1EndingCoda> = {
     namedHumanReaction: "서지훈은 뒤따라오는 사람들에게 손을 들어 보인다. “잠깐만요. 문 쪽에서 무슨 소리가 나요.”",
     beats: [
       "잠긴 회선은 조용했다. 대열이 멈추자 철문 바깥에서 누군가 문을 세 번 두드렸다.",
-      "대열 맨 뒤에 서 있던 사람이 빈 물통으로 철문을 세 번 두드렸다. 이번에는 곧바로 답이 왔다.",
+      // r266 (review S8): this beat used to end on the same knock as the first one (「철문을 세 번 두드렸다」 twice in a row).
+      "대열 맨 뒤에 서 있던 사람이 빈 물통을 내려놓고 문틈에 손전등을 비췄다. 문 아래로 젖은 장화 두 켤레가 보였다.",
       "앞줄에서 누군가 돌아서자 좁은 통로에 어깨가 맞물렸다. 사람들은 하나둘 벽에 등을 붙여 가운데 길을 냈다.",
       "검문등이 켜지자 서지훈은 가진 것을 한꺼번에 내놓지 않았다. 먼저 누가 누락된 이름에 책임지는지 물었다.",
     ],
@@ -91,6 +92,8 @@ const MIRROR_TRUTH_UNDISCLOSED_BEAT = "우회 회선에 남은 흔적을 따라 
 
 /** r252: the controlled passage over a record whose CH05 relay failed unchosen (`ch05RelayMissed`): the first beat drops the locked line. */
 const CONTROLLED_RELAY_MISSED_BEAT = "중계 기록을 남길 기한은 지났다. 대열이 멈추자 철문 바깥에서 누군가 문을 세 번 두드렸다.";
+/** r266 (review M3): the same, over a record that left CH05 before the relay clock ran out (`ch05RelayDeadlineState(...).reached === false`). No deadline had passed. */
+const CONTROLLED_RELAY_LEFT_EARLY_BEAT = "중계 기록은 남기지 않고 서버홀을 나왔다. 대열이 멈추자 철문 바깥에서 누군가 문을 세 번 두드렸다.";
 const CONTROLLED_ARA_RESCUED = "김아라는 자신을 구해 준 서지훈의 소매를 잡는다. “잠깐만. 나도 격리문 안에서 저렇게 두드렸어.”";
 
 /**
@@ -105,7 +108,7 @@ const SIGNAL_RELAY_MISSED_BEATS = [
   "대열 끝에서 작은 수신등이 다시 깜박였다. 회선을 어떻게 할지는 그 불빛 옆에 모인 사람들이 함께 정하기로 했다.",
 ] as const;
 
-export function getPart1EndingCoda(endingId: string, options: { truthUndisclosed?: boolean; relayMissed?: boolean; kimAraAlive?: boolean } = {}): Part1EndingCoda | null {
+export function getPart1EndingCoda(endingId: string, options: { truthUndisclosed?: boolean; relayMissed?: boolean; relayClosedEarly?: boolean; kimAraAlive?: boolean } = {}): Part1EndingCoda | null {
   const coda = PART1_ENDING_CODAS[endingId as Part1EndingId] ?? null;
   if (coda && options.relayMissed && coda.endingId === "P1_END_MIRROR_WITNESS") {
     const beat = options.truthUndisclosed
@@ -124,7 +127,7 @@ export function getPart1EndingCoda(endingId: string, options: { truthUndisclosed
     return {
       ...coda,
       namedHumanReaction: options.kimAraAlive ? CONTROLLED_ARA_RESCUED : coda.namedHumanReaction,
-      beats: options.relayMissed ? [CONTROLLED_RELAY_MISSED_BEAT, coda.beats[1], coda.beats[2], coda.beats[3]] : coda.beats,
+      beats: options.relayMissed ? [options.relayClosedEarly ? CONTROLLED_RELAY_LEFT_EARLY_BEAT : CONTROLLED_RELAY_MISSED_BEAT, coda.beats[1], coda.beats[2], coda.beats[3]] : coda.beats,
     };
   }
   if (coda && options.relayMissed && coda.endingId === "P1_END_SIGNAL_KEEPERS") {

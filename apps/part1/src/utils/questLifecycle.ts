@@ -88,3 +88,27 @@ export function closeChapterQuestLifecycle(chapter: Chapter, state: QuestLifecyc
   patch.survivalLog = patch.survivalLog.slice(-30);
   return patch;
 }
+
+/**
+ * r266 (review M3): leaving CH05 closes an unfinished 「아크-P 중계 기록」 as a deadline failure (`closeChapterQuestLifecycle` above) even when its clock still had
+ * hours left, so 「기한이 지나 닫혔다」 also showed on a record that left early. This reads whether the clock had actually run out, the same test
+ * `expireDeadlinesForState` uses (hour >= chapterEnteredAt.CH05 + hoursAfterChapterEntry). The hour is the one written on the failure record when there is one
+ * (the hour the chapter was closed), else the current hour. null when the record has no CH05 entry hour (nothing to measure; callers keep the old wording).
+ */
+export function ch05RelayDeadlineState(state: Pick<GameState, "elapsedHours" | "chapterEnteredAt" | "questTerminalStates">): { reached: boolean; spentHours: number; limitHours: number } | null {
+  const rule = PART1_DEADLINES.find((deadline) => deadline.questId === "qt_ch05_relay");
+  const enteredAt = state.chapterEnteredAt?.[rule?.chapterId ?? "CH05"];
+  if (!rule || typeof enteredAt !== "number" || !Number.isFinite(enteredAt)) return null;
+  const terminal = state.questTerminalStates?.qt_ch05_relay;
+  const hour = terminal && Number.isFinite(terminal.elapsedHours) ? terminal.elapsedHours : Number(state.elapsedHours ?? 0);
+  return { reached: hour >= enteredAt + rule.hoursAfterChapterEntry, spentHours: Math.max(0, Math.round(hour - enteredAt)), limitHours: rule.hoursAfterChapterEntry };
+}
+
+/** r266 (review M3): the result screen's line on why the relay record closed (shown only when `ch05RelayMissed`). Kept here so the unit tests read the same sentence. */
+export function ch05RelayClosedLine(state: Pick<GameState, "elapsedHours" | "chapterEnteredAt" | "questTerminalStates">): string {
+  const head = "필수 목표와 따로, 서버홀의 「아크-P 중계 기록」은";
+  if (state.questTerminalStates?.qt_ch05_relay?.reason === "mission_failure") return `${head} 작전 실패로 닫혔습니다.`;
+  const clock = ch05RelayDeadlineState(state);
+  if (clock && !clock.reached) return `${head} 기한 ${clock.limitHours}시간 중 ${clock.spentHours}시간째에 중계 기록을 남기지 않고 판교를 떠나 닫혔습니다.`;
+  return `${head} 기한이 지나 닫혔습니다.`;
+}

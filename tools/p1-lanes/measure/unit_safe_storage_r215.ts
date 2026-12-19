@@ -58,7 +58,7 @@ async function main() {
     safe.setItem("save", goodStr);
     if (mem["save:quarantine"] !== bad || mem["save:last-valid"] !== goodStr) failures.push(`chapter_original_lost:${id}`);
   }
-  // r262: an unreadable record is never replaced unless one of the two quarantine slots holds it.
+  // r262: an unreadable record is never replaced unless a quarantine slot holds it (r266: numbered slots after the first two, up to 32).
   const older = "{older-broken", newer = JSON.stringify({ state: goodState, version: 9 }), third = "{third-broken";
   const reset = (entries: Record<string, string>) => { for (const k of Object.keys(mem)) delete mem[k]; Object.assign(mem, entries); };
   const slots = () => Object.keys(mem).filter((k) => k.includes("quarantine")).sort().join(",");
@@ -74,15 +74,25 @@ async function main() {
   reset({ save: older, "save:quarantine": older });
   safe.getItem("save"); safe.setItem("save", goodStr);
   if (slots() !== "save:quarantine" || mem["save"] !== goodStr) failures.push("duplicate_quarantine");
-  // both slots full: nothing is written, the player is told, and it stays that way on retry
+  // r266 (review M1): both fixed slots full used to refuse every later save and import. The third unreadable record now goes to the next numbered slot
+  // (`:quarantine-3`) and the save goes through; nothing kept before is touched.
   reset({ save: third, "save:quarantine": older, "save:quarantine-2": newer });
   safe.getItem("save");
   const bootMessage = getPart1SaveState().message;
   safe.setItem("save", goodStr); safe.setItem("save", goodStr);
-  if (mem["save"] !== third || mem["save:quarantine"] !== older || mem["save:quarantine-2"] !== newer || Object.keys(mem).length !== 3) failures.push("full_slots_overwritten");
-  if (getPart1SaveState().status !== "degraded" || getPart1SaveState().code !== "readback" || !getPart1LastSaveFailed() || !bootMessage.includes("보관하지 못해")) failures.push("full_slots_silent");
-  // import goes through the same rule
-  if (importPart1SaveFile(storage, "save", goodStr).ok || mem["save"] !== third) failures.push("import_overwrote_unkept");
+  if (mem["save"] !== goodStr || mem["save:quarantine"] !== older || mem["save:quarantine-2"] !== newer || mem["save:quarantine-3"] !== third || slots() !== "save:quarantine,save:quarantine-2,save:quarantine-3") failures.push("third_unreadable_not_kept");
+  if (getPart1SaveState().code !== "saved" || getPart1LastSaveFailed() || !bootMessage.includes("따로 보관했습니다")) failures.push("third_unreadable_save_refused");
+  // every slot up to the cap (32) full: nothing is written, the player is told the way out, and it stays that way on retry
+  const fullSlots: Record<string, string> = Object.fromEntries(Array.from({ length: 32 }, (_, i) => [i === 0 ? "save:quarantine" : `save:quarantine-${i + 1}`, `{kept-${i + 1}`]));
+  reset({ save: third, ...fullSlots });
+  safe.getItem("save");
+  const capMessage = getPart1SaveState().message;
+  safe.setItem("save", goodStr); safe.setItem("save", goodStr);
+  if (mem["save"] !== third || Object.keys(mem).length !== 33 || Object.entries(fullSlots).some(([k, v]) => mem[k] !== v)) failures.push("full_slots_overwritten");
+  if (getPart1SaveState().status !== "degraded" || getPart1SaveState().code !== "readback" || !getPart1LastSaveFailed() || !capMessage.includes("보관하지 못해") || !capMessage.includes("「기록 지우고 처음부터」") || !getPart1SaveState().message.includes("「기록 지우고 처음부터」")) failures.push("full_slots_silent");
+  // import goes through the same rule (a refused import does not stop this page's writes, so the checks below still run)
+  const capImport = importPart1SaveFile(storage, "save", goodStr);
+  if (capImport.ok || mem["save"] !== third || !capImport.reason.includes("「기록 지우고 처음부터」")) failures.push("import_overwrote_unkept");
   // storage refuses the copy (quota) or drops it silently: the record stays
   for (const mode of ["quota", "ignored"]) {
     reset({ save: third });

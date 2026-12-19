@@ -23,8 +23,9 @@ import { activeMinutes, formatMinutes, markRunStarted, runMinutes } from "../uti
 import { EndingCodaPanel } from "../components/EndingCodaPanel";
 import { findReachableMapPath } from "../utils/chapterMapLayout";
 import { getQuestStates } from "../utils/questState";
+import { ch05RelayClosedLine, ch05RelayDeadlineState } from "../utils/questLifecycle";
 import { requiredObjectivesFillableFrom } from "../utils/deadlineEventPolicy";
-import { getCarryLedgerEntries, getRelationshipEntries } from "../utils/relationshipLedger";
+import { getCarryLedgerEntries, getRelationshipEntries, P1_RELATION_AXES } from "../utils/relationshipLedger";
 import { NOISE_CHOICE_LOCK_AT, noiseInjuryClause, noiseRuleFacts } from "../components/HUD";
 import "../styles/result-polish.css";
 import "../styles/ending-safehouse-polish.css";
@@ -262,6 +263,16 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
     : hasIncompleteRequired ? "손실 기록하고 다음 구역 이동" : "다음 구역으로 이동";
   const decisionReceipt = buildPart1ResultReceipt({ chapterId: chapter.chapter_id, flags, stats, completedEvents, survivalLog, startStats, requiredObjectives: requiredObjectiveStates.map((entry) => ({ id: entry.objective.objective_id, done: entry.completed })) });
   const endingReceipt = ending ? tryBuildPart1EndingReceipt(store, ending.endingId) : null;
+  // r266 (review S1): the 「관계」 snapshot showed Kim Ara when she was alive and Jung Noah otherwise, so the witness and signal-keeper endings (which are about Kim Ara)
+  // could show Noah. It now names the people the receipt's 「살아남은 관계」 row reads (its trust refs), the same row the closing receipt prints.
+  const relationSnapshotText = (() => {
+    const refs = endingReceipt?.survivingRelationship.refs ?? [];
+    const araAlive = refs.some((ref) => ref.kind === "flag" && ref.key === "ch05_kim_ara_alive" && ref.observed === true);
+    const people = refs
+      .filter((ref) => ref.kind === "stat" && ref.key.startsWith("trust."))
+      .map((ref) => `${P1_RELATION_AXES.find((axis) => axis.key === ref.key)?.label ?? ref.key}${araAlive && ref.key === "trust.npc_kim_ara" ? " 생존" : ""} · 신뢰 ${ref.observed}`);
+    return people.length > 0 ? people.join(" / ") : "신뢰가 남은 사람 없음";
+  })();
   // r205: the cost-receipt list is shared by the one ending fold and the chapter-result fold.
   const decisionReceiptList = (
     <ol style={{ margin: "10px 0 0", paddingLeft: "22px", display: "grid", gap: "12px" }}>
@@ -278,7 +289,10 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const playedMinutes = React.useMemo(() => activeRunMinutes ?? runMinutes(), [activeRunMinutes]);
   const chapterMinutes = React.useMemo(() => activeMinutes(currentChapterId), [currentChapterId]);
   const relayMissedHere = ch05RelayMissed(store);
-  const endingCoda = ending ? getPart1EndingCoda(ending.endingId, { truthUndisclosed: ending.basis === "closest" && (ending.unmetConditions ?? []).some((condition) => /^route\.truth=/u.test(condition)), relayMissed: relayMissedHere, kimAraAlive: store.flags.ch05_kim_ara_alive === true }) : null;
+  // r266 (review M3): a relay left unfinished is closed as a deadline failure when CH05 ends, clock or no clock. This tells the two apart (null: no CH05 entry hour, old wording).
+  const relayClock = relayMissedHere ? ch05RelayDeadlineState(store) : null;
+  const relayClosedEarly = relayClock !== null && !relayClock.reached;
+  const endingCoda = ending ? getPart1EndingCoda(ending.endingId, { truthUndisclosed: ending.basis === "closest" && (ending.unmetConditions ?? []).some((condition) => /^route\.truth=/u.test(condition)), relayMissed: relayMissedHere, relayClosedEarly, kimAraAlive: store.flags.ch05_kim_ara_alive === true }) : null;
   const endingCodaTrack = part1EndingCodaTrack(endingCoda?.audioSlot);
   // J4: reached endings persist per browser so the gallery can show what this player has and has not seen.
   const endingsSeen = React.useMemo(() => {
@@ -631,7 +645,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
               <b>{readinessTitle}</b> · 필수 목표 {completedRequiredCount}/{requiredObjectives.length || 0}
             </p>
             {relayMissedHere ? (
-              <p className="ending-next__copy">필수 목표와 따로, 서버홀의 「아크-P 중계 기록」은 {store.questTerminalStates.qt_ch05_relay?.reason === "mission_failure" ? "작전 실패로" : "기한이 지나"} 닫혔습니다.</p>
+              <p className="ending-next__copy">{ch05RelayClosedLine(store)}</p>
             ) : null}
             {hasIncompleteRequired ? (
               <>
@@ -684,9 +698,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "12px", marginTop: "10px" }}>
               {([
                 ["사람", `부상 ${injury}% · 감염 위험 ${infection}% · 기력 ${stamina}`],
-                ["관계", store.flags.ch05_kim_ara_alive
-                  ? `김아라 생존 · 신뢰 ${stats["trust.npc_kim_ara"] ?? 0}`
-                  : `정노아 신뢰 ${stats["trust.npc_jung_noah"] ?? 0}`],
+                ["관계", relationSnapshotText],
                 ["회수 기록", `이 장에서 확보한 증거 ${evidenceCount}건 · 완료한 의뢰 ${questCount("completed")}건`],
               ] as const).map(([label, text]) => (
                 <article key={label} className="tactical-frame" data-ending-snapshot={label} style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
@@ -701,7 +713,8 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
 
         {ending && !endingReceipt ? (
           <section className="objective-panel tactical-frame" role="status" data-testid="part1-ending-state-receipt-unavailable" style={{ background: "rgba(0,0,0,0.44)", border: "1px solid rgba(255,176,110,0.28)", marginTop: "16px" }}>
-            <p className="panel-label">이번에 내린 결정</p>
+            {/* r266 (review S2): the title promised decisions the panel does not list when the ending receipt cannot be built; it now names what the panel points to. */}
+            <p className="panel-label">선택 기록 보는 곳</p>
             <p>아래에서 의뢰와 선택 기록을 펼치면 이번에 고른 길과 그 결과를 볼 수 있습니다.</p>
           </section>
         ) : null}

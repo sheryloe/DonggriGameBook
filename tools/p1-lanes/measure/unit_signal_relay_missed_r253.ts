@@ -8,6 +8,7 @@ import type { GameState } from "../../../apps/part1/src/types/game";
 import { selectPart1Ending } from "../../../apps/part1/src/utils/survival";
 import { buildPart1EndingReceipt, ch05RelayMissed, tryBuildPart1EndingReceipt } from "../../../apps/part1/src/utils/endingReceipt";
 import { getPart1EndingCoda, PART1_ENDING_CODAS } from "../../../apps/part1/src/content/part1EndingCoda";
+import { ch05RelayClosedLine, ch05RelayDeadlineState } from "../../../apps/part1/src/utils/questLifecycle";
 
 const matrix = JSON.parse(readFileSync("private/content/data/chapters/ch05.json", "utf8")).ending_matrix;
 const authored = Object.fromEntries(matrix.map((rule: any) => [rule.ending_id, rule]));
@@ -123,6 +124,32 @@ for (const truth of ["truth", "silence"]) {
   check(v.endingId === SMUGGLER && v.summary.includes("진실은 이미 알려졌지만") && !surfaces(v, coda).includes("우회 회선"), "smuggler: disclosed truth, missing relay");
 }
 check(!PART1_ENDING_CODAS[SIGNAL].beats.join(" ").includes("김아라가 잠가"), "lock: no unsupported actor");
+
+// 5. r266 (review M3): a relay failed past its clock vs. CH05 left before the clock ran out, on the signal-keeper record. Leaving closes the relay as a deadline
+// failure either way; only a record whose clock reached chapterEnteredAt.CH05 + 14h may say the deadline passed. The signal, mirror and smuggler codas say
+// 「중계 기록이 닫혀/비어」 and never name a deadline, so both records read the same there; the result-screen line is the one that differs.
+{
+  const s = variant(() => {});
+  const entered = 30;
+  const timed = (failedAt: number | null, now: number): GameState => ({ ...structuredClone(s), elapsedHours: now, chapterEnteredAt: { CH05: entered }, questTerminalStates: failedAt === null ? {} : { qt_ch05_relay: { status: "failed", reason: "deadline", chapterId: "CH05", elapsedHours: failedAt } } }) as unknown as GameState;
+  const late = timed(null, entered + 20);
+  const early = timed(entered + 6, entered + 7);
+  check(ch05RelayMissed(late) && ch05RelayMissed(early), "M3: both records miss the relay");
+  check(ch05RelayDeadlineState(late)!.reached === true && ch05RelayDeadlineState(early)!.reached === false, "M3: late reached, early not");
+  check(ch05RelayClosedLine(late).endsWith("기한이 지나 닫혔습니다."), "M3 late: result line says the deadline passed");
+  check(ch05RelayClosedLine(early).includes("기한 14시간 중 6시간째에 중계 기록을 남기지 않고 판교를 떠나 닫혔습니다.") && !ch05RelayClosedLine(early).includes("기한이 지나"), `M3 early: result line (${ch05RelayClosedLine(early)})`);
+  for (const id of [SIGNAL, MIRROR, SMUGGLER]) {
+    for (const [label, record] of [["late", late], ["early", early]] as const) {
+      const closedEarly = !ch05RelayDeadlineState(record)!.reached;
+      const coda = getPart1EndingCoda(id, { relayMissed: true, relayClosedEarly: closedEarly })!;
+      check(!/기한/u.test([coda.namedHumanReaction, ...coda.beats].join(" ")), `M3 ${label} ${id}: coda names no deadline`);
+      check(JSON.stringify(coda) === JSON.stringify(getPart1EndingCoda(id, { relayMissed: true })), `M3 ${label} ${id}: coda same as before r266`);
+    }
+  }
+  // A failure by the main mission keeps its own wording.
+  const mission = { ...early, questTerminalStates: { qt_ch05_relay: { status: "failed", reason: "mission_failure", chapterId: "CH05", elapsedHours: entered + 6 } } } as unknown as GameState;
+  check(ch05RelayClosedLine(mission).endsWith("작전 실패로 닫혔습니다."), "M3 mission failure wording");
+}
 const ashen = "P1_END_ASHEN_ESCAPE";
 check(getPart1EndingCoda(ashen, { relayMissed: true }) === getPart1EndingCoda(ashen), "ashen coda unchanged");
 

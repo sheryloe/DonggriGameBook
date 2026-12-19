@@ -223,6 +223,9 @@ export function surePriceDeltas(pattern: EncounterPattern, chance: number, floor
  * r259: in the first two chapters a missed read in an ordinary fight hurts less. The two base observation cards lead the first hand, and watch_cycle's failure was +33 injury / +17 infection
  * beside +3..5 on the other cards, so a new player's first press could cost a third of the gauge. Injury and infection of their failed or partial result are multiplied by this
  * (watch_cycle failure: CH01 +17 / +8, CH02 +25 / +12). Bosses and chapters 3-5 keep the full price; the fatal severity and noise are untouched.
+ * r266 (review S4): the factor is applied to the pattern's raw exposure (watch_cycle 60 / 52) with Math.ceil, before `exposureDeltas` scales it (injury ×0.55 rounded,
+ * infection ×0.32 rounded). So CH01 is ceil(60×0.5)=30 → 17 and ceil(52×0.5)=26 → 8, not ceil(33×0.5)=17 / ceil(17×0.5)=9. Measured with resolveEncounterPattern
+ * (forced failure, noise 0, no armour): CH01 17/8, CH02 25/12, CH03 33/17.
  */
 export const EARLY_READ_EXPOSURE_FACTOR: Readonly<Record<string, number>> = { CH01: 0.5, CH02: 0.75 };
 

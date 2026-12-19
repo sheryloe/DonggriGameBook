@@ -8,6 +8,7 @@ import type { GameState } from "../../../apps/part1/src/types/game";
 import { selectPart1Ending } from "../../../apps/part1/src/utils/survival";
 import { buildPart1EndingReceipt, ch05RelayMissed, tryBuildPart1EndingReceipt } from "../../../apps/part1/src/utils/endingReceipt";
 import { getPart1EndingCoda, PART1_ENDING_CODAS } from "../../../apps/part1/src/content/part1EndingCoda";
+import { ch05RelayClosedLine, ch05RelayDeadlineState } from "../../../apps/part1/src/utils/questLifecycle";
 
 const matrix = JSON.parse(readFileSync("private/content/data/chapters/ch05.json", "utf8")).ending_matrix;
 const authored = Object.fromEntries(matrix.map((rule: any) => [rule.ending_id, rule]));
@@ -76,6 +77,43 @@ for (const core of [CORE_PRESERVE, CORE_BREAK]) {
   const { v, coda, receipt } = view(s);
   check(!ch05RelayMissed(s) && v.closingScene[0] === authored.P1_END_CONTROLLED_PASSAGE.closing_scene.human_cost && coda.beats[0] === PART1_ENDING_CODAS.P1_END_CONTROLLED_PASSAGE.beats[0] && receipt === null, "old save: authored + receipt null");
 }
+
+// 4b. r266 (review M3): the relay failed past its clock vs. CH05 left before the clock ran out. Leaving CH05 closes the relay as a deadline failure either way
+// (questLifecycle.closeChapterQuestLifecycle); the first coda beat says 「기한은 지났다」 only when chapterEnteredAt.CH05 + 14h was reached.
+{
+  const limit = 14;
+  const entered = 40;
+  const record = (failedAt: number | null, now: number) => ({
+    elapsedHours: now,
+    chapterEnteredAt: { CH01: 0, CH05: entered },
+    questTerminalStates: failedAt === null ? {} : { qt_ch05_relay: { status: "failed", reason: "deadline", chapterId: "CH05", elapsedHours: failedAt } },
+  }) as unknown as GameState;
+  const coda = (closedEarly: boolean) => getPart1EndingCoda("P1_END_CONTROLLED_PASSAGE", { relayMissed: true, relayClosedEarly: closedEarly })!;
+  // Past the deadline: the clock expired in CH05 (expireDeadlinesForState writes no terminal record) and the chapter closed later.
+  const late = ch05RelayDeadlineState(record(null, entered + limit + 3));
+  check(late !== null && late.reached && late.limitHours === limit && late.spentHours === limit + 3, "M3 late: deadline reached");
+  const lateCoda = coda(late !== null && !late.reached);
+  check(lateCoda.beats[0].startsWith("중계 기록을 남길 기한은 지났다."), "M3 late: coda says the deadline passed");
+  // Closed at the deadline hour exactly counts as reached (same test as expireDeadlinesForState: hour >= entered + limit).
+  check(ch05RelayDeadlineState(record(entered + limit, entered + limit + 1))!.reached, "M3 at the hour: reached");
+  // Left early: CH05 closed at hour 9 of 14; the result screen later shows a later hour, but the failure record's hour decides.
+  const early = ch05RelayDeadlineState(record(entered + 9, entered + limit + 5));
+  check(early !== null && !early.reached && early.spentHours === 9, "M3 early: deadline not reached, 9h spent");
+  const earlyCoda = coda(early !== null && !early.reached);
+  check(!/기한/u.test(earlyCoda.beats[0]) && earlyCoda.beats[0].includes("중계 기록은 남기지 않고"), "M3 early: coda names leaving without the record, no deadline");
+  check(earlyCoda.beats.slice(1).join("|") === PART1_ENDING_CODAS.P1_END_CONTROLLED_PASSAGE.beats.slice(1).join("|"), "M3 early: beats 2-4 unchanged");
+  check(!LOCK_CLAIM.test(earlyCoda.beats.join(" ")), "M3 early: no lock claim");
+  // The result screen's line (ResultScreen reads ch05RelayClosedLine).
+  check(ch05RelayClosedLine(record(null, entered + limit + 3)).endsWith("기한이 지나 닫혔습니다."), "M3 late: result line says the deadline passed");
+  const earlyLine = ch05RelayClosedLine(record(entered + 9, entered + limit + 5));
+  check(!earlyLine.includes("기한이 지나") && earlyLine.includes("기한 14시간 중 9시간째에 중계 기록을 남기지 않고 판교를 떠나 닫혔습니다."), `M3 early: result line names leaving early (${earlyLine})`);
+  // No CH05 entry hour: nothing to measure, the old wording stays.
+  check(ch05RelayDeadlineState({ elapsedHours: 99, chapterEnteredAt: {}, questTerminalStates: {} } as unknown as GameState) === null, "M3 unknown entry: null");
+  // relayClosedEarly alone does nothing without relayMissed (a recorded lock keeps the authored beat).
+  check(getPart1EndingCoda("P1_END_CONTROLLED_PASSAGE", { relayClosedEarly: true })!.beats[0] === PART1_ENDING_CODAS.P1_END_CONTROLLED_PASSAGE.beats[0], "M3: early flag without a missed relay changes nothing");
+}
+// S8 (r266): beats 1 and 2 no longer end on the same knock.
+check(!PART1_ENDING_CODAS.P1_END_CONTROLLED_PASSAGE.beats[1].includes("세 번 두드렸다"), "S8: second beat is not the first beat's knock again");
 
 // 5. unit_signal_relay_missed_r253.ts covers the signal, mirror and smuggler endings
 // for missed and recorded relay choices. Ashen escape has no relay-specific coda.

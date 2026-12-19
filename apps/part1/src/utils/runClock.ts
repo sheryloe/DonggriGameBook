@@ -75,6 +75,40 @@ export function startActiveClock(currentChapterId: () => string | null | undefin
   };
 }
 
+// r266 (review S10): the battle card's 「다시 도전」 line looked for eventRunner's 「조우 패배: <제목> —」 line in the last 30 lines of survivalLog, so it went away after
+// 30 more log lines. Each lost key fight is now kept here, per browser like the run clock: the event id, the in-game hour of the loss and the hour its chapter was
+// entered. A record counts only for the same run start (a new game restarts the clock above), the same chapter entry hour, and while the in-game clock has not
+// gone back before the loss (a death restart from the chapter start rewinds it).
+const KEY_FIGHT_DEFEATS_KEY = "donggri-part1-key-fight-defeats-v1";
+type KeyFightDefeats = { run: string; defeats: Record<string, { at: number; entered: number | null }> };
+
+function readKeyFightDefeats(): KeyFightDefeats {
+  const run = localStorage.getItem(RUN_START_KEY) ?? "";
+  try {
+    const parsed = JSON.parse(localStorage.getItem(KEY_FIGHT_DEFEATS_KEY) ?? "null");
+    if (parsed && parsed.run === run && parsed.defeats && typeof parsed.defeats === "object") return parsed as KeyFightDefeats;
+  } catch { /* corrupt: start over */ }
+  return { run, defeats: {} };
+}
+
+export function recordKeyFightDefeat(eventId: string, at: number, entered: number | null): void {
+  try {
+    const record = readKeyFightDefeats();
+    record.defeats[eventId] = { at, entered };
+    localStorage.setItem(KEY_FIGHT_DEFEATS_KEY, JSON.stringify(record));
+  } catch { /* storage unavailable: the survivalLog line still marks a recent loss */ }
+}
+
+/** True when this run lost the key fight of `eventId` in the same chapter visit, at or before the current in-game hour. */
+export function keyFightLostBefore(eventId: string, now: number, entered: number | null): boolean {
+  try {
+    const defeat = readKeyFightDefeats().defeats[eventId];
+    return Boolean(defeat) && defeat.entered === entered && Number(defeat.at) <= now;
+  } catch {
+    return false;
+  }
+}
+
 export function formatMinutes(minutes: number): string {
   return minutes < 60 ? `${minutes}분` : `${Math.floor(minutes / 60)}시간 ${minutes % 60}분`;
 }

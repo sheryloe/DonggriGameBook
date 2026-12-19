@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { keyFightLostBefore, recordKeyFightDefeat } from "../utils/runClock";
 
 // r219 (rubric 18): the one-time 「자동 진행」 offer after the first hand-played fight is remembered in the term-notes list EventScreen already keeps in localStorage (no new storage item).
 const AUTO_RUN_TIP_STORAGE = "donggri-part1-term-notes-v1";
@@ -497,6 +498,8 @@ const BattleEncounter: React.FC = () => {
   const [bossCardSeen, setBossCardSeen] = useState(() => (resumed?.rounds ?? 0) > 0);
   // D6: pressure history + stat deltas since the encounter began, shown on the settlement panel.
   const historyRef = useRef<number[]>([]);
+  // r266 (review S3): the settlement caption printed 「100% →」 for every fight. Its start is the first pressure sampled on this mount (history[0] before the 32-sample cut).
+  const firstPressureRef = useRef<number | null>(null);
   const startStatsRef = useRef<{ injury: number; infection: number; noise: number; stamina: number } | null>(resumed?.start ?? null);
   const [settlement, setSettlement] = useState<ReturnType<typeof encounterSettlement> & { success: boolean; cause: string | null; history: number[]; tally: { success: number; partial: number; failure: number }; gain: string; breather?: number; autoTip?: boolean } | null>(null);
   // Gamer review 39: the settlement said what the encounter cost but not how it went — count each response's result.
@@ -676,7 +679,16 @@ const BattleEncounter: React.FC = () => {
   }), [battleState?.enemyGroupId, currentChapterId, infection, injury, isBoss, isHumanThreat, loadout, noise, observedBonus, pressurePercent, stamina, usedPatterns]);
   /* r197 (row 47): same test as eventRunner isKeyEvent (boss / extraction / priority >= 70); a lost key fight does not close its event (WI-175). */ const keyEvt = contentLoader.getChapter(currentChapterId ?? "")?.events.find((event) => event.event_id === currentEventId); const keyFight = Boolean(keyEvt && (["boss", "extraction"].includes(String(keyEvt.event_type ?? "").toLowerCase()) || Number(keyEvt.priority ?? 0) >= 70));
   // r258 (r257 eval B 4/5): a lost key fight leaves its event open (eventRunner.finishBattle) and the choice that started it is not recorded, so the 「방금 선택」 strip on the same scene still shows the one before. This fight is a retry when the log carries the defeat line eventRunner wrote ("조우 패배: <title> —", last 30 lines); read once, so the card says the state the retry really starts from.
-  const [isRetry] = useState(() => { const title = keyEvt?.title; return keyFight && Boolean(title) && useGameStore.getState().survivalLog.some((line) => line.startsWith(`조우 패배: ${title} —`)); });
+  // r266 (review S10): the loss is now read from the per-run record the settlement below writes (runClock `keyFightLostBefore`), so it no longer drops out after 30 log lines.
+  // The log line stays as the fallback for a loss recorded by an older build.
+  const [isRetry] = useState(() => {
+    const title = keyEvt?.title;
+    if (!keyFight || !keyEvt) return false;
+    const state = useGameStore.getState();
+    const entered = state.chapterEnteredAt?.[currentChapterId ?? ""];
+    return keyFightLostBefore(keyEvt.event_id, Number(state.elapsedHours ?? 0), typeof entered === "number" ? entered : null)
+      || (Boolean(title) && state.survivalLog.some((line) => line.startsWith(`조우 패배: ${title} —`)));
+  });
   // r232 (rubric 8/33): the key-fight rule (two sentences, two lines at 375) was word for word the same on every key fight of a run; the first one in this browser shows it in full, later ones one short line (the full rule stays in 내 정보).
   const [keyRuleFull] = useState(() => { try { return localStorage.getItem("donggri-part1-key-rule-v1") !== "1"; } catch { return true; } });
   // r235 (rubric 33): on a phone the first key fight's two sentences took two lines (33px) and pushed card two of a 320x640 boss hand out of the window in 14 of 20 new-browser hands (T-ref). Under 400px the first time shows the one-line form and a ▾ that opens the full text (nothing removed; the second sentence is also in the button's name).
@@ -688,6 +700,7 @@ const BattleEncounter: React.FC = () => {
   useEffect(() => {
     if (!startStatsRef.current) startStatsRef.current = { injury: injuryPercent, infection: infectionPercent, noise, stamina };
     const last = historyRef.current[historyRef.current.length - 1];
+    if (last === undefined && firstPressureRef.current === null) firstPressureRef.current = pressurePercent;
     if (last !== pressurePercent) historyRef.current = [...historyRef.current, pressurePercent].slice(-32);
     // The approach pressure rose by 8 points or more since the last reading (a failed or partial answer): its own cue.
     if (last !== undefined && pressurePercent >= last + 8) playPressureRise(pressurePercent >= 75);
@@ -861,6 +874,12 @@ const BattleEncounter: React.FC = () => {
     if (autoRoundsRef.current > 0 || autoTip) markAutoRunTipSeen();
     setSettlement({ ...summary, breather, autoTip, success, cause, history: [...historyRef.current, success ? 0 : lastPressure], tally: { ...tallyRef.current }, gain: encounterGainLine(success, currentChapterId, battleState?.sourceEventId ?? currentEventId ?? undefined, battleState?.primaryEnemyId, useGameStore.getState().inventory) });
     settlementShownRef.current = true;
+    // r266 (review S10): a lost key fight leaves its event open; keep the loss for the 「다시 도전」 line of the next attempt (see `isRetry`).
+    if (!success && keyFight && keyEvt) {
+      const after = useGameStore.getState();
+      const entered = after.chapterEnteredAt?.[currentChapterId ?? ""];
+      recordKeyFightDefeat(keyEvt.event_id, Number(after.elapsedHours ?? 0), typeof entered === "number" ? entered : null);
+    }
     // r214 (N2): the settlement is the end of the run; its 「자동 진행 중」 panel and 「건너뛰기」 button come down with it.
     if (autoRunRef.current) stopAutoRun(null);
     playResultReveal();
@@ -1302,7 +1321,8 @@ const BattleEncounter: React.FC = () => {
               {settlement.breather ? <p className="encounter-settlement-breather" data-part1-settlement-breather={settlement.breather} data-part1-settlement-breather-net={settlement.rows.some((row) => row.label === "기력") ? "row" : "zero"}>이탈 회복 · 기력 +{settlement.breather}{settlement.rows.some((row) => row.label === "기력") ? " · 아래 기력 숫자에 포함" : " · 쓴 기력과 상쇄되어 기력 변화 0"}</p> : null}
               <p className="bp-settlement-caption">
                 <span>압박</span>
-                <span>100% → {resumePressure !== null ? `재개 ${resumePressure}% → ` : ""}{Math.ceil(settlement.history[settlement.history.length - 1] ?? 0)}%</span>
+                {/* On a resumed fight the first sample is the resume point (the start before the reload was not sampled), so that one reads 「재개 N%」 alone. */}
+                <span>{resumePressure !== null ? `재개 ${resumePressure}%` : `${Math.ceil(firstPressureRef.current ?? settlement.history[0] ?? 100)}%`} → {Math.ceil(settlement.history[settlement.history.length - 1] ?? 0)}%</span>
               </p>
               <svg viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true">
                 <polyline fill="none" strokeWidth="2" points={settlement.history.map((value, index) => `${settlement.history.length > 1 ? (index / (settlement.history.length - 1)) * 120 : 0},${32 - (value / 100) * 30}`).join(" ")} />

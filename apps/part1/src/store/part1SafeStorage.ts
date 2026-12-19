@@ -140,15 +140,33 @@ function envelope(raw: string | null): { valid: boolean; unsupported: boolean } 
   }
 }
 
-// r262: an unreadable record can be the player's only copy of that run, so it is kept in one of two fixed slots before anything replaces it. A filled slot is never rewritten and
-// the same text is kept once. When neither slot can take it this throws, and the caller leaves the record where it is.
-function keepUnreadable(storage: Storage, name: string, raw: string): void {
-  const keys = [`${name}:quarantine`, `${name}:quarantine-2`];
-  if (keys.some((key) => storage.getItem(key) === raw)) return;
-  const free = keys.find((key) => storage.getItem(key) === null);
-  if (free !== undefined) storage.setItem(free, raw);
-  if (free === undefined || storage.getItem(free) !== raw) throw Object.assign(new Error("part1_quarantine_unavailable"), { name: "QuarantineError" });
+// r262: an unreadable record can be the player's only copy of that run, so it is kept in a slot of its own before anything replaces it. A filled slot is never rewritten and
+// the same text is kept once. When the slot cannot be written this throws, and the caller leaves the record where it is.
+// r266 (review M1): there used to be only two slots (`:quarantine`, `:quarantine-2`). A third unreadable record found both full, so every later save and every import
+// was refused until the player wiped the record, and that wipe removed the third record without keeping it. A record past the second slot now goes to the next empty
+// numbered slot (`:quarantine-3`, `:quarantine-4`, …), so a new save is allowed and no unreadable record is dropped. The slot count is capped so a storage that
+// reports every key as filled cannot loop forever; at the cap the save is refused as before, and the message names the way out.
+const MAX_QUARANTINE_SLOTS = 32;
+function quarantineKey(name: string, slot: number): string {
+  return slot === 1 ? `${name}:quarantine` : `${name}:quarantine-${slot}`;
 }
+function keepUnreadable(storage: Storage, name: string, raw: string): void {
+  for (let slot = 1; slot <= MAX_QUARANTINE_SLOTS; slot += 1) {
+    const key = quarantineKey(name, slot);
+    const held = storage.getItem(key);
+    if (held === raw) return;
+    if (held !== null) continue;
+    storage.setItem(key, raw);
+    if (storage.getItem(key) !== raw) break;
+    return;
+  }
+  throw Object.assign(new Error("part1_quarantine_unavailable"), { name: "QuarantineError" });
+}
+
+// r266 (review M1): the way out when an unreadable record cannot be kept. The back button opens the leave dialog on the briefing, map, event, battle, safehouse and
+// deadline screens (App.tsx `ACTIVE_RUN_SCREENS`); its 「처음부터 다시」 → 「기록 지우고 처음부터」 removes the record in use and its recovery copy
+// (`removePart1PersistedState`), after which saving works again.
+const QUARANTINE_WAY_OUT = "브리핑·지도·사건 화면에서 브라우저 뒤로가기를 누른 뒤 「처음부터 다시」 → 「기록 지우고 처음부터」를 고르면 그 기록을 지우고 새로 저장합니다.";
 
 function failure(error: unknown, fallback: Part1SaveStateDetail["code"]): Part1SaveStateDetail {
   const name = error instanceof Error ? error.name : "";
@@ -161,7 +179,7 @@ function failure(error: unknown, fallback: Part1SaveStateDetail["code"]): Part1S
       : code === "access-denied"
         ? "기기 저장 권한이 없어 현재 진행을 저장하지 못했습니다."
         : name === "QuarantineError"
-          ? "열 수 없는 기존 기록을 따로 보관하지 못해, 덮어쓰지 않으려고 저장하지 않았습니다."
+          ? `열 수 없는 기존 기록을 따로 보관하지 못해, 덮어쓰지 않으려고 저장하지 않았습니다. ${QUARANTINE_WAY_OUT}`
           : "진행 기록 저장을 확인하지 못했습니다. 앱을 닫기 전에 다시 시도해 주세요.",
   };
 }
@@ -236,7 +254,7 @@ export function createPart1SafeStateStorage(storage: Storage): StateStorage {
           kept = true;
         } catch { /* No free slot or storage refused: setItem will not replace the record either. */ }
         const reason = activeEnvelope.unsupported ? "이 화면 버전에서 저장 기록을 열 수 없습니다." : "저장 기록이 손상되어 열 수 없습니다.";
-        emit({ status: "degraded", code: activeEnvelope.unsupported ? "unsupported-schema" : "malformed", message: `${reason} ${kept ? "기존 기록을 따로 보관했습니다." : "기존 기록을 따로 보관하지 못해 덮어쓰지 않습니다."}` });
+        emit({ status: "degraded", code: activeEnvelope.unsupported ? "unsupported-schema" : "malformed", message: `${reason} ${kept ? "기존 기록을 따로 보관했습니다." : `기존 기록을 따로 보관하지 못해 덮어쓰지 않습니다. ${QUARANTINE_WAY_OUT}`}` });
         return null;
       } catch (error) {
         emit(failure(error, "malformed"));

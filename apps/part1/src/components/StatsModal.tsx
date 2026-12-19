@@ -56,7 +56,7 @@ export const StatsModal: React.FC = () => {
   const injury = Number(stats.injury ?? 0);
   const infection = Number(stats.infection ?? stats.contamination ?? 0);
   const noiseFacts = noiseRuleFacts(Number(stats.noise ?? 0));
-  const chapterRestsLeft =currentChapterId ? Number(safehouseRestBudgets[currentChapterId] ?? SAFEHOUSE_REST_BUDGET_MAX) : SAFEHOUSE_REST_BUDGET_MAX;
+  const chapterRestsLeft = currentChapterId ? Number(safehouseRestBudgets[currentChapterId] ?? SAFEHOUSE_REST_BUDGET_MAX) : SAFEHOUSE_REST_BUDGET_MAX;
   const rows = [
     { label: "부상", value: `${injury} / ${stats.maxInjury ?? 100}`, color: injury > 70 ? "var(--primary-color)" : "var(--gold-color)" },
     { label: "감염 위험", value: `${infection} / ${stats.maxInfection ?? 100}`, color: infection > 70 ? "var(--primary-color)" : "var(--accent-color)" },
