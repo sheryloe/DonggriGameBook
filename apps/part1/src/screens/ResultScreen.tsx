@@ -18,7 +18,7 @@ import { EvidenceArchive } from "../components/EvidenceArchive";
 import { ReplayDiscoveryArchive } from "../components/ReplayDiscoveryArchive";
 import { recordPart1ReplayDiscovery } from "../utils/replayDiscovery";
 import { getPart1EndingCoda } from "../content/part1EndingCoda";
-import { EndingCompass, ENDING_SCENE_HINT, endingLean, endingRecordFacts } from "../components/EndingCompass";
+import { EndingCompass, ENDING_SCENE_HINT, endingLean, endingMissedChoiceLines, endingRecordFacts } from "../components/EndingCompass";
 import { activeMinutes, formatMinutes, markRunStarted, runMinutes } from "../utils/runClock";
 import { EndingCodaPanel } from "../components/EndingCodaPanel";
 import { findReachableMapPath } from "../utils/chapterMapLayout";
@@ -128,7 +128,10 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const endingRoute = ending && endingLean(chapter.ending_matrix ?? [], ending.endingId);
   // r261: the facts beside the route words (김아라, 증거) that the reached ending's own conditions asked for.
   const endingFacts = ending?.basis === "conditions" ? endingRecordFacts(chapter.ending_matrix ?? [], ending.endingId, stats, false) : [];
+  const missedChoiceLines = ending?.closestNote ? endingMissedChoiceLines((id) => contentLoader.getChapter(id), ending.unmetConditions, { stats: stats as Record<string, unknown>, flags, completedEvents }) : [];
   const endingReasonRows = ending?.reasons.map((reason) => {
+    // r267: the lane line about publishing contradicts a record that kept the data private.
+    if (reason === "공개를 받아 줄 곳이 있어야 증언이 남는다." && stats["route.truth"] !== "truth") return null;
     // Faction backing and route scores describe the aftermath, not the ending conditions.
     if (reason.endsWith("이후 실행력을 설명한다.")) return null;
     let text = reason;
@@ -472,7 +475,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
       {/* r258 (r257 eval B 1): 소음 was on no settlement tile although it carries into the next chapter; same tile shape as the others (number, this chapter's move, what it costs now). */}
       <div className="tactical-frame shimmer-sweep" data-part1-result-noise="true" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
         <span className="eyebrow">소음</span>
-        <strong style={{ fontSize: "1.8rem", color: noise > 70 ? "#e34b4b" : "inherit" }}>{noise}</strong>
+        <strong style={{ fontSize: "1.8rem", color: noise > 70 ? "#e34b4b" : "inherit" }}>{noise}<small style={{ fontSize: "0.9rem", fontWeight: 400 }}>/{Number(stats.maxNoise ?? 200)}</small></strong>
         {chapterDelta("noise", noise) ? <small className="result-stat-delta">{chapterDelta("noise", noise)}</small> : null}
         <small className="result-stat-peak" data-part1-noise-cost="true">{noiseFacts.points > 0 ? `성공 −${noiseFacts.points}%p${noiseFacts.atLimit ? " 한도" : ""}` : "성공 감점 없음"}</small>
       </div>
@@ -557,7 +560,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           >
             {title}
           </h1>
-          {endingRoute ? <p className="muted-copy">{ending?.basis === "closest" ? "결말 안내 · 모든 조건을 채우지 못해 가장 가까운 결말로 정해졌습니다" : [`결말 안내 · ${endingRoute} 결말`, ...endingFacts].join(" · ")}</p> : null}
+          {endingRoute ? <p className="muted-copy">{ending?.basis === "closest" ? "결말 안내 · 필수 목표와 별개인 결말 조건을 다 채운 결말이 없어 가장 가까운 결말로 정해졌습니다" : [`결말 안내 · ${endingRoute} 결말`, ...endingFacts].join(" · ")}</p> : null}
           {ending ? <h2 style={{ opacity: 0.8, marginTop: "8px" }}>{ending.summary}</h2> : null}
           {/* r261: only when the 「… 쪽 결말」 line above names a control route (통제 유지·우회) while the server-hall line was never touched. */}
           {ending?.basis === "conditions" && relayMissedHere && endingRecordFacts(chapter.ending_matrix ?? [], ending.endingId, stats).some((fact) => fact.startsWith("통제 경로")) ? (
@@ -567,6 +570,12 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           ) : null}
           {ending ? <p className="muted-copy">하항은 판교를 떠난 일행이 기록을 들고 향하는 다음 목적지입니다.</p> : null}
           {ending?.closestNote ? <p className="result-ending-basis" data-part1-ending-basis={ending.basis} style={{ margin: "6px 0 0", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)" }}>{ending.closestNote}</p> : null}
+          {/* r267: which card settled each missing condition, and the card of the same scene that fills it. */}
+          {missedChoiceLines.length ? (
+            <ul className="result-ending-basis" data-part1-ending-missed-choices="true" style={{ margin: "6px 0 0", paddingLeft: "18px", textAlign: "left", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)" }}>
+              {missedChoiceLines.map((line) => <li key={line}>{line}</li>)}
+            </ul>
+          ) : null}
           {/* Gamer review 75: the coda track is named under the ending title, with a way to hear it again from the top. */}
           {ending && endingCodaTrack ? (
             <p className="result-ending-coda-line" data-part1-ending-coda-title={endingCodaTrack.trackId}>
@@ -769,6 +778,8 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
             </div>
             <span className="status-chip">{completedRequiredCount}/{requiredObjectives.length || 0}</span>
             <p>{readinessCopy}</p>
+            {/* r267: this fact replaced the closing narration of CH01-CH04 (deadlineEventPolicy); it is a system notice, so it stands here, beside the choice between the map and the next place. */}
+            <p className="result-no-return-note" data-part1-no-return="true" style={{ color: "var(--text-muted)" }}>다음 구역으로 넘어가면 이 구역으로 돌아올 수 없습니다.</p>
             {/* Rows 56/68: the count said 0/3 without saying which; the missing goals are named here, where the player
                 decides between 「지도에서 보완」 and moving on — the separate 「목표 확인」 list below repeated the same three rows. */}
             {hasIncompleteRequired ? (

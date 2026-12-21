@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { applyConditionalSceneLines, ch02Recovery, choiceCardLabel, CONDITIONAL_SCENE_LINES } from "../../../apps/part1/src/utils/deadlineEventPolicy";
+import { endingMissedChoiceLines } from "../../../apps/part1/src/components/EndingCompass";
 import { buildPart1ResultReceipt } from "../../../apps/part1/src/utils/resultReceipt";
 
 const chapter = JSON.parse(fs.readFileSync("private/content/data/chapters/ch02.json", "utf8"));
@@ -47,10 +48,13 @@ for (const num of [1, 2, 3, 4]) {
   const source = JSON.parse(fs.readFileSync(`private/content/data/chapters/ch0${num}.json`, "utf8"));
   const id = `EV_CH0${num}_EXTRACTION`;
   const blocks = source.events.find((event: any) => event.event_id === id).text.scene_blocks;
+  // r267: the closing line stays as written, so its recording plays. The no-return notice belongs to the result screen.
   const adjusted = applyConditionalSceneLines(id, blocks, state([]));
-  assert.ok(adjusted.replaced.includes(`${id}_lit_consequence::0`));
-  assert.match(JSON.stringify(adjusted.blocks), /다음 구역으로 넘어가면/);
-  assert.doesNotMatch(JSON.stringify(adjusted.blocks), /봉인하고 나면/);
+  const closing = (list: any[]) => list.find((block: any) => block.block_id === `${id}_lit_consequence`);
+  assert.ok(closing(blocks).lines[0].length > 0);
+  assert.deepEqual(closing(adjusted.blocks), closing(blocks));
+  assert.ok(!adjusted.replaced.some((key) => key.startsWith(`${id}_lit_consequence::`)));
+  assert.doesNotMatch(JSON.stringify(adjusted.blocks), /정산에서 남은 목표를 확인하자/);
 }
 for (const battery of [false, true]) for (const map of [false, true]) {
   const record = state([
@@ -61,7 +65,7 @@ for (const battery of [false, true]) for (const map of [false, true]) {
   assert.equal(recovery.summary, `강변 중계배터리 ${battery ? "확보" : "미확보"} · 수로 지도 ${map ? "확보" : "미확보"}`);
   assert.equal(recovery.both, battery && map);
   const exit = applyConditionalSceneLines("EV_CH02_EXTRACTION", exitBlocks, record);
-  assert.deepEqual(exit.replaced, [...(battery && map ? [] : ["EV_CH02_EXTRACTION_lit_narration::1"]), "EV_CH02_EXTRACTION_lit_consequence::0"]);
+  assert.deepEqual(exit.replaced, battery && map ? [] : ["EV_CH02_EXTRACTION_lit_narration::1"]);
   const readback = applyConditionalSceneLines("EV_CH03_ENTRY", gardenBlocks, record);
   assert.deepEqual(readback.replaced, battery ? [] : ["EV_CH03_ENTRY_exit_supplies_readback::0"]);
   assert.equal(readback.blocks.find(block => block.block_id === "EV_CH03_ENTRY_exit_supplies_readback")?.lines[0].includes("배터리"), battery);
@@ -88,4 +92,21 @@ for (const done of [true, false, undefined]) {
   assert.match(power[1].text, /상층 설비에 전력을 보내 류세온의 신뢰/);
   assert.equal(power[1].text.includes("대피소 규칙은 미정"), done === false);
 }
+// r267: an ending no record fully met names the card that settled each missing condition and the card that fills it.
+const chapters: Record<string, any> = Object.fromEntries([1, 2, 3, 4, 5].map((num) => [`CH0${num}`, JSON.parse(fs.readFileSync(`private/content/data/chapters/ch0${num}.json`, "utf8"))]));
+const evidence = "flag:part1_evidence_bundle_complete|flag:part1_hidden_evidence_ch05|campaign.P1.axis.record>=3";
+const firstCards = {
+  stats: { "route.truth": "silence" }, flags: { part1_evidence_ch01: true, part1_evidence_ch03: true },
+  completedEvents: ["EV_CH05_DATA_ACCESS", "EV_CH05_DATA_ACCESS_OUTCOME_CH05_DATA_RECORD"],
+};
+const missed = endingMissedChoiceLines((id) => chapters[id], ["route.truth=truth", evidence], firstCards);
+assert.equal(missed.length, 2);
+assert.match(missed[0], /「공개 자료 접속」에서 「데이터를 저장하고 외부 공개를 막는다」 카드를 골라/);
+assert.match(missed[0], /「인증값과 회랑 지도를 전면 송출한다」/);
+assert.match(missed[1], /제2장 「백도형의 위조 장부」, 제4장 「의료 상자 분배」에서 빠졌습니다/);
+assert.match(missed[1], /「하강 코어를 깨고 숨은 증거를 꺼낸다」/);
+// Without a finished scene that explains the value nothing is guessed.
+assert.deepEqual(endingMissedChoiceLines((id) => chapters[id], ["route.truth=truth"], { ...firstCards, completedEvents: [] }), []);
+assert.deepEqual(endingMissedChoiceLines(() => null, ["route.truth=truth", evidence], firstCards), []);
+console.log(missed.join("\n"));
 console.log("unit_conditional_line_r254 PASS");

@@ -5,6 +5,7 @@ import { checkConditions, inventoryQuantity } from "../engine/conditions";
 import { isQuestObjectiveComplete } from "./questState";
 import { PART1_DEADLINES } from "./survival";
 import { effectiveQuestReceipt } from "./questReceipt";
+import { fastestMapRouteHours } from "./chapterMapLayout";
 
 /** Only the dedicated opportunity and its outcomes close. Shared main events remain open. */
 export const DEADLINE_EVENT_ROUTES = [
@@ -113,7 +114,14 @@ export function expiryClosedKeyEvents(chapter: Chapter, state: Pick<GameState, "
 }
 
 // r211: the objective-reach helpers live here (not in questState.ts, which the semantic path authority pins byte for byte).
-export type ObjectiveReachState = Pick<GameState, "stats" | "flags" | "inventory" | "completedEvents" | "deadlineFlags" | "questTerminalStates" | "questResolutionReceipts">;
+export type ObjectiveReachState = Pick<GameState, "stats" | "flags" | "inventory" | "completedEvents" | "deadlineFlags" | "questTerminalStates" | "questResolutionReceipts">
+  & Partial<Pick<GameState, "pendingTravel" | "currentEventId" | "lastChoiceReceipt" | "fieldActionBudget">>;
+
+/** r267: a finished scene that will not open again (eventRunner.isCompletedLockedEvent): not repeatable, or no extra search left. */
+const isSpentScene = (event: Chapter["events"][number], state: ObjectiveReachState) => state.completedEvents.includes(event.event_id)
+  && (!event.repeatable || Number(state.fieldActionBudget ?? 1) <= 0);
+/** r267: a press on a place opens the scenes the place lists. Any other scene needs a chain, or is the travel target already set. */
+const isListedScene = (chapter: Chapter, event: Chapter["events"][number]) => chapter.nodes.some((node) => node.node_id === event.node_id && (node.event_ids ?? []).includes(event.event_id));
 
 // Victory also grants the primary enemy's eligible drops (eventRunner.grantEnemyDrops).
 // On CH05 the bunker boss can supply two objective items even when the server hall was skipped.
@@ -157,7 +165,7 @@ export function requiredObjectivesClosedFrom(chapter: Chapter, fromNodeId: strin
   const met = (conditions: string[] | undefined) => checkConditions((conditions ?? []).filter(decidable), best);
   const nodeById = new Map(chapter.nodes.map((node) => [node.node_id, node]));
   const possible = new Set<string>();
-  const chained = new Set<string>();
+  const chained = new Set<string>([state.pendingTravel?.eventId, state.currentEventId].filter((id): id is string => Boolean(id)));
   let grew = true;
   const take = (effects: Effect[] | undefined) => {
     for (const effect of effects ?? []) {
@@ -189,16 +197,19 @@ export function requiredObjectivesClosedFrom(chapter: Chapter, fromNodeId: strin
     for (const event of chapter.events) {
       const here = !event.node_id || reach.has(event.node_id);
       if (expiredDeadlineEventRoute(event.event_id, state)) continue;
-      if (!here || !(chained.has(event.event_id) ? !isKey(event) || met(event.conditions) : Boolean(event.node_id) && met(event.conditions))) continue;
+      // r267: a finished scene is no way in and hands out nothing more. Chained into, it still leads on through the card that was played (eventRunner.resolveNextUncompletedEventId).
+      const spent = isSpentScene(event, state);
+      if (!here || !(chained.has(event.event_id) ? !isKey(event) || met(event.conditions) : !spent && isListedScene(chapter, event) && met(event.conditions))) continue;
       if (!possible.has(event.event_id)) { possible.add(event.event_id); grew = true; }
-      take(sceneEffects(event));
+      if (!spent) take(sceneEffects(event));
       chain(event.next_event_id);
       chain(event.fail_event_id);
       chain(event.combat?.fail_event_id);
       chain(event.combat?.setback_event_id);
       for (const choice of event.choices ?? []) {
         if (!met(choice.conditions)) continue;
-        take(choice.effects);
+        if (spent && state.lastChoiceReceipt?.choiceId !== choice.choice_id && !state.completedEvents.includes(String(choice.next_event_id))) continue;
+        if (!spent) take(choice.effects);
         chain(choice.next_event_id);
       }
     }
@@ -265,6 +276,84 @@ export function requiredObjectiveEventIdsAt(chapter: Chapter, nodeId: string | n
   }).map((event) => event.event_id);
 }
 
+export interface RequiredGoalStep {
+  objectiveId: string;
+  /** The place whose scene moves the goal on. */
+  goalNodeId: string;
+  /** The place to press now: the goal itself, a neighbour on the way to it, or the current place. */
+  stepNodeId: string;
+  here: boolean;
+}
+
+/** r267: the place the map highlights for the unfinished required goals. A scene that is still locked is followed back to the scenes that hand out the flag or item it waits for (at most eight steps: CH05 「자료 정리」 → 「격리 구역 격벽」 → 「벙커 채비」 → the bunker boss is six with the result scenes).
+ *  A move that would close another required goal is never proposed. With several goals open the nearest by road hours is taken; `railNodeId` (the story's own move target) wins when it is one of the goal places. */
+export function requiredGoalStep(
+  chapter: Chapter,
+  fromNodeId: string | null | undefined,
+  state: ObjectiveReachState,
+  canOpen: (eventId: string) => boolean,
+  railNodeId?: string | null,
+): RequiredGoalStep | null {
+  const from = chapter.nodes.find((node) => node.node_id === fromNodeId);
+  if (!from) return null;
+  const closed = requiredObjectivesClosedFrom(chapter, from.node_id, state).closed;
+  const givesAny = (effects: Effect[] | undefined, wanted: Set<string>) => (effects ?? []).some((effect) => (
+    ((effect.op === "set_flag" && effect.value !== false) || effect.op === "grant_item") && wanted.has(String(effect.target))));
+  const tokensOf = (conditions: string[]) => conditions
+    .flatMap((condition) => condition.split("|").map((part) => part.trim().replace(/\s*>=\s*\d+$/u, "")))
+    .filter((token) => /^(flag|item|event):/u.test(token));
+  const unmet = (conditions: string[] | undefined) => (conditions ?? []).filter((condition) => !checkConditions([condition], state));
+  const canPass = (requires: string[] | undefined) => checkConditions(requires, state);
+  const ready: { objectiveId: string; nodeId: string }[] = [];
+  for (const objective of chapter.objectives) {
+    // rank 0: the travel target already set. 1: a scene not played yet. 2: one more search. Another scene played first replaces the travel target, so a lower rank hides the higher ones.
+    const found: { nodeId: string; rank: number }[] = [];
+    if (!objective.required || closed.includes(objective.objective_id) || isQuestObjectiveComplete(objective, state)) continue;
+    let wanted = new Set(tokensOf(objective.complete_when ?? []));
+    const asked = new Set<string>();
+    for (let depth = 0; depth < 8 && wanted.size > 0; depth += 1) {
+      const next: string[] = [];
+      for (const event of chapter.events) {
+        if (isSpentScene(event, state) || expiredDeadlineEventRoute(event.event_id, state)) continue;
+        const byScene = wanted.has(`event:${event.event_id}`) || wanted.has(`event:${event.next_event_id}`) || givesAny(objectiveRewards(chapter, event), wanted);
+        const givingChoices = (event.choices ?? []).filter((choice) => givesAny(choice.effects, wanted) || wanted.has(`event:${choice.next_event_id}`));
+        if (!byScene && givingChoices.length === 0) continue;
+        const choiceOpen = byScene || givingChoices.some((choice) => unmet(choice.conditions).length === 0);
+        // A press on a place opens only the scenes the place lists. A scene that is only chained into is followed back to the one before it.
+        const listed = isListedScene(chapter, event) || state.pendingTravel?.eventId === event.event_id;
+        if (event.node_id && listed && choiceOpen && canOpen(event.event_id)) {
+          const rank = state.pendingTravel?.eventId === event.event_id && fastestMapRouteHours(chapter.nodes, from.node_id, event.node_id, canPass) !== null ? 0
+            : state.completedEvents.includes(event.event_id) ? 2 : 1;
+          found.push({ nodeId: event.node_id, rank });
+          continue;
+        }
+        if (!listed) next.push(`event:${event.event_id}`);
+        next.push(...tokensOf(unmet(event.conditions)));
+        if (!byScene) next.push(...givingChoices.flatMap((choice) => tokensOf(unmet(choice.conditions))));
+      }
+      if (found.some((entry) => entry.rank < 2)) break;
+      for (const token of wanted) asked.add(token);
+      wanted = new Set(next.filter((token) => !asked.has(token)));
+    }
+    const best = Math.min(...found.map((entry) => entry.rank));
+    ready.push(...found.filter((entry) => entry.rank === best).map((entry) => ({ objectiveId: objective.objective_id, nodeId: entry.nodeId })));
+  }
+  const here = ready.find((entry) => entry.nodeId === from.node_id);
+  if (here) return { objectiveId: here.objectiveId, goalNodeId: from.node_id, stepNodeId: from.node_id, here: true };
+  // The place the player leaves is taken off the roads, so a detour cannot send them straight back.
+  const roads = chapter.nodes.filter((node) => node !== from);
+  const steps = (from.connections ?? []).flatMap((connection) => {
+    if (!canPass(connection.requires) || requiredObjectivesClosedByMove(chapter, from.node_id, connection.to, state) > 0) return [];
+    return ready.flatMap((entry) => {
+      const onward = fastestMapRouteHours(roads, connection.to, entry.nodeId, canPass);
+      if (onward === null) return [];
+      return [{ ...entry, stepNodeId: connection.to, hours: Number(connection.cost?.time ?? 0) + onward, rail: entry.nodeId === railNodeId ? 0 : 1 }];
+    });
+  }).sort((left, right) => left.rail - right.rail || left.hours - right.hours);
+  const best = steps[0];
+  return best ? { objectiveId: best.objectiveId, goalNodeId: best.nodeId, stepNodeId: best.stepNodeId, here: false } : null;
+}
+
 // Extraction succeeds independently of the two item objectives. A past acquisition is not proof of current possession.
 const BATTERY = "itm_river_relay_battery";
 const WATERWAY_MAP = "itm_waterway_map";
@@ -299,12 +388,9 @@ export function applyConditionalSceneLines(
     let changed = false;
     const lines = block.lines.map((line, index) => {
       const rule = CONDITIONAL_SCENE_LINES[`${eventId}::${block.block_id}::${index}`];
-      // A seal can still lead to a recoverable result. Only leaving for the next chapter closes the map.
-      const seal = /^EV_CH0[1-4]_EXTRACTION$/.test(eventId ?? "") && block.block_id === `${eventId}_lit_consequence` && index === 0;
-      if (!seal && (!rule || checkConditions(Array.isArray(rule.needs) ? rule.needs : [rule.needs], state))) return line;
+      if (!rule || checkConditions(Array.isArray(rule.needs) ? rule.needs : [rule.needs], state)) return line;
       changed = true;
       replaced.push(`${block.block_id}::${index}`);
-      if (seal) return "정산에서 남은 목표를 확인하자. 다음 구역으로 넘어가면 이곳으로 돌아올 수 없다.";
       if (block.block_id === "EV_CH02_ENTRY_exit_immediate_readback" && state.flags.ch01_escape_loot) {
         return "계단 밑 비상함을 열 때 경첩이 울렸다. 야광 화살표를 따라 달리는 동안에도 그 소리가 귓가에 남았다.";
       }

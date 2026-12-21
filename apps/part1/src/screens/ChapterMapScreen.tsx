@@ -18,7 +18,7 @@ import { markInteraction } from "../utils/telemetry";
 import { checkConditions, describeConditions } from "../engine/conditions";
 import { fastestMapRouteHours, findReachableMapPath, layoutChapterMap } from "../utils/chapterMapLayout";
 import { isItemEligibleForChapter } from "../utils/itemSemantics";
-import { expiredDeadlineEventRoute, expiryClosedKeyEvents, requiredObjectiveEventIdsAt, requiredObjectivePlaces, requiredObjectivesClosedByMove } from "../utils/deadlineEventPolicy";
+import { expiredDeadlineEventRoute, expiryClosedKeyEvents, requiredGoalStep, requiredObjectiveEventIdsAt, requiredObjectivePlaces, requiredObjectivesClosedByMove } from "../utils/deadlineEventPolicy";
 import { buildLastChoiceSelectorModel } from "../utils/lastChoiceSelector";
 import { resolveChoiceTimeCost } from "../utils/choiceEconomy";
 import "../styles/map-polish.css";
@@ -242,7 +242,7 @@ const CH_MAP: Record<string, ChapterMapAsset> = {
 /** eventRunner.enterNode adds a quarter of the travel contamination (rounded up) to the infection risk. */
 function travelInfectionNote(contamination: number): string {
   const infection = Number(contamination) > 0 ? Math.ceil(Number(contamination) * 0.25) : 0;
-  return infection > 0 ? ` · 감염 위험 +${infection}` : "";
+  return infection > 0 ? ` → 감염 위험 +${infection}` : "";
 }
 
 // 「이동 2시간 · 소음 +0 · 오염 +0」: a cost of zero is not a cost; name only what the move spends.
@@ -294,7 +294,7 @@ function TravelCostChips({ cost, infectionNow = 0 }: { cost: { time: number; noi
       <span className="map-cost-chip map-cost-chip--time">이동 {cost.time}시간</span>
       {noise ? <span className="map-cost-chip">소음 {noise > 0 ? "+" : ""}{noise}</span> : null}
       {contamination ? <span className="map-cost-chip">오염 {contamination > 0 ? "+" : ""}{contamination}</span> : null}
-      {infection ? <span className={`map-cost-chip map-cost-chip--infection${infectionWarn ? " is-danger" : ""}`} data-map-node-risk={infectionWarn ? "infection" : undefined}>감염 위험 +{infection}{infectionWarn ? ` → ${infectionAfter}%` : ""}</span> : null}
+      {infection ? <span className={`map-cost-chip map-cost-chip--infection${infectionWarn ? " is-danger" : ""}`} data-map-node-risk={infectionWarn ? "infection" : undefined}>→ 감염 위험 +{infection}{infectionWarn ? ` (${infectionAfter}%)` : ""}</span> : null}
     </span>
   );
 }
@@ -417,10 +417,15 @@ export const ChapterMapScreen: React.FC = () => {
   const requiredEventId = chapter && openableHere && !targetIsHere
     ? requiredObjectiveEventIdsAt(chapter, currentNodeId, store, (eventId) => eventRunner.canOpenEvent(eventId))[0]
     : undefined;
-  const requiredHere = Boolean(requiredEventId || (travelLoss > 0 && openableHere));
+  // r267: the highlight follows the unfinished required goals. The story's own move target keeps it only while it is one of those goals, while the player stands on it, or when no goal can be worked on.
+  const goalStep = chapter ? requiredGoalStep(chapter, currentNodeId, store, (eventId) => eventRunner.canOpenEvent(eventId), pendingTravel?.chapterId === chapter.chapter_id ? pendingTravel.targetNodeId : null) : null;
+  const targetOpensHere = Boolean(targetIsHere && pendingTravel && eventRunner.canOpenEvent(pendingTravel.eventId));
+  const goalLead = goalStep && !targetOpensHere && !(goalStep.goalNodeId === pendingTravel?.targetNodeId && goalStep.stepNodeId === nextTravelNodeId) ? goalStep : null;
+  const requiredHere = goalLead ? goalLead.here : Boolean(requiredEventId || (travelLoss > 0 && openableHere));
   const expiredTravel = chapter && pendingTravel?.chapterId === chapter.chapter_id
     ? expiredDeadlineEventRoute(pendingTravel.eventId, store) : null;
-  const autoFocusNodeId = requiredHere || travelLoss > 0 || expiredTravel ? currentNodeId : nextTravelNodeId ?? currentNodeId;
+  const autoFocusNodeId = goalLead ? goalLead.stepNodeId
+    : requiredHere || travelLoss > 0 || expiredTravel ? currentNodeId : nextTravelNodeId ?? currentNodeId;
 
   useEffect(() => {
     applyFrameTone(currentChapterId);
@@ -803,7 +808,7 @@ export const ChapterMapScreen: React.FC = () => {
   // r215 (gap #3): the fight itself is not saved. A resume in the middle of one lands here with the event still named and not completed; opening it again starts the fight from its first state
   // (stamina, injury, spent supplies stay as they were), and the cost of entering the scene is charged again (measured: noise +1 on the patrol ambush). Said only when the map can reopen that event.
   const interruptedFight = store.currentEventId ? chapter.events.find((entry) => entry.event_id === store.currentEventId && entry.combat && !store.completedEvents.includes(entry.event_id) && (currentNode?.event_ids ?? []).includes(entry.event_id) && eventRunner.canOpenEvent(entry.event_id)) : undefined;
-  const interruptedCostLabels: Record<string, string> = { noise: "소음", contamination: "오염", injury: "부상", infection: "감염" };
+  const interruptedCostLabels: Record<string, string> = { noise: "소음", contamination: "오염", injury: "부상", infection: "감염 위험" };
   const interruptedCosts = (interruptedFight?.on_enter_effects ?? []).filter((effect) => effect.op === "add_stat" && interruptedCostLabels[effect.target] && Number(effect.value ?? 0) > 0).map((effect) => `${interruptedCostLabels[effect.target]} +${Number(effect.value)}`).join(", ");
   const interruptedFightNote = interruptedFight ? `끝내지 못한 교전이 이곳에 남아 있습니다. 이곳 사건을 열면 교전은 처음 상태로 다시 열립니다. 쓴 물자·부상은 그대로${interruptedCosts ? `이고, 사건에 들어설 때 드는 ${withTopicParticle(interruptedCosts)} 다시 더해집니다` : "입니다"}.` : null;
   const canReturnToResult = exitNodeSettled || chapter.events.some((event) => store.completedEvents.includes(event.event_id)
@@ -886,16 +891,22 @@ export const ChapterMapScreen: React.FC = () => {
     const openable = (node.event_ids ?? []).some((eventId) => !store.completedEvents.includes(eventId) && eventRunner.canOpenEvent(eventId));
     return (openable ? 2 : 0) + (unvisited ? 1 : 0);
   };
-  const suggestedNode = travelTarget
-    ? chapter.nodes.find((node) => node.node_id === nextTravelNodeId) ?? null
+  // Where the story's move target goes next. When a goal leads, this is only the second mark on the map.
+  const railStep = travelTarget ? chapter.nodes.find((node) => node.node_id === nextTravelNodeId) ?? null : null;
+  const goalPlace = goalLead ? chapter.nodes.find((node) => node.node_id === goalLead.goalNodeId) ?? null : null;
+  const railLeads = Boolean(travelTarget && !goalLead);
+  const suggestedNode = goalLead && !goalLead.here
+    ? chapter.nodes.find((node) => node.node_id === goalLead.stepNodeId) ?? null
+    : travelTarget
+    ? railStep
     : [...chapter.nodes]
       .filter((node) => reachableIds.has(node.node_id))
       .sort((left, right) => nextStepRank(right) - nextStepRank(left))[0] ?? null;
-  const targetNeedsIntermediateStep = Boolean(travelTarget && suggestedNode && suggestedNode.node_id !== travelTarget.node_id);
+  const targetNeedsIntermediateStep = Boolean(travelTarget && railStep && railStep.node_id !== travelTarget.node_id);
   const targetRouteHint = travelTarget
-    ? targetNeedsIntermediateStep ? `${suggestedNode!.name} 경유 · 현재 위치에서 직접 이동 불가`
+    ? targetNeedsIntermediateStep ? `${railStep!.name} 경유 · 현재 위치에서 직접 이동 불가`
       : targetIsHere ? "이동 목표에 도착했습니다 · 「이곳 사건 열기」로 사건을 엽니다"
-      : !suggestedNode ? "현재 조건으로 목표까지 이어지는 경로가 없습니다." : null
+      : !railStep ? "현재 조건으로 목표까지 이어지는 경로가 없습니다." : null
     : null;
   const suggestedCost = suggestedNode ? connectionByTarget.get(suggestedNode.node_id)?.cost : undefined;
   const suggestedHoursLeft = suggestedCost && nearestDeadline ? Number((nearestDeadline.hoursLeft - suggestedCost.time).toFixed(2)) : null;
@@ -929,7 +940,7 @@ export const ChapterMapScreen: React.FC = () => {
   const hasLocalEvent = (currentNode?.event_ids ?? []).some((eventId) => eventRunner.canOpenEvent(eventId))
     || Boolean(targetIsHere && pendingTravel && eventRunner.canOpenEvent(pendingTravel.eventId));
   const travelExpired = Boolean(expiredTravel || (travelEvent && expiryClosed.has(travelEvent.event_id)));
-  const travelBlocked = Boolean(travelTarget && (travelExpired || (!targetIsHere && !suggestedNode)));
+  const travelBlocked = Boolean(travelTarget && (travelExpired || (!targetIsHere && !railStep)));
   const otherTaskHere = travelTarget && missedDeadlines.some((deadline) =>
     chapter.events.find((event) => event.event_id === deadline.completionEventId)?.node_id === travelTarget.node_id);
   const lateOnArrival = suggestedHoursLeft !== null && suggestedHoursLeft <= 0;
@@ -969,10 +980,10 @@ export const ChapterMapScreen: React.FC = () => {
   // r219 (rubric 2/15): at 320 the bar is two lines (the action, then one alert line), so the two alert lines read as one there; the wider bars keep both.
   const barAlertMergedLine = barRecoveryLine && strainThreshold !== null && strainLine ? `${barRecoveryLine} · 누적 부담 ${strainNow}/${strainThreshold}` : null;
   // r219 (rubric 2/15): the game's own next move may close required goals that can only be finished from here; that is said in the bar's first line, before the move itself.
-  const leaveClosedCount = travelTarget ? travelLoss : suggestedNode && suggestedNode.node_id !== currentNodeId
+  const leaveClosedCount = goalLead ? 0 : travelTarget ? travelLoss : suggestedNode && suggestedNode.node_id !== currentNodeId
     ? requiredObjectivesClosedByMove(chapter, currentNodeId, suggestedNode.node_id, store) : 0;
   const checkHere = requiredHere || (leaveClosedCount > 0 && openableHere);
-  const safehouseEvent = requiredEventId && restHere
+  const safehouseEvent = requiredEventId && requiredHere && restHere
     ? chapter.events.find((event) => event.event_id === requiredEventId)?.title : null;
   // Some chapters reopen the entry only after extraction. Separate losing a road now
   // from permanently losing an objective (the latter alone requires a second tap).
@@ -982,13 +993,15 @@ export const ChapterMapScreen: React.FC = () => {
   const goalNodes = chapter.nodes.filter((node) => requiredPlaces.places.includes(node.name));
   const cutOffBy = (from: string) => goalNodes.find((goal) =>
     reachableIds.has(goal.node_id) && !canReachNow(from, goal.node_id));
-  const fork = suggestedNode && !checkHere && !leaveClosedCount && !travelBlocked && !lateOnArrival && !onwardWarning
+  // A blocked or expired story target does not hold the player back while a goal leads.
+  const leadBlocked = travelBlocked && !goalLead;
+  const fork = suggestedNode && !checkHere && !leaveClosedCount && !leadBlocked && !lateOnArrival && !onwardWarning
     ? cutOffBy(suggestedNode.node_id) : null;
-  const detour = fork && (!travelTarget || canReachNow(fork.node_id, travelTarget.node_id))
+  const detour = fork && (!railLeads || !travelTarget || canReachNow(fork.node_id, travelTarget.node_id))
     && !requiredObjectivesClosedByMove(chapter, currentNodeId, fork.node_id, store) ? fork : null;
-  const holdMove = checkHere || leaveClosedCount > 0 || travelBlocked || lateOnArrival || Boolean(onwardWarning) || Boolean(detour);
+  const holdMove = checkHere || leaveClosedCount > 0 || leadBlocked || lateOnArrival || Boolean(onwardWarning) || Boolean(detour);
   const targetLabel = travelExpired ? "기한 만료" : travelBlocked ? "경로 끊김"
-    : lateOnArrival ? "이동 시 기한 실패" : holdMove ? "이동 보류" : otherTaskHere ? "별도 사건" : "이동 목표";
+    : railLeads && lateOnArrival ? "이동 시 기한 실패" : (railLeads && holdMove) || travelLoss > 0 ? "이동 보류" : otherTaskHere ? "별도 사건" : "이동 목표";
   const alternative = leaveClosedCount > 0 && !checkHere ? chapter.nodes.find((node) =>
     reachableIds.has(node.node_id) && node !== suggestedNode && node !== currentNode
     && (!travelTarget || findReachableMapPath(chapter.nodes, node.node_id, travelTarget.node_id, (requires) => checkConditions(requires, store)).length > 0)
@@ -998,6 +1011,19 @@ export const ChapterMapScreen: React.FC = () => {
       && (connectionByTarget.get(node.node_id)?.cost?.time ?? Infinity) < nearestDeadline.hoursLeft
       && !requiredObjectivesClosedByMove(chapter, currentNodeId, node.node_id, store)) : null;
   const actionNode = holdMove ? alternative ?? deadlineFirst ?? detour ?? currentNode : suggestedNode;
+  // r267: one gold mark, always the place 「다음 행동」 names. The story's move target gets a second, dashed mark when it is somewhere else.
+  const highlightNode = targetOpensHere || checkHere ? currentNode ?? null
+    : holdMove ? alternative ?? deadlineFirst ?? detour ?? null
+    : goalLead || travelTarget ? suggestedNode : null;
+  const highlightIsGoal = Boolean(highlightNode && highlightNode.node_id === goalStep?.goalNodeId) || (checkHere && highlightNode === currentNode);
+  // A place that only opens the way to a required goal (CH03 발전실 before the roof) is not in the 「필수 목표 N개 남음」 list, so it is named as preparation.
+  const goalWord = goalPlace && !requiredPlaces.places.includes(goalPlace.name) ? "필수 목표 준비" : "필수 목표";
+  const highlightLabel = !highlightNode ? null
+    : highlightIsGoal ? goalWord
+    : highlightNode === deadlineFirst ? "기한 우선"
+    : goalPlace && highlightNode === suggestedNode ? `${goalWord} 방향 · ${goalPlace.name}`
+    : highlightNode === travelTarget ? targetLabel
+    : highlightNode === railStep && !holdMove ? `${targetLabel} 방향` : "먼저 갈 곳";
   // r219 (rubric 10): the four ending route axes as they stand (the ending table reads these values; the 성향 점수 are not read by it — see the 용어 풀이).
   const routeAxes = [["진실 경로", "route.truth"], ["통제 경로", "route.control"], ["구조 경로", "route.compassion"], ["거래 경로", "route.underworld"]] as const;
   const routeAxesText = routeAxes.map(([label, key]) => `${label} ${routeValueLabel(typeof store.stats[key] === "string" ? store.stats[key] : null)}`).join(" · ");
@@ -1048,26 +1074,27 @@ export const ChapterMapScreen: React.FC = () => {
   // r254: independent evaluators followed 「이동 목표」 and left chapter 1 with 0/3; the map now always says which places fill the unfinished required goals.
   const blockedPlaces = currentNodeId ? goalNodes.filter((node) => !canReachNow(currentNodeId, node.node_id)) : [];
   const noGoalsLeft = requiredPlaces.unfinished > 0 && requiredPlaces.closed === requiredPlaces.unfinished;
-  // r258: on an unfinished scene here, while the move target is not a place that fills a required goal, the bar names this place's scene first (moves, routes and locks unchanged).
-  const hereFirst = chapter.chapter_id === "CH01" && openableHere && !holdMove && !detour && !deadlineFirst && !alternative && !targetIsHere && !travelBlocked && Boolean(travelTarget) && !noGoalsLeft && requiredPlaces.places.length > 0 && !requiredPlaces.places.includes(travelTarget?.name ?? "");
+  // Said only when following the move target would lead somewhere else than the goal's next step.
+  const goalAndTargetDiffer = Boolean(goalLead && travelTarget && goalLead.goalNodeId !== travelTarget.node_id && suggestedNode !== travelTarget);
   const requiredPlacesLine = noGoalsLeft ? `남은 필수 목표 ${requiredPlaces.closed}개는 이곳에서 더 이상 달성할 수 없습니다.`
     : requiredPlaces.places.length > 0
-    ? `필수 목표 ${requiredPlaces.unfinished - requiredPlaces.closed}개 남음${requiredPlaces.closed ? ` · ${requiredPlaces.closed}개 놓침` : ""} · ${requiredPlaces.groups.join(" · ")}${blockedPlaces.length ? ` (현재 길 없음 · ${blockedPlaces.map((node) => node.name).join(" · ")})` : travelTarget && !holdMove && !requiredPlaces.places.includes(travelTarget.name) ? " (이동 목표와 다름)" : ""}`
+    ? `필수 목표 ${requiredPlaces.unfinished - requiredPlaces.closed}개 남음${requiredPlaces.closed ? ` · ${requiredPlaces.closed}개 놓침` : ""} · ${requiredPlaces.groups.join(" · ")}${blockedPlaces.length ? ` (현재 길 없음 · ${blockedPlaces.map((node) => node.name).join(" · ")})` : goalAndTargetDiffer && !requiredPlaces.places.includes(travelTarget!.name) ? ` / 이동 목표는 ${travelTarget!.name}(필수 아님)` : ""}`
     : null;
   // r260: a press on the current place opens eventRunner's first scene there. When that is a finished search, the press spends an extra search whichever card is picked (walking in does not open it).
   const firstHere = eventRunner.openableEvents(chapter, currentNode)[0];
   const searchHere = !targetIsHere && !restHere && Boolean(firstHere && store.completedEvents.includes(firstHere.event_id));
-  const offGoalMove = Boolean(travelTarget && suggestedNode && requiredPlaces.places.length > 0
+  const offGoalMove = Boolean(railLeads && travelTarget && suggestedNode && requiredPlaces.places.length > 0
     && !requiredPlaces.places.includes(travelTarget.name) && !requiredPlaces.places.includes(suggestedNode.name));
   const nextActionTitle = safehouseEvent ? `은신처 → ${safehouseEvent}`
-    : checkHere || hereFirst ? "먼저 「이곳 사건 열기」"
-    : travelExpired ? "기한 만료 · 다른 경로 확인"
+    : checkHere ? "먼저 「이곳 사건 열기」"
+    : railLeads && travelExpired ? "기한 만료 · 다른 경로 확인"
     : alternative ? `다른 길 · ${alternative.name}`
     : leaveClosedCount > 0 ? `이동 전 주의 · 필수 목표 ${leaveClosedCount}개 포기`
     : lateOnArrival && suggestedNode ? `이동 시 기한 실패 · ${suggestedNode.name}`
     : deadlineFirst ? `기한 우선 · ${deadlineFirst.name}`
     : onwardWarning && suggestedNode ? `경유 시 기한 실패 · ${suggestedNode.name}`
     : detour ? `갈림길 · ${detour.name} 확인`
+    : goalLead && suggestedNode && goalPlace ? `${goalWord} · ${goalPlace.name}${suggestedNode === goalPlace ? "" : ` (${suggestedNode.name} 경유)`}`
     : travelBlocked && openableHere ? "이곳 사건 열기"
     : travelBlocked && !atExit && noGoalsLeft && reachableIds.size === 1 && chapter.exit_node_ids?.some((id) => reachableIds.has(id)) ? "출구만 남음 · 손실 주의"
     : travelBlocked && !atExit ? (reachableIds.size ? "밝은 구역으로 이동" : "열린 경로 없음")
@@ -1081,14 +1108,14 @@ export const ChapterMapScreen: React.FC = () => {
     : atExit ? "탈출 준비 완료 · 「이곳 사건 열기」로 탈출"
     : suggestedNode ? `${suggestedNode.name} 이동 가능` : "밝은 구역을 선택";
   const nextActionDetail = safehouseEvent ? `「이곳 사건 열기」를 누른 뒤 은신처에서 「${safehouseEvent}」 선택`
-    : travelExpired ? "이동 목표였던 사건의 기한이 지났습니다."
+    : railLeads && travelExpired ? "이동 목표였던 사건의 기한이 지났습니다."
     : leaveClosedCount > 0 && suggestedNode
     ? `지금 ${suggestedNode.name} 방향으로 가면 필수 목표 ${leaveClosedCount}개를 놓칩니다.`
     : checkHere ? "이곳에서 필수 목표와 관련된 사건을 열 수 있습니다."
-    : hereFirst ? `이곳에 끝내지 않은 사건이 있습니다. 이동 목표(${travelTarget?.name})를 먼저 따라가면 필수 목표를 놓칠 수 있습니다 · ${requiredPlaces.groups.join(" · ")}`
     : lateOnArrival ? suggestedDeadlineNote
     : onwardWarning && suggestedNode ? `${suggestedNode.name} 경유 시 ${onwardWarning}`
     : detour && suggestedNode ? `${suggestedNode.name} 방면으로 가면 지금 열린 길로는 ${detour.name}에 갈 수 없습니다.`
+    : goalLead && suggestedRisk ? `${suggestedRisk}${openableHere ? " · 이곳에 열지 않은 사건도 남아 있습니다" : ""}`
     : travelBlocked && !atExit ? targetRouteHint
     : targetIsHere ? targetRouteHint
     : exitHeld && !openableHere && (!travelTarget || travelBlocked)
@@ -1194,7 +1221,8 @@ export const ChapterMapScreen: React.FC = () => {
               </div>
             ))}
             {currentNode && isRestEligibleNode(chapter.chapter_id, currentNode) ? <div className="status-chip tactical-frame" style={{ width: "100%", background: "rgba(156, 207, 214, 0.12)", justifyContent: "start" }}>휴식 가능 구역</div> : null}
-            {travelTarget ? <div className={holdMove ? "status-chip tactical-frame" : "status-chip tactical-frame flicker-anim"} data-travel-objective={pendingTravel?.eventId} style={{ width: "100%", background: holdMove ? undefined : "rgba(219,176,92,0.16)", color: holdMove ? undefined : "var(--gold-color)", justifyContent: "start" }}>{targetLabel}: {travelTarget.name}</div> : null}
+            {goalPlace ? <div className="status-chip tactical-frame" data-map-goal-chip={goalLead!.objectiveId} style={{ width: "100%", background: "rgba(219,176,92,0.16)", color: "var(--gold-color)", justifyContent: "start" }}>{goalWord}: {goalPlace.name}{suggestedNode && !goalLead!.here && suggestedNode !== goalPlace ? ` (${suggestedNode.name} 경유)` : ""}</div> : null}
+            {travelTarget ? <div className={holdMove || goalLead ? "status-chip tactical-frame" : "status-chip tactical-frame flicker-anim"} data-travel-objective={pendingTravel?.eventId} style={{ width: "100%", background: holdMove || goalLead ? undefined : "rgba(219,176,92,0.16)", color: holdMove || goalLead ? undefined : "var(--gold-color)", justifyContent: "start" }}>{targetLabel}: {travelTarget.name}</div> : null}
             {canDeferTravel ? <button type="button" className="secondary-action tactical-frame" data-testid="defer-optional-travel" onClick={() => {
               playChoiceSelect();
               store.appendSurvivalLog(`선택 탐색 보류: ${travelTarget?.name ?? pendingTravel?.targetNodeId} 경로는 지도에 남겼다.`);
@@ -1223,7 +1251,7 @@ export const ChapterMapScreen: React.FC = () => {
               <div ref={headFoldRowRef} className="map-head-fold-row" data-map-head-fold-row="true" data-map-head-fold-has-ending={!headOpen && lastAxisFoldText && lastAxisEnding ? "true" : undefined}>
                 <p className="map-head-fold-line" data-map-head-fold-line="true" data-map-head-fold-moved={!headOpen && lastAxisFoldText ? "true" : undefined}>{headOpen
                   ? "이동 규칙 · 다음 행동 · 경로 값"
-                  : <><span className="map-head-fold-line__label">다음 행동</span>{` ${nextActionTitle}`}{!holdMove && suggestedDeadlineNote && suggestedHoursLeft !== null && suggestedHoursLeft <= 2 && !(travelTarget && !suggestedNode) ? <span className="map-head-fold-line__tight" data-map-head-fold-deadline="true">{` · ${suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft)} 남음`}`}</span> : null}{lastAxisFoldText ? <span className="map-head-fold-line__moved" data-map-head-fold-axis="true"><span className="map-head-fold-line__label">방금</span>{` ${lastAxisFoldText}`}</span> : null}</>}</p>
+                  : <><span className="map-head-fold-line__label">다음 행동</span>{` ${nextActionTitle}`}{!holdMove && suggestedDeadlineNote && suggestedHoursLeft !== null && suggestedHoursLeft <= 2 && !((travelTarget || goalLead) && !suggestedNode) ? <span className="map-head-fold-line__tight" data-map-head-fold-deadline="true">{` · ${suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft)} 남음`}`}</span> : null}{lastAxisFoldText ? <span className="map-head-fold-line__moved" data-map-head-fold-axis="true"><span className="map-head-fold-line__label">방금</span>{` ${lastAxisFoldText}`}</span> : null}</>}</p>
                 <button type="button" className="secondary-action tactical-frame" data-map-head-fold-toggle="true" aria-expanded={headOpen} aria-controls={`map-route-help map-help-fold map-next-action${showRouteAxes ? " map-route-axes" : ""}`} aria-label={headOpen ? "이동 규칙·다음 행동·경로 값 접기" : "이동 규칙·다음 행동·경로 값 펼치기"} onClick={() => setHeadOpen((value) => !value)}>{headOpen ? "접기" : "펼치기"}</button>
                 {/* r246: the ending line stands under the row at the row's full width (in r245 it shared the narrow column beside the button: five lines at 320). */}
                 {!headOpen && lastAxisFoldText && lastAxisEnding ? <p className="map-head-fold-ending" data-map-head-fold-ending="true">{lastAxisEnding}</p> : null}
@@ -1246,8 +1274,8 @@ export const ChapterMapScreen: React.FC = () => {
               <div>
                 <p className="eyebrow">다음 행동</p>
                 <strong>{nextActionTitle}</strong>
-                {travelTarget && !holdMove && !otherTaskHere ? <small>이동 목표 · {travelTarget.name}{targetNeedsIntermediateStep ? ` · ${suggestedNode!.name} 경유` : ""}{requiredPlaces.places.length > 0 && !requiredPlaces.places.includes(travelTarget.name) ? " · 필수 목표 장소 아님" : ""}</small> : null}
-                <small className="map-primary-action-detail" data-map-next-detail="true">{nextActionDetail}{!holdMove && suggestedDeadlineNote && !(travelTarget && !suggestedNode) ? <span className={`map-primary-action-deadline-note${suggestedHoursLeft !== null && suggestedHoursLeft <= 2 ? " is-tight" : ""}`} data-map-next-deadline="true">{suggestedDeadlineNote}</span> : null}</small>
+                {travelTarget && !travelBlocked && (goalLead || !holdMove) && !otherTaskHere ? <small>{targetLabel} · {travelTarget.name}{targetNeedsIntermediateStep ? ` · ${railStep!.name} 경유` : ""}{requiredPlaces.places.length > 0 && !requiredPlaces.places.includes(travelTarget.name) && !(goalLead && suggestedNode === travelTarget) ? " · 필수 목표 장소 아님" : ""}</small> : null}
+                <small className="map-primary-action-detail" data-map-next-detail="true">{nextActionDetail}{!holdMove && suggestedDeadlineNote && !((travelTarget || goalLead) && !suggestedNode) ? <span className={`map-primary-action-deadline-note${suggestedHoursLeft !== null && suggestedHoursLeft <= 2 ? " is-tight" : ""}`} data-map-next-deadline="true">{suggestedDeadlineNote}</span> : null}</small>
               </div>
               <div className="map-primary-action-chips">
                 <span className="status-chip tactical-frame">열린 경로 {reachableIds.size}개</span>
@@ -1265,13 +1293,13 @@ export const ChapterMapScreen: React.FC = () => {
             <div className="map-board-tools">
               <button type="button" className="secondary-action tactical-frame" data-map-focus="current" onClick={() => focusMapNode(currentNodeId ?? chapter.entry_node_id)}>{currentNodeId ? "내 위치 보기" : "시작 위치 보기"}</button>
               {currentNode ? <button type="button" className={`${targetIsHere || checkHere || (!travelTarget && openableHere) || (chapter.exit_node_ids?.includes(currentNode.node_id) && lockedKeyEvents.length > 0) ? "primary-action" : "secondary-action"} tactical-frame`} data-map-open-current="true" data-map-open-current-state={currentHasAction ? "ready" : "empty"} data-map-open-current-repeat={searchHere ? "true" : undefined} disabled={!currentHasAction} title={currentHasAction ? undefined : "이곳에서 지금 열 수 있는 사건·휴식·추가 탐색이 없습니다. 밝은 구역으로 이동하세요."} onClick={() => { if (currentHasAction) selectMapNode(currentNode); }}>{!currentHasAction ? "이곳은 열 것 없음" : chapter.exit_node_ids?.includes(currentNode.node_id) && lockedKeyEvents.length > 0 && !openableHere ? "손실을 안고 탈출" : restHere && !hasLocalEvent ? "은신처 열기" : searchHere ? `다시 수색 · ${repeatActionsRemaining}회 남음` : "이곳 사건 열기"}</button> : null}
-              {travelTarget && !travelBlocked ? <button type="button" className="secondary-action tactical-frame" data-map-focus="target" onClick={() => {
-                const focusId = suggestedNode?.node_id ?? travelTarget.node_id;
+              {(travelTarget && !travelBlocked) || (goalLead && !goalLead.here) ? <button type="button" className="secondary-action tactical-frame" data-map-focus="target" onClick={() => {
+                const focusId = suggestedNode?.node_id ?? travelTarget?.node_id ?? chapter.entry_node_id;
                 focusMapNode(focusId);
                 // The button only scrolls; say that the move itself is a tap on the place (first-run walkthrough).
                 const focusName = chapter.nodes.find((node) => node.node_id === focusId)?.name;
                 if (focusName && focusId !== currentNodeId) setMapNotice(holdMove ? nextActionDetail : `「${focusName}」 구역을 선택하면 해당 위치로 이동합니다.`);
-              }}>{holdMove ? "보류한 길 보기" : otherTaskHere ? "사건 위치 보기" : targetNeedsIntermediateStep ? "다음 이동 위치 보기" : "이동 목표 보기"}</button> : null}
+              }}>{goalLead ? goalLead.here ? "이동 목표 보기" : suggestedNode === goalPlace ? "필수 목표 보기" : "다음 이동 위치 보기" : holdMove ? "보류한 길 보기" : otherTaskHere ? "사건 위치 보기" : targetNeedsIntermediateStep ? "다음 이동 위치 보기" : "이동 목표 보기"}</button> : null}
             </div>
           </header>
           <div ref={canvasRef} className="map-canvas" data-map-layout={wideMap ? "wide" : "column"} style={{ height: mapLayout.height }} aria-describedby="map-route-help" onPointerDown={handleCanvasPointerDown} data-map-auto-focus-node={autoFocusNodeId ?? chapter.entry_node_id}>
@@ -1296,7 +1324,9 @@ export const ChapterMapScreen: React.FC = () => {
             const isReachable = reachableIds.has(node.node_id);
             const isEntry = !currentNodeId && node.node_id === chapter.entry_node_id;
             const isTravelTarget = travelTarget?.node_id === node.node_id;
-            const highlightTarget = isTravelTarget && !holdMove;
+            const isHighlight = highlightNode === node;
+            const highlightTarget = isHighlight && !isCurrent;
+            const secondTarget = isTravelTarget && !isHighlight && !isCurrent;
             const isEnabled = isCurrent || isReachable || isEntry;
             const blockedConnection = connectionByTarget.get(node.node_id);
             const blockedReason = !isEnabled && blockedConnection?.requires?.length
@@ -1314,7 +1344,7 @@ export const ChapterMapScreen: React.FC = () => {
             const reachLabel = "아직 갈 수 없음";
             // On a 152px card the line wraps anyway; it is drawn as two lines (state, then the way) so no 「·」 dangles.
             const reachDetail = isEnabled ? null
-              : isTravelTarget && targetNeedsIntermediateStep && suggestedNode ? `${suggestedNode.name} 거쳐서`
+              : isTravelTarget && targetNeedsIntermediateStep && railStep ? `${railStep.name} 거쳐서`
               : reachVia > 0 ? `${reachVia}곳\u00a0너머`
               : "이어진 길 없음";
             const reachLine = reachDetail ? `${reachLabel} · ${reachDetail}` : null;
@@ -1362,7 +1392,7 @@ export const ChapterMapScreen: React.FC = () => {
               const range = (values: number[], sign = "") => { const low = Math.min(...values); const high = Math.max(...values); return low === high ? `${sign}${low}` : `${sign}${low}~${high}`; };
               const ids = new Set(repeats.map((event) => event.event_id));
               const goal = requiredObjectiveEventIdsAt(chapter, node.node_id, { ...store, completedEvents: store.completedEvents.filter((id) => !ids.has(id)) }, (id) => ids.has(id)).length > 0;
-              return `1회 ${range(costs.map((cost) => cost.hours))}시간 · 소음 ${range(costs.map((cost) => cost.noise), "+")} · 필수 목표 ${goal ? "관련" : "무관"}`;
+              return `1회 ${range(costs.map((cost) => cost.hours))}시간 · 소음 ${range(costs.map((cost) => cost.noise), "+")} · 필수 목표 ${goal || goalPlace === node ? "관련" : "무관"}`;
             })() : null;
             // Gamer review 30/45: a cleared place still costs the same hours to walk to. Say so before the move, but only
             // when every event there is actually finished — a scene that is merely condition-locked may still open later.
@@ -1442,7 +1472,7 @@ export const ChapterMapScreen: React.FC = () => {
             // The name is the visible span only; this one list is the states, and the visible lines it covers are aria-hidden below.
             const srStates = [blockedReason ? `잠긴 경로, 필요 조건: ${blockedReason}` : accessNote ? accessNote : moveRisk ? moveRisk : null, moveInfectionWarning, deadlineWarning?.text, ...deadlinesHere.map((row) => `${row.deadline.label} 기한 장소, ${hoursText(row.hoursLeft)} 남음`), keyLockWhy ? (keyEventState === "partial" ? `${reachLine ? "도착하면 열 사건 있음" : "열 수 있는 사건 있음"}, ${keyLockLineFull}` : keyAllClosed ? `핵심 사건 닫힘, ${keyLockWhyFull}` : `핵심 사건 잠김, 열리려면 ${keyLockWhyFull}`) : null, blockedReason ? reachLine : null, strandsTarget || leavesObjectives || lockedDeadEnd ? strandsTextFull : null, isRestEligibleNode(currentChapterId, node) || nodeType === "safehouse" ? "은신처" : null, nothingLeft ? "남은 일 없음" : null].filter((line): line is string => Boolean(line));
             return (
-              <button key={node.node_id} type="button" data-map-node-id={node.node_id} aria-current={isCurrent ? "location" : undefined} data-travel-target={isTravelTarget && !travelBlocked && !lateOnArrival ? "true" : undefined} className={`map-node tactical-frame ${isCurrent ? "current" : ""} ${isVisited ? "visited" : ""} ${isEnabled ? "reachable" : ""} ${highlightTarget ? "travel-target" : ""} ${nodeType}`} style={{ left: mapLayout.points[node.node_id].x, top: mapLayout.points[node.node_id].y, background: isCurrent ? "var(--accent-color)" : highlightTarget ? "linear-gradient(rgba(219,176,92,0.24), rgba(219,176,92,0.24)), rgba(8, 10, 11, 0.86)" : isEnabled ? "linear-gradient(rgba(156, 207, 214, 0.2), rgba(156, 207, 214, 0.2)), rgba(8, 10, 11, 0.84)" : "rgba(5, 7, 8, 0.85)", borderColor: isCurrent ? "var(--accent-color)" : highlightTarget ? "var(--gold-color)" : isEnabled ? "rgba(156, 207, 214, 0.5)" : "rgba(255, 255, 255, 0.15)", color: isCurrent ? "#08262a" : "inherit", boxShadow: isCurrent ? "0 0 20px var(--accent-glow)" : highlightTarget ? "0 0 18px rgba(219,176,92,0.28)" : isEnabled ? "0 0 10px rgba(156, 207, 214, 0.1)" : "none", width: mapLayout.nodeWidth }} onClick={() => {
+              <button key={node.node_id} type="button" data-map-node-id={node.node_id} aria-current={isCurrent ? "location" : undefined} data-travel-target={isHighlight ? "true" : undefined} data-map-second-target={secondTarget ? "true" : undefined} className={`map-node tactical-frame ${isCurrent ? "current" : ""} ${isVisited ? "visited" : ""} ${isEnabled ? "reachable" : ""} ${highlightTarget ? "travel-target" : ""} ${nodeType}`} style={{ left: mapLayout.points[node.node_id].x, top: mapLayout.points[node.node_id].y, background: isCurrent ? "var(--accent-color)" : highlightTarget ? "linear-gradient(rgba(219,176,92,0.24), rgba(219,176,92,0.24)), rgba(8, 10, 11, 0.86)" : isEnabled ? "linear-gradient(rgba(156, 207, 214, 0.2), rgba(156, 207, 214, 0.2)), rgba(8, 10, 11, 0.84)" : "rgba(5, 7, 8, 0.85)", borderColor: isCurrent && !isHighlight ? "var(--accent-color)" : highlightTarget || (isHighlight && isCurrent) ? "var(--gold-color)" : secondTarget ? "rgba(219, 176, 92, 0.6)" : isEnabled ? "rgba(156, 207, 214, 0.5)" : "rgba(255, 255, 255, 0.15)", borderStyle: secondTarget ? "dashed" : undefined, color: isCurrent ? "#08262a" : "inherit", boxShadow: isCurrent ? isHighlight ? "0 0 0 2px var(--gold-color), 0 0 20px var(--accent-glow)" : "0 0 20px var(--accent-glow)" : highlightTarget ? "0 0 18px rgba(219,176,92,0.28)" : isEnabled ? "0 0 10px rgba(156, 207, 214, 0.1)" : "none", width: mapLayout.nodeWidth }} onClick={() => {
                   if (!isEnabled) return;
                   if (!confirming && needsConfirmation) {
                     setConfirmMoveTo(node.node_id);
@@ -1458,7 +1488,7 @@ export const ChapterMapScreen: React.FC = () => {
                 {/* r230 (rubric 48): the button's name is its visible text plus this line (a replaced aria-label made axe report label-content-name-mismatch: the visible state/description was not in the name). */}
                 {confirming ? <span className="sr-only" role="status">한 번 더 눌러 이동</span> : null}
                 {srStates.length > 0 ? <span className="sr-only">{" — "}{srStates.join(", ")}</span> : null}
-                {isCurrent ? <small className="map-node-state">현재 위치</small> : isTravelTarget ? <small className="map-node-state">{targetLabel}</small> : null}
+                {isCurrent ? <small className="map-node-state">{isHighlight && checkHere ? "현재 위치 · 필수 목표" : "현재 위치"}</small> : highlightTarget ? <small className="map-node-state">{highlightLabel}{isTravelTarget && highlightIsGoal ? " · 이동 목표" : ""}</small> : secondTarget ? <small className="map-node-state">{targetLabel}</small> : null}
                 {isCurrent && compactMap && node.description ? <small className="map-current-description" data-map-current-description="node">{node.description}</small> : null}
                 {nodeType === "safehouse" ? <small className="map-node-safehouse-label" aria-hidden="true">은신처</small> : null}
                 {canResearch ? <small className="map-node-research" data-map-node-research="true">재수색 가능 · {repeatActionsRemaining}회 남음</small> : null}

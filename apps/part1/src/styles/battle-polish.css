@@ -783,3 +783,33 @@
   :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-buttons .bp-card-partial-title { display: none !important; }
   :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-buttons .bp-card-partial-key { display: inline; }
 }
+
+/* r267 (first hand on a phone): from 341 to 480px the header was five to seven lines (eyebrow, name, ambush line, place, threat kind, key-fight line) and only one or two cards stood in the first window.
+   It now folds as it already did at 340px and below: the name and the threat-kind line (what the threat is weak to, one line) stay, and 「설명 ▾」 draws the others again.
+   Up to 480px the 「방금 선택」 strip above the fight folds with the header and opens with the same button. No text, number, card or rule is changed. */
+@media (min-width: 341px) and (max-width: 480px) {
+  .part1-app .encounter-screen .encounter-header { position: relative; }
+  .part1-app .encounter-screen .encounter-header h1 { padding-inline-end: 76px; }
+  .part1-app .encounter-screen .encounter-head-more { display: inline-flex; position: absolute; inset: 0 0 auto auto; z-index: 6; align-items: flex-start; }
+  .part1-app .encounter-screen[data-encounter-head="open"] .encounter-header { flex-direction: column; align-items: flex-start; }
+  .part1-app .encounter-screen[data-encounter-head="folded"] .encounter-header :is(.eyebrow, .encounter-alert, .encounter-ambush-line, .encounter-hint),
+  .part1-app .encounter-screen[data-encounter-head="folded"] .encounter-readout[data-has-odds="false"] { display: none !important; }
+  .part1-app .encounter-screen[data-encounter-head="folded"] .encounter-header .encounter-kind-rule { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; }
+}
+@media (max-width: 480px) {
+  .part1-app:has(.encounter-screen[data-encounter-head="folded"]) .part1-receipt-strip > .last-choice-receipt { display: none; }
+}
+
+/* r267 (boss entry on a phone): the hidden hand kept its height under the entry card, so everything below the card was an empty dark area. While the card is up the hand takes no room and
+   the stage fills the window with the boss's own picture; the four lines of the card stand on its lower part. */
+@media (max-width: 720px) {
+  .part1-app .encounter-screen[data-boss-entry] { min-height: calc(100vh - 104px); min-height: calc(100svh - 104px); grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
+  .part1-app .encounter-screen[data-boss-entry] .encounter-actions { display: none !important; }
+  .part1-app .encounter-screen[data-boss-entry] .encounter-layout { grid-template-rows: minmax(0, 1fr); align-items: stretch; align-self: stretch; }
+  .part1-app .encounter-screen[data-boss-entry][data-encounter-kind="boss"] .battle-stage.encounter-stage:has(.encounter-boss-card) { display: grid !important; height: 100%; min-height: 240px !important; padding: 0 !important; }
+  .part1-app .encounter-screen[data-boss-entry][data-encounter-kind="boss"] .battle-stage.encounter-stage > img.enemy-sprite.encounter-threat { display: block !important; visibility: visible !important; position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none !important; padding: 0; object-fit: cover; object-position: 50% 20%; }
+  .part1-app .encounter-screen[data-boss-entry][data-encounter-kind="boss"] .encounter-boss-card { min-height: 100%; place-content: end center; padding: 16px 16px 28px; gap: 8px; background: linear-gradient(180deg, rgba(5, 7, 8, 0.1) 30%, rgba(5, 7, 8, 0.82) 62%, #050708 88%); }
+}
+@media (max-width: 480px) {
+  .part1-app .encounter-screen[data-boss-entry] { min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); }
+}

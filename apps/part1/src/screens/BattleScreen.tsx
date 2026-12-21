@@ -201,7 +201,7 @@ function recoveryAfterLine(outcome: EncounterPatternPreview["success"], injuryNo
     parts.push({ text: `부상 ${Math.ceil(injuryNow)}% → ${Math.max(0, Math.min(100, Math.ceil(injuryNow + injuryDelta)))}%`, drop: Math.abs(injuryDelta) });
   }
   if ((outcome.stateOutcome.statDeltas.infection ?? 0) < 0 && infectionDelta !== 0) {
-    parts.push({ text: `감염 ${Math.ceil(infectionNow)}% → ${Math.max(0, Math.min(100, Math.ceil(infectionNow + infectionDelta)))}%`, drop: Math.abs(infectionDelta) });
+    parts.push({ text: `감염 위험 ${Math.ceil(infectionNow)}% → ${Math.max(0, Math.min(100, Math.ceil(infectionNow + infectionDelta)))}%`, drop: Math.abs(infectionDelta) });
   }
   // r183 (row 32): the folded card names the larger recovery only (four number tokens became two); the unfolded 「회복」 chip still lists both.
   parts.sort((left, right) => right.drop - left.drop);
@@ -212,7 +212,7 @@ function stateBenefitLabel(outcome: EncounterPatternPreview["partial"]): string 
   const deltas = outcome.stateOutcome.statDeltas;
   const parts = [];
   if ((deltas.injury ?? 0) < 0) parts.push(`부상 ${deltas.injury}`);
-  if ((deltas.infection ?? 0) < 0) parts.push(`감염 ${deltas.infection}`);
+  if ((deltas.infection ?? 0) < 0) parts.push(`감염 위험 ${deltas.infection}`);
   if ((deltas.contamination ?? 0) < 0) parts.push(`오염 ${deltas.contamination}`);
   return parts.length > 0 ? parts.join(" / ") : null;
 }
@@ -1186,7 +1186,7 @@ const BattleEncounter: React.FC = () => {
   // are folded behind it (one press shows every chip, a second press folds them again; the button is 44px tall and stands 22px into the gauge row above it, which has nothing to press). Every other width, text size and fight draws the row as before.
   const tagChips: Array<{ label: string; exhausted?: boolean }> = [
     ...(isObserved ? [{ label: "동선 확인" }] : []),
-    { label: `소음 ${noise}` },
+    { label: `소음 ${noise}/${Number(stats.maxNoise ?? 200)}` },
     { label: `기력 ${Math.ceil(stamina)}/${Math.ceil(maxStamina)}` },
     ...(isExhausted(stamina) ? [{ label: "탈진", exhausted: true }] : []),
     ...(loadout.labels.length > 0 ? loadout.labels.map((label) => ({ label })) : [{ label: "맨몸 대응" }]),

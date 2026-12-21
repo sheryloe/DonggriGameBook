@@ -65,7 +65,7 @@ export const StatsModal: React.FC = () => {
     { label: "오염", value: String(Math.round(Number(stats.contamination ?? 0))), color: Number(stats.contamination ?? 0) > 70 ? "var(--primary-color)" : "var(--text-muted)" },
     // 9. Same warning line as the HUD (above 70).
     // r258: the number carries what it costs now (the success part stops at −16%p; the engine adds more past 96, see the rules above).
-    { label: "소음", value: noiseFacts.points > 0 ? `${stats.noise ?? 0} · 성공 −${noiseFacts.points}%p${noiseFacts.atLimit ? " 한도" : ""}` : String(stats.noise ?? 0), color: Number(stats.noise) > 70 ? "var(--primary-color)" : "var(--text-muted)" },
+    { label: "소음", value: `${stats.noise ?? 0} / ${stats.maxNoise ?? 200}${noiseFacts.points > 0 ? ` · 성공 −${noiseFacts.points}%p${noiseFacts.atLimit ? " 최대" : ""}` : ""}`, color: Number(stats.noise) > 70 ? "var(--primary-color)" : "var(--text-muted)" },
     // r216: same number and same threshold as the map bar (「누적 부담 N / 기준」); the 용어 풀이 fold below says what builds it.
     { label: "누적 부담", value: strainThreshold !== null ? `${strainNow} / ${strainThreshold}` : String(strainNow), color: strainThreshold !== null && strainNow >= strainThreshold ? "var(--primary-color)" : "var(--text-main)" },
     { label: "현재 시간", value: `Day ${day} · ${timeBlock}`, color: "var(--accent-color)" },

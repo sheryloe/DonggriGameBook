@@ -189,7 +189,7 @@ export const BriefingScreen: React.FC = () => {
             {/* r258 (r257 eval B 1·2): noise and 판단력 carry into the chapter like 부상 and 감염 위험 do; the briefing says what they are now and what they lock (numbers and rules: HUD.tsx noiseRuleFacts, NOISE_CHOICE_LOCK_AT, MENTAL_CHOICE_MIN). */}
             {carriedNoise > 0 || carriedMental < maxMental ? (
               <p className="briefing-carry-note" data-briefing-carry-note="true" style={{ marginTop: "6px", color: "var(--text-muted)", fontSize: "0.86rem", lineHeight: 1.6 }}>
-                {`이어받는 상태: ${carriedNoise > 0 ? `소음 ${carriedNoise}(교전 성공률 −${carriedNoiseFacts.points}%p${carriedNoiseFacts.atLimit ? ", 이 감점은 −16%p가 한도" : ""}${carriedNoiseFacts.locksChoices ? `, 「소음 ${NOISE_CHOICE_LOCK_AT} 미만」 선택지 잠김` : ""})` : ""}${carriedNoise > 0 && carriedMental < maxMental ? " · " : ""}${carriedMental < maxMental ? `판단력 ${carriedMental}(${MENTAL_CHOICE_MIN} 미만이면 「판단력 ${MENTAL_CHOICE_MIN} 이상」 선택지 잠김)` : ""}.`}
+                {`이어받는 상태: ${carriedNoise > 0 ? `소음 ${carriedNoise}/${Number(stats.maxNoise ?? 200)}(교전 성공률 −${carriedNoiseFacts.points}%p${carriedNoiseFacts.atLimit ? ", 이 감점은 −16%p가 한도" : ""}${carriedNoiseFacts.locksChoices ? `, 「소음 ${NOISE_CHOICE_LOCK_AT} 미만」 선택지 잠김` : ""})` : ""}${carriedNoise > 0 && carriedMental < maxMental ? " · " : ""}${carriedMental < maxMental ? `판단력 ${carriedMental}(${MENTAL_CHOICE_MIN} 미만이면 「판단력 ${MENTAL_CHOICE_MIN} 이상」 선택지 잠김)` : ""}.`}
               </p>
             ) : null}
             </details>

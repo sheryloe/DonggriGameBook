@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { contentLoader } from "../loaders/contentLoader";
-import { checkConditions } from "../engine/conditions";
+import { checkConditions, describeConditions } from "../engine/conditions";
 import { useGameStore } from "../store/gameStore";
 import { shouldApplyEffect } from "../engine/effectConditions";
 import type { Effect, GameState } from "../types/game";
@@ -134,6 +134,40 @@ function conditionMissStory(condition: string, stats: Record<string, unknown>): 
   const strain = /^route\.strain>=(\d+)$/u.exec(condition);
   if (strain) return `누적 부담이 ${strain[1]}까지 쌓이지 않았습니다(이번 ${Number(stats["route.strain"] ?? 0)})`;
   return MISS_STORY[condition] ?? conditionHint(condition, stats);
+}
+
+type TraceChoice = ChoiceLike & { label: string; conditions?: string[]; next_event_id?: string | null };
+type TraceChapter = { events: ReadonlyArray<Omit<ChapterEventLike, "choices"> & { title: string; choices?: ReadonlyArray<TraceChoice> }> };
+
+/** r267: for an ending no record fully met, which scene settled each missing condition and which card of that scene fills it. Everything is read from the chapter's own choices and the finished scenes; a condition with no such scene gives no line. */
+export function endingMissedChoiceLines(
+  chapterOf: (chapterId: string) => TraceChapter | null | undefined,
+  unmet: readonly string[],
+  state: { stats: Record<string, unknown>; flags: Record<string, boolean>; completedEvents: readonly string[] },
+): string[] {
+  const finale = chapterOf("CH05");
+  if (!finale) return [];
+  const taken = (choice: { next_event_id?: string | null }) => (/_OUTCOME_/u.test(choice.next_event_id ?? "") ? state.completedEvents.lastIndexOf(choice.next_event_id!) : -1);
+  const sets = (choice: ChoiceLike, target: string, value: unknown) => (choice.effects ?? []).some((effect) => (effect.op === "set_value" || effect.op === "set_route") && effect.target === target && effect.value === value);
+  const itemName = (itemId: string) => contentLoader.getItem(itemId)?.name_ko ?? itemId;
+  return unmet.flatMap((condition) => {
+    const route = /^(route\.[a-z_]+)=([a-z_]+)$/u.exec(condition);
+    if (route) {
+      const last = finale.events.flatMap((event) => (event.choices ?? []).filter((choice) => sets(choice, route[1], state.stats[route[1]])).map((choice) => ({ event, choice, at: taken(choice) })))
+        .filter((entry) => entry.at >= 0).sort((left, right) => right.at - left.at)[0];
+      if (!last) return [];
+      const other = (last.event.choices ?? []).find((choice) => sets(choice, route[1], route[2]));
+      const asks = other?.conditions?.length ? `(고르려면 ${describeConditions(other.conditions, itemName)})` : "";
+      return [`제5장 「${last.event.title}」에서 「${last.choice.label}」 카드를 골라 ${routeAxisLabel(route[1]) ?? "경로"} 값이 ${withDirectionParticle(`「${routeValueLabel(state.stats[route[1]])}」`)} 정해졌습니다.${other ? ` 이 조건을 채우는 카드는 같은 장면의 「${other.label}」입니다${asks}.` : ""}`];
+    }
+    if (!/part1_evidence_bundle_complete/u.test(condition)) return [];
+    const missing = [1, 2, 3, 4].filter((number) => state.flags[`part1_evidence_ch0${number}`] !== true).map((number) => {
+      const scene = chapterOf(`CH0${number}`)?.events.find((event) => (event.choices ?? []).some((choice) => (choice.effects ?? []).some((effect) => effect.op === "set_flag" && effect.target === `flag:part1_evidence_ch0${number}`)));
+      return scene ? `제${number}장 「${scene.title}」` : `제${number}장`;
+    });
+    const hidden = finale.events.flatMap((event) => (event.choices ?? []).filter((choice) => (choice.effects ?? []).some((effect) => effect.op === "set_flag" && effect.target === "flag:part1_hidden_evidence_ch05")).map((choice) => ({ event, choice })))[0];
+    return [`증거는 제1장부터 제4장까지 넷을 모아야 하는데 ${missing.join(", ")}에서 빠졌습니다.${hidden ? ` 제5장 「${hidden.event.title}」에서 「${hidden.choice.label}」 카드를 골라도 이 조건이 채워집니다.` : ""}`];
+  });
 }
 
 /** r261: what a reached ending's conditions say the record held, for the result screen. `routes: false` leaves out the values the 「… 쪽 결말」 name already carries. */
