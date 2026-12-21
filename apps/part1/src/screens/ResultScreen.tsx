@@ -18,7 +18,7 @@ import { EvidenceArchive } from "../components/EvidenceArchive";
 import { ReplayDiscoveryArchive } from "../components/ReplayDiscoveryArchive";
 import { recordPart1ReplayDiscovery } from "../utils/replayDiscovery";
 import { getPart1EndingCoda } from "../content/part1EndingCoda";
-import { EndingCompass, ENDING_SCENE_HINT, endingLean, endingMissedChoiceLines, endingRecordFacts } from "../components/EndingCompass";
+import { EndingCompass, ENDING_SCENE_HINT, endingLean, endingMissedChoiceLines, endingNameFor, endingRecordFacts } from "../components/EndingCompass";
 import { activeMinutes, formatMinutes, markRunStarted, runMinutes } from "../utils/runClock";
 import { EndingCodaPanel } from "../components/EndingCodaPanel";
 import { findReachableMapPath } from "../utils/chapterMapLayout";
@@ -322,7 +322,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   // Ending screen (gamer review 16/17/88/95/96, 2026-10-03): the payoff — title, coda art, closing scene and the next
   // step — reads first; ledgers fold behind one line each. Summary lines for those folds:
   const endingMatrixSize = (chapter.ending_matrix ?? []).length;
-  const finalStateLine = `부상 ${injury}% · 감염 위험 ${infection}% · 판단력 ${mental}% · 기력 ${stamina}% · 기한 실패 ${failedQuestIds.length}건 · Day ${day} ${timeBlock}`;
+  const finalStateLine = `부상 ${injury}% · 감염 위험 ${infection}% · 판단력 ${mental}% · 기력 ${stamina}% · 기한 실패 ${failedQuestIds.length}건 · D${day} ${timeBlock}`;
 
   useEffect(() => {
     if (!ending) return;
@@ -486,7 +486,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
       </div>
       <div className="tactical-frame shimmer-sweep" style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
         <span className="eyebrow">최종 시간</span>
-        <strong style={{ fontSize: "1.3rem" }}>Day {day} · {timeBlock}</strong>
+        <strong style={{ fontSize: "1.3rem" }}>D{day} · {timeBlock}</strong>
       </div>
     </div>
   );
@@ -560,7 +560,8 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           >
             {title}
           </h1>
-          {endingRoute ? <p className="muted-copy">{ending?.basis === "closest" ? "결말 안내 · 필수 목표와 별개인 결말 조건을 다 채운 결말이 없어 가장 가까운 결말로 정해졌습니다" : [`결말 안내 · ${endingRoute} 결말`, ...endingFacts].join(" · ")}</p> : null}
+          {/* r268: the line under the title repeats the name the cards, the briefing and the map used on the way here. */}
+          {ending && endingRoute ? <p className="muted-copy" data-part1-ending-name={ending.endingId}>{[`결말 안내 · ${endingNameFor(chapter.ending_matrix ?? [], ending.endingId)}`, ...(ending.basis === "closest" ? ["필수 목표와 별개인 결말 조건을 다 채운 결말이 없어 가장 가까운 결말로 정해졌습니다"] : endingFacts)].join(" · ")}</p> : null}
           {ending ? <h2 style={{ opacity: 0.8, marginTop: "8px" }}>{ending.summary}</h2> : null}
           {/* r261: only when the 「… 쪽 결말」 line above names a control route (통제 유지·우회) while the server-hall line was never touched. */}
           {ending?.basis === "conditions" && relayMissedHere && endingRecordFacts(chapter.ending_matrix ?? [], ending.endingId, stats).some((fact) => fact.startsWith("통제 경로")) ? (
@@ -745,7 +746,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                 })));
                 return (
                   <li key={entry.ending_id} data-ending-seen={seen ? "true" : "false"} data-ending-current={entry.ending_id === ending.endingId ? "true" : undefined}>
-                    <strong>{seen ? entry.title : "미발견 결말"}</strong>
+                    <strong>{entry.title}{seen ? null : " · 미발견"}</strong>
                     <span>{seen ? (relayMissedHere && entry.ending_id === ending.endingId ? ending.summary : entry.summary) : leanWords.length ? `${leanWords.join(" · ")} 쪽으로 기울면 열립니다` : axes.length ? `${axes.join(" · ")} 조합이 달라지면 열립니다` : "다른 경로 조합에서 열립니다"}</span>
                     {!seen && ENDING_SCENE_HINT[entry.ending_id] ? <em className="ending-gallery-scene" data-ending-scene-hint={entry.ending_id}>{ENDING_SCENE_HINT[entry.ending_id]}</em> : null}
                   </li>
@@ -808,7 +809,8 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
 
         {!isLastChapter ? savedPanel : null}
         {/* r183 (row 20): the same 「다음 구역으로 이동」 button used to appear here and again at the foot of the page; the one row now sits here and carries 「지도에서 보완」 too. */}
-        {phase >= 3 && handoffStatus === "idle" && !isLastChapter ? (
+        {/* r268 (r267 eval A2): the row waited for the last reveal step (1.18s, then a 0.46s fade), with nothing on screen saying that a button was coming. It is drawn with the numbers (0.28s); the reveal of the rest goes on under it. */}
+        {phase >= 1 && handoffStatus === "idle" && !isLastChapter ? (
           <div className="result-cta-row fx-result-cta" data-part1-result-top-cta="true" style={{ marginTop: "16px" }}>
             {hasIncompleteRequired && canComplementOnMap ? (
               <button className="secondary-action tactical-frame" type="button" onClick={() => { playChoiceSelect(); store.setScreen("CHAPTER_MAP"); }}>지도에서 보완</button>

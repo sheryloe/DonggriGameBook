@@ -813,3 +813,9 @@
 @media (max-width: 480px) {
   .part1-app .encounter-screen[data-boss-entry] { min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); }
 }
+/* r268: the glyph line of the first fight sits right above the cards it explains. */
+.part1-app .encounter-screen .encounter-glyph-legend { padding: 0; color: var(--text-main); word-spacing: 1px; }
+@media (max-width: 389px) {
+  .part1-app .encounter-screen .encounter-glyph-legend { word-spacing: 0; letter-spacing: -0.02em; }
+  .part1-app .encounter-screen .encounter-glyph-legend__long { display: none; }
+}

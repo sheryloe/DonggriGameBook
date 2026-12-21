@@ -184,7 +184,7 @@ export const SafehouseScreen: React.FC = () => {
             <h1 style={{ fontFamily: "var(--heading-font)", textTransform: "none", margin: "8px 0" }}>{node?.name ?? "임시 거점"}</h1>
             <p style={{ maxWidth: "720px", color: "var(--text-muted)", lineHeight: 1.7 }}>{node?.description ?? "문을 잠그고 숨을 고를 수 있는 곳입니다. 쉬는 동안에도 바깥의 시간은 계속 흐릅니다."}</p>
           </div>
-          <div className="status-chip tactical-frame" style={{ background: "rgba(156, 207, 214, 0.12)", border: "none" }}>Day {day} · {timeBlock} · 누적 {elapsedHours}시간</div>
+          <div className="status-chip tactical-frame" style={{ background: "rgba(156, 207, 214, 0.12)", border: "none" }}>D{day} · {timeBlock} · 누적 {elapsedHours}시간</div>
         </header>
         {recoveryWarning ? <p className="safehouse-recovery-warning" data-safehouse-recovery-warning="true" role="note" style={{ margin: "12px 0 0", color: "var(--primary-color)", fontSize: "0.9rem", lineHeight: 1.6 }}>{recoveryWarning}</p> : null}
         {nearestDeadline ? (

@@ -68,7 +68,7 @@ export const StatsModal: React.FC = () => {
     { label: "소음", value: `${stats.noise ?? 0} / ${stats.maxNoise ?? 200}${noiseFacts.points > 0 ? ` · 성공 −${noiseFacts.points}%p${noiseFacts.atLimit ? " 최대" : ""}` : ""}`, color: Number(stats.noise) > 70 ? "var(--primary-color)" : "var(--text-muted)" },
     // r216: same number and same threshold as the map bar (「누적 부담 N / 기준」); the 용어 풀이 fold below says what builds it.
     { label: "누적 부담", value: strainThreshold !== null ? `${strainNow} / ${strainThreshold}` : String(strainNow), color: strainThreshold !== null && strainNow >= strainThreshold ? "var(--primary-color)" : "var(--text-main)" },
-    { label: "현재 시간", value: `Day ${day} · ${timeBlock}`, color: "var(--accent-color)" },
+    { label: "현재 시간", value: `D${day} · ${timeBlock}`, color: "var(--accent-color)" },
     { label: "누적 경과", value: `${elapsedHours}시간`, color: "var(--text-main)" },
     { label: "휴식 횟수", value: `${restCount}회 · 이 장 남은 휴식 ${chapterRestsLeft}/${SAFEHOUSE_REST_BUDGET_MAX}`, color: chapterRestsLeft <= 0 ? "var(--primary-color)" : "var(--text-main)" },
     { label: "기한 실패", value: `${failedQuestIds.length}건`, color: failedQuestIds.length > 0 ? "var(--primary-color)" : "var(--accent-color)" },

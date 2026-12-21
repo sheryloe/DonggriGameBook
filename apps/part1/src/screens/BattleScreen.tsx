@@ -14,7 +14,7 @@ import { useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
 import { chapterLabel, FATAL_LOSS_RECORD_RULE, withObjectParticle, withTopicParticle } from "../utils/koreanLabels";
-import { getPlayerSettings } from "../utils/playerSettings";
+import { getPlayerSettings, isSettingsPanelOpen, subscribeSettingsPanel } from "../utils/playerSettings";
 import { playBattleAction, playBossReveal, playCombatJudgement, playFrameCue, playPressureRise, playSignalBurst, playResultReveal } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
 import { isItemEligibleForChapter } from "../utils/itemSemantics";
@@ -525,14 +525,17 @@ const BattleEncounter: React.FC = () => {
     const timer = window.setTimeout(() => {
       timersRef.current.delete(timer);
       if (!isCurrentEncounter()) return;
-      if (typeof document !== "undefined" && document.hidden) {
-        // Hidden tab or app: run the same beat again, in full, once the player is back.
+      const away = () => (typeof document !== "undefined" && document.hidden) || isSettingsPanelOpen();
+      if (away()) {
+        // Hidden tab or app (r268: or the 설정 panel over the fight): run the same beat again, in full, once the player is back.
         const onVisible = () => {
-          if (document.hidden) return;
+          if (away()) return;
           document.removeEventListener("visibilitychange", onVisible);
+          stopPanelWatch();
           scheduleEncounterTimer(callback, delay);
         };
         document.addEventListener("visibilitychange", onVisible);
+        const stopPanelWatch = subscribeSettingsPanel(onVisible);
         return;
       }
       callback();
@@ -1422,6 +1425,8 @@ const BattleEncounter: React.FC = () => {
               {battleNoteOpen ? <p className="encounter-head-note">「성공하면 이탈」은 성공하면 교전이 바로 끝나고, 「성공하면 이탈 가능」은 압박이 0%까지 내려가면 끝납니다. 「대응」 아래에는 지금과 다음 움직임이 보입니다. 「보너스 포함」은 지금 움직임에 맞아 성공률에 보너스를 반영했다는 뜻입니다. 실패하면 입을 부상도 비교하세요. 「성공해도 기력 −N」은 기본 비용과 성공할 때 더 드는 기력을 합한 값입니다. 이탈하면 기력을 따로 회복합니다. 「치명 N% (부분도 M%)」는 실패했을 때 N%, 부분 성공이어도 M% 확률로 치명 판정이 나온다는 뜻입니다. {FATAL_LOSS_RECORD_RULE}</p> : null}
             </div>
           ) : null}
+          {/* r268 (r267 eval B4·C6): ◎ stood beside 「대가 큼」 and read as a recommendation; what the glyphs say (patternGlyph) is one line outside the folded note. */}
+          {battleNote && !settlement ? <p className="encounter-head-note encounter-glyph-legend" data-part1-glyph-legend="true" title="카드 이름 앞 기호는 행동의 종류입니다. 추천 표시가 아닙니다."><span className="sr-only">카드 기호는 행동의 종류: </span>◎ 살피기 ◌ 숨기 ◆ 주변<span className="encounter-glyph-legend__long"> 이용</span> ▲ 막기 ✚ 회복 · 추천 아님</p> : null}
           {isBoss && !settlement && threatPressure > 0 && (!bossCardSeen || roundsPlayedRef.current === 0) ? <p id="bp-auto-why" className={bossFirstFold ? "encounter-head-note sr-only" : "encounter-head-note"} aria-hidden={bossFirstFold ? true : undefined} data-part1-auto-why={bossFirstFold ? "label" : "true"}>보스전은 규칙을 읽고 첫 라운드를 직접 고릅니다.</p> : null}
           {!settlement && (autoRun || autoLog.length > 0 || autoNote || highVital) ? (
             <div className="encounter-auto-panel" role="status" aria-live="polite" data-part1-auto-panel={autoRun ? "running" : "stopped"}>

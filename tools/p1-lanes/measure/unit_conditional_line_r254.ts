@@ -2,7 +2,10 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { applyConditionalSceneLines, ch02Recovery, choiceCardLabel, CONDITIONAL_SCENE_LINES } from "../../../apps/part1/src/utils/deadlineEventPolicy";
-import { endingMissedChoiceLines } from "../../../apps/part1/src/components/EndingCompass";
+import { choiceEndingShiftLine, closestEndingBriefingLine, endingIfEndedNowLine, endingMissedChoiceLines, endingNameFor, routeMoveEndingLine } from "../../../apps/part1/src/components/EndingCompass";
+import { resolveRouteSummary } from "../../../apps/part1/src/components/RouteSummaryReceipt";
+import { strainDisplayName } from "../../../apps/part1/src/utils/koreanLabels";
+import { isSettingsPanelOpen, setSettingsPanelOpen, subscribeSettingsPanel } from "../../../apps/part1/src/utils/playerSettings";
 import { buildPart1ResultReceipt } from "../../../apps/part1/src/utils/resultReceipt";
 
 const chapter = JSON.parse(fs.readFileSync("private/content/data/chapters/ch02.json", "utf8"));
@@ -108,5 +111,38 @@ assert.match(missed[1], /「하강 코어를 깨고 숨은 증거를 꺼낸다�
 // Without a finished scene that explains the value nothing is guessed.
 assert.deepEqual(endingMissedChoiceLines((id) => chapters[id], ["route.truth=truth"], { ...firstCards, completedEvents: [] }), []);
 assert.deepEqual(endingMissedChoiceLines(() => null, ["route.truth=truth", evidence], firstCards), []);
+// r268: one name per ending. The card, the briefing and the 「지금 이대로 끝나면」 line print the same string, and it carries the title the ending screen shows.
+const matrix = chapters.CH05.ending_matrix;
+const names = matrix.map((rule: any) => endingNameFor(matrix, rule.ending_id));
+assert.equal(names[0], "진실 · 구조 · 우회 쪽 결말 「거울의 증언」");
+assert.equal(names[4], "누적 부담 쪽 결말 「잿빛 탈출」");
+assert.equal(new Set(names).size, 5);
+matrix.forEach((rule: any, index: number) => assert.ok(names[index].endsWith(`「${rule.title}」`)));
+const rescued = { stats: { "route.truth": "silence", "route.control": "bypass", "route.compassion": "rescue" }, flags: { ch05_kim_ara_alive: true } };
+const settledAra = new Set(["ch05_kim_ara_alive"]);
+assert.ok(closestEndingBriefingLine(matrix, rescued.stats, rescued.flags, [], settledAra)?.includes(`${names[0]} · 조건 3/5`));
+assert.ok(endingIfEndedNowLine(matrix, rescued.stats, rescued.flags, [])?.includes(names[0]));
+const vent = chapters.CH05.events.find((event: any) => event.event_id === "EV_CH05_COOLING_BREAK").choices[0];
+const ventLine = choiceEndingShiftLine(matrix, { "route.truth": "truth", "route.control": "lock", "route.compassion": "pragmatic", "route.strain": 6 }, {}, [], vent.effects);
+assert.ok(ventLine?.text.includes(`이대로 끝나면 ${names[3]} → `) || ventLine?.text.includes(`이대로 끝나면 ${names[1]} → `), ventLine?.text);
+assert.doesNotMatch(ventLine!.text, /미발견/);
+assert.match(routeMoveEndingLine(matrix, [{ key: "route.control", before: null, after: "lock" }], { "route.control": "lock" }, {}, []) ?? "", /^이 변화로 가까워진 결말: 「신호 수호자」, 「통제된 통로」$/);
+// r268: the carry-over paragraph is drawn on the entry scene only, in every chapter whose data asks for it.
+const carried = { "widget_state.route_summary": "연막을 치고 유리정원을 빠져나온 덕에 문정 진입은 조용했다." };
+for (const id of ["CH02", "CH03", "CH04", "CH05"]) {
+  const shown = chapters[id].events.filter((event: any) => resolveRouteSummary(event, carried)).map((event: any) => event.event_id);
+  assert.deepEqual(shown, [`EV_${id}_ENTRY`]);
+  assert.ok(chapters[id].events.filter((event: any) => event.presentation?.widget_overrides?.includes("route_summary")).length > 1, "the data still asks for more");
+}
+// r268: a stored 「Day 3 새벽: …」 line is drawn with the clock's notation; a 「Day」 inside a sentence is left alone.
+assert.equal(strainDisplayName("Day 12 새벽: 이동 (+2시간)"), "D12 새벽: 이동 (+2시간)");
+assert.equal(strainDisplayName("기록 Day 3 새벽"), "기록 Day 3 새벽");
+// r268: a scene can tell that the 설정 panel is up, and is told once per change.
+let told = 0;
+const stop = subscribeSettingsPanel(() => { told += 1; });
+setSettingsPanelOpen(true); setSettingsPanelOpen(true);
+assert.equal(isSettingsPanelOpen(), true);
+setSettingsPanelOpen(false); stop(); setSettingsPanelOpen(true); setSettingsPanelOpen(false);
+assert.equal(told, 2);
 console.log(missed.join("\n"));
 console.log("unit_conditional_line_r254 PASS");

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { getPlayerSettings, subscribePlayerSettings, updatePlayerSettings, type PlayerSettings } from "./utils/playerSettings";
+import { getPlayerSettings, setSettingsPanelOpen, subscribePlayerSettings, updatePlayerSettings, type PlayerSettings } from "./utils/playerSettings";
 import { OnboardingOverlay, hasSeenOnboarding } from "./components/OnboardingOverlay";
 import { AxisShiftToast } from "./components/AxisShiftToast";
 import { AutosaveBadge } from "./components/AutosaveBadge";
@@ -452,6 +452,17 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
     document.addEventListener("keydown", closePanel, true);
     return () => document.removeEventListener("keydown", closePanel, true);
   }, [settingsOpen, audioMixerOpen]);
+  // r268: the open panel takes the focus and gives it back to its button; a scene does not move on by itself behind it (utils/playerSettings.ts).
+  const settingsCloseRef = useRef<HTMLButtonElement>(null);
+  const closeSettings = () => {
+    setSettingsOpen(false);
+    window.setTimeout(() => document.querySelector<HTMLButtonElement>("[data-part1-settings-toggle]")?.focus({ preventScroll: true }), 0);
+  };
+  useEffect(() => {
+    setSettingsPanelOpen(settingsOpen);
+    if (settingsOpen) settingsCloseRef.current?.focus({ preventScroll: true });
+    return () => setSettingsPanelOpen(false);
+  }, [settingsOpen]);
   const audioBarAway = useScrollAwayBar(settingsOpen || audioMixerOpen);
   // Gamer review 62 (2026-10-03): on phones the two buttons live in the HUD row (see useHudDockSlot in components/AutosaveBadge.tsx).
   const hudDockSlot = useHudDockSlot(currentScreenId);
@@ -982,6 +993,11 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
     <>
       {settingsOpen ? (
         <section id="part1-player-settings" className="audio-mixer-panel tactical-frame player-settings-panel" data-part1-player-settings="true" aria-label="설정">
+          {/* r268 (r267 eval A5·C7): the panel says what it is and closes from inside; on a phone it is a whole sheet (chrome-polish.css), so no line of the scene is left half covered. */}
+          <header className="player-settings-head">
+            <strong>설정</strong>
+            <button ref={settingsCloseRef} type="button" className="player-settings-close" data-part1-settings-close="true" onClick={closeSettings}>닫기</button>
+          </header>
           <label className="audio-mixer-row"><span>글자 속도</span>
             <select id="part1-setting-text-speed" value={playerSettings.textSpeed} onChange={(event) => updatePlayerSettings({ textSpeed: event.target.value as PlayerSettings["textSpeed"] })}>
               <option value="slow">느리게</option><option value="normal">보통</option><option value="instant">즉시 표시</option>
@@ -1234,7 +1250,7 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
                 <div className="resume-operation-readouts">
                   <span>{chapterLabel(currentChapterId ?? "CH01")}</span>
                   <span>{RESUME_SCREEN_LABELS[resumeScreenId ?? ""] ?? "진행 중"}</span>
-                  <span>Day {resumeDay} · {resumeTimeBlock}</span>
+                  <span>D{resumeDay} · {resumeTimeBlock}</span>
                 </div>
                 <div className="resume-operation-actions">
                   <button

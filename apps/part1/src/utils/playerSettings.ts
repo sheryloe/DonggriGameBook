@@ -71,6 +71,22 @@ export function subscribePlayerSettings(listener: (settings: PlayerSettings) => 
   return () => listeners.delete(listener);
 }
 
+/** r268: whether the 설정 panel is open. On a phone it covers the whole screen, so a scene that moves on by itself waits while it is up (EventScreen, like 보관함 and 내 정보). */
+let settingsPanelOpen = false;
+const panelListeners = new Set<() => void>();
+export function setSettingsPanelOpen(open: boolean): void {
+  if (settingsPanelOpen === open) return;
+  settingsPanelOpen = open;
+  for (const listener of panelListeners) listener();
+}
+export function isSettingsPanelOpen(): boolean {
+  return settingsPanelOpen;
+}
+export function subscribeSettingsPanel(listener: () => void): () => void {
+  panelListeners.add(listener);
+  return () => { panelListeners.delete(listener); };
+}
+
 /** Typewriter multiplier: slow reads at 1.6× the base delay, instant reveals at once. */
 export function textSpeedMultiplier(settings: PlayerSettings = current): number {
   return settings.textSpeed === "slow" ? 1.6 : 1;

@@ -24,7 +24,7 @@ import { OutcomeAccessibilityStatus, OutcomeCopyReceipt, OutcomeProgressionContr
 import { requiredChoiceItemCosts } from "../utils/itemSemantics";
 import { hasTrackedTrust, resolveChoiceEconomyChips } from "../utils/choiceEconomy";
 import { relationshipTier } from "../utils/relationshipLedger";
-import { getPlayerSettings, textSpeedMultiplier } from "../utils/playerSettings";
+import { getPlayerSettings, isSettingsPanelOpen, subscribeSettingsPanel, textSpeedMultiplier } from "../utils/playerSettings";
 import { routeShiftText } from "../utils/koreanLabels";
 import { choiceClosedFlags, choiceEndingShiftLine, settledFinalChapterFlags } from "../components/EndingCompass";
 import type { ChoiceEndingShift } from "../components/EndingCompass";
@@ -663,7 +663,8 @@ const EventScreenBody: React.FC = () => {
   // 700 ms start timer and the per-line watchdog live in the effect below, so a choice made during a long sequence
   // reaches them through this ref and no later line starts after the player has moved on.
   const stopVoiceSequenceRef = React.useRef<((reason: string) => void) | null>(null);
-  const modalOpen = useGameStore((state) => state.isInventoryOpen || state.isStatsOpen);
+  const settingsOpen = React.useSyncExternalStore(subscribeSettingsPanel, isSettingsPanelOpen, () => false);
+  const modalOpen = useGameStore((state) => state.isInventoryOpen || state.isStatsOpen) || settingsOpen;
   const autoAdvance = getPlayerSettings().autoAdvance;
   const narrationVoice = getPlayerSettings().narrationVoice;
   const voiceLinesPending = voiceHold === "pending";

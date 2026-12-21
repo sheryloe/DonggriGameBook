@@ -231,16 +231,13 @@
 
 /* r161 (rescore r159 row 61): at 375 the HUD was 116px (two rows) in chapter 1 and 162px (three rows) from chapter 2 on: with noise, infection, stamina and the clock on screen the
    four cards need 264px and the row beside the injury card has 263 (measured on the rescore saves), so the clock wrapped to its own row. A narrower injury card, tighter cards
-   and 「D2」 for 「Day 2」 on phones (the clock's aria-label keeps 「Day 2」) keep one row: measured at 360 / 375 / 414 with typical numbers (15px spare at 360), with three-digit noise
+   and 「D2」 for 「Day 2」 keep one row (r268: 「D2」 at every width and on every screen): measured at 360 / 375 / 414 with typical numbers (15px spare at 360), with three-digit noise
    and 오염, and at 375 and 414 even with noise 200, infection 100 and 오염 100; only that dying state at 360 still wraps. Text sizes are unchanged. */
-.hud-container .hud-day-short { display: none; }
 @media (max-width: 420px) {
   .hud-container .hud-stat-card { min-width: 82px !important; }
   .hud-container .hud-mini-stats { gap: 3px !important; }
   .hud-container .hud-mini-stats > * { min-width: 38px !important; padding-inline: 4px !important; }
   .hud-container .hud-mini-stats > button.hud-mini-card:has(.hud-mini-sub) { column-gap: 5px; }
-  .hud-container .hud-day-long { display: none; }
-  .hud-container .hud-day-short { display: inline; }
   /* 「부상 누적」 and its number sat edge to edge (86px card, no gap); 4px between them, paid for with 2px less bar padding on each side. */
   .hud-container > .hud-status-group > .hud-stat-card > div:first-child { gap: 4px; }
   .hud-container { padding-inline: 6px !important; }
@@ -543,3 +540,24 @@
 @media (max-width: 640px) and (orientation: portrait), (max-width: 640px) and (min-height: 601px) {
   .part1-app[data-screen-id="CHAPTER_MAP"] .audio-mixer-shell[data-docked="hud"] { position: fixed; width: min(292px, calc(100vw - 24px)); margin: 0; }
 }
+/* r268 (r267 eval A5·C7): 설정. The panel has a head with 「닫기」, every row is a 44px target (the check boxes were 18px in a 30px row, the note links 24px), and on a phone, upright or on its side, it is a whole-screen sheet:
+   the 292px box left the scene's lines cut at its left edge and drew over the ones below. */
+.player-settings-panel .player-settings-head { position: sticky; top: -12px; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; margin: -12px -12px 0; padding: 8px 12px; background: #081012; }
+.player-settings-panel .player-settings-head strong { font-family: var(--heading-font); font-size: 1.05rem; }
+.player-settings-panel .player-settings-close { min-width: 64px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); background: transparent; color: var(--accent-color); font: inherit; font-weight: 700; cursor: pointer; }
+.player-settings-panel .player-settings-close:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.part1-app .player-settings-panel .audio-mixer-row { min-height: 44px; }
+.part1-app .player-settings-panel .audio-mixer-row:has(input[type="checkbox"]) { cursor: pointer; }
+.player-settings-panel .audio-mixer-row input[type="checkbox"] { width: 24px; height: 24px; }
+.player-settings-panel .settings-credits__body a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+@media (max-width: 640px), (max-height: 500px) {
+  .part1-app .audio-mixer-shell:has(.player-settings-panel) { z-index: 1200; opacity: 1; }
+  .part1-app .audio-mixer-shell .audio-mixer-panel.player-settings-panel {
+    position: fixed; inset: 0; width: auto; height: auto; max-width: none; max-height: none !important; overflow-y: auto; overscroll-behavior: contain; border: 0;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  }
+  .part1-app .player-settings-panel .player-settings-head { position: sticky; top: calc(-8px - env(safe-area-inset-top, 0px)); margin: 0; padding: 6px 0; }
+}
+/* r268: in the last chapter the 「결말 조건 보기」 line stands out on the map, before the choices that settle the ending. */
+.ending-compass[data-compass-final="true"] .ending-compass-fold { border-color: var(--gold-color); }
+.ending-compass[data-compass-final="true"] .ending-compass-fold > summary .result-record-fold__title { color: var(--gold-color); }

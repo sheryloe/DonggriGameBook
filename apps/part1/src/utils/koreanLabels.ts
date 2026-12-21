@@ -159,7 +159,9 @@ export function strainDisplayName(text: string): string {
   return text.replace(/긴장(?=(?:이|가|은|는)?\s*[+-]?\d)/gu, "누적 부담").replace(/지하층 평판/gu, "아래층 평판").replace(/(연민|진실) (?:점수|성향)([가와는를])?/gu, (_, axis: string, particle: string) => {
     const suffix: Record<string, string> = { 가: "이", 와: "과", 는: "은", 를: "을" };
     return (axis === "연민" ? "구조 성향" : "진실 성향") + (suffix[particle] ?? "");
-  }).replace(/정신력/gu, "판단력").replace(/진실 루트/gu, "진실 경로").replace(/부상 누적/gu, "부상").replace(/기력 여분/gu, "기력");
+  }).replace(/정신력/gu, "판단력").replace(/진실 루트/gu, "진실 경로").replace(/부상 누적/gu, "부상").replace(/기력 여분/gu, "기력")
+    // r268: the stored record lines begin 「Day 3 새벽: …」; they are drawn with the clock's 「D3 새벽」.
+    .replace(/^Day (?=\d+ )/u, "D");
 }
 
 /**

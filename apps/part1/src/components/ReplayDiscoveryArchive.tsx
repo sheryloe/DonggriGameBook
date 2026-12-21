@@ -30,7 +30,7 @@ export const ReplayDiscoveryArchive: React.FC = () => {
             </li>
           ))}
         </ol>
-      ) : <p>아직 확인한 결말이 없습니다. 미발견 결말의 이름과 조건은 공개하지 않습니다.</p>}
+      ) : <p>아직 확인한 결말이 없습니다. 이 목록에서 미발견 결말의 이름과 조건은 공개하지 않습니다.</p>}
       {hints.length ? (
         <div data-testid="part1-diegetic-replay-hints" style={{ marginTop: "14px" }}>
           <p className="panel-label">다음 작전에서 열리는 단서 · {hints.length}/3</p>

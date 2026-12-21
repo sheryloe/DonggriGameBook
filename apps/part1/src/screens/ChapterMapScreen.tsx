@@ -1205,7 +1205,7 @@ export const ChapterMapScreen: React.FC = () => {
           )}
 
           <div className="map-meta">
-            <div className="status-chip tactical-frame" style={{ width: "100%", background: "rgba(156, 207, 214, 0.05)", justifyContent: "start" }}><span style={{ opacity: 0.6 }}>현재 시간:&nbsp;</span>Day {day} · {timeBlock} · {elapsedHours}시간 경과</div>
+            <div className="status-chip tactical-frame" style={{ width: "100%", background: "rgba(156, 207, 214, 0.05)", justifyContent: "start" }}><span style={{ opacity: 0.6 }}>현재 시간:&nbsp;</span>D{day} · {timeBlock} · {elapsedHours}시간 경과</div>
             <div className="status-chip tactical-frame" style={{ width: "100%", background: repeatActionsRemaining > 0 ? "rgba(156, 207, 214, 0.08)" : "rgba(227,75,75,0.10)", color: repeatActionsRemaining > 0 ? "var(--text-main)" : "#ffb0a8", justifyContent: "start" }}>추가 탐색: {repeatActionsRemaining}/{chapter.field_action_budget}<span style={{ opacity: 0.7 }}>&nbsp;· 수색을 마친 구역을 다시 탐색할 수 있는 횟수</span></div>
             {activeDeadlines.map((row) => (
               <div key={row.deadline.questId} className={`status-chip tactical-frame map-deadline-row${row.urgent ? " is-urgent flicker-anim" : ""}`} data-map-deadline={row.deadline.questId} style={{ width: "100%", justifyContent: "start" }}>

@@ -262,7 +262,7 @@ export const HUD: React.FC = () => {
           {showNoise ? (
             <button type="button" className={`hud-mini-card tactical-frame ${isHighNoise ? "flicker-anim" : ""}`} onClick={toggleStats}  data-hud-explain="noise" data-hud-noise-limit={noiseAtLimit ? "true" : undefined} style={{ padding: "10px 14px", background: "rgba(255,255,255,0.02)", border: "none", minWidth: "76px", textAlign: "center", color: isHighNoise ? "var(--primary-color)" : "inherit" }}>
               <div className="hud-mini-label" title={noiseTitle}>소음</div>
-              <div className="hud-mini-value">{noise}<small className="hud-noise-scale" style={{ fontSize: "0.72em", fontWeight: 400, opacity: 0.75 }}>/{maxNoise}</small></div>
+              <div className="hud-mini-value">{noise}<small className="hud-noise-scale" style={{ fontSize: "max(0.72em, 12px)", fontWeight: 400, opacity: 0.75 }}>/{maxNoise}</small></div>
               {/* r250 (hud-a11y): 「성공」 in front of 「−N%p」 says what the number is the cost of; chrome-polish.css draws it from 331px up (stacked under the value at 360-399px, on its own line above 「−N%p」 at 331-359px); 330px and narrower and large text keep 「−N%p」 alone, the examples of the opened phone HUD say it too (STAT_CAUSE_EXAMPLES). aria-hidden like the line, the sr-only sentence below carries the meaning. */}
               {noisePenaltyPoints > 0 ? <div className="hud-mini-sub" aria-hidden="true" data-hud-explain="noise-penalty" style={{ color: noiseAtLimit ? "var(--primary-color)" : undefined }}><span className="hud-mini-sub-lead" data-hud-explain="noise-effect">성공</span>{`−${noisePenaltyPoints}%p`}</div> : null}
               <span className="sr-only">{`${noisePenaltyPoints > 0 ? `교전 성공률 ${noisePenaltyPoints}%p 감소${noiseAtLimit ? `(성공률 감소는 96에서 한도${noiseInjuryStarted ? `, 실패한 대응의 부상 계수 +${noiseExtraInjuryPct}%` : ", 부상 가중은 96을 넘으면 시작"}${noiseLocksChoices ? `, 소음 ${NOISE_CHOICE_LOCK_AT} 미만 선택지 잠김` : ""})` : ""} ` : ""}— 눌러서 규칙 보기`}</span>
@@ -278,10 +278,10 @@ export const HUD: React.FC = () => {
               {showContamination ? <span className="hud-gauge" aria-hidden="true" role="progressbar" aria-label={`오염 ${contamination} — 오염이 오르면 그 4분의 1만큼 감염 위험도 오릅니다`} title={`오염 ${contamination} · 이동·전투에서 쌓입니다. 오염이 오르면 그 4분의 1만큼 감염 위험도 오릅니다(오염 +4 → 감염 위험 +1). 눌러서 규칙 보기`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, contamination)} data-hud-explain="contamination" data-hud-gauge="contamination"><span className="hud-gauge-fill" style={{ width: `${clampPercent(contamination, 100)}%`, background: isHighContamination ? "var(--primary-color)" : "var(--gold-color)" }} /></span> : null}
             </button>
           ) : null}
-          <div className="tactical-frame" role="group" aria-label={`시간 Day ${day} ${timeBlock}`} style={{ padding: "10px 14px", background: "rgba(156,207,214,0.06)", border: "none", minWidth: "112px", textAlign: "center" }}>
+          <div className="tactical-frame" role="group" aria-label={`시간 D${day} ${timeBlock}`} style={{ padding: "10px 14px", background: "rgba(156,207,214,0.06)", border: "none", minWidth: "112px", textAlign: "center" }}>
             <div className="hud-mini-label" aria-hidden="true" title="이동·선택 1~4시간, 휴식 2~10시간이 흐릅니다. 기한은 이 시계로 셉니다. 기한이 0시간이 되면 그 의뢰는 실패로 남습니다.">시간</div>
-            {/* r161: on a phone the clock reads 「D2 · 오후」 so the five cards stay on one row (the group's aria-label keeps 「Day 2」). */}
-            <div className="hud-mini-value hud-time-value" aria-hidden="true"><span className="hud-day-long">Day </span><span className="hud-day-short" aria-hidden="true">D</span>{day} · {timeBlock}</div>
+            {/* r161: 「D2 · 오후」 keeps the five cards on one phone row. r268 (r267 eval A7): every other screen and the record lists write the day the same way (they said 「Day 2」). */}
+            <div className="hud-mini-value hud-time-value" aria-hidden="true">D{day} · {timeBlock}</div>
           </div>
         </div>
       </div>

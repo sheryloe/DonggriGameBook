@@ -213,10 +213,10 @@ export const BriefingScreen: React.FC = () => {
           </dl>
         </div>
 
+        {/* r268 (r267 eval A8): 「장 포스터」 was written over the picture; the picture's name is its alt text, which the browser draws only when the file does not load. */}
         {poster ? (
           <figure className="chapter-poster tactical-frame" style={{ boxShadow: "0 0 40px rgba(0,0,0,0.5)" }}>
             <img src={poster} alt={`${chapter.title} 포스터`} style={{ objectPosition: CH_POSTER_FOCUS[chapter.chapter_id] ?? "50% 50%" }} />
-            <figcaption className="eyebrow" style={{ position: "absolute", left: 16, bottom: 14, color: "var(--text-main)" }}>장 포스터</figcaption>
             <div style={{ position: "absolute", inset: 0, border: "1px solid rgba(156, 207, 214, 0.2)", pointerEvents: "none" }} />
           </figure>
         ) : null}
