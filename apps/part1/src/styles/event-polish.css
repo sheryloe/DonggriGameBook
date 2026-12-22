@@ -545,3 +545,68 @@
   main.event-screen .event-copy > .event-carry-line { margin-top: 0; }
   main.event-screen .event-copy > .event-inline-band { margin-top: 4px; }
 }
+
+/* ===== r270 ===== */
+/* The scene text leads: one running body (no box per paragraph), larger than every other line on the screen, 36em at most.
+   A line that is spoken keeps its speaker's face and name on it. */
+main.event-screen .event-copy .scene-stack.novel-scene-stack { gap: 14px; max-width: 38em; padding-right: 0; }
+main.event-screen .event-copy .scene-block { padding: 0; border: 0; background: none; }
+main.event-screen .event-copy .scene-block p { margin: 0; font-size: 1.2rem; line-height: 1.78; color: var(--text-main); word-break: keep-all; overflow-wrap: anywhere; }
+main.event-screen .event-copy .scene-block p + p { margin-top: 0.35em; }
+main.event-screen .event-copy .scene-block.dialogue { padding: 2px 0 2px 14px; border-left: 3px solid var(--speaker-hue, var(--line-strong)); }
+main.event-screen .event-copy .scene-block.dialogue[data-speaking="true"] { background: linear-gradient(90deg, rgba(156, 207, 214, 0.1), rgba(156, 207, 214, 0)); }
+main.event-screen .event-copy .scene-speaker-row { gap: 10px; margin: 0 0 2px; }
+main.event-screen .event-copy .scene-speaker-row .scene-speaker { font-size: 1rem; line-height: 1.3; }
+main.event-screen .event-copy .scene-speaker-row .trust-meter { display: none; }
+main.event-screen .event-copy .scene-speaker-row .trust-indicator .eyebrow { margin: 0; color: var(--text-muted); font-weight: 500; }
+main.event-screen .event-copy .scene-block > strong { display: block; margin-top: 8px; font-size: 1.05rem; line-height: 1.6; }
+main.event-screen .event-copy > .route-summary-receipt { margin-top: 4px; }
+@media (max-width: 560px) {
+  main.event-screen .event-copy .scene-stack.novel-scene-stack { gap: 12px; }
+  main.event-screen .event-copy .scene-block p { font-size: 1.125rem; line-height: 1.7; }
+  main.event-screen .event-copy .scene-block.dialogue { padding-left: 12px; }
+  main.event-screen .event-copy .scene-speaker-avatar,
+  main.event-screen .event-copy .scene-speaker-silhouette { width: 40px; height: 40px; flex-basis: 40px; }
+  /* the place line is in the 「참고」 fold */
+  .part1-app:has(.event-screen) .screen-dock-row:not(:has(.screen-dock-slot:not(:empty))) { display: none; }
+}
+@media (max-width: 340px) {
+  main.event-screen .event-copy .scene-block p { font-size: 1.0625rem; line-height: 1.66; }
+}
+@media (min-width: 561px) { .event-screen .event-ref-fold .receipt-scene-sense { display: none; } }
+
+@media (max-width: 560px) { .event-screen .event-art-strip { height: 124px; } }
+/* Choice cards: the action, one preview sentence, three chips. */
+main.event-screen .novel-choice-card { min-height: 0; }
+main.event-screen .novel-choice-card .choice-label { font-size: 1.06rem; line-height: 1.38; }
+main.event-screen .novel-choice-card .choice-fight-tag { display: inline; margin-left: 6px; color: #ffb3ab; font-size: max(0.78rem, 12px); font-weight: 800; white-space: nowrap; }
+main.event-screen .novel-choice-card .choice-preview-line { font-size: max(0.88rem, 13px); line-height: 1.5; color: rgba(217, 222, 220, 0.86); }
+main.event-screen .novel-choice-card .choice-preview-line span { display: inline; }
+main.event-screen .choice-card:not(:focus-visible) .choice-preview-rest { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+main.event-screen .novel-event-layout .novel-choice-card .choice-chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+main.event-screen .novel-choice-card .choice-chip-row > .choice-chip:not(.choice-chip-extra) { width: auto; flex: 0 1 auto; }
+main.event-screen .novel-choice-card .choice-chip.choice-chip-more { position: relative; min-height: 26px; margin: 0; padding-inline: 8px; border-style: solid; white-space: nowrap; }
+@media (min-width: 721px) { main.event-screen .novel-choice-card .choice-chip-row > .choice-chip:not(.choice-chip-extra), main.event-screen .novel-choice-card .choice-chip-row > .choice-chip:not(.choice-chip-extra) > * { white-space: nowrap !important; min-width: max-content; } }
+/* 44px to press, 26px to look at */
+main.event-screen .novel-choice-card .choice-chip.choice-chip-more::after { content: ""; position: absolute; inset: -10px -6px; opacity: 1; background: none; transform: none; }
+main.event-screen .choice-card .choice-ending-shift { font-size: max(0.82rem, 12.5px); line-height: 1.45; font-weight: 700; }
+main.event-screen .choice-card .choice-ending-shift[data-choice-ending-shift="mixed"] { color: var(--text-main); }
+main.event-screen .choice-card .choice-ending-shift[data-choice-ending-shift="closer"]::before { content: "▲ "; }
+main.event-screen .choice-card .choice-ending-shift[data-choice-ending-shift="farther"]::before { content: "▽ "; }
+@media (hover: hover) and (pointer: fine) {
+  .choice-label[data-choice-key]::before { content: attr(data-choice-key); display: inline-block; min-width: 1.35em; margin-right: 0.5em; padding: 0 0.3em; border: 1px solid var(--line-soft); border-radius: 4px; color: var(--accent-color); font-family: var(--mono-family); font-size: 0.75em; line-height: 1.35; text-align: center; vertical-align: 0.1em; }
+}
+
+/* One fold for the side notes, under the cards. */
+.event-screen .event-ref-fold { border: 1px solid var(--line-soft); background: rgba(5, 7, 8, 0.62); }
+.event-screen .event-ref-fold > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 14px; color: var(--accent-color); font-weight: 800; cursor: pointer; list-style: none; }
+.event-screen .event-ref-fold > summary::-webkit-details-marker { display: none; }
+.event-screen .event-ref-fold > summary::after { content: "▾"; margin-left: auto; }
+.event-screen .event-ref-fold[open] > summary::after { content: "▴"; }
+.event-screen .event-ref-fold > summary > span { min-width: 0; color: var(--text-muted); font-size: max(0.8rem, 12px); font-weight: 500; line-height: 1.35; word-break: keep-all; }
+.event-screen .event-ref-fold > summary:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -2px; }
+.event-screen .event-ref-fold dl { display: grid; gap: 10px; margin: 0; padding: 4px 14px 12px; }
+.event-screen .event-ref-fold dt { color: var(--gold-color); font-size: max(0.8rem, 12px); font-weight: 800; }
+.event-screen .event-ref-fold dd { margin: 2px 0 0; font-size: 0.94rem; line-height: 1.6; word-break: keep-all; }
+.event-screen .event-ref-fold .receipt-scene-sense { padding: 0 14px 12px; }
+.part1-receipt-strip--after { margin-top: 12px; padding-bottom: 72px; }

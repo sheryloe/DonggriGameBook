@@ -333,3 +333,22 @@
 /* r235 (rubric 29): the coda title was cut in the middle at 320 (「…읽는 / 밤」). The name is one unbroken piece (it moves to the next line as a whole when the label and the name do not fit together); text size stays 12px or more. */
 .result-screen .result-ending-coda-line .result-ending-coda-title { display: inline-block; white-space: nowrap; font-weight: inherit; }
 .result-screen .result-ending-coda-line .result-ending-coda-name { text-align: center; }
+
+/* ===== r270 ===== */
+/* Settlement, first screen: people, the path, what changed, next. */
+.result-screen .result-human-next:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.result-screen:not(.result-screen--ending) .result-layout { gap: 14px; }
+@media (min-width: 721px) { .result-screen:not(.result-screen--ending) .result-human-next > div { padding: 14px 18px; } }
+.result-screen .route-goal-delta { margin: 0; padding: 12px 14px; border-left: 3px solid var(--gold-color); background: rgba(218, 178, 92, 0.08); line-height: 1.55; word-break: keep-all; }
+.result-screen .route-goal-delta__label { margin-right: 4px; color: var(--gold-color); font-weight: 800; }
+.result-screen .route-goal-delta ul { margin: 6px 0 0; padding-left: 1.1em; }
+.result-screen .route-goal-delta li + li { margin-top: 4px; }
+.result-screen .result-changes { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; }
+.result-screen .result-changes > li { padding: 5px 10px; border: 1px solid var(--line-soft); background: rgba(5, 7, 8, 0.5); font-size: max(0.9rem, 13px); line-height: 1.4; font-variant-numeric: tabular-nums; }
+.result-screen .result-changes b { margin-left: 8px; }
+.result-screen .result-changes > li[data-worse="true"] b { color: #ffb3ab; }
+.result-screen .result-changes > li:not([data-worse]) b { color: #9ee0c8; }
+.result-screen .result-next-note { display: grid; gap: 4px; color: var(--text-muted); font-size: max(0.88rem, 13px); line-height: 1.5; word-break: keep-all; }
+.result-screen .result-next-note p { margin: 0; }
+.result-screen .result-detail-body { display: grid; gap: 12px; padding-top: 10px; }
+.result-screen .result-aimed-path { margin: 8px 0 0; padding: 10px 12px; border-left: 3px solid var(--gold-color); background: rgba(218, 178, 92, 0.08); line-height: 1.55; word-break: keep-all; }

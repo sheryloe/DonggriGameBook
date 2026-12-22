@@ -5,6 +5,55 @@ export const SAFEHOUSE_REST_BUDGET_MAX = 2;
 /** r221 (rubric 20): the stamina a run gets back when it enters chapter 2-5 (a night between chapters). Before r221 runs reached chapter 4 and 5 at stamina 0. */
 export const CHAPTER_ENTRY_STAMINA_GAIN = 35;
 export const LOW_STAMINA_WARNING = 30;
+// Mirrors gameStore.restAtSafehouse (moved here in r270 so the map's rest line and the rest cards read one table).
+export const REST_OPTIONS = [
+  { kind: "short", label: "짧은 휴식", hours: 2, injury: 12, infection: 0, stamina: 24, mental: 8, noise: 4 },
+  { kind: "medical", label: "응급 처치", hours: 3, injury: 25, infection: 10, stamina: 12, mental: 6, noise: 2 },
+  { kind: "overnight", label: "하룻밤 쉼", hours: 10, injury: 35, infection: 8, stamina: 48, mental: 28, noise: 15 },
+] as const;
+export type RestOption = (typeof REST_OPTIONS)[number];
+
+/** What a rest really changes: every amount is cut at the stat's own limit. */
+export function restGains(option: RestOption, stats: Record<string, unknown>): Array<{ label: string; delta: number }> {
+  const now = (key: string, fallback = 0) => Number(stats[key] ?? fallback);
+  return [
+    { label: "부상", delta: -Math.min(now("injury"), option.injury) },
+    { label: "감염 위험", delta: -Math.min(now("infection"), option.infection) },
+    { label: "오염", delta: -Math.min(now("contamination"), option.infection) },
+    { label: "기력", delta: Math.min(now("maxStamina", 100) - now("stamina"), option.stamina) },
+    { label: "판단력", delta: Math.min(now("maxMental", 100) - now("mental"), option.mental) },
+    { label: "소음", delta: -Math.min(now("noise"), option.noise) },
+  ].filter((row) => row.delta !== 0);
+}
+
+/** When the map suggests a rest: the HUD's danger mark (부상 70), the map's own infection warning (감염 위험 60) and LOW_STAMINA_WARNING. */
+export const REST_ADVICE_AT = { injury: 70, infection: 60 } as const;
+export type RestAdvice = { cause: string; option: RestOption; gains: string; hours: number; hoursLeftAfter: number | null };
+
+/** r270: the rest worth walking to now, or null. The longest useful rest that keeps the nearest deadline; when none keeps it, the shortest one, and the line says the deadline fails. */
+export function restAdvice(stats: Record<string, unknown>, allowed: ReadonlySet<RestKind>, travelHours: number, deadlineHoursLeft: number | null): RestAdvice | null {
+  const injury = Math.round(Number(stats.injury ?? 0));
+  const infection = Math.round(Number(stats.infection ?? stats.contamination ?? 0));
+  const stamina = Math.max(0, Math.round(Number(stats.stamina ?? 100)));
+  const hurt = injury >= REST_ADVICE_AT.injury;
+  const sick = infection >= REST_ADVICE_AT.infection;
+  const tired = stamina < LOW_STAMINA_WARNING;
+  if (!hurt && !sick && !tired) return null;
+  const wanted = (option: RestOption) => (hurt ? option.injury : 0) + (sick ? option.infection * 2 : 0) + (tired ? option.stamina / 2 : 0);
+  const usable = REST_OPTIONS.filter((option) => allowed.has(option.kind) && wanted(option) > 0 && restGains(option, stats).length > 0);
+  if (usable.length === 0) return null;
+  const keeps = usable.filter((option) => deadlineHoursLeft === null || option.hours + travelHours < deadlineHoursLeft);
+  const option = keeps.length > 0 ? [...keeps].sort((left, right) => wanted(right) - wanted(left))[0] : [...usable].sort((left, right) => left.hours - right.hours)[0];
+  const hours = Number((option.hours + travelHours).toFixed(1));
+  return {
+    cause: [hurt ? `부상 ${injury}%` : "", sick ? `감염 위험 ${infection}%` : "", tired ? `기력 ${stamina}` : ""].filter(Boolean).join(" · "),
+    option,
+    gains: restGains(option, stats).filter((row) => ["부상", "감염 위험", "기력"].includes(row.label)).map((row) => `${row.label} ${row.delta > 0 ? "+" : "−"}${Math.abs(Math.round(row.delta))}`).join(" · "),
+    hours,
+    hoursLeftAfter: deadlineHoursLeft === null ? null : Number((deadlineHoursLeft - hours).toFixed(1)),
+  };
+}
+
 export type SafehouseRestAvailability = { allowed: boolean; reason: string; remaining: number };
 
 export function ensureChapterSafehouseRestBudget(value: unknown, chapterId: string): Record<string, number> {

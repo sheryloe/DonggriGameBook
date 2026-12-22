@@ -27,21 +27,15 @@ import {
 
 import "../styles/battle-polish.css";
 
-// D3: a glyph per action family so the four cards read at a glance (quiet / force / bait / mend / move).
-// UI polish 2026-10-03: the label regex sent most cards to the fallback dot (「●」 on 4 of 5 CH01 cards), so the glyph
-// said nothing. The pattern's own tags decide first; the label regex stays as the fallback.
-function patternGlyph(label: string, tags: readonly PatternTag[] = []): string {
-  if (tags.includes("medical")) return "✚";
-  if (tags.includes("observe")) return "◎";
-  if (tags.includes("weapon") || tags.includes("barrier") || tags.includes("armor")) return "▲";
-  if (tags.includes("decoy") || tags.includes("signal")) return "◇";
-  if (tags.includes("stealth") || tags.includes("retreat")) return "◌";
-  if (tags.includes("water") || tags.includes("light") || tags.includes("utility")) return "◆";
-  if (/조용|숨|은신|엎드|기다/u.test(label)) return "◌";
-  if (/탄|사격|쏘|찌르|후려|돌파|강행|밀어/u.test(label)) return "▲";
-  if (/미끼|던지|소리로|유도/u.test(label)) return "◇";
-  if (/응급|처치|지혈|묶/u.test(label)) return "✚";
-  return "●";
+// r270: what a card does, in a word, for the unfolded card (it was a glyph before the name; ◎ read as a recommendation).
+function patternKind(tags: readonly PatternTag[] = []): string | null {
+  if (tags.includes("medical")) return "회복";
+  if (tags.includes("observe")) return "살피기";
+  if (tags.includes("weapon") || tags.includes("barrier") || tags.includes("armor")) return "막기";
+  if (tags.includes("decoy") || tags.includes("signal")) return "유인";
+  if (tags.includes("stealth") || tags.includes("retreat")) return "숨기·물러나기";
+  if (tags.includes("water") || tags.includes("light") || tags.includes("utility")) return "주변 이용";
+  return null;
 }
 const ENEMY_ART_KEY_MAP: Record<string, string> = {
   erosion_basic: "threat_p1_ch01_broadcast_hall_infected",
@@ -204,8 +198,10 @@ function recoveryAfterLine(outcome: EncounterPatternPreview["success"], injuryNo
     parts.push({ text: `감염 위험 ${Math.ceil(infectionNow)}% → ${Math.max(0, Math.min(100, Math.ceil(infectionNow + infectionDelta)))}%`, drop: Math.abs(infectionDelta) });
   }
   // r183 (row 32): the folded card names the larger recovery only (four number tokens became two); the unfolded 「회복」 chip still lists both.
-  parts.sort((left, right) => right.drop - left.drop);
-  return parts.length > 0 ? `성공 시 ${parts[0].text}` : null;
+  // r270: 「부상 0% → 0%」 recovers nothing, so the card does not say it.
+  const real = parts.filter((part) => { const [from, to] = [...part.text.matchAll(/(\d+)%/gu)].map((match) => match[1]); return from !== to; });
+  real.sort((left, right) => right.drop - left.drop);
+  return real.length > 0 ? `성공 시 ${real[0].text}` : null;
 }
 
 function stateBenefitLabel(outcome: EncounterPatternPreview["partial"]): string | null {
@@ -222,7 +218,8 @@ function successStaminaCost(preview: EncounterPatternPreview, stamina: number): 
   return Math.min(stamina, Math.max(0, -(preview.success.statDeltas.stamina ?? 0)));
 }
 
-function keyCostLine(preview: EncounterPatternPreview, stats: Record<string, unknown>) {
+/** The folded card's numbers: the price of a success, everything a failure costs with the run-ending gauges first, and the fatal chance on its own. */
+function keyCostLine(preview: EncounterPatternPreview, stats: Record<string, unknown>, gaugeMax: number, pressureNow: number) {
   const stamina = Math.max(0, Number(stats.stamina ?? 0));
   const price = successStaminaCost(preview, stamina);
   const left = Math.round((stamina - price) * 10) / 10;
@@ -231,21 +228,27 @@ function keyCostLine(preview: EncounterPatternPreview, stats: Record<string, unk
   const { fatalChance, statDeltas: deltas } = preview.failure;
   if ((deltas.injury ?? 0) > 0) failure.push(`부상 +${deltas.injury}`);
   if ((deltas.infection ?? 0) > 0) failure.push(`감염 위험 +${deltas.infection}`);
-  if (fatalChance > 0) {
-    const partial = preview.partial.fatalChance;
-    failure.push(`치명 ${fatalPercent(fatalChance)}%${partial > 0 ? ` (부분도 ${fatalPercent(partial)}%)` : ""}`);
-  }
-  // r258 (r257 eval A 2): injury, infection and the fatal roll end a run or a fight; the noise, stamina and judgement costs after them are read second (set in a quieter weight by battle-polish.css).
-  const primaryCount = failure.length;
   const noiseGain = Math.min(deltas.noise ?? 0, Number(stats.maxNoise ?? 200) - Number(stats.noise ?? 0));
   const staminaLoss = Math.min(stamina, -(deltas.stamina ?? 0));
   const mentalLoss = Math.min(Number(stats.mental ?? 0), -(deltas.mental ?? 0));
   if (noiseGain > 0) failure.push(`소음 +${noiseGain}`);
   if (staminaLoss > 0) failure.push(`기력 −${staminaLoss}`);
   if (mentalLoss > 0) failure.push(`판단력 −${mentalLoss}`);
-  return { stamina: price > 0 && left < 30 ? (left <= 0 ? "탈진" : `남음 ${left}`) : null, failure, primaryCount, price };
+  if (preview.failure.pressureRelief[1] < 0 && gaugeMax * PRESSURE_OVERFLOW_RATIO > pressureNow) failure.push(reliefLabel(preview.failure.pressureRelief, gaugeMax, pressureNow));
+  const partial = preview.partial.fatalChance;
+  const fatal = fatalChance > 0 || partial > 0 ? `치명 ${fatalPercent(fatalChance)}%${partial > 0 ? ` (부분도 ${fatalPercent(partial)}%)` : ""}` : null;
+  return { stamina: price > 0 && left < 30 ? (left <= 0 ? "탈진" : `남음 ${left}`) : null, failure, fatal, price };
 }
 
+/** r270: how a card differs from the others in this hand, in one phrase. Every part is read from the preview: the relief against the gauge, the injury and infection of a failure, the noise and the healing of a success. */
+function traitLabel(card: { ends: "sure" | "maybe" | null; risky: boolean; lightest: boolean; quiet: boolean; heals: boolean }): { text: string; tone: "risk" | "safe" | "plain" } | null {
+  const end = card.ends === "sure" ? "바로 이탈" : card.ends === "maybe" ? "이탈 가능" : null;
+  if (card.risky) return { text: end ? `위험하지만 ${end}` : "위험하고 끝나지 않음", tone: "risk" };
+  if (card.heals) return { text: end ? "회복하면서 이탈" : "회복 · 끝나지 않음", tone: "safe" };
+  if (card.lightest) return { text: end ? "실패해도 덜 다침" : "덜 다치지만 끝나지 않음", tone: "safe" };
+  if (card.quiet) return { text: end ? "조용히 이탈" : "조용하지만 끝나지 않음", tone: "safe" };
+  return end ? null : { text: "끝나지 않음", tone: "plain" };
+}
 /** Whether a clean success on this card ends the encounter from where the gauge stands now. */
 function escapeReachLabel(preview: EncounterPatternPreview, threatPressure: number): string | null {
   if (!(threatPressure > 0)) return null;
@@ -311,13 +314,15 @@ function patternChips(pattern: EncounterPattern, preview: EncounterPatternPrevie
     { label: "성공", value: `${chancePercent(preview.chance)}% · ${reliefLabel(preview.success.pressureRelief, gaugeMax, pressureNow)}${(preview.success.statDeltas.noise ?? 0) < 0 ? ` · 소음 −${-preview.success.statDeltas.noise!}` : ""}` },
     // The folded card shows vital risks; the unfolded one spells out every cost of a partial
     // result and a failure (it used to end in 「외 2」, whose contents only a mouse hover could read).
-    { label: "부분", value: outcomeCostLabel(preview.partial, gaugeMax, pressureNow) },
+    { label: "부분 성공", value: `${partialChancePercent(preview.chance)}% · ${outcomeCostLabel(preview.partial, gaugeMax, pressureNow)}` },
     { label: "실패 시", value: outcomeCostLabel(preview.failure, gaugeMax, pressureNow) },
     // Gamer review 36: exhaustion costs -10% success and 1.5x exposure, but the card only ever showed the price,
     // leaving the player to subtract. Show what is left after this action, and name the one that empties the bar.
     // A card the player cannot afford says what it needs instead of 「→ 남음 0 · 탈진」, which read as playable.
     { label: "성공 시 소모", value: canAffordEncounterPattern(pattern, stamina) ? `${staminaAfterLabel(total, stamina)} (이탈 회복 전)${extra > 0 ? ` · 기본 ${pattern.staminaCost} + 추가 ${extra}` : ""}` : `기력 ${pattern.staminaCost} 필요 · 현재 ${Math.floor(stamina)}` },
   ];
+  const kind = patternKind(pattern.tags);
+  if (kind) chips.push({ label: "행동", value: kind });
   if (pattern.id === "wrap_wound" && spend.medicalLabel) chips.push({ label: "물자", value: `성공·부분 ${spend.medicalLabel} 1` });
   if (pattern.tags.includes("weapon") && spend.ammoLabel) chips.push({ label: "탄약", value: `성공·부분 ${spend.ammoLabel} 1` });
   if (spend.observed && pattern.observedAfterUse && !(spend.used && spend.used[pattern.id])) chips.push({ label: "관찰", value: "이미 관찰함 · 추가 이점 없음" });
@@ -479,10 +484,9 @@ const BattleEncounter: React.FC = () => {
   const autoSkipExplainedRef = useRef(false);
   const autoTimerRef = useRef<number | null>(null);
   const roundsPlayedRef = useRef(resumed?.rounds ?? 0);
-  const [lastOdds, setLastOdds] = useState<string | null>(null);
   const [stamp, setStamp] = useState<{ outcome: "success" | "partial" | "failure"; text: string; key: number } | null>(null);
   // r250 (stamp lane): the last judgement of this fight stays as one line above the stage on a phone-height window (battle-polish.css), so the 1.2 s stamp no longer has to stand over the rule line and the name.
-  const [lastResult, setLastResult] = useState<{ outcome: "success" | "partial" | "failure"; text: string; key: number } | null>(null);
+  const [lastResult, setLastResult] = useState<{ outcome: "success" | "partial" | "failure"; beat: string; numbers: string; key: number } | null>(null);
   const [shake, setShake] = useState(false);
   // Gamer review D2: the impact strength tells failure from a partial result before the log does.
   const [impact, setImpact] = useState<"partial" | "failure" | null>(null);
@@ -957,7 +961,6 @@ const BattleEncounter: React.FC = () => {
     if (pattern.tags.includes("observe")) playFrameCue("encounter-watch");
 
     const resolution = resolveEncounterPattern(pattern, resolutionContext, { outcome: Math.random(), relief: Math.random(), fatal: Math.random() });
-    setLastOdds(`${pattern.label} ${chancePercent(resolution.chance)}%${resolution.fatalChance > 0 ? ` / 치명 ${fatalPercent(resolution.fatalChance)}%` : ""}`);
     markInteraction("battle_pattern_select", startedAt, {
       chapterId: currentChapterId,
       patternId: pattern.id,
@@ -981,13 +984,15 @@ const BattleEncounter: React.FC = () => {
     const pressureAfter = Number(useGameStore.getState().battleState?.threatPressure ?? Math.max(0, pressureBefore - resolution.pressureRelief));
     const reliefPct = appliedReliefPercent(pressureBefore, pressureAfter, maxThreatPressure);
     const pressureAtCap = resolution.pressureRelief < 0 && reliefPct === 0;
-    addBattleLog(battleOutcomeLogLine({ outcome: resolution.outcome, text: outcomeLog, chancePercent: chancePercent(resolution.chance), reliefPercent: reliefPct, pressureAtCap }));
+    const outcomeLine = battleOutcomeLogLine({ outcome: resolution.outcome, text: outcomeLog, chancePercent: chancePercent(resolution.chance), reliefPercent: reliefPct, pressureAtCap });
+    addBattleLog(outcomeLine);
     // Gamer review D1: a 1.2s stamp says what just happened before the numbers move.
     const stampDeltas = Object.entries(resolution.statDeltas).filter(([key, value]) => value && key !== "stamina").map(([key, value]) => `${({ injury: "부상", infection: "감염 위험", contamination: "오염", noise: "소음", mental: "판단력" } as Record<string, string>)[key] ?? key} ${Number(value) > 0 ? "+" : ""}${value}`).slice(0, 3).join(" · ");
     const reliefStamp = pressureAtCap ? "압박 최대 유지" : reliefPct < 0 ? `압박 +${-reliefPct}%` : reliefPct > 0 ? `압박 -${reliefPct}%` : "압박 그대로";
     const stampText = `${resolution.outcome === "success" ? "성공" : resolution.outcome === "partial" ? "부분 성공" : "실패"} · ${reliefStamp}${stampDeltas ? ` · ${stampDeltas}` : ""}`;
     setStamp({ outcome: resolution.outcome, text: stampText, key: Date.now() });
-    setLastResult({ outcome: resolution.outcome, text: stampText, key: Date.now() });
+    // r270: what happened is read first (the card's own log sentence), the numbers after it.
+    setLastResult({ outcome: resolution.outcome, beat: outcomeLine.replace(/^\[[^\]]+\]\s*/u, "").replace(/\s*\(압박[^)]*\)/gu, "").replace(/ 압박은 -?\d+%밖에 줄지 않았다\./u, ""), numbers: stampText.replace(/^[^·]+· /u, ""), key: Date.now() });
     // r212: the auto run keeps one short line per round (round, the card, its chance, the result) so the encounter can be read afterwards.
     if (fromAuto) {
       const logLine = `${autoRoundsRef.current}. ${pattern.label} ${chancePercent(resolution.chance)}% → ${stampText}`;
@@ -1241,6 +1246,20 @@ const BattleEncounter: React.FC = () => {
     return fatalLoseLine({ cards, from, limits, afterEffects: settlementAfterEffects(false, lostEvent, battleState?.pendingChoiceEffects), applies: (effect) => shouldApplyEffect(effect as never, useGameStore.getState()), compact: true });
   })();
   const fatalLoseLineText = fatalLose?.text ?? null;
+  // The last card's sentence in the settlement; a sentence about the next response has nothing to say there.
+  const lastBeat = lastResult?.beat.split(/(?<=\.)\s+/u).filter((sentence) => !sentence.includes("다음")).join(" ") ?? "";
+  const resultLine = lastResult ? <><b>{lastResult.outcome === "success" ? "성공" : lastResult.outcome === "partial" ? "부분 성공" : "실패"}</b> {lastResult.beat} <small>{lastResult.numbers}</small></> : null;
+  // r270: the threat's next move and the cards that answer it, as a sentence above the hand (THREAT_MOVES, threatMoveAnswered).
+  const moveNow = THREAT_MOVES[threatMoveFor(resolutionContext)];
+  const answering = offeredPatterns.filter((pattern) => threatMoveAnswered(pattern, threatMoveFor(resolutionContext)) && canAffordEncounterPattern(pattern, stamina)).length;
+  // The card whose failure hurts least (injury + infection), named only when it is clearly lighter than every other open card.
+  const lightestFailureId = (() => {
+    const rows = offeredPatterns.filter((pattern) => canAffordEncounterPattern(pattern, stamina)).map((pattern) => {
+      const failure = (offeredPreviews.get(pattern.id) ?? previewEncounterPattern(pattern, resolutionContext)).failure.statDeltas;
+      return { id: pattern.id, hurt: Math.max(0, failure.injury ?? 0) + Math.max(0, failure.infection ?? 0) };
+    }).sort((left, right) => left.hurt - right.hurt);
+    return rows.length >= 2 && rows[1].hurt >= rows[0].hurt * 1.25 && rows[1].hurt - rows[0].hurt >= 2 ? rows[0].id : null;
+  })();
 
   return (
     <main
@@ -1253,7 +1272,7 @@ const BattleEncounter: React.FC = () => {
       data-boss-entry={isBoss && !bossCardSeen && !settlement ? "true" : undefined}
       data-boss-head-fold={tagsFoldOn && !headOpen && !settlement ? (bossCardSeen ? "rule" : "entry") : undefined}
       data-boss-first-hand={tagsFoldOn && !settlement && roundsPlayedRef.current === 0 ? "true" : undefined}
-      data-result-lane={isBoss && lastResult ? "true" : undefined}
+      data-result-lane={lastResult ? "true" : undefined}
       style={{ backgroundImage: enemyInfo?.bgImage ? `linear-gradient(rgba(5,7,8,0.8), rgba(5,7,8,0.96)), url('${enemyInfo.bgImage}')` : undefined, overflow: "hidden" }}
     >
       <div className="scanline-overlay" />
@@ -1292,7 +1311,7 @@ const BattleEncounter: React.FC = () => {
 
       <div className="battle-layout encounter-layout">
         {/* r250 (stamp lane): the stamp (role=status, below) is still what a screen reader hears; this line is the same sentence kept in view, so it is aria-hidden. Shown only on phones tall enough for it (battle-polish.css). */}
-        {isBoss && lastResult ? <p key={lastResult.key} className="encounter-result-lane" data-outcome={lastResult.outcome} aria-hidden="true">{lastResult.text}</p> : null}
+        {lastResult ? <p key={lastResult.key} className="encounter-result-lane" data-outcome={lastResult.outcome} aria-hidden="true">{resultLine}</p> : null}
         <section className={`battle-stage encounter-stage tactical-frame ${shake ? "encounter-impact-active" : ""}`} data-impact={impact ?? "none"} data-pressure-band={pressureBand}>
           {/* UI polish (gamer review 33): four popups used to land at random spots over the stamp and each other
               (「부상 +2」「감염 +1」「비틀린 거리 -4%」「소음 +1」 piled into one blot). They now rise in one column on the
@@ -1311,6 +1330,7 @@ const BattleEncounter: React.FC = () => {
             <div className="encounter-settlement tactical-frame" role="button" tabIndex={0} ref={focusSettlement} data-part1-encounter-settlement={settlement.success ? "escaped" : "lost"} onClick={skipSettlement} onKeyDown={(keyEvent) => { if (keyEvent.key === "Enter" || keyEvent.key === " ") { keyEvent.preventDefault(); skipSettlement(); } }}>
               <p className="eyebrow">{settlement.success ? "이탈 정산" : "조우 손실"}</p>
               {settlement.cause ? <p className="encounter-settlement-cause" data-part1-settlement-cause="true">{settlement.cause}</p> : null}
+              {settlement.success && lastBeat ? <p className="encounter-settlement-beat" data-part1-settlement-beat="true">{lastBeat}</p> : null}
               {/* r258 (r257 eval B 4/5): what happens next, from the real state — the key event stays open, the choice that started this fight is not applied (eventRunner.finishBattle applies only the defeat effects), and the run goes on only when the settled gauges are under 100%. */}
               {!settlement.success && keyFight && settlement.projected.injury < 100 && settlement.projected.infection < 100 ? (() => {
                 const startChoice = keyEvt?.choices?.find((entry) => entry.choice_id === battleState?.pendingChoiceId);
@@ -1365,11 +1385,7 @@ const BattleEncounter: React.FC = () => {
             <span className="meter">
               <span style={{ width: `${pressurePercent}%` }} />
             </span>
-            <div className="encounter-readout" data-has-odds={lastOdds ? "true" : "false"}>{lastOdds ? (() => {
-              // r246: the same words in two spans (card name, numbers), so the folded boss header's layout can keep the numbers on the line when the name is long (battle-polish.css); everywhere else the two spans read as the one line they were.
-              const cut = lastOdds.search(/ \d+%(?: \/ 치명 \d+%)?$/u);
-              return cut > 0 ? <><span className="encounter-readout__name">{lastOdds.slice(0, cut)}</span><span className="encounter-readout__odds">{lastOdds.slice(cut)}</span></> : lastOdds;
-            })() : "상황마다 네 가지 대응이 다시 열립니다. 다 쓰러뜨리지 않아도, 길이 열리면 빠져나갈 수 있습니다."}</div>
+            <div className="encounter-readout" data-has-odds={lastResult ? "true" : "false"} data-outcome={lastResult?.outcome}>{resultLine ?? "다 쓰러뜨리지 않아도, 길이 열리면 빠져나갈 수 있습니다."}</div>
           </div>
         </section>
 
@@ -1405,29 +1421,11 @@ const BattleEncounter: React.FC = () => {
           {/* Gamer review 68: on a 375x812 phone the recovery card sat first even when it could do nothing ("기력이 가득 참"),
               so the only card on the first screen was a disabled one and the first real response began at 811px, just
               below the fold. It now leads only when the player actually needs breath; otherwise it closes the list. */}
-          <div className="encounter-buttons-head">
-            {/* r168: the first-two-fights note (r165) was a 100px box between this row and the cards and pushed the cards off a 375x812 first screen; it now sits in the free space of this row. */}
-            {/* r225 (rubric 16/17/20): the threat's move for the card about to be pressed (and the one after it) sits under the label, in the row the buttons already make 44px tall, so the first screen keeps its cards. The cards that answer the move carry a bordered bonus tag beside the chance (r227: it was a second ▲, the same glyph as the weapon/barrier kind mark) and a gold edge; an ordinary fight's first card closes the distance only up to the cap (title and the first-fight note). */}
-            <p className="panel-label" data-part1-threat-move={!settlement && threatPressure > 0 ? threatMoveFor(resolutionContext) : undefined} title={!settlement && threatPressure > 0 ? `${threatMoveExplain(resolutionContext)}${` 손패에서 성공률이 가장 낮은 카드보다 ${Math.round(SURE_PRICE_BAND * 100)}%p 넘게 높은 카드는 성공해도 기력이 더 듭니다(그 위로 약 ${Math.round(100 / SURE_PRICE_PER_POINT)}%p마다 1, ${SURE_PRICE_KNEE}부터는 ${Math.round(100 / SURE_PRICE_SLOW_PER_POINT)}%p마다 1, 많아야 ${SURE_PRICE_CAP}. 가장 낮은 카드는 추가 비용이 없습니다).`}` : undefined}>대응{!settlement && threatPressure > 0 ? <small className="encounter-threat-move" data-part1-threat-move-line="true">{`${THREAT_MOVES[threatMoveFor(resolutionContext)].label} → ${THREAT_MOVES[threatMoveFor(resolutionContext, 1)].label}`}</small> : null}</p>
-            {/* UI polish: one toggle folds every card; the label says what it will do, aria-expanded says the state. */}
-            <span className="encounter-head-actions">
-              <button type="button" className="encounter-detail-toggle encounter-auto-toggle" data-part1-auto-run={autoRun ? "on" : "off"} aria-pressed={autoRun} disabled={!autoRun && Boolean(autoStartBlockedBy())} title={autoRun ? "자동 진행을 멈추고 직접 고릅니다" : (autoStartBlockedBy() ?? "라운드마다 지금 손패에서 성공률이 가장 높은 카드를 대신 고릅니다(같으면 실패했을 때 잃는 게 작은 쪽). 기력 0이면 먼저 「숨 고르기」를 한 번 씁니다(압박이 늘 수 있습니다). 그 뒤에도 고를 카드가 없으면 숨 고르기 전에 멈춥니다. 다른 카드가 없으면 이미 읽은 관찰 카드를 다시 고릅니다. 실패 시 치명 5% 이상인 카드는 뒤로 미루고, 그런 카드뿐이면 그중 성공률이 가장 높은 카드를 고릅니다(보스 카드는 대개 여기에 듭니다). 치명 20% 이상인 카드나 물자를 쓰는 카드만 남으면 멈추고 직접 고르게 합니다. 부상이나 감염 위험이 80% 이상일 때, 또는 30라운드를 넘기기 전에도 멈춥니다.")} data-part1-auto-first={bossFirstFold ? "true" : undefined} aria-describedby={bossFirstFold ? "bp-auto-why" : undefined} onClick={toggleAutoRun}>{autoRun ? "자동 진행 멈추기" : bossFirstFold ? "자동 진행 첫 카드 뒤" : "이 교전 자동 진행"}</button>
-              <button type="button" className="encounter-detail-toggle" data-part1-encounter-detail={detailMode} aria-expanded={detailMode === "full"} onClick={() => setDetailMode((mode) => (mode === "full" ? "compact" : "full"))}>{detailMode === "full" ? "수치 접기" : "수치 펼치기"}</button>
-            </span>
-          </div>
-          {/* r214 (N1): the note shared the button row and was squeezed to 77-92px (6-8 lines). It is its own line under the buttons. */}
-          {/* r230 (rubric 16/33): the first-fight note was a 79px paragraph (320 phone) above the first cards. It is one 44px line that opens the whole text with a tap; the line itself says what the note is for (the card tag worth +N%p). */}
-          {battleNote ? (
-            <div className="encounter-head-note-fold" data-part1-battle-note="true" role="note">
-              <button type="button" className="encounter-head-note-toggle" aria-expanded={battleNoteOpen} onClick={() => setBattleNoteOpen((value) => !value)}>
-                <span>첫 교전 안내 · 대응 시 성공률 +{Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p</span><span aria-hidden="true">{battleNoteOpen ? "접기 ▴" : "펼치기 ▾"}</span>
-              </button>
-              {battleNoteOpen ? <p className="encounter-head-note">「성공하면 이탈」은 성공하면 교전이 바로 끝나고, 「성공하면 이탈 가능」은 압박이 0%까지 내려가면 끝납니다. 「대응」 아래에는 지금과 다음 움직임이 보입니다. 「보너스 포함」은 지금 움직임에 맞아 성공률에 보너스를 반영했다는 뜻입니다. 실패하면 입을 부상도 비교하세요. 「성공해도 기력 −N」은 기본 비용과 성공할 때 더 드는 기력을 합한 값입니다. 이탈하면 기력을 따로 회복합니다. 「치명 N% (부분도 M%)」는 실패했을 때 N%, 부분 성공이어도 M% 확률로 치명 판정이 나온다는 뜻입니다. {FATAL_LOSS_RECORD_RULE}</p> : null}
-            </div>
+          {!settlement && threatPressure > 0 ? (
+            <p className="encounter-threat-line" data-part1-threat-move={threatMoveFor(resolutionContext)} data-part1-threat-move-line="true" title={`${threatMoveExplain(resolutionContext)}${` 손패에서 성공률이 가장 낮은 카드보다 ${Math.round(SURE_PRICE_BAND * 100)}%p 넘게 높은 카드는 성공해도 기력이 더 듭니다(그 위로 약 ${Math.round(100 / SURE_PRICE_PER_POINT)}%p마다 1, ${SURE_PRICE_KNEE}부터는 ${Math.round(100 / SURE_PRICE_SLOW_PER_POINT)}%p마다 1, 많아야 ${SURE_PRICE_CAP}. 가장 낮은 카드는 추가 비용이 없습니다).`}`}>
+              <strong>다음 움직임: {moveNow.label}.</strong> {answering > 0 ? `${moveNow.answers}가 잘 듣는다(+${Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p).` : `${moveNow.answers}가 잘 듣지만 지금 손패에는 없다.`} <small>그다음은 {THREAT_MOVES[threatMoveFor(resolutionContext, 1)].label}.</small>
+            </p>
           ) : null}
-          {/* r268 (r267 eval B4·C6): ◎ stood beside 「대가 큼」 and read as a recommendation; what the glyphs say (patternGlyph) is one line outside the folded note. */}
-          {battleNote && !settlement ? <p className="encounter-head-note encounter-glyph-legend" data-part1-glyph-legend="true" title="카드 이름 앞 기호는 행동의 종류입니다. 추천 표시가 아닙니다."><span className="sr-only">카드 기호는 행동의 종류: </span>◎ 살피기 ◌ 숨기 ◆ 주변<span className="encounter-glyph-legend__long"> 이용</span> ▲ 막기 ✚ 회복 · 추천 아님</p> : null}
-          {isBoss && !settlement && threatPressure > 0 && (!bossCardSeen || roundsPlayedRef.current === 0) ? <p id="bp-auto-why" className={bossFirstFold ? "encounter-head-note sr-only" : "encounter-head-note"} aria-hidden={bossFirstFold ? true : undefined} data-part1-auto-why={bossFirstFold ? "label" : "true"}>보스전은 규칙을 읽고 첫 라운드를 직접 고릅니다.</p> : null}
           {!settlement && (autoRun || autoLog.length > 0 || autoNote || highVital) ? (
             <div className="encounter-auto-panel" role="status" aria-live="polite" data-part1-auto-panel={autoRun ? "running" : "stopped"}>
               {highVital && !autoNote?.includes(highVital) ? <p className="encounter-auto-vitals" data-part1-auto-vitals="true">{highVital} · 80% 이상이면 자동 진행을 멈춥니다. 직접 고르세요.</p> : null}
@@ -1455,7 +1453,7 @@ const BattleEncounter: React.FC = () => {
               // one 살피는 — the observing card is now marked until the boss has been read.
               const opensWeakness = isBoss && !isObserved && Boolean(pattern.observedAfterUse);
               const escapeReach = affordable ? escapeReachLabel(preview, threatPressure) : null;
-              const key = keyCostLine(preview, stats);
+              const key = keyCostLine(preview, stats, maxThreatPressure, threatPressure);
               const dangerous = Math.max(preview.failure.fatalChance, preview.partial.fatalChance) >= AUTO_RUN_HARD_FATAL_CHANCE;
               const chancePct = chancePercent(preview.chance);
               const quiet = -(preview.success.statDeltas.noise ?? 0);
@@ -1466,38 +1464,28 @@ const BattleEncounter: React.FC = () => {
               const foldedPhase = bossSecondPhaseNote(pattern, { chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss, pressurePercent });
               // r228 (rubric 33/34): the tag row (성공하면 이탈, 빠져나가기, boss weakness) was its own 28px line between the title and the chance line; it now rides in the chance line (same flex-wrap row), so a card with a tag is one row shorter wherever the line has room.
               const worstFailure = affordable && worstFailureId === pattern.id;
-              const cardTags = isSlipPast || bossWeakness || opensWeakness || escapeReach || worstFailure ? (
+              const trait = affordable ? traitLabel({ ends: !escapeReach ? null : escapeReach === "성공하면 이탈" ? "sure" : "maybe", risky: dangerous || worstFailure, lightest: lightestFailureId === pattern.id, quiet: quiet > 0, heals: Boolean(recoveryAfter) }) : null;
+              const cardTags = bossWeakness || opensWeakness ? (
                 <span className="bp-card-tags">
-                  {worstFailure ? <small className="encounter-slip-tag bp-tag-worst" data-bp-worst-failure="true"><span className="bp-tag-long">실패 대가 가장 큼</span><span className="bp-tag-short" aria-hidden="true">대가 큼</span></small> : null}
-                  {escapeReach ? <small className="encounter-slip-tag bp-tag-escape"><span className="bp-tag-long">{escapeReach}</span><span className="bp-tag-short" aria-hidden="true">{escapeReach.replace(/^성공하면 /u, "")}</span></small> : null}
                   {bossWeakness ? <small className="encounter-slip-tag encounter-boss-weakness" data-boss-weakness={pattern.bossProfile}>{bossWeakness}</small> : null}
                   {opensWeakness ? <small className="encounter-slip-tag encounter-boss-weakness bp-tag-observe">관찰 후 약점 노출</small> : null}
-                  {isSlipPast ? <small className="encounter-slip-tag bp-tag-slip">빠져나가기</small> : null}
                 </span>
               ) : null;
               return (
                 <button key={`${pattern.id}-${patternRoll}-${index}`} type="button" className="tactical-frame encounter-action-card bp-card" data-affordable={affordable} data-bp-danger={dangerous || undefined} data-bp-move={moveHit ? threatMoveFor(resolutionContext) : undefined} data-encounter-slip={isSlipPast ? "true" : undefined} data-bp-chance={chancePct >= 55 ? "high" : chancePct >= 40 ? "mid" : "low"} onClick={() => handlePattern(pattern)} disabled={isProcessing || !affordable} aria-describedby={`bp-cost-${index}${fatalLoseLineText && affordable && cardFatalShown(preview) ? " encounter-fatal-lose" : ""}`} title={`실패 시 전체: ${outcomeCostLabel(preview.failure, maxThreatPressure, threatPressure)}\n부분 성공: ${outcomeCostLabel(preview.partial, maxThreatPressure, threatPressure)}`}>
-                  <span className="bp-card-title"><em className="encounter-action-icon" aria-hidden="true">{dangerous ? "!" : patternGlyph(pattern.label, pattern.tags)}</em>{dangerous ? "위험 · " : ""}{pattern.label}{affordable ? <span className="bp-card-partial bp-card-partial-title" data-bp-partial={partialChancePercent(preview.chance)} title="성공하지 못해도 이 확률로 부분 성공이 됩니다. 대가는 수치 펼치기에서 봅니다.">부분 {partialChancePercent(preview.chance)}%</span> : null}<small className="bp-card-num" aria-hidden="true">[{index + 1}]</small></span>
+                  <span className="bp-card-title">{dangerous ? <em className="encounter-action-icon" aria-hidden="true">!</em> : null}<span className="bp-card-name">{dangerous ? "위험 · " : ""}{pattern.label}</span>{moveHit ? <i className="bp-card-move">잘 듣는다</i> : null}{moveHit ? <span className="sr-only">{` (${moveNow.label} 대응, 성공률에 보너스 포함)`}</span> : null}<small className="bp-card-num" aria-hidden="true">[{index + 1}]</small></span>
                   {/* UI polish (gamer review 32/40): folded, a card is the chance and the costs that decide it. */}
                   <span className="bp-card-key">
                     {affordable ? (
                       <>
-                        <b className="bp-chance">성공 {chancePct}%{moveHit ? <i className="bp-card-move" aria-hidden="true">보너스 포함</i> : null}{moveHit ? <span className="sr-only">{` (${THREAT_MOVES[threatMoveFor(resolutionContext)].label} 대응 성공률 보너스 포함)`}</span> : null}</b>
-                        {/* r239 (rubric 21/33/34): the price of a sure success stands right after the chance it belongs to (it used to come after the tag row, where a long boss tag such as 「먼저 살피기 · 약점이 열립니다」 pushed it to a line of its own: 320 boss first hand, card two 653/640). */}
-                        {key.price > 0 ? <span className="bp-card-price" data-bp-price={key.price}>{`성공해도 기력 −${key.price}`}</span> : null}
-                        {quiet > 0 ? <span className="bp-card-quiet" data-bp-quiet={quiet}>{`성공 시 소음 −${quiet}`}</span> : null}
-                        <span className="bp-card-costs">{key.failure.length ? <span className="bp-cost-run"><strong style={{ color: "#ffb3ab" }}>실패 시 {key.failure[0]}</strong>{key.failure.slice(1, Math.max(1, key.primaryCount)).map((cost) => ` · ${cost}`)}{key.primaryCount > 0 && key.failure.length > key.primaryCount ? <span className="bp-cost-minor">{` · ${key.failure.slice(key.primaryCount).join(" · ")}`}</span> : key.primaryCount === 0 ? key.failure.slice(1).map((cost) => ` · ${cost}`) : null}</span> : "실패 대가 적음"}</span>
-                        {cardTags}
-                        {recoveryAfter ? <b className="bp-chance bp-chance-gain" data-bp-recovery-after="true">{recoveryAfter}</b> : null}
-                        {key.stamina ? <span className="bp-card-stamina">{key.stamina}</span> : null}
-                        {/* r228 (rubric 33/34): below 375px the partial chance moves from the title row (where it made a 12-character card name wrap to two lines) to the end of the cost line; one of the two is shown (CSS), the other is display:none. */}
-                        {/* r247 (USER-20261206-P1-R247-SHORTCUT-BOSS, r246 report ⑥-3): the partial chance and the two notes are one group. Everywhere else the group is display: contents (the three stay flex items of the key block, as before);
-                            in the folded large-text boss fight under 375px it is one running text cut after two lines with 「…」 (battle-polish.css r247), and 「설명 ▾」 draws every line again. */}
-                        <span className="bp-card-notes">
-                          <span className="bp-card-partial bp-card-partial-key" data-bp-partial-key={partialChancePercent(preview.chance)} title="성공하지 못해도 이 확률로 부분 성공이 됩니다. 대가는 수치 펼치기에서 봅니다.">부분 {partialChancePercent(preview.chance)}%</span>
-                          {foldedRepeat ? <small className="bp-card-repeat" data-bp-repeat={usedCount} style={{ display: "block", flexBasis: "100%", color: "var(--gold-color)", fontSize: "0.8rem" }}>{foldedRepeat}</small> : null}
-                          {foldedPhase ? <small className="bp-card-repeat bp-card-phase" data-bp-phase="true" style={{ display: "block", flexBasis: "100%", color: "var(--gold-color)", fontSize: "0.8rem" }}>{foldedPhase}</small> : null}
-                        </span>
+                        {/* r270: three lines under the name: a success (chance, what it gives, what it still costs), a failure (its two heaviest costs and how many more), the fatal chance with the card's character. 「수치 펼치기」 and bp-cost-* list every cost. */}
+                        <span className="bp-line"><b className="bp-chance">성공 {chancePct}%</b>{escapeReach ? <span className="bp-gain"> → {escapeReach.replace(/^성공하면 /u, "")}</span> : null}{recoveryAfter ? <span className="bp-gain" data-bp-recovery-after="true"> · {recoveryAfter.replace(/^성공 시 /u, "")}</span> : null}{quiet > 0 ? <span className="bp-gain" data-bp-quiet={quiet}> · 소음 −{quiet}</span> : null}{key.price > 0 ? <span className="bp-card-price" data-bp-price={key.price}> · 성공해도 기력 −{key.price}{key.stamina ? ` (${key.stamina})` : ""}</span> : null}</span>
+                        <span className="bp-line bp-card-costs">{key.failure.length ? <>실패하면 <strong>{key.failure.slice(0, 2).join(" · ")}</strong>{key.failure.length > 2 ? <span data-bp-more-costs={key.failure.length - 2}> 외 {key.failure.length - 2}가지</span> : null}</> : "실패 대가 적음"}</span>
+                        {key.fatal || trait || cardTags ? <span className="bp-line bp-line-trait">{trait ? <em className="bp-trait" data-bp-trait={trait.tone}>{trait.text}</em> : null}{key.fatal ? <span className="bp-fatal">{key.fatal}</span> : null}{cardTags}</span> : null}
+                        {foldedRepeat || foldedPhase ? <span className="bp-line bp-card-notes">
+                          {foldedRepeat ? <small className="bp-card-repeat" data-bp-repeat={usedCount}>{foldedRepeat}</small> : null}
+                          {foldedPhase ? <small className="bp-card-repeat bp-card-phase" data-bp-phase="true">{foldedPhase}</small> : null}
+                        </span> : null}
                       </>
                     ) : <><span className="bp-card-costs encounter-locked-need">{`기력 ${pattern.staminaCost} 필요 · 지금 ${Math.floor(stamina)}`}</span>{cardTags}</>}
                   </span>
@@ -1506,7 +1494,7 @@ const BattleEncounter: React.FC = () => {
                       hover title, which touch and screen-reader players never get. They are read out here instead. */}
                   {/* r183 (rows 32/63): this sentence sat in the card as screen-reader-only text, which still counts in the card's innerText (about ten of the ~15 number tokens the scorecard counted per card at 375).
                       It is now a hidden node that the button names with aria-describedby: readers still get it, the visible card text is only what a sighted player sees. */}
-                  <span id={`bp-cost-${index}`} hidden style={{ display: "none" }} className="sr-only">{`실패 시 전체: ${outcomeCostLabel(preview.failure, maxThreatPressure, threatPressure)}. 부분 성공: ${outcomeCostLabel(preview.partial, maxThreatPressure, threatPressure)}.${key.price > 0 ? ` 성공해도 기력 −${key.price}.` : ""}${quiet > 0 ? ` 성공 시 소음 −${quiet}.` : ""}`}</span>
+                  <span id={`bp-cost-${index}`} hidden style={{ display: "none" }} className="sr-only">{`실패 시 전체: ${key.failure.join(" / ") || "없음"}${key.fatal ? ` / ${key.fatal}` : ""}. 부분 성공 ${partialChancePercent(preview.chance)}%: ${outcomeCostLabel(preview.partial, maxThreatPressure, threatPressure)}.${key.price > 0 ? ` 성공해도 기력 −${key.price}.` : ""}${quiet > 0 ? ` 성공 시 소음 −${quiet}.` : ""}`}</span>
                   <span className="encounter-action-chip-row">
                     {chips.map((chip) => (
                       <span key={`${pattern.id}-${chip.label}`} className="encounter-action-chip">
@@ -1519,6 +1507,23 @@ const BattleEncounter: React.FC = () => {
             })}
             {recoveryUrgent ? null : recoveryCard}
           </div>
+          {/* r270: the auto run, the numbers toggle and the first-fight note stand under the hand; above it is only the move to answer. While the auto run is on they come back over the hand (CSS order), so 「멈추기」 is at reach. */}
+          <div className="encounter-buttons-head" data-auto-running={autoRun ? "true" : undefined}>
+            {/* UI polish: one toggle folds every card; the label says what it will do, aria-expanded says the state. */}
+            <span className="encounter-head-actions">
+              <button type="button" className="encounter-detail-toggle encounter-auto-toggle" data-part1-auto-run={autoRun ? "on" : "off"} aria-pressed={autoRun} disabled={!autoRun && Boolean(autoStartBlockedBy())} title={autoRun ? "자동 진행을 멈추고 직접 고릅니다" : (autoStartBlockedBy() ?? "라운드마다 지금 손패에서 성공률이 가장 높은 카드를 대신 고릅니다(같으면 실패했을 때 잃는 게 작은 쪽). 기력 0이면 먼저 「숨 고르기」를 한 번 씁니다(압박이 늘 수 있습니다). 그 뒤에도 고를 카드가 없으면 숨 고르기 전에 멈춥니다. 다른 카드가 없으면 이미 읽은 관찰 카드를 다시 고릅니다. 실패 시 치명 5% 이상인 카드는 뒤로 미루고, 그런 카드뿐이면 그중 성공률이 가장 높은 카드를 고릅니다(보스 카드는 대개 여기에 듭니다). 치명 20% 이상인 카드나 물자를 쓰는 카드만 남으면 멈추고 직접 고르게 합니다. 부상이나 감염 위험이 80% 이상일 때, 또는 30라운드를 넘기기 전에도 멈춥니다.")} data-part1-auto-first={bossFirstFold ? "true" : undefined} aria-describedby={bossFirstFold ? "bp-auto-why" : undefined} onClick={toggleAutoRun}>{autoRun ? "자동 진행 멈추기" : bossFirstFold ? "자동 진행 첫 카드 뒤" : "이 교전 자동 진행"}</button>
+              <button type="button" className="encounter-detail-toggle" data-part1-encounter-detail={detailMode} aria-expanded={detailMode === "full"} onClick={() => setDetailMode((mode) => (mode === "full" ? "compact" : "full"))}>{detailMode === "full" ? "수치 접기" : "수치 펼치기"}</button>
+            </span>
+          </div>
+          {isBoss && !settlement && threatPressure > 0 && (!bossCardSeen || roundsPlayedRef.current === 0) ? <p id="bp-auto-why" className={bossFirstFold ? "encounter-head-note sr-only" : "encounter-head-note"} aria-hidden={bossFirstFold ? true : undefined} data-part1-auto-why={bossFirstFold ? "label" : "true"}>보스전은 규칙을 읽고 첫 라운드를 직접 고릅니다.</p> : null}
+          {battleNote ? (
+            <div className="encounter-head-note-fold" data-part1-battle-note="true" role="note">
+              <button type="button" className="encounter-head-note-toggle" aria-expanded={battleNoteOpen} onClick={() => setBattleNoteOpen((value) => !value)}>
+                <span>첫 교전 안내</span><span aria-hidden="true">{battleNoteOpen ? "접기 ▴" : "펼치기 ▾"}</span>
+              </button>
+              {battleNoteOpen ? <p className="encounter-head-note">「→ 이탈」은 성공하면 교전이 바로 끝나고, 「→ 이탈 가능」은 압박이 0%까지 내려가면 끝납니다. 카드 위 문장은 위협의 다음 움직임입니다. 「잘 듣는다」가 붙은 카드는 그 움직임에 맞아 성공률에 보너스가 들어 있습니다. 실패하면 입을 부상도 비교하세요. 「성공해도 기력 −N」은 기본 비용과 성공할 때 더 드는 기력을 합한 값입니다. 이탈하면 기력을 따로 회복합니다. 「치명 N% (부분도 M%)」는 실패했을 때 N%, 부분 성공이어도 M% 확률로 치명 판정이 나온다는 뜻입니다. {FATAL_LOSS_RECORD_RULE}</p> : null}
+            </div>
+          ) : null}
           {fatalLose ? (
             <div className="encounter-fatal-wrap" data-part1-fatal-wrap="true">
               <p className="encounter-fatal-lose" id="encounter-fatal-lose" data-part1-fatal-lose="true" data-part1-fatal-list={fatalListOpenRoll === patternRoll ? "all" : "worst"} data-part1-fatal-detail={JSON.stringify(fatalLose.details)}><span className="encounter-fatal-lose-head">{fatalLose.head}</span>{(fatalListOpenRoll === patternRoll ? fatalLose.allRows : fatalLose.rows).map((row) => <React.Fragment key={row}>{" "}<span className="encounter-fatal-lose-row">{row}</span></React.Fragment>)}</p>

@@ -328,7 +328,7 @@ function describePart1ReadoutProse(
     .join(" ");
 }
 
-/** r219 (rubric 26): on a phone's event screen the 「현장 감각」 strip folds into the 「방금 선택」 panel; this is the same line, shown when that panel is opened. */
+/** r270: on a phone's event screen the 「현장 감각」 strip is folded away (event-polish.css); the scene's 「참고」 fold carries this same line. */
 export const Part1AtmosphereFoldLine: React.FC = () => {
   const atmosphere = usePart1Atmosphere();
   const { currentScreenId, currentChapterId, currentNodeId, currentEventId, stats } = useGameStore();

@@ -8,7 +8,7 @@ import { playSignalBurst, startEmergencyHum, unlockAudio } from "../utils/audio"
 import { startPart1Bgm } from "../utils/bgm";
 import { runFrameCue, SIGNAL_CUT_MS } from "../utils/frameFx";
 import { CarryOverPanel } from "../components/CarryOverPanel";
-import { EndingCompass, closestEndingBriefingLine, endingIfEndedNowLine, settledFinalChapterFlags } from "../components/EndingCompass";
+import { EndingCompass, RouteGoalPanel } from "../components/EndingCompass";
 import { P1_RELATION_AXES } from "../utils/relationshipLedger";
 import { MENTAL_CHOICE_MIN, NOISE_CHOICE_LOCK_AT, noiseRuleFacts } from "../components/HUD";
 
@@ -53,7 +53,7 @@ function useBriefingConditionsFolded(): boolean {
 }
 
 export const BriefingScreen: React.FC = () => {
-  const { currentChapterId, stats, flags, inventory, completedEvents } = useGameStore();
+  const { currentChapterId, stats } = useGameStore();
   const [isEntering, setIsEntering] = React.useState(false);
   const foldedByWidth = useBriefingConditionsFolded();
   // A user's own toggle overrides the width default until the width class changes again.
@@ -64,14 +64,6 @@ export const BriefingScreen: React.FC = () => {
   const briefingChapterId = chapter?.chapter_id ?? null;
   // The briefing has its own track; it used to start only on 「작전 지역 진입」 and was replaced 180 ms later, unheard.
   React.useEffect(() => { if (briefingChapterId) void startPart1Bgm({ chapterId: briefingChapterId, screen: "briefing" }); }, [briefingChapterId]);
-  // r254: the ending table lives in chapter 5; chapters 2-4 load it for their 「가장 가까운 결말」 line.
-  const [finalMatrix, setFinalMatrix] = React.useState(() => contentLoader.getChapter("CH05")?.ending_matrix ?? null);
-  React.useEffect(() => {
-    if (finalMatrix || !briefingChapterId || briefingChapterId === "CH01" || briefingChapterId === "CH05") return undefined;
-    let cancelled = false;
-    contentLoader.ensureChapter("CH05").then((loaded) => { if (!cancelled) setFinalMatrix(loaded.ending_matrix ?? null); }).catch(() => undefined);
-    return () => { cancelled = true; };
-  }, [finalMatrix, briefingChapterId]);
 
   if (!chapter) {
     return (
@@ -98,16 +90,6 @@ export const BriefingScreen: React.FC = () => {
   const carriedMental = Math.round(Number(stats.mental ?? 0));
   const maxMental = Math.round(Number(stats.maxMental ?? 100));
   const chapterDeadlines = PART1_DEADLINES.filter((deadline) => deadline.chapterId === chapter.chapter_id);
-  // r208 (C1): the last chapter's briefing says which ending the record leans to now and one condition it still lacks.
-  const settledEndingFlags = chapter.chapter_id === "CH05" ? settledFinalChapterFlags(chapter.ending_matrix, chapter.events, completedEvents, flags) : undefined;
-  // r254: independent evaluators saw the missing ending condition only after the ending; chapters 2-4 name it here too, with the chapter-5 conditions still to be decided.
-  const earlyEndingLine = chapter.chapter_id !== "CH05" && chapter.chapter_id !== "CH01"
-    ? closestEndingBriefingLine(finalMatrix, stats, flags, inventory, new Set<string>())?.replace(/이 장에서/g, "제5장에서").replace(/이 장의 선택으로/g, "앞으로의 선택으로") ?? null
-    : null;
-  // A lean with nothing met yet (조건 0/N) would point at an ending the record has not started toward, so the early chapters leave it out.
-  const closestEndingLine = chapter.chapter_id === "CH05" ? closestEndingBriefingLine(chapter.ending_matrix, stats, flags, inventory, settledEndingFlags) : earlyEndingLine && !/조건 0\//u.test(earlyEndingLine) ? earlyEndingLine : null;
-  // r215 (decision 2-2): under it, the ending the result screen would pick if the run ended with the record as it is (the default ending is named as it is).
-  const endedNowLine = chapter.chapter_id === "CH05" ? endingIfEndedNowLine(chapter.ending_matrix, stats, flags, inventory, settledEndingFlags) : null;
   const poster = contentLoader.resolveImageUrl(chapter.chapter_id, `poster_${chapter.chapter_id.toLowerCase()}`, CH_POSTER[chapter.chapter_id]);
   const teaser = contentLoader.resolveImageUrl(chapter.chapter_id, `teaser_${chapter.chapter_id.toLowerCase()}_entry`, CH_TEASER[chapter.chapter_id]);
 
@@ -138,9 +120,8 @@ export const BriefingScreen: React.FC = () => {
             <p className="chapter-role" style={{ fontSize: "1.1rem", borderLeft: "2px solid var(--accent-color)", paddingLeft: "16px", marginTop: "12px" }}>{chapter.chapter_id === "CH02" ? "강변 중계배터리와 수로 지도를 확보하고 배수문의 개폐를 결정한다." : chapter.quest_tracks?.find((quest) => quest.kind === "main")?.summary ?? ""}</p>
             {hookTitle ? <p className="briefing-hook" data-briefing-hook="true">첫 갈림길 — 「{hookTitle}」</p> : null}
           </header>
-          {chapter.chapter_id === "CH01" ? <EndingCompass phoneFold /> : null}
-          {closestEndingLine ? <p className="briefing-closest-ending" data-briefing-closest-ending="true" style={{ margin: endedNowLine ? "0 0 4px" : "0 0 14px", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--gold-color)" }}>{closestEndingLine}</p> : null}
-          {closestEndingLine && endedNowLine ? <p className="briefing-ended-now" data-briefing-ended-now="true" style={{ margin: "0 0 14px", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)" }}>{endedNowLine}</p> : null}
+          {/* r270: chapters 2-5 pick the path to aim at here. The 「가장 가까운 결말」 and 「지금 이대로 끝나면」 lines (r208, r254) stand inside its fold in chapter 5; its closed line names the nearest ending while nothing is picked. */}
+          {chapter.chapter_id === "CH01" ? <EndingCompass phoneFold /> : <RouteGoalPanel where="briefing" />}
 
           <div style={{ display: "flex", gap: "16px", alignItems: "center", flexWrap: "wrap" }}>
             <button className="primary-action tactical-frame" type="button" onClick={enterChapter} disabled={isEntering} style={{ padding: "18px 54px", fontSize: "1.2rem", fontWeight: "bold" }}>작전 지역 진입</button>

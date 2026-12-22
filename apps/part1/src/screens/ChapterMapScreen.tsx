@@ -6,13 +6,13 @@ import type { MapNode } from "../types/game";
 import { contentLoader } from "../loaders/contentLoader";
 import { AXIS_VS_STAT_FIRST_MOVE_TAIL, AXIS_VS_STAT_SHORT, chapterLabel, routeValueLabel, strainThresholdFromEndingTable, withTopicParticle } from "../utils/koreanLabels";
 import { AxisStatNote } from "../components/HUD";
-import { EndingCompass, ROUTE_MOVE_ENDING_NAMES_PHONE, routeMoveEndingLine } from "../components/EndingCompass";
+import { EndingCompass, goalBarText, goalPlaceOf, ROUTE_MOVE_ENDING_NAMES_PHONE, RouteGoalPanel, routeMoveEndingLine, useRouteGoal } from "../components/EndingCompass";
 import { eventRunner } from "../engine/eventRunner";
 import { playChoiceSelect, playMapLocked, playMapTravel, unlockAudio } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
 import { applyFrameTone, runFrameCue, SIGNAL_CUT_MS } from "../utils/frameFx";
 import { describeDeadline, getActiveDeadlines, getItemUseEffect, isRestEligibleNode, PART1_DEADLINES } from "../utils/survival";
-import { getSafehouseRestAvailability, recoveryWarningText } from "../utils/safehouseRest";
+import { getSafehouseRestAvailability, recoveryWarningText, restAdvice } from "../utils/safehouseRest";
 import { itemUseHelpsNow } from "../utils/itemUseAvailability";
 import { markInteraction } from "../utils/telemetry";
 import { checkConditions, describeConditions } from "../engine/conditions";
@@ -405,6 +405,7 @@ export const ChapterMapScreen: React.FC = () => {
   const { currentChapterId, currentNodeId, visitedNodes, day, timeBlock, elapsedHours, fieldActionBudget, pendingTravel } = store;
   const chapter = contentLoader.getChapter(currentChapterId ?? "");
   const mapNoteRef = useFirstMapNote(Boolean(chapter));
+  const goalId = useRouteGoal();
   const travelPath = chapter && pendingTravel?.chapterId === chapter.chapter_id
     ? findReachableMapPath(chapter.nodes, currentNodeId, pendingTravel.targetNodeId, (requires) => checkConditions(requires, store))
     : [];
@@ -977,18 +978,38 @@ export const ChapterMapScreen: React.FC = () => {
     const effect = getItemUseEffect(contentLoader.getItem(item.item_id));
     return item.quantity > 0 && Boolean(effect) && itemUseHelpsNow(store.stats, effect!, true);
   });
-  const recoveryWarning = recoveryWarningText(store.stats, [
-    safehouseNode ? `${safehouseNode.node_id === currentNodeId ? "이곳" : safehouseNode.name}의 휴식` : "",
+  // r270: with a safehouse that can be reached now, one line says what the rest there gives, how long it takes and what is left of the nearest deadline, and its button walks there.
+  const restPath = safehouseNode ? safehouseNode.node_id === currentNodeId ? [] : findReachableMapPath(chapter.nodes, currentNodeId, safehouseNode.node_id, (requires) => checkConditions(requires, store)) : [];
+  const restStepId = safehouseNode ? restPath[1] ?? safehouseNode.node_id : null;
+  const restTravelHours = safehouseNode && safehouseNode.node_id !== currentNodeId ? fastestMapRouteHours(chapter.nodes, currentNodeId, safehouseNode.node_id, (requires) => checkConditions(requires, store)) ?? 0 : 0;
+  const restTip = safehouseNode ? restAdvice(store.stats, new Set((["short", "medical", "overnight"] as const).filter((kind) => getSafehouseRestAvailability(kind, store, (id) => contentLoader.getItem(id)).allowed)), restTravelHours, nearestDeadline?.hoursLeft ?? null) : null;
+  const restPlaceName = safehouseNode ? safehouseNode.node_id === currentNodeId ? "이곳" : safehouseNode.name : "";
+  const restLine = restTip
+    ? `${restPlaceName}에서 ${restTip.option.label}: ${restTip.gains} · ${restTip.hours}시간${restTravelHours > 0 ? "(이동 포함)" : ""}${restTip.hoursLeftAfter === null ? "" : restTip.hoursLeftAfter > 0 ? ` · 쉬어도 기한 ${hoursText(restTip.hoursLeftAfter)} 남음` : ` · 쉬면 「${nearestDeadline!.deadline.label}」 기한 실패`}`
+    : null;
+  // The phone bar keeps what the cause needs, the hours and the deadline; the box above the board has the whole line.
+  const restBarLine = restTip
+    ? `${restPlaceName}에서 ${restTip.option.label} · ${restTip.gains.split(" · ").filter((gain) => restTip.cause.includes(gain.replace(/ [+−].*$/u, ""))).join(" · ")} · ${restTip.hours}시간${restTip.hoursLeftAfter === null ? "" : restTip.hoursLeftAfter > 0 ? ` · 기한 ${hoursText(restTip.hoursLeftAfter)} 남음` : ` · 쉬면 「${nearestDeadline!.deadline.label}」 기한 실패`}`
+    : null;
+  const goRest = () => {
+    if (!safehouseNode || !restStepId) return;
+    if (safehouseNode.node_id === currentNodeId) { playChoiceSelect(); store.setScreen("SAFEHOUSE"); return; }
+    // The place card carries the move's own warnings and its second press, so the button presses that card.
+    focusMapNode(restStepId);
+    Array.from(canvasRef.current?.querySelectorAll<HTMLButtonElement>("[data-map-node-id]") ?? []).find((element) => element.dataset.mapNodeId === restStepId)?.click();
+  };
+  const recoveryWarning = restTip ? null : recoveryWarningText(store.stats, [
+    safehouseNode ? `${restPlaceName}의 휴식` : "",
     healItemInBag ? "보관함의 의료품" : "",
   ].filter(Boolean));
   // r211 (B3): 누적 부담 near or past the value an ending asks for. The threshold is read from the chapter 5 ending table (no ending name: unseen titles stay hidden), and the ending conditions themselves are untouched.
   const strainThreshold = strainThresholdFromEndingTable(contentLoader.getChapter("CH05")?.ending_matrix);
   const strainNow = Math.round(Number(store.stats["route.strain"] ?? 0));
-  const strainLine = strainThreshold !== null && strainNow >= strainThreshold - 3
+  const strainLine = !goalId && strainThreshold !== null && strainNow >= strainThreshold - 3
     ? `누적 부담 ${strainNow} / ${strainThreshold}${strainNow >= strainThreshold ? " · 이 값을 요구하는 결말의 조건 하나 충족" : ` · 기준까지 ${strainThreshold - strainNow} · 이 값을 요구하는 결말이 있음`}`
     : null;
   // r214 (N6): the phone's fixed 「다음 행동」 bar carries the two lines below (the header copies scrolled off screen when the map opened on the current place). One word for the recovery, the same number for the strain.
-  const barRecoveryLine = recoveryWarning ? `회복 먼저 · ${recoveryWarning.split(" — ")[0]}` : null;
+  const barRecoveryLine = restTip ? null : recoveryWarning ? `회복 먼저 · ${recoveryWarning.split(" — ")[0]}` : null;
   const barStrainLine = strainLine && strainThreshold !== null ? `누적 부담 ${strainNow} / ${strainThreshold}${strainNow >= strainThreshold ? " · 결말 조건 하나 충족" : ` · 기준까지 ${strainThreshold - strainNow}`}` : null;
   const barAlertCount = (barRecoveryLine ? 1 : 0) + (barStrainLine ? 1 : 0);
   // r219 (rubric 2/15): at 320 the bar is two lines (the action, then one alert line), so the two alert lines read as one there; the wider bars keep both.
@@ -1042,7 +1063,7 @@ export const ChapterMapScreen: React.FC = () => {
     : goalPlace && highlightNode === suggestedNode ? `${goalWord} 방향 · ${goalPlace.name}`
     : highlightNode === travelTarget ? targetLabel
     : highlightNode === railStep && !holdMove ? `${targetLabel} 방향` : "먼저 갈 곳";
-  // r219 (rubric 10): the four ending route axes as they stand (the ending table reads these values; the 성향 점수 are not read by it — see the 용어 풀이).
+  // r219 (rubric 10): the four ending route axes as they stand (the ending table reads these values; the route scores are not read by it — see the 용어 풀이).
   const routeAxes = [["진실 경로", "route.truth"], ["통제 경로", "route.control"], ["구조 경로", "route.compassion"], ["거래 경로", "route.underworld"]] as const;
   const routeAxesText = routeAxes.map(([label, key]) => `${label} ${routeValueLabel(typeof store.stats[key] === "string" ? store.stats[key] : null)}`).join(" · ");
   const routeAxesAnySet = routeAxes.some(([, key]) => typeof store.stats[key] === "string" && String(store.stats[key]) !== "");
@@ -1053,7 +1074,10 @@ export const ChapterMapScreen: React.FC = () => {
     const value = routeValueLabel(typeof store.stats[key] === "string" ? store.stats[key] : null);
     return value.includes(axis) ? value : `${axis} ${value}`;
   }).join(" · ");
-  const showRouteAxes = routeAxesAnySet || chapter.chapter_id !== "CH01";
+  // r270: 「노리는 길」 replaces this line once a path is picked; the four values stay inside its fold.
+  const showRouteAxes = !goalId && (routeAxesAnySet || chapter.chapter_id !== "CH01");
+  const visibleNodeIds = new Set(shownNodes.map((node) => node.node_id));
+  const goalBarLine = goalId ? goalBarText(contentLoader.getChapter("CH05")?.ending_matrix, goalId, { stats: store.stats, flags: store.flags, inventory: store.inventory }, goalPlaceOf(store), visibleNodeIds) : null;
   // r230 (rubric 10): which of the four axes the choice just made moved, read from the same receipt as the 「방금 선택」 band (before → after of the route values; nothing is guessed). No receipt: no line.
   const lastChoiceReceipt = buildLastChoiceSelectorModel(chapter, store, 7, contentLoader).receipt;
   const lastAxisMoves = lastChoiceReceipt
@@ -1069,14 +1093,15 @@ export const ChapterMapScreen: React.FC = () => {
   const lastAxisFoldText = lastAxisMoves.length > 0
     ? lastAxisMoves.map((mutation) => { const axis = String(routeAxes.find(([, key]) => key === mutation.key)?.[0] ?? "").replace(/ 경로$/u, ""); return `${axis} 경로 ${routeValueLabel(mutation.before)}→${routeValueLabel(mutation.after)}`; }).join(" · ")
     : null;
-  // r231: the one-sentence meaning of the axes that just moved (the facts are the 용어 풀이 「경로 축과 성향 점수」: the ending table reads route values, a later choice overwrites them). Only at the first move in this browser.
+  // r231: the one-sentence meaning of the axes that just moved (the facts are the 용어 풀이 「경로」: the ending table reads route values, a later choice overwrites them). Only at the first move in this browser.
   const lastAxisWhat = lastAxisMoves.length > 0 && !axisExplainedBefore
     ? `${lastAxisMoves.map((mutation) => String(routeAxes.find(([, key]) => key === mutation.key)?.[0] ?? "").replace(/ 경로$/u, "")).join("·")} 경로는 결말 조건이 읽는 값이며, 뒤의 선택이 덮어씁니다. ${AXIS_VS_STAT_FIRST_MOVE_TAIL}`
     : null;
   // r245 (USER-20261206-P1-R245-LARGE-TEXT-TERMS, rubric 10): the first time a route move changes how near an ending is, the line names the endings it brought closer or pushed away (EndingCompass.routeMoveEndingLine: the compass's own names,
   // no condition text). Once per browser, with a flag of its own: a first move that no ending reads (거래 경로 강행→대피 통로: only 「위조」 is a condition) draws no line and does not use the turn up. Afterwards the chapter result's
   // 「결말 조건 보기」 is where it is read. In the bar it takes the place of the first-move sentence's 「…결말 조건과 별개입니다」 tail (that tail stays in the route line under the head), so the bar is no taller than in r244 when both fall on one arrival.
-  const lastAxisEnding = lastAxisMoves.length > 0 && !axisEndingShownBefore
+  // r270: with a path aimed at, the 「노리는 길」 row says what the record gained or lacks, so this list of endings is left out.
+  const lastAxisEnding = lastAxisMoves.length > 0 && !axisEndingShownBefore && !goalId
     ? routeMoveEndingLine(contentLoader.getChapter("CH05")?.ending_matrix, lastAxisMoves, store.stats as Record<string, unknown>, store.flags, store.inventory, narrowHead ? ROUTE_MOVE_ENDING_NAMES_PHONE : undefined)
     : null;
   // r247 (USER-20261206-P1-R247-SHORTCUT-BOSS, r246 report ⑥-4): on an arrival that carries the ending line the bar wrote the first-move sentence (「… 경로는 결말 조건이 읽는 값이며, 뒤의 선택이 덮어씁니다.」) and the ending line
@@ -1207,6 +1232,15 @@ export const ChapterMapScreen: React.FC = () => {
     return "story";
   };
 
+  // Wide screens open scrolled to the board, so both rows stand in the side panel there.
+  const restAdviceBox = restTip ? (
+    <div className="map-rest-advice tactical-frame" data-map-rest-advice={restTip.option.kind} role="note">
+      <p><strong>{restTip.cause}</strong> · {restLine}</p>
+      <button type="button" className="secondary-action tactical-frame" data-map-rest-go="true" onClick={goRest}>{restPlaceName === "이곳" ? "쉬기" : "쉬러 가기"}</button>
+    </div>
+  ) : null;
+  const goalRow = chapter.chapter_id === "CH01" ? null : <RouteGoalPanel where="map" visibleNodeIds={visibleNodeIds} />;
+
   return (
     <main className="screen-container map-screen" style={{ backgroundImage: bgImage ? `linear-gradient(rgba(5,7,8,0.5), rgba(5,7,8,0.82)), url('${bgImage}')` : undefined }}>
       <div className="scanline-overlay" />
@@ -1222,9 +1256,11 @@ export const ChapterMapScreen: React.FC = () => {
             </div>
           )}
 
+          {compactMap ? null : restAdviceBox}
+          {compactMap ? null : goalRow}
           <div className="map-meta">
             <div className="status-chip tactical-frame" style={{ width: "100%", background: "rgba(156, 207, 214, 0.05)", justifyContent: "start" }}><span style={{ opacity: 0.6 }}>현재 시간:&nbsp;</span>D{day} · {timeBlock} · {elapsedHours}시간 경과</div>
-            <div className="status-chip tactical-frame" style={{ width: "100%", background: repeatActionsRemaining > 0 ? "rgba(156, 207, 214, 0.08)" : "rgba(227,75,75,0.10)", color: repeatActionsRemaining > 0 ? "var(--text-main)" : "#ffb0a8", justifyContent: "start" }}>추가 탐색: {repeatActionsRemaining}/{chapter.field_action_budget}<span style={{ opacity: 0.7 }}>&nbsp;· 수색을 마친 구역을 다시 탐색할 수 있는 횟수</span></div>
+            <div className="status-chip tactical-frame" style={{ width: "100%", background: repeatActionsRemaining > 0 ? "rgba(156, 207, 214, 0.08)" : "rgba(227,75,75,0.10)", color: repeatActionsRemaining > 0 ? "var(--text-main)" : "#ffb0a8", justifyContent: "start" }}>추가 탐색: {repeatActionsRemaining}/{chapter.field_action_budget}</div>
             {activeDeadlines.map((row) => (
               <div key={row.deadline.questId} className={`status-chip tactical-frame map-deadline-row${row.urgent ? " is-urgent flicker-anim" : ""}`} data-map-deadline={row.deadline.questId} style={{ width: "100%", justifyContent: "start" }}>
                 <span className="map-deadline-row-label">{row.urgent ? "기한 임박" : "기한"} · {row.deadline.label}</span>
@@ -1258,13 +1294,13 @@ export const ChapterMapScreen: React.FC = () => {
           </div>
 
 
-          <EndingCompass phoneFold />
+          {chapter.chapter_id === "CH01" ? <EndingCompass phoneFold /> : null}
         </aside>
 
         <div className="map-board glass-panel tactical-frame" style={{ border: "none", background: "rgba(0, 0, 0, 0.3)" }}>
           <header className="map-board-heading" data-map-head-fold={narrowHead ? (headOpen ? "open" : "closed") : undefined}>
             <h2>{chapterLabel(chapter.chapter_id)} 지역 지도</h2>
-            {mapNoteRef ? <p ref={mapNoteRef} className={headFolded ? "map-head-fold-ending" : "choice-coach tactical-frame"} data-part1-map-note="true" role="note">{headFolded ? "밝은 구역은 이동 · 비용은 시간·소음·오염" : "밝게 켜진 구역을 누르면 바로 이동합니다. 카드에 적힌 시간·소음·오염이 그 이동으로 치르는 값입니다."}</p> : null}
+            {mapNoteRef && !(headFolded && goalId) ? <p ref={mapNoteRef} className={headFolded ? "map-head-fold-ending" : "choice-coach tactical-frame"} data-part1-map-note="true" role="note">{headFolded ? "밝은 구역은 이동 · 비용은 시간·소음·오염" : "밝게 켜진 구역을 누르면 바로 이동합니다. 카드에 적힌 시간·소음·오염이 그 이동으로 치르는 값입니다."}</p> : null}
             {narrowHead ? (
               <div ref={headFoldRowRef} className="map-head-fold-row" data-map-head-fold-row="true" data-map-head-fold-has-ending={!headOpen && lastAxisFoldText && lastAxisEnding ? "true" : undefined}>
                 <p className="map-head-fold-line" data-map-head-fold-line="true" data-map-head-fold-moved={!headOpen && lastAxisFoldText ? "true" : undefined}>{headOpen
@@ -1277,11 +1313,15 @@ export const ChapterMapScreen: React.FC = () => {
             ) : null}
             {/* r205: the help under the title was five paragraphs on a 375 phone. The one line that names the two buttons stays (it is the aria-describedby text of the map); the exit, travel and
                 hour rules (same sentences as before, r197 / StatsModal data-stat-rule) fold behind 「이동 규칙 더 보기」. */}
-            {requiredPlacesLine ? <p className="map-required-places" data-map-required-places="true">{requiredPlacesLine}</p> : null}
+            {/* Next to the board: arriving on a phone scrolls the top of this header under the HUD. */}
+            {compactMap ? goalRow : null}
+            {compactMap ? restAdviceBox : null}
+            {requiredPlacesLine && !(compactMap && restTip) ? <p className="map-required-places" data-map-required-places="true">{requiredPlacesLine}</p> : null}
             <p id="map-route-help">밝은 구역 = 이동 · 「이곳 사건 열기」 = 이곳의 사건·휴식·추가 탐색</p>
             <details id="map-help-fold" className="map-help-fold tactical-frame" data-map-help-fold="true" onToggle={(toggle) => { if ((toggle.currentTarget as HTMLDetailsElement).open) setHelpFoldOpens((count) => count + 1); }}>
               <summary>이동 규칙 더 보기</summary>
               {helpFoldOpens > 0 ? <AxisStatNote className="map-route-rule" dataName="data-map-axis-stat-note" reopened={helpFoldOpens > 1} /> : null}
+              <p className="map-route-rule" data-map-rule="field-actions">추가 탐색은 수색을 마친 구역을 다시 탐색할 수 있는 횟수입니다.</p>
               <p className="map-route-rule" data-map-rule="exit-hold">출구에서 「탈출 보류」일 때 누르면 남은 일을 버리고 탈출합니다.</p>
               <p className="map-route-rule" data-map-rule="travel-detour">이동 목표가 걸려 있으면 처음 들른 경유 노드는 이동만 하고 사건이 열리지 않습니다. 열 수 있는 사건이 있으면 해당 구역을 다시 눌러 엽니다.</p>
               <p className="map-route-rule" data-map-rule="optional-travel-defer">선택 탐색 목표가 걸린 채 다른 길을 누르면 그 목표는 자동으로 보류됩니다.</p>
@@ -1303,7 +1343,7 @@ export const ChapterMapScreen: React.FC = () => {
               </div>
             </section>
             {/* r223 (rubric 10): the four route axes sit right under the 「다음 행동」 summary, above the warnings, so they are on the first screen with it. */}
-            {showRouteAxes ? <p id="map-route-axes" className="map-route-axes tactical-frame" data-map-route-axes="true" role="note" title="결말 조건은 이 네 경로 값을 읽습니다. 「…성향」 점수는 읽지 않습니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다." aria-label={`결말이 읽는 경로 값. ${routeAxesText}.${lastAxisText ? ` ${lastAxisText}.` : ""}${lastAxisWhat ? ` ${lastAxisWhat}` : ""}${lastAxisEnding ? ` ${lastAxisEnding}.` : ""} 성향 점수는 결말 조건에 쓰이지 않습니다.`}>{routeAxesText}{lastAxisText ? <span className="map-route-axes__last" data-map-axis-last="true">{` · ${lastAxisText}`}</span> : null}{lastAxisWhat ? <span className="map-route-axes__what" data-map-axis-what="true">{` ${lastAxisWhat}`}</span> : null}{lastAxisEnding ? <span className="map-route-axes__what" data-map-axis-ending="true">{` ${lastAxisEnding}. 다음부터는 장 정산의 「결말 조건」에서 봅니다.`}</span> : null}{lastAxisWhat ? <AxisExplainedMarker /> : null}{lastAxisEnding ? <AxisEndingMarker /> : null}</p> : null}
+            {showRouteAxes ? <p id="map-route-axes" className="map-route-axes tactical-frame" data-map-route-axes="true" role="note" title="결말 조건은 이 네 경로 값을 읽습니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다." aria-label={`결말이 읽는 경로 값. ${routeAxesText}.${lastAxisText ? ` ${lastAxisText}.` : ""}${lastAxisWhat ? ` ${lastAxisWhat}` : ""}${lastAxisEnding ? ` ${lastAxisEnding}.` : ""}`}>{routeAxesText}{lastAxisText ? <span className="map-route-axes__last" data-map-axis-last="true">{` · ${lastAxisText}`}</span> : null}{lastAxisWhat ? <span className="map-route-axes__what" data-map-axis-what="true">{` ${lastAxisWhat}`}</span> : null}{lastAxisEnding ? <span className="map-route-axes__what" data-map-axis-ending="true">{` ${lastAxisEnding}. 다음부터는 장 정산의 「결말 조건」에서 봅니다.`}</span> : null}{lastAxisWhat ? <AxisExplainedMarker /> : null}{lastAxisEnding ? <AxisEndingMarker /> : null}</p> : null}
             {recoveryWarning ? <p className="map-recovery-warning tactical-frame" data-map-recovery-warning="true" role="note" style={{ color: "var(--primary-color)" }}>{recoveryWarning}</p> : null}
             {interruptedFightNote ? <p className="map-recovery-warning tactical-frame" data-map-battle-resume-note="true" data-part1-battle-resume-note="true" role="note">{interruptedFightNote}</p> : null}
             {strainLine ? <p className="map-recovery-warning map-strain-line tactical-frame" data-map-strain-line="true" role="note" style={{ color: "var(--gold-color)" }}>{strainLine}</p> : null}
@@ -1534,14 +1574,16 @@ export const ChapterMapScreen: React.FC = () => {
       {typeof document !== "undefined" ? createPortal(
             <div ref={setMapBarElement} role="region" aria-label="다음 행동 안내" className="map-mobile-next tactical-frame map-screen-mobile-next" data-map-mobile-next={showNextBar ? "shown" : "hidden"} data-map-bar-alerts={barAlertCount} aria-hidden={showNextBar ? undefined : true}>
               <button type="button" className="map-mobile-next-summary" tabIndex={showNextBar ? 0 : -1} onClick={() => (headFolded ? headFoldRowRef.current : primaryActionRef.current)?.scrollIntoView({ block: "center", behavior: "smooth" })}>
-                <span className="eyebrow">다음 행동</span>
-                <strong>{nextActionTitle}</strong>
+                <span className="eyebrow">{restTip ? "회복 먼저" : "다음 행동"}</span>
+                <strong>{restTip ? restTip.cause : nextActionTitle}</strong>
+                {restTip ? <small className="map-mobile-next-rest" data-map-bar-rest="true">{restBarLine}</small> : null}
                 {barRecoveryLine ? <small className="map-mobile-next-alert" data-map-bar-recovery="true" style={{ color: "var(--primary-color)", fontWeight: 700 }}>{barRecoveryLine}</small> : null}
                 {barStrainLine ? <small className="map-mobile-next-alert" data-map-bar-strain="true" style={{ color: "var(--gold-color)" }}>{barStrainLine}</small> : null}
+                {goalBarLine && !restTip ? <small className="map-mobile-next-goal" data-map-bar-goal="true">{goalBarLine}</small> : null}
                 {barAlertMergedLine ? <small className="map-mobile-next-merged" data-map-bar-merged="true" style={{ color: "var(--primary-color)", fontWeight: 700 }}>{barAlertMergedLine}</small> : null}
-                {!holdMove && suggestedCost ? <small>{offGoalMove ? "필수 목표 밖 · " : ""}이동 {suggestedCost.time}시간{suggestedDeadlineNote ? ` · ${suggestedHoursLeft !== null && suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft!)} 남음`}` : ""}</small> : null}
+                {!holdMove && suggestedCost && !restTip ? <small>{offGoalMove ? "필수 목표 밖 · " : ""}이동 {suggestedCost.time}시간{suggestedDeadlineNote ? ` · ${suggestedHoursLeft !== null && suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft!)} 남음`}` : ""}</small> : null}
               </button>
-              <button type="button" className="secondary-action map-mobile-next-locate" tabIndex={showNextBar ? 0 : -1} onClick={() => focusMapNode(actionNode?.node_id ?? currentNodeId ?? chapter.entry_node_id)}>{actionNode && actionNode.node_id !== currentNodeId ? "위치 보기" : "현재 위치"}</button>
+              <button type="button" className="secondary-action map-mobile-next-locate" data-map-bar-rest-go={restTip ? "true" : undefined} tabIndex={showNextBar ? 0 : -1} onClick={() => restTip ? goRest() : focusMapNode(actionNode?.node_id ?? currentNodeId ?? chapter.entry_node_id)}>{restTip ? restPlaceName === "이곳" ? "쉬기" : "쉬러 가기" : actionNode && actionNode.node_id !== currentNodeId ? "위치 보기" : "현재 위치"}</button>
               {showRouteAxes ? <p className="map-mobile-next-axes" data-map-bar-axes="true" data-map-bar-axes-fold={barAxesFold ? (barAxesOpen ? "open" : "folded") : undefined} title={`결말이 읽는 경로 값. ${routeAxesText}${lastAxisText ? `. ${lastAxisText}` : ""}. ${AXIS_VS_STAT_SHORT}`}>{lastAxisEnding && lastAxisText ? <span className="map-mobile-next-axes__last" data-map-bar-axis-last="true">{lastAxisText.replace(/ · 결말이 읽는 값$/u, "")}</span> : <>{barAxesFold ? <span className="map-mobile-next-axes__short" data-map-bar-axis-short="true">{`${lastAxisText} · ${AXIS_FIRST_MOVE_BAR_CORE}`}</span> : null}<span className="map-mobile-next-axes__full"><span className="map-mobile-next-axes__label">경로</span> {routeAxesShort}{lastAxisText ? <span className="map-mobile-next-axes__last" data-map-bar-axis-last="true">{` · ${lastAxisText}`}</span> : null}</span></>}{lastAxisWhatBar ? <span className="map-mobile-next-axes__what" data-map-bar-axis-what="true" data-map-bar-axis-ending={lastAxisEnding ? "true" : undefined}>{lastAxisWhatBar}</span> : null}</p> : null}
               {showRouteAxes && barAxesFold ? <button type="button" className="secondary-action map-mobile-next-axes-more" data-map-bar-axes-more={barAxesOpen ? "open" : "folded"} aria-expanded={barAxesOpen} aria-label={barAxesOpen ? "접기 ▴ 경로 줄을 방금 바뀐 값만 남기고 접기" : "펼치기 ▾ 경로 값 넷과 경로 값 풀이 보기"} tabIndex={showNextBar ? 0 : -1} onClick={() => setBarAxesOpen((value) => !value)}>{barAxesOpen ? "접기 ▴" : "펼치기 ▾"}</button> : null}
             </div>,

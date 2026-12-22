@@ -156,10 +156,9 @@ export function withDirectionParticle(noun: string): string {
 export function strainDisplayName(text: string): string {
   // r245 (rubric 30): two chapter-3 previews call reputation.jamsil_lower 「지하층 평판」 while every card chip, 내 정보 and the other 20 chapter lines call it 「(잠실) 아래층 평판」 (PART1_NAME_CONCORDANCE_R220.md: 화면 표기 「아래층」).
   // Display only, like the line above: the stored text is not rewritten, and 「지하층」 as the name of a floor (without 「평판」) is left alone.
-  return text.replace(/긴장(?=(?:이|가|은|는)?\s*[+-]?\d)/gu, "누적 부담").replace(/지하층 평판/gu, "아래층 평판").replace(/(연민|진실) (?:점수|성향)([가와는를])?/gu, (_, axis: string, particle: string) => {
-    const suffix: Record<string, string> = { 가: "이", 와: "과", 는: "은", 를: "을" };
-    return (axis === "연민" ? "구조 성향" : "진실 성향") + (suffix[particle] ?? "");
-  }).replace(/정신력/gu, "판단력").replace(/진실 루트/gu, "진실 경로").replace(/부상 누적/gu, "부상").replace(/기력 여분/gu, "기력")
+  return text.replace(/긴장(?=(?:이|가|은|는)?\s*[+-]?\d)/gu, "누적 부담").replace(/지하층 평판/gu, "아래층 평판").replace(/(연민|진실|통제|암시장|지하) 점수/gu, (_, axis: string) =>
+    // r270: score, leaning and route are one word on screen, 「경로」, with the four names the map uses (연민 = 구조, 암시장·지하 = 거래).
+    `${axis === "연민" ? "구조" : axis === "암시장" || axis === "지하" ? "거래" : axis} 경로`).replace(/정신력/gu, "판단력").replace(/진실 루트/gu, "진실 경로").replace(/부상 누적/gu, "부상").replace(/기력 여분/gu, "기력")
     // r268: the stored record lines begin 「Day 3 새벽: …」; they are drawn with the clock's 「D3 새벽」.
     .replace(/^Day (?=\d+ )/u, "D");
 }
@@ -168,8 +167,8 @@ export function strainDisplayName(text: string): string {
  * r234 (rubric 10/27): the one sentence that tells the two kinds of numbers apart. Facts: the chapter-5 ending table reads route.* values and flags only (no injury, infection, contamination or clock term), 부상·감염 위험 at 100% end the record
  * (HUD tooltip), 오염 raises 감염 위험 by a quarter, and the clock counts the deadlines. Long the first time it is opened in this browser, short afterwards.
  */
-export const AXIS_VS_STAT_LONG = "경로 축(진실·통제·구조·거래)은 결말 조건이 읽는 값입니다. 부상·감염 위험·오염·시간은 기록의 끝과 기한을 정하는 수치이고, 결말 조건에는 쓰이지 않습니다.";
-export const AXIS_VS_STAT_SHORT = "결말은 경로 축을 읽고, 부상·감염 위험·오염·시간은 따로 움직이는 수치입니다.";
+export const AXIS_VS_STAT_LONG = "경로(진실·통제·구조·거래)는 결말 조건이 읽는 값입니다. 부상·감염 위험·오염·시간은 기록의 끝과 기한을 정하는 수치이고, 결말 조건에는 쓰이지 않습니다.";
+export const AXIS_VS_STAT_SHORT = "결말은 경로를 읽고, 부상·감염 위험·오염·시간은 따로 움직이는 수치입니다.";
 export const AXIS_VS_STAT_FIRST_MOVE_TAIL = "부상·감염 위험·오염·시간은 결말 조건과 별개입니다.";
 /**
  * r245 (USER-20261206-P1-R245-LARGE-TEXT-TERMS, rubric 27): three short cause -> effect examples that follow the note above wherever it is opened (the phone HUD's opened bar, the map's 「이동 규칙 더 보기」). Engine facts:
@@ -219,10 +218,10 @@ export const TERM_GUIDE: readonly TermGuideEntry[] = [
   },
   {
     key: "route",
-    label: "경로 축과 성향 점수",
-    chips: ["진실 경로", "통제 경로", "구조 경로", "거래 경로", "진실 성향", "통제 성향", "구조 성향", "거래 성향"],
-    short: "「…성향 +1」은 그 방향을 고른 횟수의 점수이고, 「…경로」는 선택으로 정해지는 이름 붙은 값입니다. 결말 조건은 경로 값을 읽고 성향 점수는 읽지 않습니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다.",
-    body: () => "경로(진실·통제·구조·거래)는 이름이 붙은 값입니다. 진실 경로라면 「진실」이나 「침묵」이고, 뒤의 선택이 덮어씁니다. 성향은 같은 방향을 고를 때 +1, 반대로 고를 때 -1이 되는 점수입니다. 결말 조건이 읽는 것은 경로 값이고, 성향 점수는 결말 조건에 쓰이지 않습니다. 그 방향으로 얼마나 기울었는지 남긴 기록입니다. 지도 위쪽 띠에 네 경로의 지금 값이 한 줄로 적혀 있습니다.",
+    label: "경로",
+    chips: ["진실 경로", "통제 경로", "구조 경로", "거래 경로"],
+    short: "「진실 경로 → 침묵」처럼 화살표가 붙은 선택은 경로의 값을 바꿉니다. 결말 조건은 이 값을 읽습니다. 「진실 경로 +1」은 그쪽을 고른 횟수이고 결말 조건에는 쓰이지 않습니다.",
+    body: () => "경로(진실·통제·구조·거래)는 이름이 붙은 값입니다. 진실 경로라면 「진실」이나 「침묵」이고, 뒤의 선택이 덮어씁니다. 결말 조건은 이 값을 읽습니다. 카드의 「진실 경로 +1」은 그쪽을 고른 횟수이고, 반대쪽을 고르면 -1이 됩니다. 이 횟수는 결말 조건에 쓰이지 않습니다. 지도에서 네 경로의 지금 값을 볼 수 있습니다.",
   },
   {
     key: "pressure",

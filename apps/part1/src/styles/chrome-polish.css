@@ -564,3 +564,33 @@
 /* r268: in the last chapter the 「결말 조건 보기」 line stands out on the map, before the choices that settle the ending. */
 .ending-compass[data-compass-final="true"] .ending-compass-fold { border-color: var(--gold-color); }
 .ending-compass[data-compass-final="true"] .ending-compass-fold > summary .result-record-fold__title { color: var(--gold-color); }
+
+/* ===== r270 ===== */
+/* Path aimed at: one row, opens into five choices. */
+.route-goal__fold > summary { min-height: 44px; }
+.route-goal__options { display: grid; gap: 8px; margin: 0; padding: 8px 0 0; border: 0; min-width: 0; }
+.route-goal__options > legend { padding: 0; color: var(--text-muted); font-size: max(0.84rem, 12.5px); line-height: 1.5; word-break: keep-all; }
+.route-goal__option { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line-soft); background: rgba(5, 7, 8, 0.5); cursor: pointer; word-break: keep-all; overflow-wrap: anywhere; }
+.route-goal__option > input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--gold-color); }
+.route-goal__option:focus-within { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.route-goal__option[data-checked="true"] { border-color: var(--gold-color); background: rgba(218, 178, 92, 0.1); }
+.route-goal__option[data-closed="true"] { border-style: dashed; color: var(--text-muted); }
+.route-goal__text { display: grid; gap: 2px; min-width: 0; line-height: 1.45; }
+.route-goal__text > strong { font-size: 1rem; }
+.route-goal__text > small, .route-goal__text > span { color: var(--text-muted); font-size: max(0.84rem, 12.5px); }
+.route-goal__forecast { margin: 8px 0 0; color: var(--text-muted); font-size: max(0.84rem, 12.5px); line-height: 1.5; word-break: keep-all; }
+
+/* a chapter settlement keeps the place name; the sentence about the place stays in the title attribute */
+.part1-app:has(.result-screen:not(.result-screen--ending)) .part1-atmosphere-readout > p { display: none; }
+
+/* the panel's own frame and padding would draw a box in a box */
+.part1-app .objective-panel.route-goal { margin: 0; padding: 0 !important; border: 0 !important; background: none !important; }
+.part1-app .objective-panel.route-goal::before, .part1-app .objective-panel.route-goal::after { display: none; }
+.part1-app .route-goal__fold { margin: 0; }
+/* nothing picked yet: the settlement and the briefing mark the row, so a first run does not walk past it */
+.result-screen .route-goal[data-part1-route-goal="none"] .route-goal__fold, .briefing-screen .route-goal[data-part1-route-goal="none"] .route-goal__fold { border-left: 3px solid var(--gold-color); }
+.route-goal .ending-compass-fold__body { padding: 0 14px 14px; }
+.route-goal__text em { margin-left: 8px; color: var(--gold-color); font-size: 0.86em; font-style: normal; font-weight: 700; white-space: nowrap; }
+@media (max-width: 480px) {
+  .map-screen .route-goal__fold > summary { padding-block: 6px; }
+}

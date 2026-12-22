@@ -26,8 +26,8 @@ import { hasTrackedTrust, resolveChoiceEconomyChips } from "../utils/choiceEcono
 import { relationshipTier } from "../utils/relationshipLedger";
 import { getPlayerSettings, isSettingsPanelOpen, subscribeSettingsPanel, textSpeedMultiplier } from "../utils/playerSettings";
 import { routeShiftText } from "../utils/koreanLabels";
-import { choiceClosedFlags, choiceEndingShiftLine, settledFinalChapterFlags } from "../components/EndingCompass";
-import type { ChoiceEndingShift } from "../components/EndingCompass";
+import { choiceClosedFlags, choiceEndingShiftLine, choiceGoalShift, goalPlaceOf, settledFinalChapterFlags, useRouteGoal } from "../components/EndingCompass";
+import { Part1AtmosphereFoldLine } from "../components/AmbientFX";
 import { routeShiftEndingNote, routeShiftMutations } from "../components/AxisShiftToast";
 import "../styles/event-polish.css";
 
@@ -59,12 +59,8 @@ const PLAYER_CALLSIGN = "서지훈";
 // r219: paragraphs type one after another; a long scene's per-character pace speeds up so the whole reveal fits this budget (ms, at the chosen text speed).
 // r222 (rubric 26): the whole scene used to take 0.9-6.6 s (mean 4.3 s) to type; the budget, the per-letter pace and the gap between paragraphs are shorter, and a paragraph that has not started is not drawn at all (no empty box holds its place).
 const TYPING_BUDGET_MS = 3500;
-/** r237: a page scrolled further than this when the scene's recording ends stays open (nothing is folded under a reader). */
-const FOLD_KEEP_SCROLL_PX = 4;
 /** r243: the 「선택으로 ↓」 button appears only when the scene's recording has kept playing this long after the text was done (a scene without voice passes through the waiting state for a few milliseconds). */
 const VOICE_SHORTCUT_WAIT_MS = 600;
-// r239: a fold that comes this long after the text was done is a late one (the scene waited for its recording); with the voice off the wait is a few milliseconds and the fold belongs to the end of the text.
-const FOLD_LATE_MS = 1500;
 const TYPING_PARAGRAPH_GAP_MS = 0;
 const TYPING_MS_PER_LETTER_SCENE = 15;
 const TYPING_MS_PER_LETTER_BODY = 12;
@@ -230,6 +226,11 @@ function chipList(
     if (previous) previous.value = `+${Number(previous.value) + Number(chip.value)}`;
     else computed.push(chip);
   }
+  // r270: a card that sets a route value and counts one toward the same route says both in one chip (「진실 경로 → 진실 (+1)」).
+  for (const set of computed.filter((chip) => chip.tone === "axis" && chip.value.startsWith("→"))) {
+    const at = computed.findIndex((chip) => chip.label === set.label && /^[+-]?\d+$/u.test(chip.value));
+    if (at >= 0) set.value = `${set.value} (${computed.splice(at, 1)[0].value})`;
+  }
   // 「소음 +3」 (computed) and an authored 「대가 · 소음 3」 are the same cost; compare without spaces and signs.
   const flat = (text: string) => text.replace(/[\s+]+/gu, "");
   const computedTexts = new Set(computed.map((chip) => flat(`${chip.label}${chip.value}`)));
@@ -313,31 +314,10 @@ function chipList(
   return [...timeChips, ...gaugeRiskChips, ...authoredRisk, ...otherChips, ...forced, ...authoredRest];
 }
 
-function compactText(value: string | null | undefined, maxLength: number): string {
-  const text = String(value ?? "").replace(/\s+/gu, " ").trim();
-  if (text.length <= maxLength) return text;
-  const punctuationIndex = text.slice(0, maxLength + 1).search(/[.!?。！？]/u);
-  if (punctuationIndex >= 18) return text.slice(0, punctuationIndex + 1);
-  const candidate = text.slice(0, maxLength + 1);
-  const breakAt = candidate.lastIndexOf(" ");
-  const cutAt = breakAt >= Math.floor(maxLength * 0.58) ? breakAt : maxLength;
-  return `${candidate.slice(0, cutAt).trim()}...`;
-}
-
 /** First sentence of an authored preview (the action); the rest is the cost, which the chips already show. */
 function previewLead(preview: string): string {
   const match = /^(.+?[.!?…])(\s|$)/u.exec(preview.trim());
   return match && match[1].length >= 12 ? match[1] : preview;
-}
-
-function compactChoicePreview(choice: Choice): string {
-  if (choice.preview) return compactText(previewLead(strainDisplayName(choice.preview)), 56);
-  const gain = compactText(strainDisplayName(choice.gain_label ?? ""), 15);
-  const risk = compactText(strainDisplayName(withQuestDisplayTitles(choice.risk_label ?? "")), 15);
-  const cost = compactText(strainDisplayName(choice.cost_label ?? ""), 15);
-  if (gain && risk) return `얻음 ${gain} / 주의 ${risk}`;
-  if (gain && cost) return `얻음 ${gain} / 대가 ${cost}`;
-  return compactText(strainDisplayName(choice.preview ?? ""), 56);
 }
 
 function firstThreeCue(chapterId: string | null | undefined, eventId: string | null | undefined) {
@@ -718,16 +698,8 @@ const EventScreenBody: React.FC = () => {
   const coreSceneBlocks = React.useMemo(() => sceneBlocks.filter((block) => !foldedBlockIds.has(block.block_id)), [foldedBlockIds, sceneBlocks]);
   const foldBlocks = React.useMemo(() => sceneBlocks.filter((block) => foldedBlockIds.has(block.block_id)), [foldedBlockIds, sceneBlocks]);
   const [foldOpenFor, setFoldOpenFor] = React.useState<string | null>(null);
-  // r186: on a phone the 「이 선택이 남기는 것」 line is a one-row toggle (the paragraph was 100px of the longest event page); wider screens keep it open.
-  const [phoneLayout, setPhoneLayout] = React.useState(() => window.matchMedia?.("(max-width: 560px)").matches ?? false);
-  const [carryOpenFor, setCarryOpenFor] = React.useState<string | null>(null);
-  React.useEffect(() => {
-    const query = window.matchMedia?.("(max-width: 560px)");
-    if (!query) return undefined;
-    const onChange = () => setPhoneLayout(query.matches);
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
-  }, []);
+  // r270: the side notes of a scene (what this choice leaves, the next fork, the first goal, a word's meaning, the place) are one fold by the cards.
+  const [refOpenFor, setRefOpenFor] = React.useState<string | null>(null);
   const [coreVoiceSettledFor, setCoreVoiceSettledFor] = React.useState<string | null>(null);
   // r237 (rubric 26): the body fold waits for this scene's own recording (line cues or the event-level narration) to be over, so the paragraph being read aloud is never folded away.
   const [bodyVoiceDoneFor, setBodyVoiceDoneFor] = React.useState<string | null>(null);
@@ -766,13 +738,12 @@ const EventScreenBody: React.FC = () => {
   // was only in the screen-reader status — the page showed the two receipt-like body lines under it and nothing else.
   const outcomeSceneLead = isOutcome && !isCompactOutcome && !hasAuthoredSceneBlocks ? (event?.text?.summary ?? "").trim() : "";
   const revealUnitCount = React.useMemo(() => {
-    if (isCh01VerticalSlice) return 1;
     if (isCompactOutcome) return 1;
     const textLineCount = hasAuthoredSceneBlocks
       ? coreSceneBlocks.reduce((count, block) => count + block.lines.length, 0)
       : bodyLines.length + (outcomeSceneLead ? 1 : 0);
     return Math.max(1, 1 + textLineCount);
-  }, [bodyLines.length, hasAuthoredSceneBlocks, isCh01VerticalSlice, isCompactOutcome, coreSceneBlocks, outcomeSceneLead]);
+  }, [bodyLines.length, hasAuthoredSceneBlocks, isCompactOutcome, coreSceneBlocks, outcomeSceneLead]);
   // r219 (rubric 26): paragraphs used to type all at once (up to ten cursors, ~3 s for the whole scene). They now type one after another:
   // the title first, then line 1, 2, ... — line N is held until N units are done. Skip, 문자 속도 「즉시」, reduced motion and the voice's
   // own reveal still show a line at once (Typewriter completes held lines that are instant). A long scene speeds the per-character pace up
@@ -801,20 +772,6 @@ const EventScreenBody: React.FC = () => {
   const emphasisPending = !revealDone && getPlayerSettings().textSpeed !== "instant" && !prefersReducedMotion();
   // r222: a paragraph whose turn has not come is not drawn (display none, still mounted so it types when released); skip, instant text and reduced motion draw everything.
   const paragraphWaiting = (ordinal: number | undefined, voiceOrder?: number): boolean => emphasisPending && !revealSkipped && ordinal !== undefined && revealCompleted < ordinal && voiceRevealThrough < (voiceOrder ?? Number.POSITIVE_INFINITY);
-
-  React.useEffect(() => {
-    if (!isCh01VerticalSlice || !choicesRevealed || !revealDone || (event?.choices?.length ?? 0) < 2) return;
-    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const frame = window.requestAnimationFrame(() => {
-      const choiceList = choiceListRef.current;
-      const firstAvailable = choiceList?.querySelector<HTMLButtonElement>("button:not(:disabled)");
-      if (!choiceList || !firstAvailable) return;
-      // F52: 'start' pushed the receipt strip under the sticky HUD; 'nearest' only scrolls when the card is off-screen.
-      firstAvailable.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
-      firstAvailable.focus({ preventScroll: true });
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, [choicesRevealed, currentEventId, event?.choices?.length, isCh01VerticalSlice, revealDone]);
 
   const markRevealComplete = React.useCallback(() => {
     setRevealCompleted((value) => Math.min(value + 1, revealUnitCount));
@@ -943,27 +900,33 @@ const EventScreenBody: React.FC = () => {
   const [termNotesSeen, setTermNotesSeen] = React.useState<string[]>(readTermNotesSeen);
   const outcomeChoice = isOutcome ? event?.choices?.[0] ?? null : null;
   const singlePathChoice = !isOutcome && event && !event.combat && event.choices?.length === 1 ? event.choices[0] : null;
-  // Show ending conditions a choice can fill in early chapters. The final chapter also shows conditions the choice can close.
-  const endingShifts = new Map<string, ChoiceEndingShift | null>();
+  // r270: with a path aimed at, a card says whether it moves toward or away from that path (every chapter; chapter 5's forecast change joins the same line).
+  // Without one, the early chapters name the ending conditions a card fills and chapter 5 its forecast change, as before.
+  const goalId = useRouteGoal();
+  const endingShifts = new Map<string, { verdict: string; text: string }>();
   const endingMatrix = contentLoader.getChapter("CH05")?.ending_matrix;
   if (chapter && endingMatrix && event && !isOutcome && (event.choices?.length ?? 0) > 1) {
-    const context = chapter.chapter_id === "CH05"
+    const lastChapter = chapter.chapter_id === "CH05";
+    const context = lastChapter
       ? {
         settledFlags: settledFinalChapterFlags(endingMatrix, chapter.events, completedEvents, flags, { nodes: chapter.nodes, nodeId: currentNodeId }),
         laterEvents: chapter.events.filter((entry) => entry.event_id !== event.event_id && !completedEvents.includes(entry.event_id)),
       }
       : { showGainedConditions: true };
+    const place = goalId ? goalPlaceOf(useGameStore.getState()) : null;
     for (const choice of event.choices ?? []) {
       if (!eventRunner.canSelectChoice(choice)) continue;
-      // Early combat choices may lose the fight before their choice effects take hold.
-      if (chapter.chapter_id !== "CH05" && event.combat && choice.resolution_mode !== "bypass") continue;
-      const closedFlags = chapter.chapter_id === "CH05" ? choiceClosedFlags(event, choice, stats, flags, inventory) : undefined;
-      endingShifts.set(choice.choice_id, choiceEndingShiftLine(endingMatrix, stats, flags, inventory, choice.effects ?? [], { ...context, closedFlags }));
+      // A combat card's effects take hold only when the fight is won.
+      const ifWon = Boolean(event.combat) && choice.resolution_mode !== "bypass";
+      const closedFlags = lastChapter || place ? choiceClosedFlags(event, choice, stats, flags, inventory) : undefined;
+      const forecast = lastChapter || (!place && !ifWon) ? choiceEndingShiftLine(endingMatrix, stats, flags, inventory, choice.effects ?? [], { ...context, closedFlags }) : null;
+      if (place) {
+        const shift = choiceGoalShift(endingMatrix, goalId, { stats, flags, inventory }, choice.effects ?? [], place, { closedFlags, ifWon, forecastChange: forecast?.forecastChange });
+        if (shift) endingShifts.set(choice.choice_id, shift);
+        else if (forecast?.forecastChange) endingShifts.set(choice.choice_id, { verdict: forecast.verdict, text: forecast.forecastChange });
+      } else if (forecast && !forecast.silent) endingShifts.set(choice.choice_id, forecast);
     }
   }
-  const shiftEntries = [...endingShifts.values()].filter((shift): shift is ChoiceEndingShift => Boolean(shift));
-  const silentShiftCount = shiftEntries.filter((shift) => shift.silent).length;
-  const endingShiftNote = silentShiftCount > 0 ? `${silentShiftCount === shiftEntries.length ? "이 장면의 선택은" : "줄이 없는 선택은"} 예상 결말을 바꾸지 않음 · ${shiftEntries[0].endingName}` : null;
   const singlePathFallbackDelay = Math.min(
     SINGLE_PATH_FALLBACK_MAX_MS,
     SINGLE_PATH_FALLBACK_MIN_MS + Math.ceil(narrationText.length / 120) * 420,
@@ -973,7 +936,7 @@ const EventScreenBody: React.FC = () => {
     // The note is shown only at a real fork; the briefing's single path (clicked or auto-advanced) used to mark it seen,
     // so no new player ever saw it at the first fork.
     if (!choiceCoachSeen && !isOutcome && (event.choices?.length ?? 0) > 1) { markChoiceCoachSeen(); setChoiceCoachSeen(true); }
-    if (termNote) { const next = [...termNotesSeen, termNote.key]; writeTermNotesSeen(next); setTermNotesSeen(next); }
+    if (termNote && refOpenFor === event.event_id) { const next = [...termNotesSeen, termNote.key]; writeTermNotesSeen(next); setTermNotesSeen(next); }
     const startedAt = performance.now();
     setPendingChoiceId(choice.choice_id);
     cancelNarration();
@@ -1058,60 +1021,18 @@ const EventScreenBody: React.FC = () => {
   // r224 (USER-20261201-P1-R224-APP-SCREENS-STABILITY, rubric 36/26): the fixed bar now stands only while the scene types (the cards are not drawn then). When the text is done the bar leaves the fixed place
   // and becomes a line in the flow right under the last line of the scene (`event-inline-band`, above the cards), so it never lies over text again. A long scene also gets one line above its text (`event-long-note`).
   const choiceBandCount = !isOutcome ? event?.choices?.length ?? 0 : 0;
-  // r236 (USER-20261204-P1-R236-EVENT-CARDS-BATTLE-RULES, rubric 26): on a phone the choice cards sat under the whole scene text (article 420-750px at 320-375, the first card inside the first window in 43% of the 320 events of a real run).
-  // Once the text is done (typed, skipped, or an event that is opened again) only its first paragraph stays and a 「본문 전체 보기」 row opens the rest; the cards stand right under that row. The rest of the text is kept (display none, still
-  // mounted, so the typing, the voice lines and the reveal count are untouched) and one tap brings it back. While the text types nothing is folded, so the reading flow, the voice sync and the 「선택 N개 ↓」 bar behave as before.
-  const [bodyOpenFor, setBodyOpenFor] = React.useState<string | null>(null);
-  // (the first chapter's slice shows up to three key lines of the scene instead of the scene stack: there the fold keeps the first of them)
-  const bodyLineTotal = hasAuthoredSceneBlocks ? coreSceneBlocks.reduce((count, block) => count + block.lines.length, 0) : bodyLines.length;
-  const bodyRestCount = isCh01VerticalSlice ? Math.max(0, Math.min(3, bodyLineTotal) - 1) : hasAuthoredSceneBlocks ? Math.max(0, coreSceneBlocks.length - 1) : Math.max(0, bodyLines.length - 1);
-  const bodyFoldable = phoneLayout && !isOutcome && choiceBandCount > 0 && bodyRestCount > 0;
-  // r237 (rubric 26): the fold waits until the scene's recording is over (the r236 fold came at the end of the 3.5 s typing budget, while the first line was still being read aloud (10 of 10 folds), and the
-  // dialogue after it played from folded paragraphs), and it is not done under a reader who has scrolled (a folded paragraph above the viewport moves everything under the finger; WebKit has no scroll anchoring).
-  // The decision is taken once per scene, in the render in which the fold would first apply; a scene that stays open keeps its 「본문 접기」 row. Muted voice, a blocked start and scenes without a recording release at once.
-  const foldReady = revealDone && bodyVoiceDoneFor === event?.event_id;
-  // Only the reader's own scroll (wheel, touch drag, scroll keys) counts: the page also scrolls by itself (the first chapter's scene brings its first card into view when the text is done), and that must not stop the fold.
-  const userScrolledForRef = React.useRef<string | null>(null);
   // r247: when the reader last moved the page (wheel, touch drag, scroll keys); the voice strip's one scroll correction is not done under a moving finger.
   const userScrollAtRef = React.useRef(0);
   React.useEffect(() => {
     const eventId = event?.event_id ?? null;
     if (!eventId || typeof window === "undefined") return undefined;
-    const mark = () => { userScrolledForRef.current = eventId; userScrollAtRef.current = Date.now(); };
+    const mark = () => { userScrollAtRef.current = Date.now(); };
     const markKey = (keyEvent: KeyboardEvent) => { if (["PageDown", "PageUp", "ArrowDown", "ArrowUp", "End", "Home", " "].includes(keyEvent.key)) mark(); };
     window.addEventListener("wheel", mark, { passive: true });
     window.addEventListener("touchmove", mark, { passive: true });
     window.addEventListener("keydown", markKey);
     return () => { window.removeEventListener("wheel", mark); window.removeEventListener("touchmove", mark); window.removeEventListener("keydown", markKey); };
   }, [event?.event_id]);
-  const foldDecisionRef = React.useRef<{ eventId: string; keep: boolean; quiet?: boolean } | null>(null);
-  const [, bumpFoldDecision] = React.useReducer((count: number) => count + 1, 0);
-  // r239 (rubric 26): a fold that comes after the recording (13-23 s after the text) moved a first card that was already on screen by 10-34px, under a finger that may be on its way to it (r238 review: 519 -> 485, 462 -> 452).
-  // When the scene had to wait for its recording and the first card can already be pressed at that moment (its top is inside the window with 44px or more of the card showing), the body stays open; a card that is still below the window folds as before.
-  // (A first build asked for the whole card inside the window: at 320x640 a card with its top at 500 still folded and moved 34px, and a finger aimed at its lower edge would have met the second card.)
-  // Such a scene also gets no 「본문 접기」 row (`quiet`): the row is 44px plus its margins above the cards, and putting it in moved the same card 64px the other way (DEV wheel probe: 519 -> 583, 495 -> 559, 462 -> 526).
-  // Only a real wait counts (FOLD_LATE_MS): with the voice off the same render order passes through the waiting state for a moment, and a DEV run without voice kept 5 scenes open that r238 folded (first chapter first card 7/12 -> 3/12).
-  // The first chapter's 「선택지 열기」 button is left out: it is one button with no other choice under it, and its scenes fold as in r238.
-  const voiceWaitRef = React.useRef<{ eventId: string; at: number } | null>(null);
-  if (bodyFoldable && revealDone && !foldReady && event?.event_id && voiceWaitRef.current?.eventId !== event.event_id) voiceWaitRef.current = { eventId: event.event_id, at: Date.now() };
-  if (bodyFoldable && foldReady && event?.event_id && foldDecisionRef.current?.eventId !== event.event_id) {
-    const scrolledReader = typeof window !== "undefined" && window.scrollY > FOLD_KEEP_SCROLL_PX && userScrolledForRef.current === event.event_id;
-    let cardOnScreen = false;
-    const waitedMs = voiceWaitRef.current?.eventId === event.event_id ? Date.now() - voiceWaitRef.current.at : 0;
-    if ((scrolledReader || (narrationVoice && waitedMs >= FOLD_LATE_MS)) && typeof window !== "undefined" && typeof document !== "undefined" && !document.querySelector(".event-screen .ch01-decision-launcher")) {
-      const cardRect = choiceListRef.current?.querySelector<HTMLElement>(".novel-choice-card:not(:disabled)")?.getBoundingClientRect();
-      cardOnScreen = Boolean(cardRect && cardRect.height > 2 && cardRect.top >= 0 && cardRect.top <= window.innerHeight - 44);
-    }
-    foldDecisionRef.current = { eventId: event.event_id, keep: scrolledReader || cardOnScreen, quiet: cardOnScreen };
-  }
-  const foldKept = Boolean(event?.event_id) && foldDecisionRef.current?.eventId === event?.event_id && foldDecisionRef.current?.keep === true;
-  const foldKeptQuiet = foldKept && foldDecisionRef.current?.quiet === true;
-  const foldBody = bodyFoldable && foldReady && !foldKept && bodyOpenFor !== event?.event_id;
-  const foldVoiceWaiting = bodyFoldable && revealDone && !foldReady && bodyOpenFor !== event?.event_id;
-  // The page was scrolled by the app itself (not by the reader) and the body folds: the scene goes back to its top, where the first paragraph, the 「본문 전체 보기」 row and the cards stand together.
-  React.useLayoutEffect(() => {
-    if (foldBody && typeof window !== "undefined" && window.scrollY > FOLD_KEEP_SCROLL_PX && userScrolledForRef.current !== event?.event_id) window.scrollTo({ top: 0, behavior: "auto" });
-  }, [foldBody, event?.event_id]);
   const [choiceBandShown, setChoiceBandShown] = React.useState(false);
   // r243 (USER-20261206-P1-R243-NARROW-READING, rubric 26): with the voice on the body is not folded until the scene's recording is over (r237), so on a 320 phone the first card stood below the first window in 12 of 32 scenes
   // for as long as the lines were read (13-23 s). While the recording still plays, the text is done and the first card (or the first chapter's 「선택지 열기」) is not yet in the window, the fixed bar comes back as a small
@@ -1374,16 +1295,12 @@ const EventScreenBody: React.FC = () => {
       firstOpenCard?.focus({ preventScroll: true });
     }));
   }, [choiceBandTarget, skipReveal]);
-  const longSceneChars = Math.round(190 * Math.min(1, (typeof window === "undefined" ? 375 : window.innerWidth) / 375) * (getPlayerSettings().fontScale === "large" ? 0.8 : 1));
   // The in-flow line is for the scenes whose first card lies below the first screen. When the text is done it is drawn once, measured before the paint (layout effect), and taken out again when the card
   // would have been on the first screen without it (a short scene keeps the cards where they were; the line would only push them down by 54px).
   const inlineBandRef = React.useRef<HTMLDivElement | null>(null);
   const [inlineBandNeeded, setInlineBandNeeded] = React.useState(true);
-  // r227 (rubric 26): a scene of middle length (text under the long-scene threshold) can still leave its first card and the in-flow line under the first screen: the first screen then had no sign of a choice at all (23/96 scenes, 320: 13/29).
-  // When the line is needed and its bottom is not on the first screen, the top line of the long scenes is drawn for it too.
-  const [inlineBandBelowFold, setInlineBandBelowFold] = React.useState(false);
   React.useLayoutEffect(() => {
-    if (!revealDone || choiceBandCount === 0) { setInlineBandNeeded(true); setInlineBandBelowFold(false); return undefined; }
+    if (!revealDone || choiceBandCount === 0) { setInlineBandNeeded(true); return undefined; }
     const measure = () => {
       const card = choiceBandTarget();
       const rect = card?.getBoundingClientRect();
@@ -1392,16 +1309,12 @@ const EventScreenBody: React.FC = () => {
       const bandSpace = band ? band.offsetHeight + (parseFloat(getComputedStyle(band).marginTop) || 0) : 0;
       const need = rect.top + window.scrollY - bandSpace >= window.innerHeight - 1;
       setInlineBandNeeded((current) => (current === need ? current : need));
-      const bandBottom = band ? band.getBoundingClientRect().bottom + window.scrollY : Number.POSITIVE_INFINITY;
-      const below = need && bandBottom > window.innerHeight - 28;
-      setInlineBandBelowFold((current) => (current === below ? current : below));
     };
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, [choiceBandCount, choiceBandTarget, event?.event_id, foldBody, revealDone]);
+  }, [choiceBandCount, choiceBandTarget, event?.event_id, revealDone]);
   const inlineBandShown = choiceBandCount > 0 && revealDone && inlineBandNeeded && !(isCh01VerticalSlice && !choicesRevealed);
-  const longSceneNote = choiceBandCount > 0 && !isCh01VerticalSlice && !isOutcome && !foldBody && (typingPlan.chars >= longSceneChars || (inlineBandShown && inlineBandBelowFold));
 
   if (!event) {
     return (
@@ -1427,12 +1340,6 @@ const EventScreenBody: React.FC = () => {
   const bgImage = contentLoader.resolveEventImageUrl(currentChapterId, event, fallbackBg);
   const artStripFocus = contentLoader.getEventArtStripFocus(event.event_id);
   const ch01Cue = firstThreeCue(currentChapterId, event.event_id);
-  const keySceneLines = (hasAuthoredSceneBlocks ? coreSceneBlocks.flatMap((block) => {
-    const speaker = block.kind === "dialogue" ? block.speaker_label ?? speakerVisual(block.speaker_id).label : null;
-    return block.lines.map((line) => ({ line, speaker }));
-  }) : bodyLines.map((line) => ({ line, speaker: null })))
-    .filter(({ line }) => line.trim())
-    .slice(0, 3);
   // A loot roll and a fixed reward can grant the same item. Show the inventory change once per item.
   const itemTotals = new Map<string, number>();
   if (outcomeKind === "numeric-only-receipt" && lastChoiceReceipt?.nextEventId === event.event_id) {
@@ -1440,10 +1347,6 @@ const EventScreenBody: React.FC = () => {
   }
   const outcomeItems = Array.from(itemTotals).filter(([, delta]) => delta !== 0).map(([itemId, delta]) =>
     `${contentLoader.getItem(itemId)?.name_ko ?? "물자"} ${delta > 0 ? "+" : ""}${delta}`).join(" · ");
-  const foldedSummary = foldBody
-    ? coreSceneBlocks.find((block) => block.emphasis)?.emphasis ??
-      (hasConditionalSceneBlocks ? undefined : event.text?.summary?.trim())
-    : undefined;
   const renderRecordBlock = (block: SceneBlock) => {
     const speakerId = block.kind === "dialogue" ? block.speaker_id : undefined;
     const visual = speakerVisual(speakerId);
@@ -1457,7 +1360,7 @@ const EventScreenBody: React.FC = () => {
           <header className="scene-speaker-row">
             {visual.src ? <span className="scene-speaker-avatar"><img className="scene-speaker-bust" src={visual.src} alt={`${speakerLabel} 초상`} /></span> : null}
             {visual.kind === "neutral-silhouette" ? <span className="scene-speaker-silhouette" role="img" aria-label={visual.label ?? undefined} /> : null}
-            <p className="scene-speaker">[{speakerLabel}]</p>
+            <p className="scene-speaker">{speakerLabel}</p>
             {speakerId && hasTrackedTrust(speakerId) ? (
               <div className="trust-indicator" title={`${speakerLabel} 상호 신뢰: ${trustBand}`}>
                 <span className="eyebrow">상호 신뢰 · {trustBand}</span>
@@ -1493,13 +1396,6 @@ const EventScreenBody: React.FC = () => {
       </div>
     </section>
   ) : null;
-  const activeDialogue = speaking?.eventId === event.event_id
-    ? (speaking.blockId ? sceneBlocks.find((block) => block.kind === "dialogue" && block.block_id === speaking.blockId) : undefined)
-    : sceneBlocks.find((block) => block.kind === "dialogue");
-  const activeSpeakerId = activeDialogue?.speaker_id;
-  const activeSpeakerVisual = speakerVisual(activeSpeakerId);
-  const activeSpeakerLabel = activeDialogue?.speaker_label ?? activeSpeakerVisual.label;
-  const activeTrustBand = activeSpeakerId ? speakerTrustPresentation(activeSpeakerId, stats).band : null;
   // Completed and expired targets can be rerouted by eventRunner. Never promise their title or a specific destination.
   const nextEventId = (outcomeChoice ?? singlePathChoice)?.next_event_id ?? event.next_event_id;
   const target = nextEventId && !completedEvents.includes(nextEventId) && eventRunner.canOpenEvent(nextEventId)
@@ -1535,7 +1431,6 @@ const EventScreenBody: React.FC = () => {
       data-outcome-presentation={outcomeKind ?? undefined}
       data-single-path-auto={singlePathChoice ? "true" : undefined}
       data-reveal-progress={`${revealCompleted}/${revealUnitCount}`}
-      data-body-fold={foldBody ? "closed" : foldVoiceWaiting ? "voice" : bodyFoldable && revealDone ? "open" : undefined}
       style={{ backgroundImage: bgImage ? `linear-gradient(rgba(5,7,8,0.38), rgba(5,7,8,0.78)), url('${bgImage}')` : undefined }}
     >
       <div className="scanline-overlay" />
@@ -1549,23 +1444,13 @@ const EventScreenBody: React.FC = () => {
             <div className="novel-event-meta">
               {/* Gamer review 22: two framed tags 「현장 기록 // 제1장」「시점 // 기록국 회수대원 서지훈」 on every scene read as
                   system chrome; one plain line says the same. */}
-              <div className="status-tag tactical-frame event-record-tag">{chapterLabel(currentChapterId)} · {PLAYER_ROLE_LABEL} {PLAYER_CALLSIGN}</div>
+              <div className="status-tag tactical-frame event-record-tag">{chapterLabel(currentChapterId)}</div>
               {/* Outcomes re-titled with what happened (2026-10-03) keep their own title; they still read as a result. */}
               {outcomeSceneTitle || (isOutcome && event && !/결과$/u.test(event.title)) ? <div className="status-tag tactical-frame event-outcome-tag" data-outcome-scene-title={outcomeSceneTitle ? "true" : "authored"}>결과</div> : null}
-              {failChip ? <div className="status-tag tactical-frame event-fail-chip" data-event-fail-chip={failChip.kind} title={failChip.title}>{failChip.text}</div> : null}
             </div>
             <h1 className={`event-title${outcomeSceneTitle ? " is-scene-result" : ""}`}>
               <Typewriter key={`${event.event_id}-title`} text={outcomeSceneTitle ?? event.title} speed={TYPING_MS_PER_LETTER_TITLE * typingPlan.scale} onComplete={markRevealComplete} instant={revealSkipped || isCompactOutcome} />
             </h1>
-            {/* r125 review 8 (2026-10-03): the first scene is a single path and the first real fork waited a screen later.
-                A single-path scene now names the fork it leads into, under its title — on the first screen at every width. */}
-            {singlePathFork ? (
-              <p className="event-next-fork" data-single-path-fork="true">
-                <span className="eyebrow">다음 갈림길 미리 보기</span>
-                {singlePathFork.labels.map((label, index) => <React.Fragment key={label}>{index > 0 ? <i> 또는 </i> : null}<b>「{label}」</b></React.Fragment>)}
-                {singlePathFork.more > 0 ? <i> 외 {singlePathFork.more}가지</i> : null}
-              </p>
-            ) : null}
           </header>
           {/* Gamer review 7/25: on a phone the 「지금 이동」 control sits below the fold, so the result used to vanish with no
               warning. The countdown sits right under the heading, on screen at every width, and 「멈춤」 holds this one result. */}
@@ -1585,36 +1470,7 @@ const EventScreenBody: React.FC = () => {
             </div>
           ) : null}
 
-          {/* r227 (rubric 4/11): the carry-over box (「이전 선택의 후폭풍」) sat in the choice rail under the cards: on the entry scenes of chapters 3-5 its top was 1,500-2,300px down (first screen 0/18 scenes at 375/360/320).
-              It stands under the title now, before the text, so it is on the first screen while the scene types and when it is done. */}
-          <RouteSummaryReceipt event={event} stats={stats} />
-
-          {isCh01VerticalSlice ? (
-            <section className="ch01-scene-focus" aria-labelledby="ch01-scene-focus-title">
-              <div className="ch01-active-speaker" data-speaker-visual={activeSpeakerVisual.kind}>
-                {activeSpeakerVisual.src ? <img src={activeSpeakerVisual.src} alt={`${activeSpeakerLabel ?? "현장 인물"} 초상`} /> : null}
-                {activeSpeakerVisual.kind === "neutral-silhouette" ? <span role="img" aria-label={activeSpeakerVisual.label ?? undefined} /> : null}
-                <div>
-                  <p id="ch01-scene-focus-title">{activeSpeakerLabel ? `현재 발화자 · ${activeSpeakerLabel}` : "현재 현장 · 여의도 방송동"}</p>
-                  <strong>{activeTrustBand ? `상호 신뢰 · ${activeTrustBand}` : "기록 회수 중"}</strong>
-                </div>
-              </div>
-              <div className="ch01-key-lines" aria-label="핵심 현장 기록">
-                {foldedSummary ? <p data-event-fold-summary="true">{foldedSummary}</p> : null}
-                {keySceneLines.map(({ line, speaker }, index) => (
-                  <p key={`${event.event_id}-key-${index}`} style={foldBody && (foldedSummary || index > 0) ? { display: "none" } : undefined}>
-                    {speaker ? <><strong style={{ color: "var(--gold-color)" }}>{speaker}</strong> “{line}”</> : line}
-                  </p>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          {longSceneNote ? (
-            <p className="event-long-note" data-event-long-note="true">{singlePathChoice ? "본문 아래로 이어지는 길이 있습니다" : `본문 아래에 선택 ${choiceBandCount}개`}</p>
-          ) : null}
-          {!isCh01VerticalSlice ? <div className="scene-stack scrollbar-hide novel-scene-stack">
-            {foldedSummary ? <section className="scene-block narration"><p data-event-fold-summary="true">{foldedSummary}</p></section> : null}
+          <div className="scene-stack scrollbar-hide novel-scene-stack">
             {isCompactOutcome ? (
               <OutcomeCopyReceipt summary={outcomeCopy.summary} bodyLines={outcomeCopy.bodyLines} />
             ) : hasAuthoredSceneBlocks
@@ -1632,16 +1488,17 @@ const EventScreenBody: React.FC = () => {
                     data-reveal-waiting={paragraphWaiting(coreLineOrdinal.get(`${block.block_id}::0`), sceneLineOrder.get(`${block.block_id}::0`)) ? "true" : undefined}
                     data-speaker-id={block.speaker_id ?? undefined}
                     data-speaker-visual={visual.kind}
-                    style={{ animationDelay: `${bIdx * 120}ms`, ...(paragraphWaiting(coreLineOrdinal.get(`${block.block_id}::0`), sceneLineOrder.get(`${block.block_id}::0`)) || (foldBody && (foldedSummary || bIdx > 0)) ? { display: "none" } : {}) }}
+                    data-speaking={speaking?.eventId === event.event_id && speaking.blockId === block.block_id ? "true" : undefined}
+                    style={{ animationDelay: `${bIdx * 120}ms`, ...(paragraphWaiting(coreLineOrdinal.get(`${block.block_id}::0`), sceneLineOrder.get(`${block.block_id}::0`)) ? { display: "none" } : {}) }}
                   >
                     {speakerLabel ? (
                       <header className="scene-speaker-row">
                         {visual.src ? <span className="scene-speaker-avatar"><img className="scene-speaker-bust" src={visual.src} alt={`${speakerLabel} 초상`} /></span> : null}
                         {visual.kind === "neutral-silhouette" ? <span className="scene-speaker-silhouette" role="img" aria-label={visual.label ?? undefined} /> : null}
-                        <p className="scene-speaker">[{speakerLabel}]</p>
+                        <p className="scene-speaker">{speakerLabel}</p>
                         {speakerId && hasTrackedTrust(speakerId) ? (
                           <div className="trust-indicator" title={`${speakerLabel} 상호 신뢰: ${trustBand}`}>
-                            <span className="eyebrow">상호 신뢰 · {trustBand}</span>
+                            <span className="eyebrow">신뢰 {trustBand}</span>
                             <div className="trust-meter" role="img" aria-label={`${speakerLabel} 신뢰도 ${trustValue}%`}>
                               <div style={{ width: `${trustValue}%` }} />
                             </div>
@@ -1669,7 +1526,7 @@ const EventScreenBody: React.FC = () => {
                     </section>
                   ) : null}
                   {bodyLines.map((line, index) => (
-                    <section key={`${event.event_id}-body-${index}`} className="scene-block fx-scene-block narration" style={paragraphWaiting(index + (outcomeSceneLead ? 1 : 0) + 1) || (foldBody && (foldedSummary || index > 0)) ? { display: "none" } : undefined}>
+                    <section key={`${event.event_id}-body-${index}`} className="scene-block fx-scene-block narration" style={paragraphWaiting(index + (outcomeSceneLead ? 1 : 0) + 1) ? { display: "none" } : undefined}>
                       <p>
                         <Typewriter text={line} speed={TYPING_MS_PER_LETTER_BODY * typingPlan.scale} delay={TYPING_PARAGRAPH_GAP_MS} hold={revealCompleted < index + (outcomeSceneLead ? 1 : 0) + 1} onComplete={markRevealComplete} instant={revealSkipped} />
                       </p>
@@ -1677,24 +1534,9 @@ const EventScreenBody: React.FC = () => {
                   ))}
                 </>
               )}
-          </div> : null}
-          {foldReady && bodyFoldable && !foldKeptQuiet ? (
-            <div className="event-body-actions">
-              <button
-                type="button"
-                className="event-body-toggle"
-                data-event-body-toggle={foldBody ? "closed" : "open"}
-                aria-expanded={!foldBody}
-                onClick={(clickEvent) => { clickEvent.stopPropagation(); if (!foldBody) foldDecisionRef.current = { eventId: event.event_id, keep: false }; setBodyOpenFor(foldBody ? event.event_id : null); bumpFoldDecision(); }}
-              >
-                <span>{foldBody ? (isCh01VerticalSlice ? "핵심 줄 더 보기" : "본문 전체 보기") : isCh01VerticalSlice ? "핵심 줄 접기" : "본문 접기"}</span>
-                <span className="event-body-more" aria-hidden="true">{foldBody ? "▾" : "▴"}</span>
-              </button>
-              {isCh01VerticalSlice && foldBody ? (
-                <button type="button" className="event-body-toggle event-body-jump" onClick={goToChoices}>선택으로 ↓</button>
-              ) : null}
-            </div>
-          ) : null}
+          </div>
+          {/* r270: the carry-over of the last chapter follows the scene it opens; it used to stand between the title and the text. */}
+          {revealDone ? <RouteSummaryReceipt event={event} stats={stats} /> : null}
           {outcomeRouteShift ? (
             <p className="outcome-route-shift" data-outcome-route-shift="true">
               <span className="eyebrow">경로가 기울었다</span>
@@ -1703,27 +1545,8 @@ const EventScreenBody: React.FC = () => {
             </p>
           ) : null}
           {isOutcome && !isCompactOutcome ? <OutcomeAccessibilityStatus summary={outcomeCopy.summary} bodyLines={outcomeCopy.bodyLines} /> : null}
-          {carryLine && !isCompactOutcome ? (
-            phoneLayout ? (
-              <div className="event-carry-line is-folding" data-event-carry-line="true" data-carry-fold={carryOpenFor === event.event_id ? "open" : "closed"}>
-                <button
-                  type="button"
-                  className="event-carry-toggle"
-                  aria-expanded={carryOpenFor === event.event_id}
-                  aria-controls="event-carry-text"
-                  onClick={(clickEvent) => { clickEvent.stopPropagation(); setCarryOpenFor(carryOpenFor === event.event_id ? null : event.event_id); }}
-                >
-                  <span className="eyebrow">{isOutcome ? "이 장면이 남기는 것" : "이 선택이 남기는 것"}</span>
-                  <span className="event-carry-more" aria-hidden="true">{carryOpenFor === event.event_id ? "접기" : "펴기"}</span>
-                </button>
-                <p id="event-carry-text" className="event-carry-text" hidden={carryOpenFor !== event.event_id}>{carryLine}</p>
-              </div>
-            ) : (
-              <p className="event-carry-line" data-event-carry-line="true">
-                <span className="eyebrow">{isOutcome ? "이 장면이 남기는 것" : "이 선택이 남기는 것"}</span>
-                {carryLine}
-              </p>
-            )
+          {carryLine && isOutcome && !isCompactOutcome && revealDone ? (
+            <p className="event-carry-line" data-event-carry-line="true"><span className="eyebrow">이 장면이 남기는 것</span>{carryLine}</p>
           ) : null}
           {inlineBandShown ? (
             <div ref={inlineBandRef} className="event-inline-band" data-event-inline-band="true" data-event-inline-band-count={choiceBandCount} onClick={(clickEvent) => clickEvent.stopPropagation()}>
@@ -1738,37 +1561,6 @@ const EventScreenBody: React.FC = () => {
         {/* r223 (rubric 26): while the scene types the choice rail is not drawn on the stacked (<= 900px) layout: the cards sat on the first screen and the growing text pushed them down by up to 800px.
             The fixed 「선택 N개」 bar stands in for them (a tap finishes the text and scrolls to the cards); when the text is done the rail appears in its final place and nothing under it moves. */}
         <aside className="event-side novel-choice-rail" data-reveal-hold={!revealDone && !isOutcome ? "true" : undefined}>
-          {isCh01VerticalSlice ? (
-            <details className="ch01-full-record tactical-frame">
-              <summary>현장 기록 전체 보기</summary>
-              <div className="scene-stack scrollbar-hide novel-scene-stack">
-                {hasAuthoredSceneBlocks
-                  ? coreSceneBlocks.map(renderRecordBlock)
-                  : bodyLines.map((line, index) => <section key={`${event.event_id}-body-${index}`} className="scene-block narration"><p>{line}</p></section>)}
-              </div>
-            </details>
-          ) : null}
-
-          {ch01Cue && !isOutcome ? (
-            <section className="first-run-cue tactical-frame" aria-label="제1장 첫 목표">
-              <header>
-                <div>
-                  <p className="panel-label">제1장 첫 목표</p>
-                  <strong>{ch01Cue.focus}</strong>
-                </div>
-                <span className="first-run-progress">{ch01Cue.step}/3</span>
-              </header>
-              <ol>
-                {ch01Cue.targets.map((target, index) => (
-                  <li key={target} className={index + 1 === ch01Cue.step ? "current" : index + 1 < ch01Cue.step ? "done" : undefined}>
-                    <span>{index + 1}</span>
-                    {target}
-                  </li>
-                ))}
-              </ol>
-            </section>
-          ) : null}
-
           {isOutcome && outcomeChoice ? (
             <OutcomeProgressionControl
               kind={outcomeKind ?? "merge-safe"}
@@ -1805,8 +1597,6 @@ const EventScreenBody: React.FC = () => {
                 다시 수색 · 어느 카드를 골라도 추가 탐색 1회를 씁니다(수색을 멈추는 카드 포함). {searchesLeft}회 → {searchesLeft - 1}회 · {searchHasGoal ? "필수 목표에 관련된 카드가 있습니다" : "필수 목표는 늘지 않습니다"}
               </p>
             ) : null}
-            {termNote ? <p className="choice-coach choice-term-note tactical-frame" data-part1-term-note={termNote.key} role="note">{termNote.short}</p> : null}
-            {endingShiftNote ? <p className="choice-ending-shift-note" data-choice-ending-shift-note="true">{endingShiftNote}</p> : null}
             <nav
               ref={choiceListRef}
               id={isCh01VerticalSlice ? "ch01-choice-list" : undefined}
@@ -1826,9 +1616,17 @@ const EventScreenBody: React.FC = () => {
               // Now only a real lock disables the button; a tap during the reveal finishes the text (the second tap chooses). selectChoice still refuses before revealDone.
               const revealing = !revealDone;
               const disabled = !enabled || pendingChoiceId !== null;
-              // Gamer review 22/24: a foldable card leads with the action sentence; the cost sentence returns with 「+N 상세」 (chips already carry the numbers).
-              const cardFoldable = chipList(choice, event, { stats, flags, inventory }, repeatVisit).length > 3;
+              // r270: a card is its action, one preview sentence and three chips at most; the rest of the preview and the other chips open in place and stay in the accessible name.
+              const chips = chipList(choice, event, { stats, flags, inventory }, repeatVisit);
               const cardExpanded = chipsExpanded[choice.choice_id] === true;
+              const preview = strainDisplayName(choice.preview ?? "").trim();
+              const previewFirst = previewLead(preview);
+              const previewRest = preview.slice(previewFirst.length).trim();
+              const grantedNames = new Set((choice.effects ?? []).filter((effect) => effect.op === "grant_item").map((effect) => contentLoader.getItem(String(effect.target ?? "").replace(/^item:/u, ""))?.name_ko));
+              const kit = chips.filter((chip) => chip.tone === "gain" && grantedNames.has(chip.label));
+              const others = chips.filter((chip) => !kit.includes(chip));
+              const chipView = kit.length >= 3 && !cardExpanded ? [...others.slice(0, 2), { label: "받는 물자", value: `${kit.length}종`, tone: "gain" }, ...others.slice(2), ...kit] : chips;
+              const foldedChips = Math.max(0, chipView.length - 3);
               const endingShift = isSinglePathCard ? null : endingShifts.get(choice.choice_id) ?? null;
               return (
                 <button
@@ -1846,28 +1644,24 @@ const EventScreenBody: React.FC = () => {
                   aria-disabled={disabled || revealing}
                   style={{ animationDelay: `${idx * 90}ms` }}
                 >
-                  <span className="choice-intent" data-choice-key={idx < 9 ? idx + 1 : undefined}>{isSinglePathCard ? "한 갈래 길 · 누르지 않아도 이어집니다" : choiceStartsEncounter(event, choice) ? "교전 선택" : "현장 선택"}</span>
-                  <strong>{choice.label}</strong>
+                  <strong className="choice-label" data-choice-key={idx < 9 ? idx + 1 : undefined}>{choice.label}{!isSinglePathCard && choiceStartsEncounter(event, choice) ? <span className="choice-fight-tag"> 교전 선택</span> : null}</strong>
                   {isSinglePathCard ? (
                     <>
-                      {choice.preview ? <small className="choice-preview-full">{strainDisplayName(choice.preview)}</small> : null}
+                      {preview ? <small className="choice-preview-line">{previewFirst}{previewRest ? <span className={cardExpanded ? undefined : "choice-preview-rest"}> {previewRest}</span> : null}</small> : null}
                       {voiceLinesPending || !autoAdvance || singlePathFocused || modalOpen ? null : <span key={`armed-${event.event_id}-${pageVisible ? "on" : "off"}`} className="single-path-timer" aria-hidden="true" style={{ animationDuration: `${singlePathAdvanceDelay}ms` }} />}
                       {/* Gamer review 7: the note repeated the card's own head line ("자동 진행 경로") in a 60-character sentence;
                           it now says only when the scene moves on and that a tap moves it now. */}
-                      <small id="single-path-note" className="single-path-note" data-single-path-voice-hold={voiceLinesPending ? "true" : undefined}>{voiceLinesPending
+                      <small id="single-path-note" className="single-path-note" data-single-path-voice-hold={voiceLinesPending ? "true" : undefined}>한 갈래 길 · {voiceLinesPending
                         ? "대사가 끝나면 이어집니다 · 누르면 바로 진행"
                         : !autoAdvance ? "자동 진행 꺼짐 · 누르면 진행"
                         : singlePathFocused || modalOpen ? "잠시 멈춤 · 누르면 진행"
                         : <>{Math.ceil(singlePathAdvanceDelay / 1000)}초 뒤 이어집니다 · 누르면 바로 진행</>}</small>
                     </>
-                  ) : choice.preview ? (
-                    <>
-                      <small className="choice-preview-full" data-preview-mode={cardFoldable && !cardExpanded ? "lead" : "full"}>{strainDisplayName(cardFoldable && !cardExpanded ? previewLead(choice.preview) : choice.preview)}</small>
-                      <small className="choice-preview-compact">{compactChoicePreview(choice)}</small>
-                    </>
+                  ) : preview ? (
+                    <small className="choice-preview-line" data-preview-mode={previewRest && !cardExpanded ? "lead" : "full"}>{previewFirst}{previewRest ? <span className={cardExpanded ? undefined : "choice-preview-rest"}> {previewRest}</span> : null}</small>
                   ) : null}
                   {/* r214 (decision 3-2): on a chapter 5 branch card, what this choice does to the ending the record leans to (the briefing line's row). */}
-                  {enabled && endingShift && !endingShift.silent ? <span className="choice-ending-shift" data-choice-ending-shift={endingShift.verdict}>{endingShift.text}</span> : null}
+                  {enabled && endingShift ? <span className="choice-ending-shift" data-choice-ending-shift={endingShift.verdict}>{endingShift.text}</span> : null}
                   {enabled && deadlineLeads.has(choice.choice_id) ? (() => {
                     const lead = deadlineLeads.get(choice.choice_id)!;
                     const quest = chapter?.quest_tracks?.find((entry) => entry.quest_track_id === lead.questId);
@@ -1888,33 +1682,36 @@ const EventScreenBody: React.FC = () => {
                     );
                   })()}
                   <span className="choice-chip-row">
-                    {(() => {
-                      const chips = chipList(choice, event, { stats, flags, inventory }, repeatVisit);
-                      const expanded = chipsExpanded[choice.choice_id] === true;
-                      // a11y: a focusable control nested in the choice button was flattened by screen readers and added a
-                      // stray Tab stop. Every chip is now always in the card's accessible name; chips past the third are
-                      // visually tucked away until the card is expanded (mouse/touch 「+N 상세」) or keyboard-focused.
-                      return (
-                        <>
-                          {chips.map((chip, chipIndex) => (
-                            <span key={`${choice.choice_id}-${chip.label}-${chipIndex}`} className={`choice-chip choice-chip-${chip.tone}${chipIndex >= 3 && !expanded ? " choice-chip-extra" : ""}`}>
-                              <em>{chip.label}</em>{chip.value}
-                            </span>
-                          ))}
-                          {chips.length > 3 && !expanded ? (
-                            <span className="choice-chip choice-chip-more" aria-hidden="true" data-choice-chips-more={chips.length - 3}
-                              onClick={(clickEvent) => { clickEvent.stopPropagation(); setChipsExpanded((value) => ({ ...value, [choice.choice_id]: true })); }}>
-                              상세
-                            </span>
-                          ) : null}
-                        </>
-                      );
-                    })()}
+                    {/* a11y: a focusable control inside the card's button was flattened by screen readers and added a stray Tab stop, so the opener is a plain span: every chip is in the card's name, and keyboard focus shows them all. */}
+                    {chipView.map((chip, chipIndex) => (
+                      <span key={`${choice.choice_id}-${chip.label}-${chipIndex}`} className={`choice-chip choice-chip-${chip.tone}${chipIndex >= 3 && !cardExpanded ? " choice-chip-extra" : ""}`}>
+                        <em>{chip.label}</em>{chip.value}
+                      </span>
+                    ))}
+                    {(foldedChips > 0 || previewRest) && !cardExpanded ? (
+                      <span className="choice-chip choice-chip-more" aria-hidden="true" data-choice-chips-more={foldedChips}
+                        onClick={(clickEvent) => { clickEvent.stopPropagation(); setChipsExpanded((value) => ({ ...value, [choice.choice_id]: true })); }}>
+                        {foldedChips > 0 ? `외 ${foldedChips}가지 펼치기` : "펼치기"}
+                      </span>
+                    ) : null}
                   </span>
                 </button>
               );
               })}
             </nav>
+            {/* r270: one fold for the scene's side notes. A word's note counts as read once the fold was open when a card was chosen. */}
+            <details className="event-ref-fold" data-event-ref-fold="true" open={refOpenFor === event.event_id} onToggle={(toggleEvent) => { const open = toggleEvent.currentTarget.open; setRefOpenFor((current) => (open ? event.event_id : current === event.event_id ? null : current)); }}>
+              <summary>참고<span>{[carryLine ? "이 선택이 남기는 것" : null, singlePathFork ? "다음 갈림길" : null, ch01Cue ? "첫 목표" : null, termNote ? termNote.label : null].filter(Boolean).join(" · ")}</span></summary>
+              <dl>
+                {carryLine ? <div data-event-carry-line="true"><dt>이 선택이 남기는 것</dt><dd>{carryLine}</dd></div> : null}
+                {singlePathFork ? <div data-single-path-fork="true"><dt>다음 갈림길</dt><dd>{singlePathFork.labels.map((label) => `「${label}」`).join(" 또는 ")}{singlePathFork.more > 0 ? ` 외 ${singlePathFork.more}가지` : ""}</dd></div> : null}
+                {failChip ? <div data-event-fail-chip={failChip.kind}><dt>{failChip.text}</dt><dd>{failChip.title}</dd></div> : null}
+                <div><dt>시점</dt><dd>{PLAYER_ROLE_LABEL} {PLAYER_CALLSIGN}</dd></div>
+                {ch01Cue ? <div data-first-run-cue="true"><dt>제1장 첫 목표 {ch01Cue.step}/3</dt><dd>{ch01Cue.focus}. {ch01Cue.targets.map((label, index) => `${index + 1} ${label}`).join(" → ")}</dd></div> : null}
+                {termNote ? <div data-part1-term-note={termNote.key}><dt>{termNote.label}</dt><dd>{termNote.short}</dd></div> : null}
+              </dl>
+              <Part1AtmosphereFoldLine />
+            </details>
             </>
           )}
         </aside>

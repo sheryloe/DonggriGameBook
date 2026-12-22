@@ -159,7 +159,7 @@ export const StatsModal: React.FC = () => {
         </div>
 
         {/* r216 (gap #15): one place that says what the words mean; closed by default, the first card that carries one of them points here. */}
-        <StatsFold title="용어 풀이" hint="누적 부담 · 경로 축 · 압박 · 오염 · 기력">
+        <StatsFold title="용어 풀이" hint="누적 부담 · 경로 · 압박 · 오염 · 기력">
           <dl className="stats-terms" data-part1-term-guide="true">
             {TERM_GUIDE.map((term) => (
               <div key={term.key} data-term={term.key}>

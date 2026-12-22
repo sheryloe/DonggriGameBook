@@ -8,16 +8,8 @@ import { chapterLabel, strainDisplayName } from "../utils/koreanLabels";
 import { playChoiceSelect, stopEmergencyHum } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
 import { isMedicalSupply } from "../utils/itemSemantics";
-import { getSafehouseRestAvailability, recoveryWarningText, SAFEHOUSE_REST_BUDGET_MAX } from "../utils/safehouseRest";
+import { getSafehouseRestAvailability, recoveryWarningText, REST_OPTIONS, restGains, SAFEHOUSE_REST_BUDGET_MAX, type RestOption } from "../utils/safehouseRest";
 import "../styles/ending-safehouse-polish.css";
-
-// Mirror gameStore.restAtSafehouse. Show only changes that fit within the current stat limits.
-const REST_OPTIONS = [
-  { kind: "short", label: "짧은 휴식", hours: 2, injury: 12, infection: 0, stamina: 24, mental: 8, noise: 4 },
-  { kind: "medical", label: "응급 처치", hours: 3, injury: 25, infection: 10, stamina: 12, mental: 6, noise: 2 },
-  { kind: "overnight", label: "하룻밤 쉼", hours: 10, injury: 35, infection: 8, stamina: 48, mental: 28, noise: 15 },
-] as const;
-type RestOption = (typeof REST_OPTIONS)[number];
 
 // Gamer review 37/46: with no medical supply the card only said "의료 물자 1개가 필요하다" — not what counts, where it
 // comes from, or what it would cost in time, while the other two cards state their hours.
@@ -87,18 +79,7 @@ export const SafehouseScreen: React.FC = () => {
   const medicalMissing = !medicalToUse && /의료/u.test(availability.medical.reason);
   const restRemaining = availability.short.remaining;
   const [armedRest, setArmedRest] = React.useState<RestOption["kind"] | null>(null);
-  const restEffects = (option: RestOption) => {
-    const changes = [
-      ["부상", -Math.min(injury, option.injury)],
-      ["감염 위험", -Math.min(infection, option.infection)],
-      ["오염", -Math.min(Number(stats.contamination ?? 0), option.infection)],
-      ["기력", Math.min(Number(stats.maxStamina ?? 100) - stamina, option.stamina)],
-      ["판단력", Math.min(Number(stats.maxMental ?? 100) - mental, option.mental)],
-      ["소음", -Math.min(Number(stats.noise ?? 0), option.noise)],
-    ] as const;
-    return changes.filter(([, delta]) => delta !== 0)
-      .map(([label, delta]) => `${label} ${delta > 0 ? "+" : ""}${delta}`).join(" · ");
-  };
+  const restEffects = (option: RestOption) => restGains(option, stats).map(({ label, delta }) => `${label} ${delta > 0 ? "+" : ""}${delta}`).join(" · ");
 
   useEffect(() => {
     stopEmergencyHum();

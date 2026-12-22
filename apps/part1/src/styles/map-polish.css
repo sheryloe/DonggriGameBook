@@ -492,3 +492,12 @@
   .part1-app[data-screen-id="CHAPTER_MAP"] .ambient-container .particle,
   .part1-app[data-screen-id="CHAPTER_MAP"] .ambient-container .ambient-field::before { content: none; animation: none; }
 }
+
+/* ===== r270 ===== */
+.map-screen .map-rest-advice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; padding: 8px 12px; border-left: 3px solid var(--gold-color); background: rgba(218, 178, 92, 0.1); line-height: 1.5; word-break: keep-all; }
+.map-screen .map-rest-advice > p { margin: 0; flex: 1 1 14em; min-width: 0; color: var(--text-main); font-size: max(0.92rem, 13px); line-height: 1.5; }
+.map-mobile-next-summary small.map-mobile-next-rest { display: block !important; overflow: visible !important; -webkit-line-clamp: none !important; line-clamp: none !important; color: var(--text-main) !important; }
+@media (max-width: 1199px) { .map-screen .map-rest-advice { flex-wrap: nowrap; } .map-screen .map-rest-advice > p { flex: 1 1 0; } .map-screen .map-rest-advice > button { width: auto !important; flex: 0 0 auto; padding-inline: 10px; } }
+.map-screen .map-info .route-goal__fold > summary { flex-wrap: wrap; }
+.map-screen .map-info .map-rest-advice > button { flex: 1 1 100%; }
+.map-screen .map-rest-advice > button { flex: none; min-height: 44px; min-width: 88px; }

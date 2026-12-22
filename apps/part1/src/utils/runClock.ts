@@ -26,6 +26,44 @@ export function markRunStarted(restart = false): void {
     localStorage.setItem(RUN_START_KEY, String(Date.now()));
     writeActive({ run: 0, chapters: {} });
   } catch { /* storage unavailable */ }
+  if (restart) writeRouteGoal(null);
+}
+
+// r270: the ending path the player aims at, kept per browser beside the save (the save format is unchanged). It counts only for the run start it was picked in; a new game clears it above,
+// and importing a save clears it (App.tsx). A chapter restart, a reload and 「작전 계속」 keep both keys. When localStorage is blocked the pick lives in memory for this page.
+const ROUTE_GOAL_KEY = "donggri-part1-route-goal-v1";
+let routeGoalMemory: { run: string; id: string | null } | null = null;
+const routeGoalListeners = new Set<() => void>();
+
+function currentRunKey(): string {
+  try { return localStorage.getItem(RUN_START_KEY) ?? ""; } catch { return ""; }
+}
+
+export function readRouteGoal(): string | null {
+  const run = currentRunKey();
+  if (routeGoalMemory) return routeGoalMemory.run === run ? routeGoalMemory.id : null;
+  try {
+    const parsed = JSON.parse(localStorage.getItem(ROUTE_GOAL_KEY) ?? "null");
+    return parsed && parsed.run === run && typeof parsed.id === "string" ? parsed.id : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeRouteGoal(id: string | null): void {
+  const record = { run: currentRunKey(), id };
+  try {
+    localStorage.setItem(ROUTE_GOAL_KEY, JSON.stringify(record));
+    routeGoalMemory = null;
+  } catch {
+    routeGoalMemory = record;
+  }
+  for (const listener of routeGoalListeners) listener();
+}
+
+export function subscribeRouteGoal(listener: () => void): () => void {
+  routeGoalListeners.add(listener);
+  return () => { routeGoalListeners.delete(listener); };
 }
 
 /** Minutes since this record started, or null when the clock never started or the stored value is unusable. */

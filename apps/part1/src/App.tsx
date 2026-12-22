@@ -8,7 +8,7 @@ import { useHudDockSlot } from "./components/AutosaveBadge";
 import { SfxDirector } from "./components/SfxDirector";
 import { hardResetPart1Run, PART1_CONTENT_REVISION, PART1_SAVE_KEY, useGameStore } from "./store/gameStore";
 import { chapterLabel } from "./utils/koreanLabels";
-import { markRunStarted, startActiveClock } from "./utils/runClock";
+import { markRunStarted, startActiveClock, writeRouteGoal } from "./utils/runClock";
 import { exportPart1SaveText, getPart1LastSaveFailed, getPart1SaveState, importPart1SaveFile, markPart1SaveOwnedByOtherTab, part1SaveFileProblem, part1SaveSameProgress, type Part1SaveStateDetail } from "./store/part1SafeStorage";
 import { contentLoader, isPart1StaleReleaseDetail, type GameContentBundle } from "./loaders/contentLoader";
 import { part1RuntimeClosureRecoveryMessage } from "./loaders/runtimeClosure";
@@ -321,7 +321,7 @@ function interruptedFightDestination(store: ReturnType<typeof useGameStore.getSt
 
 // r216 (gap #25): the settings panel's 「만든 것 · 버전」. The release number is the one hand-kept value here; the content and media ids come from the build's own runtimeClosure.json,
 // and the credit sentences are read from the same public/media-rights.json the footer notice and /service-info.html are built from (nothing is retyped, so it cannot drift from it).
-const PART1_RELEASE_LABEL = "r269";
+const PART1_RELEASE_LABEL = "r270";
 interface MediaRightsFile { declarations?: { art?: string; tts?: string; bgm_sfx?: string }; counts?: Record<string, number>; release_boundary?: string }
 function shortClosureId(value: string): string {
   const parts = String(value ?? "").split("-");
@@ -394,7 +394,8 @@ const SettingsSaveTransfer: React.FC = () => {
   const applyImport = () => {
     if (!pending) return;
     const result = importPart1SaveFile(window.localStorage, PART1_SAVE_KEY, pending);
-    if (result.ok) { window.location.reload(); return; }
+    // r270: the aimed path belongs to the record that was in use, not to the imported one.
+    if (result.ok) { writeRouteGoal(null); window.location.reload(); return; }
     setPending(null);
     setNotice(result.reason);
   };
@@ -1242,7 +1243,8 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
           {!showResumeGate && !isCinematicPrologue ? <AxisShiftToast /> : null}
           {!showResumeGate && !isCinematicPrologue && currentScreenId !== "RESULT" && currentScreenId !== "FAILURE" ? (
             <div className="part1-receipt-strip" data-part1-receipt-strip="true">
-              <LastChoiceReceiptPanel />
+              {/* r270: on a scene the 「방금 선택」 strip stands under the cards, so nothing but the picture and the title is above the text. */}
+              {currentScreenId === "EVENT" ? null : <LastChoiceReceiptPanel />}
               <CombatRewardReceiptPanel />
             </div>
           ) : null}
@@ -1318,6 +1320,7 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
               </ScreenContent>
             </React.Suspense>
           )}
+          {!showResumeGate && currentScreenId === "EVENT" ? <div className="part1-receipt-strip part1-receipt-strip--after"><LastChoiceReceiptPanel /></div> : null}
         </div>
       </ErrorBoundary>
       {!showResumeGate ? <InventoryModal /> : null}

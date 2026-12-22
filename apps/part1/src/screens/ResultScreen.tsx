@@ -18,7 +18,7 @@ import { EvidenceArchive } from "../components/EvidenceArchive";
 import { ReplayDiscoveryArchive } from "../components/ReplayDiscoveryArchive";
 import { recordPart1ReplayDiscovery } from "../utils/replayDiscovery";
 import { getPart1EndingCoda } from "../content/part1EndingCoda";
-import { EndingCompass, ENDING_SCENE_HINT, endingLean, endingMissedChoiceLines, endingNameFor, endingRecordFacts } from "../components/EndingCompass";
+import { EndingCompass, ENDING_SCENE_HINT, endingLean, endingMissedChoiceLines, endingNameFor, endingRecordFacts, goalPlaceOf, goalStateOf, RouteGoalSettlement, useRouteGoal } from "../components/EndingCompass";
 import { activeMinutes, formatMinutes, markRunStarted, runMinutes } from "../utils/runClock";
 import { EndingCodaPanel } from "../components/EndingCodaPanel";
 import { findReachableMapPath } from "../utils/chapterMapLayout";
@@ -137,7 +137,11 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const endingRoute = ending && endingLean(chapter.ending_matrix ?? [], ending.endingId);
   // r261: the facts beside the route words (김아라, 증거) that the reached ending's own conditions asked for.
   const endingFacts = ending?.basis === "conditions" ? endingRecordFacts(chapter.ending_matrix ?? [], ending.endingId, stats, false) : [];
-  const missedChoiceLines = ending?.closestNote ? endingMissedChoiceLines((id) => contentLoader.getChapter(id), ending.unmetConditions, { stats: stats as Record<string, unknown>, flags, completedEvents }) : [];
+  // r270: the path aimed at against the ending reached. When they differ, the lines name the scenes that settled what the aimed path lacks.
+  const goalId = useRouteGoal();
+  const aimed = isLastChapter && ending ? goalStateOf(chapter?.ending_matrix, goalId, { stats: stats as Record<string, unknown>, flags, inventory }, goalPlaceOf(store, true)) : null;
+  const aimedElsewhere = Boolean(aimed && aimed.id !== ending?.endingId);
+  const missedChoiceLines = aimedElsewhere ? endingMissedChoiceLines((id) => contentLoader.getChapter(id), aimed!.unmet, { stats: stats as Record<string, unknown>, flags, completedEvents }) : ending?.closestNote ? endingMissedChoiceLines((id) => contentLoader.getChapter(id), ending.unmetConditions, { stats: stats as Record<string, unknown>, flags, completedEvents }) : [];
   const endingReasonRows = ending?.reasons.map((reason) => {
     // r267: the lane line about publishing contradicts a record that kept the data private.
     if (reason === "공개를 받아 줄 곳이 있어야 증언이 남는다." && stats["route.truth"] !== "truth") return null;
@@ -195,6 +199,13 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
     // 2026-10-03 (row 66): 「이 장 변화 없음」 wrapped to two lines in a 375px tile; 「이 장 그대로」 says the same in one.
     return delta === 0 ? "이 장 그대로" : `이 장 ${delta > 0 ? "+" : ""}${delta}`;
   };
+  // r270: the settlement's first screen lists only what this chapter moved. 부상·감염 위험·소음 going up, or 기력·판단력 going down, is marked.
+  const changedValues = startStats
+    ? ([["부상", "injury", injury, "%", 1], ["감염 위험", "infection", infection, "%", 1], ["기력", "stamina", stamina, "%", -1], ["판단력", "mental", mental, "%", -1], ["소음", "noise", noise, "", 1]] as const).flatMap(([label, key, now, unit, bad]) => {
+      const before = Math.round(Number(startStats[key] ?? (key === "infection" ? startStats.contamination : 0) ?? 0));
+      return before === now ? [] : [{ label, text: `${before} → ${now}${unit}`, worse: (now - before) * bad > 0 }];
+    })
+    : [];
   const deadlineFailures = failedQuestIds.filter((id) => store.questTerminalStates[id]?.reason !== "mission_failure");
   const failedThisChapter = chapterStart
     ? deadlineFailures.filter((id) => !((chapterStart.failedQuestIds as string[] | undefined) ?? []).includes(id)).length
@@ -265,11 +276,6 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         ? `필수 목표는 정리됐습니다. ${closedNames}은 기록에 남고, 다음 구역으로 가는 데는 영향이 없습니다.`
         : "필수 목표가 정리됐습니다. 다음 구역으로 넘어가도 기록 손실이 없습니다.";
   // WI-184 (C-23): the intro panel names the next action; the verdict panel below keeps the full sentence.
-  const readinessSummary = isLastChapter
-    ? "후일담과 최종 기록을 읽고 저장하세요."
-    : hasIncompleteRequired
-      ? canComplementOnMap ? "지도에서 보완하거나, 손실을 안고 다음 구역으로 이동" : "손실을 안고 다음 구역으로 이동"
-      : "다음 구역으로 이동";
   const advanceLabel = isLastChapter
     ? hasIncompleteRequired ? "불완전 기록으로 최종 기록 보기" : "최종 기록 보기"
     : hasIncompleteRequired ? "손실 기록하고 다음 구역 이동" : "다음 구역으로 이동";
@@ -580,6 +586,13 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           ) : null}
           {ending ? <p className="muted-copy">하항은 판교를 떠난 일행이 기록을 들고 향하는 다음 목적지입니다.</p> : null}
           {ending?.closestNote ? <p className="result-ending-basis" data-part1-ending-basis={ending.basis} style={{ margin: "6px 0 0", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)" }}>{ending.closestNote}</p> : null}
+          {aimed ? (
+            <p className="result-aimed-path" data-part1-aimed-path={aimedElsewhere ? "missed" : "reached"}>
+              {aimedElsewhere
+                ? `노렸던 길은 ${aimed.name}(조건 ${aimed.met}/${aimed.total}), 닿은 결말은 「${ending!.title}」입니다.${missedChoiceLines.length ? " 갈라진 곳:" : aimed.needs.length ? ` 모자란 것: ${aimed.needs.join(" · ")}` : aimed.rival ? " 두 결말의 조건이 함께 갖춰져 이 결말이 먼저였습니다." : ""}`
+                : `노렸던 길에 닿았습니다. 조건 ${aimed.met}/${aimed.total}${aimed.needs.length && !ending?.closestNote ? ` · 모자란 것: ${aimed.needs.join(" · ")}` : ""}`}
+            </p>
+          ) : null}
           {/* r267: which card settled each missing condition, and the card of the same scene that fills it. */}
           {missedChoiceLines.length ? (
             <ul className="result-ending-basis" data-part1-ending-missed-choices="true" style={{ margin: "6px 0 0", paddingLeft: "18px", textAlign: "left", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)" }}>
@@ -628,29 +641,38 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
               이번 기록 {activeRunMinutes === null ? "경과" : "활동"} {formatMinutes(playedMinutes)} · 게임 안에서 {Math.round(Number(store.elapsedHours ?? 0))}시간
             </p>
           ) : null}
-          {!isLastChapter && chapterMinutes !== null ? (
-            <p className="result-run-length" data-part1-chapter-minutes={chapterMinutes} style={{ marginTop: "10px", color: "var(--text-muted)", fontSize: "0.9rem" }}>
-              이 장 활동 {formatMinutes(chapterMinutes)} · 게임 안에서 {Math.max(0, Math.round(Number(store.elapsedHours ?? 0) - Number(store.chapterEnteredAt?.[chapter.chapter_id] ?? 0)))}시간
-            </p>
-          ) : null}
         </header>
 
         {/* The ending screen drops this pair: the coda opens with the named reaction and the next step sits right under the
             closing scene (gamer review 96). */}
+        {/* r270: a chapter settlement reads people, the aimed path, what changed, the next button. Everything that did not change, and every explanation, is in 「자세한 정산」 under the button. */}
         {phase >= 1 && !isLastChapter ? (
-          <section className="result-human-next tactical-frame" aria-label="사람에게 남은 결과와 다음 행동">
-            {/* Result review 7: on the ending, the coda panel just below opens with the same named reaction; say it once there. */}
-            {endingCoda ? null : (
-              <div>
-                <h2>사람에게 남은 결과</h2>
-                <p>{humanReaction}</p>
-              </div>
-            )}
+          <section className="result-human-next tactical-frame" aria-label="사람에게 남은 결과">
             <div>
-              <h2>지금 할 일</h2>
-              <p>{readinessSummary}</p>
+              <h2>사람에게 남은 결과</h2>
+              <p>{humanReaction}</p>
             </div>
           </section>
+        ) : null}
+        {phase >= 1 && !isLastChapter ? <RouteGoalSettlement /> : null}
+        {phase >= 1 && !isLastChapter && changedValues.length > 0 ? (
+          <ul className="result-changes" aria-label="이번 장에서 바뀐 값" data-part1-result-changes={changedValues.length}>
+            {changedValues.map((row) => <li key={row.label} data-worse={row.worse ? "true" : undefined}><span>{row.label}</span><b>{row.text}</b></li>)}
+          </ul>
+        ) : null}
+        {phase >= 1 && !isLastChapter && vitalsPeak >= 50 ? <p className="result-stats-limit" data-risk="high">부상이나 감염 위험이 100%가 되면 기록이 끝납니다.</p> : null}
+        {phase >= 1 && !isLastChapter ? (
+          <div className="result-next-note" data-part1-no-return="true">
+            {hasIncompleteRequired ? (
+              <>
+                <p><b>필수 목표 {completedRequiredCount}/{requiredObjectives.length || 0}</b> · 남은 목표</p>
+                <ul className="result-readiness-missing" aria-label="남은 필수 목표">
+                  {requiredObjectiveStates.filter((entry) => !entry.completed).map(({ objective }) => <li key={objective.objective_id}>{objective.text}</li>)}
+                </ul>
+              </>
+            ) : null}
+            <p className="result-no-return-note">다음 구역으로 넘어가면 이 구역으로 돌아올 수 없습니다.</p>
+          </div>
         ) : null}
 
         {/* Gamer review 88: the ending's own cut and coda lead, straight under the title. */}
@@ -769,54 +791,6 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         {ending && phase >= 1 ? <EndingCompass retrospectiveEndingId={ending.endingId} folded /> : null}
         {ending ? <ReplayDiscoveryArchive /> : null}
 
-        {phase >= 1 && !isLastChapter ? statTiles : null}
-        {/* Row 29 (2026-10-03): the failure line was only in tooltips and the death screen; the settlement says it once, next
-            to the two numbers it is about, and louder when either is already past half. */}
-        {phase >= 1 && !isLastChapter && noiseCarryNote ? <p className="result-stats-limit" data-risk={noiseFacts.atLimit ? "high" : "low"} data-part1-result-noise-note="true">{noiseCarryNote}</p> : null}
-        {phase >= 1 && !isLastChapter ? (
-          <p className="result-stats-limit" data-risk={vitalsPeak >= 50 ? "high" : "low"}>
-            {vitalsPeak >= 50
-              ? `부상 ${injury}% · 감염 위험 ${infection}%로 다음 장을 시작합니다. 둘 중 하나가 100%가 되면 그 자리에서 기록이 끝납니다.`
-              : vitalsNoteFull ? "부상과 감염 위험은 다음 장으로 그대로 이어집니다. 둘 중 하나가 100%가 되면 기록이 끝납니다." : `부상 ${injury}% · 감염 위험 ${infection}%로 다음 장을 시작합니다.`}
-          </p>
-        ) : null}
-
-        {phase >= 1 && !isLastChapter ? (
-          <div className={`result-readiness-panel tactical-frame ${hasIncompleteRequired ? "is-incomplete" : "is-complete"}`}>
-            <div>
-              <p className="panel-label">다음 행동 판정</p>
-              <strong>{readinessTitle}</strong>
-            </div>
-            <span className="status-chip">{completedRequiredCount}/{requiredObjectives.length || 0}</span>
-            <p>{readinessCopy}</p>
-            {/* r267: this fact replaced the closing narration of CH01-CH04 (deadlineEventPolicy); it is a system notice, so it stands here, beside the choice between the map and the next place. */}
-            <p className="result-no-return-note" data-part1-no-return="true" style={{ color: "var(--text-muted)" }}>다음 구역으로 넘어가면 이 구역으로 돌아올 수 없습니다.</p>
-            {/* Rows 56/68: the count said 0/3 without saying which; the missing goals are named here, where the player
-                decides between 「지도에서 보완」 and moving on — the separate 「목표 확인」 list below repeated the same three rows. */}
-            {hasIncompleteRequired ? (
-              <ul className="result-readiness-missing" aria-label="남은 필수 목표">
-                {requiredObjectiveStates.filter((entry) => !entry.completed).map(({ objective }) => <li key={objective.objective_id}>{objective.text}</li>)}
-              </ul>
-            ) : null}
-            {!isLastChapter && closedCount > 0 ? (
-              <div className="result-verdict-losses" data-failed-count={failedQuests.length} data-missed-count={missedQuests.length} data-declined-count={declinedQuests.length} data-closed-count={closedCount}>
-                <p className="panel-label" data-part1-closed-summary="true">{closedSummary}</p>
-                <ul>
-                  {declinedQuests.length ? (
-                    <li data-loss="declined"><b>포기한 의뢰 {declinedQuests.length}건</b><span>{declinedQuests.map(({ quest }) => quest.title).join(" · ")}</span></li>
-                  ) : null}
-                  {failedQuests.map(({ quest, failureText }) => (
-                    <li key={quest.quest_track_id} data-loss="failed"><b>{quest.title}</b><span>{failureText ?? "실패"}</span></li>
-                  ))}
-                  {missedQuests.length ? (
-                    <li data-loss="missed"><b>구역을 떠나며 놓침 {missedQuests.length}건</b><span>{missedQuests.map(({ quest }) => quest.title).join(" · ")}</span></li>
-                  ) : null}
-                </ul>
-              </div>
-            ) : null}
-          </div>
-        ) : null}
-
         {!isLastChapter ? savedPanel : null}
         {/* r183 (row 20): the same 「다음 구역으로 이동」 button used to appear here and again at the foot of the page; the one row now sits here and carries 「지도에서 보완」 too. */}
         {/* r268 (r267 eval A2): the row waited for the last reveal step (1.18s, then a 0.46s fade), with nothing on screen saying that a button was coming. It is drawn with the numbers (0.28s); the reveal of the rest goes on under it. */}
@@ -829,8 +803,41 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           </div>
         ) : null}
 
-        {/* Gamer review 56/66: the compass follows the chapter numbers and the continue button, so a phone reaches both first. */}
-        {!isLastChapter && phase >= 1 ? <EndingCompass phoneFold /> : null}
+        {!isLastChapter && phase >= 1 ? (
+          <details className="result-record-fold" data-result-fold="chapter-detail">
+            <summary>
+              <span className="result-record-fold__title">자세한 정산</span>
+              <span className="result-record-fold__meta">{closedCount > 0 ? `닫힌 의뢰 ${closedCount}건 · 모든 수치` : "모든 수치와 활동 시간"}</span>
+            </summary>
+            <div className="result-detail-body">
+              {statTiles}
+              {noiseCarryNote ? <p className="result-stats-limit" data-risk={noiseFacts.atLimit ? "high" : "low"} data-part1-result-noise-note="true">{noiseCarryNote}</p> : null}
+              {vitalsPeak < 50 ? <p className="result-stats-limit" data-risk="low">{vitalsNoteFull ? "부상과 감염 위험은 다음 장으로 그대로 이어집니다. 둘 중 하나가 100%가 되면 기록이 끝납니다." : `부상 ${injury}% · 감염 위험 ${infection}%로 다음 장을 시작합니다.`}</p> : null}
+              <p className="result-stats-limit" data-risk="low"><b>{readinessTitle}</b> · {readinessCopy}</p>
+              {!isLastChapter && closedCount > 0 ? (
+                <div className="result-verdict-losses" data-failed-count={failedQuests.length} data-missed-count={missedQuests.length} data-declined-count={declinedQuests.length} data-closed-count={closedCount}>
+                  <p className="panel-label" data-part1-closed-summary="true">{closedSummary}</p>
+                  <ul>
+                    {declinedQuests.length ? (
+                      <li data-loss="declined"><b>포기한 의뢰 {declinedQuests.length}건</b><span>{declinedQuests.map(({ quest }) => quest.title).join(" · ")}</span></li>
+                    ) : null}
+                    {failedQuests.map(({ quest, failureText }) => (
+                      <li key={quest.quest_track_id} data-loss="failed"><b>{quest.title}</b><span>{failureText ?? "실패"}</span></li>
+                    ))}
+                    {missedQuests.length ? (
+                      <li data-loss="missed"><b>구역을 떠나며 놓침 {missedQuests.length}건</b><span>{missedQuests.map(({ quest }) => quest.title).join(" · ")}</span></li>
+                    ) : null}
+                  </ul>
+                </div>
+              ) : null}
+              {chapterMinutes !== null ? (
+                <p className="result-run-length" data-part1-chapter-minutes={chapterMinutes} style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>
+                  이 장 활동 {formatMinutes(chapterMinutes)} · 게임 안에서 {Math.max(0, Math.round(Number(store.elapsedHours ?? 0) - Number(store.chapterEnteredAt?.[chapter.chapter_id] ?? 0)))}시간
+                </p>
+              ) : null}
+            </div>
+          </details>
+        ) : null}
 
         {/* r166 (rows 20/68): on a phone the five ending record folds sit behind one more line (448px -> 64px); from 721px they stay open. */}
         <EndingRecordGroup enabled={isLastChapter && phase >= 1} openByDefault={metaOpenByDefault}>
