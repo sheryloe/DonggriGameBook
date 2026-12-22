@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { resolvePart1RuntimeAssetUrl } from "@donggrol/app-runtime/part1-assets";
 import { useGameStore } from "../store/gameStore";
@@ -412,13 +412,27 @@ export const ChapterMapScreen: React.FC = () => {
   const currentNode = chapter?.nodes.find((node) => node.node_id === currentNodeId);
   const targetIsHere = Boolean(chapter && pendingTravel?.chapterId === chapter.chapter_id && pendingTravel.targetNodeId === currentNodeId);
   const openableHere = (currentNode?.event_ids ?? []).some((eventId) => !store.completedEvents.includes(eventId) && eventRunner.canOpenEvent(eventId));
+  // r269 (Fable check S4): the goal search and the 「this move closes N required goals」 count ran again on every render, once per place on the board (CH02-CH05 11-17ms, CH01 38ms in Node).
+  // They read only the chapter, the current place and the record, so they are kept until one of those changes; a render for the confirm step, the canvas size or a fold reuses them.
+  const closedByMove = useMemo(() => {
+    const counted = new Map<string, number>();
+    return (toNodeId: string): number => {
+      if (!chapter) return 0;
+      let closed = counted.get(toNodeId);
+      if (closed === undefined) { closed = requiredObjectivesClosedByMove(chapter, currentNodeId, toNodeId, store); counted.set(toNodeId, closed); }
+      return closed;
+    };
+  }, [chapter, currentNodeId, store]);
   // A prerequisite can be lost even when the scene itself gives no objective item (CH03 generator).
-  const travelLoss = chapter && nextTravelNodeId ? requiredObjectivesClosedByMove(chapter, currentNodeId, nextTravelNodeId, store) : 0;
+  const travelLoss = chapter && nextTravelNodeId ? closedByMove(nextTravelNodeId) : 0;
   const requiredEventId = chapter && openableHere && !targetIsHere
     ? requiredObjectiveEventIdsAt(chapter, currentNodeId, store, (eventId) => eventRunner.canOpenEvent(eventId))[0]
     : undefined;
   // r267: the highlight follows the unfinished required goals. The story's own move target keeps it only while it is one of those goals, while the player stands on it, or when no goal can be worked on.
-  const goalStep = chapter ? requiredGoalStep(chapter, currentNodeId, store, (eventId) => eventRunner.canOpenEvent(eventId), pendingTravel?.chapterId === chapter.chapter_id ? pendingTravel.targetNodeId : null) : null;
+  const goalStep = useMemo(
+    () => (chapter ? requiredGoalStep(chapter, currentNodeId, store, (eventId) => eventRunner.canOpenEvent(eventId), pendingTravel?.chapterId === chapter.chapter_id ? pendingTravel.targetNodeId : null) : null),
+    [chapter, currentNodeId, store, pendingTravel],
+  );
   const targetOpensHere = Boolean(targetIsHere && pendingTravel && eventRunner.canOpenEvent(pendingTravel.eventId));
   const goalLead = goalStep && !targetOpensHere && !(goalStep.goalNodeId === pendingTravel?.targetNodeId && goalStep.stepNodeId === nextTravelNodeId) ? goalStep : null;
   const requiredHere = goalLead ? goalLead.here : Boolean(requiredEventId || (travelLoss > 0 && openableHere));
@@ -981,7 +995,7 @@ export const ChapterMapScreen: React.FC = () => {
   const barAlertMergedLine = barRecoveryLine && strainThreshold !== null && strainLine ? `${barRecoveryLine} · 누적 부담 ${strainNow}/${strainThreshold}` : null;
   // r219 (rubric 2/15): the game's own next move may close required goals that can only be finished from here; that is said in the bar's first line, before the move itself.
   const leaveClosedCount = goalLead ? 0 : travelTarget ? travelLoss : suggestedNode && suggestedNode.node_id !== currentNodeId
-    ? requiredObjectivesClosedByMove(chapter, currentNodeId, suggestedNode.node_id, store) : 0;
+    ? closedByMove(suggestedNode.node_id) : 0;
   const checkHere = requiredHere || (leaveClosedCount > 0 && openableHere);
   const safehouseEvent = requiredEventId && requiredHere && restHere
     ? chapter.events.find((event) => event.event_id === requiredEventId)?.title : null;
@@ -998,18 +1012,18 @@ export const ChapterMapScreen: React.FC = () => {
   const fork = suggestedNode && !checkHere && !leaveClosedCount && !leadBlocked && !lateOnArrival && !onwardWarning
     ? cutOffBy(suggestedNode.node_id) : null;
   const detour = fork && (!railLeads || !travelTarget || canReachNow(fork.node_id, travelTarget.node_id))
-    && !requiredObjectivesClosedByMove(chapter, currentNodeId, fork.node_id, store) ? fork : null;
+    && !closedByMove(fork.node_id) ? fork : null;
   const holdMove = checkHere || leaveClosedCount > 0 || leadBlocked || lateOnArrival || Boolean(onwardWarning) || Boolean(detour);
   const targetLabel = travelExpired ? "기한 만료" : travelBlocked ? "경로 끊김"
     : railLeads && lateOnArrival ? "이동 시 기한 실패" : (railLeads && holdMove) || travelLoss > 0 ? "이동 보류" : otherTaskHere ? "별도 사건" : "이동 목표";
   const alternative = leaveClosedCount > 0 && !checkHere ? chapter.nodes.find((node) =>
     reachableIds.has(node.node_id) && node !== suggestedNode && node !== currentNode
     && (!travelTarget || findReachableMapPath(chapter.nodes, node.node_id, travelTarget.node_id, (requires) => checkConditions(requires, store)).length > 0)
-    && !requiredObjectivesClosedByMove(chapter, currentNodeId, node.node_id, store)) : null;
+    && !closedByMove(node.node_id)) : null;
   const deadlineFirst = onwardWarning && nearestDeadline?.placeId && !checkHere && !leaveClosedCount
     ? chapter.nodes.find((node) => node.node_id === nearestDeadline.placeId && reachableIds.has(node.node_id)
       && (connectionByTarget.get(node.node_id)?.cost?.time ?? Infinity) < nearestDeadline.hoursLeft
-      && !requiredObjectivesClosedByMove(chapter, currentNodeId, node.node_id, store)) : null;
+      && !closedByMove(node.node_id)) : null;
   const actionNode = holdMove ? alternative ?? deadlineFirst ?? detour ?? currentNode : suggestedNode;
   // r267: one gold mark, always the place 「다음 행동」 names. The story's move target gets a second, dashed mark when it is somewhere else.
   const highlightNode = targetOpensHere || checkHere ? currentNode ?? null
@@ -1018,6 +1032,10 @@ export const ChapterMapScreen: React.FC = () => {
   const highlightIsGoal = Boolean(highlightNode && highlightNode.node_id === goalStep?.goalNodeId) || (checkHere && highlightNode === currentNode);
   // A place that only opens the way to a required goal (CH03 발전실 before the roof) is not in the 「필수 목표 N개 남음」 list, so it is named as preparation.
   const goalWord = goalPlace && !requiredPlaces.places.includes(goalPlace.name) ? "필수 목표 준비" : "필수 목표";
+  // r269 (Fable check S5): 「이동 목표로 돌아올 길 없음」 stood on the same gold card as 「필수 목표 준비」 while the move target was not a required goal (CH03). When the target is neither
+  // a place of an unfinished required goal, the goal the highlight follows, nor an exit of the chapter, the warning says that it is not required.
+  const travelTargetWord = travelTarget && !requiredPlaces.places.includes(travelTarget.name) && goalStep?.goalNodeId !== travelTarget.node_id && !chapter.exit_node_ids?.includes(travelTarget.node_id)
+    ? "이동 목표(필수 아님)" : "이동 목표";
   const highlightLabel = !highlightNode ? null
     : highlightIsGoal ? goalWord
     : highlightNode === deadlineFirst ? "기한 우선"
@@ -1451,13 +1469,13 @@ export const ChapterMapScreen: React.FC = () => {
               event.event_id === chapter.boss_event_id && event.node_id !== node.node_id && reachableIds.has(event.node_id)
               && !store.completedEvents.includes(event.event_id) && eventRunner.canOpenEvent(event.event_id)) : undefined;
             const closedObjectives = node === suggestedNode ? leaveClosedCount
-              : isReachable && !isCurrent ? requiredObjectivesClosedByMove(chapter, currentNodeId, node.node_id, store) : 0;
+              : isReachable && !isCurrent ? closedByMove(node.node_id) : 0;
             const leavesObjectives = closedObjectives > 0;
             const cutOff = isReachable && !isCurrent && !leavesObjectives && !lockedDeadEnd ? cutOffBy(node.node_id) : null;
             const strandsText = missedBoss ? `보스 「${missedBoss.title}」 놓침${leavesObjectives ? ` · 필수 ${closedObjectives}개 놓침` : ""}`
-              : lockedDeadEnd ? (closedObjectives > 0 ? `돌아올 길 없음 · 필수 ${closedObjectives}개 놓침` : "현재 돌아올 길 없음") : closedObjectives > 0 ? `가면 필수 목표 ${closedObjectives}개를 못 챙김` : "이동 목표로 돌아올 길 없음";
+              : lockedDeadEnd ? (closedObjectives > 0 ? `돌아올 길 없음 · 필수 ${closedObjectives}개 놓침` : "현재 돌아올 길 없음") : closedObjectives > 0 ? `가면 필수 목표 ${closedObjectives}개를 못 챙김` : `${travelTargetWord}로 돌아올 길 없음`;
             const strandsTextFull = missedBoss ? `돌아올 길 없음 · 보스 「${missedBoss.title}」${leavesObjectives ? ` 및 필수 목표 ${closedObjectives}개` : ""} 놓침.`
-              : lockedDeadEnd ? `핵심 사건이 잠겼고 지금은 돌아올 길이 없습니다.${closedObjectives > 0 ? ` 필수 목표 ${closedObjectives}개를 놓칩니다.` : ""}` : closedObjectives > 0 ? `이 길로 가면 필수 목표 ${closedObjectives}개를 끝낼 곳으로 돌아올 수 없음` : "이 길로 가면 이동 목표로 돌아올 수 없음";
+              : lockedDeadEnd ? `핵심 사건이 잠겼고 지금은 돌아올 길이 없습니다.${closedObjectives > 0 ? ` 필수 목표 ${closedObjectives}개를 놓칩니다.` : ""}` : closedObjectives > 0 ? `이 길로 가면 필수 목표 ${closedObjectives}개를 끝낼 곳으로 돌아올 수 없음` : `이 길로 가면 ${travelTargetWord}로 돌아올 수 없음`;
             const moveRisk = moveCost ? travelCostText(moveCost) : null;
             const moveInfectionWarning = isReachable ? travelInfectionWarning(moveCost, infectionNow) : null;
             const fatalMove = Boolean(moveCost && isReachable && !isCurrent && moveCost.contamination > 0

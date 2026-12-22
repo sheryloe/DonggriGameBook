@@ -949,7 +949,7 @@ const EventScreenBody: React.FC = () => {
   if (chapter && endingMatrix && event && !isOutcome && (event.choices?.length ?? 0) > 1) {
     const context = chapter.chapter_id === "CH05"
       ? {
-        settledFlags: settledFinalChapterFlags(endingMatrix, chapter.events, completedEvents, flags),
+        settledFlags: settledFinalChapterFlags(endingMatrix, chapter.events, completedEvents, flags, { nodes: chapter.nodes, nodeId: currentNodeId }),
         laterEvents: chapter.events.filter((entry) => entry.event_id !== event.event_id && !completedEvents.includes(entry.event_id)),
       }
       : { showGainedConditions: true };

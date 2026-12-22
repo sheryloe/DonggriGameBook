@@ -557,6 +557,9 @@
     padding: calc(8px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
   }
   .part1-app .player-settings-panel .player-settings-head { position: sticky; top: calc(-8px - env(safe-area-inset-top, 0px)); margin: 0; padding: 6px 0; }
+  /* r269 (Fable check M5 follow-up): on the title and prologue screens the 설정·오디오 buttons stay in the same shell as the sheet and were drawn over its 「닫기」 (a tap at 390x844 went to 「오디오」).
+     While the sheet is open they are hidden; 「닫기」 and Escape close it and the focus goes back to 「설정」. */
+  .part1-app .audio-mixer-shell:has(.player-settings-panel) .audio-mixer-toggles { visibility: hidden; }
 }
 /* r268: in the last chapter the 「결말 조건 보기」 line stands out on the map, before the choices that settle the ending. */
 .ending-compass[data-compass-final="true"] .ending-compass-fold { border-color: var(--gold-color); }

@@ -67,8 +67,8 @@ for (const seenAll of [false, true]) {
     const wantNow = TITLES[endNow];
     const nowKind = nowLine ? nowLine.replace(/「.*?」/u, "「T」").replace(/[가-힣 ·]+ 쪽 결말/u, "쪽 결말") : "null";
     out.endedNowKinds[nowKind] = (out.endedNowKinds[nowKind] ?? 0) + 1;
-    // r268: an ending is named with its title whether or not this browser has seen it.
-    if (!nowLine || !nowLine.includes(`쪽 결말 「${wantNow}」`)) { out.endedNowWrong += 1; if (out.endedNowSamples.length < 6) out.endedNowSamples.push({ stats, flags, nowLine, wantNow }); }
+    // r268: an ending is named with its title whether or not this browser has seen it. r269 (Fable check M2): the pointed name drops route words the record does not meet, and with none met it is the title alone.
+    if (!nowLine || !nowLine.includes(`「${wantNow}」`)) { out.endedNowWrong += 1; if (out.endedNowSamples.length < 6) out.endedNowSamples.push({ stats, flags, nowLine, wantNow }); }
     if (out.briefingSamples.length < 3 && !seenAll) out.briefingSamples.push(String(brief));
     for (const c of cards) {
       const closedFlags = choiceClosedFlags(c.ev, c.choice, stats, flags, []);
@@ -80,7 +80,7 @@ for (const seenAll of [false, true]) {
       if (briefName(brief) !== cardRef) { out.referenceDiffersFromBriefing += 1; if (out.referenceDiffersSamples.length < 8) out.referenceDiffersSamples.push({ seenAll, stats, flags, ara, briefing: brief, cardRef }); }
       if (!best) continue;
       const refTitle = TITLES[best.r.ending_id];
-      if (!cardRef.endsWith(`쪽 결말 「${refTitle}」`)) { out.referenceDiffersFromIndependent += 1; }
+      if (!cardRef.endsWith(`「${refTitle}」`)) { out.referenceDiffersFromIndependent += 1; }
       // independent verdict
       const metAllBefore = metOf(best.r, stats, flags);
       const { s, f } = applyEngine(c.effects, stats, flags);

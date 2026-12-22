@@ -259,10 +259,11 @@ type ScreenContentProps = {
   chapterId: string | null;
   eventId: string | null;
   nodeId: string | null;
+  inert: boolean;
 };
 
 // This effect commits with the screen, after a lazy module has resolved.
-const ScreenContent: React.FC<ScreenContentProps> = ({ children, focusEnabled, screenId, chapterId, eventId, nodeId }) => {
+const ScreenContent: React.FC<ScreenContentProps> = ({ children, focusEnabled, screenId, chapterId, eventId, nodeId, inert }) => {
   const hostRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     if (!focusEnabled) return;
@@ -275,7 +276,8 @@ const ScreenContent: React.FC<ScreenContentProps> = ({ children, focusEnabled, s
     }, 0);
     return () => window.clearTimeout(timer);
   }, [focusEnabled, screenId, chapterId, eventId, nodeId]);
-  return <div ref={hostRef} id="part1-main" className="screen-content-host">{children}</div>;
+  // React 18 has no typed `inert`; the plain attribute is written with the element, so a screen that mounts while the settings dialog is open is inert too.
+  return <div ref={hostRef} id="part1-main" className="screen-content-host" {...(inert ? { inert: "" } : {})}>{children}</div>;
 };
 type AppProps = { initialContentLoad?: Promise<GameContentBundle> };
 
@@ -319,7 +321,7 @@ function interruptedFightDestination(store: ReturnType<typeof useGameStore.getSt
 
 // r216 (gap #25): the settings panel's 「만든 것 · 버전」. The release number is the one hand-kept value here; the content and media ids come from the build's own runtimeClosure.json,
 // and the credit sentences are read from the same public/media-rights.json the footer notice and /service-info.html are built from (nothing is retyped, so it cannot drift from it).
-const PART1_RELEASE_LABEL = "r255";
+const PART1_RELEASE_LABEL = "r269";
 interface MediaRightsFile { declarations?: { art?: string; tts?: string; bgm_sfx?: string }; counts?: Record<string, number>; release_boundary?: string }
 function shortClosureId(value: string): string {
   const parts = String(value ?? "").split("-");
@@ -447,7 +449,9 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
       event.stopPropagation();
       setSettingsOpen(false);
       setAudioMixerOpen(false);
-      document.querySelector<HTMLButtonElement>(settingsOpen ? "[data-part1-settings-toggle]" : "[data-part1-audio-mixer-toggle]")?.focus();
+      // r269: after the re-render, because the phone sheet hides the two buttons while it is open (chrome-polish.css) and a hidden button takes no focus.
+      const back = settingsOpen ? "[data-part1-settings-toggle]" : "[data-part1-audio-mixer-toggle]";
+      window.setTimeout(() => document.querySelector<HTMLButtonElement>(back)?.focus({ preventScroll: true }), 0);
     };
     document.addEventListener("keydown", closePanel, true);
     return () => document.removeEventListener("keydown", closePanel, true);
@@ -463,6 +467,24 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
     if (settingsOpen) settingsCloseRef.current?.focus({ preventScroll: true });
     return () => setSettingsPanelOpen(false);
   }, [settingsOpen]);
+  // r269 (Fable check M5): the panel is a dialog. While it is open the scene under it (#part1-main) is inert (ScreenContent), so a hidden choice card or battle card can not be reached or read out;
+  // where the panel is a whole-screen sheet (the chrome-polish.css media query below) Tab and Shift+Tab stay inside it, as in the resume dialog. Closing gives the focus back to 「설정」.
+  const settingsPanelRef = useRef<HTMLElement | null>(null);
+  const handleSettingsKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key !== "Tab" || !window.matchMedia?.("(max-width: 640px), (max-height: 500px)").matches) return;
+    // A link inside the closed 「서비스 정보 · 화면 버전」 fold still has a box but takes no focus, so a control in a closed <details> (other than its own summary) is not counted.
+    const inClosedFold = (element: HTMLElement) => {
+      const fold = element.closest("details:not([open])");
+      return Boolean(fold) && !(element.tagName === "SUMMARY" && element.parentElement === fold);
+    };
+    const focusable = Array.from(settingsPanelRef.current?.querySelectorAll<HTMLElement>("button, [href], input, select, textarea, summary, [tabindex]:not([tabindex='-1'])") ?? [])
+      .filter((element) => !element.hasAttribute("disabled") && element.tabIndex >= 0 && element.getClientRects().length > 0 && !inClosedFold(element));
+    if (!focusable.length) { event.preventDefault(); settingsPanelRef.current?.focus(); return; }
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    const inside = settingsPanelRef.current?.contains(document.activeElement) ?? false;
+    if (event.shiftKey && (document.activeElement === first || !inside)) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && (document.activeElement === last || !inside)) { event.preventDefault(); first.focus(); }
+  };
   const audioBarAway = useScrollAwayBar(settingsOpen || audioMixerOpen);
   // Gamer review 62 (2026-10-03): on phones the two buttons live in the HUD row (see useHudDockSlot in components/AutosaveBadge.tsx).
   const hudDockSlot = useHudDockSlot(currentScreenId);
@@ -992,12 +1014,13 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
   const audioShellInner = (
     <>
       {settingsOpen ? (
-        <section id="part1-player-settings" className="audio-mixer-panel tactical-frame player-settings-panel" data-part1-player-settings="true" aria-label="설정">
+        <section ref={settingsPanelRef} id="part1-player-settings" className="audio-mixer-panel tactical-frame player-settings-panel" data-part1-player-settings="true" role="dialog" aria-modal="true" aria-labelledby="part1-player-settings-title" tabIndex={-1} onKeyDown={handleSettingsKeyDown}>
           {/* r268 (r267 eval A5·C7): the panel says what it is and closes from inside; on a phone it is a whole sheet (chrome-polish.css), so no line of the scene is left half covered. */}
-          <header className="player-settings-head">
-            <strong>설정</strong>
+          {/* r269 review: a div, not a header. Inside a role="dialog" section a header is exposed as a second banner beside the HUD's (the r250 finding in InventoryModal / StatsModal). */}
+          <div className="player-settings-head">
+            <strong id="part1-player-settings-title">설정</strong>
             <button ref={settingsCloseRef} type="button" className="player-settings-close" data-part1-settings-close="true" onClick={closeSettings}>닫기</button>
-          </header>
+          </div>
           <label className="audio-mixer-row"><span>글자 속도</span>
             <select id="part1-setting-text-speed" value={playerSettings.textSpeed} onChange={(event) => updatePlayerSettings({ textSpeed: event.target.value as PlayerSettings["textSpeed"] })}>
               <option value="slow">느리게</option><option value="normal">보통</option><option value="instant">즉시 표시</option>
@@ -1289,6 +1312,7 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
                 chapterId={currentChapterId}
                 eventId={currentEventId}
                 nodeId={currentNodeId}
+                inert={settingsOpen}
               >
                 {renderScreen()}
               </ScreenContent>

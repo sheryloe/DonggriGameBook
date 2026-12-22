@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { applyConditionalSceneLines, ch02Recovery, choiceCardLabel, CONDITIONAL_SCENE_LINES } from "../../../apps/part1/src/utils/deadlineEventPolicy";
-import { choiceEndingShiftLine, closestEndingBriefingLine, endingIfEndedNowLine, endingMissedChoiceLines, endingNameFor, routeMoveEndingLine } from "../../../apps/part1/src/components/EndingCompass";
+import { choiceEndingShiftLine, closestEndingBriefingLine, endingIfEndedNowLine, endingMissedChoiceLines, endingNameFor, routeMoveEndingLine, settledFinalChapterFlags } from "../../../apps/part1/src/components/EndingCompass";
 import { resolveRouteSummary } from "../../../apps/part1/src/components/RouteSummaryReceipt";
 import { strainDisplayName } from "../../../apps/part1/src/utils/koreanLabels";
 import { isSettingsPanelOpen, setSettingsPanelOpen, subscribeSettingsPanel } from "../../../apps/part1/src/utils/playerSettings";
@@ -112,21 +112,80 @@ assert.match(missed[1], /「하강 코어를 깨고 숨은 증거를 꺼낸다�
 assert.deepEqual(endingMissedChoiceLines((id) => chapters[id], ["route.truth=truth"], { ...firstCards, completedEvents: [] }), []);
 assert.deepEqual(endingMissedChoiceLines(() => null, ["route.truth=truth", evidence], firstCards), []);
 // r268: one name per ending. The card, the briefing and the 「지금 이대로 끝나면」 line print the same string, and it carries the title the ending screen shows.
+// r269 (Fable check M2·M3): two kinds of name. A list row with no record is named as r157 approved: route words while this browser has not seen the ending (no title), the title once it has.
+// The ending a forecast or the ending screen points to (endingNameFor with the record) carries its title, after the route words of only the conditions that record meets.
 const matrix = chapters.CH05.ending_matrix;
+const seenStore: Record<string, string> = {};
+(globalThis as any).localStorage = { getItem: (key: string) => seenStore[key] ?? null, setItem: (key: string, value: string) => { seenStore[key] = value; }, removeItem: (key: string) => { delete seenStore[key]; } };
 const names = matrix.map((rule: any) => endingNameFor(matrix, rule.ending_id));
-assert.equal(names[0], "진실 · 구조 · 우회 쪽 결말 「거울의 증언」");
-assert.equal(names[4], "누적 부담 쪽 결말 「잿빛 탈출」");
-assert.equal(new Set(names).size, 5);
-matrix.forEach((rule: any, index: number) => assert.ok(names[index].endsWith(`「${rule.title}」`)));
+assert.deepEqual(names, ["진실 · 구조 · 우회 쪽 결말", "진실 · 통제 유지 쪽 결말", "위조 · 우회 · 침묵 쪽 결말", "통제 유지 · 침묵 쪽 결말", "누적 부담 쪽 결말"]);
+matrix.forEach((rule: any, index: number) => assert.ok(!names[index].includes(rule.title), names[index]));
+seenStore["donggri-part1-endings-seen-v1"] = JSON.stringify(matrix.map((rule: any) => rule.ending_id));
+assert.deepEqual(matrix.map((rule: any) => endingNameFor(matrix, rule.ending_id)), matrix.map((rule: any) => `「${rule.title}」`));
+assert.match(routeMoveEndingLine(matrix, [{ key: "route.control", before: null, after: "lock" }], { "route.control": "lock" }, {}, []) ?? "", /^이 변화로 가까워진 결말: 「신호 수호자」, 「통제된 통로」$/);
+seenStore["donggri-part1-endings-seen-v1"] = "[]";
+assert.equal(routeMoveEndingLine(matrix, [{ key: "route.control", before: null, after: "lock" }], { "route.control": "lock" }, {}, []), "이 변화로 가까워진 결말: 진실 · 통제 유지 쪽 결말, 통제 유지 · 침묵 쪽 결말");
+// The pointed name: 「진실」 is not met here (the truth route is 「침묵」), so it is not in the name; with nothing met the title stands alone.
 const rescued = { stats: { "route.truth": "silence", "route.control": "bypass", "route.compassion": "rescue" }, flags: { ch05_kim_ara_alive: true } };
+const pointedMirror = endingNameFor(matrix, matrix[0].ending_id, { ...rescued, inventory: [] });
+assert.equal(pointedMirror, "구조 · 우회 쪽 결말 「거울의 증언」");
+assert.equal(endingNameFor(matrix, matrix[0].ending_id, { stats: {}, flags: {}, inventory: [] }), "「거울의 증언」");
 const settledAra = new Set(["ch05_kim_ara_alive"]);
-assert.ok(closestEndingBriefingLine(matrix, rescued.stats, rescued.flags, [], settledAra)?.includes(`${names[0]} · 조건 3/5`));
-assert.ok(endingIfEndedNowLine(matrix, rescued.stats, rescued.flags, [])?.includes(names[0]));
+assert.ok(closestEndingBriefingLine(matrix, rescued.stats, rescued.flags, [], settledAra)?.includes(`${pointedMirror} · 조건 3/5`));
+assert.equal(endingIfEndedNowLine(matrix, rescued.stats, rescued.flags, [], settledAra), `지금 이대로 끝나면: ${pointedMirror} · 조건을 다 채운 결말이 없어 가장 가까운 결말로 정해짐`);
 const vent = chapters.CH05.events.find((event: any) => event.event_id === "EV_CH05_COOLING_BREAK").choices[0];
 const ventLine = choiceEndingShiftLine(matrix, { "route.truth": "truth", "route.control": "lock", "route.compassion": "pragmatic", "route.strain": 6 }, {}, [], vent.effects);
-assert.ok(ventLine?.text.includes(`이대로 끝나면 ${names[3]} → `) || ventLine?.text.includes(`이대로 끝나면 ${names[1]} → `), ventLine?.text);
-assert.doesNotMatch(ventLine!.text, /미발견/);
-assert.match(routeMoveEndingLine(matrix, [{ key: "route.control", before: null, after: "lock" }], { "route.control": "lock" }, {}, []) ?? "", /^이 변화로 가까워진 결말: 「신호 수호자」, 「통제된 통로」$/);
+// r269 review: before the rescue scene the card says 「예상 결말」, because 「지금 이대로 끝나면」 on the briefing names another ending for the same record (「통제된 통로」). Once the scene is passed both say 「이대로 끝나면」.
+assert.match(ventLine?.text ?? "", / · 예상 결말 진실 · 통제 유지 쪽 결말 「신호 수호자」 → 진실 · 우회 쪽 결말 「거울의 증언」$/);
+assert.doesNotMatch(ventLine!.text, /미발견|이대로 끝나면/);
+assert.match(choiceEndingShiftLine(matrix, { "route.truth": "truth", "route.control": "lock", "route.strain": 6 }, { ch05_kim_ara_alive: true }, [], vent.effects, { settledFlags: settledAra })?.text ?? "", /이대로 끝나면 진실 · 통제 유지 쪽 결말 「신호 수호자」 → 진실 · 우회 쪽 결말 「거울의 증언」 \(예상\)$/);
+// r269 review: 「조건 충족」 is said only when every condition of that ending holds, 김아라 생존 included, whatever the rescue scene's state (every CH05 card, truth × control × strain × hidden evidence).
+const finaleEvents = chapters.CH05.events as any[];
+let fulfilledLines = 0;
+for (const truth of ["truth", "silence"]) for (const control of ["lock", "bypass"]) for (const strain of [0, 7]) for (const hidden of [false, true]) for (const rescue of ["open", "waited", "alive"]) {
+  const stats: Record<string, unknown> = { "route.truth": truth, "route.control": control, "route.compassion": "rescue", "route.underworld": "forge", "route.strain": strain };
+  const flags: Record<string, boolean> = { ...(hidden ? { part1_hidden_evidence_ch05: true } : {}), ...(rescue === "alive" ? { ch05_kim_ara_alive: true } : {}) };
+  const settled = settledFinalChapterFlags(matrix, finaleEvents, rescue === "open" ? [] : ["EV_CH05_KIM_ARA"], flags);
+  for (const event of finaleEvents) for (const choice of (event.choices ?? []).length > 1 ? event.choices : []) {
+    const line = choiceEndingShiftLine(matrix, stats, flags, [], choice.effects ?? [], { settledFlags: settled })?.text ?? "";
+    if (!/「(?:거울의 증언|신호 수호자)」(?: \(조건 충족\)| 조건을 (?:계속 )?충족)$/u.test(line)) continue;
+    fulfilledLines += 1;
+    assert.ok(flags.ch05_kim_ara_alive || (choice.effects ?? []).some((effect: any) => effect.op === "set_flag" && effect.target === "flag:ch05_kim_ara_alive"), `${choice.choice_id} (${rescue}): ${line}`);
+  }
+}
+assert.ok(fulfilledLines > 0);
+// r269 review: at 하부 비상벙커 no road leads back to the rescue scene, so 김아라 생존 is decided there and the forecast is the ending the result screen gives. One step earlier (격리실, 서버홀) it is still open.
+const skipped = { stats: { "route.truth": "truth", "route.control": "lock", "route.strain": 3 }, flags: {} as Record<string, boolean> };
+const settledAt = (nodeId: string) => settledFinalChapterFlags(matrix, finaleEvents, ["EV_CH05_DATA_ACCESS"], skipped.flags, { nodes: chapters.CH05.nodes, nodeId });
+for (const nodeId of ["PG-01", "PG-02", "PG-03", "PG-04", "PG-05", "PG-06"]) assert.equal(settledAt(nodeId).has("ch05_kim_ara_alive"), false, nodeId);
+assert.equal(settledAt("PG-07").has("ch05_kim_ara_alive"), true);
+assert.match(closestEndingBriefingLine(matrix, skipped.stats, skipped.flags, [], settledAt("PG-06")) ?? "", /「신호 수호자」/);
+assert.match(closestEndingBriefingLine(matrix, skipped.stats, skipped.flags, [], settledAt("PG-07")) ?? "", /「통제된 통로」/);
+// r269 (Fable check M1): at the chapter 5 briefing (no chapter 5 scene passed) the forecast leaves 김아라 생존 open, so every ending can be forecast.
+// 324 records: four route axes (unset or one of three values), route.strain 0 or 7, the four chapter evidence flags or none. Before r269: 잿빛 탈출 228, 통제된 통로 72, 밀수 조류 24, the other two 0.
+const forecastCount = new Map<string, number>();
+let briefedRecords = 0;
+const allEvidence = { part1_evidence_ch01: true, part1_evidence_ch02: true, part1_evidence_ch03: true, part1_evidence_ch04: true };
+for (const truth of [undefined, "truth", "silence"]) for (const control of [undefined, "lock", "bypass"]) for (const compassion of [undefined, "rescue", "pragmatic"])
+  for (const underworld of [undefined, "forge", "clean"]) for (const strain of [0, 7]) for (const evidenceHeld of [false, true]) {
+    const stats: Record<string, unknown> = { "route.strain": strain };
+    if (truth) stats["route.truth"] = truth;
+    if (control) stats["route.control"] = control;
+    if (compassion) stats["route.compassion"] = compassion;
+    if (underworld) stats["route.underworld"] = underworld;
+    const flags: Record<string, boolean> = evidenceHeld ? { ...allEvidence } : {};
+    const settledAtStart = settledFinalChapterFlags(matrix, chapters.CH05.events, [], flags);
+    const line = closestEndingBriefingLine(matrix, stats, flags, [], settledAtStart) ?? "";
+    const title = matrix.find((rule: any) => line.includes(`「${rule.title}」`))?.title ?? "(none)";
+    forecastCount.set(title, (forecastCount.get(title) ?? 0) + 1);
+    briefedRecords += 1;
+    // 「지금 이대로 끝나면」 keeps its meaning (the whole record, 김아라 not alive yet) and says that it is read before the rescue scene.
+    assert.match(endingIfEndedNowLine(matrix, stats, flags, [], settledAtStart) ?? "", /^지금 이대로 끝나면\(김아라 구조 장면 전 기준\): /);
+  }
+assert.equal(briefedRecords, 324);
+for (const rule of matrix) assert.ok((forecastCount.get(rule.title) ?? 0) > 0, `${rule.title} is never forecast: ${JSON.stringify(Object.fromEntries(forecastCount))}`);
+assert.equal(forecastCount.get("(none)") ?? 0, 0);
+console.log(`CH05 briefing forecast over 324 records: ${JSON.stringify(Object.fromEntries(forecastCount))}`);
 // r268: the carry-over paragraph is drawn on the entry scene only, in every chapter whose data asks for it.
 const carried = { "widget_state.route_summary": "연막을 치고 유리정원을 빠져나온 덕에 문정 진입은 조용했다." };
 for (const id of ["CH02", "CH03", "CH04", "CH05"]) {

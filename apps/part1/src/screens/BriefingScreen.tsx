@@ -107,7 +107,7 @@ export const BriefingScreen: React.FC = () => {
   // A lean with nothing met yet (조건 0/N) would point at an ending the record has not started toward, so the early chapters leave it out.
   const closestEndingLine = chapter.chapter_id === "CH05" ? closestEndingBriefingLine(chapter.ending_matrix, stats, flags, inventory, settledEndingFlags) : earlyEndingLine && !/조건 0\//u.test(earlyEndingLine) ? earlyEndingLine : null;
   // r215 (decision 2-2): under it, the ending the result screen would pick if the run ended with the record as it is (the default ending is named as it is).
-  const endedNowLine = chapter.chapter_id === "CH05" ? endingIfEndedNowLine(chapter.ending_matrix, stats, flags, inventory) : null;
+  const endedNowLine = chapter.chapter_id === "CH05" ? endingIfEndedNowLine(chapter.ending_matrix, stats, flags, inventory, settledEndingFlags) : null;
   const poster = contentLoader.resolveImageUrl(chapter.chapter_id, `poster_${chapter.chapter_id.toLowerCase()}`, CH_POSTER[chapter.chapter_id]);
   const teaser = contentLoader.resolveImageUrl(chapter.chapter_id, `teaser_${chapter.chapter_id.toLowerCase()}_entry`, CH_TEASER[chapter.chapter_id]);
 

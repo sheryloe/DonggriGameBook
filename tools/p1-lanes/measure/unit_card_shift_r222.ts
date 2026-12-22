@@ -11,6 +11,7 @@ const { checkConditions } = await import(`${R}/apps/part1/src/engine/conditions`
 const { shouldApplyEffect } = await import(`${R}/apps/part1/src/engine/effectConditions`);
 const { resolvePart1EndingRule } = await import(`${R}/packages/app-runtime/src/content/part1EndingResolver`);
 const { hasCompletePart1Evidence } = await import(`${R}/packages/app-runtime/src/services/campaignHandoff`);
+const { routeValueLabel } = await import(`${R}/apps/part1/src/utils/koreanLabels`);
 const ch05 = JSON.parse(fs.readFileSync("G:/Donggri_DevDrive/repos/DonggrolGameBook/private/content/data/chapters/ch05.json", "utf8"));
 const matrix = ch05.ending_matrix as any[];
 const TITLES: Record<string, string> = Object.fromEntries(matrix.map((r) => [r.ending_id, r.title]));
@@ -19,6 +20,8 @@ for (const e of ch05.events) { const ch = e.choices ?? []; if (ch.length < 2) co
 const mkState = (stats: any, flags: any) => ({ stats, flags: { ...flags, part1_evidence_bundle_complete: hasCompletePart1Evidence(flags) }, inventory: [], completedEvents: [], currentEventId: null, currentChapterId: "CH05" }) as any;
 const metOf = (rule: any, stats: any, flags: any) => (rule.conditions ?? []).filter((c: string) => checkConditions([String(c)], mkState(stats, flags))).length;
 const resolved = (stats: any, flags: any): string => { const st = mkState(stats, flags); const r: any = resolvePart1EndingRule(matrix, (c: string) => checkConditions([c], st)); return r.rule.ending_id; };
+// r269 (check M1, Fable check recommendation): the forecast leaves a chapter 5 flag condition out of every rule until its scene is passed, then runs the same resolver. Written here from the rule, not from EndingCompass.
+const forecastResolved = (stats: any, flags: any, settledIndep: boolean): string => { const st = mkState(stats, flags); const open = matrix.map((r) => ({ ...r, conditions: r.conditions.filter((c: string) => !/ch05_/u.test(c) || settledIndep) })).filter((r) => r.conditions.length > 0); const r: any = resolvePart1EndingRule(open, (c: string) => checkConditions([c], st)); return r.rule.ending_id; };
 const applyEngine = (effects: any[], stats: any, flags: any) => {
   const s = { ...stats }, f = { ...flags };
   for (const ef of effects) {
@@ -54,19 +57,24 @@ for (const seenAll of [false, true]) {
     const brief = closestEndingBriefingLine(matrix, stats, flags, [], settled);
     // r222 independent reference: the ending the result screen would pick now (resolver only; no EndingCompass code), with the same "ch05 flag counts only when settled" decidable rule for the displayed count.
     const settledIndep = ara !== "open";
-    const endNowRule = matrix.find((r) => r.ending_id === resolved(stats, flags));
+    // r269: the reference is the forecast pick (undecided chapter 5 conditions left out), no longer the whole-record pick.
+    const endNowRule = matrix.find((r) => r.ending_id === forecastResolved(stats, flags, settledIndep));
+    out.forecastNames ??= {}; if (ara === "open" && !seenAll) out.forecastNames[endNowRule.title] = (out.forecastNames[endNowRule.title] ?? 0) + 1;
     let best: any = null;
     { const r = endNowRule; const decidable = r.conditions.filter((c: string) => !/ch05_/u.test(c) || settledIndep); if (decidable.length > 0) best = { r, m: decidable.filter((c: string) => checkConditions([String(c)], mkState(stats, flags))).length, t: decidable.length }; }
     const endNow = resolved(stats, flags);
     // "이대로 끝나면" against the resolver
-    const nowLine = endingIfEndedNowLine(matrix, stats, flags, []);
+    const nowLine = endingIfEndedNowLine(matrix, stats, flags, [], settled);
     const wantNow = TITLES[endNow];
     const nowKind = nowLine ? nowLine.replace(/「.*?」/u, "「T」").replace(/[가-힣 ·]+ 쪽 결말/u, "쪽 결말") : "null";
     out.endedNowKinds[nowKind] = (out.endedNowKinds[nowKind] ?? 0) + 1;
-    // r268: an ending is named with its title whether or not this browser has seen it.
-    if (!nowLine || !nowLine.includes(`쪽 결말 「${wantNow}」`)) { out.endedNowWrong += 1; if (out.endedNowSamples.length < 6) out.endedNowSamples.push({ stats, flags, nowLine, wantNow }); }
+    // r268/r269: the pointed ending carries its title whether or not this browser has seen it; before the rescue scene the line says so (r269).
+    if (!nowLine || !nowLine.includes(`「${wantNow}」`) || nowLine.includes("김아라 구조 장면 전 기준") !== (ara === "open")) { out.endedNowWrong += 1; if (out.endedNowSamples.length < 6) out.endedNowSamples.push({ stats, flags, nowLine, wantNow }); }
+    // r269 (check M2): a pointed name carries the route words of met conditions only.
+    for (const line of [brief, nowLine]) { const words = /([가-힣 ·]+) 쪽 결말/u.exec(line ?? "")?.[1]; if (!words) continue; const st = mkState(stats, flags); const held = new Set<string>(); for (const c of matrix.flatMap((r) => r.conditions)) { const m = /^route\.([a-z_]+)=([a-z_]+)$/u.exec(String(c)); if (m && checkConditions([String(c)], st)) held.add(m[2]); } const heldLabels = new Set([...held].map((v) => routeValueLabel(v))); for (const word of words.split(" · ").map((w) => w.trim())) if (word !== "누적 부담" && !heldLabels.has(word)) { out.unmetWordInName = (out.unmetWordInName ?? 0) + 1; if ((out.unmetWordSamples ??= []).length < 6) out.unmetWordSamples.push({ stats, line }); } }
     if (out.briefingSamples.length < 3 && !seenAll) out.briefingSamples.push(String(brief));
-    if (brief && nowLine) { const bn = briefName(brief); const nn = (/^지금 이대로 끝나면: (.*?)( · 조건을| · 가까운|$)/u.exec(nowLine)?.[1] ?? null)?.replace(/ 결말$/u, "") ?? null; out.briefVsNowChecked = (out.briefVsNowChecked ?? 0) + 1; if (bn !== nn) { out.briefVsNowDiffer = (out.briefVsNowDiffer ?? 0) + 1; if ((out.briefVsNowSamples ??= []).length < 6) out.briefVsNowSamples.push({ stats, flags, ara, brief, nowLine }); } }
+    // r269: before the rescue scene the forecast leaves 김아라 open and 「지금 이대로 끝나면」 does not, so the two are compared only once that scene is passed.
+    if (brief && nowLine && ara !== "open") { const bn = briefName(brief); const nn = (/^지금 이대로 끝나면: (.*?)( · 조건을| · 가까운|$)/u.exec(nowLine)?.[1] ?? null)?.replace(/ 결말$/u, "") ?? null; out.briefVsNowChecked = (out.briefVsNowChecked ?? 0) + 1; if (bn !== nn) { out.briefVsNowDiffer = (out.briefVsNowDiffer ?? 0) + 1; if ((out.briefVsNowSamples ??= []).length < 6) out.briefVsNowSamples.push({ stats, flags, ara, brief, nowLine }); } }
     for (const c of cards) {
       const closedFlags = choiceClosedFlags(c.ev, c.choice, stats, flags, []);
       const got = choiceEndingShiftLine(matrix, stats, flags, [], c.effects, { settledFlags: settled, closedFlags });
@@ -77,7 +85,7 @@ for (const seenAll of [false, true]) {
       if (briefName(brief) !== cardRef) { out.referenceDiffersFromBriefing += 1; if (out.referenceDiffersSamples.length < 8) out.referenceDiffersSamples.push({ seenAll, stats, flags, ara, briefing: brief, cardRef }); }
       if (!best) continue;
       const refTitle = TITLES[best.r.ending_id];
-      if (!cardRef.endsWith(`쪽 결말 「${refTitle}」`)) { out.referenceDiffersFromIndependent += 1; }
+      if (!cardRef.endsWith(`「${refTitle}」`)) { out.referenceDiffersFromIndependent += 1; }
       // independent verdict
       const metAllBefore = metOf(best.r, stats, flags);
       const { s, f } = applyEngine(c.effects, stats, flags);
