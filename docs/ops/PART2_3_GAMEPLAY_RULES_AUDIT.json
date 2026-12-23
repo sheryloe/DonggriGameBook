@@ -1,0 +1,223 @@
+{
+  "schema": "donggrol.part2_3.gameplay_rules_audit.v1",
+  "generated_at": "2026-07-15T22:03:23.049Z",
+  "pass": true,
+  "status": "automatic_gameplay_rules_passed_human_playtest_pending",
+  "checks": [
+    {
+      "id": "P2-RULE-001",
+      "pass": true,
+      "detail": "flood_pressure is registered"
+    },
+    {
+      "id": "P2-RULE-002",
+      "pass": true,
+      "detail": "each chapter raises flood pressure on entry"
+    },
+    {
+      "id": "P2-RULE-003",
+      "pass": true,
+      "detail": "all four P2 states constrain choices"
+    },
+    {
+      "id": "P2-RULE-004",
+      "pass": true,
+      "detail": "all field actions consume the real runtime budget"
+    },
+    {
+      "id": "P2-RULE-005",
+      "pass": true,
+      "detail": "every pressure gate has a fallback"
+    },
+    {
+      "id": "P2-RULE-006",
+      "pass": true,
+      "detail": "flood pressure is visible in every chapter"
+    },
+    {
+      "id": "P2-RULE-007",
+      "pass": true,
+      "detail": "representative dead ends=0"
+    },
+    {
+      "id": "P2-RULE-008",
+      "pass": true,
+      "detail": "boss choices expose distinct consequences"
+    },
+    {
+      "id": "P2-RULE-009",
+      "pass": true,
+      "detail": "neutral handoff and unprepared CH10 entry remain playable with explicit costs"
+    },
+    {
+      "id": "P2-RULE-010",
+      "pass": true,
+      "detail": "pressure never coerces the player into the witness ideology"
+    },
+    {
+      "id": "P2-RULE-011",
+      "pass": true,
+      "detail": "CH06 witness documentation immediately pays a visible queue-pressure cost"
+    },
+    {
+      "id": "P2-RULE-012",
+      "pass": true,
+      "detail": "CH10 broker investment receives a route-specific climax payoff and pursuit cost"
+    },
+    {
+      "id": "P3-RULE-001",
+      "pass": true,
+      "detail": "each chapter starts with an explicit power budget"
+    },
+    {
+      "id": "P3-RULE-002",
+      "pass": true,
+      "detail": "all field actions consume the real runtime budget"
+    },
+    {
+      "id": "P3-RULE-003",
+      "pass": true,
+      "detail": "powered choice drains power and blackout fallback records sacrifice"
+    },
+    {
+      "id": "P3-RULE-004",
+      "pass": true,
+      "detail": "power state constrains live choices"
+    },
+    {
+      "id": "P3-RULE-005",
+      "pass": true,
+      "detail": "legacy unconsumed effects=0"
+    },
+    {
+      "id": "P3-RULE-006",
+      "pass": true,
+      "detail": "representative dead ends=0"
+    },
+    {
+      "id": "P3-RULE-007",
+      "pass": true,
+      "detail": "live P3 blackout has a visible sensory state"
+    },
+    {
+      "id": "P3-RULE-008",
+      "pass": true,
+      "detail": "current power and cumulative margin are displayed separately"
+    },
+    {
+      "id": "P3-RULE-009",
+      "pass": true,
+      "detail": "every powered spend earns equal cumulative power-margin credit"
+    },
+    {
+      "id": "P3-RULE-010",
+      "pass": true,
+      "detail": "hoarding power until prep/boss is not a dominant economy"
+    },
+    {
+      "id": "P3-RULE-011",
+      "pass": true,
+      "detail": "CH10 queue pressure changes CH11 handoff routes without contaminating standalone start"
+    },
+    {
+      "id": "P3-RULE-012",
+      "pass": true,
+      "detail": "CH11 reads inherited P2 pressure at handoff but does not continue mutating the P2 queue economy"
+    },
+    {
+      "id": "P3-RULE-013",
+      "pass": true,
+      "detail": "CH15 exposes a reachable evidence-and-power climax payoff with an authored sacrifice cost"
+    },
+    {
+      "id": "RULE-UI-001",
+      "pass": true,
+      "detail": "unavailable choices are disabled with an authored reason"
+    },
+    {
+      "id": "RULE-UI-002",
+      "pass": true,
+      "detail": "locked state is visually distinct"
+    }
+  ],
+  "representative_state_tests": {
+    "p2_dead_ends": [],
+    "p3_dead_ends": [],
+    "p3_economy": [
+      {
+        "chapter_id": "CH11",
+        "early_spend": {
+          "power": 0,
+          "margin": 3,
+          "sacrifice": 1
+        },
+        "climax_hoard": {
+          "power": 1,
+          "margin": 2,
+          "sacrifice": 2
+        }
+      },
+      {
+        "chapter_id": "CH12",
+        "early_spend": {
+          "power": 0,
+          "margin": 3,
+          "sacrifice": 1
+        },
+        "climax_hoard": {
+          "power": 1,
+          "margin": 2,
+          "sacrifice": 2
+        }
+      },
+      {
+        "chapter_id": "CH13",
+        "early_spend": {
+          "power": 0,
+          "margin": 2,
+          "sacrifice": 2
+        },
+        "climax_hoard": {
+          "power": 0,
+          "margin": 2,
+          "sacrifice": 2
+        }
+      },
+      {
+        "chapter_id": "CH14",
+        "early_spend": {
+          "power": 0,
+          "margin": 3,
+          "sacrifice": 2
+        },
+        "climax_hoard": {
+          "power": 1,
+          "margin": 3,
+          "sacrifice": 2
+        }
+      },
+      {
+        "chapter_id": "CH15",
+        "early_spend": {
+          "power": 0,
+          "margin": 2,
+          "sacrifice": 2
+        },
+        "climax_hoard": {
+          "power": 0,
+          "margin": 2,
+          "sacrifice": 2
+        }
+      }
+    ]
+  },
+  "human_agency_proven": false,
+  "release_go_allowed": false,
+  "pending_manual_evidence": [
+    "blind playtest",
+    "fairness",
+    "human audio listening",
+    "physical mobile/Toss",
+    "release evidence"
+  ]
+}

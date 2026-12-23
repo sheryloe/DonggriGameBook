@@ -1,0 +1,544 @@
+{
+  "schema": "donggrol.part1.970_manual_evidence_kickoff.v1",
+  "generated_at": "2026-07-13T19:07:03.702Z",
+  "pass": true,
+  "status": "kickoff_ready_real_evidence_pending",
+  "template_only": true,
+  "proof_generated": false,
+  "public_go_allowed": false,
+  "app_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "real_goal_achieved": false,
+  "source_strategy_generated_at": "2026-07-13T19:07:03.331Z",
+  "score_math": {
+    "current_total": 954,
+    "target_total": 970,
+    "scorecard_target_total": 950,
+    "item_floor": 48,
+    "item_count": 20,
+    "items_floor_proven": 16,
+    "pending_item_ids": [
+      "950-05",
+      "950-14",
+      "950-17",
+      "950-20"
+    ],
+    "manual_floor_lift": 25,
+    "required_lift_to_970": 16,
+    "projected_total_at_manual_floor": 979,
+    "projected_margin_over_970": 9,
+    "all_items_48_plus_proven": false
+  },
+  "remaining_manual_lanes": [
+    {
+      "scorecard_item_id": "950-14",
+      "title": "TTS human listening readiness",
+      "current_score": 40,
+      "target_floor": 48,
+      "lift_to_floor": 8,
+      "status": "pending_manual",
+      "gate": "MANUAL-001 / MANUAL-002",
+      "proof_action": "Run real 20-line TTS listening, average 90+, critical defects 0, and record accountable keep/promote/regen/waive decisions.",
+      "primary_command": "npm run qa:part1:tts-human-listening-export",
+      "primary_artifact": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT.json",
+      "why_it_matters": "Voice quality is the largest remaining player-feel risk and unlocks the filled evidence path."
+    },
+    {
+      "scorecard_item_id": "950-17",
+      "title": "Toss/WebView back behavior",
+      "current_score": 47,
+      "target_floor": 48,
+      "lift_to_floor": 1,
+      "status": "pending_manual",
+      "gate": "MANUAL-003",
+      "proof_action": "Capture a real 360-430px physical mobile or Toss-like WebView session with audio unlock, back, scroll, and asset hash proof.",
+      "primary_command": "npm run qa:part1:mobile-toss-capture-export",
+      "primary_artifact": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_EXPORT.json",
+      "why_it_matters": "Toss/WebView readiness is only valuable if it survives the actual device shell."
+    },
+    {
+      "scorecard_item_id": "950-05",
+      "title": "Fairness and trust parity",
+      "current_score": 40,
+      "target_floor": 48,
+      "lift_to_floor": 8,
+      "status": "pending_manual",
+      "gate": "RELEASE-001",
+      "proof_action": "Run post-manual AGY/Gemini/Director review after TTS and physical mobile evidence are imported.",
+      "primary_command": "npm run qa:part1:post-manual-98 -- --require-ready",
+      "primary_artifact": "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.json",
+      "why_it_matters": "Fairness and trust cannot be reviewed honestly before the real sensory/mobile evidence exists."
+    },
+    {
+      "scorecard_item_id": "950-20",
+      "title": "Release evidence and no-false-GO boundary",
+      "current_score": 40,
+      "target_floor": 48,
+      "lift_to_floor": 8,
+      "status": "pending_manual",
+      "gate": "GOAL-001",
+      "proof_action": "Rerun scorecard, release freshness, final evidence closure, and completion path after all manual gates pass.",
+      "primary_command": "npm run qa:part1:completion-path",
+      "primary_artifact": "docs/ops/PART1_COMPLETION_PATH_AUDIT.json",
+      "why_it_matters": "This prevents conservative score math from being mistaken for release proof."
+    }
+  ],
+  "operator_exports": [
+    {
+      "id": "BGM",
+      "supports_lane": "950-05 context only",
+      "open_html": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.html",
+      "target_export_path": "docs/ops/PART1_BGM_CHRONO_LISTENING_EXPORT.json",
+      "validation_command": "npm run qa:part1:bgm-listening-console",
+      "status": "console_ready_waiting_for_operator_bgm_export",
+      "export_present": false,
+      "ready_context_only": false,
+      "cannot_substitute_proof": true
+    },
+    {
+      "id": "TTS",
+      "supports_lane": "950-14",
+      "open_html": "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.html",
+      "target_export_path": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT.json",
+      "validation_command": "npm run qa:part1:tts-human-listening-export",
+      "apply_command": "npm run ops:part1:apply-tts-comparison",
+      "status": "waiting_for_operator_export",
+      "export_present": false,
+      "ready_for_apply": false
+    },
+    {
+      "id": "MOBILE_TOSS",
+      "supports_lane": "950-17 / 950-20",
+      "open_html": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.html",
+      "target_export_path": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_EXPORT.json",
+      "validation_command": "npm run qa:part1:mobile-toss-capture-export",
+      "apply_command": "npm run ops:part1:apply-mobile-toss-capture",
+      "status": "waiting_for_operator_export",
+      "capture_url": "http://192.168.219.108:5173/?manualCapture=1",
+      "challenge_phrase": "DGB-P1-1EB50C13CEAE51A2",
+      "export_present": false,
+      "ready_for_filled_evidence": false,
+      "physical_toss_proven": false
+    }
+  ],
+  "execution_commands": [
+    {
+      "phase": "validate BGM context export",
+      "command": "npm run qa:part1:bgm-listening-console"
+    },
+    {
+      "phase": "validate TTS human export",
+      "command": "npm run qa:part1:tts-human-listening-export"
+    },
+    {
+      "phase": "apply validated TTS",
+      "command": "npm run ops:part1:apply-tts-comparison"
+    },
+    {
+      "phase": "validate Mobile/Toss export",
+      "command": "npm run qa:part1:mobile-toss-capture-export"
+    },
+    {
+      "phase": "hash captured assets",
+      "command": "npm run ops:part1:evidence-assets"
+    },
+    {
+      "phase": "bind captured asset proof",
+      "command": "npm run ops:part1:evidence-asset-proof-bind"
+    },
+    {
+      "phase": "apply Mobile/Toss export",
+      "command": "npm run ops:part1:apply-mobile-toss-capture"
+    },
+    {
+      "phase": "import filled evidence",
+      "command": "npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json"
+    },
+    {
+      "phase": "post-manual review",
+      "command": "npm run qa:part1:post-manual-98 -- --require-ready"
+    },
+    {
+      "phase": "prove all scorecard items",
+      "command": "npm run qa:part1:950-scorecard"
+    },
+    {
+      "phase": "close release candidate",
+      "command": "npm run qa:part1:release-candidate"
+    },
+    {
+      "phase": "verify completion path",
+      "command": "npm run qa:part1:completion-path"
+    }
+  ],
+  "staged_artifacts": [
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.html",
+      "exists": true,
+      "bytes": 34213,
+      "sha256": "5c7beae733ce2e3606845ab3bddccfc82d2e4c4c37f518263fa3a58ae5a1c7f7"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.json",
+      "exists": true,
+      "bytes": 16638,
+      "sha256": "38cd5df8bf6672e74c553e7c269cf0dd81005c564693a54784b152b8aa891025"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.json",
+      "exists": true,
+      "bytes": 2832,
+      "sha256": "ff94f07990c2e0b35d37383fdd291284747e94a50c0881599b417ca5c901ae38"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED.template.json",
+      "exists": true,
+      "bytes": 11676,
+      "sha256": "ea14457f52d76c00f288ce67dd077b7ceccc09b1b6bee13665e90cf4564fd441"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.json",
+      "exists": true,
+      "bytes": 3236,
+      "sha256": "7c9e0e48bfa048871c17b6e9085fe263932319dea58f8cb1602cf5cbe7e8a292"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.html",
+      "exists": true,
+      "bytes": 37271,
+      "sha256": "d51e48899bb92b866d38ce977e709f4b35272aeb364d87f987fcf49f34c90a9f"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET_AUDIT.json",
+      "exists": true,
+      "bytes": 1981,
+      "sha256": "0ff17277919bcde43e4622a2ea9a038ae48b05f1f68eec6af5ff1ca4e1b86781"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT.template.json",
+      "exists": true,
+      "bytes": 19553,
+      "sha256": "d291c0b99b2ac3c349830dbb752ab4d14b89444cf6847b96244e2144abe2c0c4"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT_TEMPLATE_AUDIT.json",
+      "exists": true,
+      "bytes": 2695,
+      "sha256": "301457b199561a5d90cd31ce78cb4110f66b506c8ec0a90bd643c879476c7a4f"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.html",
+      "exists": true,
+      "bytes": 25720,
+      "sha256": "8c639b2b9f47d682eb1eba97c222e0e6431078a39f976fe0a502262809db2b40"
+    },
+    {
+      "file": "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE_AUDIT.json",
+      "exists": true,
+      "bytes": 2540,
+      "sha256": "d80c779d47becb79de368ab3e94adfefd0c4a429cc0030057dab0f4636de1a16"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.html",
+      "exists": true,
+      "bytes": 56220,
+      "sha256": "1709113d0751ce412799c9579d199d89795176f8b9895772a31b0f3de1549a40"
+    },
+    {
+      "file": "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE_AUDIT.json",
+      "exists": true,
+      "bytes": 3176,
+      "sha256": "cc286164fcd57981283edc5e40faeb54668ad598e05ef1154984727c6924686e"
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.html",
+      "exists": true,
+      "bytes": 15452,
+      "sha256": "39c73948ceb968f8bbdb95b063584b134437269637f8fbbf9dd622f26e608e4e"
+    },
+    {
+      "file": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE_AUDIT.json",
+      "exists": true,
+      "bytes": 2920,
+      "sha256": "6a940b4341826126062719f5592f8baefb5c71b74c254de436e5dc35b240c459"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_GO_KIT.html",
+      "exists": true,
+      "bytes": 24283,
+      "sha256": "21e5190df9f21b619b8b7d9e5595584587292a0db8db426b3d25f59d8e99bb33"
+    },
+    {
+      "file": "docs/ops/PART1_MANUAL_GO_KIT_AUDIT.json",
+      "exists": true,
+      "bytes": 12368,
+      "sha256": "d9af4df73777913924b5901ab96630117c906d058a7523cd7a1af276ed8e4ca7"
+    },
+    {
+      "file": "docs/ops/PART1_950_MANUAL_SESSION_PACKET.html",
+      "exists": true,
+      "bytes": 14501,
+      "sha256": "60c1e48892e5acc086f37d6bef850078047b177fb099c1bbac5de6c84b609898"
+    },
+    {
+      "file": "docs/ops/PART1_950_MANUAL_SESSION_PACKET_AUDIT.json",
+      "exists": true,
+      "bytes": 5082,
+      "sha256": "0e96fb99854926008f824f652c660b32dd692999dfca6252629500b01f8dd9bf"
+    },
+    {
+      "file": "docs/ops/PART1_950_MANUAL_EXECUTION_PREFLIGHT.json",
+      "exists": true,
+      "bytes": 18838,
+      "sha256": "0b203550b02e0e98b0fb96d470ed2fe42fbfc448136d6e6da436071af1bb49f9"
+    },
+    {
+      "file": "docs/ops/PART1_970_EVIDENCE_STRATEGY.json",
+      "exists": true,
+      "bytes": 11781,
+      "sha256": "f93f18bcb42f83a917dbb639828594583942de9f5b9535deff67847960b72517"
+    },
+    {
+      "file": "docs/ops/PART1_970_EVIDENCE_STRATEGY_AUDIT.json",
+      "exists": true,
+      "bytes": 2564,
+      "sha256": "96ac9c0f54c855e06f2d2d2da5cdc1a355d78613468b8d9914acb9410dcfbc17"
+    }
+  ],
+  "missing_artifacts": [],
+  "stage_results": [
+    {
+      "stage_id": "tts-comparison",
+      "id": "write-part1-tts-comparison-packet",
+      "script": "scripts/write-part1-tts-comparison-packet.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:00.968Z",
+      "finished_at": "2026-07-13T19:07:01.044Z",
+      "stdout_tail": "  \"json\": \"docs\\\\ops\\\\PART1_TTS_20LINE_COMPARISON_PACKET.json\",\n  \"markdown\": \"docs\\\\ops\\\\PART1_TTS_20LINE_COMPARISON_PACKET.md\",\n  \"html\": \"docs\\\\ops\\\\PART1_TTS_20LINE_COMPARISON_PACKET.html\"\n}"
+    },
+    {
+      "stage_id": "tts-comparison-audit",
+      "id": "audit-part1-tts-comparison-packet",
+      "script": "scripts/audit-part1-tts-comparison-packet.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:01.044Z",
+      "finished_at": "2026-07-13T19:07:01.110Z",
+      "stdout_tail": "  \"runtime_audio_set_fingerprint\": \"652fd7fe1d28aff58f3a720f8871cf2a89a4b695a53f8083518906f24f399f71\",\n  \"json\": \"docs\\\\ops\\\\PART1_TTS_20LINE_COMPARISON_PACKET_AUDIT.json\",\n  \"markdown\": \"docs\\\\ops\\\\PART1_TTS_20LINE_COMPARISON_PACKET_AUDIT.md\"\n}"
+    },
+    {
+      "stage_id": "manual-evidence-packet",
+      "id": "write-part1-manual-evidence-packet",
+      "script": "scripts/write-part1-manual-evidence-packet.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:01.110Z",
+      "finished_at": "2026-07-13T19:07:01.176Z",
+      "stdout_tail": "  \"html\": \"docs\\\\ops\\\\PART1_MANUAL_EVIDENCE_PACKET.html\",\n  \"json\": \"docs\\\\ops\\\\PART1_MANUAL_EVIDENCE_PACKET.json\",\n  \"markdown\": \"docs\\\\ops\\\\PART1_MANUAL_EVIDENCE_PACKET.md\"\n}"
+    },
+    {
+      "stage_id": "manual-evidence-packet-audit",
+      "id": "audit-part1-manual-evidence-packet",
+      "script": "scripts/audit-part1-manual-evidence-packet.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:01.176Z",
+      "finished_at": "2026-07-13T19:07:01.244Z",
+      "stdout_tail": "  \"scoreFieldSets\": 20,\n  \"json\": \"docs\\\\ops\\\\PART1_MANUAL_EVIDENCE_PACKET_AUDIT.json\",\n  \"markdown\": \"docs\\\\ops\\\\PART1_MANUAL_EVIDENCE_PACKET_AUDIT.md\"\n}"
+    },
+    {
+      "stage_id": "manual-filled-template",
+      "id": "write-part1-manual-filled-template",
+      "script": "scripts/write-part1-manual-filled-template.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:01.244Z",
+      "finished_at": "2026-07-13T19:07:01.310Z",
+      "stdout_tail": "  \"public_test_ready\": false,\n  \"json\": \"docs\\\\ops\\\\PART1_MANUAL_EVIDENCE_FILLED.template.json\",\n  \"markdown\": \"docs\\\\ops\\\\PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE.md\"\n}"
+    },
+    {
+      "stage_id": "manual-filled-template-audit",
+      "id": "audit-part1-manual-filled-template",
+      "script": "scripts/audit-part1-manual-filled-template.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:01.310Z",
+      "finished_at": "2026-07-13T19:07:01.552Z",
+      "stdout_tail": "  \"public_go_allowed\": false,\n  \"json\": \"docs\\\\ops\\\\PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.json\",\n  \"markdown\": \"docs\\\\ops\\\\PART1_MANUAL_EVIDENCE_FILLED_TEMPLATE_AUDIT.md\"\n}"
+    },
+    {
+      "stage_id": "tts-export-template",
+      "id": "write-part1-tts-comparison-export-template",
+      "script": "scripts/write-part1-tts-comparison-export-template.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:01.552Z",
+      "finished_at": "2026-07-13T19:07:01.612Z",
+      "stdout_tail": "  \"use_as_proof\": false,\n  \"json\": \"docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT.template.json\",\n  \"markdown\": \"docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT_TEMPLATE.md\"\n}"
+    },
+    {
+      "stage_id": "tts-export-template-audit",
+      "id": "audit-part1-tts-comparison-export-template",
+      "script": "scripts/audit-part1-tts-comparison-export-template.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:01.612Z",
+      "finished_at": "2026-07-13T19:07:01.938Z",
+      "stdout_tail": "  \"failed\": 0,\n  \"json\": \"docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT_TEMPLATE_AUDIT.json\",\n  \"markdown\": \"docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT_TEMPLATE_AUDIT.md\"\n}"
+    },
+    {
+      "stage_id": "bgm-listening-console",
+      "id": "write-part1-bgm-listening-console",
+      "script": "scripts/write-part1-bgm-listening-console.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:01.938Z",
+      "finished_at": "2026-07-13T19:07:02.003Z",
+      "stdout_tail": "  \"html\": \"docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.html\",\n  \"json\": \"docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.json\",\n  \"markdown\": \"docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.md\"\n}"
+    },
+    {
+      "stage_id": "bgm-listening-console-audit",
+      "id": "audit-part1-bgm-listening-console",
+      "script": "scripts/audit-part1-bgm-listening-console.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:02.003Z",
+      "finished_at": "2026-07-13T19:07:02.070Z",
+      "stdout_tail": "  \"failed\": 0,\n  \"json\": \"docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE_AUDIT.json\",\n  \"markdown\": \"docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE_AUDIT.md\"\n}"
+    },
+    {
+      "stage_id": "tts-listening-console",
+      "id": "write-part1-tts-listening-console",
+      "script": "scripts/write-part1-tts-listening-console.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:02.070Z",
+      "finished_at": "2026-07-13T19:07:02.142Z",
+      "stdout_tail": "  \"html\": \"docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.html\",\n  \"json\": \"docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.json\",\n  \"markdown\": \"docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.md\"\n}"
+    },
+    {
+      "stage_id": "tts-listening-console-audit",
+      "id": "audit-part1-tts-listening-console",
+      "script": "scripts/audit-part1-tts-listening-console.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:02.142Z",
+      "finished_at": "2026-07-13T19:07:02.213Z",
+      "stdout_tail": "  \"failed\": 0,\n  \"json\": \"docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE_AUDIT.json\",\n  \"markdown\": \"docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE_AUDIT.md\"\n}"
+    },
+    {
+      "stage_id": "mobile-toss-capture-console",
+      "id": "write-part1-mobile-toss-capture-console",
+      "script": "scripts/write-part1-mobile-toss-capture-console.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:02.213Z",
+      "finished_at": "2026-07-13T19:07:02.283Z",
+      "stdout_tail": "  \"json\": \"docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.json\",\n  \"html\": \"docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.html\",\n  \"markdown\": \"docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.md\"\n}"
+    },
+    {
+      "stage_id": "mobile-toss-capture-console-audit",
+      "id": "audit-part1-mobile-toss-capture-console",
+      "script": "scripts/audit-part1-mobile-toss-capture-console.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:02.283Z",
+      "finished_at": "2026-07-13T19:07:02.617Z",
+      "stdout_tail": "  \"failed\": 0,\n  \"json\": \"docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE_AUDIT.json\",\n  \"markdown\": \"docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE_AUDIT.md\"\n}"
+    },
+    {
+      "stage_id": "manual-go-kit",
+      "id": "write-part1-manual-go-kit",
+      "script": "scripts/write-part1-manual-go-kit.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:02.618Z",
+      "finished_at": "2026-07-13T19:07:02.712Z",
+      "stdout_tail": "  \"json\": \"docs\\\\ops\\\\PART1_MANUAL_GO_KIT.json\",\n  \"markdown\": \"docs\\\\ops\\\\PART1_MANUAL_GO_KIT.md\",\n  \"html\": \"docs\\\\ops\\\\PART1_MANUAL_GO_KIT.html\"\n}"
+    },
+    {
+      "stage_id": "manual-go-kit-audit",
+      "id": "audit-part1-manual-go-kit",
+      "script": "scripts/audit-part1-manual-go-kit.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:02.712Z",
+      "finished_at": "2026-07-13T19:07:02.783Z",
+      "stdout_tail": "  \"expected_self_test_rejected\": null,\n  \"json\": \"docs/ops/PART1_MANUAL_GO_KIT_AUDIT.json\",\n  \"markdown\": \"docs/ops/PART1_MANUAL_GO_KIT_AUDIT.md\"\n}"
+    },
+    {
+      "stage_id": "950-manual-session-packet",
+      "id": "write-part1-950-manual-session-packet",
+      "script": "scripts/write-part1-950-manual-session-packet.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:02.783Z",
+      "finished_at": "2026-07-13T19:07:02.873Z",
+      "stdout_tail": "  \"json\": \"docs\\\\ops\\\\PART1_950_MANUAL_SESSION_PACKET.json\",\n  \"markdown\": \"docs\\\\ops\\\\PART1_950_MANUAL_SESSION_PACKET.md\",\n  \"html\": \"docs\\\\ops\\\\PART1_950_MANUAL_SESSION_PACKET.html\"\n}"
+    },
+    {
+      "stage_id": "950-manual-session-packet-audit",
+      "id": "audit-part1-950-manual-session-packet",
+      "script": "scripts/audit-part1-950-manual-session-packet.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:02.873Z",
+      "finished_at": "2026-07-13T19:07:03.186Z",
+      "stdout_tail": "  \"expected_self_test_rejected\": null,\n  \"json\": \"docs\\\\ops\\\\PART1_950_MANUAL_SESSION_PACKET_AUDIT.json\",\n  \"markdown\": \"docs\\\\ops\\\\PART1_950_MANUAL_SESSION_PACKET_AUDIT.md\"\n}"
+    },
+    {
+      "stage_id": "950-manual-execution-preflight",
+      "id": "audit-part1-950-manual-execution-preflight",
+      "script": "scripts/audit-part1-950-manual-execution-preflight.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:03.186Z",
+      "finished_at": "2026-07-13T19:07:03.265Z",
+      "stdout_tail": "  \"missing_commands\": [],\n  \"json\": \"docs/ops/PART1_950_MANUAL_EXECUTION_PREFLIGHT.json\",\n  \"markdown\": \"docs/ops/PART1_950_MANUAL_EXECUTION_PREFLIGHT.md\"\n}"
+    },
+    {
+      "stage_id": "970-evidence-strategy",
+      "id": "write-part1-970-evidence-strategy",
+      "script": "scripts/write-part1-970-evidence-strategy.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:03.265Z",
+      "finished_at": "2026-07-13T19:07:03.343Z",
+      "stdout_tail": "  \"public_go_allowed\": false,\n  \"json\": \"docs\\\\ops\\\\PART1_970_EVIDENCE_STRATEGY.json\",\n  \"markdown\": \"docs\\\\ops\\\\PART1_970_EVIDENCE_STRATEGY.md\"\n}"
+    },
+    {
+      "stage_id": "970-evidence-strategy-audit",
+      "id": "audit-part1-970-evidence-strategy",
+      "script": "scripts/audit-part1-970-evidence-strategy.mjs",
+      "status": "pass",
+      "exit_code": 0,
+      "started_at": "2026-07-13T19:07:03.343Z",
+      "finished_at": "2026-07-13T19:07:03.696Z",
+      "stdout_tail": "  \"expected_rejected\": null,\n  \"json\": \"docs\\\\ops\\\\PART1_970_EVIDENCE_STRATEGY_AUDIT.json\",\n  \"markdown\": \"docs\\\\ops\\\\PART1_970_EVIDENCE_STRATEGY_AUDIT.md\"\n}"
+    }
+  ],
+  "stage_failed_count": 0,
+  "no_fabrication_policy": [
+    "Do not score BGM/TTS/mobile fields without operator-entered evidence.",
+    "Do not treat BGM context as TTS or physical mobile proof.",
+    "Do not set Public GO, app GO, or goal completion from this kickoff pack.",
+    "Do not import filled evidence until TTS and Mobile/Toss exports validate.",
+    "Do not run post-manual value review as proof before import passes."
+  ],
+  "readiness_summary": {
+    "bgm_status": "console_ready_waiting_for_operator_bgm_export",
+    "tts_console_status": "console_ready_for_operator_listening",
+    "tts_export_status": "waiting_for_operator_export",
+    "mobile_console_status": "console_ready_for_operator_capture",
+    "mobile_export_status": "waiting_for_operator_export",
+    "mobile_apply_status": "waiting_for_operator_export",
+    "scorecard_items_floor_proven": 16,
+    "all_items_48_plus_proven": false
+  },
+  "artifacts": {
+    "json": "docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF.json",
+    "markdown": "docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF.md",
+    "html": "docs/ops/PART1_970_MANUAL_EVIDENCE_KICKOFF.html"
+  }
+}

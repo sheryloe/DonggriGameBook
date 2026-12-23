@@ -1,0 +1,40 @@
+{
+  "schema": "donggrol.part1.manual_evidence_asset_proof_binder.v1",
+  "generated_at": "2026-08-12T22:15:47.985Z",
+  "pass": true,
+  "status": "waiting_for_assets",
+  "public_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "operator_input_required": true,
+  "write_requested": false,
+  "dry_run": false,
+  "writes_completed_proof_sidecars": false,
+  "operator_visual_claim_written": false,
+  "selected_asset": "",
+  "sidecar_file": "",
+  "sidecar_sha256": null,
+  "challenge": {
+    "artifact": "docs/ops/PART1_MANUAL_SESSION_CHALLENGE.json",
+    "challenge_nonce": "31983E35192E8AF8",
+    "challenge_phrase": "DGB-P1-31983E35192E8AF8",
+    "challenge_source_hash": "31983e35192e8af88c6cb1aecec8a809aaa60c0ce9dfeb142c94157135bf65a8"
+  },
+  "manifest": {
+    "artifact": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json",
+    "schema": "donggrol.part1.manual_evidence_asset_manifest.v1",
+    "asset_count": 0
+  },
+  "validation": {
+    "pass": true,
+    "status": "waiting_for_assets",
+    "write_requested": false,
+    "selected_asset": "",
+    "sidecar_file": "",
+    "errors": [],
+    "warnings": []
+  },
+  "artifacts": {
+    "json": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER.json",
+    "markdown": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_PROOF_BINDER.md"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-05-14T02:12:16.787Z",
+  "target": "Part 1 95+ immersion upgrade",
+  "chapters": [
+    {
+      "chapterId": "CH01",
+      "rewrittenChoices": 73,
+      "conditionsAdded": 0,
+      "loopChoicesRedirected": 0,
+      "hpTargetsReplaced": 0
+    },
+    {
+      "chapterId": "CH02",
+      "rewrittenChoices": 59,
+      "conditionsAdded": 0,
+      "loopChoicesRedirected": 0,
+      "hpTargetsReplaced": 0
+    },
+    {
+      "chapterId": "CH03",
+      "rewrittenChoices": 54,
+      "conditionsAdded": 0,
+      "loopChoicesRedirected": 0,
+      "hpTargetsReplaced": 0
+    },
+    {
+      "chapterId": "CH04",
+      "rewrittenChoices": 34,
+      "conditionsAdded": 0,
+      "loopChoicesRedirected": 0,
+      "hpTargetsReplaced": 0
+    },
+    {
+      "chapterId": "CH05",
+      "rewrittenChoices": 42,
+      "conditionsAdded": 0,
+      "loopChoicesRedirected": 0,
+      "hpTargetsReplaced": 0
+    }
+  ],
+  "totals": {
+    "rewritten_choices": 262,
+    "conditions_added": 0,
+    "ch05_loop_choices_redirected": 0,
+    "hp_targets_replaced": 0,
+    "repeated_labels_over_limit": 0,
+    "repeated_previews_over_limit": 0
+  },
+  "repeated_labels": [],
+  "repeated_previews": []
+}

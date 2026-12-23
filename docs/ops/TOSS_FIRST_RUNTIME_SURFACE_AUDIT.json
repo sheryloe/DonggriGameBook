@@ -1,0 +1,67 @@
+{
+  "schema": "donggrol.toss_first.runtime_surface_audit.v1",
+  "generated_at": "2026-08-01T15:43:52.762Z",
+  "pass": true,
+  "checks": 10,
+  "passed": 10,
+  "failed": 0,
+  "eligible_screens": [
+    "world_map",
+    "safehouse",
+    "loot_resolution",
+    "result_summary",
+    "ending_gallery"
+  ],
+  "results": [
+    {
+      "id": "schema_and_event_are_versioned",
+      "pass": true,
+      "detail": "The runtime publishes a versioned, stable Toss surface event."
+    },
+    {
+      "id": "eligible_screens_are_bounded",
+      "pass": true,
+      "detail": "Only stable screens may request a banner: world_map, safehouse, loot_resolution, result_summary, ending_gallery."
+    },
+    {
+      "id": "unsafe_states_fail_closed",
+      "pass": true,
+      "detail": "Boot, loading, cutscene, combat-critical, event-blackout, and blocking-modal states cannot be ad eligible."
+    },
+    {
+      "id": "combat_is_explicitly_classified",
+      "pass": true,
+      "detail": "Boss introduction and combat remain ad-free critical gameplay."
+    },
+    {
+      "id": "app_publishes_runtime_transitions",
+      "pass": true,
+      "detail": "Chapter, event, screen, narrative reveal, and authored blackout changes update the Toss shell."
+    },
+    {
+      "id": "ending_playback_blocks_banner",
+      "pass": true,
+      "detail": "Ending video or voice-sensitive playback makes result/gallery surfaces ad-ineligible."
+    },
+    {
+      "id": "bounded_game_scroll_region",
+      "pass": true,
+      "detail": "The game owns one bounded scroll region between Toss chrome and the bottom rail."
+    },
+    {
+      "id": "audio_controls_meet_touch_floor",
+      "pass": true,
+      "detail": "Shared audio controls meet the 44px minimum touch target."
+    },
+    {
+      "id": "audio_lifecycle_is_guarded",
+      "pass": true,
+      "detail": "Backgrounding pauses audio and foregrounding requires the existing lifecycle path."
+    },
+    {
+      "id": "surface_contract_never_scores_ads",
+      "pass": true,
+      "detail": "Ad state is isolated from scoring and gameplay rewards."
+    }
+  ]
+}

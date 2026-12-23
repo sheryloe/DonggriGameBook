@@ -1,0 +1,10 @@
+
+> @donggrol/part1@0.1.0 dev
+> vite --host 127.0.0.1 --port 4312 --strictPort
+
+
+  [32m[1mVITE[22m v5.4.21[39m  [2mready in [0m[1m390[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m4312[22m/[39m
+[2mPM 8:22:24[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/AmbientFX.tsx[22m
+[2mPM 8:25:35[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m

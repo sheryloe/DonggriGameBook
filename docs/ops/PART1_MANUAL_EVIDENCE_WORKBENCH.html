@@ -1,0 +1,1538 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Part 1 수동 증거 통합 Workbench</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Segoe UI", system-ui, sans-serif; background: #101214; color: #f3f5f7; }
+    body { margin: 0; padding: 24px; }
+    main { max-width: 1280px; margin: 0 auto; }
+    h1, h2 { margin: 0 0 12px; letter-spacing: 0; }
+    section { border-top: 1px solid #303740; padding: 22px 0; }
+    .summary, .session-grid, .score-grid, .mobile-grid, .audio-pair, .proof-grid { display: grid; gap: 10px; }
+    .summary { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+    .session-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .summary div, .line, .panel { background: #181c20; border: 1px solid #303740; border-radius: 8px; padding: 14px; }
+    .line { margin: 12px 0; scroll-margin-top: 18px; }
+    .line.active-line { border-color: #7ee787; box-shadow: 0 0 0 1px rgba(126, 231, 135, 0.5); }
+    .line-head { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+    .line-head div { display: grid; gap: 4px; }
+    .line-head span, .hint { color: #b8c0ca; font-size: 13px; }
+    .audio-pair { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    audio { width: 100%; margin-top: 6px; }
+    .score-grid { grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); margin-top: 12px; }
+    .mobile-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .proof-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    label { display: grid; gap: 5px; color: #d7dde4; font-size: 13px; }
+    input, textarea, select, button { font: inherit; border-radius: 6px; border: 1px solid #3a434d; background: #0f1215; color: #f3f5f7; padding: 9px; }
+    textarea { width: 100%; min-height: 58px; box-sizing: border-box; margin-top: 10px; resize: vertical; }
+    .actions, .line-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    .line-actions { margin-bottom: 0; }
+    button { cursor: pointer; background: #2a6df4; border-color: #2a6df4; }
+    button.secondary { background: #1b2026; border-color: #3a434d; }
+    .line-actions button { background: #1b2026; border-color: #3a434d; font-size: 12px; padding: 7px 9px; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #0b0d10; border: 1px solid #303740; border-radius: 8px; padding: 14px; min-height: 180px; }
+    .hold { color: #ffd166; }
+    .pass { color: #7ee787; }
+    .fail { color: #ff8a8a; }
+    code { background: #0b0d10; padding: 2px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Part 1 수동 증거 통합 Workbench</h1>
+  <p class="hint">실제 사람 청취, runtime/Chatterbox 비교, 360-430px 실제 모바일 첫 3분, audio unlock 증거를 하나의 import JSON으로 묶습니다. 이 화면은 증거 입력 도구이며 Public GO를 자동 선언하지 않습니다.</p>
+
+  <section>
+    <h2>현재 기준</h2>
+    <div class="summary">
+      <div><strong>TTS 비교</strong><br />runtime 20/20, Chatterbox 20/20</div>
+      <div><strong>수동 packet</strong><br />2026-08-12T22:15:39.709Z</div>
+      <div><strong>비교 packet</strong><br />2026-08-12T22:15:39.419Z</div>
+      <div><strong>판정</strong><br /><span class="hold">증거 입력 전 Public GO 보류</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>MANUAL-001 / MANUAL-002 TTS 청취 및 교체 판단</h2>
+    <p class="hint">20개 줄을 모두 듣고 runtime 또는 Chatterbox 점수를 넣으세요. 결정은 20/20 모두 필요합니다.</p>
+    <div class="session-grid">
+      <div class="panel"><strong id="sessionScored">0/20</strong><br /><span class="hint">점수 입력</span></div>
+      <div class="panel"><strong id="sessionDecided">0/20</strong><br /><span class="hint">결정 입력</span></div>
+      <div class="panel"><strong id="sessionAverage">-</strong><br /><span class="hint">선택 점수 평균</span></div>
+      <div class="panel"><strong id="sessionCritical">0</strong><br /><span class="hint">critical 후보</span></div>
+    </div>
+    <div class="actions">
+      <button id="nextIncomplete" type="button">다음 미완료 줄</button>
+      <button id="pauseAll" class="secondary" type="button">모든 오디오 정지</button>
+      <button id="renderPreview" class="secondary" type="button">현재 JSON 미리보기</button>
+    </div>
+    <div class="panel">
+      <label>결정권자 <input id="decisionOwner" placeholder="이름 또는 역할" /></label>
+      <textarea id="regenNotes" placeholder="전체 waiver, Chatterbox 승격, 재생성 결정 근거"></textarea>
+    </div>
+    
+      <article class="line" data-event-id="EV_CH01_BRIEFING" data-no="1">
+        <div class="line-head">
+          <div>
+            <strong>1. CH01 출격 브리핑</strong>
+            <span>CH01 / EV_CH01_BRIEFING</span>
+          </div>
+          <span>runtime 8.42s / Chatterbox 11.66s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH01/chatterbox-multilingual-v2/EV_CH01_BRIEFING.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+
+      <article class="line" data-event-id="EV_CH01_BOSS_BROADCAST" data-no="2">
+        <div class="line-head">
+          <div>
+            <strong>2. CH01 보스 방송</strong>
+            <span>CH01 / EV_CH01_BOSS_BROADCAST</span>
+          </div>
+          <span>runtime 8.42s / Chatterbox 13.44s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH01/EV_CH01_BOSS_BROADCAST.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH01/chatterbox-multilingual-v2/EV_CH01_BOSS_BROADCAST.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+
+      <article class="line" data-event-id="EV_CH01_EXTRACTION" data-no="3">
+        <div class="line-head">
+          <div>
+            <strong>3. CH01 철수 판단</strong>
+            <span>CH01 / EV_CH01_EXTRACTION</span>
+          </div>
+          <span>runtime 9.94s / Chatterbox 13.87s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH01/chatterbox-multilingual-v2/EV_CH01_EXTRACTION.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+
+      <article class="line" data-event-id="EV_CH01_EXTRACTION_PREP" data-no="4">
+        <div class="line-head">
+          <div>
+            <strong>4. CH01 철수 준비</strong>
+            <span>CH01 / EV_CH01_EXTRACTION_PREP</span>
+          </div>
+          <span>runtime 16.73s / Chatterbox 13.8s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_PREP.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH01/chatterbox-multilingual-v2/EV_CH01_EXTRACTION_PREP.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+
+      <article class="line" data-event-id="EV_CH02_ENTRY" data-no="5">
+        <div class="line-head">
+          <div>
+            <strong>5. CH02 수문 진입</strong>
+            <span>CH02 / EV_CH02_ENTRY</span>
+          </div>
+          <span>runtime 9.07s / Chatterbox 11.06s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH02/EV_CH02_ENTRY.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH02/chatterbox-multilingual-v2/EV_CH02_ENTRY.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+
+      <article class="line" data-event-id="EV_CH02_SLUICE_BOSS" data-no="6">
+        <div class="line-head">
+          <div>
+            <strong>6. CH02 수문 보스</strong>
+            <span>CH02 / EV_CH02_SLUICE_BOSS</span>
+          </div>
+          <span>runtime 7.66s / Chatterbox 8.98s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH02/EV_CH02_SLUICE_BOSS.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH02/chatterbox-multilingual-v2/EV_CH02_SLUICE_BOSS.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+
+      <article class="line" data-event-id="EV_CH02_EXTRACTION" data-no="7">
+        <div class="line-head">
+          <div>
+            <strong>7. CH02 철수</strong>
+            <span>CH02 / EV_CH02_EXTRACTION</span>
+          </div>
+          <span>runtime 8.28s / Chatterbox 14.3s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH02/EV_CH02_EXTRACTION.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH02/chatterbox-multilingual-v2/EV_CH02_EXTRACTION.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+
+      <article class="line" data-event-id="EV_CH02_EXTRACTION_PREP" data-no="8">
+        <div class="line-head">
+          <div>
+            <strong>8. CH02 철수 준비</strong>
+            <span>CH02 / EV_CH02_EXTRACTION_PREP</span>
+          </div>
+          <span>runtime 12.36s / Chatterbox 14.42s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH02/EV_CH02_EXTRACTION_PREP.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH02/chatterbox-multilingual-v2/EV_CH02_EXTRACTION_PREP.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+
+      <article class="line" data-event-id="EV_CH03_ENTRY" data-no="9">
+        <div class="line-head">
+          <div>
+            <strong>9. CH03 진입</strong>
+            <span>CH03 / EV_CH03_ENTRY</span>
+          </div>
+          <span>runtime 11.93s / Chatterbox 11.33s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH03/EV_CH03_ENTRY.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH03/chatterbox-multilingual-v2/EV_CH03_ENTRY.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+
+      <article class="line" data-event-id="EV_CH03_BOSS_GARDEN" data-no="10">
+        <div class="line-head">
+          <div>
+            <strong>10. CH03 정원 보스</strong>
+            <span>CH03 / EV_CH03_BOSS_GARDEN</span>
+          </div>
+          <span>runtime 11.04s / Chatterbox 25.44s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH03/EV_CH03_BOSS_GARDEN.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH03/chatterbox-multilingual-v2/EV_CH03_BOSS_GARDEN.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+
+      <article class="line" data-event-id="EV_CH03_EXTRACTION" data-no="11">
+        <div class="line-head">
+          <div>
+            <strong>11. CH03 철수</strong>
+            <span>CH03 / EV_CH03_EXTRACTION</span>
+          </div>
+          <span>runtime 10.32s / Chatterbox 13.51s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH03/chatterbox-multilingual-v2/EV_CH03_EXTRACTION.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+
+      <article class="line" data-event-id="EV_CH03_EXTRACTION_PRESSURE" data-no="12">
+        <div class="line-head">
+          <div>
+            <strong>12. CH03 철수 압박</strong>
+            <span>CH03 / EV_CH03_EXTRACTION_PRESSURE</span>
+          </div>
+          <span>runtime 6.46s / Chatterbox 14.35s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION_PRESSURE.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH03/chatterbox-multilingual-v2/EV_CH03_EXTRACTION_PRESSURE.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+
+      <article class="line" data-event-id="EV_CH04_ENTRY" data-no="13">
+        <div class="line-head">
+          <div>
+            <strong>13. CH04 진입</strong>
+            <span>CH04 / EV_CH04_ENTRY</span>
+          </div>
+          <span>runtime 10.32s / Chatterbox 14.18s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH04/EV_CH04_ENTRY.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH04/chatterbox-multilingual-v2/EV_CH04_ENTRY.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+
+      <article class="line" data-event-id="EV_CH04_BOSS_PICKER" data-no="14">
+        <div class="line-head">
+          <div>
+            <strong>14. CH04 분류기 보스</strong>
+            <span>CH04 / EV_CH04_BOSS_PICKER</span>
+          </div>
+          <span>runtime 11.88s / Chatterbox 13.68s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH04/EV_CH04_BOSS_PICKER.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH04/chatterbox-multilingual-v2/EV_CH04_BOSS_PICKER.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+
+      <article class="line" data-event-id="EV_CH04_EXTRACTION" data-no="15">
+        <div class="line-head">
+          <div>
+            <strong>15. CH04 철수</strong>
+            <span>CH04 / EV_CH04_EXTRACTION</span>
+          </div>
+          <span>runtime 11.62s / Chatterbox 15.74s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH04/EV_CH04_EXTRACTION.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH04/chatterbox-multilingual-v2/EV_CH04_EXTRACTION.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+
+      <article class="line" data-event-id="EV_CH04_PRE_BOSS_CHECK" data-no="16">
+        <div class="line-head">
+          <div>
+            <strong>16. CH04 보스 전 점검</strong>
+            <span>CH04 / EV_CH04_PRE_BOSS_CHECK</span>
+          </div>
+          <span>runtime 10.22s / Chatterbox 23.9s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH04/EV_CH04_PRE_BOSS_CHECK.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH04/chatterbox-multilingual-v2/EV_CH04_PRE_BOSS_CHECK.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+
+      <article class="line" data-event-id="EV_CH04_EXTRACTION_PREP" data-no="17">
+        <div class="line-head">
+          <div>
+            <strong>17. CH04 철수 준비</strong>
+            <span>CH04 / EV_CH04_EXTRACTION_PREP</span>
+          </div>
+          <span>runtime 11.09s / Chatterbox 21.96s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH04/EV_CH04_EXTRACTION_PREP.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH04/chatterbox-multilingual-v2/EV_CH04_EXTRACTION_PREP.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+
+      <article class="line" data-event-id="EV_CH05_ENTRY" data-no="18">
+        <div class="line-head">
+          <div>
+            <strong>18. CH05 진입</strong>
+            <span>CH05 / EV_CH05_ENTRY</span>
+          </div>
+          <span>runtime 10.27s / Chatterbox 13.39s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH05/EV_CH05_ENTRY.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH05/chatterbox-multilingual-v2/EV_CH05_ENTRY.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+
+      <article class="line" data-event-id="EV_CH05_BOSS_LINES" data-no="19">
+        <div class="line-head">
+          <div>
+            <strong>19. CH05 보스 대사</strong>
+            <span>CH05 / EV_CH05_BOSS_LINES</span>
+          </div>
+          <span>runtime 8.47s / Chatterbox 20.64s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH05/EV_CH05_BOSS_LINES.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH05/chatterbox-multilingual-v2/EV_CH05_BOSS_LINES.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+
+      <article class="line" data-event-id="EV_CH05_EXTRACTION" data-no="20">
+        <div class="line-head">
+          <div>
+            <strong>20. CH05 철수 엔딩</strong>
+            <span>CH05 / EV_CH05_EXTRACTION</span>
+          </div>
+          <span>runtime 10.73s / Chatterbox 16.27s</span>
+        </div>
+        <div class="audio-pair">
+          <label>현재 runtime 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts/P1/CH05/EV_CH05_EXTRACTION.mp3"></audio>
+          </label>
+          <label>Chatterbox 후보 음성
+            <audio controls preload="metadata" src="../../public/generated/audio/tts-audition/P1/CH05/chatterbox-multilingual-v2/EV_CH05_EXTRACTION.mp3"></audio>
+          </label>
+        </div>
+        <div class="score-grid">
+          <label>runtime 총점 <input data-field="runtime_score" type="number" min="0" max="100" step="1" /></label>
+          <label>Chatterbox 총점 <input data-field="chatterbox_score" type="number" min="0" max="100" step="1" /></label>
+          <label>연기 <input data-field="acting" type="number" min="0" max="10" step="1" /></label>
+          <label>한국어 <input data-field="korean" type="number" min="0" max="10" step="1" /></label>
+          <label>장면감 <input data-field="scene" type="number" min="0" max="10" step="1" /></label>
+          <label>기술 안정 <input data-field="technical" type="number" min="0" max="10" step="1" /></label>
+          <label>게임 적합 <input data-field="runtime" type="number" min="0" max="10" step="1" /></label>
+          <label>결정
+            <select data-field="decision">
+              <option value="">대기</option>
+              <option value="keep_runtime">runtime 유지</option>
+              <option value="promote_chatterbox">Chatterbox 승격</option>
+              <option value="regen_needed">재생성 필요</option>
+              <option value="waive">waiver</option>
+            </select>
+          </label>
+        </div>
+        <textarea data-field="note" placeholder="청취 메모, 문제 위치, 승격/waiver/재생성 근거"></textarea>
+        <div class="line-actions">
+          <button type="button" data-action="play-compare">runtime→Chatterbox 비교 재생</button>
+          <button type="button" data-action="focus-next">다음 줄</button>
+          <button type="button" data-action="preset-runtime-good">runtime 95 유지</button>
+          <button type="button" data-action="preset-chatterbox-good">Chatterbox 95 승격</button>
+          <button type="button" data-action="preset-regen">재생성 후보</button>
+          <button type="button" data-action="preset-waive">waiver</button>
+        </div>
+      </article>
+  </section>
+
+  <section>
+    <h2>MANUAL-003 실제 모바일 첫 3분 및 audio unlock</h2>
+    <div class="mobile-grid">
+      <label>기기 모델 <input id="deviceModel" /></label>
+      <label>OS / 브라우저 <input id="osBrowser" /></label>
+      <label>화면 폭(px) <input id="viewportWidth" type="number" min="300" max="600" /></label>
+      <label>첫 3분 체감 점수(100) <input id="firstThreeScore" type="number" min="0" max="100" /></label>
+      <label>테스트 시작 시각 <input id="mobileTestStartedAt" type="datetime-local" /></label>
+      <label>Audio unlock 관찰 시각 <input id="audioUnlockObservedAt" type="datetime-local" /></label>
+      <label>스크린샷 SHA-256 <input id="screenshotHash" placeholder="선택: 증거 파일 해시" /></label>
+      <label>동영상 SHA-256 <input id="videoHash" placeholder="선택: 3분 플레이 영상 해시" /></label>
+      <label>증거 파일 경로 <input id="assetFile" placeholder="docs/ops/manual-evidence-assets/..." /></label>
+      <label>증거 파일 선택(해시 계산) <input id="assetPicker" type="file" accept="image/*,video/*" /></label>
+      <label>오디오 unlock
+        <select id="audioUnlock">
+          <option value="pending">대기</option>
+          <option value="pass">통과</option>
+          <option value="fail">실패</option>
+        </select>
+      </label>
+      <label>수동 판정
+        <select id="manualDecision">
+          <option value="pending">대기</option>
+          <option value="go">공개 테스트 GO</option>
+          <option value="no-go">공개 테스트 NO-GO</option>
+        </select>
+      </label>
+    </div>
+    <div class="actions">
+      <button id="fillViewport" type="button">현재 화면 폭 입력</button>
+      <button id="markMobileStart" type="button">테스트 시작 시각 입력</button>
+      <button id="markAudioUnlockPass" type="button">audio unlock 통과 기록</button>
+      <button id="markAudioUnlockFail" class="secondary" type="button">audio unlock 실패 기록</button>
+      <button id="appendMobileEvidenceNote" class="secondary" type="button">모바일 증거 메모 추가</button>
+    </div>
+    <textarea id="mobileNotes" placeholder="첫 3분 체감, 스크롤/터치/오디오 반응, 막힌 지점, 결론"></textarea>
+  </section>
+
+  <section>
+    <h2>Import Readiness</h2>
+    <p class="hint">This panel only reads human-entered evidence. It does not auto-fill scores, mobile proof, or Public GO.</p>
+    <div class="proof-grid">
+      <div class="panel"><strong id="proofTtsPass" class="hold">pending</strong><br /><span class="hint">MANUAL-001: 20 scores, average >= 90, critical 0</span></div>
+      <div class="panel"><strong id="proofComparisonPass" class="hold">pending</strong><br /><span class="hint">MANUAL-002: 20 decisions, owner, regen/waiver notes</span></div>
+      <div class="panel"><strong id="proofMobilePass" class="hold">pending</strong><br /><span class="hint">MANUAL-003: physical mobile, audio unlock, SHA-256</span></div>
+      <div class="panel"><strong id="proofPublicReady" class="hold">false</strong><br /><span class="hint">Export public_test_ready</span></div>
+    </div>
+    <pre id="proofMissing">Build JSON to see missing evidence.</pre>
+  </section>
+
+  <section>
+    <h2>Export</h2>
+    <p class="hint">다운로드 파일명은 <code>PART1_MANUAL_EVIDENCE_FILLED.json</code>입니다. import 전에 <code>npm run ops:part1:evidence-assets</code>로 증거 파일 해시 manifest를 갱신하세요.</p>
+    <div class="actions">
+      <button id="build" type="button">JSON 만들기</button>
+      <button id="copy" class="secondary" type="button">클립보드 복사</button>
+      <button id="download" class="secondary" type="button">JSON 다운로드</button>
+    </div>
+    <pre id="output">아직 생성하지 않았습니다.</pre>
+  </section>
+</main>
+<script>
+const workbench = {"schema":"donggrol.part1.manual_evidence_workbench.v1","generated_at":"2026-08-12T22:15:44.377Z","public_go_allowed":false,"source_packet":"docs/ops/PART1_MANUAL_EVIDENCE_PACKET.html","source_packet_generated_at":"2026-08-12T22:15:39.709Z","source_fingerprint":{"tts_text_lock_sha256":"8eee3517f0d3bb2a60c4c95226daadfc99899bdc4b9652ebd6d037f15d03f9d6","tts_text_lock_generated_at":"2026-08-08T09:28:11.484Z","tts_20line_generated_at":"2026-08-12T22:15:39.272Z","mobile_cdp_generated_at":"2026-08-12T22:15:38.816Z","public_gate_generated_at":"2026-08-12T22:14:59.967Z","goal_audit_generated_at":"2026-07-14T07:23:52.116Z"},"comparison_packet":"docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.html","comparison_packet_generated_at":"2026-08-12T22:15:39.419Z","runtime_audio_set_fingerprint":"f50b39a7dbdf132df11e3c5e2ddd892a1def802d3a161c353e013ecb12c0d86a","output_export_schema":"donggrol.part1.manual_evidence_export.v1","output_file":"docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json","evidence_asset_manifest":"docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json","thresholds":{"tts_average":90,"mobile_first_three_minute":90,"mobile_viewport_min":360,"mobile_viewport_max":430},"summary":{"lines":20,"runtime_ready":20,"chatterbox_ready":20,"runtime_audio_hashes":20,"source_manual_packet_ready":true,"template_generated_at":"2026-08-12T22:15:39.709Z"},"lines":[{"no":1,"event_id":"P1-CH01-EV_CH01_BRIEFING","runtime_event_id":"EV_CH01_BRIEFING","chapter_id":"CH01","korean_label":"CH01 출격 브리핑","runtime":{"relative_path":"public/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING.mp3","browser_path":"/generated/audio/tts/P1/CH01/EV_CH01_BRIEFING.mp3","exists":true,"duration_seconds":8.42,"avg_bitrate_kbps":128,"sha256":"9c40b6974e2d9eb9d6392d1cb6f90be1d40842a98dce4ffe02d6e750b3a8a3a3","sha256_short":"9c40b6974e2d"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH01/chatterbox-multilingual-v2/EV_CH01_BRIEFING.mp3","exists":true,"status":"completed_audition","duration_seconds":11.66,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}},{"no":2,"event_id":"P1-CH01-EV_CH01_BOSS_BROADCAST","runtime_event_id":"EV_CH01_BOSS_BROADCAST","chapter_id":"CH01","korean_label":"CH01 보스 방송","runtime":{"relative_path":"public/generated/audio/tts/P1/CH01/EV_CH01_BOSS_BROADCAST.mp3","browser_path":"/generated/audio/tts/P1/CH01/EV_CH01_BOSS_BROADCAST.mp3","exists":true,"duration_seconds":8.42,"avg_bitrate_kbps":128,"sha256":"a59056ac4f2bf7be1c2adc6d79a1535a74e7ebfa5faf8214adbb01400ea28911","sha256_short":"a59056ac4f2b"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH01/chatterbox-multilingual-v2/EV_CH01_BOSS_BROADCAST.mp3","exists":true,"status":"completed_audition","duration_seconds":13.44,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}},{"no":3,"event_id":"P1-CH01-EV_CH01_EXTRACTION","runtime_event_id":"EV_CH01_EXTRACTION","chapter_id":"CH01","korean_label":"CH01 철수 판단","runtime":{"relative_path":"public/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION.mp3","browser_path":"/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION.mp3","exists":true,"duration_seconds":9.94,"avg_bitrate_kbps":128,"sha256":"1d66c3c9bf9ac4e0e7febe0e95fce97865946b908c9948ce2fd655cbfb5f838a","sha256_short":"1d66c3c9bf9a"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH01/chatterbox-multilingual-v2/EV_CH01_EXTRACTION.mp3","exists":true,"status":"completed_audition","duration_seconds":13.87,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}},{"no":4,"event_id":"P1-CH01-EV_CH01_EXTRACTION_PREP","runtime_event_id":"EV_CH01_EXTRACTION_PREP","chapter_id":"CH01","korean_label":"CH01 철수 준비","runtime":{"relative_path":"public/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_PREP.mp3","browser_path":"/generated/audio/tts/P1/CH01/EV_CH01_EXTRACTION_PREP.mp3","exists":true,"duration_seconds":16.73,"avg_bitrate_kbps":128,"sha256":"24b5f0bfd542c66a8fc05e7e520ccf2b253921c0a6c2d6f977f8e57307c1c6fd","sha256_short":"24b5f0bfd542"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH01/chatterbox-multilingual-v2/EV_CH01_EXTRACTION_PREP.mp3","exists":true,"status":"completed_audition","duration_seconds":13.8,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}},{"no":5,"event_id":"P1-CH02-EV_CH02_ENTRY","runtime_event_id":"EV_CH02_ENTRY","chapter_id":"CH02","korean_label":"CH02 수문 진입","runtime":{"relative_path":"public/generated/audio/tts/P1/CH02/EV_CH02_ENTRY.mp3","browser_path":"/generated/audio/tts/P1/CH02/EV_CH02_ENTRY.mp3","exists":true,"duration_seconds":9.07,"avg_bitrate_kbps":128,"sha256":"27b5718fa10c0774d85f26e902111c3ab272ab6ce00a5982ba342289b967366d","sha256_short":"27b5718fa10c"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH02/chatterbox-multilingual-v2/EV_CH02_ENTRY.mp3","exists":true,"status":"completed_audition","duration_seconds":11.06,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}},{"no":6,"event_id":"P1-CH02-EV_CH02_SLUICE_BOSS","runtime_event_id":"EV_CH02_SLUICE_BOSS","chapter_id":"CH02","korean_label":"CH02 수문 보스","runtime":{"relative_path":"public/generated/audio/tts/P1/CH02/EV_CH02_SLUICE_BOSS.mp3","browser_path":"/generated/audio/tts/P1/CH02/EV_CH02_SLUICE_BOSS.mp3","exists":true,"duration_seconds":7.66,"avg_bitrate_kbps":128,"sha256":"c8665075161a043b11ba9c40316baafb88999cd3c7c53b86aa3748a9490de52d","sha256_short":"c8665075161a"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH02/chatterbox-multilingual-v2/EV_CH02_SLUICE_BOSS.mp3","exists":true,"status":"completed_audition","duration_seconds":8.98,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}},{"no":7,"event_id":"P1-CH02-EV_CH02_EXTRACTION","runtime_event_id":"EV_CH02_EXTRACTION","chapter_id":"CH02","korean_label":"CH02 철수","runtime":{"relative_path":"public/generated/audio/tts/P1/CH02/EV_CH02_EXTRACTION.mp3","browser_path":"/generated/audio/tts/P1/CH02/EV_CH02_EXTRACTION.mp3","exists":true,"duration_seconds":8.28,"avg_bitrate_kbps":128,"sha256":"5b2f7f3e4493d3c4e68de683cf4f66dfb09f424c15958836336f78f8d5ceb16c","sha256_short":"5b2f7f3e4493"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH02/chatterbox-multilingual-v2/EV_CH02_EXTRACTION.mp3","exists":true,"status":"completed_audition","duration_seconds":14.3,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}},{"no":8,"event_id":"P1-CH02-EV_CH02_EXTRACTION_PREP","runtime_event_id":"EV_CH02_EXTRACTION_PREP","chapter_id":"CH02","korean_label":"CH02 철수 준비","runtime":{"relative_path":"public/generated/audio/tts/P1/CH02/EV_CH02_EXTRACTION_PREP.mp3","browser_path":"/generated/audio/tts/P1/CH02/EV_CH02_EXTRACTION_PREP.mp3","exists":true,"duration_seconds":12.36,"avg_bitrate_kbps":128,"sha256":"729fa309efcdde229f2cfdf781e068b45807200b515ae793c72770b937a9b04a","sha256_short":"729fa309efcd"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH02/chatterbox-multilingual-v2/EV_CH02_EXTRACTION_PREP.mp3","exists":true,"status":"completed_audition","duration_seconds":14.42,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}},{"no":9,"event_id":"P1-CH03-EV_CH03_ENTRY","runtime_event_id":"EV_CH03_ENTRY","chapter_id":"CH03","korean_label":"CH03 진입","runtime":{"relative_path":"public/generated/audio/tts/P1/CH03/EV_CH03_ENTRY.mp3","browser_path":"/generated/audio/tts/P1/CH03/EV_CH03_ENTRY.mp3","exists":true,"duration_seconds":11.93,"avg_bitrate_kbps":128,"sha256":"bb1375402f580b8fa6e67bce8c667bdde60e17baea2d7cc09002bab3a5e2dd51","sha256_short":"bb1375402f58"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH03/chatterbox-multilingual-v2/EV_CH03_ENTRY.mp3","exists":true,"status":"completed_audition","duration_seconds":11.33,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}},{"no":10,"event_id":"P1-CH03-EV_CH03_BOSS_GARDEN","runtime_event_id":"EV_CH03_BOSS_GARDEN","chapter_id":"CH03","korean_label":"CH03 정원 보스","runtime":{"relative_path":"public/generated/audio/tts/P1/CH03/EV_CH03_BOSS_GARDEN.mp3","browser_path":"/generated/audio/tts/P1/CH03/EV_CH03_BOSS_GARDEN.mp3","exists":true,"duration_seconds":11.04,"avg_bitrate_kbps":128,"sha256":"3b3b121af593e251ee9ba123f8f2fa9de94077b5fea2ff47d6feaadc0b276043","sha256_short":"3b3b121af593"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH03/chatterbox-multilingual-v2/EV_CH03_BOSS_GARDEN.mp3","exists":true,"status":"completed_audition","duration_seconds":25.44,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}},{"no":11,"event_id":"P1-CH03-EV_CH03_EXTRACTION","runtime_event_id":"EV_CH03_EXTRACTION","chapter_id":"CH03","korean_label":"CH03 철수","runtime":{"relative_path":"public/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION.mp3","browser_path":"/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION.mp3","exists":true,"duration_seconds":10.32,"avg_bitrate_kbps":128,"sha256":"c5d98c639d3e23f01c3645addf8229c757e51accaa1b87da09e1aaed84752f96","sha256_short":"c5d98c639d3e"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH03/chatterbox-multilingual-v2/EV_CH03_EXTRACTION.mp3","exists":true,"status":"completed_audition","duration_seconds":13.51,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}},{"no":12,"event_id":"P1-CH03-EV_CH03_EXTRACTION_PRESSURE","runtime_event_id":"EV_CH03_EXTRACTION_PRESSURE","chapter_id":"CH03","korean_label":"CH03 철수 압박","runtime":{"relative_path":"public/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION_PRESSURE.mp3","browser_path":"/generated/audio/tts/P1/CH03/EV_CH03_EXTRACTION_PRESSURE.mp3","exists":true,"duration_seconds":6.46,"avg_bitrate_kbps":128,"sha256":"6732422eb1327acccc0b13e5fbf3645f25fa8d025580527dcf8315709795f0e5","sha256_short":"6732422eb132"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH03/chatterbox-multilingual-v2/EV_CH03_EXTRACTION_PRESSURE.mp3","exists":true,"status":"completed_audition","duration_seconds":14.35,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}},{"no":13,"event_id":"P1-CH04-EV_CH04_ENTRY","runtime_event_id":"EV_CH04_ENTRY","chapter_id":"CH04","korean_label":"CH04 진입","runtime":{"relative_path":"public/generated/audio/tts/P1/CH04/EV_CH04_ENTRY.mp3","browser_path":"/generated/audio/tts/P1/CH04/EV_CH04_ENTRY.mp3","exists":true,"duration_seconds":10.32,"avg_bitrate_kbps":128,"sha256":"8764c45cfb1d43d3cf787728b443ac6e1984e22aca108b4dc889b827b1d30fff","sha256_short":"8764c45cfb1d"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH04/chatterbox-multilingual-v2/EV_CH04_ENTRY.mp3","exists":true,"status":"completed_audition","duration_seconds":14.18,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}},{"no":14,"event_id":"P1-CH04-EV_CH04_BOSS_PICKER","runtime_event_id":"EV_CH04_BOSS_PICKER","chapter_id":"CH04","korean_label":"CH04 분류기 보스","runtime":{"relative_path":"public/generated/audio/tts/P1/CH04/EV_CH04_BOSS_PICKER.mp3","browser_path":"/generated/audio/tts/P1/CH04/EV_CH04_BOSS_PICKER.mp3","exists":true,"duration_seconds":11.88,"avg_bitrate_kbps":128,"sha256":"bc04e45ec46ef10d52e246d07f14e41ae1ce32e65ff6a70282480281b206790d","sha256_short":"bc04e45ec46e"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH04/chatterbox-multilingual-v2/EV_CH04_BOSS_PICKER.mp3","exists":true,"status":"completed_audition","duration_seconds":13.68,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}},{"no":15,"event_id":"P1-CH04-EV_CH04_EXTRACTION","runtime_event_id":"EV_CH04_EXTRACTION","chapter_id":"CH04","korean_label":"CH04 철수","runtime":{"relative_path":"public/generated/audio/tts/P1/CH04/EV_CH04_EXTRACTION.mp3","browser_path":"/generated/audio/tts/P1/CH04/EV_CH04_EXTRACTION.mp3","exists":true,"duration_seconds":11.62,"avg_bitrate_kbps":128,"sha256":"e02f41832f5edcb17274da1b1a59692f74bb9c0c675c43e9666b3e79d41d719b","sha256_short":"e02f41832f5e"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH04/chatterbox-multilingual-v2/EV_CH04_EXTRACTION.mp3","exists":true,"status":"completed_audition","duration_seconds":15.74,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}},{"no":16,"event_id":"P1-CH04-EV_CH04_PRE_BOSS_CHECK","runtime_event_id":"EV_CH04_PRE_BOSS_CHECK","chapter_id":"CH04","korean_label":"CH04 보스 전 점검","runtime":{"relative_path":"public/generated/audio/tts/P1/CH04/EV_CH04_PRE_BOSS_CHECK.mp3","browser_path":"/generated/audio/tts/P1/CH04/EV_CH04_PRE_BOSS_CHECK.mp3","exists":true,"duration_seconds":10.22,"avg_bitrate_kbps":128,"sha256":"05f6d73bfeaae12f18370a20a19a95d75a90c563da9b92bf520b2d70af0601f1","sha256_short":"05f6d73bfeaa"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH04/chatterbox-multilingual-v2/EV_CH04_PRE_BOSS_CHECK.mp3","exists":true,"status":"completed_audition","duration_seconds":23.9,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}},{"no":17,"event_id":"P1-CH04-EV_CH04_EXTRACTION_PREP","runtime_event_id":"EV_CH04_EXTRACTION_PREP","chapter_id":"CH04","korean_label":"CH04 철수 준비","runtime":{"relative_path":"public/generated/audio/tts/P1/CH04/EV_CH04_EXTRACTION_PREP.mp3","browser_path":"/generated/audio/tts/P1/CH04/EV_CH04_EXTRACTION_PREP.mp3","exists":true,"duration_seconds":11.09,"avg_bitrate_kbps":128,"sha256":"dc5ca86f0d96aedf473d4ab04a23330f0b51128aa7971523b8800dd4521b58a9","sha256_short":"dc5ca86f0d96"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH04/chatterbox-multilingual-v2/EV_CH04_EXTRACTION_PREP.mp3","exists":true,"status":"completed_audition","duration_seconds":21.96,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}},{"no":18,"event_id":"P1-CH05-EV_CH05_ENTRY","runtime_event_id":"EV_CH05_ENTRY","chapter_id":"CH05","korean_label":"CH05 진입","runtime":{"relative_path":"public/generated/audio/tts/P1/CH05/EV_CH05_ENTRY.mp3","browser_path":"/generated/audio/tts/P1/CH05/EV_CH05_ENTRY.mp3","exists":true,"duration_seconds":10.27,"avg_bitrate_kbps":128,"sha256":"7e558b98e8aa6e2cff22e3cdf99bc0261a9b99b1ddf23974c05a9c16f9863eff","sha256_short":"7e558b98e8aa"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH05/chatterbox-multilingual-v2/EV_CH05_ENTRY.mp3","exists":true,"status":"completed_audition","duration_seconds":13.39,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}},{"no":19,"event_id":"P1-CH05-EV_CH05_BOSS_LINES","runtime_event_id":"EV_CH05_BOSS_LINES","chapter_id":"CH05","korean_label":"CH05 보스 대사","runtime":{"relative_path":"public/generated/audio/tts/P1/CH05/EV_CH05_BOSS_LINES.mp3","browser_path":"/generated/audio/tts/P1/CH05/EV_CH05_BOSS_LINES.mp3","exists":true,"duration_seconds":8.47,"avg_bitrate_kbps":128,"sha256":"f854be5d97c86b8fc86c9a1fae585c9ee1449134d8d48df2fe6a3eb23a5f89db","sha256_short":"f854be5d97c8"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH05/chatterbox-multilingual-v2/EV_CH05_BOSS_LINES.mp3","exists":true,"status":"completed_audition","duration_seconds":20.64,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}},{"no":20,"event_id":"P1-CH05-EV_CH05_EXTRACTION","runtime_event_id":"EV_CH05_EXTRACTION","chapter_id":"CH05","korean_label":"CH05 철수 엔딩","runtime":{"relative_path":"public/generated/audio/tts/P1/CH05/EV_CH05_EXTRACTION.mp3","browser_path":"/generated/audio/tts/P1/CH05/EV_CH05_EXTRACTION.mp3","exists":true,"duration_seconds":10.73,"avg_bitrate_kbps":128,"sha256":"1e07479945d3639972cf543dcf505edc8638dcc384d36318140e99fdf1ec1473","sha256_short":"1e07479945d3"},"chatterbox":{"relative_path":"public/generated/audio/tts-audition/P1/CH05/chatterbox-multilingual-v2/EV_CH05_EXTRACTION.mp3","exists":true,"status":"completed_audition","duration_seconds":16.27,"provider":"chatterbox-multilingual-v2"},"template_score_fields":{"acting":null,"korean":null,"scene":null,"technical":null,"runtime":null}}]};
+const thresholds = workbench.thresholds;
+
+function lineArticles() {
+  return Array.from(document.querySelectorAll(".line"));
+}
+
+function numberOrNull(value) {
+  return value === "" || value === null || value === undefined ? null : Number(value);
+}
+
+function field(article, name) {
+  const input = article.querySelector("[data-field='" + name + "']");
+  if (!input) return "";
+  return input.type === "number" ? numberOrNull(input.value) : input.value;
+}
+
+function selectedTotal(row) {
+  if (row.decision === "promote_chatterbox") return row.chatterbox_score;
+  return row.runtime_score;
+}
+
+function setField(article, name, value) {
+  const input = article.querySelector("[data-field='" + name + "']");
+  if (!input) return;
+  input.value = value;
+}
+
+function appendNote(article, text) {
+  const input = article.querySelector("[data-field='note']");
+  if (!input) return;
+  const current = String(input.value || "").trim();
+  input.value = current ? current + " / " + text : text;
+}
+
+function pauseAllAudio() {
+  document.querySelectorAll("audio").forEach((audio) => {
+    audio.pause();
+    audio.currentTime = 0;
+  });
+}
+
+function audioElements(article) {
+  return [...article.querySelectorAll("audio")];
+}
+
+function playOneAudio(audio) {
+  return new Promise((resolve) => {
+    if (!audio) {
+      resolve(false);
+      return;
+    }
+    const cleanup = () => {
+      audio.removeEventListener("ended", onEnded);
+      audio.removeEventListener("error", onError);
+    };
+    const onEnded = () => {
+      cleanup();
+      resolve(true);
+    };
+    const onError = () => {
+      cleanup();
+      resolve(false);
+    };
+    audio.addEventListener("ended", onEnded, { once: true });
+    audio.addEventListener("error", onError, { once: true });
+    audio.currentTime = 0;
+    audio.play().catch(() => {
+      cleanup();
+      resolve(false);
+    });
+  });
+}
+
+async function playCompare(article) {
+  if (!article) return;
+  pauseAllAudio();
+  focusLine(article);
+  const [runtimeAudio, chatterboxAudio] = audioElements(article);
+  await playOneAudio(runtimeAudio);
+  await playOneAudio(chatterboxAudio);
+}
+
+function focusLine(article) {
+  if (!article) return;
+  document.querySelectorAll(".line.active-line").forEach((item) => item.classList.remove("active-line"));
+  article.classList.add("active-line");
+  article.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function activeLine() {
+  return document.querySelector(".line.active-line") || lineArticles()[0] || null;
+}
+
+function nextLine(article) {
+  const lines = lineArticles();
+  const index = lines.indexOf(article);
+  return index >= 0 ? lines[index + 1] ?? null : lines[0] ?? null;
+}
+
+function applyPreset(article, action) {
+  if (action === "preset-runtime-good") {
+    setField(article, "runtime_score", 95);
+    setField(article, "chatterbox_score", "");
+    setField(article, "acting", 9);
+    setField(article, "korean", 10);
+    setField(article, "scene", 9);
+    setField(article, "technical", 9);
+    setField(article, "runtime", 10);
+    setField(article, "decision", "keep_runtime");
+    appendNote(article, "runtime 청취 양호, 현재 음원 유지");
+  } else if (action === "preset-chatterbox-good") {
+    setField(article, "runtime_score", "");
+    setField(article, "chatterbox_score", 95);
+    setField(article, "acting", 9);
+    setField(article, "korean", 10);
+    setField(article, "scene", 9);
+    setField(article, "technical", 9);
+    setField(article, "runtime", 10);
+    setField(article, "decision", "promote_chatterbox");
+    appendNote(article, "Chatterbox 후보가 더 자연스러워 승격");
+  } else if (action === "preset-regen") {
+    setField(article, "runtime_score", 70);
+    setField(article, "chatterbox_score", 70);
+    setField(article, "acting", 6);
+    setField(article, "korean", 6);
+    setField(article, "scene", 6);
+    setField(article, "technical", 6);
+    setField(article, "runtime", 6);
+    setField(article, "decision", "regen_needed");
+    appendNote(article, "재생성 필요: 문제 위치를 구체적으로 적을 것");
+  } else if (action === "preset-waive") {
+    setField(article, "runtime_score", 90);
+    setField(article, "chatterbox_score", "");
+    setField(article, "acting", 8);
+    setField(article, "korean", 9);
+    setField(article, "scene", 9);
+    setField(article, "technical", 9);
+    setField(article, "runtime", 9);
+    setField(article, "decision", "waive");
+    appendNote(article, "경미한 이슈 있으나 공개 테스트 전 waiver");
+  }
+  updateSessionSummary();
+}
+
+function rowData(article) {
+  const line = workbench.lines.find((item) => item.runtime_event_id === article.dataset.eventId);
+  const row = {
+    no: Number(article.dataset.no),
+    event_id: line.event_id,
+    runtime_event_id: line.runtime_event_id,
+    chapter_id: line.chapter_id,
+    korean_label: line.korean_label,
+    audio: line.runtime.browser_path || "/" + line.runtime.relative_path.replace(/^public\//, ""),
+    runtime_audio: line.runtime.browser_path || "/" + line.runtime.relative_path.replace(/^public\//, ""),
+    runtime_sha256: line.runtime.sha256,
+    chatterbox_audio: "/" + line.chatterbox.relative_path.replace(/^public\//, ""),
+    runtime_score: field(article, "runtime_score"),
+    chatterbox_score: field(article, "chatterbox_score"),
+    decision: field(article, "decision"),
+    acting: field(article, "acting"),
+    korean: field(article, "korean"),
+    scene: field(article, "scene"),
+    technical: field(article, "technical"),
+    runtime: field(article, "runtime"),
+    note: field(article, "note"),
+  };
+  row.selected_source = row.decision === "promote_chatterbox" ? "chatterbox" : "runtime";
+  row.total = selectedTotal(row);
+  return row;
+}
+
+function bucketRows(rows, decision) {
+  return rows.filter((row) => row.decision === decision).map((row) => row.runtime_event_id);
+}
+
+function nonEmpty(value) {
+  return String(value ?? "").trim().length > 0;
+}
+
+function validDate(value) {
+  const time = Date.parse(String(value ?? ""));
+  return Number.isFinite(time) ? time : null;
+}
+
+function validSha256OrEmpty(value) {
+  const text = String(value ?? "").trim();
+  return text === "" || /^[a-f0-9]{64}$/i.test(text);
+}
+
+function localDatetimeValue(date = new Date()) {
+  const offsetMs = date.getTimezoneOffset() * 60000;
+  return new Date(date.getTime() - offsetMs).toISOString().slice(0, 16);
+}
+
+function appendMobileNote(text) {
+  const input = document.getElementById("mobileNotes");
+  const current = String(input.value || "").trim();
+  input.value = current ? current + " / " + text : text;
+}
+
+function fillViewportWidth() {
+  document.getElementById("viewportWidth").value = String(Math.round(window.innerWidth || document.documentElement.clientWidth || 0));
+  appendMobileNote("실기기 화면 폭 자동 기록");
+}
+
+function markMobileTestStart() {
+  if (!document.getElementById("viewportWidth").value) fillViewportWidth();
+  document.getElementById("mobileTestStartedAt").value = localDatetimeValue();
+  appendMobileNote("실제 모바일 첫 3분 테스트 시작");
+}
+
+function markAudioUnlock(result) {
+  document.getElementById("audioUnlock").value = result;
+  document.getElementById("audioUnlockObservedAt").value = localDatetimeValue();
+  appendMobileNote(result === "pass" ? "audio unlock 통과 관찰" : "audio unlock 실패 관찰");
+}
+
+function appendMobileEvidenceNote() {
+  appendMobileNote("증거 파일 해시는 선택 후 자동 계산, 같은 파일은 docs/ops/manual-evidence-assets/ 아래 보관");
+}
+
+async function sha256Hex(file) {
+  const buffer = await file.arrayBuffer();
+  const digest = await crypto.subtle.digest("SHA-256", buffer);
+  return Array.from(new Uint8Array(digest)).map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function fillEvidenceAsset(file) {
+  if (!file) return;
+  const hash = await sha256Hex(file);
+  const manifestPath = "docs/ops/manual-evidence-assets/" + file.name;
+  document.getElementById("assetFile").value = manifestPath;
+  if (file.type.startsWith("video/")) {
+    document.getElementById("videoHash").value = hash;
+  } else {
+    document.getElementById("screenshotHash").value = hash;
+  }
+  render();
+}
+
+function hasCriticalSignal(row) {
+  return /critical|fatal|p0_fail|fail|regenerate|치명|실패|재생성/i.test(String(row.note ?? ""));
+}
+
+function buildEvidence() {
+  const rows = Array.from(document.querySelectorAll(".line")).map(rowData);
+  const scored = rows.filter((row) => Number.isFinite(Number(row.total)));
+  const average = scored.length > 0 ? Number((scored.reduce((sum, row) => sum + Number(row.total), 0) / scored.length).toFixed(2)) : null;
+  const critical = rows.filter(hasCriticalSignal).length;
+  const keepRuntime = bucketRows(rows, "keep_runtime");
+  const promoteChatterbox = bucketRows(rows, "promote_chatterbox");
+  const regenNeeded = bucketRows(rows, "regen_needed");
+  const waiver = bucketRows(rows, "waive");
+  const decidedCount = keepRuntime.length + promoteChatterbox.length + regenNeeded.length + waiver.length;
+  const regenDecision = regenNeeded.length > 0 ? "selected" : decidedCount === 20 ? "waived" : "pending";
+  const owner = document.getElementById("decisionOwner").value;
+  const regenNotes = document.getElementById("regenNotes").value;
+  const exportedAt = new Date().toISOString();
+  const mobile = {
+    device_model: document.getElementById("deviceModel").value,
+    os_browser: document.getElementById("osBrowser").value,
+    viewport_width: numberOrNull(document.getElementById("viewportWidth").value),
+    first_three_minute_score: numberOrNull(document.getElementById("firstThreeScore").value),
+    test_started_at: document.getElementById("mobileTestStartedAt").value,
+    audio_unlock_observed_at: document.getElementById("audioUnlockObservedAt").value,
+    screenshot_sha256: document.getElementById("screenshotHash").value.trim().toLowerCase(),
+    video_sha256: document.getElementById("videoHash").value.trim().toLowerCase(),
+    evidence_asset_file: document.getElementById("assetFile").value,
+    evidence_asset_manifest: workbench.evidence_asset_manifest,
+    audio_unlock_result: document.getElementById("audioUnlock").value,
+    public_test_decision: document.getElementById("manualDecision").value,
+    notes: document.getElementById("mobileNotes").value,
+  };
+  const startedTime = validDate(mobile.test_started_at);
+  const unlockTime = validDate(mobile.audio_unlock_observed_at);
+  const exportedTime = validDate(exportedAt);
+  const mobileTimePass =
+    startedTime !== null &&
+    unlockTime !== null &&
+    exportedTime !== null &&
+    unlockTime >= startedTime &&
+    exportedTime >= unlockTime;
+  const mobileHashFormatPass = validSha256OrEmpty(mobile.screenshot_sha256) && validSha256OrEmpty(mobile.video_sha256);
+  const ttsPass = rows.length === 20 && scored.length === 20 && average >= thresholds.tts_average && critical === 0;
+  const comparisonPass = decidedCount === 20 && nonEmpty(owner) && nonEmpty(regenNotes) && (regenDecision === "waived" || regenDecision === "selected");
+  const mobilePass =
+    nonEmpty(mobile.device_model) &&
+    nonEmpty(mobile.os_browser) &&
+    mobile.viewport_width >= thresholds.mobile_viewport_min &&
+    mobile.viewport_width <= thresholds.mobile_viewport_max &&
+    mobile.first_three_minute_score >= thresholds.mobile_first_three_minute &&
+    nonEmpty(mobile.test_started_at) &&
+    nonEmpty(mobile.audio_unlock_observed_at) &&
+    mobileTimePass &&
+    mobileHashFormatPass &&
+    (nonEmpty(mobile.screenshot_sha256) || nonEmpty(mobile.video_sha256)) &&
+    mobile.audio_unlock_result === "pass" &&
+    mobile.public_test_decision === "go" &&
+    nonEmpty(mobile.notes);
+  return {
+    schema: workbench.output_export_schema,
+    template_only: false,
+    source_packet: workbench.source_packet,
+    generated_at: workbench.source_packet_generated_at,
+    source_fingerprint: workbench.source_fingerprint,
+    exported_at: exportedAt,
+    tts: {
+      rows: rows.length,
+      scored_rows: scored.length,
+      unscored_rows: Math.max(0, rows.length - scored.length),
+      score_average: scored.length === rows.length ? average : null,
+      critical_defect_count: critical,
+      runtime_audio_set_fingerprint: workbench.runtime_audio_set_fingerprint,
+      pass: ttsPass,
+      rows_detail: rows,
+    },
+    regeneration: {
+      decision: regenDecision,
+      decision_owner: owner,
+      notes: regenNotes,
+      tts_comparison_packet: workbench.comparison_packet,
+      comparison_packet_generated_at: workbench.comparison_packet_generated_at,
+      comparison_decided_rows: decidedCount,
+      keep_runtime_rows: keepRuntime,
+      promote_chatterbox_rows: promoteChatterbox,
+      regen_candidate_rows: regenNeeded,
+      waiver_rows: waiver,
+    },
+    mobile,
+    public_test_ready: ttsPass && comparisonPass && mobilePass,
+  };
+}
+
+function proofLabel(pass) {
+  return pass ? "pass" : "pending";
+}
+
+function setProofStatus(id, pass) {
+  const element = document.getElementById(id);
+  if (!element) return;
+  element.textContent = proofLabel(pass);
+  element.classList.toggle("pass", pass);
+  element.classList.toggle("hold", !pass);
+  element.classList.toggle("fail", false);
+}
+
+function updateProofPanel(evidence) {
+  const mobile = evidence.mobile;
+  const ttsPass = evidence.tts.pass === true;
+  const comparisonPass =
+    evidence.regeneration.comparison_decided_rows === 20 &&
+    nonEmpty(evidence.regeneration.decision_owner) &&
+    nonEmpty(evidence.regeneration.notes) &&
+    (evidence.regeneration.decision === "waived" || evidence.regeneration.decision === "selected");
+  const startedTime = validDate(mobile.test_started_at);
+  const unlockTime = validDate(mobile.audio_unlock_observed_at);
+  const exportedTime = validDate(evidence.exported_at);
+  const mobileTimePass = startedTime !== null && unlockTime !== null && exportedTime !== null && unlockTime >= startedTime && exportedTime >= unlockTime;
+  const mobileHashFormatPass = validSha256OrEmpty(mobile.screenshot_sha256) && validSha256OrEmpty(mobile.video_sha256);
+  const mobilePass =
+    nonEmpty(mobile.device_model) &&
+    nonEmpty(mobile.os_browser) &&
+    mobile.viewport_width >= thresholds.mobile_viewport_min &&
+    mobile.viewport_width <= thresholds.mobile_viewport_max &&
+    mobile.first_three_minute_score >= thresholds.mobile_first_three_minute &&
+    nonEmpty(mobile.test_started_at) &&
+    nonEmpty(mobile.audio_unlock_observed_at) &&
+    mobileTimePass &&
+    mobileHashFormatPass &&
+    (nonEmpty(mobile.screenshot_sha256) || nonEmpty(mobile.video_sha256)) &&
+    mobile.audio_unlock_result === "pass" &&
+    mobile.public_test_decision === "go" &&
+    nonEmpty(mobile.notes);
+  const missing = [];
+  if (!ttsPass) missing.push("MANUAL-001 needs 20 human TTS scores, average >= 90, and critical defect 0.");
+  if (!comparisonPass) missing.push("MANUAL-002 needs 20 runtime/Chatterbox decisions, owner, and regen/waiver notes.");
+  if (!mobilePass) missing.push("MANUAL-003 needs physical 360-430px mobile proof, first 3 minutes score >= 90, audio unlock pass, notes, and screenshot/video SHA-256.");
+  setProofStatus("proofTtsPass", ttsPass);
+  setProofStatus("proofComparisonPass", comparisonPass);
+  setProofStatus("proofMobilePass", mobilePass);
+  setProofStatus("proofPublicReady", evidence.public_test_ready === true);
+  document.getElementById("proofPublicReady").textContent = String(evidence.public_test_ready === true);
+  document.getElementById("proofMissing").textContent = missing.length === 0 ? "Ready to export and import real manual evidence." : missing.join("\n");
+}
+
+function refreshProofPanel() {
+  updateProofPanel(buildEvidence());
+}
+
+function updateSessionSummary() {
+  const rows = lineArticles().map(rowData);
+  const scored = rows.filter((row) => Number.isFinite(Number(row.total)));
+  const decided = rows.filter((row) => row.decision);
+  const average = scored.length > 0 ? Number((scored.reduce((sum, row) => sum + Number(row.total), 0) / scored.length).toFixed(2)) : null;
+  const critical = rows.filter(hasCriticalSignal).length;
+  document.getElementById("sessionScored").textContent = scored.length + "/20";
+  document.getElementById("sessionDecided").textContent = decided.length + "/20";
+  document.getElementById("sessionAverage").textContent = average === null ? "-" : String(average);
+  document.getElementById("sessionCritical").textContent = String(critical);
+}
+
+function findNextIncomplete() {
+  return lineArticles().find((article) => {
+    const row = rowData(article);
+    return !Number.isFinite(Number(row.total)) || !row.decision || !String(row.note ?? "").trim();
+  });
+}
+
+function render() {
+  const evidence = buildEvidence();
+  document.getElementById("output").textContent = JSON.stringify(evidence, null, 2);
+  updateSessionSummary();
+  updateProofPanel(evidence);
+  return evidence;
+}
+
+document.getElementById("build").addEventListener("click", render);
+document.getElementById("renderPreview").addEventListener("click", render);
+document.getElementById("nextIncomplete").addEventListener("click", () => focusLine(findNextIncomplete()));
+document.getElementById("pauseAll").addEventListener("click", pauseAllAudio);
+document.addEventListener("input", () => {
+  updateSessionSummary();
+  refreshProofPanel();
+});
+document.addEventListener("change", () => {
+  updateSessionSummary();
+  refreshProofPanel();
+});
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+  const article = button.closest(".line");
+  if (button.dataset.action === "play-compare") {
+    void playCompare(article);
+    return;
+  }
+  if (button.dataset.action === "focus-next") {
+    focusLine(findNextIncomplete() || nextLine(article));
+    return;
+  }
+  applyPreset(article, button.dataset.action);
+  updateSessionSummary();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.target.closest("input, textarea, select")) return;
+  const article = activeLine();
+  const presetByKey = {
+    "1": "preset-runtime-good",
+    "2": "preset-chatterbox-good",
+    "3": "preset-regen",
+    "4": "preset-waive",
+  };
+  if (event.key.toLowerCase() === "p") {
+    event.preventDefault();
+    void playCompare(article);
+    return;
+  }
+  if (event.key.toLowerCase() === "n") {
+    event.preventDefault();
+    focusLine(findNextIncomplete() || nextLine(article));
+    return;
+  }
+  const preset = presetByKey[event.key];
+  if (preset && article) {
+    event.preventDefault();
+    applyPreset(article, preset);
+    updateSessionSummary();
+  }
+});
+document.getElementById("copy").addEventListener("click", async () => {
+  await navigator.clipboard.writeText(JSON.stringify(render(), null, 2));
+});
+document.getElementById("download").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(render(), null, 2) + "\n"], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "PART1_MANUAL_EVIDENCE_FILLED.json";
+  anchor.click();
+  URL.revokeObjectURL(url);
+});
+document.getElementById("fillViewport").addEventListener("click", fillViewportWidth);
+document.getElementById("markMobileStart").addEventListener("click", markMobileTestStart);
+document.getElementById("markAudioUnlockPass").addEventListener("click", () => markAudioUnlock("pass"));
+document.getElementById("markAudioUnlockFail").addEventListener("click", () => markAudioUnlock("fail"));
+document.getElementById("appendMobileEvidenceNote").addEventListener("click", appendMobileEvidenceNote);
+document.getElementById("assetPicker").addEventListener("change", async (event) => {
+  const file = event.target.files && event.target.files[0];
+  try {
+    await fillEvidenceAsset(file);
+  } catch (error) {
+    document.getElementById("output").textContent = "증거 파일 해시 계산 실패: " + error.message;
+  }
+});
+updateSessionSummary();
+refreshProofPanel();
+</script>
+</body>
+</html>

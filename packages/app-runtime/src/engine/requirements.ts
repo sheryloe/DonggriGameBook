@@ -315,8 +315,19 @@ export function evaluateEffectGuard(
     return true;
   }
 
+  // `&` is AND, `|` is OR (handled inside evaluateCondition). The part1 engine
+  // has split guards on `&` from the start (apps/part1/src/engine/effectConditions.ts),
+  // but this one passed the whole string through, so a two-term guard fell into
+  // the "Unsupported event condition" branch and the effect was silently skipped
+  // in P2-P4. No chapter used `&` yet, so nothing depended on the old behaviour -
+  // but the first author to write one would have gotten a quiet no-op.
+  const terms = condition.split("&").map((part) => part.trim()).filter(Boolean);
+  if (terms.length === 0) {
+    return true;
+  }
+
   const guardWarnings: RuntimeWarning[] = [];
-  const allowed = evaluateCondition(condition, runtime, guardWarnings, source);
+  const allowed = terms.every((term) => evaluateCondition(term, runtime, guardWarnings, source));
   warnings.push(...guardWarnings);
   return allowed;
 }

@@ -1,0 +1,45 @@
+{
+  "schema": "donggrol.part2_4.audio_production_pack_audit.v3",
+  "generated_at": "2026-08-02T02:48:28.810Z",
+  "pass": true,
+  "counts": {
+    "bgm": 24,
+    "sfx": 18,
+    "voice": 40,
+    "scene_voice": 12
+  },
+  "human_listening_approved": false,
+  "release_go_allowed": false,
+  "checks": [
+    {
+      "id": "AUD-001",
+      "pass": true,
+      "detail": "independent counts BGM 24, SFX 18, Voice anchors 40, P2 supplemental scene Voice 12"
+    },
+    {
+      "id": "AUD-002",
+      "pass": true,
+      "detail": "all event-bearing rows resolve to authored events"
+    },
+    {
+      "id": "AUD-003",
+      "pass": true,
+      "detail": "generated=true requires present bytes and exact SHA256 facts"
+    },
+    {
+      "id": "AUD-004",
+      "pass": true,
+      "detail": "technical generation cannot fabricate listening, casting, release, or GO"
+    },
+    {
+      "id": "AUD-005",
+      "pass": true,
+      "detail": "all 94 runtime audio rows have unique asset IDs"
+    },
+    {
+      "id": "AUD-006",
+      "pass": true,
+      "detail": "CH10 official fallback, broker exact, and witness exact BGM assets are distinct"
+    }
+  ]
+}

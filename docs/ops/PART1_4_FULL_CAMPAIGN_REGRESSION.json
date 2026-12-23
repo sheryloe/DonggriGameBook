@@ -1,0 +1,747 @@
+{
+  "schema": "donggrol.part1_4.full_campaign_regression.v1",
+  "generated_at": "2026-08-02T07:09:11.082Z",
+  "pass": true,
+  "status": "automatic_campaign_regression_passed_human_campaign_session_pending",
+  "checks": [
+    {
+      "id": "CAMPAIGN-001",
+      "pass": true,
+      "detail": "ordered chapters 20/20 reach a boss and terminal"
+    },
+    {
+      "id": "CAMPAIGN-002",
+      "pass": true,
+      "detail": "P1 relationships and P1/P2/P3 endings survive three Part boundaries"
+    },
+    {
+      "id": "CAMPAIGN-003",
+      "pass": true,
+      "detail": "only allowlisted campaign state crosses Part boundaries"
+    },
+    {
+      "id": "CAMPAIGN-004",
+      "pass": true,
+      "detail": "handoff application is target-guarded and idempotent"
+    },
+    {
+      "id": "CAMPAIGN-005",
+      "pass": true,
+      "detail": "record/runtime JSON round trip and persistence source contract {\"shared_runtime_v3\":true,\"lineage_migrated\":true,\"lineage_cloned\":true,\"p1_progress_persisted\":true}"
+    },
+    {
+      "id": "CAMPAIGN-006",
+      "pass": true,
+      "detail": "CH20 entry visits P1, P2, and P3 recall scenes before the verdict route"
+    },
+    {
+      "id": "CAMPAIGN-007",
+      "pass": true,
+      "detail": "inherited=ch20_recall_p1_trusted_alive,ch20_recall_p2_witness_ferry,ch20_recall_p3_sacrifice; standalone paths remain exclusive"
+    },
+    {
+      "id": "CAMPAIGN-008",
+      "pass": true,
+      "detail": "priority-based ending resolution 20/20 remains deterministic after save restore"
+    },
+    {
+      "id": "CAMPAIGN-009",
+      "pass": true,
+      "detail": "CH20 recall source/build SVG hash parity 3/3"
+    },
+    {
+      "id": "CAMPAIGN-010",
+      "pass": true,
+      "detail": "P2-P4 structural fallback coverage 15/15; present/required BGM=0/24, SFX=18/18, Voice=6/40, scene Voice=0/12; production/listening remains a separate release gate"
+    },
+    {
+      "id": "CAMPAIGN-011",
+      "pass": true,
+      "detail": "background pause and gesture-resume guards {\"shared_visibility\":true,\"shared_gesture_resume\":true,\"p1_visibility\":true,\"p1_gesture_resume\":true,\"p1_pending_switch\":true}"
+    },
+    {
+      "id": "CAMPAIGN-012",
+      "pass": true,
+      "detail": "automatic QA, prototypes, and generated art remain unable to assert human proof or release GO"
+    }
+  ],
+  "chapter_graphs": [
+    {
+      "chapter_id": "CH01",
+      "entry_event_ids": [
+        "EV_CH01_BRIEFING"
+      ],
+      "reachable_event_count": 65,
+      "total_event_count": 99,
+      "boss_event_id": "EV_CH01_BOSS_BROADCAST",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH01"
+      ],
+      "pass": true
+    },
+    {
+      "chapter_id": "CH02",
+      "entry_event_ids": [
+        "EV_CH02_ENTRY"
+      ],
+      "reachable_event_count": 44,
+      "total_event_count": 81,
+      "boss_event_id": "EV_CH02_SLUICE_BOSS",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH02"
+      ],
+      "pass": true
+    },
+    {
+      "chapter_id": "CH03",
+      "entry_event_ids": [
+        "EV_CH03_ENTRY"
+      ],
+      "reachable_event_count": 68,
+      "total_event_count": 71,
+      "boss_event_id": "EV_CH03_BOSS_GARDEN",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH03"
+      ],
+      "pass": true
+    },
+    {
+      "chapter_id": "CH04",
+      "entry_event_ids": [
+        "EV_CH04_ENTRY"
+      ],
+      "reachable_event_count": 41,
+      "total_event_count": 47,
+      "boss_event_id": "EV_CH04_BOSS_PICKER",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH04"
+      ],
+      "pass": true
+    },
+    {
+      "chapter_id": "CH05",
+      "entry_event_ids": [
+        "EV_CH05_ENTRY"
+      ],
+      "reachable_event_count": 39,
+      "total_event_count": 57,
+      "boss_event_id": "EV_CH05_BOSS_LINES",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH05"
+      ],
+      "pass": true
+    },
+    {
+      "chapter_id": "CH06",
+      "entry_event_ids": [
+        "EV_CH06_ENTRY"
+      ],
+      "reachable_event_count": 20,
+      "total_event_count": 20,
+      "boss_event_id": "EV_CH06_BOSS",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH06_RESOLVED"
+      ],
+      "pass": true
+    },
+    {
+      "chapter_id": "CH07",
+      "entry_event_ids": [
+        "EV_CH07_ENTRY"
+      ],
+      "reachable_event_count": 17,
+      "total_event_count": 17,
+      "boss_event_id": "EV_CH07_BOSS",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH07_RESOLVED"
+      ],
+      "pass": true
+    },
+    {
+      "chapter_id": "CH08",
+      "entry_event_ids": [
+        "EV_CH08_ENTRY"
+      ],
+      "reachable_event_count": 17,
+      "total_event_count": 17,
+      "boss_event_id": "EV_CH08_BOSS",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH08_RESOLVED"
+      ],
+      "pass": true
+    },
+    {
+      "chapter_id": "CH09",
+      "entry_event_ids": [
+        "EV_CH09_ENTRY"
+      ],
+      "reachable_event_count": 17,
+      "total_event_count": 17,
+      "boss_event_id": "EV_CH09_BOSS",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH09_RESOLVED"
+      ],
+      "pass": true
+    },
+    {
+      "chapter_id": "CH10",
+      "entry_event_ids": [
+        "EV_CH10_ENTRY"
+      ],
+      "reachable_event_count": 17,
+      "total_event_count": 17,
+      "boss_event_id": "EV_CH10_BOSS",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH10_RESOLVED"
+      ],
+      "pass": true
+    },
+    {
+      "chapter_id": "CH11",
+      "entry_event_ids": [
+        "EV_CH11_ENTRY"
+      ],
+      "reachable_event_count": 20,
+      "total_event_count": 20,
+      "boss_event_id": "EV_CH11_BOSS",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH11_RESOLVED"
+      ],
+      "pass": true
+    },
+    {
+      "chapter_id": "CH12",
+      "entry_event_ids": [
+        "EV_CH12_ENTRY"
+      ],
+      "reachable_event_count": 17,
+      "total_event_count": 17,
+      "boss_event_id": "EV_CH12_BOSS",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH12_RESOLVED"
+      ],
+      "pass": true
+    },
+    {
+      "chapter_id": "CH13",
+      "entry_event_ids": [
+        "EV_CH13_ENTRY"
+      ],
+      "reachable_event_count": 17,
+      "total_event_count": 17,
+      "boss_event_id": "EV_CH13_BOSS",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH13_RESOLVED"
+      ],
+      "pass": true
+    },
+    {
+      "chapter_id": "CH14",
+      "entry_event_ids": [
+        "EV_CH14_ENTRY"
+      ],
+      "reachable_event_count": 17,
+      "total_event_count": 17,
+      "boss_event_id": "EV_CH14_BOSS",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH14_RESOLVED"
+      ],
+      "pass": true
+    },
+    {
+      "chapter_id": "CH15",
+      "entry_event_ids": [
+        "EV_CH15_ENTRY"
+      ],
+      "reachable_event_count": 17,
+      "total_event_count": 17,
+      "boss_event_id": "EV_CH15_BOSS",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH15_RESOLVED"
+      ],
+      "pass": true
+    },
+    {
+      "chapter_id": "CH16",
+      "entry_event_ids": [
+        "EV_CH16_ENTRY"
+      ],
+      "reachable_event_count": 17,
+      "total_event_count": 17,
+      "boss_event_id": "EV_CH16_BOSS",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH16_RESOLVED"
+      ],
+      "pass": true
+    },
+    {
+      "chapter_id": "CH17",
+      "entry_event_ids": [
+        "EV_CH17_ENTRY"
+      ],
+      "reachable_event_count": 17,
+      "total_event_count": 17,
+      "boss_event_id": "EV_CH17_BOSS",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH17_RESOLVED"
+      ],
+      "pass": true
+    },
+    {
+      "chapter_id": "CH18",
+      "entry_event_ids": [
+        "EV_CH18_ENTRY"
+      ],
+      "reachable_event_count": 19,
+      "total_event_count": 19,
+      "boss_event_id": "EV_CH18_BOSS",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH18_RESOLVED"
+      ],
+      "pass": true
+    },
+    {
+      "chapter_id": "CH19",
+      "entry_event_ids": [
+        "EV_CH19_ENTRY"
+      ],
+      "reachable_event_count": 18,
+      "total_event_count": 18,
+      "boss_event_id": "EV_CH19_BOSS",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH19_RESOLVED"
+      ],
+      "pass": true
+    },
+    {
+      "chapter_id": "CH20",
+      "entry_event_ids": [
+        "EV_CH20_ENTRY",
+        "EV_CH20_RECALL_P1",
+        "EV_CH20_RECALL_P2",
+        "EV_CH20_RECALL_P3"
+      ],
+      "reachable_event_count": 21,
+      "total_event_count": 21,
+      "boss_event_id": "EV_CH20_BOSS",
+      "boss_reachable": true,
+      "terminal_ids": [
+        "END_CH20_RESOLVED"
+      ],
+      "pass": true
+    }
+  ],
+  "campaign_lineage": {
+    "expected": {
+      "completed_parts": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "ending_ids": {
+        "P1": "P1_END_MIRROR_WITNESS",
+        "P2": "P2_END_WITNESS_FERRY",
+        "P3": "P3_END_SACRIFICE_CORRIDOR"
+      }
+    },
+    "actual_completed_part_ids": [
+      "P1",
+      "P2",
+      "P3"
+    ],
+    "actual_ending_ids": {
+      "P1": "P1_END_MIRROR_WITNESS",
+      "P2": "P2_END_WITNESS_FERRY",
+      "P3": "P3_END_SACRIFICE_CORRIDOR"
+    },
+    "retained_relationships": {
+      "trust.npc_kim_ara": 3
+    },
+    "retained_part_stats": {
+      "queue_pressure": 7,
+      "p3.public_evidence": 5
+    },
+    "secret_excluded": true
+  },
+  "recall": {
+    "chain": [
+      [
+        "EV_CH20_ENTRY",
+        "EV_CH20_RECALL_P1"
+      ],
+      [
+        "EV_CH20_RECALL_P1",
+        "EV_CH20_RECALL_P2"
+      ],
+      [
+        "EV_CH20_RECALL_P2",
+        "EV_CH20_RECALL_P3"
+      ],
+      [
+        "EV_CH20_RECALL_P3",
+        "EV_CH20_ROUTE"
+      ]
+    ],
+    "inherited_choice_ids": [
+      "ch20_recall_p1_trusted_alive",
+      "ch20_recall_p2_witness_ferry",
+      "ch20_recall_p3_sacrifice"
+    ],
+    "standalone_choice_ids": [
+      "ch20_recall_p1_standalone",
+      "ch20_recall_p2_standalone",
+      "ch20_recall_p3_standalone"
+    ],
+    "assets": [
+      {
+        "art_key": "ch20_recall_p1",
+        "source_exists": true,
+        "build_exists": true,
+        "pass": true
+      },
+      {
+        "art_key": "ch20_recall_p2",
+        "source_exists": true,
+        "build_exists": true,
+        "pass": true
+      },
+      {
+        "art_key": "ch20_recall_p3",
+        "source_exists": true,
+        "build_exists": true,
+        "pass": true
+      }
+    ]
+  },
+  "ending_audits": [
+    {
+      "chapter_id": "CH05",
+      "ending_id": "P1_END_MIRROR_WITNESS",
+      "priority": 100,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P1_END_MIRROR_WITNESS",
+      "deterministic_after_save": true,
+      "pass": true
+    },
+    {
+      "chapter_id": "CH05",
+      "ending_id": "P1_END_SIGNAL_KEEPERS",
+      "priority": 80,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P1_END_SIGNAL_KEEPERS",
+      "deterministic_after_save": true,
+      "pass": true
+    },
+    {
+      "chapter_id": "CH05",
+      "ending_id": "P1_END_SMUGGLER_TIDE",
+      "priority": 70,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P1_END_SMUGGLER_TIDE",
+      "deterministic_after_save": true,
+      "pass": true
+    },
+    {
+      "chapter_id": "CH05",
+      "ending_id": "P1_END_CONTROLLED_PASSAGE",
+      "priority": 60,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P1_END_CONTROLLED_PASSAGE",
+      "deterministic_after_save": true,
+      "pass": true
+    },
+    {
+      "chapter_id": "CH05",
+      "ending_id": "P1_END_ASHEN_ESCAPE",
+      "priority": 10,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P1_END_ASHEN_ESCAPE",
+      "deterministic_after_save": true,
+      "pass": true
+    },
+    {
+      "chapter_id": "CH10",
+      "ending_id": "P2_END_CONTROLLED_CONVOY",
+      "priority": 90,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P2_END_CONTROLLED_CONVOY",
+      "deterministic_after_save": true,
+      "pass": true
+    },
+    {
+      "chapter_id": "CH10",
+      "ending_id": "P2_END_WITNESS_FERRY",
+      "priority": 88,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P2_END_WITNESS_FERRY",
+      "deterministic_after_save": true,
+      "pass": true
+    },
+    {
+      "chapter_id": "CH10",
+      "ending_id": "P2_END_RED_CORRIDOR",
+      "priority": 86,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P2_END_RED_CORRIDOR",
+      "deterministic_after_save": true,
+      "pass": true
+    },
+    {
+      "chapter_id": "CH10",
+      "ending_id": "P2_END_HARBOR_SEIZURE",
+      "priority": 92,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P2_END_HARBOR_SEIZURE",
+      "deterministic_after_save": true,
+      "pass": true
+    },
+    {
+      "chapter_id": "CH10",
+      "ending_id": "P2_END_SUNKEN_LIST",
+      "priority": 84,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P2_END_SUNKEN_LIST",
+      "deterministic_after_save": true,
+      "pass": true
+    },
+    {
+      "chapter_id": "CH15",
+      "ending_id": "P3_END_CERTIFIED_PASSAGE",
+      "priority": 90,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P3_END_CERTIFIED_PASSAGE",
+      "deterministic_after_save": true,
+      "pass": true
+    },
+    {
+      "chapter_id": "CH15",
+      "ending_id": "P3_END_PUBLIC_BREACH",
+      "priority": 88,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P3_END_PUBLIC_BREACH",
+      "deterministic_after_save": true,
+      "pass": true
+    },
+    {
+      "chapter_id": "CH15",
+      "ending_id": "P3_END_COLD_MERCY",
+      "priority": 86,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P3_END_COLD_MERCY",
+      "deterministic_after_save": true,
+      "pass": true
+    },
+    {
+      "chapter_id": "CH15",
+      "ending_id": "P3_END_SEALED_RELAY",
+      "priority": 92,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P3_END_SEALED_RELAY",
+      "deterministic_after_save": true,
+      "pass": true
+    },
+    {
+      "chapter_id": "CH15",
+      "ending_id": "P3_END_SACRIFICE_CORRIDOR",
+      "priority": 89,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P3_END_SACRIFICE_CORRIDOR",
+      "deterministic_after_save": true,
+      "pass": true
+    },
+    {
+      "chapter_id": "CH20",
+      "ending_id": "P4_END_ORDERED_SELECTION",
+      "priority": 100,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P4_END_ORDERED_SELECTION",
+      "deterministic_after_save": true,
+      "pass": true
+    },
+    {
+      "chapter_id": "CH20",
+      "ending_id": "P4_END_GATE_BROKEN",
+      "priority": 99,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P4_END_GATE_BROKEN",
+      "deterministic_after_save": true,
+      "pass": true
+    },
+    {
+      "chapter_id": "CH20",
+      "ending_id": "P4_END_WITNESSED_REDESIGN",
+      "priority": 98,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P4_END_WITNESSED_REDESIGN",
+      "deterministic_after_save": true,
+      "pass": true
+    },
+    {
+      "chapter_id": "CH20",
+      "ending_id": "P4_END_ARCHIVE_OF_ABSENCE",
+      "priority": 97,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P4_END_ARCHIVE_OF_ABSENCE",
+      "deterministic_after_save": true,
+      "pass": true
+    },
+    {
+      "chapter_id": "CH20",
+      "ending_id": "P4_END_LAST_RECEIVER",
+      "priority": 96,
+      "conditions_satisfied": true,
+      "resolved_ending_id": "P4_END_LAST_RECEIVER",
+      "deterministic_after_save": true,
+      "pass": true
+    }
+  ],
+  "audio": {
+    "coverage": [
+      {
+        "part_id": "P2",
+        "chapter_id": "CH06",
+        "event_count": 20,
+        "uncovered_event_ids": [],
+        "pass": true
+      },
+      {
+        "part_id": "P2",
+        "chapter_id": "CH07",
+        "event_count": 17,
+        "uncovered_event_ids": [],
+        "pass": true
+      },
+      {
+        "part_id": "P2",
+        "chapter_id": "CH08",
+        "event_count": 17,
+        "uncovered_event_ids": [],
+        "pass": true
+      },
+      {
+        "part_id": "P2",
+        "chapter_id": "CH09",
+        "event_count": 17,
+        "uncovered_event_ids": [],
+        "pass": true
+      },
+      {
+        "part_id": "P2",
+        "chapter_id": "CH10",
+        "event_count": 17,
+        "uncovered_event_ids": [],
+        "pass": true
+      },
+      {
+        "part_id": "P3",
+        "chapter_id": "CH11",
+        "event_count": 20,
+        "uncovered_event_ids": [],
+        "pass": true
+      },
+      {
+        "part_id": "P3",
+        "chapter_id": "CH12",
+        "event_count": 17,
+        "uncovered_event_ids": [],
+        "pass": true
+      },
+      {
+        "part_id": "P3",
+        "chapter_id": "CH13",
+        "event_count": 17,
+        "uncovered_event_ids": [],
+        "pass": true
+      },
+      {
+        "part_id": "P3",
+        "chapter_id": "CH14",
+        "event_count": 17,
+        "uncovered_event_ids": [],
+        "pass": true
+      },
+      {
+        "part_id": "P3",
+        "chapter_id": "CH15",
+        "event_count": 17,
+        "uncovered_event_ids": [],
+        "pass": true
+      },
+      {
+        "part_id": "P4",
+        "chapter_id": "CH16",
+        "event_count": 17,
+        "uncovered_event_ids": [],
+        "pass": true
+      },
+      {
+        "part_id": "P4",
+        "chapter_id": "CH17",
+        "event_count": 17,
+        "uncovered_event_ids": [],
+        "pass": true
+      },
+      {
+        "part_id": "P4",
+        "chapter_id": "CH18",
+        "event_count": 19,
+        "uncovered_event_ids": [],
+        "pass": true
+      },
+      {
+        "part_id": "P4",
+        "chapter_id": "CH19",
+        "event_count": 18,
+        "uncovered_event_ids": [],
+        "pass": true
+      },
+      {
+        "part_id": "P4",
+        "chapter_id": "CH20",
+        "event_count": 21,
+        "uncovered_event_ids": [],
+        "pass": true
+      }
+    ],
+    "present_files": {
+      "bgm": 0,
+      "sfx": 18,
+      "voice": 6,
+      "scene_voice": 0
+    },
+    "required_files": {
+      "bgm": 24,
+      "sfx": 18,
+      "voice": 40,
+      "scene_voice": 12
+    },
+    "p1_bgm_asset_count": 8,
+    "human_listening_proven": false
+  },
+  "automatic_campaign_regression_proven": true,
+  "human_long_session_proven": false,
+  "physical_device_proven": false,
+  "campaign_970_proven": false,
+  "web_pwa_release_go_allowed": false,
+  "toss_release_go_allowed": false,
+  "release_go_allowed": false
+}

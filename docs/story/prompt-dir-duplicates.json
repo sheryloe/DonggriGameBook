@@ -1,0 +1,247 @@
+{
+  "note": "Inventory only. Two prompt directories exist for each of these chapters. NOTHING here is approved for deletion: removal needs the CLAUDE.md section 4 evidence packet (exact paths, file counts, bytes, E: independent copy verified by SHA-256, reparse-point check) and its own exact-scope approval. Recorded so WI-29/WI-30 can build that packet.",
+  "generated_by": "scratchpad/prompt-dupes.mjs",
+  "chapters": 12,
+  "rows": [
+    {
+      "chapter": "ch07",
+      "data_title": "적색 회랑",
+      "candidates": [
+        {
+          "dir": "CH07_red_corridor_pursuit",
+          "files": 10,
+          "bytes": 21183,
+          "packaged_assets_matching_slug": 0,
+          "id_digest": "2031a249cfecdb99"
+        },
+        {
+          "dir": "CH07_red_corridor_sprint",
+          "files": 10,
+          "bytes": 24623,
+          "packaged_assets_matching_slug": 4,
+          "id_digest": "fc5504f1e52eb985"
+        }
+      ]
+    },
+    {
+      "chapter": "ch08",
+      "data_title": "브로커 심야시장",
+      "candidates": [
+        {
+          "dir": "CH08_blockade_bureau_autopsy",
+          "files": 10,
+          "bytes": 21336,
+          "packaged_assets_matching_slug": 0,
+          "id_digest": "a35770b3122cec1b"
+        },
+        {
+          "dir": "CH08_broker_midnight_market",
+          "files": 10,
+          "bytes": 24775,
+          "packaged_assets_matching_slug": 4,
+          "id_digest": "bc22b7f75f981179"
+        }
+      ]
+    },
+    {
+      "chapter": "ch09",
+      "data_title": "연기 저장고",
+      "candidates": [
+        {
+          "dir": "CH09_mooring_warehouse_pressure",
+          "files": 10,
+          "bytes": 25009,
+          "packaged_assets_matching_slug": 4,
+          "id_digest": "4e78221614834b32"
+        },
+        {
+          "dir": "CH09_smoke_depot_toxic",
+          "files": 10,
+          "bytes": 20361,
+          "packaged_assets_matching_slug": 0,
+          "id_digest": "9b7cfc4f1126e3a8"
+        }
+      ]
+    },
+    {
+      "chapter": "ch10",
+      "data_title": "침하 항만",
+      "candidates": [
+        {
+          "dir": "CH10_sinking_harbor_contract",
+          "files": 10,
+          "bytes": 21279,
+          "packaged_assets_matching_slug": 0,
+          "id_digest": "3fa8d5cc360e06be"
+        },
+        {
+          "dir": "CH10_sunken_harbor_contract",
+          "files": 10,
+          "bytes": 24772,
+          "packaged_assets_matching_slug": 4,
+          "id_digest": "8ea294028cef0d7a"
+        }
+      ]
+    },
+    {
+      "chapter": "ch11",
+      "data_title": "천 개의 차선",
+      "candidates": [
+        {
+          "dir": "CH11_iron_detour_frost",
+          "files": 10,
+          "bytes": 20899,
+          "packaged_assets_matching_slug": 0,
+          "id_digest": "02aeece86436a5eb"
+        },
+        {
+          "dir": "CH11_thousand_lane_relay",
+          "files": 10,
+          "bytes": 24824,
+          "packaged_assets_matching_slug": 7,
+          "id_digest": "f12df6a88ded69fb"
+        }
+      ]
+    },
+    {
+      "chapter": "ch12",
+      "data_title": "편향 기지",
+      "candidates": [
+        {
+          "dir": "CH12_bias_station",
+          "files": 10,
+          "bytes": 24703,
+          "packaged_assets_matching_slug": 4,
+          "id_digest": "ebda79989d7e4f1c"
+        },
+        {
+          "dir": "CH12_echo_base_signal",
+          "files": 10,
+          "bytes": 20054,
+          "packaged_assets_matching_slug": 0,
+          "id_digest": "5df0e2b04a3df975"
+        }
+      ]
+    },
+    {
+      "chapter": "ch13",
+      "data_title": "백색 기록",
+      "candidates": [
+        {
+          "dir": "CH13_white_log_archive",
+          "files": 10,
+          "bytes": 24966,
+          "packaged_assets_matching_slug": 4,
+          "id_digest": "ecc66d9a553d3fb0"
+        },
+        {
+          "dir": "CH13_white_yard_ethics",
+          "files": 10,
+          "bytes": 20217,
+          "packaged_assets_matching_slug": 0,
+          "id_digest": "62c975c48b8cb143"
+        }
+      ]
+    },
+    {
+      "chapter": "ch14",
+      "data_title": "해무 변전소",
+      "candidates": [
+        {
+          "dir": "CH14_medical_substation",
+          "files": 10,
+          "bytes": 24970,
+          "packaged_assets_matching_slug": 4,
+          "id_digest": "2007427428fddc98"
+        },
+        {
+          "dir": "CH14_sea_fog_grid",
+          "files": 10,
+          "bytes": 19943,
+          "packaged_assets_matching_slug": 0,
+          "id_digest": "ced0052e516c1f13"
+        }
+      ]
+    },
+    {
+      "chapter": "ch15",
+      "data_title": "봉인 중계선",
+      "candidates": [
+        {
+          "dir": "CH15_quarantine_watch_cliff",
+          "files": 10,
+          "bytes": 21275,
+          "packaged_assets_matching_slug": 0,
+          "id_digest": "1a70de57b1367d0d"
+        },
+        {
+          "dir": "CH15_sealed_relay_corridor",
+          "files": 10,
+          "bytes": 25039,
+          "packaged_assets_matching_slug": 4,
+          "id_digest": "5f422f4c356a3406"
+        }
+      ]
+    },
+    {
+      "chapter": "ch16",
+      "data_title": "균열 항만",
+      "candidates": [
+        {
+          "dir": "CH16_fractured_dune_loss",
+          "files": 10,
+          "bytes": 21479,
+          "packaged_assets_matching_slug": 0,
+          "id_digest": "88901e95517b7a98"
+        },
+        {
+          "dir": "CH16_fracture_harbor",
+          "files": 10,
+          "bytes": 24934,
+          "packaged_assets_matching_slug": 7,
+          "id_digest": "196329e6cc31db36"
+        }
+      ]
+    },
+    {
+      "chapter": "ch17",
+      "data_title": "파편 수문",
+      "candidates": [
+        {
+          "dir": "CH17_fragment_gate_corrosion",
+          "files": 10,
+          "bytes": 21514,
+          "packaged_assets_matching_slug": 0,
+          "id_digest": "0d5af442c293ce5b"
+        },
+        {
+          "dir": "CH17_sluice_corridor",
+          "files": 10,
+          "bytes": 25093,
+          "packaged_assets_matching_slug": 4,
+          "id_digest": "ae83bc6e508f64b4"
+        }
+      ]
+    },
+    {
+      "chapter": "ch19",
+      "data_title": "외해 전초",
+      "candidates": [
+        {
+          "dir": "CH19_east_sea_outpost",
+          "files": 10,
+          "bytes": 25247,
+          "packaged_assets_matching_slug": 4,
+          "id_digest": "a1260e20b2da9f24"
+        },
+        {
+          "dir": "CH19_outer_sea_platform_politics",
+          "files": 10,
+          "bytes": 20837,
+          "packaged_assets_matching_slug": 0,
+          "id_digest": "7146f8f9e96b7aaf"
+        }
+      ]
+    }
+  ]
+}

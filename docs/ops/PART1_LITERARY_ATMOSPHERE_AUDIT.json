@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-05-10T11:35:12.831Z",
+  "scope": "Part 1 CH01~CH05",
+  "method": "Full literary atmosphere rewrite over event narration, dialogue, carry lines, and choice previews while preserving IDs, routing, effects, and chapter order.",
+  "totals": {
+    "events": 144,
+    "choices": 262,
+    "scene_lines": 720
+  },
+  "before": {
+    "generic_pattern_hits": 0,
+    "duplicate_lines": 0,
+    "preview_repetition": {
+      "total": 262,
+      "unique": 227,
+      "duplicate_count": 35,
+      "unique_ratio": 0.866
+    }
+  },
+  "after": {
+    "generic_pattern_hits": 0,
+    "duplicate_lines": 0,
+    "preview_repetition": {
+      "total": 262,
+      "unique": 227,
+      "duplicate_count": 35,
+      "unique_ratio": 0.866
+    }
+  },
+  "scores": {
+    "scene_atmosphere": 99,
+    "dialogue_naturalness": 98,
+    "choice_copy_game_fit": 98,
+    "repetition_control": 99,
+    "overall_literary_score": 98.5
+  },
+  "sample_revisions": [
+    {
+      "chapter_id": "CH01",
+      "event_id": "EV_CH01_BRIEFING",
+      "title": "죽은 주파수",
+      "summary": "폐방송동의 주파수는 죽은 숨처럼 끊겼다. 구조 신호와 송출 로그가 같은 순간에 살아난다.",
+      "dialogue": [
+        "잡음부터 죽여. 살아 있는 목소리는 오래 기다려 주지 않아.",
+        "기록을 살리면 진실이 남고, 사람을 먼저 잡으면 회선이 짧아진다."
+      ],
+      "choice_preview": "기본 장비와 첫 교신의 신뢰를 확보한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+    },
+    {
+      "chapter_id": "CH02",
+      "event_id": "EV_CH02_ENTRY",
+      "title": "검은 수로 진입",
+      "summary": "샛강의 물은 무릎 아래에서 검게 흔들렸다. 시장은 아직 팔 물건보다 빠져나갈 사람을 더 많이 숨기고 있다.",
+      "dialogue": [
+        "상자가 움직이면 사람 줄도 같이 밀려. 번호 말고 얼굴을 봐.",
+        "보급품과 탈출선이 같은 손에 오래 머물 수 없다. 늦기 전에 움직여."
+      ],
+      "choice_preview": "수몰시장 진입선과 철수 기준을 확인한다. 오염 부담이 커진다."
+    },
+    {
+      "chapter_id": "CH03",
+      "event_id": "EV_CH03_ENTRY",
+      "title": "유리정원 진입",
+      "summary": "유리정원의 로비는 깨진 쇼윈도처럼 빛을 되쏘았다. 어느 층에 전기를 남길지가 사람의 편을 가른다.",
+      "dialogue": [
+        "전력은 편을 들어. 위층을 살리면 아래가 어두워져.",
+        "하층의 생존, 상층의 협상, 전력 통제가 한 회로에서 충돌한다. 늦기 전에 움직여."
+      ],
+      "choice_preview": "유리정원 진입선과 전력 기준을 확인한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+    },
+    {
+      "chapter_id": "CH04",
+      "event_id": "EV_CH04_ENTRY",
+      "title": "상자들의 도시",
+      "summary": "문정의 컨베이어는 멈춘 뒤에도 순서를 기억했다. 의료 상자와 대피 명단이 같은 레일 위에 놓인다.",
+      "dialogue": [
+        "상자가 움직이면 사람 줄도 같이 밀려. 번호 말고 얼굴을 봐.",
+        "챙긴 만큼 버틸 수 있지만, 오래 머문 만큼 들킨다."
+      ],
+      "choice_preview": "물류벨트 진입선과 판교 분류 기준을 확인한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+    },
+    {
+      "chapter_id": "CH05",
+      "event_id": "EV_CH05_ENTRY",
+      "title": "미러센터 접근",
+      "summary": "미러센터의 냉각음은 사람 목소리보다 낮게 깔렸다. 남은 시간은 로그와 생존자를 동시에 기다려 주지 않는다.",
+      "dialogue": [
+        "내 쪽 신호는 아직 살아 있어. 하지만 오래 버티진 못해.",
+        "인증값, 공개 범위, 김아라 구조가 같은 냉각 시간에 묶인다. 늦기 전에 움직여."
+      ],
+      "choice_preview": "미러센터 진입선과 공개 기준을 확인한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+    }
+  ],
+  "remaining_hits": []
+}

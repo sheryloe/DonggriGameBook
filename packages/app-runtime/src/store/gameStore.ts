@@ -3,7 +3,8 @@ import { persist } from "zustand/middleware";
 import { createNamespacedStorageKey } from "@donggrol/game-engine";
 import { getChapterCatalogEntry } from "@donggrol/world-registry";
 import { CURRENT_APP_ID, CURRENT_PART_ID, CURRENT_PART_START_CHAPTER, CURRENT_SAVE_NAMESPACE } from "../app/appContext";
-import { getPart1EndingDefinition } from "../content/part1Endings";
+import { getPart1EndingDisplayDefinition } from "../content/part1Endings";
+import { resolvePart1EndingRule } from "../content/part1EndingResolver";
 import { createBattleState, resolveBattleTurn } from "../engine/battleResolver";
 import {
   canSelectChoice,
@@ -16,10 +17,18 @@ import {
 } from "../engine/requirements";
 import { applyEffects } from "../engine/rewards";
 import { loadPack } from "../loaders/contentLoader";
+import {
+  derivePart1CampaignAxes,
+  hasCompletePart1Evidence,
+  hydrateCampaignHandoff,
+  part1CampaignAxisStats,
+  persistCampaignHandoff
+} from "../services/campaignHandoff";
 import type {
   BattleAction,
   ChapterDefinition,
   ChapterId,
+  ChoiceReceipt,
   EndingId,
   EventChoice,
   EventDefinition,
@@ -34,6 +43,12 @@ import type {
 } from "../types/game";
 
 type BootState = "idle" | "loading" | "ready" | "error";
+
+type ProgressQuestTrack = ChapterDefinition["quest_tracks"][number] & { kind: "main" | "side" };
+
+function isProgressQuestTrack(track: ChapterDefinition["quest_tracks"][number]): track is ProgressQuestTrack {
+  return track.kind === "main" || track.kind === "side";
+}
 
 interface ChapterResultPayload {
   chapter_id: ChapterId;
@@ -56,6 +71,7 @@ interface ChapterResultPayload {
     kind: "main" | "side";
     status: "locked" | "active" | "completed";
   }>;
+  route_marker_receipts: Array<{ quest_track_id: string; label: string; note: string }>;
   widget_state: Record<string, string | number | boolean>;
   active_flags: string[];
   notes?: string[];
@@ -404,7 +420,7 @@ function buildQuestProgress(content: GameContentPack, currentChapterId: ChapterI
   for (const chapterId of getPartChapterIds(content)) {
     const chapter = getChapter(content, chapterId);
     questProgress[chapterId] = Object.fromEntries(
-      chapter.quest_tracks.map((track) => [
+      chapter.quest_tracks.filter(isProgressQuestTrack).map((track) => [
         track.quest_track_id,
         {
           quest_track_id: track.quest_track_id,
@@ -479,6 +495,8 @@ function buildRuntimeSnapshot(
     farming_progress: {},
     run_metrics: buildRunMetrics(content),
     story_log: [],
+    last_choice_receipt: null,
+    choice_receipt_history: [],
     visited_nodes: {},
     visited_events: {},
     loot_session: null,
@@ -487,6 +505,7 @@ function buildRuntimeSnapshot(
     unlocked_endings: preserved?.unlocked_endings ?? {},
     media_seen: preserved?.media_seen ?? {},
     part1_carry_flags: null,
+    campaign_lineage: null,
     campaign_complete: false,
     run_seed: nowIso(),
     chapter_result_payload: null,
@@ -505,6 +524,20 @@ function ensureRuntimeSnapshot(content: GameContentPack, runtime: RuntimeSnapsho
   nextRuntime.quest_progress ??= {};
   nextRuntime.farming_progress ??= {};
   nextRuntime.story_log ??= [];
+  nextRuntime.last_choice_receipt ??= null;
+  nextRuntime.choice_receipt_history = (Array.isArray(nextRuntime.choice_receipt_history)
+    ? nextRuntime.choice_receipt_history
+    : []
+  )
+    .filter(
+      (entry): entry is ChoiceReceipt =>
+        Boolean(entry) &&
+        typeof entry.choice_id === "string" &&
+        typeof entry.source_event_id === "string" &&
+        typeof entry.label === "string" &&
+        typeof entry.created_at === "string"
+    )
+    .slice(-4);
   nextRuntime.run_metrics ??= {
     chapter_minutes: {},
     total_minutes: 0,
@@ -527,7 +560,7 @@ function ensureRuntimeSnapshot(content: GameContentPack, runtime: RuntimeSnapsho
     nextRuntime.farming_progress[chapterId] ??= {};
     nextRuntime.run_metrics.chapter_minutes[chapterId] = Number(nextRuntime.run_metrics.chapter_minutes[chapterId] ?? 0);
 
-    for (const track of chapter.quest_tracks) {
+    for (const track of chapter.quest_tracks.filter(isProgressQuestTrack)) {
       nextRuntime.quest_progress[chapterId][track.quest_track_id] ??= {
         quest_track_id: track.quest_track_id,
         kind: track.kind,
@@ -549,6 +582,7 @@ function ensureRuntimeSnapshot(content: GameContentPack, runtime: RuntimeSnapsho
   extendedRuntime.field_actions_remaining ??= { [nextRuntime.current_chapter_id]: currentChapterBudget };
   extendedRuntime.fail_state ??= null;
   extendedRuntime.chapter_widgets_state ??= {};
+  nextRuntime.campaign_lineage ??= null;
   updateObjectives(nextRuntime, content, []);
   sanitizeRuntimeMetrics(nextRuntime);
   return nextRuntime;
@@ -694,7 +728,7 @@ function updateQuestProgress(runtime: RuntimeSnapshot, content: GameContentPack,
   }
 
   runtime.quest_progress[chapterId] ??= {};
-  for (const track of chapter.quest_tracks) {
+  for (const track of chapter.quest_tracks.filter(isProgressQuestTrack)) {
     const trackProgress = (runtime.quest_progress[chapterId][track.quest_track_id] ??= {
       quest_track_id: track.quest_track_id,
       kind: track.kind,
@@ -1030,6 +1064,20 @@ function summarizeChapter(runtime: RuntimeSnapshot, chapterId: ChapterId): strin
   return `${chapterId} 종료. ${route} 기준이 남았고, 누적 부담 ${strain}와 현장 압력 ${queue}가 다음 장 기억으로 넘어간다.`;
 }
 
+function summarizeCaseIntegrity(runtime: RuntimeSnapshot): string {
+  const evidence = Math.max(0, Number(runtime.stats["p3.public_evidence"] ?? 0));
+  const power = Math.max(0, Number(runtime.stats["power_router"] ?? 0));
+  const sacrifice = Math.max(0, Number(runtime.stats["p3.sacrifice_load"] ?? 0));
+  const integrity = Math.max(0, evidence * 2 + Math.min(power, 3) - sacrifice * 2);
+  const breakdown = `증거 ${evidence} / 전력 ${power} / 희생 ${sacrifice}`;
+
+  if (evidence >= 3 && integrity >= 5) return `공개 가능 ${integrity} · ${breakdown}`;
+  if (integrity <= 0 && sacrifice > 0) return `오염 위험 ${integrity} · ${breakdown}`;
+  if (evidence >= 2) return `교차 검증 ${integrity} · ${breakdown}`;
+  if (evidence >= 1) return `단서 연결 ${integrity} · ${breakdown}`;
+  return `미확정 ${integrity} · ${breakdown}`;
+}
+
 function buildWidgetStateSnapshot(
   content: GameContentPack,
   runtime: RuntimeSnapshot,
@@ -1074,6 +1122,19 @@ function buildWidgetStateSnapshot(
             ? runtime.field_actions_remaining
             : Number(runtime.field_actions_remaining?.[chapterId] ?? 0);
         break;
+      case "evidence_balance":
+        widgetState[widgetId] = Number(runtime.stats["p3.public_evidence"] ?? runtime.stats["evidence_balance"] ?? 0);
+        break;
+      case "case_integrity":
+        widgetState[widgetId] = summarizeCaseIntegrity(runtime);
+        break;
+      case "power_router":
+        widgetState[widgetId] = Number(runtime.stats["p3.power_margin"] ?? runtime.stats["power_router"] ?? 0);
+        break;
+      case "sacrifice_load":
+      case "sacrifice_state":
+        widgetState[widgetId] = Number(runtime.stats["p3.sacrifice_load"] ?? runtime.stats["sacrifice_load"] ?? 0);
+        break;
       default: {
         if (runtime.stats[widgetId] !== undefined) {
           widgetState[widgetId] = runtime.stats[widgetId];
@@ -1113,12 +1174,15 @@ function buildChapterResultPayload(
       required: objective.required,
       completed: chapterProgress?.objective_completion[objective.objective_id] === true
     })),
-    quest_summary: chapter.quest_tracks.map((track) => ({
+    quest_summary: chapter.quest_tracks.filter(isProgressQuestTrack).map((track) => ({
       quest_track_id: track.quest_track_id,
       title: track.title,
       kind: track.kind,
       status: runtime.quest_progress[chapterId]?.[track.quest_track_id]?.status ?? "locked"
     })),
+    route_marker_receipts: chapter.quest_tracks
+      .filter((track) => track.kind === "route_marker" && (track.objective_ids ?? []).some((objectiveId) => chapterProgress?.objective_completion[objectiveId] === true))
+      .map((track) => ({ quest_track_id: track.quest_track_id, label: track.route_surface?.label ?? track.title, note: track.route_surface?.note ?? "" })),
     widget_state: buildWidgetStateSnapshot(content, runtime, chapterId),
     active_flags: Object.keys(runtime.flags)
       .filter((key) => key.includes(chapterId.toLowerCase()) || key === getChapterCompletionFlag(chapterId))
@@ -1127,40 +1191,34 @@ function buildChapterResultPayload(
 }
 
 function buildCarryFlags(runtime: RuntimeSnapshot, endingId: EndingId) {
-  const evidenceComplete = Boolean(runtime.flags["part1_evidence_bundle_complete"]);
-  const kimAraAlive = runtime.flags["ch05_kim_ara_alive"] === true;
-  const base = getPart1EndingDefinition(endingId).carry_flags;
-
+  const route = (key: string): string => {
+    const value = runtime.stats[key];
+    return typeof value === "string" && value.length > 0 ? value : "unresolved";
+  };
+  const strainValue = Number(runtime.stats["route.strain"]);
   return {
-    ...base,
-    truth_route: String(runtime.stats["route.truth"] ?? base.truth_route),
-    compassion_route: String(runtime.stats["route.compassion"] ?? base.compassion_route),
-    control_route: String(runtime.stats["route.control"] ?? base.control_route),
-    underworld_route: String(runtime.stats["route.underworld"] ?? base.underworld_route),
-    strain: Number(runtime.stats["route.strain"] ?? base.strain),
-    kim_ara_alive: kimAraAlive,
-    evidence_bundle_complete: evidenceComplete
+    ending_id: endingId,
+    truth_route: route("route.truth"),
+    compassion_route: route("route.compassion"),
+    control_route: route("route.control"),
+    underworld_route: route("route.underworld"),
+    strain: Number.isFinite(strainValue) ? strainValue : 0,
+    kim_ara_alive: runtime.flags["ch05_kim_ara_alive"] === true,
+    evidence_bundle_complete: Boolean(runtime.flags["part1_evidence_bundle_complete"])
   };
 }
 
 function resolveEndingId(content: GameContentPack, runtime: RuntimeSnapshot, warnings: RuntimeWarning[]): EndingId {
   const chapter = getChapter(content, runtime.current_chapter_id);
-  const evidenceComplete =
-    runtime.flags["part1_evidence_ch01"] === true &&
-    runtime.flags["part1_evidence_ch02"] === true &&
-    runtime.flags["part1_evidence_ch03"] === true &&
-    runtime.flags["part1_evidence_ch04"] === true;
-
+  const evidenceComplete = hasCompletePart1Evidence(runtime.flags);
   runtime.flags["part1_evidence_bundle_complete"] = evidenceComplete;
+  Object.assign(runtime.stats, part1CampaignAxisStats(derivePart1CampaignAxes(runtime.stats, runtime.flags)));
 
-  const orderedRules = [...chapter.ending_matrix].sort((left, right) => right.priority - left.priority);
-  for (const rule of orderedRules) {
-    const matched = rule.conditions.every((condition) =>
-      evaluateCondition(condition, runtime, warnings, `ending:${rule.ending_id}`)
-    );
-    if (matched) {
-      return rule.ending_id;
-    }
+  const resolution = resolvePart1EndingRule(chapter.ending_matrix, (condition) =>
+    evaluateCondition(condition, runtime, warnings, `ending:${chapter.chapter_id}`)
+  );
+  if (resolution.rule && !resolution.usedFallback) {
+    return resolution.rule.ending_id;
   }
 
   warnings.push({
@@ -1168,7 +1226,7 @@ function resolveEndingId(content: GameContentPack, runtime: RuntimeSnapshot, war
     source: `ending:${chapter.chapter_id}`,
     severity: "warning"
   });
-  return "P1_END_ASHEN_ESCAPE";
+  return resolution.rule?.ending_id ?? "P1_END_ASHEN_ESCAPE";
 }
 
 function resolveGenericEndingRule(
@@ -1266,7 +1324,9 @@ function finalizeChapterOutcome(
 
   if (chapterId === "CH05") {
     const endingId = resolveEndingId(content, nextRuntime, warnings);
-    const endingDef = getPart1EndingDefinition(endingId);
+    const endingDisplay = getPart1EndingDisplayDefinition(endingId);
+    const endingRule = chapter.ending_matrix.find((rule) => rule.ending_id === endingId);
+    if (!endingRule) throw new Error(`part1_ending_matrix_rule_missing:${endingId}`);
     const carryFlags = buildCarryFlags(nextRuntime, endingId);
     const unlockedAt = (nextRuntime.unlocked_endings as Record<string, string | undefined>)[endingId] ?? nowIso();
 
@@ -1277,29 +1337,29 @@ function finalizeChapterOutcome(
       nextRuntime,
       chapterId,
       endingId,
-      endingDef.title,
-      endingDef.summary,
-      endingDef.hint,
+      endingRule.title,
+      endingRule.summary,
+      endingRule.hint,
       unlockedAt,
       endingId
     );
     nextRuntime.chapter_outcome = {
       chapter_id: chapterId,
       title: authoredOutcome?.title ?? chapter.title,
-      summary: authoredOutcome?.summary ?? endingDef.summary,
+      summary: authoredOutcome?.summary ?? endingRule.summary,
       next_chapter_id: nextChapterId,
       campaign_complete: true,
-      ending_id: endingDef.ending_id,
-      ending_title: endingDef.title,
+      ending_id: endingId,
+      ending_title: endingRule.title,
       carry_flags: carryFlags
     } as ExtendedChapterOutcome;
     (nextRuntime.chapter_outcome as ExtendedChapterOutcome).chapter_result_payload = chapterResultPayload;
     (nextRuntime.chapter_outcome as ExtendedChapterOutcome).gallery_chapter_id = chapterId;
     (nextRuntime.chapter_outcome as ExtendedChapterOutcome).result_variant = authoredOutcome?.resultVariant ?? "ending";
     nextRuntime.campaign_complete = true;
-    markMediaSeen(nextRuntime, endingDef.art_key);
-    markMediaSeen(nextRuntime, endingDef.thumb_key);
-    enrichChapterResultPayload(chapterResultPayload, nextRuntime, chapterId, endingDef.ending_id, endingDef.title, authoredOutcome);
+    markMediaSeen(nextRuntime, endingDisplay.art_key);
+    markMediaSeen(nextRuntime, endingDisplay.thumb_key);
+    enrichChapterResultPayload(chapterResultPayload, nextRuntime, chapterId, endingId, endingRule.title, authoredOutcome);
   } else {
     const resolvedEndingRule = resolveGenericEndingRule(content, nextRuntime, warnings);
     if (resolvedEndingRule) {
@@ -1364,6 +1424,7 @@ function finalizeChapterOutcome(
   nextRuntime.battle_state = createIdleBattleState();
   setScreen(nextRuntime, content, "result_summary");
   updateObjectives(nextRuntime, content, warnings);
+  persistCampaignHandoff(content, nextRuntime, CURRENT_PART_ID);
   return nextRuntime;
 }
 
@@ -1528,6 +1589,31 @@ function finalizeEventChoice(
     carry_line: event.text.carry_line ?? choice.preview,
     screen_type: nextRuntime.ui_screen
   });
+  const shouldUpdateChoiceReceipt =
+    event.choices.length > 1 || Boolean(choice.gain_label || choice.cost_label || choice.risk_label);
+  if (shouldUpdateChoiceReceipt) {
+    const receipt: ChoiceReceipt = {
+      choice_id: choice.choice_id,
+      source_event_id: event.event_id,
+      label: choice.label,
+      preview: choice.preview,
+      gain_label: choice.gain_label,
+      cost_label: choice.cost_label,
+      risk_label: choice.risk_label,
+      created_at: nowIso()
+    };
+    nextRuntime.last_choice_receipt = receipt;
+
+    const availableDecisionChoiceCount = event.choices.filter((candidate) =>
+      canSelectChoice(event.event_id, candidate.choice_id, runtime, content, [])
+    ).length;
+    if (availableDecisionChoiceCount > 1) {
+      const priorReceipts = (nextRuntime.choice_receipt_history ?? []).filter(
+        (entry) => entry.source_event_id !== event.event_id
+      );
+      nextRuntime.choice_receipt_history = [...priorReceipts, receipt].slice(-4);
+    }
+  }
 
   updateObjectives(nextRuntime, content, warnings);
 
@@ -1573,6 +1659,8 @@ function createChapterStartRuntime(content: GameContentPack, runtime: RuntimeSna
   nextRuntime.current_node_id = chapter.entry_node_id;
   nextRuntime.current_event_id = null;
   nextRuntime.chapter_outcome = null;
+  nextRuntime.last_choice_receipt = null;
+  nextRuntime.choice_receipt_history = [];
   nextRuntime.loot_session = null;
   nextRuntime.battle_state = createIdleBattleState();
   nextRuntime.campaign_complete = false;
@@ -1595,7 +1683,7 @@ function createChapterStartRuntime(content: GameContentPack, runtime: RuntimeSna
   nextRuntime.chapter_progress[chapterId].status = "in_progress";
   nextRuntime.chapter_progress[chapterId].started_at ??= nowIso();
   nextRuntime.quest_progress[chapterId] ??= Object.fromEntries(
-    chapter.quest_tracks.map((track) => [
+    chapter.quest_tracks.filter(isProgressQuestTrack).map((track) => [
       track.quest_track_id,
       {
         quest_track_id: track.quest_track_id,
@@ -1695,10 +1783,11 @@ export const useGameStore = create<GameState>()(
             return;
           }
 
-          const runtime =
+          const baseRuntime =
             persistedRuntime && content.chapters[persistedRuntime.current_chapter_id]
               ? ensureRuntimeSnapshot(content, persistedRuntime)
               : buildRuntimeSnapshot(content, CURRENT_PART_START_CHAPTER, null);
+          const runtime = hydrateCampaignHandoff(baseRuntime, CURRENT_PART_ID);
 
           set({
             bootState: "ready",
@@ -1720,10 +1809,13 @@ export const useGameStore = create<GameState>()(
           return;
         }
 
-        const freshRuntime = buildRuntimeSnapshot(content, chapterId, {
-          unlocked_endings: runtime?.unlocked_endings ?? {},
-          media_seen: runtime?.media_seen ?? {}
-        });
+        const freshRuntime = hydrateCampaignHandoff(
+          buildRuntimeSnapshot(content, chapterId, {
+            unlocked_endings: runtime?.unlocked_endings ?? {},
+            media_seen: runtime?.media_seen ?? {}
+          }),
+          CURRENT_PART_ID
+        );
         set({
           runtime: freshRuntime,
           selectedChoiceId: null,
@@ -2084,11 +2176,12 @@ export const useGameStore = create<GameState>()(
           nextRuntime = effectResult.runtime;
           localWarnings.push(...effectResult.warnings);
           nextRuntime.battle_state = createIdleBattleState();
-          asExtendedRuntime(nextRuntime).fail_state = {
+          const failState: FailStateSnapshot = {
             source_event_id: sourceEventId,
             reason: readFlowLink(sourceEvent, "setback_event_id") ? "setback" : "fail",
             failed_at: nowIso()
           };
+          asExtendedRuntime(nextRuntime).fail_state = failState;
           nextRuntime = continueFromNextTarget(
             content,
             nextRuntime,
@@ -2099,6 +2192,9 @@ export const useGameStore = create<GameState>()(
               : { mode: "fail" },
             localWarnings
           );
+          if (!nextRuntime.chapter_outcome && nextRuntime.current_event_id) {
+            asExtendedRuntime(nextRuntime).fail_state = failState;
+          }
         }
 
         set({

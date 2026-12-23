@@ -1,0 +1,42 @@
+{
+  "schema": "donggrol.part1.post_manual_98_status_audit.v1",
+  "generated_at": "2026-08-12T22:16:55.935Z",
+  "input": "docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json",
+  "self_test_all_ready": false,
+  "self_test_generic_evidence": false,
+  "self_test_stale_review_fingerprint": false,
+  "self_test_low_score": false,
+  "self_test_p1_finding": false,
+  "self_test_required_follow_up": false,
+  "self_test_unexpected_lens": false,
+  "expected_review_source_fingerprint": {
+    "manual_public_test_status_sha256": "dee98b01aaaf0e931c4b7b95e1366ce73afa21b36fa7dce46e55995bc2fcbfab",
+    "manual_public_test_status_updated_at": "2026-06-06T11:39:21.631Z",
+    "public_gate_audit_sha256": "a7ff742dae22bcc1296a2a31aa3848c1595c51555856408362ffc2556376bef6",
+    "public_gate_audit_generated_at": "2026-08-12T22:14:59.967Z",
+    "manual_asset_manifest_sha256": "e2a1340dd1686e32426d33995a60a8d05544df6c7b21818ee95d9fc5b36d5afe",
+    "manual_asset_manifest_generated_at": "2026-08-12T22:16:12.159Z",
+    "release_candidate_audit_sha256": "34425512c5ec9a2828e63d9c43a40eac17e1b318c16b21e682fbb019ae21cdf5",
+    "release_candidate_audit_generated_at": "2026-08-12T22:16:27.155Z",
+    "current_20year_council_sha256": "53a753b0f74d8eb5431156ed23ae70971e845121d918711dcbb6b05b6d9327c8",
+    "current_20year_council_generated_at": "2026-06-06T08:20:03.206Z"
+  },
+  "pass": false,
+  "errors": [
+    "수동 증거 후 감독단 상태 파일이 없다",
+    "수동 공개 테스트 상태가 pass/go가 아니다",
+    "공개 테스트 게이트 감사가 수동 증거 후 리뷰 직전 상태가 아니다"
+  ],
+  "warnings": [],
+  "required_lenses": [
+    "executive_game_director",
+    "narrative_storyline_director",
+    "systems_gameplay_director",
+    "ux_mobile_director",
+    "release_qa_director",
+    "gemini_technical_reviewer"
+  ],
+  "lens_count": 0,
+  "manual_pass": false,
+  "gate_ready": false
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "donggrol.part2_4.audio_runtime_audit.v3",
+  "generated_at": "2026-08-25T15:38:26.486Z",
+  "pass": false,
+  "contract_integrity_ready": false,
+  "structural_contract_ready": true,
+  "honest_pending_ready": true,
+  "generation_complete": false,
+  "required_files": {
+    "bgm": 24,
+    "sfx": 18,
+    "voice": 40,
+    "scene_voice": 12
+  },
+  "present_files": {
+    "bgm": 0,
+    "sfx": 18,
+    "voice": 6,
+    "scene_voice": 0
+  },
+  "ending_selections": [
+    {
+      "anchor_id": "voice_p4_end_ordered_selection",
+      "selected": "voice_p4_end_ordered_selection"
+    },
+    {
+      "anchor_id": "voice_p4_end_gate_broken",
+      "selected": "voice_p4_end_gate_broken"
+    },
+    {
+      "anchor_id": "voice_p4_end_witnessed_redesign",
+      "selected": "voice_p4_end_witnessed_redesign"
+    },
+    {
+      "anchor_id": "voice_p4_end_archive_of_absence",
+      "selected": "voice_p4_end_archive_of_absence"
+    },
+    {
+      "anchor_id": "voice_p4_end_last_receiver",
+      "selected": "voice_p4_end_last_receiver"
+    }
+  ],
+  "human_listening_proven": false,
+  "voice_casting_proven": false,
+  "release_go_allowed": false,
+  "checks": [
+    {
+      "id": "AUDIO-RUNTIME-001",
+      "pass": true,
+      "detail": "v3 schema accepted with v1/v2 read compatibility"
+    },
+    {
+      "id": "AUDIO-RUNTIME-002",
+      "pass": true,
+      "detail": "independent counts BGM 24, SFX 18, Voice anchors 40, P2 supplemental scene Voice 12"
+    },
+    {
+      "id": "AUDIO-RUNTIME-003",
+      "pass": false,
+      "detail": "source and runtime bytes/SHA256 facts match"
+    },
+    {
+      "id": "AUDIO-RUNTIME-004",
+      "pass": true,
+      "detail": "paths are unique and authored event bindings resolve"
+    },
+    {
+      "id": "AUDIO-RUNTIME-005",
+      "pass": true,
+      "detail": "BGM exact>fallback; Voice ending state > supplemental scene > exact anchor > registry; 12 scene cues resolve uniquely"
+    },
+    {
+      "id": "AUDIO-RUNTIME-006",
+      "pass": true,
+      "detail": "v1 remains read-compatible and normalizes without becoming writable"
+    },
+    {
+      "id": "AUDIO-RUNTIME-007",
+      "pass": true,
+      "detail": "runtime guards {\"explicitGesture\":true,\"lifecycleResume\":true,\"persistedMix\":true,\"voiceDucking\":true,\"noSpeechFallback\":true,\"independentBindings\":true}"
+    },
+    {
+      "id": "AUDIO-RUNTIME-008",
+      "pass": true,
+      "detail": "generation and technical import cannot raise release GO"
+    }
+  ]
+}

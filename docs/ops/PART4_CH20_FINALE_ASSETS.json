@@ -1,0 +1,117 @@
+{
+  "schema": "donggrol.part4.ch20_finale_assets.v1",
+  "generated_at": "2026-07-15T16:39:06.073Z",
+  "status": "route_result_assets_bound_human_visual_review_pending",
+  "human_visual_quality_proven": false,
+  "release_go_allowed": false,
+  "assets": [
+    {
+      "asset_id": "ch20_route_order",
+      "part_id": "P4",
+      "chapter_id": "CH20",
+      "runtime_keys": [
+        "ch20_route_order"
+      ],
+      "path": "public/generated/images/ch20_route_order.svg",
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "visible_text_nodes": 0,
+      "shape_nodes": 61,
+      "sha256": "344df3888aaa4b245077a52aafcac77dec6fc37e15340949123ab7e399566758",
+      "bytes": 5643,
+      "human_visual_quality_proven": false,
+      "release_go_allowed": false
+    },
+    {
+      "asset_id": "ch20_route_witness",
+      "part_id": "P4",
+      "chapter_id": "CH20",
+      "runtime_keys": [
+        "ch20_route_witness"
+      ],
+      "path": "public/generated/images/ch20_route_witness.svg",
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "visible_text_nodes": 0,
+      "shape_nodes": 55,
+      "sha256": "029a68151779844788e6dfd5772861ae81ba072141be8b7c41528ccb8454b736",
+      "bytes": 5492,
+      "human_visual_quality_proven": false,
+      "release_go_allowed": false
+    },
+    {
+      "asset_id": "ch20_route_solidarity",
+      "part_id": "P4",
+      "chapter_id": "CH20",
+      "runtime_keys": [
+        "ch20_route_solidarity"
+      ],
+      "path": "public/generated/images/ch20_route_solidarity.svg",
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "visible_text_nodes": 0,
+      "shape_nodes": 79,
+      "sha256": "2f2fcee935674f3fc7d434b2b93073a1115423208205a6219a47bd006ae4fbef",
+      "bytes": 6990,
+      "human_visual_quality_proven": false,
+      "release_go_allowed": false
+    },
+    {
+      "asset_id": "ch20_result_order",
+      "part_id": "P4",
+      "chapter_id": "CH20",
+      "runtime_keys": [
+        "ch20_result_order"
+      ],
+      "path": "public/generated/images/ch20_result_order.svg",
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "visible_text_nodes": 0,
+      "shape_nodes": 59,
+      "sha256": "a4c996d090028de876c8e1e641563a2082bbade4f42ff243c14e37bfdc6f91b6",
+      "bytes": 5303,
+      "human_visual_quality_proven": false,
+      "release_go_allowed": false
+    },
+    {
+      "asset_id": "ch20_result_witness",
+      "part_id": "P4",
+      "chapter_id": "CH20",
+      "runtime_keys": [
+        "ch20_result_witness"
+      ],
+      "path": "public/generated/images/ch20_result_witness.svg",
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "visible_text_nodes": 0,
+      "shape_nodes": 63,
+      "sha256": "954654a75fd951ad781bade72dfc80deadbb2820e5f47a9bd608c8619df72827",
+      "bytes": 6036,
+      "human_visual_quality_proven": false,
+      "release_go_allowed": false
+    },
+    {
+      "asset_id": "ch20_result_solidarity",
+      "part_id": "P4",
+      "chapter_id": "CH20",
+      "runtime_keys": [
+        "ch20_result_solidarity"
+      ],
+      "path": "public/generated/images/ch20_result_solidarity.svg",
+      "width": 1600,
+      "height": 900,
+      "format": "svg",
+      "visible_text_nodes": 0,
+      "shape_nodes": 84,
+      "sha256": "b986e094c7f1c22a5a5902f98b35851038fb7ded813914d3a2ffd8513a2d0c63",
+      "bytes": 7621,
+      "human_visual_quality_proven": false,
+      "release_go_allowed": false
+    }
+  ]
+}

@@ -1,0 +1,1726 @@
+{
+  "schema": "donggrol.p1_c04_329_choice_truth_authority.v1",
+  "status": "terminal-verified",
+  "actionable_choices": 339,
+  "outcomes_excluded": 304,
+  "contract": {
+    "labels_nonempty": 337,
+    "previews_nonempty": 337,
+    "effects_nonempty": 337,
+    "standalone_generic_labels": 0,
+    "numeric_claim_mismatches": 0,
+    "protected_authored_previews": 48
+  },
+  "dependencies": [
+    "qa:part1:choice-label-specificity",
+    "qa:part1:choice-effect-amounts",
+    "qa:part1:choice-resource-repeat-safety",
+    "qa:part1:c04-choice-truth-authority"
+  ],
+  "source_semantic_projection_sha256": "c789eedb929ee192ef5524f007a5c2a0339a443e50977e1a05f47c85ba490180",
+  "p2_p4_runtime_fingerprint_sha256": "0a92f6c6572f5c7cda9f306a514ea105bb911708fc215ff7efe1fc201e293061",
+  "review_status_counts": {
+    "candidate027-current-add": 8,
+    "current-three-reviewer-add": 1,
+    "current-three-reviewer-majority": 71,
+    "historical-evidence-unchanged": 259
+  },
+  "rows": [
+    {
+      "row_key": "CH01::EV_CH01_BRIEFING::ch01_brief_go",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "14d20280a6c9c61fcf2462ffbe5a29e4c35ca301da22335bd517d9dd241d6210"
+    },
+    {
+      "row_key": "CH01::EV_CH01_APPROACH::ch01_approach_careful",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "35c8a8198bea6e94c301619ad6b062989d6514093ba6ee08b0182f32cadb0f43"
+    },
+    {
+      "row_key": "CH01::EV_CH01_APPROACH::ch01_approach_force",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "fa5b3226065ab2e598985259ba7910f12003c299b048b3d6f42fa654dcbb6019"
+    },
+    {
+      "row_key": "CH01::EV_CH01_LOBBY_SEARCH::ch01_lobby_archive",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "474854db324fc8eeea168e6a601978579345075bda90d734cdee9f3cbe093662"
+    },
+    {
+      "row_key": "CH01::EV_CH01_LOBBY_SEARCH::ch01_lobby_corridor",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "c8d46e6672383493be6571fed303e7f75198d702cc372a8f0ab18850a5184e33"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ARCHIVE_DECISION::ch01_archive_open",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "10899dcd66482bf585f0c65558f956f1891291b513a0ed99f96a8ef018983d73"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ARCHIVE_DECISION::ch01_archive_skip",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "0ca68bbbefbe9dda0b437d0e34efe8b43ef75418fa64c8626845294cfb734a60"
+    },
+    {
+      "row_key": "CH01::EV_CH01_WRITER_RESCUE::ch01_writer_rescue",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "30f6180dba68617bf6684ce608b049e316b081653aa391d53901df3a37c0df28"
+    },
+    {
+      "row_key": "CH01::EV_CH01_WRITER_RESCUE::ch01_writer_leave",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "bb8168eeb40cfa3f641ca83d72f917cc36787b228aa856550297f26f2d91b69c"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ROOFTOP_SIGNAL::ch01_signal_keep_broadcast",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "afcfbfae9474f8834734641bde100a947911be9d48f65f20f6a788a6121388ef"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ROOFTOP_SIGNAL::ch01_signal_cut_broadcast",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "d45fb8a4d975d957f37777d5398e4b455edd5cb33cbdec15b2e5e1cf2307a743"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ROOFTOP_SIGNAL::ch01_signal_rooftop_lure",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "d438e716d3cc4dd05274d0c1903036c85a536bdc09831203c6f950b26c6f375e"
+    },
+    {
+      "row_key": "CH01::EV_CH01_BOSS_BROADCAST::ch01_boss_fight",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "af9868084fe0931c5b8463ee3a0f7630c840f8f9452dab9c4b99e49f4292ed64"
+    },
+    {
+      "row_key": "CH01::EV_CH01_BOSS_BROADCAST::ch01_boss_broadcast_live",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "6c527648ad639572456763c38e32645c16055d6d908185910aeb6146f33aeee3"
+    },
+    {
+      "row_key": "CH01::EV_CH01_EXTRACTION::ch01_extract_finish",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "0961a50de7f3964e016aa6683f2a74ff71ef89e33174ad3caeb4a7154b0a8d6a"
+    },
+    {
+      "row_key": "CH01::EV_CH01_SECURITY_OFFICE::ch01_security_card",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "6c72c25071d0a4ee9ed3ecfcfd9308b7128708c53a9ad6ddcec749e52c004fda"
+    },
+    {
+      "row_key": "CH01::EV_CH01_SECURITY_OFFICE::ch01_security_logs",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "e9178eb0d99c3f3717b2f7ae40c788f1037594ff44458dbafa5f666231bb8727"
+    },
+    {
+      "row_key": "CH01::EV_CH01_SIGNAL_CALIBRATION::ch01_signal_precise",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "6297fbd9fcbc2275086c26f02967c4dfdb6faebb04582b52f58015f391761aa3"
+    },
+    {
+      "row_key": "CH01::EV_CH01_SIGNAL_CALIBRATION::ch01_signal_force",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "f83d15a34a4affeed1674ab7447401dbdd971ebfdeac850f6495e84119ad962f"
+    },
+    {
+      "row_key": "CH01::EV_CH01_SIGNAL_RELAY_DEFENSE::ch01_signal_defense_hold",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "84ffab07bdec3260e955a5923d704b7fbcdac87ef4456b0e5ed261211f142981"
+    },
+    {
+      "row_key": "CH01::EV_CH01_SIGNAL_RELAY_DEFENSE::ch01_signal_relay_cut",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "1edf19722143f40bdcd6ea63ba5d6522aac53ccc458997bf14e8f9502622c3c1"
+    },
+    {
+      "row_key": "CH01::EV_CH01_LOCKDOWN::ch01_lockdown_archive",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "508b605e167a0cf305fa816ec104a2fa887e914a9daf292c355ff3a6c0d9947b"
+    },
+    {
+      "row_key": "CH01::EV_CH01_LOCKDOWN::ch01_lockdown_corridor",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "006d10e4e350c3e7c79cae30e942e2f2cc65cd3664e328b730837eda6adabc7e"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ARCHIVE_AMBUSH::ch01_archive_fight",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "5874e5ea37ba773cf1f7ac0da397d231236212001192b80ccf857e920dc4c7c6"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ARCHIVE_AMBUSH::ch01_archive_wade",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "712ae6b205ef5e76de33dd64df27cdae65f16b5cad016ea48c22364ac4c45c82"
+    },
+    {
+      "row_key": "CH01::EV_CH01_CORRIDOR_TRAP::ch01_corridor_cut",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "682f9fc0de2ee521fe9c742cd949adeac3f07dc5875f4770fc804b3baf1a9d62"
+    },
+    {
+      "row_key": "CH01::EV_CH01_CORRIDOR_TRAP::ch01_corridor_dash",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "39940d65370bc36c1583ed126423737565221b7641edf96ed9363c6b252885ed"
+    },
+    {
+      "row_key": "CH01::EV_CH01_CONTROL_RESTORE::ch01_control_repair",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "f745204a8c681b1c6706eea57dc617353197b43a27ed89f0eb77a22128aa2ced"
+    },
+    {
+      "row_key": "CH01::EV_CH01_CONTROL_RESTORE::ch01_control_bypass",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "5bea5d4ccfc9f8e593639b2352712c2d887fbf40cbcd86e9dc8e8378b7eef78c"
+    },
+    {
+      "row_key": "CH01::EV_CH01_STUDIO_APPROACH::ch01_studio_wait",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "cee22c740d439796c2c8422fb767532823d48fe2b01097a00ec25ad77f7eac35"
+    },
+    {
+      "row_key": "CH01::EV_CH01_STUDIO_APPROACH::ch01_studio_push",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "bd2b460c974258e786bc0aca419503e0dd83376565aba16c0b7dc2a52af9c2e5"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ESCAPE_RUN::ch01_escape_fast",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "5ebdf8c203a192dc14491625406eeae8c80884a6ab7b7bf1398181e0d7a013f2"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ESCAPE_RUN::ch01_escape_safe",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "e0c3430e0f80f534c3635cb59cced97b1e4a6903e92e37718d73ce073708ff22"
+    },
+    {
+      "row_key": "CH01::EV_CH01_SERVICE_TUNNEL::ch01_tunnel_silent",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "56bcd4d4eaec48af8fd357a881de7cb7333d11423d20e5ad67cb0fee2a97d901"
+    },
+    {
+      "row_key": "CH01::EV_CH01_SERVICE_TUNNEL::ch01_tunnel_rush",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "d8901f6969f2de6c4c9e587b1b595971b2f9bcc5f5b9ac5bf513a896f9d52918"
+    },
+    {
+      "row_key": "CH01::EV_CH01_POWER_RESET::ch01_power_main",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "d4250bcff542bfce318e73f0e59d6721d86190b81a00148284d16aad8b04920e"
+    },
+    {
+      "row_key": "CH01::EV_CH01_POWER_RESET::ch01_power_bypass",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "42a454c6785be411df103549760abe3ab46b9859b6f57a7b2e25aefd6418c3fa"
+    },
+    {
+      "row_key": "CH01::EV_CH01_EXTRACTION_PREP::ch01_extract_salvage",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "12495c7017e0903eb0407895bfc9056fa81dc3a976293d925b2767bccf56f2ad"
+    },
+    {
+      "row_key": "CH01::EV_CH01_EXTRACTION_PREP::ch01_extract_immediate",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "e6a3b6b68f8e635eb30376a8d801fafd15714f6c07c3d5a54cd9f23dd382475b"
+    },
+    {
+      "row_key": "CH01::EV_CH01_CONCOURSE_SKIRMISH::ch01_concourse_break",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "13a72eb9a853f994dbff3d71786e0f6ab1c80243f410906ad7c7aa46c6d467e2"
+    },
+    {
+      "row_key": "CH01::EV_CH01_CONCOURSE_SKIRMISH::ch01_concourse_scavenge",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "fa5ab27864a5a8db26c6cd1d5d55ffb5a8ac843991d144d15e621a5e6456f973"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ARCHIVE_VAULT::ch01_archive_vault_open",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "2561a8705fb1357784a176a5da65eee473dda58ff5bf9d7d5e7c0134f3675bd9"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ARCHIVE_VAULT::ch01_archive_vault_skip",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "ad7730cd09201d6ffd4c5b481db35dffc6b04072205d2493d548a93231030c4d"
+    },
+    {
+      "row_key": "CH01::EV_CH01_LOBBY_LOCKDOWN::ch01_lobby_manual",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "5b6f5c5b25d5ab1aa8a1e9d88dd0f74d5f3a514c39c0e4b3cbe16ef4f05e7e63"
+    },
+    {
+      "row_key": "CH01::EV_CH01_LOBBY_LOCKDOWN::ch01_lobby_force",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "f0a1e640d8fb6af574408c20ff1f2eaad25f836edd493b2c48c167382a0be684"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ARCHIVE_KEYPAD::ch01_archive_emergency",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "6bdcae9a15a5b84213725557639602960f90d93fe4283361b3f5d9c1859a5d0d"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ARCHIVE_KEYPAD::ch01_archive_bypass",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "ea2e5763d07794a385369a79c7d748bf49bef386fd6833281dbaef623c6682f6"
+    },
+    {
+      "row_key": "CH01::EV_CH01_STAIRWELL_AMBUSH::ch01_corridor_break",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "7d1d288336b2a479a063ef7c5d6ac9d08281c42ac2e8dd4df04e6db31138278f"
+    },
+    {
+      "row_key": "CH01::EV_CH01_STAIRWELL_AMBUSH::ch01_stairwell_dark",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "6c297c3f2bf36c61f4dd907b07e24565f53027a8534da2feb878accb4e5371fe"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ROOFTOP_CALIBRATION::ch01_signal_fast",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "43667e3d680785df5429f1e5b68c3f6c8566c5b0d6717b1966cc6716c8eefa13"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ROOFTOP_CALIBRATION::ch01_signal_spare",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "3070a81e3fbfa13312a9f11102b3489965c742b699b8fcdf430beac52bf384b6"
+    },
+    {
+      "row_key": "CH01::EV_CH01_EXIT_CHECK::ch01_exit_check",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "af9de8501ced39676b521abf93d66e06b4890b581231f91a6ecb43525fe2c5a7"
+    },
+    {
+      "row_key": "CH01::EV_CH01_EXIT_CHECK::ch01_exit_skip",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "1e5af2c82c7323f90011b0168d56898f099173bc9a5be950bebbdcc7746d90d5"
+    },
+    {
+      "row_key": "CH01::EV_CH01_EXIT_CHECK::ch01_exit_escort",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "40a417646962e0d088ee873eb3fc72247e46d5b7639ff99898cb8f11fa672771"
+    },
+    {
+      "row_key": "CH01::EV_CH01_SECURITY_CLEAR::ch01_security_to_archive",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "2bd512b850209d1edb889f74ccfd01eb33fcd3a1a4f97fb59ff7d154f4030f2a"
+    },
+    {
+      "row_key": "CH01::EV_CH01_SECURITY_CLEAR::ch01_security_to_writer",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "aa77164de327e5ed7ba3aa019e46d0d0a821a02863eab02c3e20d8c591e39024"
+    },
+    {
+      "row_key": "CH01::EV_CH01_CACHE_SEARCH::ch01_cache_open",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "e66b519777974dd830f99a74476571f7b239374a88d7905993fab0f8f03f1b43"
+    },
+    {
+      "row_key": "CH01::EV_CH01_CACHE_SEARCH::ch01_cache_skip",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "6672b3545d6008e3b91240461e2e5e1b382223a5300d09258e047e9b9d130ab8"
+    },
+    {
+      "row_key": "CH01::EV_CH01_POWER_RELAY::ch01_relay_repair",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "16032274460296582d93482111b2dbb920142863403aa538c8371b14bd988078"
+    },
+    {
+      "row_key": "CH01::EV_CH01_POWER_RELAY::ch01_relay_bypass",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "eba63299007fb6bf552d20969379924b458507771fe3b39f25503fca781ddcde"
+    },
+    {
+      "row_key": "CH01::EV_CH01_CONCOURSE_SCAVENGE::ch01_scavenge_open",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "3bae80bbdbf313aea9efe992d1d934867467b2fc64547d22244c3816682da844"
+    },
+    {
+      "row_key": "CH01::EV_CH01_CONCOURSE_SCAVENGE::ch01_scavenge_skip",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "1ea318fd525a503ac4187416c7b6f0b356ccedf3c5d137d5dfd54a1779e722c9"
+    },
+    {
+      "row_key": "CH01::EV_CH01_CONCOURSE_CACHE::ch01_scavenge_more",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "794e45c1b3273c03db33c9b0edd0be011b47368db6d8dd888efb7ae59b18879d"
+    },
+    {
+      "row_key": "CH01::EV_CH01_CONCOURSE_CACHE::ch01_scavenge_exit",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "89e54f82ec4daff6708d55bcd178a0efc979a0a961eba48936a37c19e69fdf68"
+    },
+    {
+      "row_key": "CH01::EV_CH01_CONCOURSE_CACHE::ch01_scavenge_filtered",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "0f63cd7a74fe7ce53420cb0a145414598a1f8b9d7a9e05ce5dbf73b4b18b11fe"
+    },
+    {
+      "row_key": "CH01::EV_CH01_CONCOURSE_CACHE::ch01_scavenge_desperate",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "0dd39b9091dd9fa83f3dd6ba52f6c437e22aaea8359b1bec50e3311c0afa9782"
+    },
+    {
+      "row_key": "CH01::EV_CH01_CONCOURSE_CACHE::ch01_scavenge_repurpose",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "ca93abca20cebb2382a19425305ec7695ad5f9d04e385e098aec2e318db070a6"
+    },
+    {
+      "row_key": "CH01::EV_CH01_SECURITY_LOCKER::ch01_locker_archive_open",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "ef2f4a11a2f4a601d7533bbd0f00e5942517c15429a83597689efcb46015e79c"
+    },
+    {
+      "row_key": "CH01::EV_CH01_SECURITY_LOCKER::ch01_locker_archive_skip",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "1be1b32cd01beda66861fc9e2227e617264094df1d2a3c6203ec60f559c2bd89"
+    },
+    {
+      "row_key": "CH01::EV_CH01_SECURITY_LOCKER::ch01_locker_writer_open",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "9533b2f8e1cee11fe2931e53817a70cdfcf2a2c3837a93f931f7479d935826de"
+    },
+    {
+      "row_key": "CH01::EV_CH01_SECURITY_LOCKER::ch01_locker_writer_skip",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "ae38d4402adae266c3ca6b84aa0cc046b37f9fd8cf969247a6b609f72b491396"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ARCHIVE_RUINS::ch01_archive_clear",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "90b41d323b734580ca823b25a3889e81a6f1bd76da7443e878da4556de084347"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ARCHIVE_RUINS::ch01_archive_detour",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "71b4e98c4b17992138cdcbf92b94f093a1a510dff4c96bd9e61b1bc3dbf544dc"
+    },
+    {
+      "row_key": "CH01::EV_CH01_WRITER_SAFEHOUSE::ch01_writer_safe_loot",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "f70e515daa1bb2b6c393caf1dd0c36d9f4f996560b8612704420c60263bfd8cb"
+    },
+    {
+      "row_key": "CH01::EV_CH01_WRITER_SAFEHOUSE::ch01_writer_safe_skip",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "ee11a4147fd9371f9b1a509807b0bee93e05cd14acd386d5105e4c6873df714a"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ROOFTOP_SWEEP::ch01_rooftop_sweep",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "3219365c2d8533fbe63b5539839dac8288d2c7b9b9202499a0c8196040831f00"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ROOFTOP_SWEEP::ch01_rooftop_skip",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "1aa1872f78f58e98354aa713f99b2fcf4921a1f902dc1e72af304dc430bc543d"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ESCAPE_BACKTRACK::ch01_escape_loot",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "ede4d1b3b8f3dfdafe258def2896df0f710c83290df50b54533d081d60978eb2"
+    },
+    {
+      "row_key": "CH01::EV_CH01_ESCAPE_BACKTRACK::ch01_escape_skip",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "ba606c415695a22afd956b71aa076d134387bf36fd582cf38f33981b8e99f5ae"
+    },
+    {
+      "row_key": "CH02::EV_CH02_ENTRY::ch02_entry_go",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "0c836546012d2061e88001978da8cb0a8010561b25491bb87cf390e2df50932f"
+    },
+    {
+      "row_key": "CH02::EV_CH02_ENTRY::ch02_entry_writer_first",
+      "review_status": "candidate027-current-add",
+      "evidence_sha256": "a22006fb8954ba56c0e3587562311237dbfdb8589fcfd597f6a7121c7813eb48"
+    },
+    {
+      "row_key": "CH02::EV_CH02_ENTRY::ch02_entry_broadcast_carried",
+      "review_status": "candidate027-current-add",
+      "evidence_sha256": "b3159173c98cf61c68f50d41aff13cf353714ba1582cb5b7079cb220696f42f8"
+    },
+    {
+      "row_key": "CH02::EV_CH02_MARKET_SWEEP::ch02_market_storage",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "eaa0ecd0e86771b7b6d9e077c72f4c9c1e2b8153ba5e979fb936e196dc5548b8"
+    },
+    {
+      "row_key": "CH02::EV_CH02_MARKET_SWEEP::ch02_market_tents",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "6b575e9a3f3f5bd2936b2aa8445ffcf7216d353365e8e4dba188f2f7fc8c6ecb"
+    },
+    {
+      "row_key": "CH02::EV_CH02_COLD_STORAGE::ch02_cold_on",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "0d6d340e7ab9a9a917c92a9034810f1be7e119a19340bf94f334f3c6e95a0edb"
+    },
+    {
+      "row_key": "CH02::EV_CH02_COLD_STORAGE::ch02_cold_off",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "775b933f9f65a0be9f818a515f2c8ff3d34a0941f97516eb38cc5441b730659b"
+    },
+    {
+      "row_key": "CH02::EV_CH02_BLACKMARKET::ch02_market_trade",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "6c864e1666cf4a4a00d5afcbac3d989eeaa67f1b6f088e08ce397ff43a40222e"
+    },
+    {
+      "row_key": "CH02::EV_CH02_BLACKMARKET::ch02_market_rob",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "a5b4c6eeed88c65f22e117fb629e1d705ec80dee9dedbd3868d7122151f58891"
+    },
+    {
+      "row_key": "CH02::EV_CH02_PIER_BARGAIN::ch02_pier_boat",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "cf941cb712bd67d6e86b2b7ba890466005f6d0acde65e022c170fb140821de81"
+    },
+    {
+      "row_key": "CH02::EV_CH02_PIER_BARGAIN::ch02_pier_land",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "671ccd43e8f9fb75847bbc6a698129f58c601e451280c513bdafce21d2dd57f7"
+    },
+    {
+      "row_key": "CH02::EV_CH02_SLUICE_BOSS::ch02_sluice_open",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "6b4f9c439787c77047b04f3ae4fbd41c0c91642d435dda39e2650dfdb067c965"
+    },
+    {
+      "row_key": "CH02::EV_CH02_SLUICE_BOSS::ch02_sluice_close",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "89251a4e9faa7f913c56295a292697f1a5daf94c9ba72347497fa3ade317b94a"
+    },
+    {
+      "row_key": "CH02::EV_CH02_EXTRACTION::ch02_finish",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "2b60745283776a7b6224c018f9fefee03b15c4c78b2c7a75876c1b7f506d1a62"
+    },
+    {
+      "row_key": "CH02::EV_CH02_ALLEY_SCOUT::ch02_alley_cold",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "a347a5e28e937dc990508f12492f3f9b581b3ced7ed324ed61fc4b6a10961d19"
+    },
+    {
+      "row_key": "CH02::EV_CH02_ALLEY_SCOUT::ch02_alley_market",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "83708ce1f85d89a92260e1e3bffa47d4664dd16c68173bc56cf9f78e0caf3611"
+    },
+    {
+      "row_key": "CH02::EV_CH02_WATERLOGGED_AMBUSH::ch02_ambush_clear",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "47e62faf8545fe14846550319f0310d6a6ca42b1e1ca82d12a5432840c32d193"
+    },
+    {
+      "row_key": "CH02::EV_CH02_WATERLOGGED_AMBUSH::ch02_waterlogged_detour",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "53d3d07243ecc5c07f63d0b4fc200a3323294d0e5fc4f17ddf823e54ca60d92b"
+    },
+    {
+      "row_key": "CH02::EV_CH02_SLUICE_DIAGNOSTIC::ch02_sluice_reset",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "e71e1543a2957639789e470bf58d55880d8a6820e6512db4504495a7e1a75c82"
+    },
+    {
+      "row_key": "CH02::EV_CH02_SLUICE_DIAGNOSTIC::ch02_sluice_bypass",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "c184ef84208af42f74e1dfaeb1ce4267fa8ed29ea912ce4acc748f2842afc712"
+    },
+    {
+      "row_key": "CH02::EV_CH02_WATERLOCK::ch02_waterlock_storage",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "ed3d66897db2bd75b9b33086e1b239894b5509a443e55d2bad16523369b21cd4"
+    },
+    {
+      "row_key": "CH02::EV_CH02_WATERLOCK::ch02_waterlock_tents",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "ae282f87b56033e9d9a9386930e6530ba191f34864363d0c23a6a0e80611a9cb"
+    },
+    {
+      "row_key": "CH02::EV_CH02_CHANNEL_CLEAR::ch02_channel_clear",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "417d9df4740f3cdbd8ed7f300268c166ab5632df8c75d167ba49190f61463c45"
+    },
+    {
+      "row_key": "CH02::EV_CH02_CHANNEL_CLEAR::ch02_channel_bypass",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "6d0e3cb504351c8132d3b832dc3cfbe22f04468ae548e75779590d6ff3537c7c"
+    },
+    {
+      "row_key": "CH02::EV_CH02_SUBMERGED_AMBUSH::ch02_ambush_fight",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "693e06c7f004196402f493bb45653ab58ccf7b3dea95ee1f635eb573475e73e1"
+    },
+    {
+      "row_key": "CH02::EV_CH02_SUBMERGED_AMBUSH::ch02_submerged_force",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "54aa2259b3e21470ad4ccc77779340f631fb3f2020c7c462cee8449e3c1f122a"
+    },
+    {
+      "row_key": "CH02::EV_CH02_PIER_SIGNAL::ch02_pier_signal_fix",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "73c5bdfda8fc2162eb317c5401a983e2139972d9fda50c0dd2a8726fda244821"
+    },
+    {
+      "row_key": "CH02::EV_CH02_PIER_SIGNAL::ch02_pier_signal_skip",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "07d8b000968bfaaf73bf03eea61911d5f2a4454a44e027358f9a680c5eb84788"
+    },
+    {
+      "row_key": "CH02::EV_CH02_SLICE_ESCAPE::ch02_escape_boat",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "e46317e95b973838a5f0c7c95072d7ca78284f7278ae7f009d3c3b7b9e4017da"
+    },
+    {
+      "row_key": "CH02::EV_CH02_SLICE_ESCAPE::ch02_escape_land",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "e3efef1d4ba200a89fcbb856e1f76f3fcf2456a89bd5c16932fc67d9a7482b47"
+    },
+    {
+      "row_key": "CH02::EV_CH02_DRAINAGE_CTRL::ch02_drainage_open",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "199ad3342245ecc8bec6ab180d35e4b5ade0a9fe5cb60924d11e666131c1f129"
+    },
+    {
+      "row_key": "CH02::EV_CH02_DRAINAGE_CTRL::ch02_drainage_lock",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "a2536771d127b959181b1cd03e86e5c72f7a230c08676148ea95c3cb066dc68f"
+    },
+    {
+      "row_key": "CH02::EV_CH02_BARGE_REPAIR::ch02_barge_patch",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "34960851b149cb34e35fffab7b5682f78cf1d737f2b4dc6305d6ea4f7bc2d191"
+    },
+    {
+      "row_key": "CH02::EV_CH02_BARGE_REPAIR::ch02_barge_rebuild",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "35562135177f0026f3d49be853fa8d5b255f3100888f356b6b6f8ec793212d05"
+    },
+    {
+      "row_key": "CH02::EV_CH02_EXTRACTION_PREP::ch02_extract_sort",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "1e5fbe5873e43414594525ae208bd8b4e6d39748a22442b4da3457a421a24069"
+    },
+    {
+      "row_key": "CH02::EV_CH02_EXTRACTION_PREP::ch02_extract_run",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "9c8968a3eaddbd9581e08dff130a06e170488c7e504954aef32aa9811b9f9415"
+    },
+    {
+      "row_key": "CH02::EV_CH02_WATERWAY_CHECK::ch02_waterway_cold",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "936c11c59aa2f4df16e4e269767b0674241294c65ac42a2464cb947d69ffd7f2"
+    },
+    {
+      "row_key": "CH02::EV_CH02_WATERWAY_CHECK::ch02_waterway_market",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "1b49252aace80bcb1d192e6a2c815b8313e9e54ca1512079d974a9a1313a08fd"
+    },
+    {
+      "row_key": "CH02::EV_CH02_GATE_ASSAULT::ch02_gate_assault",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "56eb5a8a02e72db8adffe1f064dd3f02304bcfcc9706b3b585cda7f9c55b4381"
+    },
+    {
+      "row_key": "CH02::EV_CH02_GATE_ASSAULT::ch02_gate_negotiate",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "59d84b31d4b1c8f5469ad9d6032d5e7986fa06517c87b9dc006aa178089846d6"
+    },
+    {
+      "row_key": "CH02::EV_CH02_MARKET_LOCKDOWN::ch02_market_clear",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "6912cc3608c14a110773989b4131c8d138cab608319c257a9ff7c127a00acd82"
+    },
+    {
+      "row_key": "CH02::EV_CH02_MARKET_LOCKDOWN::ch02_market_bypass",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "9327648fe89f84058108e6d848a3ebfffee25147ebda2514877b2251b36dcee7"
+    },
+    {
+      "row_key": "CH02::EV_CH02_COLD_SEAL::ch02_cold_thaw",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "d5b1644ca2451461422a7dd9c3adeec739b17c38ad096c39340ddb858baf6956"
+    },
+    {
+      "row_key": "CH02::EV_CH02_COLD_SEAL::ch02_cold_manual",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "23af006fce54ee9d8f7cc37b0b35bc368eb923a4158591dd81e6b904103e0183"
+    },
+    {
+      "row_key": "CH02::EV_CH02_PIER_AMBUSH::ch02_pier_break",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "110b1dc07feabe2af991462601241bdf860a36614da5ae30c71472353ef0e238"
+    },
+    {
+      "row_key": "CH02::EV_CH02_PIER_AMBUSH::ch02_pier_lit",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "8f4c485c016ecfbbe022d3a98fcaf2001fd22ea2307db8168b2080bccddf1853"
+    },
+    {
+      "row_key": "CH02::EV_CH02_SLUICE_OVERRIDE::ch02_sluice_reset",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "7c5d6c74deff12141132ab9a2f1774027fce6ef67c41db16debcff516c13d53b"
+    },
+    {
+      "row_key": "CH02::EV_CH02_SLUICE_OVERRIDE::ch02_sluice_bypass",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "c0cd266e88892bc092b5a620915b79e8379e2c8a896292da9c97467b6e60412c"
+    },
+    {
+      "row_key": "CH02::EV_CH02_TIDE_SCAN::ch02_scan_cold",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "248e86a3c96e8263c6fd7f0bb4d000d87fb13e315e6fc278dda691dc61e31545"
+    },
+    {
+      "row_key": "CH02::EV_CH02_TIDE_SCAN::ch02_scan_blackmarket",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "4a4a2cfb2117c10b4e38ccffd726d5b4a278f4f09c5c39fa4c2f9382838950d5"
+    },
+    {
+      "row_key": "CH02::EV_CH02_DROWNED_AMBUSH::ch02_ambush_push",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "ec732f525848cb7ccadd9c4cc9c0b4868f261342642b9902800dd21167ffbd48"
+    },
+    {
+      "row_key": "CH02::EV_CH02_DROWNED_AMBUSH::ch02_drowned_wait",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "be3b3fe5b6c29f1e1d19f8c162b49713df6c69daeb41d4ff7c93078814f65e92"
+    },
+    {
+      "row_key": "CH02::EV_CH02_MARKET_BACKALLEY::ch02_backalley_enter",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "9239324ae0d132f75d633c4a9dc153030daa8dd1449adc5148fba0caf7a8e89a"
+    },
+    {
+      "row_key": "CH02::EV_CH02_MARKET_BACKALLEY::ch02_backalley_skip",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "23e635dad7d306322b14a93939db1f378176f0bb9605a972aac8039483e8606c"
+    },
+    {
+      "row_key": "CH02::EV_CH02_MARKET_BACKALLEY_LOOP::ch02_backalley_more",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "13f611e2784008622b3d8ea7ab63f38dbbcf51b32ce848b6cbabcb7fe4cca595"
+    },
+    {
+      "row_key": "CH02::EV_CH02_MARKET_BACKALLEY_LOOP::ch02_backalley_exit",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "071afc783159e91e11557041d104ebbdf53190a624af932e295725205c7339c8"
+    },
+    {
+      "row_key": "CH02::EV_CH02_MARKET_BACKALLEY_LOOP::ch02_market_loop_signal",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "8fdd208116011d80647c8fea0dfd343fc3c26160d3f10db73fa6b08ce3d020fc"
+    },
+    {
+      "row_key": "CH02::EV_CH02_COLD_CRAWL::ch02_cold_crawl_more",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "c3a67530da901730a700b8227bf6648a17c62005506e6c4f3466dac62ff0d04b"
+    },
+    {
+      "row_key": "CH02::EV_CH02_COLD_CRAWL::ch02_cold_crawl_exit",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "7c571395402c58492f910ed576c557c206c9c32c860e04e0701b61184fd11f2d"
+    },
+    {
+      "row_key": "CH02::EV_CH02_COLD_CRAWL::ch02_cold_loop_stabilize",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "414f9e2dc0fa24fd9a9a0c1b414e3e7115ca86f9f2f16fad16eb9a34494e95ab"
+    },
+    {
+      "row_key": "CH02::EV_CH02_BLACKMARKET_LEDGER::ch02_ledger_take",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "de7dc3db7a0b09af9c3b54a3b9a3f5c5a2b8f1ca7d7e95e51b7effc653215e0c"
+    },
+    {
+      "row_key": "CH02::EV_CH02_BLACKMARKET_LEDGER::ch02_ledger_skip",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "d6c87c99732ae661ba862589563e5f0af81850b9638f6ff97d45b4de596dfe39"
+    },
+    {
+      "row_key": "CH02::EV_CH02_PIER_ENGINE::ch02_pier_engine_fix",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "630a2f4111924e0b35345a0b42eae8cdf9b4dfaeb226399686250805d409a785"
+    },
+    {
+      "row_key": "CH02::EV_CH02_PIER_ENGINE::ch02_pier_engine_skip",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "86fa97c2a47c3ec0002771e0b2c34508651b056e81460c68fc82efc38951a442"
+    },
+    {
+      "row_key": "CH02::EV_CH02_SLUICE_PREP::ch02_sluice_prep",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "86b410e62eb7443a86a9e3adfb9550d11a3240c46d9ca16a408519dafa98c5e1"
+    },
+    {
+      "row_key": "CH02::EV_CH02_SLUICE_PREP::ch02_sluice_rush",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "5151eb4077b8ea807b56970e7d1ccb84b26c8771fb7678f039dae9e1866341c1"
+    },
+    {
+      "row_key": "CH03::EV_CH03_ENTRY::ch03_start",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "cd174beb5129aad1ca34cef1dfb25a8a6e4a5c26ac7b414ea134592df7a3dcad"
+    },
+    {
+      "row_key": "CH03::EV_CH03_ENTRY::ch03_entry_from_boat",
+      "review_status": "candidate027-current-add",
+      "evidence_sha256": "626adb2aa63422b3ed4d23e66fe06b9bbfef2b3209fe229ab88b33463dab8759"
+    },
+    {
+      "row_key": "CH03::EV_CH03_ENTRY::ch03_entry_from_land",
+      "review_status": "candidate027-current-add",
+      "evidence_sha256": "2860136edfee6814eae83116ff76885d26aaa51dd942ca1ff3302ddd8d6219d4"
+    },
+    {
+      "row_key": "CH03::EV_CH03_ENTRY::ch03_entry_with_map",
+      "review_status": "candidate027-current-add",
+      "evidence_sha256": "ef20aa7194bac69f9dc3dc2f0b91bb3b9ed769462facf37774d7e2e51c8d082e"
+    },
+    {
+      "row_key": "CH03::EV_CH03_BASEMENT_MEET::ch03_basement_support",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "3d61e5ccedc36c9955254576bc54137824f6cc6b16f5a110f2e50da8627f8976"
+    },
+    {
+      "row_key": "CH03::EV_CH03_BASEMENT_MEET::ch03_basement_neutral",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "1a308ad4fe99de26d57a60f40a1b9a9fb1eae9e9a7b8d0e2b19ebe6eeed20754"
+    },
+    {
+      "row_key": "CH03::EV_CH03_BASEMENT_MEET::ch03_skip_basement",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "a96a08e53c062dde4a484954d927b2cc5cbc86743646e2713f5382aeece4eb05"
+    },
+    {
+      "row_key": "CH03::EV_CH03_VERTICAL_ROUTE::ch03_vertical_stairs",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "ecd5afd9f8b0f7d3582cb1f52f52f793365524dafe76488e3ff0acf20aaac4e8"
+    },
+    {
+      "row_key": "CH03::EV_CH03_VERTICAL_ROUTE::ch03_vertical_elevator",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "76c109d7c599c63be4636bbd48ee737247429d902d18a635bd3bb0a42476b577"
+    },
+    {
+      "row_key": "CH03::EV_CH03_VERTICAL_ROUTE::ch03_vertical_outer",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "ecd77f377e62e14e41c501ed2e15225ccaa32a846b676634943f6898da04dd99"
+    },
+    {
+      "row_key": "CH03::EV_CH03_SHOWROOM_SWEEP::ch03_showroom_loot",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "f37c8926215156974824a11536a4d05bd9127b517e7c721dd201361b09261b64"
+    },
+    {
+      "row_key": "CH03::EV_CH03_SHOWROOM_SWEEP::ch03_showroom_rush",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "47759af58d34d66253f14805398bd265d11d2daae95214e520f3a5c413fa428d"
+    },
+    {
+      "row_key": "CH03::EV_CH03_POWER_ROUTING::ch03_power_elevator",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "2801c819d1abb0376bd6815745b170bf9431df0088ef043250f6efe17dc7c01f"
+    },
+    {
+      "row_key": "CH03::EV_CH03_POWER_ROUTING::ch03_power_lower",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "b8f3325978c0a0b2669a752ea9e4f264dfd136363b508132fec3af94d2153d32"
+    },
+    {
+      "row_key": "CH03::EV_CH03_POWER_ROUTING::ch03_power_upper",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "2a78952b5b1fb09c9ab402e80d4b347c16b2dcfe88533c0c7b3ad448e5dc8b19"
+    },
+    {
+      "row_key": "CH03::EV_CH03_UPPER_NEGOTIATION::ch03_upper_side",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "0767a4c3df19a54654579c45c5d5dc7f7b2ebee8e494a7c3090a185b79b8b626"
+    },
+    {
+      "row_key": "CH03::EV_CH03_UPPER_NEGOTIATION::ch03_lower_side",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "6189b3ffa48afc99597f6f192512e74e2b1d5b5c998b74b1a241b429852a2754"
+    },
+    {
+      "row_key": "CH03::EV_CH03_UPPER_NEGOTIATION::ch03_negotiate_both",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "517169540fccc6c962fc16888b59009abbb30d5bd86565582e6a958a79e07ecf"
+    },
+    {
+      "row_key": "CH03::EV_CH03_UPPER_NEGOTIATION::ch03_skip_upper_supply",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "d7a463d7879d4a1b265cacad002fdd4df8493cc42b562c1cbc9643bc95b21b25"
+    },
+    {
+      "row_key": "CH03::EV_CH03_SKYBRIDGE::ch03_bridge_signal",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "eb9c9b9e35b127292067799b561f8aaea446e7650bcaeeeadbb745cf194b376e"
+    },
+    {
+      "row_key": "CH03::EV_CH03_SKYBRIDGE::ch03_bridge_silent",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "9e96ce21172890371869834e51222f2c55f9f3ae48ffca2015f95d7c928475cf"
+    },
+    {
+      "row_key": "CH03::EV_CH03_BOSS_GARDEN::ch03_boss_clear",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "9bd5669ee33411076fd85188e064b7c218ad0da2f24ee059ce05ad8ae0993267"
+    },
+    {
+      "row_key": "CH03::EV_CH03_BOSS_GARDEN::ch03_boss_garden_people",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "918027b3409661f3ab971829b80374f1232e13f123facbf1b30c0adaf08b83fd"
+    },
+    {
+      "row_key": "CH03::EV_CH03_EXTRACTION::ch03_finish",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "ad0bc07f150a5a95161409b2e9e0a2e086394f59ae311db9e2d3e7cf42d8a52a"
+    },
+    {
+      "row_key": "CH03::EV_CH03_STAIR_AMBUSH::ch03_stair_continue",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "b3de9688c2b235d3347a88afb0d491aa2bebcbb176d3a69edbca9d6d3f39ebfc"
+    },
+    {
+      "row_key": "CH03::EV_CH03_STAIR_AMBUSH::ch03_stair_pipe",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "79516b821be132d30807dc4f389b06082572e26bd5105df7af5efdf7358ffe69"
+    },
+    {
+      "row_key": "CH03::EV_CH03_STAIR_AMBUSH::ch03_skip_showroom",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "4929c1db82cc5414b48f4ad0a34e0d93380158bfddbf40687790e5175ee1fdfa"
+    },
+    {
+      "row_key": "CH03::EV_CH03_BLACKOUT_REPAIR::ch03_blackout_fix",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "fc3d5355dc15ccf13267a070b629bcafc8a1ea59ec715901f38a0686d795b5cf"
+    },
+    {
+      "row_key": "CH03::EV_CH03_BLACKOUT_REPAIR::ch03_blackout_bypass",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "92bf534879168955d79d43168b05445b0a5e16614246e668ec2129dac1535172"
+    },
+    {
+      "row_key": "CH03::EV_CH03_BLACKOUT_REPAIR::ch03_blackout_skip",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "51c34686a8b579c9199e6f3fdbd18a5bc67b060d39d22ee317b714398a4e8fc4"
+    },
+    {
+      "row_key": "CH03::EV_CH03_RESCUE_DETOUR::ch03_rescue_help",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "9b03fc287697d598bdc25341090cfd0f9b3ea4c20553826d2387d568dd9986b3"
+    },
+    {
+      "row_key": "CH03::EV_CH03_RESCUE_DETOUR::ch03_rescue_mark",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "3f9e458d4b0bb529f59ed9fbe0dd3a86de10465d2cc21663d842ee2aea602ebc"
+    },
+    {
+      "row_key": "CH03::EV_CH03_PREP_GLASS::ch03_prep_ready",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "46a20ad7638167dce647fd7b036cc3d4ec6cdbfe56a4d98c95ad8d9e6702c0c1"
+    },
+    {
+      "row_key": "CH03::EV_CH03_PREP_GLASS::ch03_prep_rush",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "412339b2a6836fde960412e9dc7286be62ae86b567af90a1f1d842e1e4c5568d"
+    },
+    {
+      "row_key": "CH03::EV_CH03_EXTRACTION_PRESSURE::ch03_extract_smoke",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "ad1cb7b5080ba50ab6415412148df9af293f0fb9adc8106f07159b86a26796dc"
+    },
+    {
+      "row_key": "CH03::EV_CH03_EXTRACTION_PRESSURE::ch03_extract_push",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "5238175de18865db36b857aba9a04126944fac3788667af85696a936042023ee"
+    },
+    {
+      "row_key": "CH03::EV_CH03_SHOWROOM_CACHE::ch03_showroom_search",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "6f3eb6ae397976e190fdfa07bf82fded0dc9d6e53ee9102049f570221c86f241"
+    },
+    {
+      "row_key": "CH03::EV_CH03_SHOWROOM_CACHE::ch03_showroom_pass",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "a594ba7043c0052ddb70c7d9f90cb5ea5e6ae95eb9ef96bc362620f465db603a"
+    },
+    {
+      "row_key": "CH03::EV_CH03_SHOWROOM_AMBUSH::ch03_showroom_clear",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "3c57b63713d4b36d10d8893e07b5f497227d4c60e93ffeacc4e23a0179513d40"
+    },
+    {
+      "row_key": "CH03::EV_CH03_SHOWROOM_AMBUSH::ch03_showroom_glass",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "2f0f2dc4137dfdc4926205caef063ab61188b32a5fc8ac01287106dfd7687613"
+    },
+    {
+      "row_key": "CH03::EV_CH03_SKYBRIDGE_ACCESS::ch03_bridge_direct",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "a183a577afb0ae46fb4bc51f97cfebf2c054b65e39f09c9519fff32d32828a95"
+    },
+    {
+      "row_key": "CH03::EV_CH03_SKYBRIDGE_ACCESS::ch03_bridge_detour",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "68c012100fd02d068124293d52ed380571b1ca57555362d5e7691fcaa6af72b6"
+    },
+    {
+      "row_key": "CH03::EV_CH03_SKYBRIDGE_ACCESS::ch03_skip_skybridge_wind",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "a6ba0d6f0c84474f2a9ab553343fdad85190b9a5179e02f274b7090bd1c6776f"
+    },
+    {
+      "row_key": "CH03::EV_CH03_BASEMENT_CACHE::ch03_cache_open",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "aa631c878eb65af2366eb297b02abe552d13cc9408f8fc4bff621fe8d0428b38"
+    },
+    {
+      "row_key": "CH03::EV_CH03_BASEMENT_CACHE::ch03_cache_skip",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "57f41ed8a719ec62d4548c83589a628fc644d8c45f33e0c8f36f239afe85ca91"
+    },
+    {
+      "row_key": "CH03::EV_CH03_GLASS_PREP::ch03_prep_done",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "5a9abf7d6ac42558414f2bbd0739d803354e7fc63943ee3e9a8f28576fbae95e"
+    },
+    {
+      "row_key": "CH03::EV_CH03_GLASS_PREP::ch03_prep_rush",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "f5162ee078b2eb8e7fbdee896044d6cbe14cecaa9075a4af1d76955ebef1faa7"
+    },
+    {
+      "row_key": "CH03::EV_CH03_GLASS_PREP::ch03_skip_armory",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "967e769aada4f95f1b48b0518dd7019cb341cbf78de2a32133c1406906a654e1"
+    },
+    {
+      "row_key": "CH03::EV_CH03_BASEMENT_SURVEY::ch03_basement_scout",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "08bb0b9ee9dbfa61eee541e88e18d57a634e20bcccc42e86fb3ea8eba2cef818"
+    },
+    {
+      "row_key": "CH03::EV_CH03_BASEMENT_SURVEY::ch03_basement_announce",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "69234444958ffe3d49559793765beb531db36fef9b420d8f3084b011c2405ba6"
+    },
+    {
+      "row_key": "CH03::EV_CH03_SERVICE_SPIRAL::ch03_service_clear",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "8eb0c83694daceeaf12ac042882a309ea8f0cb4bd5c40c21de0df11b2217a0d4"
+    },
+    {
+      "row_key": "CH03::EV_CH03_SERVICE_SPIRAL::ch03_service_request",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "72638458629d54544c2eb2f02421b343b14a947af564726ba6ef7c7d3a40aa5e"
+    },
+    {
+      "row_key": "CH03::EV_CH03_SERVICE_SPIRAL::ch03_skip_blackout",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "c553c3ff0fd2d557f073b299a26caac8a9ba1ed2d8cf0367f7e988279e41a09f"
+    },
+    {
+      "row_key": "CH03::EV_CH03_SHOWROOM_STORAGE::ch03_showroom_route",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "5b6cc65cb536843509acc1369da783e375f6fbf7b6f0749573228bf379645695"
+    },
+    {
+      "row_key": "CH03::EV_CH03_SHOWROOM_STORAGE::ch03_showroom_route_skip",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "2feea1d42b163e4bcd1f2f974145941128d5d518952f5a7dea02145076437a08"
+    },
+    {
+      "row_key": "CH03::EV_CH03_LUXURY_SCAVENGE::ch03_luxury_more",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "7aa0f9d489496b4fa709470c31bec53a18919b972db1a139914ddfd28996882d"
+    },
+    {
+      "row_key": "CH03::EV_CH03_LUXURY_SCAVENGE::ch03_luxury_exit",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "7bc5a085be430b0fa71e256bff684742a4e2abb6938cfb5cb50173976ac2723d"
+    },
+    {
+      "row_key": "CH03::EV_CH03_LUXURY_SCAVENGE::ch03_luxury_recon",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "8250abc4fd35cf665b5b3311f15ebc1ff5b140c5d395028d05fbe44c5b74f12c"
+    },
+    {
+      "row_key": "CH03::EV_CH03_POWER_OVERRUN::ch03_overrun_fix",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "24f78f67e209c4152fb4f8a62f71a2d329b016a6d19ebdfa9aebe92387c65c5d"
+    },
+    {
+      "row_key": "CH03::EV_CH03_POWER_OVERRUN::ch03_overrun_skip",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "7eb5b2ef7900b3b7c668f3e20f622e0ea31b340d256501bf01d8a4b14b9f617c"
+    },
+    {
+      "row_key": "CH03::EV_CH03_UPPER_SECURITY_SWEEP::ch03_upper_clear",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "e99dbe2903cf6520bb16c04413a8f262f9beb3d2f27527d722d3a90e0ce52a1b"
+    },
+    {
+      "row_key": "CH03::EV_CH03_UPPER_SECURITY_SWEEP::ch03_upper_divert",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "dbd99ac72017adf6da60bc527331f1495753dad90bee1540a5291092e53b24ee"
+    },
+    {
+      "row_key": "CH03::EV_CH03_UPPER_SUPPLY::ch03_upper_supply_take",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "7dcb4f810d3b4e7ba59a92e620e8236b8e7943ab2b58a05e57ee76957c224bf5"
+    },
+    {
+      "row_key": "CH03::EV_CH03_UPPER_SUPPLY::ch03_upper_supply_skip",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "e0de6dca1283fd4cb21c9f796c6acd56b896724ba0f6c24c327851ba7cb1ab75"
+    },
+    {
+      "row_key": "CH03::EV_CH03_SKYBRIDGE_WIND::ch03_bridge_secure",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "87cb7680fa1b6562a53018f318d24cd62970f4c61b6a36f94cbbfd4041464232"
+    },
+    {
+      "row_key": "CH03::EV_CH03_SKYBRIDGE_WIND::ch03_bridge_rush",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "bc1a1be7adda83dce51c63a796b0b92bb07c4cbff42d9bbe42a74e3d51bf8860"
+    },
+    {
+      "row_key": "CH03::EV_CH03_GLASS_ARMORY::ch03_glass_armory",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "636d4d9463eb9823aa4d970dbea9bb3d67164c99a8214b6d32e2e720810d044d"
+    },
+    {
+      "row_key": "CH03::EV_CH03_GLASS_ARMORY::ch03_glass_rush",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "59a05e9a85ea94c444fa3249d66b756f2d20f272fa9981cef6ac9596219d69f7"
+    },
+    {
+      "row_key": "CH03::EV_CH03_GARDEN_APPROACH::ch03_garden_enter",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "5a73ab04818cdd6c09ad06e07aa1dc6a8627208a60f6b5a15122d677ed25be89"
+    },
+    {
+      "row_key": "CH03::EV_CH03_GARDEN_APPROACH::ch03_garden_record",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "acca98b367a35de66560d81510ac70d1531933d223b91806ed9ce63e43928354"
+    },
+    {
+      "row_key": "CH04::EV_CH04_ENTRY::ch04_start",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "df9b889c779e22a20aa1473191aead37a1855b72248f67ab4a7120cef7ee662b"
+    },
+    {
+      "row_key": "CH04::EV_CH04_ENTRY::ch04_entry_with_capacitor",
+      "review_status": "candidate027-current-add",
+      "evidence_sha256": "99df223c27a3d96cbab105f40fa8d4274bf6bc92c1fd581da4d43572b4870338"
+    },
+    {
+      "row_key": "CH04::EV_CH04_ENTRY::ch04_entry_with_lens",
+      "review_status": "candidate027-current-add",
+      "evidence_sha256": "0bcd822150b0db3b3d26763d91b2ce6ef4972c069feba08b7f042f63b2601541"
+    },
+    {
+      "row_key": "CH04::EV_CH04_COLD_ALLOC::ch04_cold_record",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "5d304982c2c2cde9576210103790eaa1ef4fa749049c46e9ca5ddf1197b83a21"
+    },
+    {
+      "row_key": "CH04::EV_CH04_COLD_ALLOC::ch04_cold_locals",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "2c060344b529efa707c03a087a388abf29fa5c66fd59089a2e49ce7779b91681"
+    },
+    {
+      "row_key": "CH04::EV_CH04_LOBBY_MEET::ch04_lobby_help",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "513876ea141ff8b21f68a7c622c605a43b6174d5cc06c8b2fbba10bca16eba1a"
+    },
+    {
+      "row_key": "CH04::EV_CH04_LOBBY_MEET::ch04_lobby_solo",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "0f478d7a6c98a45a54d6382f810fdfb3693492cf138d879c0f6efaa1a8b6ef2f"
+    },
+    {
+      "row_key": "CH04::EV_CH04_ROUTE_SELECTION::ch04_route_rail",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "5c4e7b87c617852fe58b354781e5258e1e85570158c14bf2bc31a3426231e89e"
+    },
+    {
+      "row_key": "CH04::EV_CH04_ROUTE_SELECTION::ch04_route_delivery",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "475c0a8ba2b4fa9605e4b120d63b0136cfb097820cd1171aba56c58111309a82"
+    },
+    {
+      "row_key": "CH04::EV_CH04_ROUTE_SELECTION::ch04_skip_rail",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "40d98107dab5198ce3527ded683b522fc4eaba5afbcab9196dd675a96a8ba7ff"
+    },
+    {
+      "row_key": "CH04::EV_CH04_SECURITY_BADGES::ch04_badge_original",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "d58ca3ba1c53210939c72fbb767ce5637eb21c25e229319c9f79b520c41eed4a"
+    },
+    {
+      "row_key": "CH04::EV_CH04_SECURITY_BADGES::ch04_badge_forge",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "be82743291a16a07bfba7d874fce5cbbc62c173ebb22d34f3c5e0ec17c8a0933"
+    },
+    {
+      "row_key": "CH04::EV_CH04_LINE_DECISION::ch04_line_on",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "c297dfb300c875d1ab360135298c40f6dd3232d94b303fe9bcfe3bab2f268c92"
+    },
+    {
+      "row_key": "CH04::EV_CH04_LINE_DECISION::ch04_line_off",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "5ac0e074ba4ec52eb45a659aba8610b092ad06168b6737f6bbcdfb49428fa78e"
+    },
+    {
+      "row_key": "CH04::EV_CH04_LINE_DECISION::ch04_skip_tunnel_cache",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "64c66764d845ea94896028bde2c6444513f84535c1ccdd9c1506ec33e99416b5"
+    },
+    {
+      "row_key": "CH04::EV_CH04_BOSS_PICKER::ch04_boss_clear",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "e173a13f63aa42cd30638ad8a7dd028dcd8b8f7afbdc0e92e7d1b52518ffc048"
+    },
+    {
+      "row_key": "CH04::EV_CH04_BOSS_PICKER::ch04_boss_picker_keep_line",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "550ae1339011c96e9384d2cdfec21268e78310edbefe41a701cf6bf867a026b8"
+    },
+    {
+      "row_key": "CH04::EV_CH04_EXTRACTION::ch04_finish",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "d2ffeb0cdaa0abe237b55a70751559e5b60933a01dc545d686d6a5ffad0d3a41"
+    },
+    {
+      "row_key": "CH04::EV_CH04_RAIL_JAM::ch04_rail_continue",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "24efdff792473632ca93f808454ad2b29408c5ee28a47737521deade20793195"
+    },
+    {
+      "row_key": "CH04::EV_CH04_RAIL_JAM::ch04_rail_walk",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "9b166743e3de390282c15a0c38203efca5f2ca1077ac516e0e236755272b23dc"
+    },
+    {
+      "row_key": "CH04::EV_CH04_SECURITY_SWEEP::ch04_security_clear",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "78e24b70371d65b4eae4d3ff27d8ea50703933ef11b6e43bb973df8a9d39f734"
+    },
+    {
+      "row_key": "CH04::EV_CH04_SECURITY_SWEEP::ch04_security_copy",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "784ddec52286d75462aee828013513da8d4ed493e4a4cebe7fdfe4d3b799dc02"
+    },
+    {
+      "row_key": "CH04::EV_CH04_PRE_BOSS_CHECK::ch04_prep_on",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "d15ce98c6d9b0730b3868646fa183344ccc381e2a0223ee6f7bd30cd955c25cf"
+    },
+    {
+      "row_key": "CH04::EV_CH04_PRE_BOSS_CHECK::ch04_prep_hold",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "024eba00c77b5468de713a17b820fb6db437bc749c56f96aaa511f6796a8def6"
+    },
+    {
+      "row_key": "CH04::EV_CH04_VENDOR_BARTER::ch04_vendor_trade",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "d1dfe1c4f8bf12edf354a6af7f5f1a217d0c39b4c4b0770cc6fa6bf08f21f243"
+    },
+    {
+      "row_key": "CH04::EV_CH04_VENDOR_BARTER::ch04_vendor_skip",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "3b4f6c5e4da55d56f1fc80d0045c3441f18db1c4ed8f4c991eb726308164f5d3"
+    },
+    {
+      "row_key": "CH04::EV_CH04_VENDOR_BARTER::ch04_vendor_farm",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "124d39b715425db779549d8a8f9863e6c7730ad6131a2678653e09fc85f2535a"
+    },
+    {
+      "row_key": "CH04::EV_CH04_VENDOR_BARTER::ch04_vendor_repair_trade",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "3fb2a208f2c2e1747516aa1c0c2dca999358739f3af9c037b2d2a3101aa7538a"
+    },
+    {
+      "row_key": "CH04::EV_CH04_EXTRACTION_PREP::ch04_extract_sort",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "df9f37de8263749db1646e4d1be082e6c8d77c77aeec79d367f2eccbb3f1a4d0"
+    },
+    {
+      "row_key": "CH04::EV_CH04_EXTRACTION_PREP::ch04_extract_run",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "8d7b4baf8abc287526d736fd66f7ea9b32b0c501de4f2e8d817783bee1fb4b04"
+    },
+    {
+      "row_key": "CH04::EV_CH04_LOADING_AMBUSH::ch04_loading_clear",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "ff9b69c8dc9d3d1b9f8637f799c8abcf72f4b4b0ae6cde5cc0453eea1d84f6d2"
+    },
+    {
+      "row_key": "CH04::EV_CH04_LOADING_AMBUSH::ch04_loading_block",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "1fe8ff2f661e202f976b38978888aef45b58c7caf46e8dd74291788a57c6fd32"
+    },
+    {
+      "row_key": "CH04::EV_CH04_COLD_AUDIT::ch04_cold_audit",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "cb21f13d09258b75edf6b9fccf0edd03a37fea4e205b02878a55f421629b2dfe"
+    },
+    {
+      "row_key": "CH04::EV_CH04_COLD_AUDIT::ch04_cold_skip",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "80ea2e821fffc0d900d3ca2d4c27070ae6fa757087e6e132f6450d842abed9a6"
+    },
+    {
+      "row_key": "CH04::EV_CH04_LINE_PREP::ch04_line_ready",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "2d9a4b85d84a4d6654ce02ba0df06042c8843109b49d98233d230879baa89e44"
+    },
+    {
+      "row_key": "CH04::EV_CH04_LINE_PREP::ch04_line_people_first",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "27b4d113a0887bd54ddac3810ba7858533e8c694cb798a7d8e2c3f1c2ce4d562"
+    },
+    {
+      "row_key": "CH04::EV_CH04_EXIT_CHECK::ch04_exit_check",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "7f79df345752e2a9ef6c711ad2b31bc3ae601ef8e3de91381ac9508b5855d843"
+    },
+    {
+      "row_key": "CH04::EV_CH04_EXIT_CHECK::ch04_exit_skip",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "0163e611a722b36a14f2ab812e8ccc53b124a835ee9015be3ca1d3c8c65a4659"
+    },
+    {
+      "row_key": "CH04::EV_CH04_LINE_REPAIR::ch04_line_repair_on",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "24e0acdb9ad709a106b3fff23ce4e86ddfa950cf9005baf001c36ad288daa90e"
+    },
+    {
+      "row_key": "CH04::EV_CH04_LINE_REPAIR::ch04_line_repair_bypass",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "6b0b4a08c5f9a7f480655bf0e4a6b3ef013343cbcf0e68b1d149f4c63e300fed"
+    },
+    {
+      "row_key": "CH04::EV_CH04_TUNNEL_CACHE::ch04_cache_open",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "c97054c1eacb49fadcf3808b70abcd9822898064efeccde72b07f35b09cdac39"
+    },
+    {
+      "row_key": "CH04::EV_CH04_TUNNEL_CACHE::ch04_cache_skip",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "5e972b781beb89d7a65083e7ba451c47ed549748bd7d5f14d78355675041d994"
+    },
+    {
+      "row_key": "CH04::EV_CH04_TUNNEL_CACHE::ch04_cache_farm",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "e60f6d88bac69734b2e92e15f6fb743f737911627a7cf4276573342b2a96d986"
+    },
+    {
+      "row_key": "CH04::EV_CH04_EMBANKMENT_SWEEP::ch04_embankment_haul",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "da4d23b52e214a1dba2e000a06c1f1ad0d7d49311d2f2166274b3cd3f30df801"
+    },
+    {
+      "row_key": "CH04::EV_CH04_EMBANKMENT_SWEEP::ch04_embankment_mark",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "9344ad2d8a77e24b9b1d2bf34fcacb1ae23a4b67f760a37265e1b1bb1b320f55"
+    },
+    {
+      "row_key": "CH04::EV_CH04_EMBANKMENT_WATCH::ch04_embankment_survey",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "5d01ded673ab4d27076cc7f498cf623d8de004c4deb43a0cffde914817e3ffaa"
+    },
+    {
+      "row_key": "CH04::EV_CH04_EMBANKMENT_WATCH::ch04_embankment_move",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "d7d4b344878333cd28cd6b91badc55a384e2d5d6d7b17d88d967b68b4600607a"
+    },
+    {
+      "row_key": "CH04::EV_CH04_RAIL_MANIFEST::ch04_rail_copy_manifest",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "34a568d3d8f707cfa9caa337c8b0f03887c47fc7a7ad5159f765a8ed2e3c1f78"
+    },
+    {
+      "row_key": "CH04::EV_CH04_RAIL_MANIFEST::ch04_rail_take_stock",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "a32ceef8a71bcd2fbf40deeb56b5e351014a1b94bcb2e9cf9b128ef6bf4cd7c3"
+    },
+    {
+      "row_key": "CH04::EV_CH04_SECURITY_LOCKERS::ch04_lockers_force",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "5ccfa019c3ef5b1eeda7cafcb8317976b24e1b286c5a58d9772b77eb9807daa1"
+    },
+    {
+      "row_key": "CH04::EV_CH04_SECURITY_LOCKERS::ch04_lockers_names",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "5c1571b354a5f8332f25e94d80906827e35db261158973594114141e94869610"
+    },
+    {
+      "row_key": "CH04::EV_CH04_TUNNEL_SIDING::ch04_siding_enter",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "d2ed03efeec7b82c175355f3ab6429a3716b50bde74c2191d896ef6b95057f94"
+    },
+    {
+      "row_key": "CH04::EV_CH04_TUNNEL_SIDING::ch04_siding_seal",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "b934aa20c8a28ea7e899ede10fcd310bd31dc660a110e5ece27247fea3c78761"
+    },
+    {
+      "row_key": "CH04::EV_CH04_COLD_ROOM_TALLY::ch04_cold_take_all",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "d66b5e31ee4d1edac411355bb574080c98ac4359e298f1396dc17c381b77c68b"
+    },
+    {
+      "row_key": "CH04::EV_CH04_COLD_ROOM_TALLY::ch04_cold_keep_names",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "a90cc1538574e84d7cb0d535566005a87c8ff6d567c346feff4c3c1b5d880168"
+    },
+    {
+      "row_key": "CH04::EV_CH04_LOBBY_BOARD::ch04_board_photograph",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "555707cbb3be25180f0edcf5abaf2441316b3914fc967ef131626c468f6fb4bf"
+    },
+    {
+      "row_key": "CH04::EV_CH04_LOBBY_BOARD::ch04_board_wait",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "17aa062406b3cdeb1c1e55678ed631a2ce33544c4642fecfb4846724826c0d8b"
+    },
+    {
+      "row_key": "CH04::EV_CH04_MAINHALL_CHUTE::ch04_chute_descend",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "f31d68345aeff666572aac6531a5f51edd05583777ddb676fa335e737ded1ee8"
+    },
+    {
+      "row_key": "CH04::EV_CH04_MAINHALL_CHUTE::ch04_chute_signal",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "f30d08b74166ce31a8944e7191eb70a79e73f99476ca463c4a7f515551f8103d"
+    },
+    {
+      "row_key": "CH05::EV_CH05_ENTRY::ch05_start",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "ba33b5886990f9b2d78dfeab045b00dce2b5bfdd2ab1e91093fcc1072f6ab6e0"
+    },
+    {
+      "row_key": "CH05::EV_CH05_ENTRY::ch05_contingency_entry",
+      "review_status": "current-three-reviewer-add",
+      "evidence_sha256": "91f47fa981096fdb514fe4b6c589078eb74d413eb119e5634ce8f930177feff1"
+    },
+    {
+      "row_key": "CH05::EV_CH05_LOBBY_MAPPING::ch05_lobby_map",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "9fd1c740c6e9a7294d628c7bd0067635369a10013f133714bbcdcc6c0e2a24d0"
+    },
+    {
+      "row_key": "CH05::EV_CH05_LOBBY_MAPPING::ch05_lobby_logs",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "bd2b39861597f4c9c1010a61a9edb42c120aecb3e090eb6bb28b1d3b7601e981"
+    },
+    {
+      "row_key": "CH05::EV_CH05_LOBBY_MAPPING::ch05_skip_lobby",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "1451c63f0996abe6f85179b0f17ef5a1eac7100ba5cc2aa100c108bf3cdbc3f4"
+    },
+    {
+      "row_key": "CH05::EV_CH05_SKYWALK::ch05_skywalk_fast",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "3504c3afd57b9213cf10fa2e8b8a84f73493a847a9fd7fb29c0d7a5b0897be4a"
+    },
+    {
+      "row_key": "CH05::EV_CH05_SKYWALK::ch05_skywalk_down",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "b5170bf4eb11b94ab174168fbe291a7dbf68c08b8feaa55279b86a374f6e36ec"
+    },
+    {
+      "row_key": "CH05::EV_CH05_COOLING_ROUTE::ch05_cooling_stable",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "a6e696e3bf44606d7dc8d59c461841eecc133a9b82604ea4cc155f58167be778"
+    },
+    {
+      "row_key": "CH05::EV_CH05_COOLING_ROUTE::ch05_cooling_bypass",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "aea79a812b12cc6df72207f21892d5e9774e99c927fd85c11feae433ad7b2b7c"
+    },
+    {
+      "row_key": "CH05::EV_CH05_KIM_ARA::ch05_ara_first",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "2aa4274283edf64777a84273a1fc726a3e613a2f7297f6cc7ca40050d2a7fdf9"
+    },
+    {
+      "row_key": "CH05::EV_CH05_KIM_ARA::ch05_ara_wait",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "a05891bfb39d61ce552b945d611ba64167c6405b4fb83074cea494c4a1a968c7"
+    },
+    {
+      "row_key": "CH05::EV_CH05_DATA_ACCESS::ch05_data_record",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "401fde6a9982b602b03de612585de1b5c9a742e9a2814308633a737a8d469eda"
+    },
+    {
+      "row_key": "CH05::EV_CH05_DATA_ACCESS::ch05_data_limited",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "05b231514c762e61faa4ee65a28dceacd112f4acd6caf4ba3209faaede27d9e2"
+    },
+    {
+      "row_key": "CH05::EV_CH05_DATA_ACCESS::ch05_data_broadcast",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "3091f7f974838f7780a2a8eb6d3bfa3146761f88b545e1e7a7a4ab501a9c48a5"
+    },
+    {
+      "row_key": "CH05::EV_CH05_DATA_ACCESS::ch05_skip_core_prep",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "be6f23bb8206afc9aeaf4047ce7eb8ccc0128c8d6df2c59e4de8b228e48ec2f4"
+    },
+    {
+      "row_key": "CH05::EV_CH05_BOSS_LINES::ch05_core_preserve",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "71f9f0bfce0edb435b316c2b25b5eaa2bd9c6a4428badcba85fe07758da03c87"
+    },
+    {
+      "row_key": "CH05::EV_CH05_BOSS_LINES::ch05_core_break",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "1bd63772b367b30b836875b6a8e8e26ac7a0b214e711d6015f21420dd837dbcb"
+    },
+    {
+      "row_key": "CH05::EV_CH05_EXTRACTION::ch05_finish",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "b0befcd203ee5049152a28e21f89860d832bb165b4bff8df920240aba9c2cf92"
+    },
+    {
+      "row_key": "CH05::EV_CH05_SIGNAL_RELAY::ch05_signal_boost",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "f6420c62d4c8bb1badf09ce286ba684a633a25b50f2f136c5a1cf4c0fedd6e1f"
+    },
+    {
+      "row_key": "CH05::EV_CH05_SIGNAL_RELAY::ch05_signal_cut",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "7da6ad36998279edda79230ff8700cf7e1063713863a3919a806d56dc40d455c"
+    },
+    {
+      "row_key": "CH05::EV_CH05_CONTAINMENT_BREACH::ch05_breach_clear",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "7b1248699a84c6fca0301a15d0038c539fce6982a3f77afa2e49a31ecd5d2c7b"
+    },
+    {
+      "row_key": "CH05::EV_CH05_CONTAINMENT_BREACH::ch05_breach_bypass",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "0410cb06041e86d88bca060af2ab08d0b8509e673918748d32c34322ab65c223"
+    },
+    {
+      "row_key": "CH05::EV_CH05_PREP_FINAL::ch05_prep_ready",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "bd3710f7d0d0c6ff1349a5bbda553af1ba8dba59175d15ea39c93219312a5206"
+    },
+    {
+      "row_key": "CH05::EV_CH05_PREP_FINAL::ch05_prep_rush",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "75010cd35e8ae663c5ef54768c56c17ed80f6d85ee32eb934bf19671b3a86adc"
+    },
+    {
+      "row_key": "CH05::EV_CH05_SECURITY_CONSOLE::ch05_console_manual",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "be06e65964800bd8fa0359335426a56a8162dc27b3ccd2f054f8a8b397892726"
+    },
+    {
+      "row_key": "CH05::EV_CH05_SECURITY_CONSOLE::ch05_console_auto",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "c90c637466fe79599e08e58c2c41042b444edd3e67b6a4cdf8ffc6dde55b903d"
+    },
+    {
+      "row_key": "CH05::EV_CH05_SERVER_PURGE::ch05_server_purge",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "5989edab944328fb66d7b1a9336159da6f59dd6b5466fbdc91c2493efced00b6"
+    },
+    {
+      "row_key": "CH05::EV_CH05_SERVER_PURGE::ch05_server_grab",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "447f6acb5e5aa064f65bc37d701f873c90e5d8651c697fa06a97491daf77a423"
+    },
+    {
+      "row_key": "CH05::EV_CH05_SERVER_PURGE::ch05_server_loop",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "f5ea9fa46e1410feff18595b435e266bea3d9ec3a8a0dd6accd129f0b126b661"
+    },
+    {
+      "row_key": "CH05::EV_CH05_SERVER_PURGE::ch05_server_diag_loop",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "b28aee19432f341546397f0bba9fd780f32bbe1f3af8c5932aad08d373e871db"
+    },
+    {
+      "row_key": "CH05::EV_CH05_EXIT_PRESSURE::ch05_exit_smoke",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "cdf786bd0d46f9e54280e94f56fb375f5ca1bb3d7ddbce99e22e398c370ea802"
+    },
+    {
+      "row_key": "CH05::EV_CH05_EXIT_PRESSURE::ch05_exit_push",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "7ea017417919590f9112ac95ce78924bae159da1c29ef90ecc73f602c2f48f3b"
+    },
+    {
+      "row_key": "CH05::EV_CH05_LOBBY_SCAN::ch05_scan_extend",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "3f37c8ea720b0878b8cea1f8b715540b43e620a8925451c89db22ca7a6e6ccbb"
+    },
+    {
+      "row_key": "CH05::EV_CH05_LOBBY_SCAN::ch05_scan_skip",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "c1fec3093113e2d60ad34a375cc7156fdcb1895437dfdf722b00c6ac4ce38f53"
+    },
+    {
+      "row_key": "CH05::EV_CH05_LOBBY_SCAN::ch05_scan_loop",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "27861e4d7224d979e76856cbdd945764f52bdfc6c8c3f5d3edae5328e4753638"
+    },
+    {
+      "row_key": "CH05::EV_CH05_LOBBY_SCAN::ch05_scan_rescue_loop",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "788c6263b21f90eda9b3ab4f4cfacf90b450696e43c82ae523ef7d921c81b996"
+    },
+    {
+      "row_key": "CH05::EV_CH05_COOLING_AMBUSH::ch05_cooling_clear",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "dc4006df082a8b68369c5b9f0ac27a05095393eb7de562ec2c8b48cfb1d028d2"
+    },
+    {
+      "row_key": "CH05::EV_CH05_COOLING_AMBUSH::ch05_cooling_cut_water",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "238d7a3692fc8faf45aeaf5cf65e2a291d376c6bb0d9446f03a5061412b278ec"
+    },
+    {
+      "row_key": "CH05::EV_CH05_LOBBY_CHECKPOINT::ch05_lobby_forge",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "032d0c21eec4d538164037bcff7abf0fe8c92232ab2b0d3bbb1c0e6ebf1b01ba"
+    },
+    {
+      "row_key": "CH05::EV_CH05_LOBBY_CHECKPOINT::ch05_lobby_bypass",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "60e8d35c0e9b37d91abea3bd0221d444592e36ee2c30e86097f1987cfa3974aa"
+    },
+    {
+      "row_key": "CH05::EV_CH05_COOLING_BREACH::ch05_cooling_break",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "e9194b0723722c3c0ca5310bcf0d03b2e84977aa039b1165f4aab19c394dd66a"
+    },
+    {
+      "row_key": "CH05::EV_CH05_COOLING_BREACH::ch05_cooling_topple",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "a08d75c0b7fc022519a4227ffc737943533365de5c68b2f6d5cff86186823488"
+    },
+    {
+      "row_key": "CH05::EV_CH05_DATA_SANITIZE::ch05_data_sanitize",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "a7d3ec1cd1cbf6c7ce08179cfb77b6ce467824a6686064bf0971996fb357c6bc"
+    },
+    {
+      "row_key": "CH05::EV_CH05_DATA_SANITIZE::ch05_data_photograph",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "227c9a61153329142e7c00ace8b84304f7bdbf0876761417a3230c8a6ba43851"
+    },
+    {
+      "row_key": "CH05::EV_CH05_COOLING_BREAK::ch05_cooling_continue",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "926a04054c8732a7b4107551dc329e516927335005ba616e1b592db0f29f1488"
+    },
+    {
+      "row_key": "CH05::EV_CH05_COOLING_BREAK::ch05_cooling_mark",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "f9c097832461392a5533fec50670f4076bf6d1361c41d50376f1edbd6984aa3d"
+    },
+    {
+      "row_key": "CH05::EV_CH05_ARC_RELAY::ch05_relay_lock",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "518414f09de4994b7dadb81af63fd00b20fa52cb1028ef73571a192b813a9c6a"
+    },
+    {
+      "row_key": "CH05::EV_CH05_ARC_RELAY::ch05_relay_bypass",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "1b469c7c563e523c5f11e4b354f69bf4a2bf3a5fb40cc8dec06eb6288983654a"
+    },
+    {
+      "row_key": "CH05::EV_CH05_CORE_PREP::ch05_core_prep",
+      "review_status": "current-three-reviewer-majority",
+      "evidence_sha256": "0a6af991344facf0f39dc9fe320d7a6a59dbe77b8f092c2cc30e1dc8766bd573"
+    },
+    {
+      "row_key": "CH05::EV_CH05_CORE_PREP::ch05_core_rush",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "5d63dca1af5d02f476e7356822249caef8744ee91919ef920888772130be9228"
+    },
+    {
+      "row_key": "CH05::EV_CH05_INTERCHANGE_WRECK::ch05_interchange_check_van",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "8efa267ed3f4af143579401cbb0fd67cb8815aae92773524ac9c12612a9d4ec5"
+    },
+    {
+      "row_key": "CH05::EV_CH05_INTERCHANGE_WRECK::ch05_interchange_slip",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "30c33af5002e59fea9eb6c43ca4af6850ba38211538652d8f2504e2520c74907"
+    },
+    {
+      "row_key": "CH05::EV_CH05_INTERCHANGE_SIGN::ch05_sign_tap_cable",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "8317ccd85aadde0d7bccdcb1ee8c85befe0e06f12ad1363e0a7b400d8278c9eb"
+    },
+    {
+      "row_key": "CH05::EV_CH05_INTERCHANGE_SIGN::ch05_sign_read_notes",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "366f6e309797e1d9dc3a5928b1d44fa9a4e38a8830243d40d01801f48e813f75"
+    },
+    {
+      "row_key": "CH05::EV_CH05_SKYWALK_CACHE::ch05_skywalk_take",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "ad76790724ce668f405019f29cf35d47fc12682941245af6a5fe76c44300f1b0"
+    },
+    {
+      "row_key": "CH05::EV_CH05_SKYWALK_CACHE::ch05_skywalk_leave",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "e674a90ac872e781bf36fa89d3364f26fc83bce0de7198f53c48e0c54b13f8f8"
+    },
+    {
+      "row_key": "CH05::EV_CH05_ISOLATION_LOGBOOK::ch05_isolation_take_log",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "24a2534e661eaf4e03528d2fba325ba1672aff9b07475bd649604ecc43796c2a"
+    },
+    {
+      "row_key": "CH05::EV_CH05_ISOLATION_LOGBOOK::ch05_isolation_seal_door",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "2a560b114b900779f5c5c501fe8d0b61b6d25ee2c707eb927ad2447d2e346cfd"
+    },
+    {
+      "row_key": "CH05::EV_CH05_ISOLATION_LOGBOOK::ch05_isolation_name_bureau",
+      "review_status": "candidate027-current-add",
+      "evidence_sha256": "24505bd1710d6a78908d95e0297c4b746efbd9b58b697f29009e65f13d3e8fbe"
+    },
+    {
+      "row_key": "CH05::EV_CH05_COOLING_MANIFOLD::ch05_manifold_open_all",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "a193f68050798fcb4966ac867ca8a9962d0e8d24fd84b181595cac599292640a"
+    },
+    {
+      "row_key": "CH05::EV_CH05_COOLING_MANIFOLD::ch05_manifold_keep_two",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "a4ae9ec18e35a7692e915c1dfdf1075082120082d6aeca2a16bbed3ddc81e153"
+    },
+    {
+      "row_key": "CH05::EV_CH05_LOBBY_RECEPTION::ch05_reception_drawer",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "a9e84443a39faa66e26b5e720415100b930a74c67b3e1b37d362a45fd6ee9883"
+    },
+    {
+      "row_key": "CH05::EV_CH05_LOBBY_RECEPTION::ch05_reception_ledger",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "88af6640915f5289cf0373c37af9233520c21074a4ba42eb9b002da63a152b07"
+    },
+    {
+      "row_key": "CH05::EV_CH05_BUNKER_RATIONS::ch05_bunker_respect_line",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "acf2b1c1f75cfa5fa2e7747e845b34968b9a740a1950d128aa60960f3cc995e6"
+    },
+    {
+      "row_key": "CH05::EV_CH05_BUNKER_RATIONS::ch05_bunker_cross_line",
+      "review_status": "historical-evidence-unchanged",
+      "evidence_sha256": "a489d2f8b9aa0b70fba380c546b0906a09b68f401aced619dd01fc6ce547baff"
+    }
+  ],
+  "rows_projection_sha256": "9cba1ec32b656de46f518f2ef9526daef6b4fdfd2d9e133e66057bf9a2063f96"
+}

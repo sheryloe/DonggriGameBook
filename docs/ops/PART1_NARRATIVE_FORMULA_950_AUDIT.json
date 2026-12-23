@@ -1,0 +1,131 @@
+{
+  "schema": "donggrol.part1.narrative_formula_950_audit.v1",
+  "generated_at": "2026-07-13T06:25:31.973Z",
+  "pass": true,
+  "public_go_allowed": false,
+  "scope": "Part 1 Wave C/D narrative formula break and CH05 sensory payoff",
+  "checks": [
+    {
+      "id": "NARR-950-001",
+      "requirement": "CH04는 runtime boss 슬롯과 ID를 보존하되, 플레이어가 읽는 클라이맥스가 분류 라인/대피/의료 상자/생존자 명단의 선택으로 바뀌어야 한다.",
+      "status": "pass",
+      "evidence": "eventType=boss, encounter=enc_ch04_boss_picker, formulaHits=분류 라인,의료 상자,생존자,대피,명단,순서, directBossHits=none",
+      "artifact": "private/content/data/chapters/ch04.json"
+    },
+    {
+      "id": "NARR-950-002",
+      "requirement": "CH04 boss victory는 기존 진행을 깨지 않으면서 formula-break와 escape-ready flag를 직접 남겨야 한다.",
+      "status": "pass",
+      "evidence": "victoryTargets=flag:ch04_boss_down,flag:ch04_formula_break,flag:chapter_04_escape_ready,item:itm_route_clearance_pangyo",
+      "artifact": "private/content/data/chapters/ch04.json#/events/EV_CH04_BOSS_PICKER"
+    },
+    {
+      "id": "NARR-950-003",
+      "requirement": "CH04 후속 결정은 단일 보스 보상 대신 의료 상자 우선/생존자 우선의 두 agency choice를 제공해야 한다.",
+      "status": "pass",
+      "evidence": "choices=2, agency=true, targets=loot:lt_global_basic_office,flag:ch04_medical_crates_first,reserve_lane,route.strain,trust.npc_han_somyeong,flag:ch04_survivors_first,noise,route.compassion_score,reserve_lane,trust.npc_han_somyeong",
+      "artifact": "private/content/data/chapters/ch04.json#/events/EV_CH04_EXTRACTION_PREP"
+    },
+    {
+      "id": "NARR-950-004",
+      "requirement": "CH04 narrative formula break는 exported runtime pack에도 반영되어야 한다.",
+      "status": "pass",
+      "evidence": "runtimeFormulaHits=분류 라인,의료 상자,생존자,대피,명단,순서, runtimeBoss=분류 라인 '피커', sourceBoss=분류 라인 '피커'",
+      "artifact": "public/runtime-content/game-content-pack.json#/chapters/CH04"
+    },
+    {
+      "id": "NARR-950-005",
+      "requirement": "CH05 핵심 장면은 server/data/core 추상어보다 냉각수, 열, 손, 숨, 피, 젖은 랙 같은 물리 감각을 충분히 foreground해야 한다.",
+      "status": "pass",
+      "evidence": "sensoryHits=냉각수,열,뜨거,젖,랙,탄,절연재,손,장갑,숨,기침,피,물,문,냄새,바닥,유리,파편,이름표,호흡, sensoryCount=173, abstractCount=56",
+      "artifact": "private/content/data/chapters/ch05.json"
+    },
+    {
+      "id": "NARR-950-006",
+      "requirement": "CH05 물리 감각 보강은 runtime pack에도 반영되어야 한다.",
+      "status": "pass",
+      "evidence": "runtimeSensoryHits=냉각수,열,뜨거,젖,랙,탄,절연재,손,장갑,숨,기침,피,물,문,냄새,바닥,유리,파편,이름표,호흡, runtimeEvents=8/8",
+      "artifact": "public/runtime-content/game-content-pack.json#/chapters/CH05"
+    },
+    {
+      "id": "NARR-950-007",
+      "requirement": "김아라 대사는 설명문보다 짧은 스트레스 반응과 생존자 위치/호흡 중심으로 들려야 한다.",
+      "status": "pass",
+      "evidence": "shortStressLines=3, dialogueLines=3",
+      "artifact": "private/content/data/chapters/ch05.json#/events/EV_CH05_KIM_ARA"
+    },
+    {
+      "id": "NARR-950-008",
+      "requirement": "보강된 CH05 핵심 장면에는 이전 자동 생성형 반복 문장이 남지 않아야 한다.",
+      "status": "pass",
+      "evidence": "staleGenericLines=none",
+      "artifact": "private/content/data/chapters/ch05.json"
+    }
+  ],
+  "metrics": {
+    "ch04_formula_hits": [
+      "분류 라인",
+      "의료 상자",
+      "생존자",
+      "대피",
+      "명단",
+      "순서"
+    ],
+    "ch04_runtime_formula_hits": [
+      "분류 라인",
+      "의료 상자",
+      "생존자",
+      "대피",
+      "명단",
+      "순서"
+    ],
+    "ch04_direct_boss_hits": [],
+    "ch05_sensory_hits": [
+      "냉각수",
+      "열",
+      "뜨거",
+      "젖",
+      "랙",
+      "탄",
+      "절연재",
+      "손",
+      "장갑",
+      "숨",
+      "기침",
+      "피",
+      "물",
+      "문",
+      "냄새",
+      "바닥",
+      "유리",
+      "파편",
+      "이름표",
+      "호흡"
+    ],
+    "ch05_runtime_sensory_hits": [
+      "냉각수",
+      "열",
+      "뜨거",
+      "젖",
+      "랙",
+      "탄",
+      "절연재",
+      "손",
+      "장갑",
+      "숨",
+      "기침",
+      "피",
+      "물",
+      "문",
+      "냄새",
+      "바닥",
+      "유리",
+      "파편",
+      "이름표",
+      "호흡"
+    ],
+    "ch05_sensory_count": 173,
+    "ch05_abstract_count": 56,
+    "kim_ara_short_stress_lines": 3
+  }
+}

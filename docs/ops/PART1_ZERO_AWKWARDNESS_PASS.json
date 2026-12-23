@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-05-19T15:52:53.347Z",
+  "kst": "2026-05-20 00:52",
+  "processedChoices": 262,
+  "changedChoices": 0,
+  "changedLabels": 0,
+  "changedPreviews": 0,
+  "changedChips": 0,
+  "chapters": {
+    "CH01": {
+      "labels": 0,
+      "previews": 0,
+      "chips": 0
+    },
+    "CH02": {
+      "labels": 0,
+      "previews": 0,
+      "chips": 0
+    },
+    "CH03": {
+      "labels": 0,
+      "previews": 0,
+      "chips": 0
+    },
+    "CH04": {
+      "labels": 0,
+      "previews": 0,
+      "chips": 0
+    },
+    "CH05": {
+      "labels": 0,
+      "previews": 0,
+      "chips": 0
+    }
+  }
+}

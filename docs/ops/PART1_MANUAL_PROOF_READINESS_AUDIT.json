@@ -1,0 +1,1798 @@
+{
+  "schema": "donggrol.part1.manual_proof_readiness_audit.v1",
+  "generated_at": "2026-09-02T04:26:00.887Z",
+  "pass": false,
+  "self_test_missing_follow_up_command": false,
+  "self_test_wrong_follow_up_order": false,
+  "expected_rejected": null,
+  "ready_for_filled_evidence": false,
+  "public_go_proven": false,
+  "manual_gates_pending": [
+    "MANUAL-001",
+    "MANUAL-002",
+    "MANUAL-003"
+  ],
+  "next_commands_after_real_evidence": [
+    "npm run ops:part1:manual-workbench",
+    "npm run qa:part1:manual-workbench",
+    "npm run qa:part1:manual-workbench-session",
+    "npm run ops:part1:tts-export-template",
+    "npm run qa:part1:tts-export-template",
+    "npm run qa:part1:tts-export-template-negative",
+    "npm run ops:part1:manual-session",
+    "npm run qa:part1:manual-session",
+    "npm run ops:part1:manual-go-kit",
+    "npm run qa:part1:manual-go-kit",
+    "npm run ops:part1:evidence-assets",
+    "npm run qa:part1:evidence-assets",
+    "npm run ops:part1:evidence-asset-proof-templates",
+    "npm run qa:part1:evidence-asset-proof-templates",
+    "npm run ops:part1:evidence-asset-proof-bind",
+    "npm run qa:part1:evidence-asset-proof-bind",
+    "npm run qa:part1:evidence-asset-proof-bind-negative",
+    "npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+    "npm run qa:part1:gates",
+    "npm run ops:part1:post-manual-template",
+    "npm run qa:part1:post-manual-template",
+    "node scripts/write-part1-release-candidate-manifest.mjs",
+    "npm run qa:part1:release-candidate",
+    "npm run qa:part1:post-manual-contract",
+    "npm run ops:part1:post-manual-review-packet",
+    "npm run qa:part1:post-manual-review-packet",
+    "npm run ops:part1:post-manual-gemini-prompt",
+    "npm run qa:part1:post-manual-gemini-prompt",
+    "create docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json from the template using real reviewer evidence",
+    "node scripts/verify-part1-post-manual-98-status.mjs --self-test-stale-review-fingerprint",
+    "npm run qa:part1:post-manual-98 -- --require-ready",
+    "npm run qa:part1:gates",
+    "node scripts/write-part1-release-candidate-manifest.mjs",
+    "npm run qa:part1:release-candidate",
+    "npm run qa:part1:98-evidence",
+    "npm run qa:part1:goal",
+    "npm run qa:part1:completion-path"
+  ],
+  "next_command_audit": [
+    {
+      "command": "npm run ops:part1:manual-workbench",
+      "type": "npm",
+      "target": "ops:part1:manual-workbench",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:manual-workbench",
+      "type": "npm",
+      "target": "qa:part1:manual-workbench",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:manual-workbench-session",
+      "type": "npm",
+      "target": "qa:part1:manual-workbench-session",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:tts-export-template",
+      "type": "npm",
+      "target": "ops:part1:tts-export-template",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:tts-export-template",
+      "type": "npm",
+      "target": "qa:part1:tts-export-template",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:tts-export-template-negative",
+      "type": "npm",
+      "target": "qa:part1:tts-export-template-negative",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:manual-session",
+      "type": "npm",
+      "target": "ops:part1:manual-session",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:manual-session",
+      "type": "npm",
+      "target": "qa:part1:manual-session",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:manual-go-kit",
+      "type": "npm",
+      "target": "ops:part1:manual-go-kit",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:manual-go-kit",
+      "type": "npm",
+      "target": "qa:part1:manual-go-kit",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:evidence-assets",
+      "type": "npm",
+      "target": "ops:part1:evidence-assets",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:evidence-assets",
+      "type": "npm",
+      "target": "qa:part1:evidence-assets",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:evidence-asset-proof-templates",
+      "type": "npm",
+      "target": "ops:part1:evidence-asset-proof-templates",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:evidence-asset-proof-templates",
+      "type": "npm",
+      "target": "qa:part1:evidence-asset-proof-templates",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:evidence-asset-proof-bind",
+      "type": "npm",
+      "target": "ops:part1:evidence-asset-proof-bind",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:evidence-asset-proof-bind",
+      "type": "npm",
+      "target": "qa:part1:evidence-asset-proof-bind",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:evidence-asset-proof-bind-negative",
+      "type": "npm",
+      "target": "qa:part1:evidence-asset-proof-bind-negative",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+      "type": "npm",
+      "target": "ops:part1:import-evidence",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:gates",
+      "type": "npm",
+      "target": "qa:part1:gates",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:post-manual-template",
+      "type": "npm",
+      "target": "ops:part1:post-manual-template",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:post-manual-template",
+      "type": "npm",
+      "target": "qa:part1:post-manual-template",
+      "exists": true
+    },
+    {
+      "command": "node scripts/write-part1-release-candidate-manifest.mjs",
+      "type": "node",
+      "target": "scripts/write-part1-release-candidate-manifest.mjs",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:release-candidate",
+      "type": "npm",
+      "target": "qa:part1:release-candidate",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:post-manual-contract",
+      "type": "npm",
+      "target": "qa:part1:post-manual-contract",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:post-manual-review-packet",
+      "type": "npm",
+      "target": "ops:part1:post-manual-review-packet",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:post-manual-review-packet",
+      "type": "npm",
+      "target": "qa:part1:post-manual-review-packet",
+      "exists": true
+    },
+    {
+      "command": "npm run ops:part1:post-manual-gemini-prompt",
+      "type": "npm",
+      "target": "ops:part1:post-manual-gemini-prompt",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:post-manual-gemini-prompt",
+      "type": "npm",
+      "target": "qa:part1:post-manual-gemini-prompt",
+      "exists": true
+    },
+    {
+      "command": "create docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json from the template using real reviewer evidence",
+      "type": "operator-action",
+      "target": null,
+      "exists": true
+    },
+    {
+      "command": "node scripts/verify-part1-post-manual-98-status.mjs --self-test-stale-review-fingerprint",
+      "type": "node",
+      "target": "scripts/verify-part1-post-manual-98-status.mjs",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:post-manual-98 -- --require-ready",
+      "type": "npm",
+      "target": "qa:part1:post-manual-98",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:gates",
+      "type": "npm",
+      "target": "qa:part1:gates",
+      "exists": true
+    },
+    {
+      "command": "node scripts/write-part1-release-candidate-manifest.mjs",
+      "type": "node",
+      "target": "scripts/write-part1-release-candidate-manifest.mjs",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:release-candidate",
+      "type": "npm",
+      "target": "qa:part1:release-candidate",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:98-evidence",
+      "type": "npm",
+      "target": "qa:part1:98-evidence",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:goal",
+      "type": "npm",
+      "target": "qa:part1:goal",
+      "exists": true
+    },
+    {
+      "command": "npm run qa:part1:completion-path",
+      "type": "npm",
+      "target": "qa:part1:completion-path",
+      "exists": true
+    }
+  ],
+  "missing_follow_up_commands": [],
+  "follow_up_order_ready": true,
+  "follow_up_order_failures": [],
+  "follow_up_order_audit": {
+    "ready": true,
+    "expected_sequence_length": 37,
+    "audited_command_count": 37,
+    "failures": [],
+    "steps": [
+      {
+        "sequence_index": 0,
+        "command": "npm run ops:part1:manual-workbench",
+        "command_index": 0,
+        "previous_command_index": -1,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 1,
+        "command": "npm run qa:part1:manual-workbench",
+        "command_index": 1,
+        "previous_command_index": 0,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 2,
+        "command": "npm run qa:part1:manual-workbench-session",
+        "command_index": 2,
+        "previous_command_index": 1,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 3,
+        "command": "npm run ops:part1:tts-export-template",
+        "command_index": 3,
+        "previous_command_index": 2,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 4,
+        "command": "npm run qa:part1:tts-export-template",
+        "command_index": 4,
+        "previous_command_index": 3,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 5,
+        "command": "npm run qa:part1:tts-export-template-negative",
+        "command_index": 5,
+        "previous_command_index": 4,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 6,
+        "command": "npm run ops:part1:manual-session",
+        "command_index": 6,
+        "previous_command_index": 5,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 7,
+        "command": "npm run qa:part1:manual-session",
+        "command_index": 7,
+        "previous_command_index": 6,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 8,
+        "command": "npm run ops:part1:manual-go-kit",
+        "command_index": 8,
+        "previous_command_index": 7,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 9,
+        "command": "npm run qa:part1:manual-go-kit",
+        "command_index": 9,
+        "previous_command_index": 8,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 10,
+        "command": "npm run ops:part1:evidence-assets",
+        "command_index": 10,
+        "previous_command_index": 9,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 11,
+        "command": "npm run qa:part1:evidence-assets",
+        "command_index": 11,
+        "previous_command_index": 10,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 12,
+        "command": "npm run ops:part1:evidence-asset-proof-templates",
+        "command_index": 12,
+        "previous_command_index": 11,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 13,
+        "command": "npm run qa:part1:evidence-asset-proof-templates",
+        "command_index": 13,
+        "previous_command_index": 12,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 14,
+        "command": "npm run ops:part1:evidence-asset-proof-bind",
+        "command_index": 14,
+        "previous_command_index": 13,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 15,
+        "command": "npm run qa:part1:evidence-asset-proof-bind",
+        "command_index": 15,
+        "previous_command_index": 14,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 16,
+        "command": "npm run qa:part1:evidence-asset-proof-bind-negative",
+        "command_index": 16,
+        "previous_command_index": 15,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 17,
+        "command": "npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+        "command_index": 17,
+        "previous_command_index": 16,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 18,
+        "command": "npm run qa:part1:gates",
+        "command_index": 18,
+        "previous_command_index": 17,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 19,
+        "command": "npm run ops:part1:post-manual-template",
+        "command_index": 19,
+        "previous_command_index": 18,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 20,
+        "command": "npm run qa:part1:post-manual-template",
+        "command_index": 20,
+        "previous_command_index": 19,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 21,
+        "command": "node scripts/write-part1-release-candidate-manifest.mjs",
+        "command_index": 21,
+        "previous_command_index": 20,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 22,
+        "command": "npm run qa:part1:release-candidate",
+        "command_index": 22,
+        "previous_command_index": 21,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 23,
+        "command": "npm run qa:part1:post-manual-contract",
+        "command_index": 23,
+        "previous_command_index": 22,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 24,
+        "command": "npm run ops:part1:post-manual-review-packet",
+        "command_index": 24,
+        "previous_command_index": 23,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 25,
+        "command": "npm run qa:part1:post-manual-review-packet",
+        "command_index": 25,
+        "previous_command_index": 24,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 26,
+        "command": "npm run ops:part1:post-manual-gemini-prompt",
+        "command_index": 26,
+        "previous_command_index": 25,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 27,
+        "command": "npm run qa:part1:post-manual-gemini-prompt",
+        "command_index": 27,
+        "previous_command_index": 26,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 28,
+        "command": "create docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json from the template using real reviewer evidence",
+        "command_index": 28,
+        "previous_command_index": 27,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 29,
+        "command": "node scripts/verify-part1-post-manual-98-status.mjs --self-test-stale-review-fingerprint",
+        "command_index": 29,
+        "previous_command_index": 28,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 30,
+        "command": "npm run qa:part1:post-manual-98 -- --require-ready",
+        "command_index": 30,
+        "previous_command_index": 29,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 31,
+        "command": "npm run qa:part1:gates",
+        "command_index": 31,
+        "previous_command_index": 30,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 32,
+        "command": "node scripts/write-part1-release-candidate-manifest.mjs",
+        "command_index": 32,
+        "previous_command_index": 31,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 33,
+        "command": "npm run qa:part1:release-candidate",
+        "command_index": 33,
+        "previous_command_index": 32,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 34,
+        "command": "npm run qa:part1:98-evidence",
+        "command_index": 34,
+        "previous_command_index": 33,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 35,
+        "command": "npm run qa:part1:goal",
+        "command_index": 35,
+        "previous_command_index": 34,
+        "status": "pass"
+      },
+      {
+        "sequence_index": 36,
+        "command": "npm run qa:part1:completion-path",
+        "command_index": 36,
+        "previous_command_index": 35,
+        "status": "pass"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "MANUAL-PROOF-001",
+      "status": "fail",
+      "requirement": "수동 증거 입력 패킷이 구조적으로 사용 가능하다.",
+      "evidence": "packet=donggrol.part1.manual_evidence_packet.v1, packetAudit=false, tts=20, audio=0, scoreFields=20",
+      "artifact": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.json; docs/ops/PART1_MANUAL_EVIDENCE_PACKET_AUDIT.json"
+    },
+    {
+      "id": "MANUAL-PROOF-002",
+      "status": "pass",
+      "requirement": "수동 증거 importer가 manifest-linked fixture를 받고 invalid, low TTS average, critical TTS defect, regeneration no-notes, unknown regeneration decision, mobile low score, mobile audio fail, mobile viewport out-of-range, unlinked hash, stale packet, future/reverse timestamp fixture를 거부한다.",
+      "evidence": "contractExit=0, assetManifestRequired=true, validReady=true, linkedAssetReady=true, linkedManual003=pass, invalidRejected=true, lowTtsAverageRejected=true, criticalTtsDefectRejected=true, regenerationNoNotesRejected=true, regenerationUnknownDecisionRejected=true, mobileLowScoreRejected=true, mobileAudioFailRejected=true, mobileViewportRejected=true, unlinkedAssetRejected=true, stalePacketRejected=true, futureTimestampRejected=true, reverseTimestampRejected=true",
+      "artifact": "scripts/import-part1-manual-evidence.mjs"
+    },
+    {
+      "id": "MANUAL-PROOF-003",
+      "status": "pass",
+      "requirement": "현재 수동 상태는 MANUAL-001/002/003을 pending으로 추적하고 있다.",
+      "evidence": "decision=pending, publicReady=false, gates=MANUAL-001:pending,MANUAL-002:pending,MANUAL-003:pending",
+      "artifact": "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json"
+    },
+    {
+      "id": "MANUAL-PROOF-004",
+      "status": "pass",
+      "requirement": "실제 수동 증거 전까지 공개 테스트 GO가 열리지 않으며, forged manual pass 상태도 public gate verifier가 거부한다.",
+      "evidence": "publicReady=false, postManual98=false, forgedManualRejected=true, forgedPublicReady=false",
+      "artifact": "docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json; docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.json; scripts/verify-part1-public-gates-v2.mjs"
+    },
+    {
+      "id": "MANUAL-PROOF-005",
+      "status": "pass",
+      "requirement": "수동 증거 후 98+ 감독단 status 계약이 점수, 렌즈, 수동 증거 필드를 명확히 요구한다.",
+      "evidence": "contractExit=0, schema=donggrol.part1.director_98_post_manual_status.v1, lenses=6, minFlash=98, minPro=98, staleFingerprintRejected=true",
+      "artifact": "scripts/verify-part1-post-manual-98-status.mjs"
+    },
+    {
+      "id": "MANUAL-PROOF-006",
+      "status": "pass",
+      "requirement": "수동 증거 후 status 템플릿은 실제 status로 오사용해도 verifier가 거부한다.",
+      "evidence": "templateAudit=true, target=docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json, misuseRejected=pass",
+      "artifact": "docs/ops/PART1_POST_MANUAL_STATUS_TEMPLATE_AUDIT.json"
+    },
+    {
+      "id": "MANUAL-PROOF-007",
+      "status": "pass",
+      "requirement": "실제 모바일 screenshot/video SHA-256 해시를 계산하는 manifest 도구가 준비되어 있다.",
+      "evidence": "assetAuditExit=0, assetAudit=true, files=0, readyForHashEntry=false, publicGo=false",
+      "artifact": "scripts/hash-part1-manual-evidence-assets.mjs; docs/ops/PART1_MANUAL_EVIDENCE_ASSET_AUDIT.json"
+    },
+    {
+      "id": "MANUAL-PROOF-008",
+      "status": "pass",
+      "requirement": "수동 증거 후 review packet이 verifier와 같은 구체 산출물 증거 계약을 요구한다.",
+      "evidence": "packetExit=0, packetSchema=donggrol.part1.post_manual_98_review_packet.v2, packetReady=false, auditExit=0, auditPass=true, checks=9, failed=0",
+      "artifact": "scripts/write-part1-post-manual-review-packet.mjs; scripts/audit-part1-post-manual-review-packet.mjs"
+    },
+    {
+      "id": "MANUAL-PROOF-009",
+      "status": "pass",
+      "requirement": "실제 증거 후속 명령은 존재하는 npm script 또는 script 파일을 참조한다.",
+      "evidence": "commands=37, missing=none",
+      "artifact": "package.json; scripts/"
+    },
+    {
+      "id": "MANUAL-PROOF-010",
+      "status": "pass",
+      "requirement": "legacy release-review importer는 manifest-linked 모바일 asset 증거 없이는 공개 테스트 GO를 열 수 없다.",
+      "evidence": "contractExit=0, schema=donggrol.part1.release_review_results.v2, assetManifestRequired=true, linkedReady=true, linkedManual003=pass, unlinkedRejected=true, legacyRejected=true",
+      "artifact": "scripts/apply-part1-release-review.mjs"
+    },
+    {
+      "id": "MANUAL-PROOF-011",
+      "status": "pass",
+      "requirement": "실제 증거 후속 명령은 evidence-assets, import, gates, post-manual review, post-manual 98, final completion-path 순서를 유지한다.",
+      "evidence": "sequence=37, audited=37, failures=none",
+      "artifact": "scripts/audit-part1-manual-proof-readiness.mjs; scripts/verify-part1-completion-path.mjs"
+    }
+  ],
+  "required_manual_gates": [
+    {
+      "id": "MANUAL-001",
+      "title": "TTS 20-line 사람 청취 점수",
+      "status": "pending",
+      "artifact": "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md",
+      "pass_criteria": [
+        "선정된 P0 20개 라인 모두 사람 점수가 있다.",
+        "평균 점수가 90/100 이상이다.",
+        "해결되지 않은 P0 critical defect가 0건이다."
+      ],
+      "evidence_fields": [
+        "listener",
+        "device_or_headphones",
+        "score_total",
+        "score_average",
+        "critical_defect_count",
+        "regeneration_notes"
+      ],
+      "current_evidence": {
+        "rows": 20,
+        "scored_rows": 0,
+        "unscored_rows": 20,
+        "score_total": null,
+        "score_average": null,
+        "critical_defect_count": 0,
+        "source": "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md"
+      }
+    },
+    {
+      "id": "MANUAL-002",
+      "title": "TTS 재생성 후보 결정",
+      "status": "pending",
+      "artifact": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.html; docs/ops/PART1_MANUAL_PUBLIC_TEST_CHECKLIST.md",
+      "pass_criteria": [
+        "P0 20-line 청취 리뷰가 완료되어 있다.",
+        "상위 재생성 후보를 선택했거나 명시적으로 waiver를 기록했다.",
+        "재생성 결정이 공개 테스트 게이트 보고서에 반영되어 있다."
+      ],
+      "evidence_fields": [
+        "candidate_count",
+        "selected_line_ids",
+        "waiver_reason",
+        "decision_owner"
+      ],
+      "current_evidence": null
+    },
+    {
+      "id": "MANUAL-003",
+      "title": "실제 기기 390px 모바일 및 첫 3분 감각 확인",
+      "status": "pending",
+      "artifact": "docs/ops/PART1_MANUAL_PUBLIC_TEST_CHECKLIST.md",
+      "pass_criteria": [
+        "360-430px 폭의 실제 모바일 기기 확인이 기록되어 있다.",
+        "첫 3분 체감 평가가 90/100 이상이다.",
+        "터치 반응, 스크롤 가림, audio unlock, 반복 피로가 기록되어 있다.",
+        "최종 판정이 공개 테스트 GO로 표시되어 있다.",
+        "스크린샷 또는 영상 SHA-256 해시가 하나 이상 기록되어 있다."
+      ],
+      "evidence_fields": [
+        "device_model",
+        "os_browser",
+        "viewport_width",
+        "first_three_minute_score",
+        "test_started_at",
+        "audio_unlock_observed_at",
+        "screenshot_sha256",
+        "video_sha256",
+        "audio_unlock_result",
+        "public_test_decision",
+        "notes"
+      ],
+      "current_evidence": null
+    }
+  ],
+  "command_audits": {
+    "contract": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/import-part1-manual-evidence.mjs --contract",
+      "exit_code": 0,
+      "parsed": {
+        "command": "npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+        "input_schema": "donggrol.part1.manual_evidence_export.v1",
+        "writes_when_not_dry_run": [
+          "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+          "docs/ops/PART1_MANUAL_EVIDENCE_IMPORT_AUDIT.json",
+          "docs/ops/PART1_MANUAL_EVIDENCE_IMPORT_AUDIT.md"
+        ],
+        "pass_criteria": {
+          "freshness": "source_packet is the current manual evidence packet, generated_at matches docs/ops/PART1_MANUAL_EVIDENCE_PACKET.json, and source_fingerprint matches the current packet/TTS lock/preflight sources",
+          "template": "template_only must be absent or false; copied templates must be converted to filled evidence before import",
+          "tts": "20/20 scored rows, average >= 90, critical defect count 0",
+          "substance_guard": "TTS row notes and scores, regeneration notes, and mobile notes/session duration must not be rubber-stamped or shallow",
+          "session_challenge": "manual_session_challenge nonce, phrase, source hash, operator acknowledgement, visible capture flag, mobile notes, and a matching screenshot/video asset manifest transcript must match the current docs/ops/PART1_MANUAL_SESSION_CHALLENGE.json",
+          "regeneration": "decision is selected or waived; selected requires notes",
+          "tts_comparison": "current docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.html is referenced, generated_at matches the current comparison packet, runtime_audio_set_fingerprint matches, 20/20 runtime SHA-256 hashes match, and 20/20 runtime-vs-Chatterbox line decisions are recorded",
+          "mobile": "real-device notes present, viewport 360-430px, first-three-minute score >= 90, audio unlock pass, first_three_minute_completed_at at least 180 seconds after start, decision go, chronological device/export timestamps present, screenshot/video hash evidence present, and at least one hash matches docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json"
+        },
+        "safety": "This importer does not create manual evidence. It only validates and records a filled export."
+      },
+      "stdout_tail": "ible capture flag, mobile notes, and a matching screenshot/video asset manifest transcript must match the current docs/ops/PART1_MANUAL_SESSION_CHALLENGE.json\",\n    \"regeneration\": \"decision is selected or waived; selected requires notes\",\n    \"tts_comparison\": \"current docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.html is referenced, generated_at matches the current comparison packet, runtime_audio_set_fingerprint matches, 20/20 runtime SHA-256 hashes match, and 20/20 runtime-vs-Chatterbox line decisions are recorded\",\n    \"mobile\": \"real-device notes present, viewport 360-430px, first-three-minute score >= 90, audio unlock pass, first_three_minute_completed_at at least 180 seconds after start, decision go, chronological device/export timestamps present, screenshot/video hash evidence present, and at least one hash matches docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json\"\n  },\n  \"safety\": \"This importer does not create manual evidence. It only validates and records a filled export.\"\n}",
+      "stderr_tail": ""
+    },
+    "valid_self_test": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/import-part1-manual-evidence.mjs --self-test",
+      "exit_code": 0,
+      "parsed": {
+        "valid_structure": true,
+        "public_test_ready": true,
+        "dry_run": true,
+        "self_test": true,
+        "self_test_invalid": false,
+        "self_test_template_only": false,
+        "self_test_unlinked_asset": false,
+        "self_test_linked_asset": false,
+        "self_test_low_tts_average": false,
+        "self_test_critical_tts_defect": false,
+        "self_test_regeneration_no_notes": false,
+        "self_test_regeneration_unknown_decision": false,
+        "self_test_mobile_low_score": false,
+        "self_test_mobile_audio_fail": false,
+        "self_test_mobile_viewport_out_of_range": false,
+        "self_test_stale_packet": false,
+        "self_test_future_timestamp": false,
+        "self_test_reverse_timestamp": false,
+        "self_test_tts_comparison_missing": false,
+        "self_test_tts_fingerprint_mismatch": false,
+        "self_test_rubber_stamped_tts": false,
+        "self_test_rubber_stamped_mobile": false,
+        "self_test_short_mobile_session": false,
+        "self_test_missing_challenge": false,
+        "self_test_stale_challenge": false,
+        "self_test_stale_challenge_packet": false,
+        "self_test_challenge_not_visible": false,
+        "self_test_challenge_asset_missing": false,
+        "expected_rejected": null,
+        "wrote_status": false,
+        "errors": 0,
+        "warnings": 0,
+        "substance_guard_pass": true,
+        "substance_guard_blockers": 0,
+        "manual_session_challenge_pass": true,
+        "manual_session_challenge_blockers": 0,
+        "manual_session_challenge_freshness_pass": true,
+        "manual_session_challenge_freshness_blockers": 0,
+        "manual_session_challenge_asset_binding_pass": true,
+        "manual_session_challenge_asset_binding_blockers": 0,
+        "gates": {
+          "MANUAL-001": "pass",
+          "MANUAL-002": "pass",
+          "MANUAL-003": "pass"
+        }
+      },
+      "stdout_tail": "erse_timestamp\": false,\n  \"self_test_tts_comparison_missing\": false,\n  \"self_test_tts_fingerprint_mismatch\": false,\n  \"self_test_rubber_stamped_tts\": false,\n  \"self_test_rubber_stamped_mobile\": false,\n  \"self_test_short_mobile_session\": false,\n  \"self_test_missing_challenge\": false,\n  \"self_test_stale_challenge\": false,\n  \"self_test_stale_challenge_packet\": false,\n  \"self_test_challenge_not_visible\": false,\n  \"self_test_challenge_asset_missing\": false,\n  \"expected_rejected\": null,\n  \"wrote_status\": false,\n  \"errors\": 0,\n  \"warnings\": 0,\n  \"substance_guard_pass\": true,\n  \"substance_guard_blockers\": 0,\n  \"manual_session_challenge_pass\": true,\n  \"manual_session_challenge_blockers\": 0,\n  \"manual_session_challenge_freshness_pass\": true,\n  \"manual_session_challenge_freshness_blockers\": 0,\n  \"manual_session_challenge_asset_binding_pass\": true,\n  \"manual_session_challenge_asset_binding_blockers\": 0,\n  \"gates\": {\n    \"MANUAL-001\": \"pass\",\n    \"MANUAL-002\": \"pass\",\n    \"MANUAL-003\": \"pass\"\n  }\n}",
+      "stderr_tail": ""
+    },
+    "linked_asset_self_test": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/import-part1-manual-evidence.mjs --self-test-linked-asset",
+      "exit_code": 0,
+      "parsed": {
+        "valid_structure": true,
+        "public_test_ready": true,
+        "dry_run": true,
+        "self_test": false,
+        "self_test_invalid": false,
+        "self_test_template_only": false,
+        "self_test_unlinked_asset": false,
+        "self_test_linked_asset": true,
+        "self_test_low_tts_average": false,
+        "self_test_critical_tts_defect": false,
+        "self_test_regeneration_no_notes": false,
+        "self_test_regeneration_unknown_decision": false,
+        "self_test_mobile_low_score": false,
+        "self_test_mobile_audio_fail": false,
+        "self_test_mobile_viewport_out_of_range": false,
+        "self_test_stale_packet": false,
+        "self_test_future_timestamp": false,
+        "self_test_reverse_timestamp": false,
+        "self_test_tts_comparison_missing": false,
+        "self_test_tts_fingerprint_mismatch": false,
+        "self_test_rubber_stamped_tts": false,
+        "self_test_rubber_stamped_mobile": false,
+        "self_test_short_mobile_session": false,
+        "self_test_missing_challenge": false,
+        "self_test_stale_challenge": false,
+        "self_test_stale_challenge_packet": false,
+        "self_test_challenge_not_visible": false,
+        "self_test_challenge_asset_missing": false,
+        "expected_rejected": null,
+        "wrote_status": false,
+        "errors": 0,
+        "warnings": 0,
+        "substance_guard_pass": true,
+        "substance_guard_blockers": 0,
+        "manual_session_challenge_pass": true,
+        "manual_session_challenge_blockers": 0,
+        "manual_session_challenge_freshness_pass": true,
+        "manual_session_challenge_freshness_blockers": 0,
+        "manual_session_challenge_asset_binding_pass": true,
+        "manual_session_challenge_asset_binding_blockers": 0,
+        "gates": {
+          "MANUAL-001": "pass",
+          "MANUAL-002": "pass",
+          "MANUAL-003": "pass"
+        }
+      },
+      "stdout_tail": "erse_timestamp\": false,\n  \"self_test_tts_comparison_missing\": false,\n  \"self_test_tts_fingerprint_mismatch\": false,\n  \"self_test_rubber_stamped_tts\": false,\n  \"self_test_rubber_stamped_mobile\": false,\n  \"self_test_short_mobile_session\": false,\n  \"self_test_missing_challenge\": false,\n  \"self_test_stale_challenge\": false,\n  \"self_test_stale_challenge_packet\": false,\n  \"self_test_challenge_not_visible\": false,\n  \"self_test_challenge_asset_missing\": false,\n  \"expected_rejected\": null,\n  \"wrote_status\": false,\n  \"errors\": 0,\n  \"warnings\": 0,\n  \"substance_guard_pass\": true,\n  \"substance_guard_blockers\": 0,\n  \"manual_session_challenge_pass\": true,\n  \"manual_session_challenge_blockers\": 0,\n  \"manual_session_challenge_freshness_pass\": true,\n  \"manual_session_challenge_freshness_blockers\": 0,\n  \"manual_session_challenge_asset_binding_pass\": true,\n  \"manual_session_challenge_asset_binding_blockers\": 0,\n  \"gates\": {\n    \"MANUAL-001\": \"pass\",\n    \"MANUAL-002\": \"pass\",\n    \"MANUAL-003\": \"pass\"\n  }\n}",
+      "stderr_tail": ""
+    },
+    "low_tts_average_self_test": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/import-part1-manual-evidence.mjs --self-test-low-tts-average",
+      "exit_code": 0,
+      "parsed": {
+        "valid_structure": false,
+        "public_test_ready": false,
+        "dry_run": true,
+        "self_test": false,
+        "self_test_invalid": false,
+        "self_test_template_only": false,
+        "self_test_unlinked_asset": false,
+        "self_test_linked_asset": false,
+        "self_test_low_tts_average": true,
+        "self_test_critical_tts_defect": false,
+        "self_test_regeneration_no_notes": false,
+        "self_test_regeneration_unknown_decision": false,
+        "self_test_mobile_low_score": false,
+        "self_test_mobile_audio_fail": false,
+        "self_test_mobile_viewport_out_of_range": false,
+        "self_test_stale_packet": false,
+        "self_test_future_timestamp": false,
+        "self_test_reverse_timestamp": false,
+        "self_test_tts_comparison_missing": false,
+        "self_test_tts_fingerprint_mismatch": false,
+        "self_test_rubber_stamped_tts": false,
+        "self_test_rubber_stamped_mobile": false,
+        "self_test_short_mobile_session": false,
+        "self_test_missing_challenge": false,
+        "self_test_stale_challenge": false,
+        "self_test_stale_challenge_packet": false,
+        "self_test_challenge_not_visible": false,
+        "self_test_challenge_asset_missing": false,
+        "expected_rejected": true,
+        "wrote_status": false,
+        "errors": 3,
+        "warnings": 1,
+        "substance_guard_pass": false,
+        "substance_guard_blockers": 3,
+        "manual_session_challenge_pass": true,
+        "manual_session_challenge_blockers": 0,
+        "manual_session_challenge_freshness_pass": true,
+        "manual_session_challenge_freshness_blockers": 0,
+        "manual_session_challenge_asset_binding_pass": true,
+        "manual_session_challenge_asset_binding_blockers": 0,
+        "gates": {
+          "MANUAL-001": "fail",
+          "MANUAL-002": "pending",
+          "MANUAL-003": "pass"
+        }
+      },
+      "stdout_tail": "_timestamp\": false,\n  \"self_test_tts_comparison_missing\": false,\n  \"self_test_tts_fingerprint_mismatch\": false,\n  \"self_test_rubber_stamped_tts\": false,\n  \"self_test_rubber_stamped_mobile\": false,\n  \"self_test_short_mobile_session\": false,\n  \"self_test_missing_challenge\": false,\n  \"self_test_stale_challenge\": false,\n  \"self_test_stale_challenge_packet\": false,\n  \"self_test_challenge_not_visible\": false,\n  \"self_test_challenge_asset_missing\": false,\n  \"expected_rejected\": true,\n  \"wrote_status\": false,\n  \"errors\": 3,\n  \"warnings\": 1,\n  \"substance_guard_pass\": false,\n  \"substance_guard_blockers\": 3,\n  \"manual_session_challenge_pass\": true,\n  \"manual_session_challenge_blockers\": 0,\n  \"manual_session_challenge_freshness_pass\": true,\n  \"manual_session_challenge_freshness_blockers\": 0,\n  \"manual_session_challenge_asset_binding_pass\": true,\n  \"manual_session_challenge_asset_binding_blockers\": 0,\n  \"gates\": {\n    \"MANUAL-001\": \"fail\",\n    \"MANUAL-002\": \"pending\",\n    \"MANUAL-003\": \"pass\"\n  }\n}",
+      "stderr_tail": ""
+    },
+    "critical_tts_defect_self_test": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/import-part1-manual-evidence.mjs --self-test-critical-tts-defect",
+      "exit_code": 0,
+      "parsed": {
+        "valid_structure": false,
+        "public_test_ready": false,
+        "dry_run": true,
+        "self_test": false,
+        "self_test_invalid": false,
+        "self_test_template_only": false,
+        "self_test_unlinked_asset": false,
+        "self_test_linked_asset": false,
+        "self_test_low_tts_average": false,
+        "self_test_critical_tts_defect": true,
+        "self_test_regeneration_no_notes": false,
+        "self_test_regeneration_unknown_decision": false,
+        "self_test_mobile_low_score": false,
+        "self_test_mobile_audio_fail": false,
+        "self_test_mobile_viewport_out_of_range": false,
+        "self_test_stale_packet": false,
+        "self_test_future_timestamp": false,
+        "self_test_reverse_timestamp": false,
+        "self_test_tts_comparison_missing": false,
+        "self_test_tts_fingerprint_mismatch": false,
+        "self_test_rubber_stamped_tts": false,
+        "self_test_rubber_stamped_mobile": false,
+        "self_test_short_mobile_session": false,
+        "self_test_missing_challenge": false,
+        "self_test_stale_challenge": false,
+        "self_test_stale_challenge_packet": false,
+        "self_test_challenge_not_visible": false,
+        "self_test_challenge_asset_missing": false,
+        "expected_rejected": true,
+        "wrote_status": false,
+        "errors": 2,
+        "warnings": 1,
+        "substance_guard_pass": true,
+        "substance_guard_blockers": 0,
+        "manual_session_challenge_pass": true,
+        "manual_session_challenge_blockers": 0,
+        "manual_session_challenge_freshness_pass": true,
+        "manual_session_challenge_freshness_blockers": 0,
+        "manual_session_challenge_asset_binding_pass": true,
+        "manual_session_challenge_asset_binding_blockers": 0,
+        "gates": {
+          "MANUAL-001": "fail",
+          "MANUAL-002": "pending",
+          "MANUAL-003": "pass"
+        }
+      },
+      "stdout_tail": "e_timestamp\": false,\n  \"self_test_tts_comparison_missing\": false,\n  \"self_test_tts_fingerprint_mismatch\": false,\n  \"self_test_rubber_stamped_tts\": false,\n  \"self_test_rubber_stamped_mobile\": false,\n  \"self_test_short_mobile_session\": false,\n  \"self_test_missing_challenge\": false,\n  \"self_test_stale_challenge\": false,\n  \"self_test_stale_challenge_packet\": false,\n  \"self_test_challenge_not_visible\": false,\n  \"self_test_challenge_asset_missing\": false,\n  \"expected_rejected\": true,\n  \"wrote_status\": false,\n  \"errors\": 2,\n  \"warnings\": 1,\n  \"substance_guard_pass\": true,\n  \"substance_guard_blockers\": 0,\n  \"manual_session_challenge_pass\": true,\n  \"manual_session_challenge_blockers\": 0,\n  \"manual_session_challenge_freshness_pass\": true,\n  \"manual_session_challenge_freshness_blockers\": 0,\n  \"manual_session_challenge_asset_binding_pass\": true,\n  \"manual_session_challenge_asset_binding_blockers\": 0,\n  \"gates\": {\n    \"MANUAL-001\": \"fail\",\n    \"MANUAL-002\": \"pending\",\n    \"MANUAL-003\": \"pass\"\n  }\n}",
+      "stderr_tail": ""
+    },
+    "regeneration_no_notes_self_test": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/import-part1-manual-evidence.mjs --self-test-regeneration-no-notes",
+      "exit_code": 0,
+      "parsed": {
+        "valid_structure": false,
+        "public_test_ready": false,
+        "dry_run": true,
+        "self_test": false,
+        "self_test_invalid": false,
+        "self_test_template_only": false,
+        "self_test_unlinked_asset": false,
+        "self_test_linked_asset": false,
+        "self_test_low_tts_average": false,
+        "self_test_critical_tts_defect": false,
+        "self_test_regeneration_no_notes": true,
+        "self_test_regeneration_unknown_decision": false,
+        "self_test_mobile_low_score": false,
+        "self_test_mobile_audio_fail": false,
+        "self_test_mobile_viewport_out_of_range": false,
+        "self_test_stale_packet": false,
+        "self_test_future_timestamp": false,
+        "self_test_reverse_timestamp": false,
+        "self_test_tts_comparison_missing": false,
+        "self_test_tts_fingerprint_mismatch": false,
+        "self_test_rubber_stamped_tts": false,
+        "self_test_rubber_stamped_mobile": false,
+        "self_test_short_mobile_session": false,
+        "self_test_missing_challenge": false,
+        "self_test_stale_challenge": false,
+        "self_test_stale_challenge_packet": false,
+        "self_test_challenge_not_visible": false,
+        "self_test_challenge_asset_missing": false,
+        "expected_rejected": true,
+        "wrote_status": false,
+        "errors": 3,
+        "warnings": 3,
+        "substance_guard_pass": false,
+        "substance_guard_blockers": 2,
+        "manual_session_challenge_pass": true,
+        "manual_session_challenge_blockers": 0,
+        "manual_session_challenge_freshness_pass": true,
+        "manual_session_challenge_freshness_blockers": 0,
+        "manual_session_challenge_asset_binding_pass": true,
+        "manual_session_challenge_asset_binding_blockers": 0,
+        "gates": {
+          "MANUAL-001": "pass",
+          "MANUAL-002": "pending",
+          "MANUAL-003": "pass"
+        }
+      },
+      "stdout_tail": "_timestamp\": false,\n  \"self_test_tts_comparison_missing\": false,\n  \"self_test_tts_fingerprint_mismatch\": false,\n  \"self_test_rubber_stamped_tts\": false,\n  \"self_test_rubber_stamped_mobile\": false,\n  \"self_test_short_mobile_session\": false,\n  \"self_test_missing_challenge\": false,\n  \"self_test_stale_challenge\": false,\n  \"self_test_stale_challenge_packet\": false,\n  \"self_test_challenge_not_visible\": false,\n  \"self_test_challenge_asset_missing\": false,\n  \"expected_rejected\": true,\n  \"wrote_status\": false,\n  \"errors\": 3,\n  \"warnings\": 3,\n  \"substance_guard_pass\": false,\n  \"substance_guard_blockers\": 2,\n  \"manual_session_challenge_pass\": true,\n  \"manual_session_challenge_blockers\": 0,\n  \"manual_session_challenge_freshness_pass\": true,\n  \"manual_session_challenge_freshness_blockers\": 0,\n  \"manual_session_challenge_asset_binding_pass\": true,\n  \"manual_session_challenge_asset_binding_blockers\": 0,\n  \"gates\": {\n    \"MANUAL-001\": \"pass\",\n    \"MANUAL-002\": \"pending\",\n    \"MANUAL-003\": \"pass\"\n  }\n}",
+      "stderr_tail": ""
+    },
+    "regeneration_unknown_decision_self_test": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/import-part1-manual-evidence.mjs --self-test-regeneration-unknown-decision",
+      "exit_code": 0,
+      "parsed": {
+        "valid_structure": false,
+        "public_test_ready": false,
+        "dry_run": true,
+        "self_test": false,
+        "self_test_invalid": false,
+        "self_test_template_only": false,
+        "self_test_unlinked_asset": false,
+        "self_test_linked_asset": false,
+        "self_test_low_tts_average": false,
+        "self_test_critical_tts_defect": false,
+        "self_test_regeneration_no_notes": false,
+        "self_test_regeneration_unknown_decision": true,
+        "self_test_mobile_low_score": false,
+        "self_test_mobile_audio_fail": false,
+        "self_test_mobile_viewport_out_of_range": false,
+        "self_test_stale_packet": false,
+        "self_test_future_timestamp": false,
+        "self_test_reverse_timestamp": false,
+        "self_test_tts_comparison_missing": false,
+        "self_test_tts_fingerprint_mismatch": false,
+        "self_test_rubber_stamped_tts": false,
+        "self_test_rubber_stamped_mobile": false,
+        "self_test_short_mobile_session": false,
+        "self_test_missing_challenge": false,
+        "self_test_stale_challenge": false,
+        "self_test_stale_challenge_packet": false,
+        "self_test_challenge_not_visible": false,
+        "self_test_challenge_asset_missing": false,
+        "expected_rejected": true,
+        "wrote_status": false,
+        "errors": 3,
+        "warnings": 1,
+        "substance_guard_pass": true,
+        "substance_guard_blockers": 0,
+        "manual_session_challenge_pass": true,
+        "manual_session_challenge_blockers": 0,
+        "manual_session_challenge_freshness_pass": true,
+        "manual_session_challenge_freshness_blockers": 0,
+        "manual_session_challenge_asset_binding_pass": true,
+        "manual_session_challenge_asset_binding_blockers": 0,
+        "gates": {
+          "MANUAL-001": "pass",
+          "MANUAL-002": "pending",
+          "MANUAL-003": "pass"
+        }
+      },
+      "stdout_tail": "e_timestamp\": false,\n  \"self_test_tts_comparison_missing\": false,\n  \"self_test_tts_fingerprint_mismatch\": false,\n  \"self_test_rubber_stamped_tts\": false,\n  \"self_test_rubber_stamped_mobile\": false,\n  \"self_test_short_mobile_session\": false,\n  \"self_test_missing_challenge\": false,\n  \"self_test_stale_challenge\": false,\n  \"self_test_stale_challenge_packet\": false,\n  \"self_test_challenge_not_visible\": false,\n  \"self_test_challenge_asset_missing\": false,\n  \"expected_rejected\": true,\n  \"wrote_status\": false,\n  \"errors\": 3,\n  \"warnings\": 1,\n  \"substance_guard_pass\": true,\n  \"substance_guard_blockers\": 0,\n  \"manual_session_challenge_pass\": true,\n  \"manual_session_challenge_blockers\": 0,\n  \"manual_session_challenge_freshness_pass\": true,\n  \"manual_session_challenge_freshness_blockers\": 0,\n  \"manual_session_challenge_asset_binding_pass\": true,\n  \"manual_session_challenge_asset_binding_blockers\": 0,\n  \"gates\": {\n    \"MANUAL-001\": \"pass\",\n    \"MANUAL-002\": \"pending\",\n    \"MANUAL-003\": \"pass\"\n  }\n}",
+      "stderr_tail": ""
+    },
+    "mobile_low_score_self_test": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/import-part1-manual-evidence.mjs --self-test-mobile-low-score",
+      "exit_code": 0,
+      "parsed": {
+        "valid_structure": false,
+        "public_test_ready": false,
+        "dry_run": true,
+        "self_test": false,
+        "self_test_invalid": false,
+        "self_test_template_only": false,
+        "self_test_unlinked_asset": false,
+        "self_test_linked_asset": false,
+        "self_test_low_tts_average": false,
+        "self_test_critical_tts_defect": false,
+        "self_test_regeneration_no_notes": false,
+        "self_test_regeneration_unknown_decision": false,
+        "self_test_mobile_low_score": true,
+        "self_test_mobile_audio_fail": false,
+        "self_test_mobile_viewport_out_of_range": false,
+        "self_test_stale_packet": false,
+        "self_test_future_timestamp": false,
+        "self_test_reverse_timestamp": false,
+        "self_test_tts_comparison_missing": false,
+        "self_test_tts_fingerprint_mismatch": false,
+        "self_test_rubber_stamped_tts": false,
+        "self_test_rubber_stamped_mobile": false,
+        "self_test_short_mobile_session": false,
+        "self_test_missing_challenge": false,
+        "self_test_stale_challenge": false,
+        "self_test_stale_challenge_packet": false,
+        "self_test_challenge_not_visible": false,
+        "self_test_challenge_asset_missing": false,
+        "expected_rejected": true,
+        "wrote_status": false,
+        "errors": 3,
+        "warnings": 1,
+        "substance_guard_pass": false,
+        "substance_guard_blockers": 3,
+        "manual_session_challenge_pass": true,
+        "manual_session_challenge_blockers": 0,
+        "manual_session_challenge_freshness_pass": true,
+        "manual_session_challenge_freshness_blockers": 0,
+        "manual_session_challenge_asset_binding_pass": true,
+        "manual_session_challenge_asset_binding_blockers": 0,
+        "gates": {
+          "MANUAL-001": "pass",
+          "MANUAL-002": "pass",
+          "MANUAL-003": "pending"
+        }
+      },
+      "stdout_tail": "_timestamp\": false,\n  \"self_test_tts_comparison_missing\": false,\n  \"self_test_tts_fingerprint_mismatch\": false,\n  \"self_test_rubber_stamped_tts\": false,\n  \"self_test_rubber_stamped_mobile\": false,\n  \"self_test_short_mobile_session\": false,\n  \"self_test_missing_challenge\": false,\n  \"self_test_stale_challenge\": false,\n  \"self_test_stale_challenge_packet\": false,\n  \"self_test_challenge_not_visible\": false,\n  \"self_test_challenge_asset_missing\": false,\n  \"expected_rejected\": true,\n  \"wrote_status\": false,\n  \"errors\": 3,\n  \"warnings\": 1,\n  \"substance_guard_pass\": false,\n  \"substance_guard_blockers\": 3,\n  \"manual_session_challenge_pass\": true,\n  \"manual_session_challenge_blockers\": 0,\n  \"manual_session_challenge_freshness_pass\": true,\n  \"manual_session_challenge_freshness_blockers\": 0,\n  \"manual_session_challenge_asset_binding_pass\": true,\n  \"manual_session_challenge_asset_binding_blockers\": 0,\n  \"gates\": {\n    \"MANUAL-001\": \"pass\",\n    \"MANUAL-002\": \"pass\",\n    \"MANUAL-003\": \"pending\"\n  }\n}",
+      "stderr_tail": ""
+    },
+    "mobile_audio_fail_self_test": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/import-part1-manual-evidence.mjs --self-test-mobile-audio-fail",
+      "exit_code": 0,
+      "parsed": {
+        "valid_structure": false,
+        "public_test_ready": false,
+        "dry_run": true,
+        "self_test": false,
+        "self_test_invalid": false,
+        "self_test_template_only": false,
+        "self_test_unlinked_asset": false,
+        "self_test_linked_asset": false,
+        "self_test_low_tts_average": false,
+        "self_test_critical_tts_defect": false,
+        "self_test_regeneration_no_notes": false,
+        "self_test_regeneration_unknown_decision": false,
+        "self_test_mobile_low_score": false,
+        "self_test_mobile_audio_fail": true,
+        "self_test_mobile_viewport_out_of_range": false,
+        "self_test_stale_packet": false,
+        "self_test_future_timestamp": false,
+        "self_test_reverse_timestamp": false,
+        "self_test_tts_comparison_missing": false,
+        "self_test_tts_fingerprint_mismatch": false,
+        "self_test_rubber_stamped_tts": false,
+        "self_test_rubber_stamped_mobile": false,
+        "self_test_short_mobile_session": false,
+        "self_test_missing_challenge": false,
+        "self_test_stale_challenge": false,
+        "self_test_stale_challenge_packet": false,
+        "self_test_challenge_not_visible": false,
+        "self_test_challenge_asset_missing": false,
+        "expected_rejected": true,
+        "wrote_status": false,
+        "errors": 3,
+        "warnings": 1,
+        "substance_guard_pass": false,
+        "substance_guard_blockers": 2,
+        "manual_session_challenge_pass": true,
+        "manual_session_challenge_blockers": 0,
+        "manual_session_challenge_freshness_pass": true,
+        "manual_session_challenge_freshness_blockers": 0,
+        "manual_session_challenge_asset_binding_pass": true,
+        "manual_session_challenge_asset_binding_blockers": 0,
+        "gates": {
+          "MANUAL-001": "pass",
+          "MANUAL-002": "pass",
+          "MANUAL-003": "pending"
+        }
+      },
+      "stdout_tail": "_timestamp\": false,\n  \"self_test_tts_comparison_missing\": false,\n  \"self_test_tts_fingerprint_mismatch\": false,\n  \"self_test_rubber_stamped_tts\": false,\n  \"self_test_rubber_stamped_mobile\": false,\n  \"self_test_short_mobile_session\": false,\n  \"self_test_missing_challenge\": false,\n  \"self_test_stale_challenge\": false,\n  \"self_test_stale_challenge_packet\": false,\n  \"self_test_challenge_not_visible\": false,\n  \"self_test_challenge_asset_missing\": false,\n  \"expected_rejected\": true,\n  \"wrote_status\": false,\n  \"errors\": 3,\n  \"warnings\": 1,\n  \"substance_guard_pass\": false,\n  \"substance_guard_blockers\": 2,\n  \"manual_session_challenge_pass\": true,\n  \"manual_session_challenge_blockers\": 0,\n  \"manual_session_challenge_freshness_pass\": true,\n  \"manual_session_challenge_freshness_blockers\": 0,\n  \"manual_session_challenge_asset_binding_pass\": true,\n  \"manual_session_challenge_asset_binding_blockers\": 0,\n  \"gates\": {\n    \"MANUAL-001\": \"pass\",\n    \"MANUAL-002\": \"pass\",\n    \"MANUAL-003\": \"pending\"\n  }\n}",
+      "stderr_tail": ""
+    },
+    "mobile_viewport_out_of_range_self_test": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/import-part1-manual-evidence.mjs --self-test-mobile-viewport-out-of-range",
+      "exit_code": 0,
+      "parsed": {
+        "valid_structure": false,
+        "public_test_ready": false,
+        "dry_run": true,
+        "self_test": false,
+        "self_test_invalid": false,
+        "self_test_template_only": false,
+        "self_test_unlinked_asset": false,
+        "self_test_linked_asset": false,
+        "self_test_low_tts_average": false,
+        "self_test_critical_tts_defect": false,
+        "self_test_regeneration_no_notes": false,
+        "self_test_regeneration_unknown_decision": false,
+        "self_test_mobile_low_score": false,
+        "self_test_mobile_audio_fail": false,
+        "self_test_mobile_viewport_out_of_range": true,
+        "self_test_stale_packet": false,
+        "self_test_future_timestamp": false,
+        "self_test_reverse_timestamp": false,
+        "self_test_tts_comparison_missing": false,
+        "self_test_tts_fingerprint_mismatch": false,
+        "self_test_rubber_stamped_tts": false,
+        "self_test_rubber_stamped_mobile": false,
+        "self_test_short_mobile_session": false,
+        "self_test_missing_challenge": false,
+        "self_test_stale_challenge": false,
+        "self_test_stale_challenge_packet": false,
+        "self_test_challenge_not_visible": false,
+        "self_test_challenge_asset_missing": false,
+        "expected_rejected": true,
+        "wrote_status": false,
+        "errors": 3,
+        "warnings": 1,
+        "substance_guard_pass": false,
+        "substance_guard_blockers": 3,
+        "manual_session_challenge_pass": true,
+        "manual_session_challenge_blockers": 0,
+        "manual_session_challenge_freshness_pass": true,
+        "manual_session_challenge_freshness_blockers": 0,
+        "manual_session_challenge_asset_binding_pass": true,
+        "manual_session_challenge_asset_binding_blockers": 0,
+        "gates": {
+          "MANUAL-001": "pass",
+          "MANUAL-002": "pass",
+          "MANUAL-003": "pending"
+        }
+      },
+      "stdout_tail": "_timestamp\": false,\n  \"self_test_tts_comparison_missing\": false,\n  \"self_test_tts_fingerprint_mismatch\": false,\n  \"self_test_rubber_stamped_tts\": false,\n  \"self_test_rubber_stamped_mobile\": false,\n  \"self_test_short_mobile_session\": false,\n  \"self_test_missing_challenge\": false,\n  \"self_test_stale_challenge\": false,\n  \"self_test_stale_challenge_packet\": false,\n  \"self_test_challenge_not_visible\": false,\n  \"self_test_challenge_asset_missing\": false,\n  \"expected_rejected\": true,\n  \"wrote_status\": false,\n  \"errors\": 3,\n  \"warnings\": 1,\n  \"substance_guard_pass\": false,\n  \"substance_guard_blockers\": 3,\n  \"manual_session_challenge_pass\": true,\n  \"manual_session_challenge_blockers\": 0,\n  \"manual_session_challenge_freshness_pass\": true,\n  \"manual_session_challenge_freshness_blockers\": 0,\n  \"manual_session_challenge_asset_binding_pass\": true,\n  \"manual_session_challenge_asset_binding_blockers\": 0,\n  \"gates\": {\n    \"MANUAL-001\": \"pass\",\n    \"MANUAL-002\": \"pass\",\n    \"MANUAL-003\": \"pending\"\n  }\n}",
+      "stderr_tail": ""
+    },
+    "invalid_self_test": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/import-part1-manual-evidence.mjs --self-test-invalid",
+      "exit_code": 0,
+      "parsed": {
+        "valid_structure": false,
+        "public_test_ready": false,
+        "dry_run": true,
+        "self_test": false,
+        "self_test_invalid": true,
+        "self_test_template_only": false,
+        "self_test_unlinked_asset": false,
+        "self_test_linked_asset": false,
+        "self_test_low_tts_average": false,
+        "self_test_critical_tts_defect": false,
+        "self_test_regeneration_no_notes": false,
+        "self_test_regeneration_unknown_decision": false,
+        "self_test_mobile_low_score": false,
+        "self_test_mobile_audio_fail": false,
+        "self_test_mobile_viewport_out_of_range": false,
+        "self_test_stale_packet": false,
+        "self_test_future_timestamp": false,
+        "self_test_reverse_timestamp": false,
+        "self_test_tts_comparison_missing": false,
+        "self_test_tts_fingerprint_mismatch": false,
+        "self_test_rubber_stamped_tts": false,
+        "self_test_rubber_stamped_mobile": false,
+        "self_test_short_mobile_session": false,
+        "self_test_missing_challenge": false,
+        "self_test_stale_challenge": false,
+        "self_test_stale_challenge_packet": false,
+        "self_test_challenge_not_visible": false,
+        "self_test_challenge_asset_missing": false,
+        "expected_rejected": true,
+        "wrote_status": false,
+        "errors": 6,
+        "warnings": 16,
+        "substance_guard_pass": false,
+        "substance_guard_blockers": 9,
+        "manual_session_challenge_pass": true,
+        "manual_session_challenge_blockers": 0,
+        "manual_session_challenge_freshness_pass": true,
+        "manual_session_challenge_freshness_blockers": 0,
+        "manual_session_challenge_asset_binding_pass": false,
+        "manual_session_challenge_asset_binding_blockers": 1,
+        "gates": {
+          "MANUAL-001": "fail",
+          "MANUAL-002": "pending",
+          "MANUAL-003": "pending"
+        }
+      },
+      "stdout_tail": "stamp\": false,\n  \"self_test_tts_comparison_missing\": false,\n  \"self_test_tts_fingerprint_mismatch\": false,\n  \"self_test_rubber_stamped_tts\": false,\n  \"self_test_rubber_stamped_mobile\": false,\n  \"self_test_short_mobile_session\": false,\n  \"self_test_missing_challenge\": false,\n  \"self_test_stale_challenge\": false,\n  \"self_test_stale_challenge_packet\": false,\n  \"self_test_challenge_not_visible\": false,\n  \"self_test_challenge_asset_missing\": false,\n  \"expected_rejected\": true,\n  \"wrote_status\": false,\n  \"errors\": 6,\n  \"warnings\": 16,\n  \"substance_guard_pass\": false,\n  \"substance_guard_blockers\": 9,\n  \"manual_session_challenge_pass\": true,\n  \"manual_session_challenge_blockers\": 0,\n  \"manual_session_challenge_freshness_pass\": true,\n  \"manual_session_challenge_freshness_blockers\": 0,\n  \"manual_session_challenge_asset_binding_pass\": false,\n  \"manual_session_challenge_asset_binding_blockers\": 1,\n  \"gates\": {\n    \"MANUAL-001\": \"fail\",\n    \"MANUAL-002\": \"pending\",\n    \"MANUAL-003\": \"pending\"\n  }\n}",
+      "stderr_tail": ""
+    },
+    "unlinked_asset_self_test": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/import-part1-manual-evidence.mjs --self-test-unlinked-asset",
+      "exit_code": 0,
+      "parsed": {
+        "valid_structure": false,
+        "public_test_ready": false,
+        "dry_run": true,
+        "self_test": false,
+        "self_test_invalid": false,
+        "self_test_template_only": false,
+        "self_test_unlinked_asset": true,
+        "self_test_linked_asset": false,
+        "self_test_low_tts_average": false,
+        "self_test_critical_tts_defect": false,
+        "self_test_regeneration_no_notes": false,
+        "self_test_regeneration_unknown_decision": false,
+        "self_test_mobile_low_score": false,
+        "self_test_mobile_audio_fail": false,
+        "self_test_mobile_viewport_out_of_range": false,
+        "self_test_stale_packet": false,
+        "self_test_future_timestamp": false,
+        "self_test_reverse_timestamp": false,
+        "self_test_tts_comparison_missing": false,
+        "self_test_tts_fingerprint_mismatch": false,
+        "self_test_rubber_stamped_tts": false,
+        "self_test_rubber_stamped_mobile": false,
+        "self_test_short_mobile_session": false,
+        "self_test_missing_challenge": false,
+        "self_test_stale_challenge": false,
+        "self_test_stale_challenge_packet": false,
+        "self_test_challenge_not_visible": false,
+        "self_test_challenge_asset_missing": false,
+        "expected_rejected": true,
+        "wrote_status": false,
+        "errors": 5,
+        "warnings": 1,
+        "substance_guard_pass": false,
+        "substance_guard_blockers": 3,
+        "manual_session_challenge_pass": true,
+        "manual_session_challenge_blockers": 0,
+        "manual_session_challenge_freshness_pass": true,
+        "manual_session_challenge_freshness_blockers": 0,
+        "manual_session_challenge_asset_binding_pass": false,
+        "manual_session_challenge_asset_binding_blockers": 1,
+        "gates": {
+          "MANUAL-001": "pass",
+          "MANUAL-002": "pass",
+          "MANUAL-003": "pending"
+        }
+      },
+      "stdout_tail": "timestamp\": false,\n  \"self_test_tts_comparison_missing\": false,\n  \"self_test_tts_fingerprint_mismatch\": false,\n  \"self_test_rubber_stamped_tts\": false,\n  \"self_test_rubber_stamped_mobile\": false,\n  \"self_test_short_mobile_session\": false,\n  \"self_test_missing_challenge\": false,\n  \"self_test_stale_challenge\": false,\n  \"self_test_stale_challenge_packet\": false,\n  \"self_test_challenge_not_visible\": false,\n  \"self_test_challenge_asset_missing\": false,\n  \"expected_rejected\": true,\n  \"wrote_status\": false,\n  \"errors\": 5,\n  \"warnings\": 1,\n  \"substance_guard_pass\": false,\n  \"substance_guard_blockers\": 3,\n  \"manual_session_challenge_pass\": true,\n  \"manual_session_challenge_blockers\": 0,\n  \"manual_session_challenge_freshness_pass\": true,\n  \"manual_session_challenge_freshness_blockers\": 0,\n  \"manual_session_challenge_asset_binding_pass\": false,\n  \"manual_session_challenge_asset_binding_blockers\": 1,\n  \"gates\": {\n    \"MANUAL-001\": \"pass\",\n    \"MANUAL-002\": \"pass\",\n    \"MANUAL-003\": \"pending\"\n  }\n}",
+      "stderr_tail": ""
+    },
+    "stale_packet_self_test": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/import-part1-manual-evidence.mjs --self-test-stale-packet",
+      "exit_code": 0,
+      "parsed": {
+        "valid_structure": false,
+        "public_test_ready": false,
+        "dry_run": true,
+        "self_test": false,
+        "self_test_invalid": false,
+        "self_test_template_only": false,
+        "self_test_unlinked_asset": false,
+        "self_test_linked_asset": false,
+        "self_test_low_tts_average": false,
+        "self_test_critical_tts_defect": false,
+        "self_test_regeneration_no_notes": false,
+        "self_test_regeneration_unknown_decision": false,
+        "self_test_mobile_low_score": false,
+        "self_test_mobile_audio_fail": false,
+        "self_test_mobile_viewport_out_of_range": false,
+        "self_test_stale_packet": true,
+        "self_test_future_timestamp": false,
+        "self_test_reverse_timestamp": false,
+        "self_test_tts_comparison_missing": false,
+        "self_test_tts_fingerprint_mismatch": false,
+        "self_test_rubber_stamped_tts": false,
+        "self_test_rubber_stamped_mobile": false,
+        "self_test_short_mobile_session": false,
+        "self_test_missing_challenge": false,
+        "self_test_stale_challenge": false,
+        "self_test_stale_challenge_packet": false,
+        "self_test_challenge_not_visible": false,
+        "self_test_challenge_asset_missing": false,
+        "expected_rejected": true,
+        "wrote_status": false,
+        "errors": 2,
+        "warnings": 0,
+        "substance_guard_pass": true,
+        "substance_guard_blockers": 0,
+        "manual_session_challenge_pass": true,
+        "manual_session_challenge_blockers": 0,
+        "manual_session_challenge_freshness_pass": true,
+        "manual_session_challenge_freshness_blockers": 0,
+        "manual_session_challenge_asset_binding_pass": true,
+        "manual_session_challenge_asset_binding_blockers": 0,
+        "gates": {
+          "MANUAL-001": "pass",
+          "MANUAL-002": "pass",
+          "MANUAL-003": "pass"
+        }
+      },
+      "stdout_tail": "erse_timestamp\": false,\n  \"self_test_tts_comparison_missing\": false,\n  \"self_test_tts_fingerprint_mismatch\": false,\n  \"self_test_rubber_stamped_tts\": false,\n  \"self_test_rubber_stamped_mobile\": false,\n  \"self_test_short_mobile_session\": false,\n  \"self_test_missing_challenge\": false,\n  \"self_test_stale_challenge\": false,\n  \"self_test_stale_challenge_packet\": false,\n  \"self_test_challenge_not_visible\": false,\n  \"self_test_challenge_asset_missing\": false,\n  \"expected_rejected\": true,\n  \"wrote_status\": false,\n  \"errors\": 2,\n  \"warnings\": 0,\n  \"substance_guard_pass\": true,\n  \"substance_guard_blockers\": 0,\n  \"manual_session_challenge_pass\": true,\n  \"manual_session_challenge_blockers\": 0,\n  \"manual_session_challenge_freshness_pass\": true,\n  \"manual_session_challenge_freshness_blockers\": 0,\n  \"manual_session_challenge_asset_binding_pass\": true,\n  \"manual_session_challenge_asset_binding_blockers\": 0,\n  \"gates\": {\n    \"MANUAL-001\": \"pass\",\n    \"MANUAL-002\": \"pass\",\n    \"MANUAL-003\": \"pass\"\n  }\n}",
+      "stderr_tail": ""
+    },
+    "future_timestamp_self_test": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/import-part1-manual-evidence.mjs --self-test-future-timestamp",
+      "exit_code": 0,
+      "parsed": {
+        "valid_structure": false,
+        "public_test_ready": false,
+        "dry_run": true,
+        "self_test": false,
+        "self_test_invalid": false,
+        "self_test_template_only": false,
+        "self_test_unlinked_asset": false,
+        "self_test_linked_asset": false,
+        "self_test_low_tts_average": false,
+        "self_test_critical_tts_defect": false,
+        "self_test_regeneration_no_notes": false,
+        "self_test_regeneration_unknown_decision": false,
+        "self_test_mobile_low_score": false,
+        "self_test_mobile_audio_fail": false,
+        "self_test_mobile_viewport_out_of_range": false,
+        "self_test_stale_packet": false,
+        "self_test_future_timestamp": true,
+        "self_test_reverse_timestamp": false,
+        "self_test_tts_comparison_missing": false,
+        "self_test_tts_fingerprint_mismatch": false,
+        "self_test_rubber_stamped_tts": false,
+        "self_test_rubber_stamped_mobile": false,
+        "self_test_short_mobile_session": false,
+        "self_test_missing_challenge": false,
+        "self_test_stale_challenge": false,
+        "self_test_stale_challenge_packet": false,
+        "self_test_challenge_not_visible": false,
+        "self_test_challenge_asset_missing": false,
+        "expected_rejected": true,
+        "wrote_status": false,
+        "errors": 4,
+        "warnings": 3,
+        "substance_guard_pass": false,
+        "substance_guard_blockers": 1,
+        "manual_session_challenge_pass": true,
+        "manual_session_challenge_blockers": 0,
+        "manual_session_challenge_freshness_pass": true,
+        "manual_session_challenge_freshness_blockers": 0,
+        "manual_session_challenge_asset_binding_pass": true,
+        "manual_session_challenge_asset_binding_blockers": 0,
+        "gates": {
+          "MANUAL-001": "pass",
+          "MANUAL-002": "pass",
+          "MANUAL-003": "pending"
+        }
+      },
+      "stdout_tail": "_timestamp\": false,\n  \"self_test_tts_comparison_missing\": false,\n  \"self_test_tts_fingerprint_mismatch\": false,\n  \"self_test_rubber_stamped_tts\": false,\n  \"self_test_rubber_stamped_mobile\": false,\n  \"self_test_short_mobile_session\": false,\n  \"self_test_missing_challenge\": false,\n  \"self_test_stale_challenge\": false,\n  \"self_test_stale_challenge_packet\": false,\n  \"self_test_challenge_not_visible\": false,\n  \"self_test_challenge_asset_missing\": false,\n  \"expected_rejected\": true,\n  \"wrote_status\": false,\n  \"errors\": 4,\n  \"warnings\": 3,\n  \"substance_guard_pass\": false,\n  \"substance_guard_blockers\": 1,\n  \"manual_session_challenge_pass\": true,\n  \"manual_session_challenge_blockers\": 0,\n  \"manual_session_challenge_freshness_pass\": true,\n  \"manual_session_challenge_freshness_blockers\": 0,\n  \"manual_session_challenge_asset_binding_pass\": true,\n  \"manual_session_challenge_asset_binding_blockers\": 0,\n  \"gates\": {\n    \"MANUAL-001\": \"pass\",\n    \"MANUAL-002\": \"pass\",\n    \"MANUAL-003\": \"pending\"\n  }\n}",
+      "stderr_tail": ""
+    },
+    "reverse_timestamp_self_test": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/import-part1-manual-evidence.mjs --self-test-reverse-timestamp",
+      "exit_code": 0,
+      "parsed": {
+        "valid_structure": false,
+        "public_test_ready": false,
+        "dry_run": true,
+        "self_test": false,
+        "self_test_invalid": false,
+        "self_test_template_only": false,
+        "self_test_unlinked_asset": false,
+        "self_test_linked_asset": false,
+        "self_test_low_tts_average": false,
+        "self_test_critical_tts_defect": false,
+        "self_test_regeneration_no_notes": false,
+        "self_test_regeneration_unknown_decision": false,
+        "self_test_mobile_low_score": false,
+        "self_test_mobile_audio_fail": false,
+        "self_test_mobile_viewport_out_of_range": false,
+        "self_test_stale_packet": false,
+        "self_test_future_timestamp": false,
+        "self_test_reverse_timestamp": true,
+        "self_test_tts_comparison_missing": false,
+        "self_test_tts_fingerprint_mismatch": false,
+        "self_test_rubber_stamped_tts": false,
+        "self_test_rubber_stamped_mobile": false,
+        "self_test_short_mobile_session": false,
+        "self_test_missing_challenge": false,
+        "self_test_stale_challenge": false,
+        "self_test_stale_challenge_packet": false,
+        "self_test_challenge_not_visible": false,
+        "self_test_challenge_asset_missing": false,
+        "expected_rejected": true,
+        "wrote_status": false,
+        "errors": 4,
+        "warnings": 4,
+        "substance_guard_pass": false,
+        "substance_guard_blockers": 2,
+        "manual_session_challenge_pass": true,
+        "manual_session_challenge_blockers": 0,
+        "manual_session_challenge_freshness_pass": true,
+        "manual_session_challenge_freshness_blockers": 0,
+        "manual_session_challenge_asset_binding_pass": true,
+        "manual_session_challenge_asset_binding_blockers": 0,
+        "gates": {
+          "MANUAL-001": "pass",
+          "MANUAL-002": "pass",
+          "MANUAL-003": "pending"
+        }
+      },
+      "stdout_tail": "e_timestamp\": true,\n  \"self_test_tts_comparison_missing\": false,\n  \"self_test_tts_fingerprint_mismatch\": false,\n  \"self_test_rubber_stamped_tts\": false,\n  \"self_test_rubber_stamped_mobile\": false,\n  \"self_test_short_mobile_session\": false,\n  \"self_test_missing_challenge\": false,\n  \"self_test_stale_challenge\": false,\n  \"self_test_stale_challenge_packet\": false,\n  \"self_test_challenge_not_visible\": false,\n  \"self_test_challenge_asset_missing\": false,\n  \"expected_rejected\": true,\n  \"wrote_status\": false,\n  \"errors\": 4,\n  \"warnings\": 4,\n  \"substance_guard_pass\": false,\n  \"substance_guard_blockers\": 2,\n  \"manual_session_challenge_pass\": true,\n  \"manual_session_challenge_blockers\": 0,\n  \"manual_session_challenge_freshness_pass\": true,\n  \"manual_session_challenge_freshness_blockers\": 0,\n  \"manual_session_challenge_asset_binding_pass\": true,\n  \"manual_session_challenge_asset_binding_blockers\": 0,\n  \"gates\": {\n    \"MANUAL-001\": \"pass\",\n    \"MANUAL-002\": \"pass\",\n    \"MANUAL-003\": \"pending\"\n  }\n}",
+      "stderr_tail": ""
+    },
+    "asset_audit": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/audit-part1-manual-evidence-assets.mjs",
+      "exit_code": 0,
+      "parsed": {
+        "pass": true,
+        "ready_for_manual_003_hash_entry": false,
+        "files": 0,
+        "screenshots": 0,
+        "videos": 0,
+        "public_go_allowed": false,
+        "json": "docs\\ops\\PART1_MANUAL_EVIDENCE_ASSET_AUDIT.json",
+        "markdown": "docs\\ops\\PART1_MANUAL_EVIDENCE_ASSET_AUDIT.md"
+      },
+      "stdout_tail": "{\n  \"pass\": true,\n  \"ready_for_manual_003_hash_entry\": false,\n  \"files\": 0,\n  \"screenshots\": 0,\n  \"videos\": 0,\n  \"public_go_allowed\": false,\n  \"json\": \"docs\\\\ops\\\\PART1_MANUAL_EVIDENCE_ASSET_AUDIT.json\",\n  \"markdown\": \"docs\\\\ops\\\\PART1_MANUAL_EVIDENCE_ASSET_AUDIT.md\"\n}",
+      "stderr_tail": ""
+    },
+    "post_manual_contract": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/verify-part1-post-manual-98-status.mjs --contract",
+      "exit_code": 0,
+      "parsed": {
+        "command": "npm run qa:part1:post-manual-98 -- --input docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json",
+        "input_schema": "donggrol.part1.director_98_post_manual_status.v1",
+        "audit_schema": "donggrol.part1.post_manual_98_status_audit.v1",
+        "output_when_not_self_test": [
+          "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.json",
+          "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.md"
+        ],
+        "required_lenses": [
+          "executive_game_director",
+          "narrative_storyline_director",
+          "systems_gameplay_director",
+          "ux_mobile_director",
+          "release_qa_director",
+          "gemini_technical_reviewer"
+        ],
+        "required_top_level_fields": {
+          "schema": "donggrol.part1.director_98_post_manual_status.v1",
+          "generated_at": "ISO-8601 timestamp, not in the future, newer than manual status and public gate audit",
+          "review_source_fingerprint": "must exactly match current manual status, public gate audit, asset manifest, release audit, and current 20-year council source hashes",
+          "public_go_status": "all_lenses_98_plus_confirmed",
+          "all_lenses_98_plus": true,
+          "release_go_allowed": true,
+          "p1_findings": [],
+          "required_follow_up": []
+        },
+        "score_contract": {
+          "one_score_per_required_lens": true,
+          "flash_score_minimum": 98,
+          "pro_score_minimum": 98,
+          "is_98_plus": true,
+          "findings": "empty or no P1/critical/blocker findings",
+          "evidence_must_include_all": [
+            "automatic QA/gate/score/audit evidence with a concrete PART1_* artifact or AUTO-001 reference",
+            "current 20-year director council 98+ evidence with PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW reference",
+            "human TTS/audio listening evidence with PART1_MANUAL_PUBLIC_TEST_STATUS, PART1_TTS_20LINE_AUDIO_READINESS, or MANUAL-001 reference",
+            "physical mobile/device/audio unlock evidence with MANUAL-003, PART1_MANUAL_EVIDENCE_ASSET_MANIFEST/AUDIT, or SHA-256 linked asset reference"
+          ]
+        },
+        "preconditions": {
+          "manual_public_test_status": "decision=go, public_test_ready=true, MANUAL-001/002/003 pass",
+          "public_gate_audit": "automatic_gates_passed=true, release_candidate_fresh=true, MANUAL-001/002/003 pass signals present"
+        },
+        "negative_self_tests": {
+          "generic_evidence": "rejects good-sounding but non-artifact evidence",
+          "stale_review_fingerprint": "rejects review output whose source fingerprint does not match current manual/gate/asset/release/current-council evidence",
+          "low_score": "rejects any lens below 98 or not marked is_98_plus",
+          "p1_finding": "rejects any P1/critical/blocker finding",
+          "required_follow_up": "rejects unresolved required follow-up items",
+          "unexpected_lens": "rejects extra lenses so P1/critical/blocker findings cannot be hidden outside the required six-lens rubric"
+        },
+        "example_status_shape": {
+          "schema": "donggrol.part1.director_98_post_manual_status.v1",
+          "generated_at": "2026-05-29T12:10:00.000Z",
+          "review_source_fingerprint": {
+            "manual_public_test_status_sha256": "efd437a4032c9d7cd83e4fd2cd07f0bc202ab3de52bbb4a0e06303fa0d2af2ab",
+            "manual_public_test_status_updated_at": "2026-05-29T12:00:00.000Z",
+            "public_gate_audit_sha256": "3f5e613406be1081c01bc77303b9b0e5b46cb160ecd338588842c667e4226240",
+            "public_gate_audit_generated_at": "2026-05-29T12:05:00.000Z",
+            "manual_asset_manifest_sha256": "14508bbe9287607846c087ea2c21d5a63fc679e18ce073947304b7b2dc7e7822",
+            "manual_asset_manifest_generated_at": "2026-05-29T12:01:00.000Z",
+            "release_candidate_audit_sha256": "9489f0f66d2c4b1fe00e3a2a21c04ba00dc240126738dbfae372ae6882b1b1d4",
+            "release_candidate_audit_generated_at": "2026-05-29T12:06:00.000Z",
+            "current_20year_council_sha256": "96dca05a51e069e8e02d729a3b6fb228cd88235b6c486a365554391b64442ccb",
+            "current_20year_council_generated_at": "2026-05-29T12:07:00.000Z"
+          },
+          "public_go_status": "all_lenses_98_plus_confirmed",
+          "all_lenses_98_plus": true,
+          "release_go_allowed": true,
+          "scores": [
+            {
+              "lens": "executive_game_director",
+              "flash_score": 98,
+              "pro_score": 98,
+              "is_98_plus": true,
+              "evidence": [
+                "self-test automatic QA artifact: docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json AUTO-001 pass",
+                "self-test current 20-year council artifact: docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.json current council 98+ pass",
+                "self-test manual TTS listening evidence: docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json MANUAL-001 pass",
+                "self-test physical mobile/audio evidence: docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json MANUAL-003 SHA-256 linked asset pass"
+              ],
+              "findings": []
+            },
+            {
+              "lens": "narrative_storyline_director",
+              "flash_score": 98,
+              "pro_score": 98,
+              "is_98_plus": true,
+              "evidence": [
+                "self-test automatic QA artifact: docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json AUTO-001 pass",
+                "self-test current 20-year council artifact: docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.json current council 98+ pass",
+                "self-test manual TTS listening evidence: docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json MANUAL-001 pass",
+                "self-test physical mobile/audio evidence: docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json MANUAL-003 SHA-256 linked asset pass"
+              ],
+              "findings": []
+            },
+            {
+              "lens": "systems_gameplay_director",
+              "flash_score": 98,
+              "pro_score": 98,
+              "is_98_plus": true,
+              "evidence": [
+                "self-test automatic QA artifact: docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json AUTO-001 pass",
+                "self-test current 20-year council artifact: docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.json current council 98+ pass",
+                "self-test manual TTS listening evidence: docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json MANUAL-001 pass",
+                "self-test physical mobile/audio evidence: docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json MANUAL-003 SHA-256 linked asset pass"
+              ],
+              "findings": []
+            },
+            {
+              "lens": "ux_mobile_director",
+              "flash_score": 98,
+              "pro_score": 98,
+              "is_98_plus": true,
+              "evidence": [
+                "self-test automatic QA artifact: docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json AUTO-001 pass",
+                "self-test current 20-year council artifact: docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.json current council 98+ pass",
+                "self-test manual TTS listening evidence: docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json MANUAL-001 pass",
+                "self-test physical mobile/audio evidence: docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json MANUAL-003 SHA-256 linked asset pass"
+              ],
+              "findings": []
+            },
+            {
+              "lens": "release_qa_director",
+              "flash_score": 98,
+              "pro_score": 98,
+              "is_98_plus": true,
+              "evidence": [
+                "self-test automatic QA artifact: docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json AUTO-001 pass",
+                "self-test current 20-year council artifact: docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.json current council 98+ pass",
+                "self-test manual TTS listening evidence: docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json MANUAL-001 pass",
+                "self-test physical mobile/audio evidence: docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json MANUAL-003 SHA-256 linked asset pass"
+              ],
+              "findings": []
+            },
+            {
+              "lens": "gemini_technical_reviewer",
+              "flash_score": 98,
+              "pro_score": 98,
+              "is_98_plus": true,
+              "evidence": [
+                "self-test automatic QA artifact: docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json AUTO-001 pass",
+                "self-test current 20-year council artifact: docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.json current council 98+ pass",
+                "self-test manual TTS listening evidence: docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json MANUAL-001 pass",
+                "self-test physical mobile/audio evidence: docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json MANUAL-003 SHA-256 linked asset pass"
+              ],
+              "findings": []
+            }
+          ],
+          "p1_findings": [],
+          "p2_findings": [],
+          "required_follow_up": []
+        },
+        "human_summary_ko": "수동 증거 후 98+ 상태 파일은 점수 주장만으로 통과할 수 없다. 모든 렌즈가 자동 QA, 사람 TTS 청취, 실제 모바일/audio 증거를 구체 산출물 또는 MANUAL 게이트와 함께 인용해야 한다."
+      },
+      "stdout_tail": "-003 SHA-256 linked asset pass\"\n        ],\n        \"findings\": []\n      },\n      {\n        \"lens\": \"gemini_technical_reviewer\",\n        \"flash_score\": 98,\n        \"pro_score\": 98,\n        \"is_98_plus\": true,\n        \"evidence\": [\n          \"self-test automatic QA artifact: docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json AUTO-001 pass\",\n          \"self-test current 20-year council artifact: docs/ops/PART1_20YEAR_GAME_DIRECTOR_CURRENT_98_REVIEW.json current council 98+ pass\",\n          \"self-test manual TTS listening evidence: docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json MANUAL-001 pass\",\n          \"self-test physical mobile/audio evidence: docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json MANUAL-003 SHA-256 linked asset pass\"\n        ],\n        \"findings\": []\n      }\n    ],\n    \"p1_findings\": [],\n    \"p2_findings\": [],\n    \"required_follow_up\": []\n  },\n  \"human_summary_ko\": \"수동 증거 후 98+ 상태 파일은 점수 주장만으로 통과할 수 없다. 모든 렌즈가 자동 QA, 사람 TTS 청취, 실제 모바일/audio 증거를 구체 산출물 또는 MANUAL 게이트와 함께 인용해야 한다.\"\n}",
+      "stderr_tail": ""
+    },
+    "post_manual_stale_review_fingerprint_self_test": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/verify-part1-post-manual-98-status.mjs --self-test-stale-review-fingerprint",
+      "exit_code": 0,
+      "parsed": {
+        "pass": false,
+        "errors": 1,
+        "warnings": 0,
+        "manual_pass": true,
+        "gate_ready": true,
+        "self_test_all_ready": false,
+        "self_test_generic_evidence": false,
+        "self_test_stale_review_fingerprint": true,
+        "self_test_low_score": false,
+        "self_test_p1_finding": false,
+        "self_test_required_follow_up": false,
+        "self_test_unexpected_lens": false,
+        "expected_rejected": true,
+        "json": null,
+        "markdown": null
+      },
+      "stdout_tail": "{\n  \"pass\": false,\n  \"errors\": 1,\n  \"warnings\": 0,\n  \"manual_pass\": true,\n  \"gate_ready\": true,\n  \"self_test_all_ready\": false,\n  \"self_test_generic_evidence\": false,\n  \"self_test_stale_review_fingerprint\": true,\n  \"self_test_low_score\": false,\n  \"self_test_p1_finding\": false,\n  \"self_test_required_follow_up\": false,\n  \"self_test_unexpected_lens\": false,\n  \"expected_rejected\": true,\n  \"json\": null,\n  \"markdown\": null\n}",
+      "stderr_tail": ""
+    },
+    "post_manual_review_packet": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/write-part1-post-manual-review-packet.mjs",
+      "exit_code": 0,
+      "parsed": {
+        "schema": "donggrol.part1.post_manual_98_review_packet.v2",
+        "ready_for_post_manual_review": false,
+        "output_artifact": "docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json",
+        "json": "docs\\ops\\PART1_POST_MANUAL_98_REVIEW_PACKET.json",
+        "markdown": "docs\\ops\\PART1_POST_MANUAL_98_REVIEW_PACKET.md"
+      },
+      "stdout_tail": "{\n  \"schema\": \"donggrol.part1.post_manual_98_review_packet.v2\",\n  \"ready_for_post_manual_review\": false,\n  \"output_artifact\": \"docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json\",\n  \"json\": \"docs\\\\ops\\\\PART1_POST_MANUAL_98_REVIEW_PACKET.json\",\n  \"markdown\": \"docs\\\\ops\\\\PART1_POST_MANUAL_98_REVIEW_PACKET.md\"\n}",
+      "stderr_tail": ""
+    },
+    "post_manual_review_packet_audit": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/audit-part1-post-manual-review-packet.mjs",
+      "exit_code": 0,
+      "parsed": {
+        "pass": true,
+        "checks": 9,
+        "failed": 0,
+        "ready_for_post_manual_review": false,
+        "json": "docs\\ops\\PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.json",
+        "markdown": "docs\\ops\\PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.md"
+      },
+      "stdout_tail": "{\n  \"pass\": true,\n  \"checks\": 9,\n  \"failed\": 0,\n  \"ready_for_post_manual_review\": false,\n  \"json\": \"docs\\\\ops\\\\PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.json\",\n  \"markdown\": \"docs\\\\ops\\\\PART1_POST_MANUAL_98_REVIEW_PACKET_AUDIT.md\"\n}",
+      "stderr_tail": ""
+    },
+    "release_review_contract": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/apply-part1-release-review.mjs --contract",
+      "exit_code": 0,
+      "parsed": {
+        "command": "npm run ops:part1:apply-review -- --input docs/ops/PART1_RELEASE_REVIEW_RESULTS.json",
+        "input_schema": "donggrol.part1.release_review_results.v2",
+        "legacy_schema_accepted_as_non_go": "donggrol.part1.release_review_results.v1",
+        "writes_when_not_dry_run": [
+          "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+          "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md"
+        ],
+        "pass_criteria": {
+          "tts": "20/20 scored rows, average >= 90, critical defect count 0",
+          "regeneration": "waive_no_regeneration_needed or select_candidates with regeneration notes",
+          "mobile": "real-device notes present, viewport 360-430px, first-three-minute score >= 90, audio_unlock_result=pass, public_test_decision=go, chronological timestamps present, screenshot/video SHA-256 present, and at least one hash matches docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json"
+        },
+        "safety": "This legacy review importer cannot open Public GO from mobile notes alone. MANUAL-003 requires a manifest-linked screenshot/video hash."
+      },
+      "stdout_tail": "t1:apply-review -- --input docs/ops/PART1_RELEASE_REVIEW_RESULTS.json\",\n  \"input_schema\": \"donggrol.part1.release_review_results.v2\",\n  \"legacy_schema_accepted_as_non_go\": \"donggrol.part1.release_review_results.v1\",\n  \"writes_when_not_dry_run\": [\n    \"docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json\",\n    \"docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md\"\n  ],\n  \"pass_criteria\": {\n    \"tts\": \"20/20 scored rows, average >= 90, critical defect count 0\",\n    \"regeneration\": \"waive_no_regeneration_needed or select_candidates with regeneration notes\",\n    \"mobile\": \"real-device notes present, viewport 360-430px, first-three-minute score >= 90, audio_unlock_result=pass, public_test_decision=go, chronological timestamps present, screenshot/video SHA-256 present, and at least one hash matches docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json\"\n  },\n  \"safety\": \"This legacy review importer cannot open Public GO from mobile notes alone. MANUAL-003 requires a manifest-linked screenshot/video hash.\"\n}",
+      "stderr_tail": ""
+    },
+    "release_review_linked_asset_self_test": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/apply-part1-release-review.mjs --self-test-linked-asset",
+      "exit_code": 0,
+      "parsed": {
+        "pass": true,
+        "expected_rejected": false,
+        "public_test_ready": true,
+        "errors": [],
+        "warnings": [],
+        "gates": {
+          "MANUAL-001": "pass",
+          "MANUAL-002": "pass",
+          "MANUAL-003": "pass"
+        }
+      },
+      "stdout_tail": "{\n  \"pass\": true,\n  \"expected_rejected\": false,\n  \"public_test_ready\": true,\n  \"errors\": [],\n  \"warnings\": [],\n  \"gates\": {\n    \"MANUAL-001\": \"pass\",\n    \"MANUAL-002\": \"pass\",\n    \"MANUAL-003\": \"pass\"\n  }\n}",
+      "stderr_tail": ""
+    },
+    "release_review_unlinked_asset_self_test": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/apply-part1-release-review.mjs --self-test-unlinked-asset",
+      "exit_code": 0,
+      "parsed": {
+        "pass": true,
+        "expected_rejected": true,
+        "public_test_ready": false,
+        "errors": [
+          "MANUAL-003 requires a screenshot/video SHA-256 matching PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json"
+        ],
+        "warnings": [],
+        "gates": {
+          "MANUAL-001": "pass",
+          "MANUAL-002": "pass",
+          "MANUAL-003": "pending"
+        }
+      },
+      "stdout_tail": "{\n  \"pass\": true,\n  \"expected_rejected\": true,\n  \"public_test_ready\": false,\n  \"errors\": [\n    \"MANUAL-003 requires a screenshot/video SHA-256 matching PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json\"\n  ],\n  \"warnings\": [],\n  \"gates\": {\n    \"MANUAL-001\": \"pass\",\n    \"MANUAL-002\": \"pass\",\n    \"MANUAL-003\": \"pending\"\n  }\n}",
+      "stderr_tail": ""
+    },
+    "release_review_legacy_mobile_self_test": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/apply-part1-release-review.mjs --self-test-legacy-mobile",
+      "exit_code": 0,
+      "parsed": {
+        "pass": true,
+        "expected_rejected": true,
+        "public_test_ready": false,
+        "errors": [],
+        "warnings": [
+          "mobile test_started_at is required",
+          "mobile audio_unlock_observed_at is required",
+          "mobile screenshot_sha256 or video_sha256 is required"
+        ],
+        "gates": {
+          "MANUAL-001": "pass",
+          "MANUAL-002": "pass",
+          "MANUAL-003": "pending"
+        }
+      },
+      "stdout_tail": "{\n  \"pass\": true,\n  \"expected_rejected\": true,\n  \"public_test_ready\": false,\n  \"errors\": [],\n  \"warnings\": [\n    \"mobile test_started_at is required\",\n    \"mobile audio_unlock_observed_at is required\",\n    \"mobile screenshot_sha256 or video_sha256 is required\"\n  ],\n  \"gates\": {\n    \"MANUAL-001\": \"pass\",\n    \"MANUAL-002\": \"pass\",\n    \"MANUAL-003\": \"pending\"\n  }\n}",
+      "stderr_tail": ""
+    },
+    "public_gate_forged_manual_status_self_test": {
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/verify-part1-public-gates-v2.mjs --self-test-forged-manual-status",
+      "exit_code": 0,
+      "parsed": {
+        "expected_rejected": true,
+        "public_test_ready": false,
+        "public_gate_ready": false,
+        "manual_gate_statuses": {
+          "MANUAL-001": "fail",
+          "MANUAL-002": "fail",
+          "MANUAL-003": "fail"
+        },
+        "release_go_pass": false,
+        "release_go_allowed_by_freshness": false
+      },
+      "stdout_tail": "{\n  \"expected_rejected\": true,\n  \"public_test_ready\": false,\n  \"public_gate_ready\": false,\n  \"manual_gate_statuses\": {\n    \"MANUAL-001\": \"fail\",\n    \"MANUAL-002\": \"fail\",\n    \"MANUAL-003\": \"fail\"\n  },\n  \"release_go_pass\": false,\n  \"release_go_allowed_by_freshness\": false\n}",
+      "stderr_tail": ""
+    }
+  }
+}

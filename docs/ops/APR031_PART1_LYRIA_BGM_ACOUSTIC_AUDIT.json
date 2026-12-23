@@ -1,0 +1,27 @@
+{
+  "schema": "donggrol.apr031.part1_lyria_bgm_acoustic_audit.v1",
+  "generated_at": "2026-08-08T02:02:01.369Z",
+  "mode": "readiness",
+  "pass": true,
+  "candidate": null,
+  "probe_file": "public/generated/audio/bgm/P1/system/P1_BGM_01_BENEATH_THE_CONCRETE.mp3",
+  "metrics": {
+    "sample_rate_hz": 44100,
+    "channels": 2,
+    "decoded_frames": 3936384,
+    "duration_seconds": 89.2604,
+    "integrated_lufs": -13.794,
+    "peak_dbfs": 0.065,
+    "maximum_silence_seconds": 0.0521,
+    "silence_threshold_dbfs": -60,
+    "loop_seam_sample_delta": 0,
+    "loop_start_rms": 0.000162,
+    "loop_end_rms": 0.000357,
+    "loop_three_cycle_human_pass": false
+  },
+  "acoustic_status": "tool-ready",
+  "technical_status": "candidate-pending",
+  "human_status": "pending",
+  "release_go_allowed": false,
+  "errors": []
+}

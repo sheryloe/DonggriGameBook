@@ -1,12 +1,13 @@
 ﻿import { getChapterCatalogEntry } from "@donggrol/world-registry";
-import { PART1_ENDINGS, PART1_ENDING_ORDER } from "./part1Endings";
-import type { EndingId, GameContentPack } from "../types/game";
+import { PART1_ENDING_DISPLAY, PART1_ENDING_ORDER } from "./part1Endings";
+import type { EndingClosingScene, EndingId, GameContentPack } from "../types/game";
 
 export interface RuntimeEndingCard {
   ending_id: EndingId;
   chapter_id?: string;
   title: string;
   summary: string;
+  closing_scene?: EndingClosingScene;
   hint: string;
   art_key: string;
   thumb_key: string;
@@ -41,7 +42,7 @@ export function buildEndingVideoId(endingId: string): string {
 }
 
 function isPart1EndingId(endingId: EndingId): endingId is (typeof PART1_ENDING_ORDER)[number] {
-  return Object.prototype.hasOwnProperty.call(PART1_ENDINGS, endingId);
+  return Object.prototype.hasOwnProperty.call(PART1_ENDING_DISPLAY, endingId);
 }
 
 export function getEndingCardById(
@@ -51,15 +52,18 @@ export function getEndingCardById(
   chapterId?: string
 ): RuntimeEndingCard | null {
   if (isPart1EndingId(endingId)) {
-    const ending = PART1_ENDINGS[endingId];
+    const display = PART1_ENDING_DISPLAY[endingId];
+    const rule = content.chapters.CH05?.ending_matrix.find((candidate) => candidate.ending_id === endingId);
+    if (!rule) return null;
     return {
       ending_id: endingId,
       chapter_id: chapterId ?? "CH05",
-      title: ending.title,
-      summary: ending.summary,
-      hint: ending.hint,
-      art_key: ending.art_key,
-      thumb_key: ending.thumb_key,
+      title: rule.title,
+      summary: rule.summary,
+      closing_scene: rule.closing_scene,
+      hint: rule.hint,
+      art_key: display.art_key,
+      thumb_key: display.thumb_key,
       video_id: endingId,
       unlocked_at: unlockedAt,
       unlocked: Boolean(unlockedAt)
@@ -78,6 +82,7 @@ export function getEndingCardById(
       chapter_id: chapterId ?? chapterIdInPack,
       title: matchedRule.title || humanizeEndingId(endingId),
       summary: matchedRule.summary || `${humanizeEndingId(endingId)} 寃쎈줈??寃곕쭚?대떎.`,
+      closing_scene: matchedRule.closing_scene,
       hint: matchedRule.hint || `${humanizeEndingId(endingId)} ?닿툑 議곌굔???꾩쭅 異⑹”?섏? ?딆븯??`,
       art_key: buildEndingArtKey(endingId),
       thumb_key: buildEndingThumbKey(endingId),
@@ -134,6 +139,7 @@ export function collectPartEndingCards(
         chapter_id: chapterId,
         title: rule.title || humanizeEndingId(rule.ending_id),
         summary: rule.summary || `${humanizeEndingId(rule.ending_id)} ?붾뵫???꾨떖?덈떎.`,
+        closing_scene: rule.closing_scene,
         hint: rule.hint || `${humanizeEndingId(rule.ending_id)} ?붾뵫? ?꾩쭅 ?좉꺼 ?덈떎.`,
         art_key: buildEndingArtKey(rule.ending_id),
         thumb_key: buildEndingThumbKey(rule.ending_id),

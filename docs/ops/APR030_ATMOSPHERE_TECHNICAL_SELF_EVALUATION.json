@@ -1,0 +1,428 @@
+{
+  "schema": "donggrol.apr030.technical_self_evaluation.v7",
+  "generated_at": "2026-08-05T18:34:51.958Z",
+  "state": "automatic_technical_evaluation_only",
+  "technical_pass": true,
+  "release_pass": false,
+  "source_fingerprint": {
+    "algorithm": "sha256-path-bytes-content-v1",
+    "sha256": "7eb5775f638ee3123e2d8011cd8a9300e59b450f911f8941a7932296f6f97763",
+    "files": [
+      {
+        "path": "packages/app-runtime/src/narrative/atmosphere.ts",
+        "bytes": 26396,
+        "sha256": "8f6d324fd5af20779cf723170ca3c96c2e4b557c3d177010e63ff7a24080f00d"
+      },
+      {
+        "path": "packages/app-runtime/src/components/ChapterAtmosphere.tsx",
+        "bytes": 2242,
+        "sha256": "e33f5fe5c8de4f8d3db0c698ddefde8d8e9cf0d54ae7cca028550ee8553f7324"
+      },
+      {
+        "path": "packages/app-runtime/src/App.tsx",
+        "bytes": 109062,
+        "sha256": "75c5a7317d21f6565ef6dcb51909d0698a950a7659971579f4c3dc9427797fb7"
+      },
+      {
+        "path": "packages/app-runtime/src/styles/index.css",
+        "bytes": 70093,
+        "sha256": "f4f6bc6a948b92c23e157d7a76c1ad41f715e5b0f91a3abda373404e144ae381"
+      },
+      {
+        "path": "packages/app-runtime/src/components/RuntimeAudioController.tsx",
+        "bytes": 5148,
+        "sha256": "a4634212316fedd7c612f068cc9bb9617348662f802b3c10f1a61e5aeb660fda"
+      },
+      {
+        "path": "packages/app-runtime/src/engine/soundManager.ts",
+        "bytes": 18594,
+        "sha256": "a558a108183def7301c3f53b4187914bb0c6642010ea067d44d1d02a549e8540"
+      },
+      {
+        "path": "apps/part1/src/utils/atmosphere.ts",
+        "bytes": 10245,
+        "sha256": "cbefc35aef13c4bec14fc535e52611937c356ed8e44eb72d41634155a984cf7b"
+      },
+      {
+        "path": "apps/part1/src/components/AmbientFX.tsx",
+        "bytes": 4693,
+        "sha256": "87697c9f7f93e51964a131df447cdb6945257972447610dc21703603eae3bfe5"
+      },
+      {
+        "path": "apps/part1/src/App.tsx",
+        "bytes": 14885,
+        "sha256": "cd4217e6640e8381781ff6bd2273ad37c08f3c54cbeee42ca1326e9496f423e6"
+      },
+      {
+        "path": "apps/part1/src/index.css",
+        "bytes": 75230,
+        "sha256": "7652848d1b53b5d26b1d907a08dd3567e4f54f40c626db69b01101dbb3f32d4d"
+      },
+      {
+        "path": "apps/toss/src/TossPageFrame.tsx",
+        "bytes": 14498,
+        "sha256": "c878c9e384ded1d63d94b3a81bb1ca9ae01eb965579834d642b3394b9b9a0c4f"
+      },
+      {
+        "path": "apps/toss/src/styles.css",
+        "bytes": 8920,
+        "sha256": "0a5fbc849ebe7ec19d3986ab308408b9e7decf104ea187e8c704bdbbf53e9e52"
+      },
+      {
+        "path": "scripts/test-apr030-chapter-atmosphere.ts",
+        "bytes": 13710,
+        "sha256": "0a2f5b6386513165c5e57f9b08b2f091f0389618d203e24fb4599374d7c14c4d"
+      },
+      {
+        "path": "scripts/test-apr030-runtime-audio-recovery.ts",
+        "bytes": 3813,
+        "sha256": "8212114bef842298676520d6f4c900a2c41d30da68fa7b6733cff96a7711655c"
+      },
+      {
+        "path": "scripts/audit-apr030-chapter-atmosphere.mjs",
+        "bytes": 28997,
+        "sha256": "ef93b9e2e631f2a97fc7048b78ddde2c5e79e66d3cffa6f08e02d2df2ddfed75"
+      },
+      {
+        "path": "scripts/write-apr030-technical-self-evaluation.mjs",
+        "bytes": 29436,
+        "sha256": "fd43a5ed5efbc37eb630c9482e620a668f04264bff0954a6fb874c958a5918b0"
+      },
+      {
+        "path": "scripts/qa-apr029-p1-toss-readback-mobile.mjs",
+        "bytes": 27649,
+        "sha256": "87a4b34b0f94ae2234dbf87a21be1797fd3cfa68e57a463bb9b2d0a5bcaa7a4e"
+      },
+      {
+        "path": "scripts/lib/wave12-part-completion-seals.mjs",
+        "bytes": 42551,
+        "sha256": "46bd2ee25cb4b52522a646500bed8020e3a9829b7b67661339dc0498ac30546a"
+      },
+      {
+        "path": "package.json",
+        "bytes": 122170,
+        "sha256": "efbb937b665651a82f28cab3aa3fa1146fd31c209c138d444f6eb7e67fd6fe6c"
+      },
+      {
+        "path": "docs/ops/APR028_VOICEBOX_PRODUCTION_PLAN.json",
+        "bytes": 46783,
+        "sha256": "27fa600229c3774ada2e11a1573b9ab37f80a9b3fbe75e5aebb097c22bf2e67f"
+      },
+      {
+        "path": "public/runtime-content/part2-4-audio-manifest.json",
+        "bytes": 84443,
+        "sha256": "c7d15a22edb4d071176a2715f7ee450be65134a36b9bc75bc10e1fafb3b775c2"
+      },
+      {
+        "path": "docs/ops/WAVE12_P1_IMAGE_CANDIDATES.json",
+        "bytes": 38908,
+        "sha256": "ae64ed33ad170c0e798f4ce9d68de9ff844925615396680d4d3e1d1e369ad395"
+      },
+      {
+        "path": "docs/ops/WAVE12_P2_IMAGE_CANDIDATES.json",
+        "bytes": 30784,
+        "sha256": "33dbe4c849c19f24726c0d8f6eb603f711a89bc6ac2f06a1e79cd97472dcbb81"
+      },
+      {
+        "path": "docs/ops/WAVE12_P3_IMAGE_CANDIDATES.json",
+        "bytes": 20834,
+        "sha256": "db6030568f2fdedd0d1bfbbf246ed872cf96646b31363e3d2217c8654f913581"
+      },
+      {
+        "path": "public/runtime-content/media-pack.json",
+        "bytes": 78195,
+        "sha256": "0d4b327c366696a9ddbe0b43ce288a353fc895ea192b1e637e8d4b9716897a9f"
+      },
+      {
+        "path": "docs/ops/WAVE11_IMAGE_CANARY_MANIFEST.json",
+        "bytes": 2943,
+        "sha256": "6ba0eb30b9fc1fc895009d50636ac9527da58e5f7c647e0f8da9f8472d949d1c"
+      },
+      {
+        "path": "docs/ops/PART1_4_950_EXECUTION_BOARD.json",
+        "bytes": 22872,
+        "sha256": "d845710625a05f043646d915118d2d80f18cb935d2b6fe66680f5c6657a7e646"
+      },
+      {
+        "path": "docs/ops/PART1_4_COMPLETION_SEALS.json",
+        "bytes": 71699,
+        "sha256": "ae5e24ffe0457a86ba163afe08bbb493cae168185b7acb38dfc176ea40d3413c"
+      },
+      {
+        "path": "docs/ops/PART1_4_FULL_CAMPAIGN_REGRESSION.json",
+        "bytes": 18541,
+        "sha256": "2e47a679b45243709614d487af16824f79c2e530318d14fd360378e208a677d9"
+      },
+      {
+        "path": "output/apr029-p1-toss-readback-mobile/2026-08-05T17-21-04-259Z/summary.json",
+        "bytes": 14103,
+        "sha256": "6275241180d29ac45db4e272aca2a715b0b98c76f60f4b06e753b8e205ff4c09"
+      },
+      {
+        "path": "output/apr029-p1-toss-readback-mobile/2026-08-05T17-21-04-259Z/p1-toss-readback-salvage-360x844.png",
+        "bytes": 1366015,
+        "sha256": "f37cb6735f48130c22ec099e9ef23c0473f86c7db4c4cb749af065cdb094cdee"
+      },
+      {
+        "path": "output/apr029-p1-toss-readback-mobile/2026-08-05T17-21-04-259Z/p1-toss-atmosphere-salvage-360x844.png",
+        "bytes": 503382,
+        "sha256": "ffd99d62abbc09b1b7c8ecf7dfa87aa69e999f0ba44e3d0bcfb17a20cf0aff98"
+      },
+      {
+        "path": "output/apr029-p1-toss-readback-mobile/2026-08-05T17-21-04-259Z/p1-toss-readback-salvage-390x844.png",
+        "bytes": 1477271,
+        "sha256": "c97a001d23b28862cc9d0211aa00fa818b2318caf4dfbea8e601e6c68adbdeeb"
+      },
+      {
+        "path": "output/apr029-p1-toss-readback-mobile/2026-08-05T17-21-04-259Z/p1-toss-atmosphere-salvage-390x844.png",
+        "bytes": 568768,
+        "sha256": "f419faa7511ac3e5e2c7cfac7499283f00ad3a5d6c073c8377de870cdd14d08f"
+      },
+      {
+        "path": "output/apr029-p1-toss-readback-mobile/2026-08-05T17-21-04-259Z/p1-toss-readback-salvage-430x844.png",
+        "bytes": 1566581,
+        "sha256": "0c48300cc993c3ca9a3b5dad65915e2ded72567327a4a6bbf54309ad4ea06e4a"
+      },
+      {
+        "path": "output/apr029-p1-toss-readback-mobile/2026-08-05T17-21-04-259Z/p1-toss-atmosphere-salvage-430x844.png",
+        "bytes": 737555,
+        "sha256": "6aa05747764b7ae12d0e665e96db384979ff764c95e7bd68ccc9c10a39f43ce8"
+      },
+      {
+        "path": "output/apr029-p1-toss-readback-mobile/2026-08-05T17-21-04-259Z/p1-toss-readback-immediate-390x844.png",
+        "bytes": 1417236,
+        "sha256": "eed98f45a9be6752d07f0a976c51bd211afe8fb270024c5c097a6a98d2196b1f"
+      },
+      {
+        "path": "output/apr029-p1-toss-readback-mobile/2026-08-05T17-21-04-259Z/p1-toss-atmosphere-immediate-390x844.png",
+        "bytes": 573503,
+        "sha256": "7ba230adb5ab145db418ae69307ac491b7964bded3eefeb87907f6ddbdcd9f77"
+      }
+    ]
+  },
+  "atmosphere": {
+    "chapters_profiled": 20,
+    "three_stage_rows": 20,
+    "score_1000": 971,
+    "dimensions": {
+      "distinct_chapter_identity": 200,
+      "real_state_reaction": 200,
+      "sensory_readback": 171,
+      "visual_motion_and_light": 200,
+      "mobile_toss_accessibility_safety": 200
+    },
+    "facts": {
+      "profiles_20": true,
+      "unique_environment_ids_20": true,
+      "unique_visual_signatures_20": true,
+      "five_chapters_per_part": true,
+      "urgency_consumed": true,
+      "runtime_three_stage_consumed": true,
+      "warning_breach_separated": true,
+      "result_aftermath": true,
+      "chapter_state_cues_20": true,
+      "ch13_runtime_value_consumed": true,
+      "p1_survival_state": true,
+      "p1_chapter_state_cues_5": true,
+      "p1_neutral_cue_suppressed": true,
+      "shared_neutral_cues_suppressed": true,
+      "authored_event_pressure_consumed": true,
+      "ending_gallery_aftermath": true,
+      "diegetic_value_labels": true,
+      "sensory_line_preserved_with_live_state": true,
+      "varied_sensory_rhythm": true,
+      "authored_sensory_rows": true,
+      "authored_three_stage_rows": true,
+      "stage_readout_visible": true,
+      "motion_light_profiles": true,
+      "visual_signature_consumed": true,
+      "signature_survives_light_overrides": true,
+      "state_visual_styles": true,
+      "payoff_visual_style": true,
+      "reduced_motion_static_identity": true,
+      "shared_pointer_inert": true,
+      "p1_pointer_inert": true,
+      "p1_mobile_in_flow": true,
+      "p1_audio_warning_non_overlay": true,
+      "shared_audio_recovery_visible": true,
+      "audio_failure_propagates_to_recovery": true,
+      "audio_retry_recovers_last_error": true,
+      "toss_mobile_geometry_current": true,
+      "toss_96px_rail_preserved": true
+    },
+    "release_contribution": 0,
+    "note": "The score is recomputed from source/current media checks. It is an agent technical score, not real-player immersion proof or a protected Part release score."
+  },
+  "voice": {
+    "anchor_contract": 54,
+    "supplemental_scene_voice_contract": 12,
+    "total_deliverables": 66,
+    "technical_files_present": 6,
+    "remaining_anchor_lane": 48,
+    "remaining_complete_runtime_lane": 60,
+    "current_files": [
+      {
+        "item_id": "tts_w11_021_shin_dogyeom_entry",
+        "part_id": "P4",
+        "item_type": "anchor",
+        "bytes": 549164,
+        "sha256": "090a1680d0c76838a2f96cacbc6d95718e02e2f7aaa8f7e703771c5f02a522c0"
+      },
+      {
+        "item_id": "tts_w11_022_mo_eunjae_registry",
+        "part_id": "P4",
+        "item_type": "anchor",
+        "bytes": 142124,
+        "sha256": "02377cd5d69b51ba46c411e4b59e4a34d2c5b45a7ef02db4052cf4be03212977"
+      },
+      {
+        "item_id": "tts_w11_023_moon_rahee_registry",
+        "part_id": "P4",
+        "item_type": "anchor",
+        "bytes": 211244,
+        "sha256": "8d04594150e6dd99de68071f8e1ccd091aac311fdc3d80121d50a3bfc56cc77d"
+      },
+      {
+        "item_id": "tts_w11_024_cha_munsik_entry",
+        "part_id": "P4",
+        "item_type": "anchor",
+        "bytes": 579884,
+        "sha256": "d05efdfb32b236ebcccee8beaaa012febfd88f145005aed3ef2d6343041ff832"
+      },
+      {
+        "item_id": "tts_w11_037_shin_dogyeom_route",
+        "part_id": "P4",
+        "item_type": "anchor",
+        "bytes": 641324,
+        "sha256": "68d5974a28a0c1028332ea4926045ea7dcf7c994f48aa2294515096bff145916"
+      },
+      {
+        "item_id": "tts_w11_038_yoon_haein_ch19_route",
+        "part_id": "P4",
+        "item_type": "anchor",
+        "bytes": 683564,
+        "sha256": "687cdef192d7eff18669cfca04c20fe8ae2632bffb16c30d17cfc9f360443e0e"
+      }
+    ],
+    "human_listening_approved": false,
+    "casting_approved": false,
+    "release_approved": false
+  },
+  "bgm": {
+    "required": 24,
+    "by_part": {
+      "P2": 7,
+      "P3": 5,
+      "P4": 12
+    },
+    "generated_files_present": 0,
+    "generated_asset_ids": [],
+    "human_listening_approved": false,
+    "release_approved": false,
+    "compliant_generator_available": false
+  },
+  "images": {
+    "current_wave12_candidates": {
+      "technical_candidates": 80,
+      "by_part": {
+        "P1": 26,
+        "P2": 19,
+        "P3": 19,
+        "P4": 16
+      },
+      "human_exact_hash_approved": 0,
+      "human_exact_hash_pending": 80
+    },
+    "preserved_legacy_canaries": {
+      "manifest": "docs/ops/WAVE11_IMAGE_CANARY_MANIFEST.json",
+      "technical_candidates": 3,
+      "human_exact_hash_approved": 3,
+      "human_exact_hash_pending": 0
+    },
+    "newly_failed_deterministic_targets": 0,
+    "imagegen_calls_this_evaluation": 0,
+    "agent_visual_spotcheck": {
+      "reviewed": 8,
+      "technical_failures": 0,
+      "paths": [
+        "public/generated/images/p1_wave12_ch01_ashroad_exterior_v01.png",
+        "public/generated/images/p1_wave12_result_ch05_pangyo_server_v01.png",
+        "public/generated/images/p2_wave12_ch07_red_corridor_entry_bg_v01.png",
+        "public/generated/images/p2_wave12_ch07_red_tracker_threat_v02.png",
+        "public/generated/images/p3_wave12_ch13_archive_thaw_v01.png",
+        "public/generated/images/p3_wave12_ch15_result_v01.png",
+        "public/generated/images/p4_wave12_ch18_hearing_mezzanine_bg_v01.png",
+        "public/generated/images/p4_wave12_ch17_sluice_breaker_threat_v01.png"
+      ],
+      "note": "Representative composition, legibility space, role separation, and chapter atmosphere were agent-reviewed; this is not human exact-hash acceptance."
+    },
+    "note": "The current 80-candidate Wave 12 pool has no human approval. The separate three APR-021 legacy canaries remain exact-hash approved; no current technical failure justified a replacement call."
+  },
+  "automated_play_surface": {
+    "web_pwa_automated": true,
+    "toss_360_390_430_ad_stress": true,
+    "toss_automated_evidence_path": "output/apr029-p1-toss-readback-mobile/2026-08-05T17-21-04-259Z/summary.json",
+    "toss_automated_evidence_source_current": true,
+    "toss_automated_screenshots_current": true,
+    "human_blind_sessions": false,
+    "physical_web_pwa_sessions": false,
+    "physical_toss_sessions": false
+  },
+  "scores": {
+    "P1": {
+      "candidate": 954,
+      "release": 787,
+      "floor_proven": 16,
+      "completion_ready": false
+    },
+    "P2": {
+      "candidate": 710,
+      "release": 0,
+      "floor_proven": 0,
+      "completion_ready": false
+    },
+    "P3": {
+      "candidate": 706,
+      "release": 0,
+      "floor_proven": 0,
+      "completion_ready": false
+    },
+    "P4": {
+      "candidate": 707,
+      "release": 0,
+      "floor_proven": 0,
+      "completion_ready": false
+    }
+  },
+  "seals": {
+    "terminal_parts": [],
+    "bundle_generation_allowed_parts": [],
+    "campaign_970_proven": false,
+    "integrated_ait_generation_allowed": false,
+    "seal_states": {
+      "P1": "draft",
+      "P2": "draft",
+      "P3": "draft",
+      "P4": "draft"
+    }
+  },
+  "campaign": {
+    "automatic_pass": true,
+    "campaign_970_proven": false
+  },
+  "protected_state": {
+    "human_evidence_fabricated": false,
+    "protected_score_changed": false,
+    "part_bundle_created": false,
+    "integrated_ait_created": false,
+    "release_go_allowed": false
+  },
+  "blockers": [
+    "P4 six-line real-person listening/casting export absent",
+    "60 complete-runtime Voice files remain after the six current canaries (48 anchor rows plus 12 supplemental P2 scene rows)",
+    "24/24 BGM files and full human listening are absent",
+    "80/80 current Wave 12 candidate images lack exact-hash human acceptance; the separate three APR-021 legacy canaries remain approved",
+    "blind play and physical Web/PWA/Toss sessions are absent",
+    "all four 950 seals, campaign 970, staged bundle eligibility, and integrated AIT remain blocked"
+  ]
+}

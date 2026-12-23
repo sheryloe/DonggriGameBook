@@ -1,0 +1,119 @@
+{
+  "schema": "donggrol.part1.step17_web_vitals.v1",
+  "generated_at": "2026-09-08T06:02:33.826Z",
+  "base_url": "https://preview-260908.donggrolgamebook.pages.dev/",
+  "methodology": {
+    "browser": "playwright-chromium-headless",
+    "viewport": "390x844",
+    "normal_runs": 3,
+    "slow_runs": 3,
+    "slow_profile": "400ms latency, 400kbps down/up, CPU 4x",
+    "limitation": "localhost synthetic measurement; physical-device evidence remains separate"
+  },
+  "normal": [
+    {
+      "profile": "normal",
+      "ordinal": 1,
+      "http_status": 200,
+      "cta_visible_ms": 289,
+      "cta_width": 358,
+      "cta_height": 54,
+      "lcp_ms": 260,
+      "cls": 0.0002,
+      "inp_ms": 208,
+      "transfer_bytes": 3042594,
+      "decoded_body_bytes": 4229938,
+      "resource_count": 17,
+      "horizontal_overflow": false
+    },
+    {
+      "profile": "normal",
+      "ordinal": 2,
+      "http_status": 200,
+      "cta_visible_ms": 289,
+      "cta_width": 358,
+      "cta_height": 54,
+      "lcp_ms": 268,
+      "cls": 0.0002,
+      "inp_ms": 80,
+      "transfer_bytes": 3042678,
+      "decoded_body_bytes": 4229938,
+      "resource_count": 17,
+      "horizontal_overflow": false
+    },
+    {
+      "profile": "normal",
+      "ordinal": 3,
+      "http_status": 200,
+      "cta_visible_ms": 257,
+      "cta_width": 358,
+      "cta_height": 54,
+      "lcp_ms": 236,
+      "cls": 0.0002,
+      "inp_ms": 80,
+      "transfer_bytes": 3042727,
+      "decoded_body_bytes": 4229938,
+      "resource_count": 17,
+      "horizontal_overflow": false
+    }
+  ],
+  "slow3g_cpu4x": [
+    {
+      "profile": "slow3g_cpu4x",
+      "ordinal": 1,
+      "http_status": 200,
+      "cta_visible_ms": 5230,
+      "cta_width": 358,
+      "cta_height": 54,
+      "lcp_ms": 5100,
+      "cls": 0.0003,
+      "inp_ms": 352,
+      "transfer_bytes": 183174,
+      "decoded_body_bytes": 635410,
+      "resource_count": 6,
+      "horizontal_overflow": false
+    },
+    {
+      "profile": "slow3g_cpu4x",
+      "ordinal": 2,
+      "http_status": 200,
+      "cta_visible_ms": 5263,
+      "cta_width": 358,
+      "cta_height": 54,
+      "lcp_ms": 5112,
+      "cls": 0.0003,
+      "inp_ms": 416,
+      "transfer_bytes": 183115,
+      "decoded_body_bytes": 635410,
+      "resource_count": 6,
+      "horizontal_overflow": false
+    },
+    {
+      "profile": "slow3g_cpu4x",
+      "ordinal": 3,
+      "http_status": 200,
+      "cta_visible_ms": 5192,
+      "cta_width": 358,
+      "cta_height": 54,
+      "lcp_ms": 5052,
+      "cls": 0.0003,
+      "inp_ms": 400,
+      "transfer_bytes": 183067,
+      "decoded_body_bytes": 635410,
+      "resource_count": 6,
+      "horizontal_overflow": false
+    }
+  ],
+  "slow_cta_median_ms": 5230,
+  "slow_cta_worst_ms": 5263,
+  "gates": {
+    "normal_lcp_2500_three_runs": true,
+    "normal_cls_0_1_three_runs": true,
+    "normal_inp_200_three_runs": false,
+    "slow3g_cpu4x_cta_median_8000": true,
+    "slow3g_cpu4x_cta_worst_10000": true,
+    "primary_cta_48px": true,
+    "horizontal_overflow_zero": true
+  },
+  "pass": false
+}

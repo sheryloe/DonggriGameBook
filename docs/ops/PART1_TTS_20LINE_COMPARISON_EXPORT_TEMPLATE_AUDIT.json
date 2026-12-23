@@ -1,0 +1,74 @@
+{
+  "schema": "donggrol.part1.tts_comparison_export_template_audit.v1",
+  "generated_at": "2026-08-12T22:15:44.722Z",
+  "pass": true,
+  "status": "template_ready_for_operator_entry",
+  "template_path": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT.template.json",
+  "target_export_path": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT.json",
+  "public_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "ready_for_manual_import": false,
+  "scorecard_950_14_status": "pending_manual",
+  "scorecard_950_14_floor_proven": false,
+  "metrics": {
+    "rows": 20,
+    "unique_event_ids": 20,
+    "pending_rows": 20,
+    "scored_rows": 0,
+    "noted_rows": 0,
+    "missing_audio_rows": 0,
+    "missing_runtime_hash_rows": 0,
+    "owner_present": false
+  },
+  "errors": [],
+  "warnings": [],
+  "checks": [
+    {
+      "id": "TTS-EXPORT-TEMPLATE-001",
+      "title": "Template uses export-compatible schema but is marked template-only.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "schema=donggrol.part1.tts_20line_comparison_export.v1, template=donggrol.part1.tts_20line_comparison_export_template.v1, templateOnly=true, proof=false"
+    },
+    {
+      "id": "TTS-EXPORT-TEMPLATE-002",
+      "title": "Template is current with the TTS comparison packet.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "template=2026-08-12T22:15:39.419Z, packet=2026-08-12T22:15:39.419Z, fingerprint=f50b39a7dbdf132df11e3c5e2ddd892a1def802d3a161c353e013ecb12c0d86a"
+    },
+    {
+      "id": "TTS-EXPORT-TEMPLATE-003",
+      "title": "Template includes 20 current event rows with audio references.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "rows=20, unique=20, missingAudio=0, missingHash=0"
+    },
+    {
+      "id": "TTS-EXPORT-TEMPLATE-004",
+      "title": "Template contains no human scores, notes, owner claim, or completed decisions.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "pending=20, scored=0, noted=0, owner=false, decided=0"
+    },
+    {
+      "id": "TTS-EXPORT-TEMPLATE-005",
+      "title": "Template cannot open Public GO, score autofill, or manual import.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "publicGo=false, autofill=false, ready=false"
+    },
+    {
+      "id": "TTS-EXPORT-TEMPLATE-006",
+      "title": "Scorecard keeps 950-14 pending until real listening evidence is imported.",
+      "status": "pass",
+      "pass": true,
+      "evidence": "status=pending_manual, floor=false"
+    }
+  ],
+  "failed": [],
+  "artifacts": {
+    "json": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT_TEMPLATE_AUDIT.json",
+    "markdown": "docs/ops/PART1_TTS_20LINE_COMPARISON_EXPORT_TEMPLATE_AUDIT.md"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "donggrol.part1.manual_evidence_packet_audit.v1",
+  "generated_at": "2026-09-02T03:38:31.908Z",
+  "pass": false,
+  "checks": [
+    {
+      "id": "PACKET-001",
+      "status": "pass",
+      "evidence": "schema=donggrol.part1.manual_evidence_packet.v1"
+    },
+    {
+      "id": "PACKET-002",
+      "status": "pass",
+      "evidence": "ttsLines=20"
+    },
+    {
+      "id": "PACKET-003",
+      "status": "fail",
+      "evidence": "audioSources=20, existing=0"
+    },
+    {
+      "id": "PACKET-004",
+      "status": "pass",
+      "evidence": "total=20, acting=20, korean=20, scene=20, technical=20, runtime=20, note=20"
+    },
+    {
+      "id": "PACKET-005",
+      "status": "pass",
+      "evidence": "all mobile/regeneration fields present"
+    },
+    {
+      "id": "PACKET-006",
+      "status": "pass",
+      "evidence": "export buttons/output/download filename present"
+    },
+    {
+      "id": "PACKET-007",
+      "status": "pass",
+      "evidence": "conditions=11/11"
+    },
+    {
+      "id": "PACKET-008",
+      "status": "pass",
+      "evidence": "markdown includes import and gate follow-up commands"
+    },
+    {
+      "id": "PACKET-009",
+      "status": "pass",
+      "evidence": "HTML/JSON/MD have no replacement or CJK mojibake codepoints"
+    },
+    {
+      "id": "PACKET-010",
+      "status": "pass",
+      "evidence": "inlineScripts=1, syntaxErrors=0"
+    },
+    {
+      "id": "PACKET-011",
+      "status": "pass",
+      "evidence": "uniqueAudioSources=20, packetMatches=20/20"
+    },
+    {
+      "id": "PACKET-012",
+      "status": "fail",
+      "evidence": "packetGenerated=2026-08-12T22:15:39.709Z, packetTts=2026-08-12T22:15:39.272Z, currentTts=2026-08-12T22:15:39.272Z, packetMobile=2026-08-12T22:15:38.816Z, currentMobile=2026-09-01T14:04:27.416Z, gates=2026-08-12T22:14:59.967Z, goal=2026-07-14T07:23:52.116Z"
+    },
+    {
+      "id": "PACKET-013",
+      "status": "fail",
+      "evidence": "packetLock=8eee3517f0d3bb2a60c4c95226daadfc99899bdc4b9652ebd6d037f15d03f9d6, currentLock=8eee3517f0d3bb2a60c4c95226daadfc99899bdc4b9652ebd6d037f15d03f9d6, exportIncludesFingerprint=true, markdownIncludesFingerprint=true"
+    }
+  ],
+  "metrics": {
+    "tts_lines": 20,
+    "audio_sources": 20,
+    "audio_tags": 20,
+    "existing_audio_files": 0,
+    "complete_score_field_sets": 20,
+    "mobile_field_count": 14,
+    "export_field_count": 4,
+    "inline_script_count": 1,
+    "inline_script_syntax_errors": 0,
+    "unique_audio_sources": 20,
+    "packet_audio_source_matches": 20,
+    "packet_after_preflights": true,
+    "packet_matches_current_preflights": false,
+    "source_fingerprint_matches": false
+  },
+  "artifacts": {
+    "html": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.html",
+    "json": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.json",
+    "markdown": "docs/ops/PART1_MANUAL_EVIDENCE_PACKET.md"
+  }
+}

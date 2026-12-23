@@ -62,16 +62,23 @@ export const CONTENT_CANONICAL_ALIASES: ContentAlias[] = [
   {
     kind: "npc",
     source_name: "한예지",
-    canonical_id: "npc_support_writer",
+    canonical_id: "npc_han_yeji",
     display_name: "한예지",
-    note: "CH01 문서의 고립 생존자. runtime은 generic support writer 아트 키만 갖고 있다."
+    note: "CH01 고립 생존자. npc_han_yeji registry와 runtime authority를 사용한다."
+  },
+  {
+    kind: "npc",
+    source_name: "강민재",
+    canonical_id: "npc_support_writer",
+    display_name: "강민재",
+    note: "CH01 구조 또는 현장 잔류 선택을 남기는 지원 작가다."
   },
   {
     kind: "npc",
     source_name: "오태식",
-    canonical_id: "text_only_oh_taesik",
+    canonical_id: "npc_oh_taesik",
     display_name: "오태식",
-    note: "CH01 문서에만 있는 기록국 경비 노장이다. 현재 runtime NPC registry에는 없다."
+    note: "CH01 기록국 경비 노장. npc_oh_taesik registry와 runtime authority를 사용한다."
   },
   {
     kind: "npc",

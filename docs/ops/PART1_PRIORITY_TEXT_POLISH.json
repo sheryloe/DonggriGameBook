@@ -1,0 +1,38 @@
+{
+  "generated_at": "2026-05-14T04:34:47.581Z",
+  "files": [
+    {
+      "file": "private\\content\\data\\chapters\\ch01.json",
+      "changed_strings": 81,
+      "changed": true
+    },
+    {
+      "file": "private\\content\\data\\chapters\\ch02.json",
+      "changed_strings": 73,
+      "changed": true
+    },
+    {
+      "file": "private\\content\\data\\chapters\\ch03.json",
+      "changed_strings": 92,
+      "changed": true
+    },
+    {
+      "file": "private\\content\\data\\chapters\\ch04.json",
+      "changed_strings": 63,
+      "changed": true
+    },
+    {
+      "file": "private\\content\\data\\chapters\\ch05.json",
+      "changed_strings": 107,
+      "changed": true
+    }
+  ],
+  "phrase_counts": {},
+  "direct_replacements": [
+    "물방울 박자이",
+    "시야은",
+    "목소리이",
+    "감염체은",
+    "서버 정리이"
+  ]
+}

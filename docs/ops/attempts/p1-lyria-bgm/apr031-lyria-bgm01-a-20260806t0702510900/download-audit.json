@@ -1,0 +1,84 @@
+{
+  "schema": "donggrol.apr031.lyria_bgm_download_attempt.v1",
+  "attempt_id": "apr031-lyria-bgm01-a-20260806t0702510900",
+  "observed_at": "2026-08-06T07:13:21.0848663+09:00",
+  "part_id": "P1",
+  "slot_id": "bgm01",
+  "variant": "A",
+  "source_fingerprint": "13810d39aa5e2a0eff2e99b64d0bd179a69edbbe0eacdb6225458779e72bb5e7",
+  "prompt_sha256": "651a937f6d1fa19f0c0de90f00f150121ea3d8f252cfed9f67d263a1278b7a75",
+  "requested_filename": "P1_BGM_01_BENEATH_THE_CONCRETE__LYRIA3PRO_A_V01.mp3",
+  "download": {
+    "operator_reported_complete": true,
+    "original_path": "C:\\Users\\wlflq\\Downloads\\After_the_Final_Broadcast.mp3",
+    "original_filename_matches_contract": false,
+    "creation_time_utc": "2026-08-05T22:02:51.9077446Z",
+    "modified_time_utc": "2026-08-05T22:02:52.0675031Z",
+    "bytes": 2450509,
+    "sha256": "5be21ec96af78d45e7dab7fd395a25d02c8fd148d01fb0bb53def936ffd6e93e"
+  },
+  "append_only_preservation": {
+    "e_raw_path": "E:\\DonggriPlatform_Asset\\generated-audio\\DonggrolGameBook\\p1-lyria3pro-202608\\unverified\\bgm01-A\\20260806T070251+0900\\After_the_Final_Broadcast.mp3",
+    "f_staging_path": "F:\\DonggriPlatform_Asset\\staging\\DonggrolGameBook\\13810d39aa5e2a0eff2e99b64d0bd179a69edbbe0eacdb6225458779e72bb5e7\\p1-audio\\attempts\\apr031-lyria-bgm01-a-20260806t0702510900\\raw\\After_the_Final_Broadcast.mp3",
+    "e_sha256_match": true,
+    "f_sha256_match": true,
+    "overwrite_performed": false
+  },
+  "surface_provenance": {
+    "origin": "https://gemini.google.com",
+    "displayed_mode": "Pro",
+    "music_tool_selected": true,
+    "visible_duration_seconds": 101,
+    "exact_lyria_3_pro_marker_visible": false,
+    "account_identity_recorded": false,
+    "classification": "google_lyria_pro_surface_inferred_but_exact_model_display_not_proven"
+  },
+  "embedded_content_credentials": {
+    "id3_version": "2.3.0",
+    "id3_total_bytes": 6076,
+    "frame_id": "GEOB",
+    "frame_bytes": 6056,
+    "mime": "application/c2pa",
+    "google_generative_ai_assertion_present": true,
+    "synthid_watermark_assertion_present": true,
+    "digital_source_type": "trainedAlgorithmicMedia",
+    "signature_validation_run": false
+  },
+  "structural_audit": {
+    "status": "passed",
+    "frame_count": 3899,
+    "sync_coverage": 1,
+    "duration_seconds": 101.85,
+    "sample_rate_hz": 44100,
+    "channels": 2,
+    "average_bitrate_kbps": 192
+  },
+  "acoustic_audit": {
+    "status": "failed",
+    "decoded_frames": 4491648,
+    "duration_seconds": 101.8514,
+    "integrated_lufs": -13.796,
+    "peak_dbfs": -0.046,
+    "maximum_silence_seconds": 3.1308,
+    "loop_seam_sample_delta": 0.000001,
+    "loop_start_rms": 0,
+    "loop_end_rms": 0.000697,
+    "loop_three_cycle_human_pass": false,
+    "violations": [
+      "integrated loudness is outside -20..-16 LUFS",
+      "peak exceeds -1 dBFS",
+      "maximum silence exceeds 2 seconds"
+    ]
+  },
+  "protected_status": {
+    "imported_candidate": false,
+    "human_listened": false,
+    "human_approved": false,
+    "runtime_promoted": false,
+    "candidate_count_delta": 0,
+    "selected_master_count_delta": 0
+  },
+  "decision": "failed_closed_regenerate_a",
+  "automatic_retry_allowed": false,
+  "next_safe_action": "Preserve this failed attempt. Regenerate bgm01 A as a new version only after resolving the exact displayed-model provenance requirement; do not generate bgm01 B or import this file as a candidate."
+}

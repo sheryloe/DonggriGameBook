@@ -1,0 +1,25 @@
+﻿{
+    "run_id":  "part1-gemini-pro-current-98-recheck-20260602",
+    "model":  "gemini-3.1-pro-preview",
+    "prompt_scope":  "Current Part 1 CH01-CH05 deep 98+ recheck: score, immersion, game completeness, storyline, pipeline, extraction loop, mobile/audio boundary, public GO boundary",
+    "input_artifact":  [
+                           "docs/ops/PART1_GEMINI_CURRENT_RECHECK_PROMPT.md",
+                           "docs/ops/PART1_GEMINI_FLASH_CURRENT_98_RECHECK_20260602.md",
+                           "docs/ops/PART1_COMPLETION_PATH_AUDIT.json",
+                           "docs/ops/PART1_GOAL_COMPLETION_AUDIT.json",
+                           "docs/ops/PART1_98_COMPLETION_EVIDENCE_AUDIT.json",
+                           "docs/ops/PART1_STORYLINE_REVIEW_INPUT.md",
+                           "private/content/data/chapters/ch01.json..ch05.json",
+                           "public/runtime-content/game-content-pack.json"
+                       ],
+    "output_artifact":  "docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260602.md",
+    "error_artifact":  "docs/ops/PART1_GEMINI_PRO_CURRENT_98_RECHECK_20260602.err.txt",
+    "started_at":  "2026-06-02T03:00:06.9148818Z",
+    "ended_at":  "2026-06-02T03:00:36.2717364Z",
+    "cli_version":  "0.44.1",
+    "exit_code":  0,
+    "usage":  {
+                  "status":  "usage_unavailable",
+                  "note":  "Gemini CLI text output did not include token usage if no usage numbers appear in stdout/stderr."
+              }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 1 BGM Evidence Session Launcher</title>
+<style>
+:root{color-scheme:dark;--bg:#101216;--panel:#181c22;--line:#303743;--text:#f3f5f7;--muted:#aab2bf;--accent:#7cc7ff;--warn:#f1c86b;--ok:#9fe6b1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.45}
+header{padding:18px 22px;border-bottom:1px solid var(--line);background:#11161c}main{padding:18px 22px 32px}h1{margin:0 0 8px;font-size:23px;letter-spacing:0}h2{font-size:16px;margin:24px 0 10px}
+p{margin:0;color:var(--muted)}.warn{color:var(--warn)}.grid{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;margin-top:12px}.tile{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:10px}.tile strong{display:block;font-size:18px}.tile span{display:block;color:var(--muted);font-size:12px}
+a{color:var(--accent)}code{font-family:Consolas,monospace;color:#d8ecff}.list{display:grid;gap:8px;padding-left:20px}.list li{padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}li span,li small{display:block;margin-top:4px;color:var(--muted)}
+.policy{display:flex;flex-wrap:wrap;gap:8px}.pill{border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--panel);color:var(--muted)}
+@media(max-width:880px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>Part 1 BGM Evidence Session Launcher</h1>
+<p class="warn">This launcher is context-only. It does not create BGM proof, lift scores, or open Public/App/Release GO.</p>
+<div class="grid">
+<div class="tile"><span>release evidence</span><strong>787/1000</strong></div>
+<div class="tile"><span>tracking total</span><strong>954/1000</strong></div>
+<div class="tile"><span>floor proven</span><strong>16/20</strong></div>
+<div class="tile"><span>pending</span><strong>950-05, 950-14, 950-17, 950-20</strong></div>
+</div>
+</header>
+<main>
+<h2>Open First</h2>
+<ol class="list"><li><strong>BGM evidence session launcher</strong><a href="PART1_BGM_EVIDENCE_SESSION_LAUNCHER.html">docs/ops/PART1_BGM_EVIDENCE_SESSION_LAUNCHER.html</a><small>Start here to see score meaning, current BGM state, and the exact guarded command order.</small></li>
+<li><strong>BGM context run sheet</strong><a href="PART1_BGM_CONTEXT_RUN_SHEET.html">docs/ops/PART1_BGM_CONTEXT_RUN_SHEET.html</a><small>Check all 8 track context fields before listening.</small></li>
+<li><strong>BGM chronological listening console</strong><a href="PART1_BGM_CHRONO_LISTENING_CONSOLE.html">docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.html</a><small>Human-listen the 8 tracks and download the real export JSON.</small></li></ol>
+<h2>Command Order</h2>
+<ol class="list"><li><strong>1</strong><span><code>npm run ops:part1:bgm-evidence-session</code></span><small>Launcher artifacts are refreshed from the latest scorecard, doctor, preflight, importer, run sheet, and console.</small></li>
+<li><strong>2</strong><span><code>npm run qa:part1:bgm-evidence-session</code></span><small>Launcher routing, score semantics, and no-fabrication guards pass before the operator starts listening.</small></li>
+<li><strong>3</strong><span><code>npm run qa:part1:bgm-technical-preflight</code></span><small>All 8 MP3 assets pass technical preflight before human listening.</small></li>
+<li><strong>4</strong><span><a href="PART1_BGM_CHRONO_LISTENING_CONSOLE.html">docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.html</a></span><small>The operator listens to all 8 tracks, fills scores/enums/notes, and downloads PART1_BGM_CHRONO_LISTENING_EXPORT.json.</small></li>
+<li><strong>5</strong><span><code>npm run ops:part1:bgm-evidence-closeout -- --confirm-real-listening</code></span><small>The closeout runner checks default browser download candidates, imports only a valid operator-created BGM export, audits it, and reruns the doctor.</small></li>
+<li><strong>6</strong><span><code>npm run qa:part1:bgm-evidence-closeout</code></span><small>The closeout runner contract proves BGM remains context-only and Public/App/Release GO stay closed.</small></li>
+<li><strong>7</strong><span><code>npm run qa:part1:bgm-listening-console</code></span><small>BGM export validates as context-only.</small></li>
+<li><strong>8</strong><span><code>npm run ops:part1:970-real-evidence-doctor</code></span><small>Doctor advances the next real action to create_tts_human_export.</small></li></ol>
+<h2>Current BGM State</h2>
+<div class="grid">
+<div class="tile"><span>status</span><strong>ready_to_start_bgm_evidence_session</strong></div>
+<div class="tile"><span>technical</span><strong>technical_preflight_pass</strong></div>
+<div class="tile"><span>tracks</span><strong>8</strong></div>
+<div class="tile"><span>importer</span><strong>waiting_for_operator_download</strong></div>
+</div>
+<h2>Download Candidates</h2>
+<p>none</p>
+<h2>No-Fabrication Policy</h2>
+<div class="policy">
+<span class="pill">context_only=true</span>
+<span class="pill">proof_generated=false</span>
+<span class="pill">public_go_allowed=false</span>
+<span class="pill">app_go_allowed=false</span>
+<span class="pill">release_go_allowed=false</span>
+<span class="pill">manual_score_autofill_allowed=false</span>
+<span class="pill">substitutes_tts_or_mobile_proof=false</span>
+<span class="pill">score_lift_allowed=false</span>
+<span class="pill">final_goal_proof_allowed=false</span>
+</div>
+</main>
+</body>
+</html>

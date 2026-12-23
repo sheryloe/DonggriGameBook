@@ -1,0 +1,68 @@
+{
+  "schema": "donggrol.p1_web_external_handoff_contract.v1",
+  "generated_at": "2026-08-14T08:13:27.949Z",
+  "authority": {
+    "head": "20fc51fd680a0346a6c5cc40b71bf12a83f2ce3b",
+    "branch": "main"
+  },
+  "local_web_technical_candidate": true,
+  "release_complete": false,
+  "production": {
+    "files": 22,
+    "bytes": 6899669,
+    "media_binaries": 0,
+    "ceiling_bytes": 62914560,
+    "index_sha256": "47a7785a63a7fca7c4833c3735cc828a18ea01a64595d76a92fa813b921f3403",
+    "public_asset_base_required": true,
+    "verified_non_deploy_base": "https://assets.invalid/donggrolgamebook-p1"
+  },
+  "cloudflare": {
+    "mutation_performed": false,
+    "bucket_default": "donggrolgamebook-p1-media",
+    "asset_manifest": {
+      "path": "G:/Donggri_DevDrive/storage/codex-control/reports/DonggrolGameBook/2026-08-14/p1-cloudflare-staging-handoff/upload-manifest.json",
+      "prefix": "p1/f284197203d5ebdd",
+      "files": 125,
+      "bytes": 44537035,
+      "closure_sha256": "f284197203d5ebdd7578e154f36c83a2aa5ef8ebad42ec26a74ed7894efa4e01"
+    },
+    "required_later": [
+      "r2.dev staging",
+      "user custom domain",
+      "GET/HEAD exact-origin CORS",
+      "immutable cache rules",
+      "remote bytes/SHA-256 audit",
+      "separate deploy approval"
+    ]
+  },
+  "tts": {
+    "runtime_promoted": true,
+    "voice_id": "p1_ch01_prologue_yoon_haein_cosyvoice3_medium_v003",
+    "bytes": 100652,
+    "sha256": "40a747ba4c3dd7d57e0f6d62b63258c1344bcf12cd2b114e33dc16cfba0ece81",
+    "transcript_verification": "user-human-listening",
+    "automatic_asr_exact": false,
+    "commercial_runtime_rights_confirmed": true,
+    "current_boundary": "medium.v003 approved and promoted locally; external CDN upload remains separate",
+    "required_later": null
+  },
+  "video": {
+    "runtime_sources": null,
+    "current_fallback": "four painterly WebP stills",
+    "deferred": true
+  },
+  "toss": {
+    "mutation_performed": false,
+    "start_condition": "deployed Web stable and separately approved"
+  },
+  "prohibited_without_new_approval": [
+    "Cloudflare mutation",
+    "upload",
+    "custom domain",
+    "deploy",
+    "Toss mutation",
+    "commit",
+    "push",
+    "delete"
+  ]
+}

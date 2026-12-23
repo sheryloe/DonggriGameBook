@@ -1,0 +1,164 @@
+/* r126 feedback polish (2026-10-03) — r125 gamer review 8/27/29/35/44/58 and the three r125 bugs.
+   Imported from components/AmbientFX.tsx (mounted on every screen). Presentation only. */
+
+/* ---- 58: information never carries an afterimage ----
+   The status chips (deadline, travel target, exit ready, exhaustion) and the HUD gauges flickered their own text, and
+   the loading / missing-art / error notices drew the magenta-cyan ghost copy over words the player has to read. They now
+   hold still; an urgent chip is marked with a steady bar instead. The failure headline keeps its one-off cue. */
+.status-chip.flicker-anim,
+.hud-container .flicker-anim,
+.safehouse-screen .flicker-anim,
+.map-screen .flicker-anim,
+.battle-screen .status-chip.flicker-anim {
+  animation: none !important;
+  opacity: 1 !important;
+}
+.status-chip.flicker-anim { box-shadow: inset 3px 0 0 currentColor; }
+.hud-container .tactical-frame.flicker-anim:not(.status-chip) { box-shadow: inset 0 -2px 0 currentColor; }
+.muted-copy.glitch-text::before,
+.muted-copy.glitch-text::after,
+.battle-placeholder.glitch-text::before,
+.battle-placeholder.glitch-text::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* ---- 27: the route-shift toast and result carry what the shift moves ---- */
+/* r131 review bug 1 (2026-10-13): one inline line in the screen column right under the HUD (or at the top of the screen
+   on HUD-less screens), never fixed over the page. Shift + ending note on one row; the note ends in an ellipsis when the
+   row is narrow (full text in the title and announced through the live region). Height 22px plus 2px margins, so the
+   scene below moves at most ~26px, and the line keeps that height after it fades until the player changes scene. */
+.axis-shift-slot {
+  position: relative;
+  width: min(94vw, 1180px);
+  margin: 2px auto;
+  min-height: 0;
+}
+.axis-shift-slot:empty:not([data-axis-shift-hold]) { height: 0; margin: 0; overflow: hidden; }
+.axis-shift-slot[data-axis-shift-hold]:empty { height: 22px; }
+.part1-app[data-screen-id="CHAPTER_MAP"] .axis-shift-slot { order: -3; }
+.axis-shift-slot .axis-shift-toast {
+  position: static;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  height: 22px;
+  margin: 0;
+  padding: 2px 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: left;
+  font-size: 0.76rem;
+  line-height: 18px;
+  background: rgba(5, 7, 8, 0.86);
+  border-left: 3px solid var(--line-strong);
+  pointer-events: none;
+  /* fade: `axis-toast` 4.2 s in index.css (one fade-in, one fade-out) */
+}
+.axis-shift-slot .axis-shift-toast .eyebrow { flex: 0 0 auto; margin: 0; font-size: 0.66rem; line-height: 18px; }
+.axis-shift-slot .axis-shift-toast strong { flex: 0 0 auto; font-size: 0.8rem; line-height: 18px; }
+.axis-shift-toast .axis-shift-toast__note {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgba(245, 240, 229, 0.86);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 18px;
+  word-break: keep-all;
+}
+@media (max-width: 560px) {
+  /* 375: the eyebrow gives its width to the shift itself; the slot sits flush with the page gutters. */
+  .axis-shift-slot { width: calc(100% - 32px); }
+  .axis-shift-slot .axis-shift-toast .eyebrow { display: none; }
+  /* Beta playtest (2026-10-21): the ending note after the shift (「결말 두 곳에 한 걸음 가까워지고, 두 곳에서 멀어졌다」,
+     「이 값은 다섯 결말의 조건에 쓰이지 않는다…」) ended in an ellipsis in 47 of the toasts seen at 375. On a phone the shift and its
+     note flow as one text over two lines; the slot keeps that two-line height after the words fade, so nothing moves under a finger. */
+  /* r205: the note is now a few words (「결말 조건에 쓰이는 축」) or absent, so the toast is one line (22px) unless the shift text itself wraps (40px); the held space copies the toast's real height (AxisShiftToast). */
+  .axis-shift-slot .axis-shift-toast { display: block; height: auto; min-height: 22px; white-space: normal; }
+  .axis-shift-slot .axis-shift-toast strong { display: inline; margin-right: 6px; }
+  .axis-shift-toast .axis-shift-toast__note { display: inline; overflow: visible; text-overflow: clip; white-space: normal; }
+  .axis-shift-slot[data-axis-shift-hold]:empty { height: 40px; }
+}
+.event-screen .outcome-route-shift .outcome-route-shift__note {
+  display: block;
+  margin-top: 2px;
+  color: rgba(245, 240, 229, 0.82);
+  font-size: 0.82rem;
+  font-weight: 600;
+  word-break: keep-all;
+}
+
+/* ---- 8: a single-path scene names the fork it leads into, under the title ---- */
+.event-screen .event-next-fork {
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-left: 3px solid var(--line-strong);
+  background: rgba(219, 176, 92, 0.08);
+  color: var(--text-main);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.event-screen .event-next-fork .eyebrow { display: block; margin-bottom: 1px; color: var(--gold-color); }
+.event-screen .event-next-fork b { color: #f5f0e5; font-weight: 700; }
+.event-screen .event-next-fork i { font-style: normal; color: var(--text-muted); }
+
+/* ---- bug 3: a key place the player cannot step to yet says so ---- */
+.map-canvas .map-node .map-node-reach {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.map-canvas .map-node:disabled .map-node-key[data-map-node-key="partial"] { color: var(--text-muted); }
+
+/* ---- 29: a contaminating move that lands 감염 위험 at 60% or more ---- */
+.map-cost-chip.map-cost-chip--infection.is-danger { background: rgba(227, 75, 75, 0.24); color: #ffd4cf; }
+.map-canvas .map-node .map-node-risk-warning {
+  display: block;
+  margin-top: 3px;
+  color: #ffb0a8;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.map-canvas .map-node .map-node-risk-warning[data-map-node-risk-warning="fatal"] { color: #ff8a7e; }
+.map-canvas .map-node.current .map-node-risk-warning { color: #6b1410; }
+
+/* ---- 44: a missed deadline stays named on the map ---- */
+.map-screen .map-meta .map-deadline-row.map-deadline-row--missed { background: rgba(255, 255, 255, 0.05); color: var(--text-muted); }
+/* r128/r129: the failure card is read top to bottom, so the route line is not drawn there; it stays in the accessibility
+   tree as role=status / aria-live and is still announced. (The r129 fixed docking rules were removed with r131 bug 1.) */
+.part1-app[data-screen-id="FAILURE"] .axis-shift-slot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  max-width: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  animation: none;
+}
+/* r128 review bug 3: HUD deadline chips show the short form on phones (full sentence stays in title/aria-label). */
+.hud-deadline-short { display: none; }
+@media (max-width: 720px) {
+  .hud-deadline-full { display: none; }
+  .hud-deadline-short { display: inline; }
+  /* r219 (rubric 2/15): the short chip names the place under the hours (data: the node that holds the quest's completion event); a long name ends in an ellipsis, the whole line is the tooltip. */
+  .hud-deadline-short:has(.hud-deadline-place) { display: inline-grid; justify-items: start; }
+  .hud-deadline-place { display: block; max-width: 8em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: max(0.75rem, 12px); font-weight: 600; line-height: 1.1; opacity: 0.9; }
+  /* 320: the row has no room for a second line of text beside 보관함·내 정보·설정·오디오 (a 6-letter place pushed 「오디오」 4px past the edge); the place stays in the tooltip and aria-label. */
+  @media (max-width: 340px) { .hud-deadline-place { display: none; } }
+  .hud-container .hud-actions .status-chip[data-hud-deadline]:has(.hud-deadline-place),
+  .hud-container .hud-actions .status-chip.flicker-anim:has(.hud-deadline-place) { line-height: 1.15; padding-block: 3px; min-height: 38px; }
+}
+/* codex review 2026-10-12: reduced motion — the route line appears and goes without a fade. */
+@media (prefers-reduced-motion: reduce) { .part1-app .axis-shift-toast, .part1-app[data-screen-id] .axis-shift-toast { animation: none !important; } }

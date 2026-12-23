@@ -176,7 +176,8 @@
           "type": "string",
           "enum": [
             "main",
-            "side"
+            "side",
+            "route_marker"
           ]
         },
         "title": {
@@ -205,6 +206,54 @@
         },
         "reveal_cap": {
           "type": "string"
+        },
+        "player_surface": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "primary_tag",
+            "failure_policy",
+            "payoff_text",
+            "payoff_witness_refs"
+          ],
+          "properties": {
+            "primary_tag": {
+              "type": "string",
+              "enum": [
+                "survival",
+                "evidence",
+                "route",
+                "rescue",
+                "supply"
+              ]
+            },
+            "failure_policy": {
+              "type": "string",
+              "enum": [
+                "mission_failure",
+                "missed_at_chapter_exit",
+                "deadline"
+              ]
+            },
+            "payoff_text": {
+              "type": "string"
+            },
+            "payoff_witness_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "route_surface": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "note"],
+          "properties": {
+            "label": { "type": "string" },
+            "note": { "type": "string" }
+          }
         }
       }
     },
@@ -336,6 +385,12 @@
           "items": {
             "type": "string"
           }
+        },
+        "slug": {
+          "type": "string"
+        },
+        "reading_name": {
+          "type": "string"
         }
       }
     },
@@ -424,6 +479,13 @@
         "speaker_label": {
           "type": "string"
         },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^!?flag:[A-Za-z0-9_.-]+$"
+          }
+        },
         "lines": {
           "type": "array",
           "items": {
@@ -450,6 +512,7 @@
             "clear_flag",
             "add_stat",
             "sub_stat",
+            "consume_slot",
             "grant_item",
             "remove_item",
             "unlock_node",
@@ -497,6 +560,41 @@
         "preview": {
           "type": "string"
         },
+        "resolution_mode": {
+          "type": "string",
+          "enum": [
+            "combat",
+            "bypass"
+          ]
+        },
+        "consequence_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "intent_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "risk_label": {
+          "type": "string"
+        },
+        "gain_label": {
+          "type": "string"
+        },
+        "cost_label": {
+          "type": "string"
+        },
+        "condition_label": {
+          "type": "string"
+        },
+        "condition_hint": {
+          "type": "string"
+        },
+        "current_label": {
+          "type": "string"
+        },
         "effects": {
           "type": "array",
           "items": {
@@ -508,6 +606,29 @@
             "string",
             "null"
           ]
+        },
+        "quest_receipts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "quest_track_id",
+              "outcome"
+            ],
+            "properties": {
+              "quest_track_id": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "successful",
+                  "declined"
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -639,7 +760,10 @@
           }
         },
         "next_event_id": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "fail_event_id": {
           "type": "string"
@@ -746,6 +870,34 @@
         },
         "summary": {
           "type": "string"
+        },
+        "closing_scene": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "human_cost",
+            "surviving_relationship",
+            "carry_question"
+          ],
+          "properties": {
+            "human_cost": {
+              "type": "string",
+              "minLength": 1
+            },
+            "surviving_relationship": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "carry_question": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         },
         "priority": {
           "type": "integer"

@@ -1,0 +1,123 @@
+{
+  "schema": "donggrol.toss_evidence_build_contract.v1",
+  "lifecycle_revision": "APR-029",
+  "generated_at": "2026-08-05T17:23:20.212Z",
+  "state": "failed_closed_prerequisites_pending",
+  "immutable_rules": {
+    "test_ad_only": true,
+    "fresh_f_staging_only": true,
+    "legacy_dist_or_ait_reuse": false,
+    "score_contribution": 0,
+    "bundle_or_release_candidate": false,
+    "deploy_allowed": false,
+    "overwrite_allowed": false,
+    "automatic_retry_allowed": false,
+    "accepted_technical_audio_states": [
+      "present",
+      "present_unreviewed"
+    ],
+    "evidence_only_max_bytes": 536870912,
+    "evidence_only_size_closure_required": true,
+    "final_ait_90_mib_hard_gate_preserved": true,
+    "final_ait_90_mib_gate_applied_to_evidence_build": false
+  },
+  "parts": [
+    {
+      "part_id": "P2",
+      "released_parts": [
+        "P1",
+        "P2"
+      ],
+      "build_purpose": "evidence_only",
+      "technical_only": true,
+      "test_ad_group_id": "ait-ad-test-banner-id",
+      "production_ad_allowed": false,
+      "source_fingerprint": "d3df403e0c46116ec3fab7cc68688e1e24e15a5227a3db3ffe7833f31caa7fac",
+      "completion_registry_path": "docs/ops/PART1_4_COMPLETION_SEALS.json",
+      "staging_path": "F:\\DonggriPlatform_Asset\\staging\\DonggrolGameBook\\evidence-builds\\P2\\d3df403e0c46116ec3fab7cc68688e1e24e15a5227a3db3ffe7833f31caa7fac\\toss-web",
+      "execution_audit_path": "F:\\DonggriPlatform_Asset\\staging\\DonggrolGameBook\\evidence-builds\\P2\\d3df403e0c46116ec3fab7cc68688e1e24e15a5227a3db3ffe7833f31caa7fac\\toss-evidence-build-execution-audit.json",
+      "size_closure_path": "F:\\DonggriPlatform_Asset\\staging\\DonggrolGameBook\\evidence-builds\\P2\\d3df403e0c46116ec3fab7cc68688e1e24e15a5227a3db3ffe7833f31caa7fac\\toss-web\\runtime-content\\toss-evidence-build-size-closure.json",
+      "expected_runtime_asset_files": 137,
+      "expected_runtime_asset_bytes": 190941012,
+      "evidence_only_max_bytes": 536870912,
+      "final_ait_90_mib_gate_applied": false,
+      "cumulative_audio_present": 4,
+      "cumulative_audio_required": 35,
+      "build_allowed": false,
+      "blockers": [
+        "technical_audio:4/35"
+      ],
+      "score_contribution": 0,
+      "bundle_eligible": false,
+      "completion_seal_contribution": false,
+      "release_go_allowed": false
+    },
+    {
+      "part_id": "P3",
+      "released_parts": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "build_purpose": "evidence_only",
+      "technical_only": true,
+      "test_ad_group_id": "ait-ad-test-banner-id",
+      "production_ad_allowed": false,
+      "source_fingerprint": "81e1731377164436089f393c336f8a3bee6e57a27ea8e3b57dd2b0e96a808f02",
+      "completion_registry_path": "docs/ops/PART1_4_COMPLETION_SEALS.json",
+      "staging_path": "F:\\DonggriPlatform_Asset\\staging\\DonggrolGameBook\\evidence-builds\\P3\\81e1731377164436089f393c336f8a3bee6e57a27ea8e3b57dd2b0e96a808f02\\toss-web",
+      "execution_audit_path": "F:\\DonggriPlatform_Asset\\staging\\DonggrolGameBook\\evidence-builds\\P3\\81e1731377164436089f393c336f8a3bee6e57a27ea8e3b57dd2b0e96a808f02\\toss-evidence-build-execution-audit.json",
+      "size_closure_path": "F:\\DonggriPlatform_Asset\\staging\\DonggrolGameBook\\evidence-builds\\P3\\81e1731377164436089f393c336f8a3bee6e57a27ea8e3b57dd2b0e96a808f02\\toss-web\\runtime-content\\toss-evidence-build-size-closure.json",
+      "expected_runtime_asset_files": 190,
+      "expected_runtime_asset_bytes": 254163361,
+      "evidence_only_max_bytes": 536870912,
+      "final_ait_90_mib_gate_applied": false,
+      "cumulative_audio_present": 8,
+      "cumulative_audio_required": 55,
+      "build_allowed": false,
+      "blockers": [
+        "technical_audio:8/55"
+      ],
+      "score_contribution": 0,
+      "bundle_eligible": false,
+      "completion_seal_contribution": false,
+      "release_go_allowed": false
+    },
+    {
+      "part_id": "P4",
+      "released_parts": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "build_purpose": "evidence_only",
+      "technical_only": true,
+      "test_ad_group_id": "ait-ad-test-banner-id",
+      "production_ad_allowed": false,
+      "source_fingerprint": "b5235826f13386eac5a38b196cbe450b5a205519d9d008a238ccfef47b37d5c8",
+      "completion_registry_path": "docs/ops/PART1_4_COMPLETION_SEALS.json",
+      "staging_path": "F:\\DonggriPlatform_Asset\\staging\\DonggrolGameBook\\evidence-builds\\P4\\b5235826f13386eac5a38b196cbe450b5a205519d9d008a238ccfef47b37d5c8\\toss-web",
+      "execution_audit_path": "F:\\DonggriPlatform_Asset\\staging\\DonggrolGameBook\\evidence-builds\\P4\\b5235826f13386eac5a38b196cbe450b5a205519d9d008a238ccfef47b37d5c8\\toss-evidence-build-execution-audit.json",
+      "size_closure_path": "F:\\DonggriPlatform_Asset\\staging\\DonggrolGameBook\\evidence-builds\\P4\\b5235826f13386eac5a38b196cbe450b5a205519d9d008a238ccfef47b37d5c8\\toss-web\\runtime-content\\toss-evidence-build-size-closure.json",
+      "expected_runtime_asset_files": 259,
+      "expected_runtime_asset_bytes": 312598124,
+      "evidence_only_max_bytes": 536870912,
+      "final_ait_90_mib_gate_applied": false,
+      "cumulative_audio_present": 24,
+      "cumulative_audio_required": 94,
+      "build_allowed": false,
+      "blockers": [
+        "technical_audio:24/94"
+      ],
+      "score_contribution": 0,
+      "bundle_eligible": false,
+      "completion_seal_contribution": false,
+      "release_go_allowed": false
+    }
+  ],
+  "build_command": "scripts\\run-apr029-toss-evidence-build.bat --part Pn --confirm-evidence-only --apply",
+  "public_go_allowed": false,
+  "app_go_allowed": false,
+  "release_go_allowed": false
+}

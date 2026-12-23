@@ -119,7 +119,7 @@ function markdownSummary(manifest) {
     "",
     "## Commands",
     "```powershell",
-    "Set-Location D:\\Donggri_Platform\\DonggrolGameBook",
+    "Set-Location G:\\Donggri_DevDrive\\repos\\DonggrolGameBook",
     "npm run tts:part1:mp3 -- --dry-run",
     "npm run tts:part1:sync",
     "npm run build:part1",

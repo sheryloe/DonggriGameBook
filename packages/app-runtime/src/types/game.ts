@@ -30,7 +30,9 @@ export type EndingId =
   | "P3_END_SACRIFICE_CORRIDOR"
   | "P4_END_ORDERED_SELECTION"
   | "P4_END_GATE_BROKEN"
-  | "P4_END_WITNESSED_REDESIGN";
+  | "P4_END_WITNESSED_REDESIGN"
+  | "P4_END_ARCHIVE_OF_ABSENCE"
+  | "P4_END_LAST_RECEIVER";
 
 export type PartThemeId = "P1" | "P2" | "P3" | "P4" | string;
 
@@ -263,7 +265,7 @@ export interface ObjectiveDefinition {
 
 export interface QuestTrackDefinition {
   quest_track_id: string;
-  kind: "main" | "side";
+  kind: "main" | "side" | "route_marker";
   title: string;
   summary: string;
   entry_event_id?: EventId;
@@ -271,6 +273,7 @@ export interface QuestTrackDefinition {
   objective_ids?: string[];
   unlock_when?: RequirementExpression[];
   reveal_cap?: string;
+  route_surface?: { label: string; note: string };
 }
 
 export interface ConnectionCost {
@@ -315,7 +318,11 @@ export interface EventChoice {
   choice_id: string;
   label: string;
   conditions: RequirementExpression[];
+  condition_hint?: string;
   preview?: string;
+  gain_label?: string;
+  cost_label?: string;
+  risk_label?: string;
   effects: EffectDefinition[];
   next_event_id: string | null;
   next_node_id?: NodeId | null;
@@ -337,6 +344,7 @@ export interface EventSceneBlock {
   speaker_id?: NpcId;
   speaker_label?: string;
   portrait_art_key?: string;
+  conditions?: string[];
   lines: string[];
   emphasis?: string;
 }
@@ -414,6 +422,16 @@ export interface PartCarryFlags {
   evidence_bundle_complete: boolean;
 }
 
+export interface CampaignLineage {
+  schema: "donggrol.campaign_lineage.v1";
+  completed_part_ids: string[];
+  ending_ids: Record<string, string>;
+  stats: Record<string, StatValue>;
+  flags: Record<string, FlagValue>;
+  relationships: Record<string, number>;
+  updated_at: string;
+}
+
 export interface EndingDefinition {
   ending_id: EndingId;
   title: string;
@@ -474,9 +492,10 @@ export interface ChapterResultPayload {
   quest_summary?: Array<{
     quest_track_id: string;
     title: string;
-    kind?: "main" | "side";
+    kind?: "main" | "side" | "route_marker";
     status?: QuestTrackStatus;
   }>;
+  route_marker_receipts?: Array<{ quest_track_id: string; label: string; note: string }>;
   widget_state?: Record<string, WidgetStateValue>;
   active_flags?: string[];
   title?: string;
@@ -488,10 +507,17 @@ export interface ChapterResultPayload {
   epilogue_card_ids?: string[];
 }
 
+export interface EndingClosingScene {
+  human_cost: string;
+  surviving_relationship: string[];
+  carry_question: string;
+}
+
 export interface EndingMatrixRule {
   ending_id: EndingId;
   title: string;
   summary: string;
+  closing_scene?: EndingClosingScene;
   priority: number;
   hint: string;
   conditions: RequirementExpression[];
@@ -545,7 +571,7 @@ export interface RawChapterPackage {
   field_action_budget?: number;
   carryover_keys?: string[];
   repeatable_scavenging_events?: EventId[];
-  demo_route?: EventId[];
+  demo_route?: string;
   ui_profile: {
     theme: string;
     special_widgets: string[];
@@ -570,7 +596,7 @@ export interface ChapterDefinition {
   field_action_budget?: number;
   carryover_keys?: string[];
   repeatable_scavenging_events?: EventId[];
-  demo_route?: EventId[];
+  demo_route?: string;
   ui_profile: {
     theme: string;
     special_widgets: string[];
@@ -773,6 +799,17 @@ export interface StoryLogEntry {
   screen_type?: UIScreenType;
 }
 
+export interface ChoiceReceipt {
+  choice_id: string;
+  source_event_id: EventId;
+  label: string;
+  preview?: string;
+  gain_label?: string;
+  cost_label?: string;
+  risk_label?: string;
+  created_at: string;
+}
+
 export interface LootSessionState {
   loot_table_id: LootTableId;
   source_chapter_id: ChapterId;
@@ -836,6 +873,8 @@ export interface RuntimeSnapshot {
   farming_progress: Record<ChapterId, Record<EventId, number>>;
   run_metrics: RunMetricsState;
   story_log: StoryLogEntry[];
+  last_choice_receipt?: ChoiceReceipt | null;
+  choice_receipt_history?: ChoiceReceipt[];
   visited_nodes: Record<ChapterId, Record<NodeId, true>>;
   visited_events: Record<ChapterId, Record<EventId, EventVisitState>>;
   loot_session: LootSessionState | null;
@@ -852,6 +891,7 @@ export interface RuntimeSnapshot {
   chapter_widgets_state?: Record<ChapterId, Record<string, WidgetStateEntry>>;
   media_seen: Record<string, string>;
   part1_carry_flags: PartCarryFlags | null;
+  campaign_lineage?: CampaignLineage | null;
   campaign_complete: boolean;
   run_seed: string;
 }

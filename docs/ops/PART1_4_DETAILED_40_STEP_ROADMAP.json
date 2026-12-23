@@ -1,0 +1,3328 @@
+{
+  "schema": "donggrol.part1_4.detailed_40_step_roadmap.v2",
+  "generated_at": "2026-08-02T07:02:46.268Z",
+  "status": "goal_active_release_blocked",
+  "integrity_pass": true,
+  "immutable_target": {
+    "part_count": 4,
+    "steps_per_part": 10,
+    "scorecard_items_per_part": 20,
+    "item_floor": 48,
+    "part_release_floor": 950,
+    "campaign_release_floor": 970,
+    "full_release_target": "Web/PWA",
+    "toss_target": "1-3 minute vertical slice until physical Back/audio/lifecycle/storage/restore proof passes"
+  },
+  "proof_contract": {
+    "candidate_is_release": false,
+    "generated_asset_is_human_proof": false,
+    "agy_review_is_human_proof": false,
+    "browser_emulation_is_physical_proof": false,
+    "build_success_is_release_proof": false,
+    "final_go_requires_all_parts_and_campaign": true
+  },
+  "source_artifacts": [
+    {
+      "id": "execution_board",
+      "scope": "repo",
+      "path": "docs/ops/PART1_4_950_EXECUTION_BOARD.json",
+      "required": true,
+      "present": true,
+      "sha256": "5bcf50e634a7b49cf2870fda8339e0c5610f499ef290cddec68d0cb83e580619"
+    },
+    {
+      "id": "scorecard",
+      "scope": "repo",
+      "path": "docs/ops/PART1_4_950_SCORECARD_AUDIT.json",
+      "required": true,
+      "present": true,
+      "sha256": "2c2ea69de0dd4c0b9ed2440e5da11773a20f16b2288ca6f31c1658871c419f4e"
+    },
+    {
+      "id": "audio_pack",
+      "scope": "repo",
+      "path": "docs/ops/PART2_4_AUDIO_PRODUCTION_PACK.json",
+      "required": true,
+      "present": true,
+      "sha256": "4c09dada3a89756728da194f1995d8b6cfcf978d86605764e9c4327dbcc65561"
+    },
+    {
+      "id": "audio_runtime",
+      "scope": "repo",
+      "path": "docs/ops/PART2_4_AUDIO_RUNTIME_AUDIT.json",
+      "required": true,
+      "present": true,
+      "sha256": "a17b73ed3ca048b1328c46bcbb6838ea246fdf118d07b3c5a1fac22f2b70c015"
+    },
+    {
+      "id": "human_spine",
+      "scope": "repo",
+      "path": "docs/ops/PART2_4_HUMAN_EVIDENCE_SPINE_AUDIT.json",
+      "required": true,
+      "present": true,
+      "sha256": "ab03c4dc45e86760f274b6a78fda0be9e3e1890c94c091dc26b777f94420899e"
+    },
+    {
+      "id": "campaign",
+      "scope": "repo",
+      "path": "docs/ops/PART1_4_FULL_CAMPAIGN_REGRESSION.json",
+      "required": true,
+      "present": true,
+      "sha256": "d086bfa6440a281389373641d89d5cbd4d233d9354872a06a19676f14fdf5514"
+    },
+    {
+      "id": "campaign_handoff",
+      "scope": "repo",
+      "path": "docs/ops/PART1_4_CAMPAIGN_HANDOFF_AUDIT.json",
+      "required": true,
+      "present": true,
+      "sha256": "a8ee725883b664ef57dbf2eaf1b0a8c5f26ce7b2a0e87b8032a4c5e45eff54ca"
+    },
+    {
+      "id": "visual_audit",
+      "scope": "repo",
+      "path": "docs/ops/PART1_4_VISUAL_QUALITY_WORKBENCH_AUDIT.json",
+      "required": true,
+      "present": true,
+      "sha256": "40fb66ec3ebe403dee7a9c1ef08b22501034f747b4d76e000f4a864149daf923"
+    },
+    {
+      "id": "asset_audit",
+      "scope": "repo",
+      "path": "docs/ops/PART1_4_ASSET_PRODUCTION_AUDIT.json",
+      "required": true,
+      "present": true,
+      "sha256": "1724de47813aa407ef4b5c442c3bb205e1e85da7d8d4b39bfe907c218f5c32e2"
+    },
+    {
+      "id": "p1_doctor",
+      "scope": "repo",
+      "path": "docs/ops/PART1_970_REAL_EVIDENCE_DOCTOR.json",
+      "required": true,
+      "present": true,
+      "sha256": "744363ccfc53ad8278eeefc26f3db0ceb70854bfbe3bcba94b059da3eba98878"
+    },
+    {
+      "id": "p2_retention",
+      "scope": "repo",
+      "path": "docs/ops/PART2_FIRST_TEN_MINUTE_RETENTION_AUDIT.json",
+      "required": true,
+      "present": true,
+      "sha256": "ff639e0036ae0f43f1fb1d6b2f10aee656ac68bb8b44ddeb16cc97170388a70f"
+    },
+    {
+      "id": "p2_identity",
+      "scope": "repo",
+      "path": "docs/ops/PART2_GAME_IDENTITY_AUDIT.json",
+      "required": true,
+      "present": true,
+      "sha256": "3f1e55e6123de069c583d02940e1552e543f7114540a2b244618461ccfecec16"
+    },
+    {
+      "id": "p3_investigation",
+      "scope": "repo",
+      "path": "docs/ops/PART3_FIRST_TEN_MINUTE_INVESTIGATION_AUDIT.json",
+      "required": true,
+      "present": true,
+      "sha256": "dfdf9a7ba2732eb1e45751124adfb855502d5a48149bb0300d524c852a99de16"
+    },
+    {
+      "id": "p3_identity",
+      "scope": "repo",
+      "path": "docs/ops/PART3_GAME_IDENTITY_AUDIT.json",
+      "required": true,
+      "present": true,
+      "sha256": "cd4d33cd4c767821b22715523155e28e7651a56f67ae91a452a76b25565b2633"
+    },
+    {
+      "id": "p4_identity",
+      "scope": "repo",
+      "path": "docs/ops/PART4_GAME_IDENTITY_AUDIT.json",
+      "required": true,
+      "present": true,
+      "sha256": "07fed24b88f472d0f588afc6bbdf0292fcdec27c016eaf389c947e21d3d97e35"
+    },
+    {
+      "id": "p4_finale",
+      "scope": "repo",
+      "path": "docs/ops/PART4_CH20_FINALE_AUDIT.json",
+      "required": true,
+      "present": true,
+      "sha256": "ed019bfdeac34031b31f5b10e4bd77ea0fdbeb92af51c437b09112347ce6e4fe"
+    },
+    {
+      "id": "p3_ch12",
+      "scope": "repo",
+      "path": "docs/ops/PART3_CH12_CONTRADICTION_AUDIT.json",
+      "required": false,
+      "present": false,
+      "sha256": null
+    },
+    {
+      "id": "p3_ch13",
+      "scope": "repo",
+      "path": "docs/ops/PART3_CH13_ARCHIVE_LIMIT_AUDIT.json",
+      "required": false,
+      "present": false,
+      "sha256": null
+    },
+    {
+      "id": "p3_ch14",
+      "scope": "repo",
+      "path": "docs/ops/PART3_CH14_POWER_TRIAGE_AUDIT.json",
+      "required": false,
+      "present": false,
+      "sha256": null
+    },
+    {
+      "id": "p3_ch15",
+      "scope": "repo",
+      "path": "docs/ops/PART3_CH15_CLIMAX_PAYOFF_AUDIT.json",
+      "required": false,
+      "present": false,
+      "sha256": null
+    },
+    {
+      "id": "p4_pre_verdict",
+      "scope": "repo",
+      "path": "docs/ops/PART4_PRE_VERDICT_BUILDUP_AUDIT.json",
+      "required": false,
+      "present": false,
+      "sha256": null
+    },
+    {
+      "id": "agy_p1",
+      "scope": "devdrive",
+      "path": "storage/codex-control/reports/DonggrolGameBook/2026-07-16/part-agent-wave-11-roadmap/P1_ROADMAP_REVIEW.md",
+      "required": true,
+      "present": true,
+      "sha256": "b432b1de896b48e022b88b3b85e96b68ba145d521b102c2a72495ee33321e517",
+      "model": "Gemini 3.1 Pro (High)",
+      "advisory_only": true
+    },
+    {
+      "id": "agy_p2",
+      "scope": "devdrive",
+      "path": "storage/codex-control/reports/DonggrolGameBook/2026-07-16/part-agent-wave-11-roadmap/P2_ROADMAP_REVIEW.md",
+      "required": true,
+      "present": true,
+      "sha256": "d8be3c23e2b50452aa10a4cebc5493812a7cca612f654d9f92e83e798d51c38a",
+      "model": "Gemini 3.1 Pro (High)",
+      "advisory_only": true
+    },
+    {
+      "id": "agy_p3",
+      "scope": "devdrive",
+      "path": "storage/codex-control/reports/DonggrolGameBook/2026-07-16/part-agent-wave-11-roadmap/P3_ROADMAP_REVIEW.md",
+      "required": true,
+      "present": true,
+      "sha256": "6570adb5af710d1b2420a5dd90c431d55607c71dbe08af0f1d8d56ad2b6f72ad",
+      "model": "Gemini 3.1 Pro (High)",
+      "advisory_only": true
+    },
+    {
+      "id": "agy_p4",
+      "scope": "devdrive",
+      "path": "storage/codex-control/reports/DonggrolGameBook/2026-07-16/part-agent-wave-11-roadmap/P4_ROADMAP_REVIEW.md",
+      "required": true,
+      "present": true,
+      "sha256": "0cd0a5e73de946c0ce40b10ff020740702bb4cc9247bc137b1a5f55edf2cceb9",
+      "model": "Gemini 3.1 Pro (High)",
+      "advisory_only": true
+    }
+  ],
+  "parallel_directors": [
+    {
+      "persona_id": "dg-p1-director",
+      "part_id": "P1",
+      "current_stage": "P1-04",
+      "write_policy": "read-only review; IMPLEMENT owns verified repository changes",
+      "review_source_id": "agy_p1"
+    },
+    {
+      "persona_id": "dg-p2-director",
+      "part_id": "P2",
+      "current_stage": "P2-02",
+      "write_policy": "read-only review; IMPLEMENT owns verified repository changes",
+      "review_source_id": "agy_p2"
+    },
+    {
+      "persona_id": "dg-p3-director",
+      "part_id": "P3",
+      "current_stage": "P3-02",
+      "write_policy": "read-only review; IMPLEMENT owns verified repository changes",
+      "review_source_id": "agy_p3"
+    },
+    {
+      "persona_id": "dg-p4-director",
+      "part_id": "P4",
+      "current_stage": "P4-02",
+      "write_policy": "read-only review; IMPLEMENT owns verified repository changes",
+      "review_source_id": "agy_p4"
+    }
+  ],
+  "asset_decision": {
+    "missing_runtime_visuals": 0,
+    "new_visual_generation_now": false,
+    "visual_reason": "All runtime art paths resolve; generate replacements only after a current-fingerprint human reject.",
+    "p2_p4_bgm_present": 0,
+    "p2_p4_bgm_required": 24,
+    "p2_p4_sfx_present": 18,
+    "p2_p4_sfx_required": 18,
+    "p2_p4_tts_present": 6,
+    "p2_p4_tts_required": 40,
+    "audio_human_listening_proven": false,
+    "total_voice_deliverables_required": 66,
+    "voice_anchors_required": 54,
+    "supplemental_scene_voice_required": 12,
+    "current_voice_deliverables_present": 6,
+    "remaining_voice_deliverables": 60,
+    "production_action": "Generate the exact 24 missing BGM filenames and the remaining 60 Voice deliverables in the guarded order P4 11 -> P3 11 -> P2 24 -> P1 14; listen before scoring. Preserve the 18 technical SFX unless an accountable human reject requires regeneration."
+  },
+  "score_summary": {
+    "P1": {
+      "candidate": 954,
+      "release": 787,
+      "release_gap": 163,
+      "floor_proven": "16/20",
+      "stages_complete": "5/10",
+      "current_stage": "P1-04"
+    },
+    "P2": {
+      "candidate": 710,
+      "release": 0,
+      "release_gap": 950,
+      "floor_proven": "0/20",
+      "stages_complete": "2/10",
+      "current_stage": "P2-02"
+    },
+    "P3": {
+      "candidate": 706,
+      "release": 0,
+      "release_gap": 950,
+      "floor_proven": "0/20",
+      "stages_complete": "1/10",
+      "current_stage": "P3-02"
+    },
+    "P4": {
+      "candidate": 707,
+      "release": 0,
+      "release_gap": 950,
+      "floor_proven": "0/20",
+      "stages_complete": "4/10",
+      "current_stage": "P4-02"
+    }
+  },
+  "parts": [
+    {
+      "part_id": "P1",
+      "chapter_range": [
+        "CH01",
+        "CH05"
+      ],
+      "candidate_product_score": 954,
+      "release_evidence_score": 787,
+      "release_gap_to_950": 163,
+      "items_floor_proven": 16,
+      "pending_item_ids": [
+        "950-05",
+        "950-14",
+        "950-17",
+        "950-20"
+      ],
+      "current_stage": "P1-04",
+      "completed_stage_count": 5,
+      "stages": [
+        {
+          "stage_id": "P1-01",
+          "step": 1,
+          "owner": "dg-p1-director",
+          "title": "Freeze the official P1 baseline",
+          "objective": "Keep the 954 candidate score, 787 release score, twenty items, and four pending IDs reproducible from authoritative reports.",
+          "player_value_hypothesis": "Prevents quality claims from drifting while manual evidence is collected.",
+          "status": "complete",
+          "complete": true,
+          "work_can_progress": true,
+          "dependencies": [],
+          "chapters": [
+            "CH01",
+            "CH05"
+          ],
+          "scorecard_item_ids": [],
+          "implementation_actions": [
+            "Regenerate the scorecard, gap matrix, and execution board.",
+            "Reject any candidate-to-release score substitution."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "No asset production belongs in the baseline stage."
+          },
+          "verification": {
+            "automatic": [
+              "Exactly 20 items; candidate 954; release 787; pending IDs remain 950-05/14/17/20."
+            ],
+            "human_or_physical": [
+              "None; this stage is a baseline contract."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART1_4_950_SCORECARD_AUDIT.json",
+            "docs/ops/PART1_4_950_EXECUTION_BOARD.json"
+          ],
+          "exit_condition": "The current P1 baseline is hash-bound and all GO fields remain false.",
+          "next_action": "Preserve the baseline while closing only evidence-backed pending lanes.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P1-02",
+          "step": 2,
+          "owner": "dg-p1-director",
+          "title": "Lock CH01 hook and first-three-minute retention",
+          "objective": "Preserve the opening threat, readable early choices, and mobile pacing already proven by automatic audits.",
+          "player_value_hypothesis": "The player understands danger and makes a meaningful first decision without tutorial drag.",
+          "status": "complete",
+          "complete": true,
+          "work_can_progress": true,
+          "dependencies": [
+            "P1-01"
+          ],
+          "chapters": [
+            "CH01"
+          ],
+          "scorecard_item_ids": [
+            "950-01",
+            "950-02",
+            "950-03"
+          ],
+          "implementation_actions": [
+            "Re-run CH01 first-ten and mobile containment audits after shared-runtime edits.",
+            "Keep early copy and choice labels regression-locked."
+          ],
+          "asset_plan": {
+            "visuals": [
+              {
+                "asset_id": "bg_ch01_yeouido_ash_primary",
+                "binding_target": "CH01",
+                "purpose": "Opening ash-road threat and navigation readability",
+                "state": "runtime_resolved_human_visual_review_pending"
+              }
+            ],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Existing CH01 art is resolved; no replacement is queued before human visual review."
+          },
+          "verification": {
+            "automatic": [
+              "Items 950-01/02/03 remain floor-proven at 48+."
+            ],
+            "human_or_physical": [
+              "Blind-play observation is collected later under fairness; it does not reopen this automatic gate by itself."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART1_CH01_FIRST10_AUDIT.json",
+            "output/part1-mobile-cdp/summary.json"
+          ],
+          "exit_condition": "CH01 hook, retention, and clarity remain floor-proven after a production build.",
+          "next_action": "Monitor only for regressions while manual lanes proceed.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P1-03",
+          "step": 3,
+          "owner": "dg-p1-director",
+          "title": "Lock authored agency and visible consequence receipts",
+          "objective": "Keep real split choices, authored outcomes, and downstream receipts visible across CH01-CH05.",
+          "player_value_hypothesis": "Choices feel owned because their gain, cost, risk, and later consequence remain legible.",
+          "status": "complete",
+          "complete": true,
+          "work_can_progress": true,
+          "dependencies": [
+            "P1-02"
+          ],
+          "chapters": [
+            "CH01",
+            "CH05"
+          ],
+          "scorecard_item_ids": [
+            "950-04"
+          ],
+          "implementation_actions": [
+            "Re-run agency outcome and choice-receipt audits.",
+            "Reject same-next convergence that erases authored consequences."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "No new asset is required for the already-resolved receipt UI."
+          },
+          "verification": {
+            "automatic": [
+              "950-04 remains floor-proven and outcome mappings stay complete."
+            ],
+            "human_or_physical": [
+              "Felt agency remains observable in the uncoached fairness session; automatic proof is not a human preference claim."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART1_AGENCY_OUTCOME_AUDIT.json",
+            "docs/ops/PART1_4_950_SCORECARD_AUDIT.json"
+          ],
+          "exit_condition": "Every qualifying choice retains an authored consequence path and visible receipt.",
+          "next_action": "Use the locked choices in the uncoached fairness session.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P1-04",
+          "step": 4,
+          "owner": "dg-p1-director",
+          "title": "Close uncoached fairness and trust parity",
+          "objective": "Prove that no attractive option is secretly dominated and that players understand the countervailing value without coaching.",
+          "player_value_hypothesis": "Failure feels earned rather than arbitrary, preserving trust in later choices.",
+          "status": "waiting_human_evidence",
+          "complete": false,
+          "work_can_progress": true,
+          "dependencies": [
+            "P1-03"
+          ],
+          "chapters": [
+            "CH01",
+            "CH05"
+          ],
+          "scorecard_item_ids": [
+            "950-05"
+          ],
+          "implementation_actions": [
+            "Run the current-fingerprint blind session without hints.",
+            "Import only accountable observations through the guarded manual evidence path."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "The fairness lane uses the current locked build; no synthetic evidence asset is allowed."
+          },
+          "verification": {
+            "automatic": [
+              "Schema, hash, operator, duration, and false-GO guards pass."
+            ],
+            "human_or_physical": [
+              "A real player explains tradeoffs and reports no strictly inferior unlabeled choice."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.json",
+            "docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json"
+          ],
+          "exit_condition": "Item 950-05 is accepted and floor-proven at 48+ from real-session evidence.",
+          "next_action": "Finish BGM, TTS, and device evidence before the consolidated manual import.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P1-05",
+          "step": 5,
+          "owner": "dg-p1-director",
+          "title": "Lock chapter variety, climax, atmosphere, NPC cadence, and replay payoff",
+          "objective": "Preserve the distinct CH01-CH05 rhythms and five ending motivations already proven automatically.",
+          "player_value_hypothesis": "The Part escalates instead of repeating one encounter template and invites a second route.",
+          "status": "complete",
+          "complete": true,
+          "work_can_progress": true,
+          "dependencies": [
+            "P1-03"
+          ],
+          "chapters": [
+            "CH01",
+            "CH05"
+          ],
+          "scorecard_item_ids": [
+            "950-06",
+            "950-07",
+            "950-08",
+            "950-09",
+            "950-10"
+          ],
+          "implementation_actions": [
+            "Re-run narrative formula, boss-lock, NPC cadence, and replay audits.",
+            "Keep ending and chapter identities regression-locked."
+          ],
+          "asset_plan": {
+            "visuals": [
+              {
+                "asset_id": "bg_ch02_flooded_market_primary",
+                "binding_target": "CH02",
+                "purpose": "Distinct chapter identity",
+                "state": "runtime_resolved_human_visual_review_pending"
+              },
+              {
+                "asset_id": "bg_ch03_jamsil_vertical_primary",
+                "binding_target": "CH03",
+                "purpose": "Distinct chapter identity",
+                "state": "runtime_resolved_human_visual_review_pending"
+              },
+              {
+                "asset_id": "bg_ch04_munjeong_logistics_primary",
+                "binding_target": "CH04",
+                "purpose": "Distinct chapter identity",
+                "state": "runtime_resolved_human_visual_review_pending"
+              },
+              {
+                "asset_id": "bg_ch05_pangyo_server_primary",
+                "binding_target": "CH05",
+                "purpose": "Distinct chapter identity",
+                "state": "runtime_resolved_human_visual_review_pending"
+              }
+            ],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "All runtime visuals resolve; replacement requires a human reject decision."
+          },
+          "verification": {
+            "automatic": [
+              "Items 950-06 through 950-10 remain floor-proven."
+            ],
+            "human_or_physical": [
+              "Emotional payoff is observed in the final P1 session but is not needed to fabricate this automatic status."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART1_NARRATIVE_FORMULA_950_AUDIT.json",
+            "docs/ops/PART1_BOSS_LOCK_TEACHING_AUDIT.json"
+          ],
+          "exit_condition": "All five identity/payoff items remain proven after full regression.",
+          "next_action": "Do not rewrite stable P1 content unless human evidence identifies a concrete defect.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P1-06",
+          "step": 6,
+          "owner": "dg-p1-director",
+          "title": "Keep P1 technical audio and controls valid",
+          "objective": "Retain eight mapped BGM files, responsive SFX, nonblocking playback, and three-channel controls.",
+          "player_value_hypothesis": "Audio supports tension without blocking reading, navigation, or background recovery.",
+          "status": "complete",
+          "complete": true,
+          "work_can_progress": true,
+          "dependencies": [
+            "P1-02"
+          ],
+          "chapters": [
+            "CH01",
+            "CH05"
+          ],
+          "scorecard_item_ids": [
+            "950-11",
+            "950-12",
+            "950-13",
+            "950-15"
+          ],
+          "implementation_actions": [
+            "Re-run P1 BGM system and mobile lifecycle audits.",
+            "Keep hidden-page audio requests deferred until a user resume gesture."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [
+              {
+                "asset_id": "p1_locked_8_track_set",
+                "binding_target": "CH01-CH05 chronological manifest",
+                "purpose": "Part-wide tension arc",
+                "state": "present_technical_human_context_pending"
+              }
+            ],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "The eight supplied P1 tracks exist; do not regenerate before chronological listening."
+          },
+          "verification": {
+            "automatic": [
+              "Eight mapped tracks, no unmapped cue, SFX response, and mixer controls pass."
+            ],
+            "human_or_physical": [
+              "Technical validity does not approve scene fit or voice performance."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART1_BGM_SYSTEM_AUDIT.json",
+            "docs/ops/PART1_MOBILE_LIFECYCLE_AUDIT.json"
+          ],
+          "exit_condition": "Items 950-11/12/13/15 remain floor-proven with no lifecycle regression.",
+          "next_action": "Open the chronological listening console for real scene-fit evidence.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P1-07",
+          "step": 7,
+          "owner": "dg-p1-director",
+          "title": "Close chronological BGM and 20-line TTS listening",
+          "objective": "Obtain accountable human scene-fit and voice-performance decisions in the required order.",
+          "player_value_hypothesis": "Music and narration reinforce the intended emotional arc instead of merely playing successfully.",
+          "status": "waiting_human_evidence",
+          "complete": false,
+          "work_can_progress": true,
+          "dependencies": [
+            "P1-06"
+          ],
+          "chapters": [
+            "CH01",
+            "CH05"
+          ],
+          "scorecard_item_ids": [
+            "950-14"
+          ],
+          "implementation_actions": [
+            "Human-listen all eight BGM tracks chronologically and export guarded JSON.",
+            "After BGM acceptance, human-listen all twenty locked TTS lines and import the guarded export."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [
+              {
+                "asset_id": "p1_locked_8_track_set",
+                "binding_target": "chronological listening console",
+                "purpose": "Scene-fit approval",
+                "state": "human_listening_pending"
+              }
+            ],
+            "sfx": [],
+            "tts": [
+              {
+                "asset_id": "p1_locked_20_line_set",
+                "binding_target": "TTS comparison console",
+                "purpose": "Voice performance approval",
+                "state": "human_listening_pending"
+              }
+            ],
+            "generation_decision": "Regenerate only tracks or lines explicitly rejected by the accountable listener."
+          },
+          "verification": {
+            "automatic": [
+              "Exports match current hashes, required durations, operator identity, and ordering constraints."
+            ],
+            "human_or_physical": [
+              "A real listener records scene fit for 8/8 BGM and performance scores for 20/20 TTS lines."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.html",
+            "docs/ops/PART1_TTS_20LINE_LISTENING_CONSOLE.html",
+            "docs/ops/PART1_970_REAL_EVIDENCE_DOCTOR.json"
+          ],
+          "exit_condition": "BGM and TTS export statuses are both ready; 950-14 can become floor-proven through the official closeout.",
+          "next_action": "Run the BGM console first; TTS remains locked until BGM closeout succeeds.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P1-08",
+          "step": 8,
+          "owner": "dg-p1-director",
+          "title": "Close physical Mobile, Web/PWA, and Toss behavior",
+          "objective": "Prove Back, audio lock/resume, lifecycle, storage, and restore on real 360-430px targets.",
+          "player_value_hypothesis": "A phone interruption or Back gesture never destroys progress or traps the player.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P1-07"
+          ],
+          "chapters": [
+            "CH01",
+            "CH05"
+          ],
+          "scorecard_item_ids": [
+            "950-17",
+            "950-18",
+            "950-19"
+          ],
+          "implementation_actions": [
+            "Run a real physical Web/PWA session at 360, 390, and 430px.",
+            "Run the Toss-like WebView Back, background, storage, and restore challenge and hash-bind capture assets."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Screenshots and videos are evidence captures, not generated visual replacements."
+          },
+          "verification": {
+            "automatic": [
+              "Capture export schema, asset hashes, challenge transcript, and no-false-GO checks pass."
+            ],
+            "human_or_physical": [
+              "Operator visually confirms layout, Back semantics, audio resume, and restored state on physical targets."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART1_MOBILE_TOSS_CAPTURE_CONSOLE.html",
+            "docs/ops/PART1_970_REAL_EVIDENCE_DOCTOR.json"
+          ],
+          "exit_condition": "MOBILE_TOSS export status is ready and item 950-17 is eligible for official floor proof.",
+          "next_action": "Use physical capture only after P1 TTS closeout is accepted.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P1-09",
+          "step": 9,
+          "owner": "dg-p1-director",
+          "title": "Recompute the official P1 950 release gate",
+          "objective": "Recompute only after all four pending item IDs have accepted evidence.",
+          "player_value_hypothesis": "The release label reflects the build players actually heard and used.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P1-04",
+            "P1-07",
+            "P1-08"
+          ],
+          "chapters": [
+            "CH01",
+            "CH05"
+          ],
+          "scorecard_item_ids": [
+            "950-05",
+            "950-14",
+            "950-17",
+            "950-20"
+          ],
+          "implementation_actions": [
+            "Import the consolidated manual packet.",
+            "Run Post-Manual 98, the official scorecard, release candidate, and completion-path audits in order."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "No new production asset is created during score recomputation."
+          },
+          "verification": {
+            "automatic": [
+              "All twenty items floor-proven, release evidence at least 950, and no false completion path."
+            ],
+            "human_or_physical": [
+              "All referenced listening, blind-play, and physical captures remain accountable and hash-current."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART1_950_SCORECARD_AUDIT.json",
+            "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.json"
+          ],
+          "exit_condition": "P1 release evidence is 950+ with 20/20 items proven at 48+.",
+          "next_action": "Do not recompute before every dependency is accepted.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P1-10",
+          "step": 10,
+          "owner": "dg-p1-director",
+          "title": "Seal P1 boundary regression and campaign handoff",
+          "objective": "Verify save, ending, and CH05-to-CH06 lineage after P1 reaches its release gate.",
+          "player_value_hypothesis": "The player's P1 decisions survive into the next Part without corruption or duplication.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P1-09"
+          ],
+          "chapters": [
+            "CH05",
+            "CH06"
+          ],
+          "scorecard_item_ids": [
+            "950-20"
+          ],
+          "implementation_actions": [
+            "Re-run false-GO, persist/serialize/hydrate/apply, ending, and Part-boundary regressions.",
+            "Keep human long-session 970 separate from automatic reachability."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "No asset production belongs in the boundary regression stage."
+          },
+          "verification": {
+            "automatic": [
+              "CH05-to-CH06 handoff and automatic campaign regression pass."
+            ],
+            "human_or_physical": [
+              "This stage does not claim the final CH01-CH20 human long session."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART1_4_CAMPAIGN_HANDOFF_AUDIT.json",
+            "docs/ops/PART1_4_FULL_CAMPAIGN_REGRESSION.json"
+          ],
+          "exit_condition": "P1 is release-proven and its boundary regression passes without allowing final distribution GO.",
+          "next_action": "Advance to the cross-Part campaign gate only after P2-P4 also reach 950+.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        }
+      ]
+    },
+    {
+      "part_id": "P2",
+      "chapter_range": [
+        "CH06",
+        "CH10"
+      ],
+      "candidate_product_score": 710,
+      "release_evidence_score": 0,
+      "release_gap_to_950": 950,
+      "items_floor_proven": 0,
+      "pending_item_ids": [
+        "950-01",
+        "950-02",
+        "950-03",
+        "950-04",
+        "950-05",
+        "950-06",
+        "950-07",
+        "950-08",
+        "950-09",
+        "950-10",
+        "950-11",
+        "950-12",
+        "950-13",
+        "950-14",
+        "950-15",
+        "950-16",
+        "950-17",
+        "950-18",
+        "950-19",
+        "950-20"
+      ],
+      "current_stage": "P2-02",
+      "completed_stage_count": 2,
+      "stages": [
+        {
+          "stage_id": "P2-01",
+          "step": 1,
+          "owner": "dg-p2-director",
+          "title": "Freeze the P2 checkpoint-survival baseline",
+          "objective": "Keep the P2 candidate/release split and checkpoint, flood, queue, pursuit, and contract identity reproducible.",
+          "player_value_hypothesis": "Every later improvement strengthens a recognizable survival game rather than a generic story branch.",
+          "status": "complete",
+          "complete": true,
+          "work_can_progress": true,
+          "dependencies": [],
+          "chapters": [
+            "CH06",
+            "CH10"
+          ],
+          "scorecard_item_ids": [],
+          "implementation_actions": [
+            "Regenerate the scorecard and identity audit.",
+            "Keep release evidence at zero until accepted human packets exist."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "No asset production belongs in the baseline stage."
+          },
+          "verification": {
+            "automatic": [
+              "Twenty items, candidate 710, release 0, and all GO fields false."
+            ],
+            "human_or_physical": [
+              "None; baseline only."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART2_GAME_IDENTITY_AUDIT.json",
+            "docs/ops/PART1_4_950_EXECUTION_BOARD.json"
+          ],
+          "exit_condition": "P2 baseline and false-GO boundary are hash-current.",
+          "next_action": "Complete the CH06 player-retention floor.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P2-02",
+          "step": 2,
+          "owner": "dg-p2-director",
+          "title": "Raise CH06 flood-gate hook and retention to the candidate floor",
+          "objective": "Turn gate stability, queue pressure, and three pressure callbacks into a readable first-ten-minute survival problem.",
+          "player_value_hypothesis": "The opening teaches the core pressure loop through consequence, not exposition.",
+          "status": "in_progress",
+          "complete": false,
+          "work_can_progress": true,
+          "dependencies": [
+            "P2-01"
+          ],
+          "chapters": [
+            "CH06"
+          ],
+          "scorecard_item_ids": [
+            "950-01",
+            "950-02"
+          ],
+          "implementation_actions": [
+            "Polish CH06 hook and route timing without removing weighted gate stability.",
+            "Extend retention mutations whenever a callback or route anchor changes."
+          ],
+          "asset_plan": {
+            "visuals": [
+              {
+                "asset_id": "bg_ch06_southern_gate_collapse_primary",
+                "binding_target": "CH06",
+                "purpose": "Submerged checkpoint pressure and gate instability",
+                "state": "runtime_resolved_human_visual_review_pending"
+              }
+            ],
+            "bgm": [
+              {
+                "asset_id": "bgm_p2_checkpoint",
+                "binding_target": "CH06/EV_CH06_ENTRY",
+                "purpose": "Submerged checkpoint pressure and gate instability",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P2/CH06/bgm_p2_checkpoint.mp3"
+              }
+            ],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Visual exists and must be human-reviewed before replacement; missing BGM remains a production input, not listening proof."
+          },
+          "verification": {
+            "automatic": [
+              "Retention audit remains green and items 950-01/02 reach candidate 48+."
+            ],
+            "human_or_physical": [
+              "Uncoached first-ten-minute retention is collected in P2-10 and remains unproven here."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART2_FIRST_TEN_MINUTE_RETENTION_AUDIT.json",
+            "private/content/data/chapters/ch06.json"
+          ],
+          "exit_condition": "CH06 950-01 and 950-02 are at least 48 candidate-only, with all retention mutations passing.",
+          "next_action": "Tune the first pressure exchange and test route comprehension before adding content volume.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P2-03",
+          "step": 3,
+          "owner": "dg-p2-director",
+          "title": "Make CH07 pursuit choices visibly change the chase",
+          "objective": "Give speed, witness safety, and resource preservation distinct immediate and boss-facing consequences.",
+          "player_value_hypothesis": "The player owns the pursuit outcome instead of selecting flavor text that reconverges invisibly.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P2-02"
+          ],
+          "chapters": [
+            "CH07"
+          ],
+          "scorecard_item_ids": [
+            "950-04",
+            "950-05"
+          ],
+          "implementation_actions": [
+            "Author CH07 pursuit callbacks and boss receipt lines for each real decision.",
+            "Add dominated-choice and duplicate-consequence mutations."
+          ],
+          "asset_plan": {
+            "visuals": [
+              {
+                "asset_id": "bg_ch07_red_corridor_sprint_primary",
+                "binding_target": "CH07",
+                "purpose": "Clipped pursuit rhythm and corridor alarm pressure",
+                "state": "runtime_resolved_human_visual_review_pending"
+              }
+            ],
+            "bgm": [
+              {
+                "asset_id": "bgm_p2_red_corridor",
+                "binding_target": "CH07/EV_CH07_ENTRY",
+                "purpose": "Clipped pursuit rhythm and corridor alarm pressure",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P2/CH07/bgm_p2_red_corridor.mp3"
+              }
+            ],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Visual exists and must be human-reviewed before replacement; missing BGM remains a production input, not listening proof."
+          },
+          "verification": {
+            "automatic": [
+              "950-04/05 reach candidate 48+ and bounded decision signatures remain distinct."
+            ],
+            "human_or_physical": [
+              "A blind player can explain why each pursuit tradeoff was fair; proof is deferred to P2-10."
+            ]
+          },
+          "source_refs": [
+            "private/content/data/chapters/ch07.json",
+            "docs/ops/PART2_4_CHOICE_CONSEQUENCE_HORIZON.json"
+          ],
+          "exit_condition": "CH07 pursuit paths have distinct authored signatures, receipts, and boss consequences.",
+          "next_action": "Implement one full CH07 route before widening all variants.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P2-04",
+          "step": 4,
+          "owner": "dg-p2-director",
+          "title": "Differentiate CH08 blockade negotiation and NPC cadence",
+          "objective": "Make blockade passage a social-pressure chapter with authored speaker rhythm rather than another chase.",
+          "player_value_hypothesis": "NPC intent and status are readable under time pressure, increasing attachment and tactical clarity.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P2-03"
+          ],
+          "chapters": [
+            "CH08"
+          ],
+          "scorecard_item_ids": [
+            "950-09"
+          ],
+          "implementation_actions": [
+            "Audit every CH08 speaker binding and fallback row.",
+            "Give the broker/blockade exchange a cadence mutation that catches generic narration."
+          ],
+          "asset_plan": {
+            "visuals": [
+              {
+                "asset_id": "bg_ch08_broker_midnight_market_primary",
+                "binding_target": "CH08",
+                "purpose": "Negotiation under pursuit spillover; CH07 track is an authored fallback",
+                "state": "runtime_resolved_human_visual_review_pending"
+              }
+            ],
+            "bgm": [
+              {
+                "asset_id": "bgm_p2_red_corridor",
+                "binding_target": "CH07/EV_CH07_ENTRY",
+                "purpose": "Negotiation under pursuit spillover; CH07 track is an authored fallback",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P2/CH07/bgm_p2_red_corridor.mp3"
+              }
+            ],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Visual exists and must be human-reviewed before replacement; missing BGM remains a production input, not listening proof."
+          },
+          "verification": {
+            "automatic": [
+              "950-09 reaches candidate 48+, all speaker IDs resolve, and fallback dialogue does not increase."
+            ],
+            "human_or_physical": [
+              "Blind players distinguish the principal NPC voices without labels during P2-10."
+            ]
+          },
+          "source_refs": [
+            "private/content/data/chapters/ch08.json",
+            "docs/ops/PART2_4_NPC_VOICE_INTEGRITY.json"
+          ],
+          "exit_condition": "CH08 has a social-pressure rhythm and NPC cadence distinct from CH07 pursuit.",
+          "next_action": "Replace the highest-frequency generic fallback lines first.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P2-05",
+          "step": 5,
+          "owner": "dg-p2-director",
+          "title": "Turn CH09 smoke warehouse into a replayable scavenge problem",
+          "objective": "Make air, visibility, inventory, and witness risk produce route-specific discoveries and later callbacks.",
+          "player_value_hypothesis": "A second run reveals a different solution instead of only alternate prose.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P2-04"
+          ],
+          "chapters": [
+            "CH09"
+          ],
+          "scorecard_item_ids": [
+            "950-06",
+            "950-08",
+            "950-10"
+          ],
+          "implementation_actions": [
+            "Add mutually exclusive warehouse discoveries and later contract callbacks.",
+            "Audit sensory repetition and replay payoff mutations."
+          ],
+          "asset_plan": {
+            "visuals": [
+              {
+                "asset_id": "bg_ch09_mooring_warehouse_pressure_primary",
+                "binding_target": "CH09",
+                "purpose": "Choking warehouse resonance and constrained search",
+                "state": "runtime_resolved_human_visual_review_pending"
+              }
+            ],
+            "bgm": [
+              {
+                "asset_id": "bgm_p2_smoke_hold",
+                "binding_target": "CH09/EV_CH09_ENTRY",
+                "purpose": "Choking warehouse resonance and constrained search",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P2/CH09/bgm_p2_smoke_hold.mp3"
+              }
+            ],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Visual exists and must be human-reviewed before replacement; missing BGM remains a production input, not listening proof."
+          },
+          "verification": {
+            "automatic": [
+              "950-06/08/10 reach candidate 48+ with distinct state signatures and callbacks."
+            ],
+            "human_or_physical": [
+              "Blind replay sessions confirm that the alternative route is discoverable and desirable."
+            ]
+          },
+          "source_refs": [
+            "private/content/data/chapters/ch09.json",
+            "docs/ops/PART2_GAME_IDENTITY_AUDIT.json"
+          ],
+          "exit_condition": "CH09 offers at least two mechanically distinct discovery/payoff routes.",
+          "next_action": "Author the two route-exclusive warehouse findings and their CH10 receipts.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P2-06",
+          "step": 6,
+          "owner": "dg-p2-director",
+          "title": "Earn the CH10 sunken-harbor contract climax",
+          "objective": "Make the accumulated checkpoint, pursuit, NPC, and warehouse decisions alter the boss contract and five endings.",
+          "player_value_hypothesis": "The climax judges the run the player actually made and gives a concrete reason to replay.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P2-05"
+          ],
+          "chapters": [
+            "CH10"
+          ],
+          "scorecard_item_ids": [
+            "950-07"
+          ],
+          "implementation_actions": [
+            "Author route-specific CH10 boss phases and result receipts.",
+            "Add mutations for missing prior-choice callback, duplicate climax text, and ending collapse."
+          ],
+          "asset_plan": {
+            "visuals": [
+              {
+                "asset_id": "bg_ch10_sunken_harbor_contract_primary",
+                "binding_target": "CH10",
+                "purpose": "Sinking hull, contract tension, and unresolved departure",
+                "state": "runtime_resolved_human_visual_review_pending"
+              }
+            ],
+            "bgm": [
+              {
+                "asset_id": "bgm_p2_sunken_contract",
+                "binding_target": "CH10/EV_CH10_PREP",
+                "purpose": "Sinking hull, contract tension, and unresolved departure",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P2/CH10/bgm_p2_sunken_contract.mp3"
+              }
+            ],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Visual exists and must be human-reviewed before replacement; missing BGM remains a production input, not listening proof."
+          },
+          "verification": {
+            "automatic": [
+              "950-07 reaches candidate 48+, five endings remain deterministic, and climax callbacks are distinct."
+            ],
+            "human_or_physical": [
+              "Blind players identify why their contract result occurred without post-game explanation."
+            ]
+          },
+          "source_refs": [
+            "private/content/data/chapters/ch10.json",
+            "docs/ops/PART2_GAME_IDENTITY_AUDIT.json"
+          ],
+          "exit_condition": "CH10 boss/result states visibly consume P2 decisions and remain distinct across endings.",
+          "next_action": "Implement the weakest boss/result branch first and compare it against the strongest branch.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P2-07",
+          "step": 7,
+          "owner": "dg-p2-director",
+          "title": "Lock P2 visual atmosphere without speculative replacement",
+          "objective": "Keep all runtime art resolved, remove production-note aesthetics, and replace only human-rejected scenes.",
+          "player_value_hypothesis": "Flood, pursuit, smoke, and harbor spaces remain legible and emotionally distinct on a phone.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P2-06"
+          ],
+          "chapters": [
+            "CH06",
+            "CH10"
+          ],
+          "scorecard_item_ids": [
+            "950-08",
+            "950-16"
+          ],
+          "implementation_actions": [
+            "Run the visual workbench on current hashes after content is locked.",
+            "Generate a replacement only for a rejected scene with a fixed art key and binding target."
+          ],
+          "asset_plan": {
+            "visuals": [
+              {
+                "asset_id": "bg_ch06_southern_gate_collapse_primary",
+                "binding_target": "CH06",
+                "purpose": "P2 chapter atmosphere",
+                "state": "runtime_resolved_human_visual_review_pending"
+              },
+              {
+                "asset_id": "bg_ch07_red_corridor_sprint_primary",
+                "binding_target": "CH07",
+                "purpose": "P2 chapter atmosphere",
+                "state": "runtime_resolved_human_visual_review_pending"
+              },
+              {
+                "asset_id": "bg_ch08_broker_midnight_market_primary",
+                "binding_target": "CH08",
+                "purpose": "P2 chapter atmosphere",
+                "state": "runtime_resolved_human_visual_review_pending"
+              },
+              {
+                "asset_id": "bg_ch09_mooring_warehouse_pressure_primary",
+                "binding_target": "CH09",
+                "purpose": "P2 chapter atmosphere",
+                "state": "runtime_resolved_human_visual_review_pending"
+              },
+              {
+                "asset_id": "bg_ch10_sunken_harbor_contract_primary",
+                "binding_target": "CH10",
+                "purpose": "P2 chapter atmosphere",
+                "state": "runtime_resolved_human_visual_review_pending"
+              }
+            ],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Missing visual queue is empty; replacements require a real reject decision."
+          },
+          "verification": {
+            "automatic": [
+              "P2 runtime art paths remain 55/55 resolved and mobile containment passes."
+            ],
+            "human_or_physical": [
+              "A reviewer approves or rejects each P2 scene in the current-fingerprint workbench."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART1_4_VISUAL_QUALITY_WORKBENCH_AUDIT.json",
+            "docs/ops/PART1_4_ASSET_PRODUCTION_AUDIT.json"
+          ],
+          "exit_condition": "P2 visual candidate items reach 48+, all mappings resolve, and human rejects have bounded replacement tasks.",
+          "next_action": "Do not generate new graphics until chapter work is stable and a reviewer rejects a bound scene.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P2-08",
+          "step": 8,
+          "owner": "dg-p2-director",
+          "title": "Produce and bind the seven P2 BGM tracks",
+          "objective": "Fill the exact seven manifest filenames while preserving technical SFX/Voice and the opt-in audio runtime.",
+          "player_value_hypothesis": "Each P2 pressure mode has a distinct sonic identity without masking text or speech.",
+          "status": "waiting_external_input",
+          "complete": false,
+          "work_can_progress": true,
+          "dependencies": [
+            "P2-01"
+          ],
+          "chapters": [
+            "CH06",
+            "CH10"
+          ],
+          "scorecard_item_ids": [
+            "950-11",
+            "950-12",
+            "950-13",
+            "950-14",
+            "950-15"
+          ],
+          "implementation_actions": [
+            "Generate the seven exact batch-kit filenames.",
+            "Run guarded import dry-run, then bind only accepted files; never count generation as listening proof."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [
+              {
+                "asset_id": "bgm_p2_checkpoint",
+                "binding_target": "CH06/EV_CH06_ENTRY",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P2/CH06/bgm_p2_checkpoint.mp3"
+              },
+              {
+                "asset_id": "bgm_p2_red_corridor",
+                "binding_target": "CH07/EV_CH07_ENTRY",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P2/CH07/bgm_p2_red_corridor.mp3"
+              },
+              {
+                "asset_id": "bgm_p2_smoke_hold",
+                "binding_target": "CH09/EV_CH09_ENTRY",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P2/CH09/bgm_p2_smoke_hold.mp3"
+              },
+              {
+                "asset_id": "bgm_p2_sunken_contract",
+                "binding_target": "CH10/EV_CH10_PREP",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P2/CH10/bgm_p2_sunken_contract.mp3"
+              },
+              {
+                "asset_id": "bgm_p2_ledger_lock",
+                "binding_target": "CH08/EV_CH08_ACTION_A",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P2/CH08/bgm_p2_ledger_lock.mp3"
+              },
+              {
+                "asset_id": "bgm_p2_broker_wake",
+                "binding_target": "CH10/EV_CH10_RESULT_BROKER",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P2/CH10/bgm_p2_broker_wake_v01.mp3"
+              },
+              {
+                "asset_id": "bgm_p2_witness_ferry",
+                "binding_target": "CH10/EV_CH10_RESULT_WITNESS",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P2/CH10/bgm_p2_witness_ferry_v01.mp3"
+              }
+            ],
+            "sfx": [
+              {
+                "asset_id": "sfx_p2_checkpoint_state",
+                "binding_target": "CH06/EV_CH06_ENTRY",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/sfx/P2/CH06/sfx_p2_checkpoint_state.wav"
+              },
+              {
+                "asset_id": "sfx_p2_red_corridor_state",
+                "binding_target": "CH07/EV_CH07_ENTRY",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/sfx/P2/CH07/sfx_p2_red_corridor_state.wav"
+              },
+              {
+                "asset_id": "sfx_p2_smoke_hold_state",
+                "binding_target": "CH09/EV_CH09_ENTRY",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/sfx/P2/CH09/sfx_p2_smoke_hold_state.wav"
+              },
+              {
+                "asset_id": "sfx_p2_sunken_contract_state",
+                "binding_target": "CH10/EV_CH10_PREP",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/sfx/P2/CH10/sfx_p2_sunken_contract_state.wav"
+              }
+            ],
+            "tts": [
+              {
+                "asset_id": "tts_w11_003_seo_jinseo_ch10_entry",
+                "binding_target": "CH10/EV_CH10_ENTRY",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave11/P2/CH10/tts_w11_003_seo_jinseo_ch10_entry.wav"
+              },
+              {
+                "asset_id": "tts_w11_011_do_jaeyoon_entry",
+                "binding_target": "CH06/EV_CH06_ENTRY",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave11/P2/CH06/tts_w11_011_do_jaeyoon_entry.wav"
+              },
+              {
+                "asset_id": "tts_w11_012_yoo_minha_registry",
+                "binding_target": "CH06/null",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave11/P2/CH06/tts_w11_012_yoo_minha_registry.wav"
+              },
+              {
+                "asset_id": "tts_w11_013_sim_gyuseok_registry",
+                "binding_target": "CH08/null",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave11/P2/CH08/tts_w11_013_sim_gyuseok_registry.wav"
+              },
+              {
+                "asset_id": "tts_w11_014_jang_taehun_registry",
+                "binding_target": "CH07/null",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave11/P2/CH07/tts_w11_014_jang_taehun_registry.wav"
+              },
+              {
+                "asset_id": "tts_w11_015_bae_suhyeon_registry",
+                "binding_target": "CH08/null",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave11/P2/CH08/tts_w11_015_bae_suhyeon_registry.wav"
+              },
+              {
+                "asset_id": "tts_w11_016_lee_soran_registry",
+                "binding_target": "CH09/null",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave11/P2/CH09/tts_w11_016_lee_soran_registry.wav"
+              },
+              {
+                "asset_id": "tts_w11_017_nam_jaewook_registry",
+                "binding_target": "CH10/null",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave11/P2/CH10/tts_w11_017_nam_jaewook_registry.wav"
+              },
+              {
+                "asset_id": "tts_w11_027_seo_jinseo_ch10_route",
+                "binding_target": "CH10/EV_CH10_ROUTE",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave11/P2/CH10/tts_w11_027_seo_jinseo_ch10_route.wav"
+              },
+              {
+                "asset_id": "tts_w11_028_seo_jinseo_ch10_official",
+                "binding_target": "CH10/EV_CH10_ROUTE_OFFICIAL",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave11/P2/CH10/tts_w11_028_seo_jinseo_ch10_official.wav"
+              },
+              {
+                "asset_id": "tts_w11_032_do_jaeyoon_route",
+                "binding_target": "CH06/EV_CH06_ROUTE",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave11/P2/CH06/tts_w11_032_do_jaeyoon_route.wav"
+              },
+              {
+                "asset_id": "tts_w11_033_do_jaeyoon_official",
+                "binding_target": "CH06/EV_CH06_ROUTE_OFFICIAL",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave11/P2/CH06/tts_w11_033_do_jaeyoon_official.wav"
+              }
+            ],
+            "generation_decision": "Generate seven missing BGM files now; review existing SFX/Voice before regenerating rejected candidates."
+          },
+          "verification": {
+            "automatic": [
+              "Seven P2 BGM, four P2 SFX, and twelve P2 Voice contracts pass file, duration, hash, manifest, and binding checks."
+            ],
+            "human_or_physical": [
+              "Scene-fit, mix, SFX weight, and voice performance remain pending until P2-10."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART2_4_GEMINI_BGM_BATCH_KIT.md",
+            "docs/ops/PART2_4_AUDIO_RUNTIME_AUDIT.json"
+          ],
+          "exit_condition": "Seven P2 BGM files are present and technically bound; human listening remains explicitly false.",
+          "next_action": "Create the exact seven files from the existing batch prompts and dry-run the importer.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P2-09",
+          "step": 9,
+          "owner": "dg-p2-director",
+          "title": "Seal the CH10-to-CH11 campaign handoff contract",
+          "objective": "Persist only allowlisted P2 ending, relationship, and Part stats into P3.",
+          "player_value_hypothesis": "P2 decisions matter in P3 without leaking unrelated or malformed state.",
+          "status": "complete",
+          "complete": true,
+          "work_can_progress": true,
+          "dependencies": [
+            "P2-01"
+          ],
+          "chapters": [
+            "CH10",
+            "CH11"
+          ],
+          "scorecard_item_ids": [
+            "950-19"
+          ],
+          "implementation_actions": [
+            "Re-run persist/serialize/validate/hydrate/apply tests.",
+            "Reject malformed lineage, duplicate application, and nonallowlisted state."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "No asset production belongs in the handoff stage."
+          },
+          "verification": {
+            "automatic": [
+              "CH10-to-CH11 boundary and malformed-lineage mutations pass."
+            ],
+            "human_or_physical": [
+              "This technical handoff does not prove saved-session usability on a physical device."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART1_4_CAMPAIGN_HANDOFF_AUDIT.json",
+            "docs/ops/PART1_4_FULL_CAMPAIGN_REGRESSION.json"
+          ],
+          "exit_condition": "P2 handoff is deterministic and fail-closed under all registered mutations.",
+          "next_action": "Keep the contract stable while P2 product work continues.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P2-10",
+          "step": 10,
+          "owner": "dg-p2-director",
+          "title": "Close P2 blind play, listening, visual, device, and 950 release proof",
+          "objective": "Accept accountable real-person evidence only after product, art, audio, and handoff dependencies are current.",
+          "player_value_hypothesis": "P2 ships only when its survival loop is understandable, fair, evocative, and reliable on real phones.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P2-02",
+            "P2-03",
+            "P2-04",
+            "P2-05",
+            "P2-06",
+            "P2-07",
+            "P2-08",
+            "P2-09"
+          ],
+          "chapters": [
+            "CH06",
+            "CH10"
+          ],
+          "scorecard_item_ids": [
+            "950-01",
+            "950-02",
+            "950-03",
+            "950-04",
+            "950-05",
+            "950-06",
+            "950-07",
+            "950-08",
+            "950-09",
+            "950-10",
+            "950-11",
+            "950-12",
+            "950-13",
+            "950-14",
+            "950-15",
+            "950-16",
+            "950-17",
+            "950-18",
+            "950-19",
+            "950-20"
+          ],
+          "implementation_actions": [
+            "Run three uncoached P2 sessions and human audio/visual review on current hashes.",
+            "Run physical Web/PWA and Toss-like Back, lifecycle, storage, and restore sessions; import through the guarded evidence spine."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Screenshots, recordings, and listening exports are evidence captures, not generated proof."
+          },
+          "verification": {
+            "automatic": [
+              "Packet schema, hashes, durations, device modes, twenty item floors, and false-GO mutations pass."
+            ],
+            "human_or_physical": [
+              "Real players/listeners/reviewers approve P2 audio, visuals, agency, fairness, and physical-device behavior."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART2_4_HUMAN_EVIDENCE_SPINE_AUDIT.json",
+            "docs/ops/PART1_4_950_SCORECARD_AUDIT.json"
+          ],
+          "exit_condition": "P2 has 20/20 floor-proven items and at least 950 release evidence; Part GO may become true, not campaign GO.",
+          "next_action": "Do not schedule release evidence sessions until stages P2-02 through P2-09 are current.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        }
+      ]
+    },
+    {
+      "part_id": "P3",
+      "chapter_range": [
+        "CH11",
+        "CH15"
+      ],
+      "candidate_product_score": 706,
+      "release_evidence_score": 0,
+      "release_gap_to_950": 950,
+      "items_floor_proven": 0,
+      "pending_item_ids": [
+        "950-01",
+        "950-02",
+        "950-03",
+        "950-04",
+        "950-05",
+        "950-06",
+        "950-07",
+        "950-08",
+        "950-09",
+        "950-10",
+        "950-11",
+        "950-12",
+        "950-13",
+        "950-14",
+        "950-15",
+        "950-16",
+        "950-17",
+        "950-18",
+        "950-19",
+        "950-20"
+      ],
+      "current_stage": "P3-02",
+      "completed_stage_count": 1,
+      "stages": [
+        {
+          "stage_id": "P3-01",
+          "step": 1,
+          "owner": "dg-p3-director",
+          "title": "Lock CH11 investigation grammar and case integrity",
+          "objective": "Preserve three investigation methods, honest findings, bounded power/evidence/sacrifice state, and no P2 pressure bleed.",
+          "player_value_hypothesis": "P3 immediately feels like investigation and evidence custody, not another pursuit chapter.",
+          "status": "complete",
+          "complete": true,
+          "work_can_progress": true,
+          "dependencies": [],
+          "chapters": [
+            "CH11"
+          ],
+          "scorecard_item_ids": [
+            "950-01",
+            "950-02",
+            "950-03",
+            "950-04"
+          ],
+          "implementation_actions": [
+            "Keep the 14 checks and twelve mutations in the full QA chain.",
+            "Reject any later hardener that restores P2 queue-pressure ownership in CH11."
+          ],
+          "asset_plan": {
+            "visuals": [
+              {
+                "asset_id": "bg_ch11_thousand_lane_relay_primary",
+                "binding_target": "CH11",
+                "purpose": "Frozen relay, radio pulse, and evidence uncertainty",
+                "state": "runtime_resolved_human_visual_review_pending"
+              }
+            ],
+            "bgm": [
+              {
+                "asset_id": "bgm_p3_frozen_relay",
+                "binding_target": "CH11/EV_CH11_ENTRY",
+                "purpose": "Frozen relay, radio pulse, and evidence uncertainty",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P3/CH11/bgm_p3_frozen_relay.mp3"
+              }
+            ],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Visual exists and must be human-reviewed before replacement; missing BGM remains a production input, not listening proof."
+          },
+          "verification": {
+            "automatic": [
+              "Investigation audit passes 14/14 plus twelve mutations; case integrity renders correctly."
+            ],
+            "human_or_physical": [
+              "First-ten-minute retention, agency, and fairness remain unproven until P3-09."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART3_FIRST_TEN_MINUTE_INVESTIGATION_AUDIT.json",
+            "scripts/harden-part3-wave10-investigation.mjs"
+          ],
+          "exit_condition": "CH11 investigation structure is deterministic and regression-locked without human-proof inflation.",
+          "next_action": "Build a different interaction verb for CH12.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P3-02",
+          "step": 2,
+          "owner": "dg-p3-director",
+          "title": "Build CH12 contradiction cross-checking",
+          "objective": "Replace repeated route selection with pairing conflicting testimony and deciding which contradiction to publish.",
+          "player_value_hypothesis": "The player performs a concrete investigative act and accepts the cost of exposing uncertain evidence.",
+          "status": "in_progress",
+          "complete": false,
+          "work_can_progress": true,
+          "dependencies": [
+            "P3-01"
+          ],
+          "chapters": [
+            "CH12"
+          ],
+          "scorecard_item_ids": [
+            "950-06",
+            "950-08"
+          ],
+          "implementation_actions": [
+            "Author contradiction pairs, a custody state, and route-specific finding receipts.",
+            "Add mutations for duplicate testimony, no-cost publication, and hidden numeric effects."
+          ],
+          "asset_plan": {
+            "visuals": [
+              {
+                "asset_id": "bg_ch12_bias_station_primary",
+                "binding_target": "CH12",
+                "purpose": "Corrupted testimony, tape flutter, and asymmetric sonar",
+                "state": "runtime_resolved_human_visual_review_pending"
+              }
+            ],
+            "bgm": [
+              {
+                "asset_id": "bgm_p3_bias_evidence",
+                "binding_target": "CH12/EV_CH12_ENTRY",
+                "purpose": "Corrupted testimony, tape flutter, and asymmetric sonar",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P3/CH12/bgm_p3_bias_evidence.mp3"
+              }
+            ],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Visual exists and must be human-reviewed before replacement; missing BGM remains a production input, not listening proof."
+          },
+          "verification": {
+            "automatic": [
+              "New CH12 audit passes and items 950-06/08 reach candidate 48+."
+            ],
+            "human_or_physical": [
+              "Blind players can explain which contradiction they trusted and why; proof remains in P3-09."
+            ]
+          },
+          "source_refs": [
+            "private/content/data/chapters/ch12.json",
+            "docs/ops/PART3_CH12_CONTRADICTION_AUDIT.json"
+          ],
+          "exit_condition": "CH12 has a tested contradiction mechanic that does not copy CH11's three-method menu.",
+          "next_action": "Implement one contradiction pair, its receipt, and its boss callback before expanding the chapter.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P3-03",
+          "step": 3,
+          "owner": "dg-p3-director",
+          "title": "Build CH13 turn-limited white-archive extraction",
+          "objective": "Use a bounded search clock where every recovered record consumes time, power, or an escape margin.",
+          "player_value_hypothesis": "The player decides when enough evidence is enough, creating tension through voluntary withdrawal.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P3-02"
+          ],
+          "chapters": [
+            "CH13"
+          ],
+          "scorecard_item_ids": [
+            "950-06",
+            "950-10"
+          ],
+          "implementation_actions": [
+            "Add a bounded archive-turn budget and route-exclusive records.",
+            "Mutate infinite-search, free-withdrawal, duplicate-record, and forced-ledger cases."
+          ],
+          "asset_plan": {
+            "visuals": [
+              {
+                "asset_id": "bg_ch13_white_log_archive_primary",
+                "binding_target": "CH13",
+                "purpose": "Data frost, cold piano clusters, and near-silent search pressure",
+                "state": "runtime_resolved_human_visual_review_pending"
+              }
+            ],
+            "bgm": [
+              {
+                "asset_id": "bgm_p3_white_archive",
+                "binding_target": "CH13/EV_CH13_ENTRY",
+                "purpose": "Data frost, cold piano clusters, and near-silent search pressure",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P3/CH13/bgm_p3_white_archive.mp3"
+              }
+            ],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Visual exists and must be human-reviewed before replacement; missing BGM remains a production input, not listening proof."
+          },
+          "verification": {
+            "automatic": [
+              "Archive budget audit passes; items 950-06/10 reach candidate 48+."
+            ],
+            "human_or_physical": [
+              "Replay sessions show that different withdrawal points create desirable alternate runs."
+            ]
+          },
+          "source_refs": [
+            "private/content/data/chapters/ch13.json",
+            "docs/ops/PART3_CH13_ARCHIVE_LIMIT_AUDIT.json"
+          ],
+          "exit_condition": "CH13 offers a finite, replayable extraction decision with no dead end.",
+          "next_action": "Define the minimum safe exit and two mutually exclusive high-value records.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P3-04",
+          "step": 4,
+          "owner": "dg-p3-director",
+          "title": "Build CH14 medical power triage",
+          "objective": "Force power allocation between treatment, testimony preservation, transmission, and escape capacity.",
+          "player_value_hypothesis": "Sacrifice is a visible systems decision with a human face, not a hidden stat subtraction.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P3-03"
+          ],
+          "chapters": [
+            "CH14"
+          ],
+          "scorecard_item_ids": [
+            "950-04",
+            "950-05",
+            "950-09"
+          ],
+          "implementation_actions": [
+            "Author a zero-sum power board and named NPC consequences.",
+            "Add underflow, hidden-cost, equal-outcome, and generic-speaker mutations."
+          ],
+          "asset_plan": {
+            "visuals": [
+              {
+                "asset_id": "bg_ch14_medical_substation_primary",
+                "binding_target": "CH14",
+                "purpose": "Transformer hum, medical alarms, and visible sacrifice pressure",
+                "state": "runtime_resolved_human_visual_review_pending"
+              }
+            ],
+            "bgm": [
+              {
+                "asset_id": "bgm_p3_power_sacrifice",
+                "binding_target": "CH14/EV_CH14_PREP",
+                "purpose": "Transformer hum, medical alarms, and visible sacrifice pressure",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P3/CH14/bgm_p3_power_sacrifice.mp3"
+              }
+            ],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Visual exists and must be human-reviewed before replacement; missing BGM remains a production input, not listening proof."
+          },
+          "verification": {
+            "automatic": [
+              "Power triage audit passes; items 950-04/05/09 reach candidate 48+."
+            ],
+            "human_or_physical": [
+              "Blind players understand who paid each cost and judge the options as harsh but fair."
+            ]
+          },
+          "source_refs": [
+            "private/content/data/chapters/ch14.json",
+            "docs/ops/PART3_CH14_POWER_TRIAGE_AUDIT.json"
+          ],
+          "exit_condition": "CH14 has a bounded zero-sum triage system with distinct NPC and downstream outcomes.",
+          "next_action": "Implement the power board with one named consequence per allocation target.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P3-05",
+          "step": 5,
+          "owner": "dg-p3-director",
+          "title": "Make CH15 settle evidence, power, and sacrifice in the climax",
+          "objective": "Convert the accumulated investigation record into distinct boss phases, public findings, and five endings.",
+          "player_value_hypothesis": "The finale answers what the investigation was for and makes earlier restraint or sacrifice matter.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P3-04"
+          ],
+          "chapters": [
+            "CH15"
+          ],
+          "scorecard_item_ids": [
+            "950-07",
+            "950-09",
+            "950-10"
+          ],
+          "implementation_actions": [
+            "Author evidence-tier and sacrifice-tier boss/result callbacks.",
+            "Add mutations for unconditional witness protection, equal endings, missing NPC closure, and replay collapse."
+          ],
+          "asset_plan": {
+            "visuals": [
+              {
+                "asset_id": "bg_ch15_sealed_relay_corridor_primary",
+                "binding_target": "CH15",
+                "purpose": "Sealed relay climax and cumulative sacrifice",
+                "state": "runtime_resolved_human_visual_review_pending"
+              }
+            ],
+            "bgm": [
+              {
+                "asset_id": "bgm_p3_power_sacrifice",
+                "binding_target": "CH14/EV_CH14_PREP",
+                "purpose": "Sealed relay climax and cumulative sacrifice",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P3/CH14/bgm_p3_power_sacrifice.mp3"
+              }
+            ],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "CH15 currently uses the authored CH14 power-sacrifice fallback; add a fifth P3 BGM only if the versioned manifest is intentionally expanded."
+          },
+          "verification": {
+            "automatic": [
+              "CH15 climax audit passes, five endings remain deterministic, and 950-07/09/10 reach candidate 48+."
+            ],
+            "human_or_physical": [
+              "Blind players can connect their ending to evidence custody and sacrifice choices."
+            ]
+          },
+          "source_refs": [
+            "private/content/data/chapters/ch15.json",
+            "docs/ops/PART3_CH15_CLIMAX_PAYOFF_AUDIT.json"
+          ],
+          "exit_condition": "CH15 visibly settles all three P3 budgets through distinct climax and result states.",
+          "next_action": "Start with the weakest existing ending callback and make its causal chain explicit.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P3-06",
+          "step": 6,
+          "owner": "dg-p3-director",
+          "title": "Approve or replace P3 visuals after mechanics lock",
+          "objective": "Review investigation spaces for readability and replace only scenes rejected against current content hashes.",
+          "player_value_hypothesis": "Contradictions, archive limits, triage, and climax states are visually distinguishable on mobile.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P3-05"
+          ],
+          "chapters": [
+            "CH11",
+            "CH15"
+          ],
+          "scorecard_item_ids": [
+            "950-08",
+            "950-16"
+          ],
+          "implementation_actions": [
+            "Regenerate the visual workbench after CH12-CH15 hashes stabilize.",
+            "Create replacements only for human-rejected art keys and re-run source/build hash parity."
+          ],
+          "asset_plan": {
+            "visuals": [
+              {
+                "asset_id": "bg_ch11_thousand_lane_relay_primary",
+                "binding_target": "CH11",
+                "purpose": "P3 investigation-space identity",
+                "state": "runtime_resolved_human_visual_review_pending"
+              },
+              {
+                "asset_id": "bg_ch12_bias_station_primary",
+                "binding_target": "CH12",
+                "purpose": "P3 investigation-space identity",
+                "state": "runtime_resolved_human_visual_review_pending"
+              },
+              {
+                "asset_id": "bg_ch13_white_log_archive_primary",
+                "binding_target": "CH13",
+                "purpose": "P3 investigation-space identity",
+                "state": "runtime_resolved_human_visual_review_pending"
+              },
+              {
+                "asset_id": "bg_ch14_medical_substation_primary",
+                "binding_target": "CH14",
+                "purpose": "P3 investigation-space identity",
+                "state": "runtime_resolved_human_visual_review_pending"
+              },
+              {
+                "asset_id": "bg_ch15_sealed_relay_corridor_primary",
+                "binding_target": "CH15",
+                "purpose": "P3 investigation-space identity",
+                "state": "runtime_resolved_human_visual_review_pending"
+              }
+            ],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Missing visual queue is empty; defer generation until a current-fingerprint human reject exists."
+          },
+          "verification": {
+            "automatic": [
+              "P3 runtime art remains 55/55 resolved and mobile containment passes."
+            ],
+            "human_or_physical": [
+              "A reviewer approves or rejects each P3 scene for composition, legibility, and chapter identity."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART1_4_VISUAL_QUALITY_WORKBENCH_AUDIT.json",
+            "docs/ops/PART1_4_ASSET_PRODUCTION_AUDIT.json"
+          ],
+          "exit_condition": "P3 visual items reach candidate 48+, mappings resolve, and all reviewer rejects are replaced and reapproved.",
+          "next_action": "Finish CH12-CH15 mechanics before requesting visual approval.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P3-07",
+          "step": 7,
+          "owner": "dg-p3-director",
+          "title": "Produce and bind the five P3 BGM tracks",
+          "objective": "Create the exact frozen-relay, bias-evidence, white-archive, power-sacrifice, and sealed-relay climax files and preserve technical SFX/Voice.",
+          "player_value_hypothesis": "Each investigation verb has a distinct sonic rhythm while leaving space for reading and speech.",
+          "status": "waiting_external_input",
+          "complete": false,
+          "work_can_progress": true,
+          "dependencies": [
+            "P3-01"
+          ],
+          "chapters": [
+            "CH11",
+            "CH15"
+          ],
+          "scorecard_item_ids": [
+            "950-11",
+            "950-12",
+            "950-13",
+            "950-14",
+            "950-15"
+          ],
+          "implementation_actions": [
+            "Generate the five exact batch-kit filenames.",
+            "Dry-run the guarded importer; preserve generated-file versus human-listening separation."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [
+              {
+                "asset_id": "bgm_p3_frozen_relay",
+                "binding_target": "CH11/EV_CH11_ENTRY",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P3/CH11/bgm_p3_frozen_relay.mp3"
+              },
+              {
+                "asset_id": "bgm_p3_bias_evidence",
+                "binding_target": "CH12/EV_CH12_ENTRY",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P3/CH12/bgm_p3_bias_evidence.mp3"
+              },
+              {
+                "asset_id": "bgm_p3_white_archive",
+                "binding_target": "CH13/EV_CH13_ENTRY",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P3/CH13/bgm_p3_white_archive.mp3"
+              },
+              {
+                "asset_id": "bgm_p3_power_sacrifice",
+                "binding_target": "CH14/EV_CH14_PREP",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P3/CH14/bgm_p3_power_sacrifice.mp3"
+              },
+              {
+                "asset_id": "bgm_p3_sealed_relay_climax",
+                "binding_target": "CH15/EV_CH15_BOSS",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P3/CH15/bgm_p3_sealed_relay_climax.mp3"
+              }
+            ],
+            "sfx": [
+              {
+                "asset_id": "sfx_p3_frozen_relay_state",
+                "binding_target": "CH11/EV_CH11_ENTRY",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/sfx/P3/CH11/sfx_p3_frozen_relay_state.wav"
+              },
+              {
+                "asset_id": "sfx_p3_bias_evidence_state",
+                "binding_target": "CH12/EV_CH12_ENTRY",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/sfx/P3/CH12/sfx_p3_bias_evidence_state.wav"
+              },
+              {
+                "asset_id": "sfx_p3_white_archive_state",
+                "binding_target": "CH13/EV_CH13_ENTRY",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/sfx/P3/CH13/sfx_p3_white_archive_state.wav"
+              },
+              {
+                "asset_id": "sfx_p3_power_sacrifice_state",
+                "binding_target": "CH14/EV_CH14_PREP",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/sfx/P3/CH14/sfx_p3_power_sacrifice_state.wav"
+              }
+            ],
+            "tts": [
+              {
+                "asset_id": "tts_w11_018_park_isaac_entry",
+                "binding_target": "CH11/EV_CH11_ENTRY",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave11/P3/CH11/tts_w11_018_park_isaac_entry.wav"
+              },
+              {
+                "asset_id": "tts_w11_019_nam_suryeon_entry",
+                "binding_target": "CH12/EV_CH12_ENTRY",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave11/P3/CH12/tts_w11_019_nam_suryeon_entry.wav"
+              },
+              {
+                "asset_id": "tts_w11_020_oh_gyeongtae_entry",
+                "binding_target": "CH13/EV_CH13_ENTRY",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave11/P3/CH13/tts_w11_020_oh_gyeongtae_entry.wav"
+              },
+              {
+                "asset_id": "tts_w11_034_park_isaac_route",
+                "binding_target": "CH11/EV_CH11_ROUTE",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave11/P3/CH11/tts_w11_034_park_isaac_route.wav"
+              },
+              {
+                "asset_id": "tts_w11_035_park_isaac_evidence",
+                "binding_target": "CH11/EV_CH11_ROUTE_EVIDENCE",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave11/P3/CH11/tts_w11_035_park_isaac_evidence.wav"
+              },
+              {
+                "asset_id": "tts_w11_036_nam_suryeon_anchor",
+                "binding_target": "CH12/EV_CH12_ANCHOR",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave11/P3/CH12/tts_w11_036_nam_suryeon_anchor.wav"
+              },
+              {
+                "asset_id": "tts_w12_039_ahn_bogyeong_ch14_boss",
+                "binding_target": "CH14/EV_CH14_BOSS",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave12/P3/CH14/tts_w12_039_ahn_bogyeong_ch14_boss.wav"
+              },
+              {
+                "asset_id": "tts_w12_040_ahn_bogyeong_ch14_result",
+                "binding_target": "CH14/EV_CH14_RESULT",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave12/P3/CH14/tts_w12_040_ahn_bogyeong_ch14_result.wav"
+              },
+              {
+                "asset_id": "tts_w12_041_nam_suryeon_ch15_entry",
+                "binding_target": "CH15/EV_CH15_ENTRY",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave12/P3/CH15/tts_w12_041_nam_suryeon_ch15_entry.wav"
+              },
+              {
+                "asset_id": "tts_w12_042_nam_suryeon_ch15_boss",
+                "binding_target": "CH15/EV_CH15_BOSS",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave12/P3/CH15/tts_w12_042_nam_suryeon_ch15_boss.wav"
+              },
+              {
+                "asset_id": "tts_w12_043_nam_suryeon_ch15_result",
+                "binding_target": "CH15/EV_CH15_RESULT",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave12/P3/CH15/tts_w12_043_nam_suryeon_ch15_result.wav"
+              }
+            ],
+            "generation_decision": "Generate five missing BGM files; regenerate SFX/Voice only after accountable rejection."
+          },
+          "verification": {
+            "automatic": [
+              "Five P3 BGM plus four SFX and eleven Voice contracts pass file, duration, hash, manifest, and binding checks."
+            ],
+            "human_or_physical": [
+              "Investigation scene fit, mix, SFX weight, and voice performance remain pending until P3-09."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART2_4_GEMINI_BGM_BATCH_KIT.md",
+            "docs/ops/PART2_4_AUDIO_RUNTIME_AUDIT.json"
+          ],
+          "exit_condition": "Five P3 BGM files are technically present and bound; human listening remains false.",
+          "next_action": "Generate the five named files from the batch kit and run importer dry-run.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P3-08",
+          "step": 8,
+          "owner": "dg-p3-director",
+          "title": "Prove P3 physical mobile and Toss lifecycle behavior",
+          "objective": "Exercise investigation state, audio, Back, backgrounding, storage, and restore on real targets.",
+          "player_value_hypothesis": "A long evidence session survives interruption without losing custody or power decisions.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P3-06",
+            "P3-07"
+          ],
+          "chapters": [
+            "CH11",
+            "CH15"
+          ],
+          "scorecard_item_ids": [
+            "950-16",
+            "950-17",
+            "950-18",
+            "950-19"
+          ],
+          "implementation_actions": [
+            "Run physical Web/PWA and Toss-like sessions at 360-430px.",
+            "Verify Back, audio resume gesture, long-session memory, save, and restore with current packet hashes."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Physical screenshots and recordings are evidence, not generated graphics."
+          },
+          "verification": {
+            "automatic": [
+              "Packet schema, asset hashes, device modes, and lifecycle mutations pass."
+            ],
+            "human_or_physical": [
+              "Operator confirms real-device layout, Back semantics, audio lifecycle, and restored investigation state."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART3_HUMAN_EVIDENCE_TEMPLATE.json",
+            "docs/ops/PART2_4_HUMAN_EVIDENCE_SPINE_AUDIT.json"
+          ],
+          "exit_condition": "P3 physical evidence is accepted for both Web/PWA and Toss-like modes.",
+          "next_action": "Schedule only after mechanics, visual packet, and audio inputs are current.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P3-09",
+          "step": 9,
+          "owner": "dg-p3-director",
+          "title": "Close P3 blind investigation, audio, visual, and replay proof",
+          "objective": "Validate comprehension, fairness, NPC distinction, emotional payoff, and replay desire with real players.",
+          "player_value_hypothesis": "The investigation is understandable without coaching and worth replaying for a different evidence strategy.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P3-02",
+            "P3-03",
+            "P3-04",
+            "P3-05",
+            "P3-06",
+            "P3-07"
+          ],
+          "chapters": [
+            "CH11",
+            "CH15"
+          ],
+          "scorecard_item_ids": [
+            "950-04",
+            "950-05",
+            "950-07",
+            "950-08",
+            "950-09",
+            "950-10",
+            "950-11",
+            "950-12",
+            "950-13",
+            "950-14"
+          ],
+          "implementation_actions": [
+            "Run three uncoached P3 sessions with route diversity.",
+            "Human-review all P3 audio and visuals and import the current-fingerprint packet."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Listening and playtest recordings are evidence captures, not synthetic proof."
+          },
+          "verification": {
+            "automatic": [
+              "No duplicate session, stale hash, short duration, placeholder, or false-GO packet is accepted."
+            ],
+            "human_or_physical": [
+              "Players explain evidence choices, accept costs as fair, distinguish NPCs, and express a concrete replay motive."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART3_HUMAN_EVIDENCE_TEMPLATE.json",
+            "docs/ops/PART2_4_HUMAN_EVIDENCE_SPINE_AUDIT.json"
+          ],
+          "exit_condition": "P3 human packet is accepted and all human-quality lanes are eligible for floor proof.",
+          "next_action": "Do not coach route comprehension during the sessions.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P3-10",
+          "step": 10,
+          "owner": "dg-p3-director",
+          "title": "Recompute P3 950 and seal the CH15-to-CH16 boundary",
+          "objective": "Grant Part completion only after twenty proven items, 950 release evidence, and a passing boundary regression.",
+          "player_value_hypothesis": "P3 ends cleanly and carries only valid evidence, sacrifice, relationship, and ending lineage into P4.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P3-08",
+            "P3-09"
+          ],
+          "chapters": [
+            "CH15",
+            "CH16"
+          ],
+          "scorecard_item_ids": [
+            "950-01",
+            "950-02",
+            "950-03",
+            "950-04",
+            "950-05",
+            "950-06",
+            "950-07",
+            "950-08",
+            "950-09",
+            "950-10",
+            "950-11",
+            "950-12",
+            "950-13",
+            "950-14",
+            "950-15",
+            "950-16",
+            "950-17",
+            "950-18",
+            "950-19",
+            "950-20"
+          ],
+          "implementation_actions": [
+            "Recompute the scorecard only after accepted evidence imports.",
+            "Re-run CH15-to-CH16 persist/serialize/hydrate/apply and false-GO regressions."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "No new asset is created during final score and boundary computation."
+          },
+          "verification": {
+            "automatic": [
+              "20/20 floor proof, release 950+, deterministic handoff, and negative campaign mutations pass."
+            ],
+            "human_or_physical": [
+              "All accepted P3 listening, visual, blind-play, and device evidence remains hash-current."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART1_4_950_SCORECARD_AUDIT.json",
+            "docs/ops/PART1_4_FULL_CAMPAIGN_REGRESSION.json"
+          ],
+          "exit_condition": "P3 reaches 950+ and its Part boundary passes; campaign release remains blocked.",
+          "next_action": "Advance to campaign 970 only after every other Part also reaches its release gate.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        }
+      ]
+    },
+    {
+      "part_id": "P4",
+      "chapter_range": [
+        "CH16",
+        "CH20"
+      ],
+      "candidate_product_score": 707,
+      "release_evidence_score": 0,
+      "release_gap_to_950": 950,
+      "items_floor_proven": 0,
+      "pending_item_ids": [
+        "950-01",
+        "950-02",
+        "950-03",
+        "950-04",
+        "950-05",
+        "950-06",
+        "950-07",
+        "950-08",
+        "950-09",
+        "950-10",
+        "950-11",
+        "950-12",
+        "950-13",
+        "950-14",
+        "950-15",
+        "950-16",
+        "950-17",
+        "950-18",
+        "950-19",
+        "950-20"
+      ],
+      "current_stage": "P4-02",
+      "completed_stage_count": 4,
+      "stages": [
+        {
+          "stage_id": "P4-01",
+          "step": 1,
+          "owner": "dg-p4-director",
+          "title": "Freeze the P4 verdict baseline and evidence boundary",
+          "objective": "Keep candidate 707, release 0, five endings, and all final GO fields honest while finale work continues.",
+          "player_value_hypothesis": "The final Part is judged by earned payoff and real-device proof, not by deterministic branching alone.",
+          "status": "complete",
+          "complete": true,
+          "work_can_progress": true,
+          "dependencies": [],
+          "chapters": [
+            "CH16",
+            "CH20"
+          ],
+          "scorecard_item_ids": [],
+          "implementation_actions": [
+            "Regenerate P4 score and identity reports.",
+            "Reject any attempt to count finale determinism as emotional or human proof."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "No asset production belongs in the baseline stage."
+          },
+          "verification": {
+            "automatic": [
+              "Twenty items, candidate 707, release 0, five endings, and all GO fields false."
+            ],
+            "human_or_physical": [
+              "None; baseline only."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART4_GAME_IDENTITY_AUDIT.json",
+            "docs/ops/PART1_4_950_EXECUTION_BOARD.json"
+          ],
+          "exit_condition": "P4 baseline is current and no automatic finale result can unlock release.",
+          "next_action": "Strengthen the CH16-CH19 pre-verdict arc.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P4-02",
+          "step": 2,
+          "owner": "dg-p4-director",
+          "title": "Make CH16-CH19 earn the verdict",
+          "objective": "Escalate fracture, sluice, salt-station judgment, and outpost drafting through visible cumulative verdict pressure.",
+          "player_value_hypothesis": "CH20 feels like the consequence of four chapters rather than a detached ending menu.",
+          "status": "in_progress",
+          "complete": false,
+          "work_can_progress": true,
+          "dependencies": [
+            "P4-01"
+          ],
+          "chapters": [
+            "CH16",
+            "CH19"
+          ],
+          "scorecard_item_ids": [
+            "950-01",
+            "950-02",
+            "950-06",
+            "950-08",
+            "950-09"
+          ],
+          "implementation_actions": [
+            "Author one unique verdict-pressure verb and NPC consequence per CH16-CH19 chapter.",
+            "Add mutations for flat escalation, missing callback, generic speaker, and premature CH20 reveal."
+          ],
+          "asset_plan": {
+            "visuals": [
+              {
+                "asset_id": "bg_ch16_fracture_harbor_primary",
+                "binding_target": "CH16",
+                "purpose": "Pre-verdict escalation",
+                "state": "runtime_resolved_human_visual_review_pending"
+              },
+              {
+                "asset_id": "bg_ch17_sluice_corridor_primary",
+                "binding_target": "CH17",
+                "purpose": "Pre-verdict escalation",
+                "state": "runtime_resolved_human_visual_review_pending"
+              },
+              {
+                "asset_id": "bg_ch18_salt_station_judgement_primary",
+                "binding_target": "CH18",
+                "purpose": "Pre-verdict escalation",
+                "state": "runtime_resolved_human_visual_review_pending"
+              },
+              {
+                "asset_id": "bg_ch19_east_sea_outpost_primary",
+                "binding_target": "CH19",
+                "purpose": "Pre-verdict escalation",
+                "state": "runtime_resolved_human_visual_review_pending"
+              }
+            ],
+            "bgm": [
+              {
+                "asset_id": "bgm_p4_fracture_harbor",
+                "binding_target": "CH16/EV_CH16_ENTRY",
+                "purpose": "CH16 fracture seed",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P4/CH16/bgm_p4_fracture_harbor.mp3"
+              },
+              {
+                "asset_id": "bgm_p4_outpost_draft",
+                "binding_target": "CH19/EV_CH19_VERDICT_DRAFT",
+                "purpose": "CH19 verdict drafting",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P4/CH19/bgm_p4_outpost_draft.mp3"
+              }
+            ],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "All four chapter visuals resolve; two pre-verdict BGM files remain production inputs."
+          },
+          "verification": {
+            "automatic": [
+              "Pre-verdict audit passes and linked candidate items reach 48+."
+            ],
+            "human_or_physical": [
+              "Blind players can predict that their decisions will constrain the verdict without seeing all endings."
+            ]
+          },
+          "source_refs": [
+            "private/content/data/chapters/ch16.json",
+            "private/content/data/chapters/ch19.json",
+            "docs/ops/PART4_PRE_VERDICT_BUILDUP_AUDIT.json"
+          ],
+          "exit_condition": "CH16-CH19 form a tested escalation arc with distinct chapter verbs and callbacks.",
+          "next_action": "Implement the CH16 verdict seed and CH19 callback first, then fill CH17-CH18.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P4-03",
+          "step": 3,
+          "owner": "dg-p4-director",
+          "title": "Keep the cumulative decision ledger visible",
+          "objective": "Show the latest real decisions and evolving verdict seed without counting forced confirmations.",
+          "player_value_hypothesis": "The player sees what the finale remembers and can anticipate the cost of the next choice.",
+          "status": "complete",
+          "complete": true,
+          "work_can_progress": true,
+          "dependencies": [
+            "P4-01"
+          ],
+          "chapters": [
+            "CH16",
+            "CH20"
+          ],
+          "scorecard_item_ids": [
+            "950-03",
+            "950-04"
+          ],
+          "implementation_actions": [
+            "Keep the decision ledger and verdict widget visible at CH16 horizon, CH19 draft, and CH20 verdict.",
+            "Reject forced/conditional ledger inflation and hidden numeric costs."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "The existing runtime widget is sufficient; no decorative graphic is needed."
+          },
+          "verification": {
+            "automatic": [
+              "Dynamic verdict widget and bounded real-decision ledger pass registered mutations."
+            ],
+            "human_or_physical": [
+              "Ledger comprehension and felt agency remain pending until P4-09."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART4_CH20_FINALE_AUDIT.json",
+            "docs/ops/PART2_4_CHOICE_CONSEQUENCE_HORIZON.json"
+          ],
+          "exit_condition": "The verdict seed and last four real decisions remain visible and mutation-safe.",
+          "next_action": "Preserve this contract while pre-verdict content changes.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P4-04",
+          "step": 4,
+          "owner": "dg-p4-director",
+          "title": "Lock CH19 execution into the matching CH20 route",
+          "objective": "Ensure the CH19 commitment deterministically selects a matching route, state, and result without secret overrides.",
+          "player_value_hypothesis": "The final commitment is legible and cannot be silently replaced by a different verdict.",
+          "status": "complete",
+          "complete": true,
+          "work_can_progress": true,
+          "dependencies": [
+            "P4-03"
+          ],
+          "chapters": [
+            "CH19",
+            "CH20"
+          ],
+          "scorecard_item_ids": [
+            "950-04",
+            "950-05"
+          ],
+          "implementation_actions": [
+            "Keep execution-lock selection and route/result keys deterministic.",
+            "Run mutations for mismatched route, hidden cost, missing fallback, and save/restore drift."
+          ],
+          "asset_plan": {
+            "visuals": [
+              {
+                "asset_id": "bg_ch19_east_sea_outpost_primary",
+                "binding_target": "CH19",
+                "purpose": "Outpost drafting and irreversible commitment",
+                "state": "runtime_resolved_human_visual_review_pending"
+              }
+            ],
+            "bgm": [
+              {
+                "asset_id": "bgm_p4_outpost_draft",
+                "binding_target": "CH19/EV_CH19_VERDICT_DRAFT",
+                "purpose": "Outpost drafting and irreversible commitment",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P4/CH19/bgm_p4_outpost_draft.mp3"
+              }
+            ],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Visual exists and must be human-reviewed before replacement; missing BGM remains a production input, not listening proof."
+          },
+          "verification": {
+            "automatic": [
+              "CH19 execution lock selects the matching CH20 route, state, result, art, and music keys."
+            ],
+            "human_or_physical": [
+              "Fairness and emotional acceptance remain pending until P4-09."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART4_CH20_FINALE_AUDIT.json",
+            "private/content/data/chapters/ch19.json"
+          ],
+          "exit_condition": "CH19-to-CH20 lock remains deterministic through save/restore and all registered mutations.",
+          "next_action": "Use the locked route contract as the target for pre-verdict callbacks.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P4-05",
+          "step": 5,
+          "owner": "dg-p4-director",
+          "title": "Preserve CH20 campaign recall and five ending determinants",
+          "objective": "Recall bounded P1-P3 lineage before the verdict and retain five deterministic P4 endings.",
+          "player_value_hypothesis": "The campaign acknowledges the whole journey without turning prior Parts into decorative cameos.",
+          "status": "complete",
+          "complete": true,
+          "work_can_progress": true,
+          "dependencies": [
+            "P4-04"
+          ],
+          "chapters": [
+            "CH20"
+          ],
+          "scorecard_item_ids": [
+            "950-10",
+            "950-19"
+          ],
+          "implementation_actions": [
+            "Re-run recall-chain, lineage, ending-priority, and save determinism audits.",
+            "Reject missing recall, extra secret state, ending collapse, and duplicate apply."
+          ],
+          "asset_plan": {
+            "visuals": [
+              {
+                "asset_id": "ch20_recall_p1/p2/p3",
+                "binding_target": "CH20 recall chain",
+                "purpose": "Campaign memory",
+                "state": "source_build_hash_parity_passed"
+              }
+            ],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Recall assets already resolve; no replacement is needed without human rejection."
+          },
+          "verification": {
+            "automatic": [
+              "Three campaign recalls, five P4 endings, and save determinism pass."
+            ],
+            "human_or_physical": [
+              "Emotional payoff remains unproven until a real campaign/finale session."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART1_4_FULL_CAMPAIGN_REGRESSION.json",
+            "docs/ops/PART4_CH20_FINALE_AUDIT.json"
+          ],
+          "exit_condition": "CH20 automatically recalls P1-P3 and resolves all five endings deterministically without false GO.",
+          "next_action": "Keep recall compact while strengthening pre-verdict emotional setup.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P4-06",
+          "step": 6,
+          "owner": "dg-p4-director",
+          "title": "Differentiate the five endings and six route/result states",
+          "objective": "Give each ending distinct causal text, visual state, NPC closure, and audiovisual identity earned by CH16-CH19.",
+          "player_value_hypothesis": "The finale resolves the chosen ethic and offers a meaningful alternate ending to pursue.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P4-02",
+            "P4-05"
+          ],
+          "chapters": [
+            "CH20"
+          ],
+          "scorecard_item_ids": [
+            "950-07",
+            "950-09",
+            "950-10"
+          ],
+          "implementation_actions": [
+            "Strengthen ending-specific witness, order, solidarity, archive, and receiver closure.",
+            "Add mutations for duplicate result copy, missing NPC closure, and identical ending motivation."
+          ],
+          "asset_plan": {
+            "visuals": [
+              {
+                "asset_id": "ch20_route_order/witness/solidarity",
+                "binding_target": "CH20 route states",
+                "purpose": "Verdict commitment",
+                "state": "source_build_hash_parity_passed_human_review_pending"
+              },
+              {
+                "asset_id": "ch20_result_order/witness/solidarity",
+                "binding_target": "CH20 result states",
+                "purpose": "Verdict consequence",
+                "state": "source_build_hash_parity_passed_human_review_pending"
+              },
+              {
+                "asset_id": "ending_p4_five_state_set",
+                "binding_target": "P4 ending results",
+                "purpose": "Ending identity",
+                "state": "runtime_resolved_human_review_pending"
+              }
+            ],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Existing finale visuals resolve; replacement follows a current-fingerprint human rejection only."
+          },
+          "verification": {
+            "automatic": [
+              "Six route/result states remain distinct and items 950-07/09/10 reach candidate 48+."
+            ],
+            "human_or_physical": [
+              "Players identify the emotional and ethical difference between endings without reading condition tables."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART4_CH20_FINALE_AUDIT.json",
+            "private/content/data/chapters/ch20.json"
+          ],
+          "exit_condition": "All five endings and six route/result states have distinct causal, visual, NPC, and replay identities.",
+          "next_action": "Compare the weakest ending against the strongest and close the largest payoff gap.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P4-07",
+          "step": 7,
+          "owner": "dg-p4-director",
+          "title": "Produce and bind the twelve P4 BGM tracks",
+          "objective": "Fill CH16-CH20, pre-verdict, core, and route/result music bindings while preserving technical SFX/Voice.",
+          "player_value_hypothesis": "The finale changes sonic identity with the actual verdict and result instead of reusing one generic climax loop.",
+          "status": "waiting_external_input",
+          "complete": false,
+          "work_can_progress": true,
+          "dependencies": [
+            "P4-01"
+          ],
+          "chapters": [
+            "CH16",
+            "CH20"
+          ],
+          "scorecard_item_ids": [
+            "950-11",
+            "950-12",
+            "950-13",
+            "950-14",
+            "950-15"
+          ],
+          "implementation_actions": [
+            "Generate the twelve exact batch-kit filenames.",
+            "Dry-run guarded import and verify every route/result binding; generated files remain listening-unproven."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [
+              {
+                "asset_id": "bgm_p4_fracture_harbor",
+                "binding_target": "CH16/EV_CH16_ENTRY",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P4/CH16/bgm_p4_fracture_harbor.mp3"
+              },
+              {
+                "asset_id": "bgm_p4_outpost_draft",
+                "binding_target": "CH19/EV_CH19_VERDICT_DRAFT",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P4/CH19/bgm_p4_outpost_draft.mp3"
+              },
+              {
+                "asset_id": "bgm_p4_gate_core",
+                "binding_target": "CH20/EV_CH20_BOSS",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P4/CH20/bgm_p4_gate_core.mp3"
+              },
+              {
+                "asset_id": "bgm_p4_final_verdict",
+                "binding_target": "CH20/EV_CH20_VERDICT",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P4/CH20/bgm_p4_final_verdict.mp3"
+              },
+              {
+                "asset_id": "bgm_p4_route_order",
+                "binding_target": "CH20/EV_CH20_ROUTE_ORDER",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P4/CH20/bgm_p4_route_order.mp3"
+              },
+              {
+                "asset_id": "bgm_p4_result_order",
+                "binding_target": "CH20/EV_CH20_RESULT_ORDER",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P4/CH20/bgm_p4_result_order.mp3"
+              },
+              {
+                "asset_id": "bgm_p4_route_witness",
+                "binding_target": "CH20/EV_CH20_ROUTE_WITNESS",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P4/CH20/bgm_p4_route_witness.mp3"
+              },
+              {
+                "asset_id": "bgm_p4_result_witness",
+                "binding_target": "CH20/EV_CH20_RESULT_WITNESS",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P4/CH20/bgm_p4_result_witness.mp3"
+              },
+              {
+                "asset_id": "bgm_p4_route_solidarity",
+                "binding_target": "CH20/EV_CH20_ROUTE_SOLIDARITY",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P4/CH20/bgm_p4_route_solidarity.mp3"
+              },
+              {
+                "asset_id": "bgm_p4_result_solidarity",
+                "binding_target": "CH20/EV_CH20_RESULT_SOLIDARITY",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P4/CH20/bgm_p4_result_solidarity.mp3"
+              },
+              {
+                "asset_id": "bgm_p4_sluice_capacity",
+                "binding_target": "CH17/EV_CH17_ROUTE",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P4/CH17/bgm_p4_sluice_capacity.mp3"
+              },
+              {
+                "asset_id": "bgm_p4_public_hearing",
+                "binding_target": "CH18/EV_CH18_HEARING",
+                "state": "missing",
+                "runtime_path": "/generated/audio/bgm/P4/CH18/bgm_p4_public_hearing.mp3"
+              }
+            ],
+            "sfx": [
+              {
+                "asset_id": "sfx_p4_fracture_harbor_state",
+                "binding_target": "CH16/EV_CH16_ENTRY",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/sfx/P4/CH16/sfx_p4_fracture_harbor_state.wav"
+              },
+              {
+                "asset_id": "sfx_p4_outpost_draft_state",
+                "binding_target": "CH19/EV_CH19_VERDICT_DRAFT",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/sfx/P4/CH19/sfx_p4_outpost_draft_state.wav"
+              },
+              {
+                "asset_id": "sfx_p4_gate_core_state",
+                "binding_target": "CH20/EV_CH20_BOSS",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/sfx/P4/CH20/sfx_p4_gate_core_state.wav"
+              },
+              {
+                "asset_id": "sfx_p4_final_verdict_state",
+                "binding_target": "CH20/EV_CH20_VERDICT",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/sfx/P4/CH20/sfx_p4_final_verdict_state.wav"
+              },
+              {
+                "asset_id": "sfx_p4_route_order_state",
+                "binding_target": "CH20/EV_CH20_ROUTE_ORDER",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/sfx/P4/CH20/sfx_p4_route_order_state.wav"
+              },
+              {
+                "asset_id": "sfx_p4_result_order_state",
+                "binding_target": "CH20/EV_CH20_RESULT_ORDER",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/sfx/P4/CH20/sfx_p4_result_order_state.wav"
+              },
+              {
+                "asset_id": "sfx_p4_route_witness_state",
+                "binding_target": "CH20/EV_CH20_ROUTE_WITNESS",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/sfx/P4/CH20/sfx_p4_route_witness_state.wav"
+              },
+              {
+                "asset_id": "sfx_p4_result_witness_state",
+                "binding_target": "CH20/EV_CH20_RESULT_WITNESS",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/sfx/P4/CH20/sfx_p4_result_witness_state.wav"
+              },
+              {
+                "asset_id": "sfx_p4_route_solidarity_state",
+                "binding_target": "CH20/EV_CH20_ROUTE_SOLIDARITY",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/sfx/P4/CH20/sfx_p4_route_solidarity_state.wav"
+              },
+              {
+                "asset_id": "sfx_p4_result_solidarity_state",
+                "binding_target": "CH20/EV_CH20_RESULT_SOLIDARITY",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/sfx/P4/CH20/sfx_p4_result_solidarity_state.wav"
+              }
+            ],
+            "tts": [
+              {
+                "asset_id": "tts_w11_021_shin_dogyeom_entry",
+                "binding_target": "CH17/EV_CH17_ENTRY",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/tts/wave12/p4-canary/v01/tts_w11_021_shin_dogyeom_entry.v01.wav"
+              },
+              {
+                "asset_id": "tts_w11_022_mo_eunjae_registry",
+                "binding_target": "CH17/null",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/tts/wave12/p4-canary/v01/tts_w11_022_mo_eunjae_registry.v01.wav"
+              },
+              {
+                "asset_id": "tts_w11_023_moon_rahee_registry",
+                "binding_target": "CH17/null",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/tts/wave12/p4-canary/v01/tts_w11_023_moon_rahee_registry.v01.wav"
+              },
+              {
+                "asset_id": "tts_w11_024_cha_munsik_entry",
+                "binding_target": "CH19/EV_CH19_ENTRY",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/tts/wave12/p4-canary/v01/tts_w11_024_cha_munsik_entry.v01.wav"
+              },
+              {
+                "asset_id": "tts_w11_037_shin_dogyeom_route",
+                "binding_target": "CH17/EV_CH17_ROUTE",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/tts/wave12/p4-canary/v01/tts_w11_037_shin_dogyeom_route.v01.wav"
+              },
+              {
+                "asset_id": "tts_w11_038_yoon_haein_ch19_route",
+                "binding_target": "CH19/EV_CH19_ROUTE",
+                "state": "present_unreviewed",
+                "runtime_path": "/generated/audio/tts/wave12/p4-canary/v01/tts_w11_038_yoon_haein_ch19_route.v01.wav"
+              },
+              {
+                "asset_id": "tts_w12_044_seo_jinseo_ch16_entry",
+                "binding_target": "CH16/EV_CH16_ENTRY",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave12/P4/CH16/tts_w12_044_seo_jinseo_ch16_entry.wav"
+              },
+              {
+                "asset_id": "tts_w12_045_shin_dogyeom_ch16_succession",
+                "binding_target": "CH16/EV_CH16_ROUTE",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave12/P4/CH16/tts_w12_045_shin_dogyeom_ch16_succession.wav"
+              },
+              {
+                "asset_id": "tts_w12_046_yoon_haein_ch18_order",
+                "binding_target": "CH18/EV_CH18_ROUTE_ORDER",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave12/P4/CH18/tts_w12_046_yoon_haein_ch18_order.wav"
+              },
+              {
+                "asset_id": "tts_w12_047_yoon_haein_ch18_witness",
+                "binding_target": "CH18/EV_CH18_ROUTE_WITNESS",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave12/P4/CH18/tts_w12_047_yoon_haein_ch18_witness.wav"
+              },
+              {
+                "asset_id": "tts_w12_048_yoon_haein_ch18_solidarity",
+                "binding_target": "CH18/EV_CH18_ROUTE_SOLIDARITY",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave12/P4/CH18/tts_w12_048_yoon_haein_ch18_solidarity.wav"
+              },
+              {
+                "asset_id": "tts_w12_049_cha_munsik_gate_warden_scene",
+                "binding_target": "CH20/EV_CH20_BOSS",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave12/P4/CH20/tts_w12_049_cha_munsik_gate_warden_scene.wav"
+              },
+              {
+                "asset_id": "voice_p4_end_ordered_selection",
+                "binding_target": "CH20/EV_CH20_VERDICT",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave12/P4/CH20/voice_p4_end_ordered_selection.wav"
+              },
+              {
+                "asset_id": "voice_p4_end_gate_broken",
+                "binding_target": "CH20/EV_CH20_VERDICT",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave12/P4/CH20/voice_p4_end_gate_broken.wav"
+              },
+              {
+                "asset_id": "voice_p4_end_witnessed_redesign",
+                "binding_target": "CH20/EV_CH20_VERDICT",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave12/P4/CH20/voice_p4_end_witnessed_redesign.wav"
+              },
+              {
+                "asset_id": "voice_p4_end_archive_of_absence",
+                "binding_target": "CH20/EV_CH20_VERDICT",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave12/P4/CH20/voice_p4_end_archive_of_absence.wav"
+              },
+              {
+                "asset_id": "voice_p4_end_last_receiver",
+                "binding_target": "CH20/EV_CH20_VERDICT",
+                "state": "missing",
+                "runtime_path": "/generated/audio/tts/wave12/P4/CH20/voice_p4_end_last_receiver.wav"
+              }
+            ],
+            "generation_decision": "Generate twelve missing BGM files; review existing SFX/Voice before any regeneration."
+          },
+          "verification": {
+            "automatic": [
+              "Twelve P4 BGM plus ten SFX and seventeen Voice contracts pass file, duration, hash, manifest, and binding checks."
+            ],
+            "human_or_physical": [
+              "Finale mix, route contrast, SFX weight, and voice performance remain pending until P4-09."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART2_4_GEMINI_BGM_BATCH_KIT.md",
+            "docs/ops/PART4_CH20_FINALE_AUDIT.json"
+          ],
+          "exit_condition": "Twelve P4 BGM files are technically present and all finale bindings resolve; human listening remains false.",
+          "next_action": "Generate the exact twelve files from the batch kit and run importer dry-run before apply.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P4-08",
+          "step": 8,
+          "owner": "dg-p4-director",
+          "title": "Remove structural deja vu and lock finale freshness",
+          "objective": "Ensure CH16-CH20 do not repeat P2 pressure or P3 investigation templates and that each boss escalates toward verdict.",
+          "player_value_hypothesis": "The final Part feels like culmination, not a fourth reskin of the same event loop.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P4-02",
+            "P4-06"
+          ],
+          "chapters": [
+            "CH16",
+            "CH20"
+          ],
+          "scorecard_item_ids": [
+            "950-06",
+            "950-07",
+            "950-08",
+            "950-09",
+            "950-10"
+          ],
+          "implementation_actions": [
+            "Audit chapter verbs, boss/result signatures, NPC cadence, sensory motifs, and replay motives against P2/P3.",
+            "Add cross-Part duplicate-structure and duplicate-copy mutations."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Freshness is a content/system gate; decorative generation cannot solve it alone."
+          },
+          "verification": {
+            "automatic": [
+              "P4 identity/payoff candidate items reach 48+ and cross-Part duplication mutations pass."
+            ],
+            "human_or_physical": [
+              "Blind players describe P4 as verdict/cumulative consequence play rather than chase or investigation replay."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART4_GAME_IDENTITY_AUDIT.json",
+            "docs/ops/PART4_CH20_FINALE_AUDIT.json"
+          ],
+          "exit_condition": "Items 950-06 through 950-10 reach candidate 48+ with distinct Part and chapter signatures.",
+          "next_action": "Use the pre-verdict audit to find the most repetitive chapter transition first.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P4-09",
+          "step": 9,
+          "owner": "dg-p4-director",
+          "title": "Close P4 long-session, emotional, listening, visual, and device proof",
+          "objective": "Run the finale on real phones with accountable players after pre-verdict, endings, visuals, and audio are current.",
+          "player_value_hypothesis": "The campaign finale is comprehensible, emotionally earned, stable under interruption, and worth replaying.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P4-06",
+            "P4-07",
+            "P4-08"
+          ],
+          "chapters": [
+            "CH16",
+            "CH20"
+          ],
+          "scorecard_item_ids": [
+            "950-04",
+            "950-05",
+            "950-07",
+            "950-08",
+            "950-09",
+            "950-10",
+            "950-11",
+            "950-12",
+            "950-13",
+            "950-14",
+            "950-16",
+            "950-17",
+            "950-18",
+            "950-19"
+          ],
+          "implementation_actions": [
+            "Run three uncoached P4/finale sessions and human audio/visual review.",
+            "Run physical Web/PWA and Toss-like Back, lifecycle, memory, storage, ending repeatability, and restore tests."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "Long-session captures are real evidence and must never be generated."
+          },
+          "verification": {
+            "automatic": [
+              "Current-fingerprint packet, duration, device, ending, asset-hash, and false-GO guards pass."
+            ],
+            "human_or_physical": [
+              "Players understand the verdict cause, feel CH16-CH19 earned it, distinguish endings, approve audio/visuals, and complete physical-device flows."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART4_HUMAN_EVIDENCE_TEMPLATE.json",
+            "docs/ops/PART2_4_HUMAN_EVIDENCE_SPINE_AUDIT.json"
+          ],
+          "exit_condition": "P4 human packet is accepted and every human-quality/device lane is eligible for floor proof.",
+          "next_action": "Schedule only after P4-02, P4-06, P4-07, and P4-08 are current.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        },
+        {
+          "stage_id": "P4-10",
+          "step": 10,
+          "owner": "dg-p4-director",
+          "title": "Recompute P4 950 and hold campaign release for 970",
+          "objective": "Grant P4 completion only after twenty proven items, 950 release evidence, and final boundary regression.",
+          "player_value_hypothesis": "The final Part is release-ready without pretending the full campaign long-session gate is already passed.",
+          "status": "waiting_prerequisite",
+          "complete": false,
+          "work_can_progress": false,
+          "dependencies": [
+            "P4-09"
+          ],
+          "chapters": [
+            "CH16",
+            "CH20"
+          ],
+          "scorecard_item_ids": [
+            "950-01",
+            "950-02",
+            "950-03",
+            "950-04",
+            "950-05",
+            "950-06",
+            "950-07",
+            "950-08",
+            "950-09",
+            "950-10",
+            "950-11",
+            "950-12",
+            "950-13",
+            "950-14",
+            "950-15",
+            "950-16",
+            "950-17",
+            "950-18",
+            "950-19",
+            "950-20"
+          ],
+          "implementation_actions": [
+            "Recompute the P4 scorecard after accepted evidence imports.",
+            "Re-run finale, ending, save/restore, campaign recall, and false-final-GO regressions."
+          ],
+          "asset_plan": {
+            "visuals": [],
+            "bgm": [],
+            "sfx": [],
+            "tts": [],
+            "generation_decision": "No new asset is created during final score computation."
+          },
+          "verification": {
+            "automatic": [
+              "20/20 floor proof, release 950+, deterministic five endings, and campaign mutations pass."
+            ],
+            "human_or_physical": [
+              "All accepted P4 listening, visual, blind-play, emotional, and device evidence remains hash-current."
+            ]
+          },
+          "source_refs": [
+            "docs/ops/PART1_4_950_SCORECARD_AUDIT.json",
+            "docs/ops/PART1_4_FULL_CAMPAIGN_REGRESSION.json"
+          ],
+          "exit_condition": "P4 reaches 950+; final Web/PWA/Toss/campaign GO remains false until the CH01-CH20 human 970 gate passes.",
+          "next_action": "Run the continuous campaign session only after P1-P4 are all release-proven.",
+          "proof_boundary": "Automatic checks, builds, AGY reviews, generated assets, and browser emulation cannot substitute for required human or physical evidence."
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "stages": 40,
+    "stages_complete": 12,
+    "stages_in_progress": 3,
+    "stages_waiting_external_input": 3,
+    "stages_waiting_human_evidence": 2,
+    "stages_waiting_prerequisite": 20,
+    "floor_proven_items": 16,
+    "total_items": 80
+  },
+  "campaign_gate": {
+    "automatic_regression_proven": true,
+    "human_long_session_proven": false,
+    "physical_device_proven": false,
+    "campaign_970_proven": false
+  },
+  "all_parts_release_ready": false,
+  "web_pwa_release_go_allowed": false,
+  "toss_release_go_allowed": false,
+  "release_go_allowed": false
+}

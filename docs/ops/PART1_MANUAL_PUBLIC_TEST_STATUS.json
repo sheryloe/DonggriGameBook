@@ -1,0 +1,80 @@
+{
+  "schema": "donggrol.part1.manual_public_test_status.v1",
+  "updated_at": "2026-06-06T11:39:21.631Z",
+  "decision": "pending",
+  "public_test_ready": false,
+  "notes": "자동 게이트가 통과해도 사람 TTS 청취와 실제 기기 감각 평가가 기록되기 전에는 공개 테스트 GO를 선언하지 않는다.",
+  "gates": [
+    {
+      "id": "MANUAL-001",
+      "title": "TTS 20-line 사람 청취 점수",
+      "status": "pending",
+      "artifact": "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md",
+      "pass_criteria": [
+        "선정된 P0 20개 라인 모두 사람 점수가 있다.",
+        "평균 점수가 90/100 이상이다.",
+        "해결되지 않은 P0 critical defect가 0건이다."
+      ],
+      "evidence_fields": [
+        "listener",
+        "device_or_headphones",
+        "score_total",
+        "score_average",
+        "critical_defect_count",
+        "regeneration_notes"
+      ],
+      "evidence": {
+        "rows": 20,
+        "scored_rows": 0,
+        "unscored_rows": 20,
+        "score_total": null,
+        "score_average": null,
+        "critical_defect_count": 0,
+        "source": "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md"
+      }
+    },
+    {
+      "id": "MANUAL-002",
+      "title": "TTS 재생성 후보 결정",
+      "status": "pending",
+      "artifact": "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.html; docs/ops/PART1_MANUAL_PUBLIC_TEST_CHECKLIST.md",
+      "pass_criteria": [
+        "P0 20-line 청취 리뷰가 완료되어 있다.",
+        "상위 재생성 후보를 선택했거나 명시적으로 waiver를 기록했다.",
+        "재생성 결정이 공개 테스트 게이트 보고서에 반영되어 있다."
+      ],
+      "evidence_fields": [
+        "candidate_count",
+        "selected_line_ids",
+        "waiver_reason",
+        "decision_owner"
+      ]
+    },
+    {
+      "id": "MANUAL-003",
+      "title": "실제 기기 390px 모바일 및 첫 3분 감각 확인",
+      "status": "pending",
+      "artifact": "docs/ops/PART1_MANUAL_PUBLIC_TEST_CHECKLIST.md",
+      "pass_criteria": [
+        "360-430px 폭의 실제 모바일 기기 확인이 기록되어 있다.",
+        "첫 3분 체감 평가가 90/100 이상이다.",
+        "터치 반응, 스크롤 가림, audio unlock, 반복 피로가 기록되어 있다.",
+        "최종 판정이 공개 테스트 GO로 표시되어 있다.",
+        "스크린샷 또는 영상 SHA-256 해시가 하나 이상 기록되어 있다."
+      ],
+      "evidence_fields": [
+        "device_model",
+        "os_browser",
+        "viewport_width",
+        "first_three_minute_score",
+        "test_started_at",
+        "audio_unlock_observed_at",
+        "screenshot_sha256",
+        "video_sha256",
+        "audio_unlock_result",
+        "public_test_decision",
+        "notes"
+      ]
+    }
+  ]
+}

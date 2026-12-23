@@ -1,0 +1,1 @@
+{"name": "d1280", "w": 1280, "h": 800, "steps": 60, "strategy": "first", "battle": "first", "url": "http://localhost:5173/", "skipPrologue": false, "outRoot": "F:/temp/p1-lane-measure", "maxMinutes": 12, "shotEvery": 20, "heal": true}

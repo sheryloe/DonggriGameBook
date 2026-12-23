@@ -1,0 +1,800 @@
+{
+  "schema": "donggrol.wave12.p2.image_candidates.v1",
+  "generated_at": "2026-08-01T11:09:10.486Z",
+  "part_id": "P2",
+  "status": "technical_candidates_complete_human_review_pending",
+  "source_workbench": {
+    "path": "docs/ops/PART1_4_VISUAL_QUALITY_WORKBENCH.json",
+    "sha256": "fce116bcd8ce8b0e8e0840e275333959b5eb15a945eb22f412064bdca0ab2b04",
+    "generated_at": "2026-07-29T15:55:46.060Z",
+    "replacement_required_group_count": 14
+  },
+  "generation_contract": {
+    "generator": "codex_builtin_image_gen",
+    "requested_asset_count": 19,
+    "successful_imagegen_calls": 19,
+    "blocked_imagegen_calls": 0,
+    "retry_calls": 1,
+    "one_call_per_requested_asset": false,
+    "cli_or_api_fallback_used": false,
+    "original_generated_images_preserved": true,
+    "existing_runtime_images_overwritten": false,
+    "runtime_mapping_modified": false,
+    "one_call_per_versioned_asset": true
+  },
+  "summary": {
+    "candidate_file_count": 19,
+    "candidate_total_bytes": 44494234,
+    "background_candidate_count": 10,
+    "result_card_candidate_count": 5,
+    "threat_candidate_count": 4,
+    "blocked_row_count": 0,
+    "background_width": 1672,
+    "background_height": 941,
+    "square_width": 1254,
+    "square_height": 1254,
+    "maximum_runtime_targets_per_candidate": 4,
+    "high_reuse_split_cap": 5,
+    "high_reuse_split_cap_pass": true,
+    "human_visual_approval": false,
+    "release_approved": false
+  },
+  "assets": [
+    {
+      "asset_id": "P2-W12-IMG-001",
+      "chapter_id": "CH06",
+      "asset_type": "background",
+      "prompt_intent": "collapsed southern highway checkpoint official approach at dawn",
+      "source_review_id": "visual:1e74d16759c9",
+      "source_path": "public/generated/images/bg_ch06_southern_gate_collapse_primary.webp",
+      "source_sha256": "ab88cfbb1550b4c91a31accb755018068e2dcb00f5191649f0c74a247a1b6592",
+      "source_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "source_reuse_count": 7,
+      "runtime_targets": [
+        "CH06:ch06_approach",
+        "CH06:ch06_anchor",
+        "CH06:ch06_field",
+        "CH06:ch06_stamp"
+      ],
+      "target_path": "public/generated/images/p2_wave12_ch06_gate_approach_bg_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae56-ea98-7a22-a5e4-7eec0e42220c/call_J0quQUVEfSXh1xiZtdqiiCA8.png",
+      "bytes": 2392258,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "7c544cdcc3a47c6b3767f57e7cbb3d83a7314f73ab9b141a6657c7b8ad4ce7cf",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "png_signature": true,
+        "authority_sha_match": true,
+        "landscape_16_9": true,
+        "runtime_target_count": 4,
+        "runtime_target_cap_pass": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P2-W12-IMG-002",
+      "chapter_id": "CH06",
+      "asset_type": "background",
+      "prompt_intent": "collapsed checkpoint drainage culvert and sluice service route",
+      "source_review_id": "visual:1e74d16759c9",
+      "source_path": "public/generated/images/bg_ch06_southern_gate_collapse_primary.webp",
+      "source_sha256": "ab88cfbb1550b4c91a31accb755018068e2dcb00f5191649f0c74a247a1b6592",
+      "source_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "source_reuse_count": 7,
+      "runtime_targets": [
+        "CH06:ch06_sluice",
+        "CH06:ch06_scavenge",
+        "CH06:ch06_prep"
+      ],
+      "target_path": "public/generated/images/p2_wave12_ch06_sluice_service_bg_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae56-ea98-7a22-a5e4-7eec0e42220c/call_cSJZtYCqYi1uar4w2MXP7wVn.png",
+      "bytes": 2387834,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "da12eb637203393eadda70864146c37fce5ca8d94a7e4039c16ceb1cee99b8c0",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "png_signature": true,
+        "authority_sha_match": true,
+        "landscape_16_9": true,
+        "runtime_target_count": 3,
+        "runtime_target_cap_pass": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P2-W12-IMG-003",
+      "chapter_id": "CH07",
+      "asset_type": "background",
+      "prompt_intent": "red emergency transport tunnel entry and pursuit corridor",
+      "source_review_id": "visual:4213162ffd9f",
+      "source_path": "public/generated/images/bg_ch07_red_corridor_sprint_primary.webp",
+      "source_sha256": "b94dd226fcfc7f533c6337073fd0506e7070352ef6983afbcb80d0ca63c38989",
+      "source_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "source_reuse_count": 8,
+      "runtime_targets": [
+        "CH07:ch07_entry",
+        "CH07:ch07_approach",
+        "CH07:ch07_anchor",
+        "CH07:ch07_field"
+      ],
+      "target_path": "public/generated/images/p2_wave12_ch07_red_corridor_entry_bg_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae56-ea98-7a22-a5e4-7eec0e42220c/call_Ta0keruzC98rgnS0xNtAZfcL.png",
+      "bytes": 2423708,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "b3dee88dbe36768fa3e91173467961576ee0dd3bd68ec5ae625e11978b3e990c",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "png_signature": true,
+        "authority_sha_match": true,
+        "landscape_16_9": true,
+        "runtime_target_count": 4,
+        "runtime_target_cap_pass": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P2-W12-IMG-004",
+      "chapter_id": "CH07",
+      "asset_type": "background",
+      "prompt_intent": "collapsed underpass pump-room escort and supply staging zone",
+      "source_review_id": "visual:4213162ffd9f",
+      "source_path": "public/generated/images/bg_ch07_red_corridor_sprint_primary.webp",
+      "source_sha256": "b94dd226fcfc7f533c6337073fd0506e7070352ef6983afbcb80d0ca63c38989",
+      "source_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "source_reuse_count": 8,
+      "runtime_targets": [
+        "CH07:ch07_roster",
+        "CH07:ch07_escort",
+        "CH07:ch07_scavenge",
+        "CH07:ch07_prep"
+      ],
+      "target_path": "public/generated/images/p2_wave12_ch07_red_corridor_support_bg_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae56-ea98-7a22-a5e4-7eec0e42220c/call_2Bbx9xbL6Av05WJhnDABCIMT.png",
+      "bytes": 2226822,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "67662694549ce9e95832b1d35798d42c2d88db3ea972e0cba30a298671e360ed",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "png_signature": true,
+        "authority_sha_match": true,
+        "landscape_16_9": true,
+        "runtime_target_count": 4,
+        "runtime_target_cap_pass": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P2-W12-IMG-005",
+      "chapter_id": "CH08",
+      "asset_type": "background",
+      "prompt_intent": "abandoned quarantine administration control room and archive corridor",
+      "source_review_id": "visual:640d3e27d85a",
+      "source_path": "public/generated/images/bg_ch08_broker_midnight_market_primary.webp",
+      "source_sha256": "0e96d098934532f0bc2b91a47210da80992cdc3e3f4b180c9fe3ed1a08b41500",
+      "source_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "source_reuse_count": 8,
+      "runtime_targets": [
+        "CH08:ch08_entry",
+        "CH08:ch08_approach",
+        "CH08:ch08_anchor",
+        "CH08:ch08_field"
+      ],
+      "target_path": "public/generated/images/p2_wave12_ch08_midnight_market_entry_bg_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae56-ea98-7a22-a5e4-7eec0e42220c/call_NkCYAYdxrXHr1Lqevqfq1H5P.png",
+      "bytes": 2168984,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "51b78530cc52c5c2895af144e2e392e64fede68bd2076e9294cadd7dfcc551b5",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "png_signature": true,
+        "authority_sha_match": true,
+        "landscape_16_9": true,
+        "runtime_target_count": 4,
+        "runtime_target_cap_pass": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P2-W12-IMG-006",
+      "chapter_id": "CH08",
+      "asset_type": "background",
+      "prompt_intent": "sealed ledger archive, pass workbench, and failing power distribution room",
+      "source_review_id": "visual:640d3e27d85a",
+      "source_path": "public/generated/images/bg_ch08_broker_midnight_market_primary.webp",
+      "source_sha256": "0e96d098934532f0bc2b91a47210da80992cdc3e3f4b180c9fe3ed1a08b41500",
+      "source_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "source_reuse_count": 8,
+      "runtime_targets": [
+        "CH08:ch08_ledger",
+        "CH08:ch08_passes",
+        "CH08:ch08_scavenge",
+        "CH08:ch08_prep"
+      ],
+      "target_path": "public/generated/images/p2_wave12_ch08_ledger_passes_bg_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae56-ea98-7a22-a5e4-7eec0e42220c/call_7UFU406DgWUn34qoy5V7BdXx.png",
+      "bytes": 2520176,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "898a4457516be71800e3913bdea5510dd391a432602c14c267dfdc70d6edad45",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "png_signature": true,
+        "authority_sha_match": true,
+        "landscape_16_9": true,
+        "runtime_target_count": 4,
+        "runtime_target_cap_pass": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P2-W12-IMG-007",
+      "chapter_id": "CH09",
+      "asset_type": "background",
+      "prompt_intent": "burning fuel depot and battery warehouse approach through toxic smoke",
+      "source_review_id": "visual:ec0228fa92ee",
+      "source_path": "public/generated/images/bg_ch09_mooring_warehouse_pressure_primary.webp",
+      "source_sha256": "564e9dd39c7592a2c0816eecb7734a3e26debd8d052cd65b3f3fc5148ab212d8",
+      "source_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "source_reuse_count": 8,
+      "runtime_targets": [
+        "CH09:ch09_entry",
+        "CH09:ch09_approach",
+        "CH09:ch09_anchor",
+        "CH09:ch09_field"
+      ],
+      "target_path": "public/generated/images/p2_wave12_ch09_mooring_warehouse_entry_bg_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae56-ea98-7a22-a5e4-7eec0e42220c/call_c1smjqRsCha8HLuMAWMT8zvx.png",
+      "bytes": 2074126,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "c7ec77445052700894472bcda63a6136adc1de93045d5ed8a337969f34e76d98",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "png_signature": true,
+        "authority_sha_match": true,
+        "landscape_16_9": true,
+        "runtime_target_count": 4,
+        "runtime_target_cap_pass": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P2-W12-IMG-008",
+      "chapter_id": "CH09",
+      "asset_type": "background",
+      "prompt_intent": "manifest and supply loading bay split between evacuees and heavy cargo",
+      "source_review_id": "visual:ec0228fa92ee",
+      "source_path": "public/generated/images/bg_ch09_mooring_warehouse_pressure_primary.webp",
+      "source_sha256": "564e9dd39c7592a2c0816eecb7734a3e26debd8d052cd65b3f3fc5148ab212d8",
+      "source_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "source_reuse_count": 8,
+      "runtime_targets": [
+        "CH09:ch09_manifest",
+        "CH09:ch09_supply",
+        "CH09:ch09_scavenge",
+        "CH09:ch09_prep"
+      ],
+      "target_path": "public/generated/images/p2_wave12_ch09_manifest_supply_bg_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae56-ea98-7a22-a5e4-7eec0e42220c/call_0F1K49fJ9r2NXXMntbRPs9jL.png",
+      "bytes": 2436925,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "b5b17c6811a1ede3f1be845ab3a85755ad2ff5d817d56b46f674f2cd4c8cf905",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "png_signature": true,
+        "authority_sha_match": true,
+        "landscape_16_9": true,
+        "runtime_target_count": 4,
+        "runtime_target_cap_pass": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P2-W12-IMG-009",
+      "chapter_id": "CH10",
+      "asset_type": "background",
+      "prompt_intent": "flooded Korean cargo port entry with leaning cranes and black seawater",
+      "source_review_id": "visual:346e377b58c8",
+      "source_path": "public/generated/images/bg_ch10_sunken_harbor_contract_primary.webp",
+      "source_sha256": "cc7948265e090ef54b5f8adcc9d6933e582e282b31886f6107225d77b07c756c",
+      "source_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "source_reuse_count": 8,
+      "runtime_targets": [
+        "CH10:ch10_entry",
+        "CH10:ch10_approach",
+        "CH10:ch10_anchor",
+        "CH10:ch10_field"
+      ],
+      "target_path": "public/generated/images/p2_wave12_ch10_sunken_harbor_entry_bg_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae56-ea98-7a22-a5e4-7eec0e42220c/call_FBqzxV15BOG8YQJRAbW9M9SO.png",
+      "bytes": 2499105,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "17c3cec436ff9dada9c60a9a2013ae738e8a25d77dc7f650c1fb0a543a98f6a8",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "png_signature": true,
+        "authority_sha_match": true,
+        "landscape_16_9": true,
+        "runtime_target_count": 4,
+        "runtime_target_cap_pass": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P2-W12-IMG-010",
+      "chapter_id": "CH10",
+      "asset_type": "background",
+      "prompt_intent": "flooded maritime contract office and container-yard lifeline",
+      "source_review_id": "visual:346e377b58c8",
+      "source_path": "public/generated/images/bg_ch10_sunken_harbor_contract_primary.webp",
+      "source_sha256": "cc7948265e090ef54b5f8adcc9d6933e582e282b31886f6107225d77b07c756c",
+      "source_dimensions": {
+        "width": 1600,
+        "height": 900
+      },
+      "source_reuse_count": 8,
+      "runtime_targets": [
+        "CH10:ch10_notice",
+        "CH10:ch10_lifeline",
+        "CH10:ch10_scavenge",
+        "CH10:ch10_prep"
+      ],
+      "target_path": "public/generated/images/p2_wave12_ch10_notice_lifeline_bg_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae56-ea98-7a22-a5e4-7eec0e42220c/call_zd11FMoeoUiFyHeAGtLpqPjf.png",
+      "bytes": 2405799,
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "2aa540fb459ffeb0ad7490802a56b3968bc599d25c9306948d543293cbd40f79",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "png_signature": true,
+        "authority_sha_match": true,
+        "landscape_16_9": true,
+        "runtime_target_count": 4,
+        "runtime_target_cap_pass": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P2-W12-IMG-011",
+      "chapter_id": "CH06",
+      "asset_type": "result_card",
+      "prompt_intent": "raised checkpoint barrier with official road and culvert aftermath",
+      "source_review_id": "visual:cca85d5cc2c7",
+      "source_path": "public/generated/images/poster_ch06_southern_gate_collapse.webp",
+      "source_sha256": "4c070ff5bde256cb2555866a9621c3ab44ae061efe6e7a4a0ebcdd2e9934a2c2",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH06:ch06_result"
+      ],
+      "target_path": "public/generated/images/p2_wave12_ch06_gate_result_card_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae56-ea98-7a22-a5e4-7eec0e42220c/call_bmCR10B9HlSTpRyrPirWcFxq.png",
+      "bytes": 2316275,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "sha256": "903cd7c19125f74ef2703a76d52abb65b452a0206f25d3887fd9e38163c7c1d7",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "png_signature": true,
+        "authority_sha_match": true,
+        "square_high_resolution": true,
+        "runtime_target_count": 1,
+        "runtime_target_cap_pass": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P2-W12-IMG-012",
+      "chapter_id": "CH07",
+      "asset_type": "result_card",
+      "prompt_intent": "survivors exit the red corridor with rescued waiting list",
+      "source_review_id": "visual:82aeb36f1cdc",
+      "source_path": "public/generated/images/poster_ch07_red_corridor_sprint.webp",
+      "source_sha256": "169f1ee963fd5505d6a6015d4fe13ba596562fd4c8fc430131fd20c62c007931",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH07:ch07_result"
+      ],
+      "target_path": "public/generated/images/p2_wave12_ch07_corridor_result_card_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae56-ea98-7a22-a5e4-7eec0e42220c/call_GCa2anxlzfmiqm2VrOFlKEi7.png",
+      "bytes": 2307034,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "sha256": "6b6fe88792565352c7128ede415fcf4120d6258ad831e22ddc86a538daabb4a7",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "png_signature": true,
+        "authority_sha_match": true,
+        "square_high_resolution": true,
+        "runtime_target_count": 1,
+        "runtime_target_cap_pass": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P2-W12-IMG-013",
+      "chapter_id": "CH08",
+      "asset_type": "result_card",
+      "prompt_intent": "records and authorization key carried from collapsing archive",
+      "source_review_id": "visual:9453fc357475",
+      "source_path": "public/generated/images/poster_ch08_broker_midnight_market.webp",
+      "source_sha256": "eea3712c11b81e9a2d145ca3f47c5680bff1d536e2eab1e9ef3b0d3cfb608129",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH08:ch08_result"
+      ],
+      "target_path": "public/generated/images/p2_wave12_ch08_market_result_card_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae56-ea98-7a22-a5e4-7eec0e42220c/call_oVEhGjx0Lq0INgAkhtAr3uai.png",
+      "bytes": 2191168,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "sha256": "98f2f9e221fe75d20b5bd1697a60d04a76b601b1cf46af5ddaeb0f798d5af405",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "png_signature": true,
+        "authority_sha_match": true,
+        "square_high_resolution": true,
+        "runtime_target_count": 1,
+        "runtime_target_cap_pass": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P2-W12-IMG-014",
+      "chapter_id": "CH09",
+      "asset_type": "result_card",
+      "prompt_intent": "evacuees and split cargo depart a smoke-filled loading bay",
+      "source_review_id": "visual:e74cf9028b5a",
+      "source_path": "public/generated/images/poster_ch09_mooring_warehouse_pressure.webp",
+      "source_sha256": "6113d429879f305c23e8f82642fcda5f03df9dc1c3f0aa7a9fd473b7c6fe2c95",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH09:ch09_result"
+      ],
+      "target_path": "public/generated/images/p2_wave12_ch09_warehouse_result_card_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae56-ea98-7a22-a5e4-7eec0e42220c/call_phqxTaCXAQcd3G43hSn8gfxM.png",
+      "bytes": 2434722,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "sha256": "01dea5073877a1feac0765eeee60bacc258118c6e49a2f99e84372b065f214b2",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "png_signature": true,
+        "authority_sha_match": true,
+        "square_high_resolution": true,
+        "runtime_target_count": 1,
+        "runtime_target_cap_pass": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P2-W12-IMG-015",
+      "chapter_id": "CH10",
+      "asset_type": "result_card",
+      "prompt_intent": "survivors and captured witness board a service vessel at the sunken port",
+      "source_review_id": "visual:cf186f82ba01",
+      "source_path": "public/generated/images/poster_ch10_sunken_harbor_contract.webp",
+      "source_sha256": "c580965766fbe7e4bfd3c3f3dd7a78ba4e61e97db3ecb84d785eccb0876512cc",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH10:ch10_result"
+      ],
+      "target_path": "public/generated/images/p2_wave12_ch10_harbor_result_card_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae56-ea98-7a22-a5e4-7eec0e42220c/call_edIWpr0SLXChPyiVs47lGj4W.png",
+      "bytes": 2212698,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "sha256": "c33d0fa6a47f6ae6cb659cfafdde1a652d5f3cc7e21202cd9da59342c33b213e",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "png_signature": true,
+        "authority_sha_match": true,
+        "square_high_resolution": true,
+        "runtime_target_count": 1,
+        "runtime_target_cap_pass": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P2-W12-IMG-016",
+      "chapter_id": "CH08",
+      "asset_type": "threat",
+      "prompt_intent": "non-graphic seal guardian fused with archive drawers and stamp presses",
+      "source_review_id": "visual:848eeab14b34",
+      "source_path": "public/generated/images/threat_seal_guardian.webp",
+      "source_sha256": "69467d1b8a5d239c7c7bc52ae79cd8b4f4a90c2905638f4f374f7b79441c87bb",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH08:ch08_boss"
+      ],
+      "target_path": "public/generated/images/p2_wave12_ch08_seal_guardian_threat_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae56-ea98-7a22-a5e4-7eec0e42220c/call_Mqi9n3VqYNsvTuNoSmkwyQdz.png",
+      "bytes": 2393008,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "sha256": "ec9ce5d4e10b92d49cc9c70ead7c4ae4c41c611afda1cdf33dbed56f7551eb0e",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "png_signature": true,
+        "authority_sha_match": true,
+        "square_high_resolution": true,
+        "runtime_target_count": 1,
+        "runtime_target_cap_pass": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P2-W12-IMG-017",
+      "chapter_id": "CH09",
+      "asset_type": "threat",
+      "prompt_intent": "non-graphic smoke warehouse mass formed from protective gear and industrial debris",
+      "source_review_id": "visual:bec1287a102c",
+      "source_path": "public/generated/images/threat_smoke_warehouse_mass.webp",
+      "source_sha256": "c9e4ecf1f41524ea378a4e1db20854c234b01b608601921eed10547893c89379",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH09:ch09_boss"
+      ],
+      "target_path": "public/generated/images/p2_wave12_ch09_smoke_warehouse_mass_threat_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae56-ea98-7a22-a5e4-7eec0e42220c/call_8sRHVNXfVckWf3v6fzBj5o8d.png",
+      "bytes": 2311132,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "sha256": "efb2ddbff8fec85051bde073738d5c36a05504ce6b9cd5251369167c5fab2a90",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "png_signature": true,
+        "authority_sha_match": true,
+        "square_high_resolution": true,
+        "runtime_target_count": 1,
+        "runtime_target_cap_pass": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P2-W12-IMG-018",
+      "chapter_id": "CH10",
+      "asset_type": "threat",
+      "prompt_intent": "non-graphic dock hauler entangled with crane cable and diving gear",
+      "source_review_id": "visual:08ce51477419",
+      "source_path": "public/generated/images/threat_sinking_dock_hauler.webp",
+      "source_sha256": "a782d085485a9983fc180281a61c05b17ee18147290084eda036ff97b5eb34c7",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH10:ch10_boss"
+      ],
+      "target_path": "public/generated/images/p2_wave12_ch10_sinking_dock_hauler_threat_v01.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fae56-ea98-7a22-a5e4-7eec0e42220c/call_XIQTrbw1LX2aA7upVtFnWyRW.png",
+      "bytes": 2482539,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "sha256": "fa46c6de19f273c34fd623a43d9cf156c1699516f9a284dda4d67b35cb906aca",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "png_signature": true,
+        "authority_sha_match": true,
+        "square_high_resolution": true,
+        "runtime_target_count": 1,
+        "runtime_target_cap_pass": true
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    },
+    {
+      "asset_id": "P2-W12-IMG-019",
+      "chapter_id": "CH07",
+      "asset_type": "threat",
+      "prompt_intent": "nonviolent mechanical tracking beacon in an alarm-lit emergency tunnel",
+      "source_review_id": "visual:d5d6c763ae2e",
+      "source_path": "public/generated/images/threat_red_tracker.webp",
+      "source_sha256": "1e02ded6de42e3abc2e54f9fc7d90ae94104f9004c68c4d1baf9bb85c8c48805",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH07:ch07_boss"
+      ],
+      "target_path": "public/generated/images/p2_wave12_ch07_red_tracker_threat_v02.png",
+      "original_generated_image_authority_path": "C:/Users/wlflq/.codex/generated_images/019fa59d-c1d7-7801-af87-8293fabec64f/exec-61fc7632-5561-475b-a0d3-ffdda38beeb9.png",
+      "bytes": 2309921,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "sha256": "ca0af0caf9852ba69223016a93bff352f75bf2f7380e6d650d25b795e1d1ed04",
+      "format": "png",
+      "technical_review": "candidate",
+      "technical_verification": {
+        "png_signature": true,
+        "authority_sha_match": true,
+        "square_minimum_1200": true,
+        "runtime_target_count": 1,
+        "runtime_target_cap_pass": true,
+        "safety_reframe": "nonviolent_nonhumanoid_mechanical_surveillance"
+      },
+      "human_visual_approval": false,
+      "release_approved": false
+    }
+  ],
+  "blocked_rows": [],
+  "release_gate": {
+    "technical_candidates_are_release_evidence": false,
+    "human_visual_approval_required": true,
+    "runtime_mapping_required": true,
+    "blocked_rows_must_be_resolved": true,
+    "human_visual_approval": false,
+    "release_approved": false
+  },
+  "superseded_blocked_attempts": [
+    {
+      "asset_id": "P2-W12-IMG-019",
+      "chapter_id": "CH07",
+      "asset_type": "threat",
+      "prompt_intent": "red tracker adapted to alarm-lit emergency tunnel",
+      "source_review_id": "visual:d5d6c763ae2e",
+      "source_path": "public/generated/images/threat_red_tracker.webp",
+      "source_sha256": "1e02ded6de42e3abc2e54f9fc7d90ae94104f9004c68c4d1baf9bb85c8c48805",
+      "source_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "source_reuse_count": 1,
+      "runtime_targets": [
+        "CH07:ch07_boss"
+      ],
+      "planned_target_path": "public/generated/images/p2_wave12_ch07_red_tracker_threat_v01.png",
+      "original_generated_image_authority_path": null,
+      "candidate_created": false,
+      "technical_review": "blocked",
+      "blocker_code": "builtin_imagegen_safety_filter_violence",
+      "blocker_request_id": "f41ea617-b6ae-4765-8f7b-dad728e093a1",
+      "retry_performed": true,
+      "fallback_used": false,
+      "human_visual_approval": false,
+      "release_approved": false,
+      "retry_target_path": "public/generated/images/p2_wave12_ch07_red_tracker_threat_v02.png",
+      "retry_authority_path": "C:/Users/wlflq/.codex/generated_images/019fa59d-c1d7-7801-af87-8293fabec64f/exec-61fc7632-5561-475b-a0d3-ffdda38beeb9.png",
+      "retry_sha256": "ca0af0caf9852ba69223016a93bff352f75bf2f7380e6d650d25b795e1d1ed04",
+      "retry_result": "technical_candidate_created_human_review_pending"
+    }
+  ]
+}

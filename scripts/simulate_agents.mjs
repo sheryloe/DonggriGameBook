@@ -1005,6 +1005,11 @@ function findBestReachableEvent(chapterInfo, state, startNodeId, warnings) {
 }
 
 function resolveChapterEnding(chapterInfo, state, warnings) {
+  if (chapterInfo.chapterId === "CH05") {
+    state.flags.part1_evidence_bundle_complete = [1, 2, 3, 4].every(
+      (chapter) => state.flags[`part1_evidence_ch0${chapter}`] === true
+    );
+  }
   const rules = [...toArray(chapterInfo.chapter.ending_matrix)].sort(
     (left, right) => Number(right.priority ?? 0) - Number(left.priority ?? 0)
   );

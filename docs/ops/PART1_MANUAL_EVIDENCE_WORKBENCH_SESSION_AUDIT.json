@@ -1,0 +1,79 @@
+{
+  "schema": "donggrol.part1.manual_evidence_workbench_session_audit.v1",
+  "generated_at": "2026-07-01T02:06:12.627Z",
+  "pass": true,
+  "checks": [
+    {
+      "id": "SESSION-001",
+      "status": "pass",
+      "evidence": "schema=donggrol.part1.manual_evidence_workbench.v1"
+    },
+    {
+      "id": "SESSION-002",
+      "status": "pass",
+      "evidence": "lineArticles=20"
+    },
+    {
+      "id": "SESSION-003",
+      "status": "pass",
+      "evidence": "preset-runtime-good=20, preset-chatterbox-good=20, preset-regen=20, preset-waive=20"
+    },
+    {
+      "id": "SESSION-004",
+      "status": "pass",
+      "evidence": "sessionControls=7/7"
+    },
+    {
+      "id": "SESSION-005",
+      "status": "pass",
+      "evidence": "functions=11/11"
+    },
+    {
+      "id": "SESSION-006",
+      "status": "pass",
+      "evidence": "eventHooks=9/9"
+    },
+    {
+      "id": "SESSION-007",
+      "status": "pass",
+      "evidence": "runtimePreset=4/4"
+    },
+    {
+      "id": "SESSION-008",
+      "status": "pass",
+      "evidence": "chatterboxPreset=4/4"
+    },
+    {
+      "id": "SESSION-009",
+      "status": "pass",
+      "evidence": "regenWaiver=4/4"
+    },
+    {
+      "id": "SESSION-010",
+      "status": "pass",
+      "evidence": "summaryAverage=4/4"
+    },
+    {
+      "id": "SESSION-011",
+      "status": "pass",
+      "evidence": "exportContract=10/10"
+    },
+    {
+      "id": "SESSION-012",
+      "status": "pass",
+      "evidence": "fingerprint=652fd7fe1d28aff58f3a720f8871cf2a89a4b695a53f8083518906f24f399f71, runtimeHashes=20/20"
+    },
+    {
+      "id": "SESSION-013",
+      "status": "pass",
+      "evidence": "play-compare=20, focus-next=20, keyboard=6/6"
+    }
+  ],
+  "metrics": {
+    "line_articles": 20,
+    "preset_buttons": 80,
+    "compare_buttons": 40,
+    "inline_scripts": 1,
+    "runtime_audio_set_fingerprint": "652fd7fe1d28aff58f3a720f8871cf2a89a4b695a53f8083518906f24f399f71"
+  }
+}

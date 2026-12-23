@@ -1,0 +1,69 @@
+{
+  "schema": "donggrol.p1_exact_semantic_path_count.v1",
+  "status": "pass",
+  "authority_sha256": "a56eca9cff1c6a9bbfa4e4b4b3501186d040403a02271ee9090bec7b63b90f5b",
+  "source_fingerprint_sha256": "d5c697a3dc3875787c2f2a287a6e5337b976184376c6be7fa8633d9e14b6b105",
+  "selector_projection_sha256": "ba50cd297ead32dda01b78ef67c03ff0ef209f6c786035e742b9516b006a3de7",
+  "canonicalization_rules_sha256": "f1381c2ffdc6a5ccfe3d377bb61b81e6afa05f73283ff687d360cdbaf7f25995",
+  "counter_started_at_utc": "2026-08-17T11:13:00.361Z",
+  "progress_normalized_semantic_paths": 512,
+  "excluded_terminal_failure_population": "D-17",
+  "fallback_paths": 30,
+  "endings": {
+    "P1_END_MIRROR_WITNESS": {
+      "count": 4,
+      "share_numerator": 4,
+      "share_denominator": 512,
+      "share_basis_points": 78.125,
+      "intended_min_basis_points": 50,
+      "intended_max_basis_points": 110,
+      "in_predeclared_range": true,
+      "signature_sha256": "56560fdbd924499e474d72cbf1739084da434e626695a641ed6b5468473c61eb"
+    },
+    "P1_END_SIGNAL_KEEPERS": {
+      "count": 8,
+      "share_numerator": 8,
+      "share_denominator": 512,
+      "share_basis_points": 156.25,
+      "intended_min_basis_points": 120,
+      "intended_max_basis_points": 200,
+      "in_predeclared_range": true,
+      "signature_sha256": "ba5ecde0758cc3b58c9743397f38b03d11054ef182ea38d5d82b0aca4660b2aa"
+    },
+    "P1_END_SMUGGLER_TIDE": {
+      "count": 14,
+      "share_numerator": 14,
+      "share_denominator": 512,
+      "share_basis_points": 273.4375,
+      "intended_min_basis_points": 220,
+      "intended_max_basis_points": 330,
+      "in_predeclared_range": true,
+      "signature_sha256": "a2055e9eeeb6b54e376795ae93678f2fbd10223c780f548dbc429a20762ddffa"
+    },
+    "P1_END_CONTROLLED_PASSAGE": {
+      "count": 8,
+      "share_numerator": 8,
+      "share_denominator": 512,
+      "share_basis_points": 156.25,
+      "intended_min_basis_points": 120,
+      "intended_max_basis_points": 200,
+      "in_predeclared_range": true,
+      "signature_sha256": "1deb369883ca1bfbe3f59a6287c0c695c3b8fe4aade2831afc1e0576765491c5"
+    },
+    "P1_END_ASHEN_ESCAPE": {
+      "count": 478,
+      "share_numerator": 478,
+      "share_denominator": 512,
+      "share_basis_points": 9335.9375,
+      "intended_min_basis_points": 9200,
+      "intended_max_basis_points": 9450,
+      "in_predeclared_range": true,
+      "signature_sha256": "acbff6f5db527c24bb00b23ed511d1694b131c44150e4f8a7b239882e9f40e86"
+    }
+  },
+  "semantic_population_sha256": "6379a563f0988e8b20eaa90b59bff5411f670f419ec7f0853b33aea7d0978470",
+  "failures": [],
+  "pass": true,
+  "authority_refresh_reason": "Approved CH01-CH05 choice-label specificity repair changed player-facing labels only; determinant axes, selector, ranges, ending policy, and semantic population are unchanged.",
+  "authority_reclosed_on_kst": "2026-08-17"
+}

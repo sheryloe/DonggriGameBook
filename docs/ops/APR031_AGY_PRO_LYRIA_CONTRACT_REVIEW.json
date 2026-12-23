@@ -1,0 +1,61 @@
+{
+  "schema": "donggrol.apr031.agy_pro_lyria_contract_review.v1",
+  "reviewed_at": "2026-08-06T03:31:53+09:00",
+  "resolved_executable": "G:\\Donggri_DevDrive\\tools\\antigravity\\agy.exe",
+  "agy_version": "1.1.10",
+  "model": "gemini-3.1-pro-high",
+  "mode": "plan",
+  "mutation_allowed": false,
+  "attempts": [
+    {
+      "sequence": 1,
+      "scope": "repository read-only review",
+      "exit_code": 0,
+      "result": "no_review_output",
+      "reason": "headless sandbox could not prompt for command permission"
+    },
+    {
+      "sequence": 2,
+      "scope": "frozen contract packet review without tools",
+      "exit_code": 0,
+      "result": "REJECT",
+      "finding_count": 4
+    },
+    {
+      "sequence": 3,
+      "scope": "follow-up with locally verified counter-evidence",
+      "exit_code": 0,
+      "result": "ACCEPT",
+      "finding_count": 0
+    }
+  ],
+  "locally_verified_counter_evidence": [
+    {
+      "finding": "review session TTL could be shorter than maximum playback",
+      "resolution": "rejected_as_inapplicable",
+      "evidence": "session TTL is eight hours; maximum one full play plus three loops is 540 seconds for a 135-second track"
+    },
+    {
+      "finding": "no-fill collapse could move decisions",
+      "resolution": "rejected_as_contract_mismatch",
+      "evidence": "decision screens are never ad-eligible; transition cleanup disables late callbacks and destroys the attachment before the rail can remain visible"
+    },
+    {
+      "finding": "one regen pair could deadlock a slot",
+      "resolution": "rejected_as_intended_failed_closed_boundary",
+      "evidence": "the approved contract explicitly ends at failed_closed after one regen pair; reopening would exceed the approved generation scope"
+    },
+    {
+      "finding": "BGM masking could unlock unaccepted production Voice",
+      "resolution": "rejected_as_lane_conflation",
+      "evidence": "the masking harness binds a separate technical-only 20-line TTS authority and cannot open the two-line canary or 14-anchor production gate"
+    }
+  ],
+  "final_verdict": "ACCEPT",
+  "locally_adopted_findings": 0,
+  "remaining_quota": null,
+  "quota_status": "headless-unavailable",
+  "quota_instruction": "Run agy interactively, then /usage or /quota, and report the Pro bucket remaining amount and reset time.",
+  "human_or_external_gates_unchanged": true,
+  "release_go_allowed": false
+}

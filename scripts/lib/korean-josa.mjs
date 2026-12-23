@@ -124,13 +124,38 @@ const NOT_A_PARTICLE = new Set([
 /**
  * Directions the repair pass is allowed to change.
  *
- * Measured against the real CH01-CH05 corpus: every `받침 + 가` hit was a noun
- * ending in 가 (증가, 상가, 누군가) or the verb form 잠가, so that direction is
- * pure noise and stays out. The remaining directions had no false positives once
- * NOT_A_PARTICLE was applied.
+ * `받침 + 가` was already excluded as pure noise: every hit was a noun ending in
+ * 가 (증가, 상가, 누군가) or the verb form 잠가.
+ *
+ * `받침없음 + 이` is now excluded for the same reason, and the reason is a
+ * measurement rather than caution. Across ALL TWENTY chapters (49,158 strings)
+ * the repair pass proposes 31 changes:
+ *
+ *   28  을/를 and 과/와   every one a real error (고정를, 항만를, 공표판를)
+ *    3  이/가             every one WRONG - all three are 「가까이 가지 않아도」
+ *
+ * Zero true positives and three false ones, so removing the direction loses
+ * nothing that was ever measured.
+ *
+ * The cause is that Korean derives adverbs with -이, which produces exactly the
+ * shape a particle has, and form alone cannot tell them apart. The old comment
+ * said "no false positives once NOT_A_PARTICLE was applied" - measured against
+ * CH01-CH05 only, and NOT_A_PARTICLE holds the NOMINALISING -이 (길이 높이 깊이
+ * 넓이) while missing the ADVERBIAL -이 entirely. It survived because the common
+ * adverbs happen to have batchim stems and so never matched:
+ *
+ *   같이 189 · 없이 68 · 많이 9    stem has batchim -> rule never fires
+ *   가까이 3                        stem does not   -> rule fires, and is wrong
+ *
+ * 새로이 · 외로이 · 헛되이 · 고이 are the same trap waiting for the first time
+ * anyone writes them. Adding them to NOT_A_PARTICLE would be lengthening a list
+ * that is already a sample, not a rule.
+ *
+ * A rule that corrects correct writing is worse than a rule that misses incorrect
+ * writing: the second leaves the text as the author left it, the first changes it
+ * to something no one wrote.
  */
 const REPAIRABLE = [
-  { char: "이", pair: "이/가", when: (j) => j === 0 },
   { char: "을", pair: "을/를", when: (j) => j === 0 },
   { char: "를", pair: "을/를", when: (j) => j > 0 },
   { char: "과", pair: "과/와", when: (j) => j === 0 },

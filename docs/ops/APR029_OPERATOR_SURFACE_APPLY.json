@@ -1,0 +1,21 @@
+{
+  "schema": "donggrol.apr029.operator_surface_apply.v1",
+  "mode": "apply",
+  "pass": true,
+  "package_before_sha256": "8a879ec5464e4d360b2aba731682cb87b6d740597dbc6fc014da8c141c237842",
+  "package_after_sha256": "59d15a9f7758148033b6436d4d802e07655be46436fc1cc64869b3e9b7438e1e",
+  "package_changed": true,
+  "bat_sha256": "216e80da21c58e2afde54e19cd01b975ec7fe1a1e277e563835c4bbe37b07e4c",
+  "checks": {
+    "package_json_parses": true,
+    "ops_alias_exact": true,
+    "qa_alias_exact": true,
+    "read_only_chain_registered": true,
+    "package_commands_have_no_crlf": true,
+    "bat_utf8_no_bom": true,
+    "bat_crlf_only": true,
+    "bat_safety_contract": true
+  },
+  "human_listening_approved": false,
+  "next_batch_allowed": false
+}

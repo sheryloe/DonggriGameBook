@@ -1,0 +1,266 @@
+{
+  "schema": "donggrol.part1.950_closeout_board.v1",
+  "generated_at": "2026-07-13T22:33:59.842Z",
+  "pass": true,
+  "public_go_allowed": false,
+  "closeout_status": "manual_proof_required",
+  "ready_to_execute_manual_session": true,
+  "ready_for_public_go": false,
+  "scorecard": {
+    "artifact": "docs/ops/PART1_950_SCORECARD_AUDIT.json",
+    "conservative_total": 954,
+    "score_assumption_guard_pass": true,
+    "score_semantics": {
+      "status_headline": "RELEASE BLOCKED: 4 manual evidence lanes pending (950-05, 950-14, 950-17, 950-20)",
+      "release_evidence_score": 787,
+      "release_evidence_meets_950": false,
+      "proven_score": 787,
+      "proven_score_max": 800,
+      "unverified_pending_score": 167,
+      "unverified_pending_score_max": 200,
+      "conservative_total_usage": "product_value_tracking_not_release_readiness",
+      "pending_manual_ids": [
+        "950-05",
+        "950-14",
+        "950-17",
+        "950-20"
+      ]
+    },
+    "item_count": 20,
+    "items_floor_proven": 16,
+    "all_items_48_plus_proven": false,
+    "pending_ids": [
+      "950-05",
+      "950-14",
+      "950-17",
+      "950-20"
+    ],
+    "automatic_items_below_floor": 0,
+    "manual_only_items_below_floor": 4
+  },
+  "manual_status": {
+    "decision": "pending",
+    "public_test_ready": false,
+    "manual_001_status": "pending",
+    "manual_002_status": "pending",
+    "manual_003_status": "pending"
+  },
+  "missing_sources": [],
+  "unknown_pending_ids": [],
+  "lane_coverage_missing": [],
+  "missing_commands": [],
+  "closeout_lanes": [
+    {
+      "scorecard_item_id": "950-14",
+      "title": "TTS human listening readiness",
+      "status": "pending_manual",
+      "target_score": 48,
+      "current_score": 40,
+      "required_gates": [
+        "MANUAL-001",
+        "MANUAL-002"
+      ],
+      "required_artifacts": [
+        "docs/ops/PART1_TTS_20LINE_LISTENING_TEMPLATE.md",
+        "docs/ops/PART1_TTS_20LINE_COMPARISON_PACKET.html",
+        "docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+        "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json"
+      ],
+      "commands": [
+        "npm run ops:part1:manual-workbench",
+        "npm run qa:part1:manual-workbench",
+        "npm run qa:part1:manual-workbench-session",
+        "npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+        "npm run qa:part1:gates"
+      ],
+      "pass_criteria": [
+        "20/20 TTS lines have human listening scores.",
+        "Average human listening score is at least 90/100.",
+        "Critical defect count is 0.",
+        "Every TTS line has keep/promote/regenerate/waive decision with owner notes where needed."
+      ],
+      "no_fabrication_guards": [
+        "Do not auto-fill human listening scores.",
+        "Do not mark MANUAL-002 complete without a real owner decision."
+      ],
+      "next_owner_action": "Score all 20 lines by ear. Current scored rows: 0/20; decision: pending."
+    },
+    {
+      "scorecard_item_id": "950-17",
+      "title": "Toss/WebView back behavior",
+      "status": "pending_manual",
+      "target_score": 48,
+      "current_score": 47,
+      "required_gates": [
+        "MANUAL-003"
+      ],
+      "required_artifacts": [
+        "docs/ops/PART1_MANUAL_PUBLIC_TEST_CHECKLIST.md",
+        "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json",
+        "docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+        "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json"
+      ],
+      "commands": [
+        "npm run dev:part1 -- --host 0.0.0.0",
+        "npm run ops:part1:evidence-assets",
+        "npm run qa:part1:evidence-assets",
+        "npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+        "npm run qa:part1:gates"
+      ],
+      "pass_criteria": [
+        "A physical 360-430px mobile or Toss-like WebView session is recorded.",
+        "First 3-minute score is at least 90/100.",
+        "Back gesture, scroll, and audio unlock are observed.",
+        "Screenshot or video SHA-256 is recorded when an asset is used."
+      ],
+      "no_fabrication_guards": [
+        "CDP evidence cannot replace physical MANUAL-003 proof.",
+        "Do not claim Toss in-app readiness from desktop Chrome alone."
+      ],
+      "next_owner_action": "Run the physical phone session. Current MANUAL-003 status: pending."
+    },
+    {
+      "scorecard_item_id": "950-05",
+      "title": "Fairness and trust parity",
+      "status": "pending_manual_review",
+      "target_score": 48,
+      "current_score": 40,
+      "required_gates": [
+        "RELEASE-001"
+      ],
+      "required_artifacts": [
+        "docs/ops/PART1_POST_MANUAL_98_REVIEW_PACKET.json",
+        "docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json",
+        "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.json"
+      ],
+      "commands": [
+        "npm run ops:part1:post-manual-review-packet",
+        "npm run qa:part1:post-manual-review-packet",
+        "npm run ops:part1:post-manual-gemini-prompt",
+        "npm run ops:part1:post-manual-gemini-review -- --execute",
+        "npm run qa:part1:post-manual-98 -- --require-ready"
+      ],
+      "pass_criteria": [
+        "Manual evidence is imported before review.",
+        "All required post-manual lenses are 98+.",
+        "No P1 finding or required follow-up remains.",
+        "Review fingerprint matches current manual evidence and release candidate."
+      ],
+      "no_fabrication_guards": [
+        "Do not generate director status before real manual evidence is ready.",
+        "Do not use generic review text as proof."
+      ],
+      "next_owner_action": "Run post-manual review only after MANUAL-001/002/003 pass. Current post-manual pass: false."
+    },
+    {
+      "scorecard_item_id": "950-20",
+      "title": "Release evidence and no-false-GO boundary",
+      "status": "pending_final_chain",
+      "target_score": 48,
+      "current_score": 40,
+      "required_gates": [
+        "GOAL-001"
+      ],
+      "required_artifacts": [
+        "docs/ops/PART1_950_SCORECARD_AUDIT.json",
+        "docs/ops/PART1_RELEASE_CANDIDATE_MANIFEST.json",
+        "docs/ops/PART1_FINAL_EVIDENCE_CLOSURE_AUDIT.json",
+        "docs/ops/PART1_COMPLETION_PATH_AUDIT.json"
+      ],
+      "commands": [
+        "npm run qa:part1:950-scorecard",
+        "npm run qa:part1:final-evidence-closure",
+        "npm run qa:part1:completion-path"
+      ],
+      "pass_criteria": [
+        "Scorecard reports 20/20 items floor-proven.",
+        "Release candidate freshness is true.",
+        "Final evidence closure reports completion_proven=true and goal_achieved=true.",
+        "Completion path is rerun after manual and post-manual evidence."
+      ],
+      "no_fabrication_guards": [
+        "Do not set Public GO true until scorecard, release, final closure, and completion path all agree.",
+        "Do not close the active goal from conservative total alone."
+      ],
+      "next_owner_action": "Rerun final chain after the other lanes pass. Current all-items floor proven: false."
+    }
+  ],
+  "exact_run_order": [
+    {
+      "order": 1,
+      "phase": "refresh manual kit",
+      "command": "npm run ops:part1:manual-go-kit"
+    },
+    {
+      "order": 2,
+      "phase": "audit manual kit",
+      "command": "npm run qa:part1:manual-go-kit"
+    },
+    {
+      "order": 3,
+      "phase": "fill human TTS evidence",
+      "command": "docs/ops/PART1_MANUAL_EVIDENCE_WORKBENCH.html"
+    },
+    {
+      "order": 4,
+      "phase": "run physical mobile session",
+      "command": "npm run dev:part1 -- --host 0.0.0.0"
+    },
+    {
+      "order": 5,
+      "phase": "hash evidence assets",
+      "command": "npm run ops:part1:evidence-assets"
+    },
+    {
+      "order": 6,
+      "phase": "import real manual evidence",
+      "command": "npm run ops:part1:import-evidence -- --input docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json"
+    },
+    {
+      "order": 7,
+      "phase": "verify public gates remain honest",
+      "command": "npm run qa:part1:gates"
+    },
+    {
+      "order": 8,
+      "phase": "post-manual review",
+      "command": "npm run ops:part1:post-manual-gemini-review -- --execute"
+    },
+    {
+      "order": 9,
+      "phase": "verify post-manual 98+",
+      "command": "npm run qa:part1:post-manual-98 -- --require-ready"
+    },
+    {
+      "order": 10,
+      "phase": "verify all 20 scorecard items",
+      "command": "npm run qa:part1:950-scorecard"
+    },
+    {
+      "order": 11,
+      "phase": "final evidence closure",
+      "command": "npm run qa:part1:final-evidence-closure"
+    },
+    {
+      "order": 12,
+      "phase": "completion path",
+      "command": "npm run qa:part1:completion-path"
+    }
+  ],
+  "no_fabrication_policy": [
+    "Human TTS scores must be entered by a real listener, not generated by scripts.",
+    "Physical mobile/Toss-like WebView proof must come from a real 360-430px device session.",
+    "Post-manual review must be created only after real manual evidence is imported.",
+    "Public GO and active-goal completion must stay false until every scorecard item is floor-proven and final closure/completion path agree."
+  ],
+  "source_artifacts": {
+    "scorecard": "docs/ops/PART1_950_SCORECARD_AUDIT.json",
+    "manualGoKit": "docs/ops/PART1_MANUAL_GO_KIT.json",
+    "manualStatus": "docs/ops/PART1_MANUAL_PUBLIC_TEST_STATUS.json",
+    "publicGate": "docs/ops/PART1_PUBLIC_TEST_GATE_AUDIT.json",
+    "postManual98": "docs/ops/PART1_POST_MANUAL_98_STATUS_AUDIT.json",
+    "finalClosure": "docs/ops/PART1_FINAL_EVIDENCE_CLOSURE_AUDIT.json",
+    "closeoutChain": "docs/ops/PART1_POST_MANUAL_CLOSEOUT_CHAIN.json",
+    "packageJson": "package.json"
+  }
+}

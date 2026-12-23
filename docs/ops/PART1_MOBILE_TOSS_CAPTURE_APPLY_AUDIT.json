@@ -1,0 +1,33 @@
+{
+  "schema": "donggrol.part1.mobile_toss_capture_apply_audit.v1",
+  "generated_at": "2026-08-12T22:15:43.462Z",
+  "pass": true,
+  "status": "waiting_for_operator_export",
+  "dry_run": false,
+  "public_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "physical_toss_proven": false,
+  "writes_filled_evidence": false,
+  "export_path": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_EXPORT.json",
+  "input_path": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED.template.json",
+  "output_path": "docs/ops/PART1_MANUAL_EVIDENCE_FILLED.json",
+  "export_present": false,
+  "input_present": true,
+  "mobile_export_audit_pass": true,
+  "mobile_export_audit_status": "waiting_for_operator_export",
+  "mobile_export_ready_for_filled_evidence": false,
+  "mobile_export_audit_run_exit_code": 0,
+  "tts_filled_evidence_ready": false,
+  "output_public_test_ready": false,
+  "output_mobile_score": null,
+  "output_mobile_viewport": null,
+  "output_screenshot_sha256": "",
+  "output_video_sha256": "",
+  "export_flags_safe": false,
+  "errors": [],
+  "warnings": [],
+  "artifacts": {
+    "json": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_APPLY_AUDIT.json",
+    "markdown": "docs/ops/PART1_MOBILE_TOSS_CAPTURE_APPLY_AUDIT.md"
+  }
+}

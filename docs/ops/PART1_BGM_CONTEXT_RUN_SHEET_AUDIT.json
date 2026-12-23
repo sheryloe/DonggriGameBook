@@ -1,0 +1,74 @@
+{
+  "schema": "donggrol.part1.bgm_context_run_sheet_audit.v1",
+  "generated_at": "2026-07-14T06:12:17.830Z",
+  "pass": true,
+  "report_pass": true,
+  "status": "bgm_context_run_sheet_ready",
+  "expected_rejected": null,
+  "self_test": null,
+  "public_go_allowed": false,
+  "app_go_allowed": false,
+  "release_go_allowed": false,
+  "manual_score_autofill_allowed": false,
+  "substitutes_tts_or_mobile_proof": false,
+  "failed": [],
+  "errors": [],
+  "metrics": {
+    "tracks": 8,
+    "unique_slots": 8,
+    "required_field_rows_invalid": 0,
+    "command_count": 4,
+    "html_network_write_surface": false,
+    "html_autofill_surface": false
+  },
+  "checks": [
+    {
+      "id": "BGM-RUN-001",
+      "title": "Run sheet is current with BGM system, technical preflight, BGM console/audit, and the evidence doctor.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "system=2026-07-13T06:47:51.722Z, technical=2026-07-14T06:11:58.730Z, console=2026-07-14T06:11:20.361Z, doctor=2026-07-14T06:11:59.300Z"
+    },
+    {
+      "id": "BGM-RUN-002",
+      "title": "All 8 tracks are listed in chronological slot order with required operator fields.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "tracks=8, unique=8, invalidFieldRows=0"
+    },
+    {
+      "id": "BGM-RUN-003",
+      "title": "Run sheet points to the technical preflight, console, target export, importer, BGM audit, and doctor rerun.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "technical=docs/ops/PART1_BGM_TECHNICAL_PREFLIGHT.json, console=docs/ops/PART1_BGM_CHRONO_LISTENING_CONSOLE.html, target=docs/ops/PART1_BGM_CHRONO_LISTENING_EXPORT.json, commands=npm run ops:part1:bgm-evidence-closeout -- --confirm-real-listening,npm run qa:part1:bgm-evidence-closeout,npm run qa:part1:bgm-listening-console,npm run ops:part1:970-real-evidence-doctor"
+    },
+    {
+      "id": "BGM-RUN-004",
+      "title": "After a valid BGM export, the next expected action is TTS human listening export.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "after_success=create_tts_human_export"
+    },
+    {
+      "id": "BGM-RUN-005",
+      "title": "Run sheet is context-only and cannot claim GO, proof, score autofill, or TTS/mobile substitution.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "proof=false, public=false, autofill=false, substitute=false"
+    },
+    {
+      "id": "BGM-RUN-006",
+      "title": "HTML is static operator guidance with no network/write/autofill surface.",
+      "pass": true,
+      "status": "pass",
+      "evidence": "network=false, autofill=false"
+    }
+  ],
+  "artifacts": {
+    "source_json": "docs/ops/PART1_BGM_CONTEXT_RUN_SHEET.json",
+    "source_html": "docs/ops/PART1_BGM_CONTEXT_RUN_SHEET.html",
+    "json": "docs/ops/PART1_BGM_CONTEXT_RUN_SHEET_AUDIT.json",
+    "markdown": "docs/ops/PART1_BGM_CONTEXT_RUN_SHEET_AUDIT.md"
+  }
+}

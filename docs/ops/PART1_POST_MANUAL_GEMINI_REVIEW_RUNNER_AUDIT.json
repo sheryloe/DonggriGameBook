@@ -1,0 +1,50 @@
+{
+  "schema": "donggrol.part1.post_manual_gemini_review_runner_contract_audit.v1",
+  "generated_at": "2026-08-12T22:17:19.809Z",
+  "pass": true,
+  "public_go_allowed": false,
+  "checks": [
+    {
+      "id": "GEMINI-RUNNER-001",
+      "status": "pass",
+      "requirement": "package scripts expose post-manual Gemini runner ops and QA commands.",
+      "evidence": "ops=node scripts/run-part1-post-manual-gemini-review.mjs, qa=node scripts/audit-part1-post-manual-gemini-review-runner.mjs",
+      "artifact": "package.json"
+    },
+    {
+      "id": "GEMINI-RUNNER-002",
+      "status": "pass",
+      "requirement": "runner hard-stops without calling Gemini while manual evidence is pending.",
+      "evidence": "exit=0, status=hard_stopped_manual_evidence_pending, executed=0",
+      "artifact": "scripts/run-part1-post-manual-gemini-review.mjs"
+    },
+    {
+      "id": "GEMINI-RUNNER-003",
+      "status": "pass",
+      "requirement": "runner source supports Flash preferred, Flash fallback, Pro final, usage log, and usage_unavailable records.",
+      "evidence": "models=flash/fallback/pro, usageLog=true",
+      "artifact": "scripts/run-part1-post-manual-gemini-review.mjs"
+    },
+    {
+      "id": "GEMINI-RUNNER-004",
+      "status": "pass",
+      "requirement": "runner writes Gemini output/error/meta artifacts but keeps final director status as a required separate artifact.",
+      "evidence": "required=docs/ops/PART1_DIRECTOR_98_POST_MANUAL_STATUS.json",
+      "artifact": "scripts/run-part1-post-manual-gemini-review.mjs; docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.json"
+    },
+    {
+      "id": "GEMINI-RUNNER-005",
+      "status": "pass",
+      "requirement": "runner uses spawnSync without shell redirection for the Gemini CLI path.",
+      "evidence": "spawnSyncGemini=true, shellFalse=true",
+      "artifact": "scripts/run-part1-post-manual-gemini-review.mjs"
+    },
+    {
+      "id": "GEMINI-RUNNER-006",
+      "status": "pass",
+      "requirement": "current prompt plan still says real post-manual review is not ready, so Public GO stays locked.",
+      "evidence": "ready=false, hardStop=If ready_for_post_manual_review is false, do not run Gemini Flash/Pro post-manual final review and do not claim Public GO.",
+      "artifact": "docs/ops/PART1_POST_MANUAL_GEMINI_PROMPT.json"
+    }
+  ]
+}

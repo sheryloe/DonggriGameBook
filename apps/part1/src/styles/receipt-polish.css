@@ -1,0 +1,90 @@
+/* UI polish 2026-10-03 — receipt strip (r124 review 28/39). Owned by the screens-fix lane; imported from
+   LastChoiceReceiptPanel.tsx. Overrides index.css with more specific selectors. */
+
+/* 28: on desktop the collapsed receipt is one flex row; with a long choice label and a long summary every item shrank
+   together and 「방금 선택」 folded to 「방금/선택」 (34px wide, two lines at 1280). The label never shrinks; the choice and
+   the summary give way and end in an ellipsis. Phones keep their own two-line layout (index.css, ≤720px). */
+.receipt-panel[data-collapsed="true"] > header > div > .eyebrow { flex: 0 0 auto; white-space: nowrap; }
+@media (min-width: 721px) {
+  .receipt-panel.last-choice-receipt[data-collapsed="true"] > header > div > strong { flex: 0 1 auto; min-width: 0; }
+  .receipt-panel.last-choice-receipt[data-collapsed="true"] > header > div > small {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+/* r129 review 28 (2026-10-12): at 375 the collapsed summary 「소음 +1 · 붕대 +2 · 생수 팩 +2 · 예…」 was cut to one line
+   (scrollWidth 308 / 229px). Phones give it two lines before the ellipsis; the full list stays one tap away (자세히). */
+@media (max-width: 720px) {
+  .receipt-panel.last-choice-receipt .receipt-axis-summary {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+}
+
+/* r146 (rescore r142): on desktop widths 「자세히 N줄」 82x36 and 「펼치기」 59x36 sat under the 44px touch floor. The button box is 44px
+   high with the same-sized negative margin, so the header does not grow; the visible frame stays 36px and is drawn by ::before.
+   (At 1024px and below the toggle is already a full 44px box with its own border.) */
+@media (min-width: 1025px) {
+  .part1-app .receipt-panel > header .receipt-toggle { position: relative; min-height: 44px; margin-block: -4px; border-color: transparent; }
+  .part1-app .receipt-panel > header .receipt-toggle::before {
+    content: ""; position: absolute; inset: 4px 0; pointer-events: none;
+    border: 1px solid color-mix(in srgb, var(--line-strong) 40%, transparent); border-radius: 4px;
+  }
+  .part1-app .receipt-panel > header .receipt-toggle:hover::before,
+  .part1-app .receipt-panel > header .receipt-toggle:focus-visible::before { border-color: var(--line-strong); }
+  .audio-status-banner.tactical-frame > button { min-height: 44px; }
+}
+
+/* r159 (rescore r153 row 28): at 1280 the collapsed receipt cut the choice name (241 to 180px, 10 times) and the effect summary (442 to 227px,
+   7 times) with an ellipsis, the line a player reads right after choosing; the combat reward receipt's heading ended in one too (254 in 209px).
+   On desktop they wrap like they do on a phone (no clamp, nothing is cut). */
+@media (min-width: 721px) {
+  .part1-app .receipt-panel[data-collapsed="true"] > header > div > strong,
+  .receipt-panel.last-choice-receipt[data-collapsed="true"] > header > div > small,
+  .receipt-panel.last-choice-receipt .receipt-axis-summary {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+}
+
+/* r191 (rescore r190 row 70): since the 12px floor (r190) the combat reward receipt's heading 「서비스 계단 매복」 (123px) lost 5px to its 「전투 정산」 label and ended in an ellipsis on a phone.
+   On a phone the title wraps (keep-all) instead of being cut, the same as the desktop rule above; the floor stays. */
+@media (max-width: 560px) {
+  .part1-app .combat-reward-receipt[data-collapsed="true"] > header > div > strong {
+    min-width: 0;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+}
+
+/* r230 (rubric 26): below 400px the collapsed 「방금 선택」 band is a two-row grid next to the 자세히 button instead of a two- to four-line block (60/80/97px before; with the top bar it pushed the first choice card out of a 640px window):
+   row 1 = 「방금 선택」 + the price of the choice that hurts (부상·소음; wraps if it must), row 2 = the choice's name (wraps, never cut). The 44px button sets the row height, so a one- or two-line name costs nothing extra.
+   The picked-up items and the route-axis part of the summary are in the opened panel (물자 변화 / 즉시 변화 rows). The combat-reward receipt below it keeps its name on one row with its label. */
+@media (max-width: 399px) {
+  .part1-app .receipt-panel[data-collapsed="true"] { padding-block: 2px; }
+  .part1-app .receipt-panel[data-collapsed="true"] > header { align-items: center; gap: 6px; }
+  .part1-app .receipt-panel.last-choice-receipt[data-collapsed="true"] > header > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 6px; row-gap: 0; align-items: baseline; min-width: 0; }
+  .part1-app .receipt-panel.last-choice-receipt[data-collapsed="true"] > header > div > .eyebrow { grid-column: 1; grid-row: 1; margin: 0; }
+  .part1-app .receipt-panel.last-choice-receipt[data-collapsed="true"] > header > div > small.receipt-axis-summary { grid-column: 2; grid-row: 1; display: block; margin: 0; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; -webkit-line-clamp: unset; line-clamp: unset; }
+  .part1-app .receipt-panel.last-choice-receipt[data-collapsed="true"] > header > div > strong { grid-column: 1 / -1; grid-row: 2; display: block; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; -webkit-line-clamp: unset; line-clamp: unset; overflow-wrap: anywhere; word-break: keep-all; }
+  .part1-app .receipt-panel.last-choice-receipt[data-collapsed="true"] .receipt-summary-items,
+  .part1-app .receipt-panel.last-choice-receipt[data-collapsed="true"] .receipt-summary-route { display: none; }
+  .part1-app .receipt-panel.combat-reward-receipt[data-collapsed="true"] > header > div { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; row-gap: 0; min-width: 0; }
+  .part1-app .receipt-panel.combat-reward-receipt[data-collapsed="true"] > header > div > .eyebrow { margin: 0; }
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "donggrol.part1.manual_evidence_asset_audit.v1",
+  "generated_at": "2026-09-02T04:26:00.255Z",
+  "pass": true,
+  "public_go_allowed": false,
+  "ready_for_manual_003_hash_entry": false,
+  "files": 0,
+  "screenshots": 0,
+  "videos": 0,
+  "checks": [
+    {
+      "id": "ASSET-001",
+      "status": "pass",
+      "requirement": "모바일 증거 파일 해시 manifest 생성기가 실행 가능해야 한다.",
+      "evidence": "exit=0, schema=donggrol.part1.manual_evidence_asset_manifest.v1"
+    },
+    {
+      "id": "ASSET-002",
+      "status": "pass",
+      "requirement": "manifest schema가 고정되어야 한다.",
+      "evidence": "schema=donggrol.part1.manual_evidence_asset_manifest.v1"
+    },
+    {
+      "id": "ASSET-003",
+      "status": "pass",
+      "requirement": "기록된 파일은 읽을 수 있고 screenshot/video SHA-256만 포함해야 한다.",
+      "evidence": "files=0, hashed=0, invalidHashes=0, unreadable=0, unsupported=0"
+    },
+    {
+      "id": "ASSET-004",
+      "status": "pass",
+      "requirement": "해시 manifest만으로 공개 테스트 GO가 열리면 안 된다.",
+      "evidence": "public_go_allowed=false"
+    }
+  ],
+  "manifest": "docs/ops/PART1_MANUAL_EVIDENCE_ASSET_MANIFEST.json",
+  "next_step": "실제 기기 screenshot/video 증거를 docs/ops/manual-evidence-assets/ 아래에 둔 뒤 npm run ops:part1:evidence-assets를 다시 실행한다."
+}

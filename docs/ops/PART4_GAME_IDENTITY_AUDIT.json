@@ -1,0 +1,83 @@
+{
+  "schema": "donggrol.p4.game_identity_audit.v1",
+  "generated_at": "2026-07-15T22:03:34.067Z",
+  "pass": true,
+  "status": "automatic_identity_gate_ready_manual_pending",
+  "checks": [
+    {
+      "id": "P4-ID-001",
+      "pass": true,
+      "detail": "events=17,17,19,18,21"
+    },
+    {
+      "id": "P4-ID-002",
+      "pass": true,
+      "detail": "five bosses"
+    },
+    {
+      "id": "P4-ID-003",
+      "pass": true,
+      "detail": "CH19 draft locks=flag:p4.execution_lock_order,flag:ch19_verdict_draft_done,flag:p4.execution_lock_witness,flag:p4.execution_lock_solidarity"
+    },
+    {
+      "id": "P4-ID-004",
+      "pass": true,
+      "detail": "CH20 verdict consumes all CH19 execution locks"
+    },
+    {
+      "id": "P4-ID-005",
+      "pass": true,
+      "detail": "finale endings=5"
+    },
+    {
+      "id": "P4-ID-006",
+      "pass": true,
+      "detail": "copy repeated across 4+ chapters=0"
+    },
+    {
+      "id": "P4-ID-007",
+      "pass": true,
+      "detail": "ending assets=5/5"
+    }
+  ],
+  "repeated_copy": [],
+  "release_go_allowed": false,
+  "execution_locks": [
+    "flag:p4.execution_lock_order",
+    "flag:ch19_verdict_draft_done",
+    "flag:p4.execution_lock_witness",
+    "flag:p4.execution_lock_solidarity"
+  ],
+  "ending_assets": [
+    {
+      "ending_id": "P4_END_ORDERED_SELECTION",
+      "art": "ending_p4_ordered_selection.svg",
+      "thumb": "ending_thumb_p4_ordered_selection.svg",
+      "pass": true
+    },
+    {
+      "ending_id": "P4_END_GATE_BROKEN",
+      "art": "ending_p4_gate_broken.svg",
+      "thumb": "ending_thumb_p4_gate_broken.svg",
+      "pass": true
+    },
+    {
+      "ending_id": "P4_END_WITNESSED_REDESIGN",
+      "art": "ending_p4_witnessed_redesign.svg",
+      "thumb": "ending_thumb_p4_witnessed_redesign.svg",
+      "pass": true
+    },
+    {
+      "ending_id": "P4_END_ARCHIVE_OF_ABSENCE",
+      "art": "ending_p4_archive_of_absence.svg",
+      "thumb": "ending_thumb_p4_archive_of_absence.svg",
+      "pass": true
+    },
+    {
+      "ending_id": "P4_END_LAST_RECEIVER",
+      "art": "ending_p4_last_receiver.svg",
+      "thumb": "ending_thumb_p4_last_receiver.svg",
+      "pass": true
+    }
+  ]
+}

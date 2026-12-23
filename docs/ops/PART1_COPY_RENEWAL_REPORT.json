@@ -1,0 +1,5804 @@
+{
+  "generatedAt": "2026-05-13T08:49:43.236Z",
+  "scope": "Part 1 CH01~CH05",
+  "method": "novel-action choice rewrite with UI chips",
+  "chapters": {
+    "CH01": {
+      "eventsReviewed": 38,
+      "choicesReviewed": 73,
+      "choicesRenewed": 73,
+      "dangerChoices": 10
+    },
+    "CH02": {
+      "eventsReviewed": 33,
+      "choicesReviewed": 59,
+      "choicesRenewed": 59,
+      "dangerChoices": 9
+    },
+    "CH03": {
+      "eventsReviewed": 30,
+      "choicesReviewed": 54,
+      "choicesRenewed": 54,
+      "dangerChoices": 7
+    },
+    "CH04": {
+      "eventsReviewed": 20,
+      "choicesReviewed": 34,
+      "choicesRenewed": 34,
+      "dangerChoices": 4
+    },
+    "CH05": {
+      "eventsReviewed": 23,
+      "choicesReviewed": 42,
+      "choicesRenewed": 42,
+      "dangerChoices": 8
+    }
+  },
+  "choiceRevisions": [
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_BRIEFING",
+      "eventTitle": "죽은 주파수",
+      "choiceId": "ch01_brief_go",
+      "mode": "rescue",
+      "before": {
+        "label": "구조 회선을 붙잡는다",
+        "preview": "기본 장비와 첫 교신의 신뢰를 확보한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "이름을 확인하고 함께 움직인다",
+        "preview": "팔을 붙잡아 대피 줄 안으로 끌어들인다. 이동은 무거워지지만, 기록에 남길 이름이 살아난다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "복도 안쪽의 침식자",
+        "gain_label": "물자와 단서",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_APPROACH",
+      "eventTitle": "잿길 위 초입 안내",
+      "choiceId": "ch01_approach_careful",
+      "mode": "rescue",
+      "before": {
+        "label": "조심스럽게 접근",
+        "preview": "국회 앞 잿길에 남은 물자와 단서를 챙긴다. 대신 국회 앞 잿길을 돌아가는 시간이 길어진다."
+      },
+      "after": {
+        "label": "대피 줄을 끊기지 않게 붙든다",
+        "preview": "사람을 먼저 세우면 길은 느려진다. 그래도 다음 장면에서 네 편에 서 줄 목소리가 생긴다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "복도 안쪽의 침식자",
+        "gain_label": "물자와 단서",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_APPROACH",
+      "eventTitle": "잿길 위 초입 안내",
+      "choiceId": "ch01_approach_force",
+      "mode": "rescue",
+      "before": {
+        "label": "정면으로 밀고 간다",
+        "preview": "잿길 위 초입 안내의 시간을 줄이고 막힌 길을 연다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "대피 줄을 끊기지 않게 붙든다",
+        "preview": "팔을 붙잡아 대피 줄 안으로 끌어들인다. 이동은 무거워지지만, 기록에 남길 이름이 살아난다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "방송 기록",
+        "cost_label": "탄약과 장비"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_LOBBY_SEARCH",
+      "eventTitle": "멈춘 로비",
+      "choiceId": "ch01_lobby_archive",
+      "mode": "search",
+      "before": {
+        "label": "침수 자료실부터 조사",
+        "preview": "멈춘 로비에 필요한 정보를 확보한다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "폐방송동의 낮은 서랍까지 뒤진다",
+        "preview": "젖은 기록을 접어 품에 넣는다. 물방울이 바닥에 떨어지는 동안 뒤쪽 통로가 어두워진다.",
+        "intent_tags": [
+          "단서",
+          "수색"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "방송 기록",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_LOBBY_SEARCH",
+      "eventTitle": "멈춘 로비",
+      "choiceId": "ch01_lobby_corridor",
+      "mode": "retreat",
+      "before": {
+        "label": "편집실 복도로 바로 간다",
+        "preview": "멈춘 로비 이후 다음 경로가 열린다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "송출실 바깥 비상계단로 몸을 빼낸다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ARCHIVE_DECISION",
+      "eventTitle": "침수 자료실",
+      "choiceId": "ch01_archive_open",
+      "mode": "force",
+      "before": {
+        "label": "자료실을 연다",
+        "preview": "침수 자료실에서 기록과 단서를 손에 넣는다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "멈추지 않고 안쪽으로 밀고 들어간다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ARCHIVE_DECISION",
+      "eventTitle": "침수 자료실",
+      "choiceId": "ch01_archive_skip",
+      "mode": "retreat",
+      "before": {
+        "label": "자료실을 우회한다",
+        "preview": "침수 자료실의 정면 충돌을 피하고 이동선을 보존한다. 기록국 신뢰와 명분이 흔들린다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_WRITER_RESCUE",
+      "eventTitle": "복도 끝의 생존자",
+      "choiceId": "ch01_writer_rescue",
+      "mode": "rescue",
+      "before": {
+        "label": "생존자를 끌어낸다",
+        "preview": "복도 끝의 생존자 이후 현장 신뢰와 구조 명분을 얻는다. 이동이 느려진다."
+      },
+      "after": {
+        "label": "대피 줄을 끊기지 않게 붙든다",
+        "preview": "도움이 필요한 쪽으로 몸을 돌린다. 물자는 줄어도 현장의 눈빛이 달라진다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "복도 안쪽의 침식자",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_WRITER_RESCUE",
+      "eventTitle": "복도 끝의 생존자",
+      "choiceId": "ch01_writer_leave",
+      "mode": "rescue",
+      "before": {
+        "label": "신호만 남기고 이동한다",
+        "preview": "복도 끝의 생존자의 설비 통제권을 회복한다. 팀 긴장이 남는다."
+      },
+      "after": {
+        "label": "이름을 확인하고 함께 움직인다",
+        "preview": "사람을 먼저 세우면 길은 느려진다. 그래도 다음 장면에서 네 편에 서 줄 목소리가 생긴다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "복도 안쪽의 침식자",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "흔들린 신뢰"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ROOFTOP_SIGNAL",
+      "eventTitle": "옥상 송신기",
+      "choiceId": "ch01_signal_keep_broadcast",
+      "mode": "force",
+      "before": {
+        "label": "자동 송출을 미끼로 활용",
+        "preview": "옥상 송신기에서 기록과 단서를 손에 넣는다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "시간을 버리지 않고 정면으로 건넌다",
+        "preview": "막힌 흐름을 힘으로 찢고 지나간다. 몇 초를 벌지만, 어깨 너머의 그림자도 함께 따라붙는다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ROOFTOP_SIGNAL",
+      "eventTitle": "옥상 송신기",
+      "choiceId": "ch01_signal_cut_broadcast",
+      "mode": "search",
+      "before": {
+        "label": "즉시 차단하고 내려간다",
+        "preview": "옥상 송신기에 남은 물자와 단서를 챙긴다. 기록국 신뢰와 명분이 흔들린다."
+      },
+      "after": {
+        "label": "폐방송동의 낮은 서랍까지 뒤진다",
+        "preview": "무릎 아래까지 들어찬 먼지 속에서 손끝이 쓸 만한 것을 건진다. 대신 머문 자리의 흔적이 남는다.",
+        "intent_tags": [
+          "단서",
+          "수색"
+        ],
+        "risk_label": "복도 안쪽의 침식자",
+        "gain_label": "물자와 단서",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_BOSS_BROADCAST",
+      "eventTitle": "편집괴",
+      "choiceId": "ch01_boss_fight",
+      "mode": "force",
+      "before": {
+        "label": "보스를 돌파한다",
+        "preview": "편집괴의 시간을 줄이고 막힌 길을 연다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "시간을 버리지 않고 정면으로 건넌다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "정면 노출",
+        "gain_label": "방송 기록",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_EXTRACTION",
+      "eventTitle": "첫 귀환",
+      "choiceId": "ch01_extract_finish",
+      "mode": "retreat",
+      "before": {
+        "label": "철수 경로를 확정한다",
+        "preview": "샛강 비상계단에서 다음 권역으로 넘어갈 명분을 확정한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "물자와 단서",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_SECURITY_OFFICE",
+      "eventTitle": "보안실 잔광",
+      "choiceId": "ch01_security_card",
+      "mode": "force",
+      "before": {
+        "label": "보안실 진입",
+        "preview": "방송동 로비에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "시간을 버리지 않고 정면으로 건넌다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_SECURITY_OFFICE",
+      "eventTitle": "보안실 잔광",
+      "choiceId": "ch01_security_logs",
+      "mode": "retreat",
+      "before": {
+        "label": "로그만 훑고 이동",
+        "preview": "보안실 잔광 이후 다음 경로가 열린다. 대신 방송동 로비를 돌아가는 시간이 길어진다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_SIGNAL_CALIBRATION",
+      "eventTitle": "주파수 보정",
+      "choiceId": "ch01_signal_precise",
+      "mode": "force",
+      "before": {
+        "label": "정밀 보정",
+        "preview": "주파수 보정에 필요한 정보를 확보한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "막힌 문틈을 어깨로 벌린다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "방송 기록",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_SIGNAL_CALIBRATION",
+      "eventTitle": "주파수 보정",
+      "choiceId": "ch01_signal_force",
+      "mode": "retreat",
+      "before": {
+        "label": "강제 출력",
+        "preview": "주파수 보정 이후 다음 경로가 열린다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_SIGNAL_RELAY_DEFENSE",
+      "eventTitle": "중계기 방어",
+      "choiceId": "ch01_signal_defense_hold",
+      "mode": "rescue",
+      "before": {
+        "label": "옥상 사수",
+        "preview": "중계기 방어 이후 현장 신뢰와 구조 명분을 얻는다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "손을 잡아 넘어지기 전에 세운다",
+        "preview": "사람을 먼저 세우면 길은 느려진다. 그래도 다음 장면에서 네 편에 서 줄 목소리가 생긴다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_LOCKDOWN",
+      "eventTitle": "비상 봉쇄",
+      "choiceId": "ch01_lockdown_archive",
+      "mode": "retreat",
+      "before": {
+        "label": "보관함 구역 진입",
+        "preview": "비상 봉쇄 이후 다음 경로가 열린다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_LOCKDOWN",
+      "eventTitle": "비상 봉쇄",
+      "choiceId": "ch01_lockdown_corridor",
+      "mode": "retreat",
+      "before": {
+        "label": "복도 우회",
+        "preview": "방송동 로비의 정면 충돌을 피하고 이동선을 보존한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "송출실 바깥 비상계단로 몸을 빼낸다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ARCHIVE_AMBUSH",
+      "eventTitle": "기록 보관함 매복",
+      "choiceId": "ch01_archive_fight",
+      "mode": "rescue",
+      "before": {
+        "label": "매복을 돌파한다",
+        "preview": "기록 보관함 매복 이후 현장 신뢰와 구조 명분을 얻는다. 부상 위험을 감수한다."
+      },
+      "after": {
+        "label": "대피 줄을 끊기지 않게 붙든다",
+        "preview": "도움이 필요한 쪽으로 몸을 돌린다. 물자는 줄어도 현장의 눈빛이 달라진다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "복도 안쪽의 침식자",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_CORRIDOR_TRAP",
+      "eventTitle": "복도 함정",
+      "choiceId": "ch01_corridor_cut",
+      "mode": "force",
+      "before": {
+        "label": "케이블 제거",
+        "preview": "복도 함정의 시간을 줄이고 막힌 길을 연다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "시간을 버리지 않고 정면으로 건넌다",
+        "preview": "막힌 흐름을 힘으로 찢고 지나간다. 몇 초를 벌지만, 어깨 너머의 그림자도 함께 따라붙는다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "방송 기록",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_CORRIDOR_TRAP",
+      "eventTitle": "복도 함정",
+      "choiceId": "ch01_corridor_dash",
+      "mode": "force",
+      "before": {
+        "label": "막힌 길을 강행 돌파",
+        "preview": "복도 함정의 시간을 줄이고 막힌 길을 연다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "멈추지 않고 안쪽으로 밀고 들어간다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "방송 기록",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_CONTROL_RESTORE",
+      "eventTitle": "제어실 복구",
+      "choiceId": "ch01_control_repair",
+      "mode": "force",
+      "before": {
+        "label": "전원 복구",
+        "preview": "편집실 복도에 남은 물자와 단서를 챙긴다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "멈추지 않고 안쪽으로 밀고 들어간다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "정면 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_CONTROL_RESTORE",
+      "eventTitle": "제어실 복구",
+      "choiceId": "ch01_control_bypass",
+      "mode": "retreat",
+      "before": {
+        "label": "우회로를 잡는다",
+        "preview": "편집실 복도의 정면 충돌을 피하고 이동선을 보존한다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_STUDIO_APPROACH",
+      "eventTitle": "스튜디오 접근",
+      "choiceId": "ch01_studio_wait",
+      "mode": "retreat",
+      "before": {
+        "label": "상황을 먼저 살핀다",
+        "preview": "스튜디오 접근 이후 다음 경로가 열린다. 대신 메인 스튜디오를 돌아가는 시간이 길어진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_STUDIO_APPROACH",
+      "eventTitle": "스튜디오 접근",
+      "choiceId": "ch01_studio_push",
+      "mode": "retreat",
+      "before": {
+        "label": "내부로 바로 진입",
+        "preview": "스튜디오 접근 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ESCAPE_RUN",
+      "eventTitle": "탈출 돌파",
+      "choiceId": "ch01_escape_fast",
+      "mode": "force",
+      "before": {
+        "label": "막힌 길을 강행 돌파",
+        "preview": "탈출 돌파의 시간을 줄이고 막힌 길을 연다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "복도 안쪽의 침식자보다 먼저 통로를 지난다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "방송 기록",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ESCAPE_RUN",
+      "eventTitle": "탈출 돌파",
+      "choiceId": "ch01_escape_safe",
+      "mode": "retreat",
+      "before": {
+        "label": "안전선을 확보한다",
+        "preview": "샛강 비상계단의 정면 충돌을 피하고 이동선을 보존한다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_SERVICE_TUNNEL",
+      "eventTitle": "정비 터널",
+      "choiceId": "ch01_tunnel_silent",
+      "mode": "force",
+      "before": {
+        "label": "조용히 이동",
+        "preview": "국회 앞 잿길에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "멈추지 않고 안쪽으로 밀고 들어간다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_SERVICE_TUNNEL",
+      "eventTitle": "정비 터널",
+      "choiceId": "ch01_tunnel_rush",
+      "mode": "force",
+      "before": {
+        "label": "빠르게 돌파",
+        "preview": "정비 터널의 시간을 줄이고 막힌 길을 연다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "시간을 버리지 않고 정면으로 건넌다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "방송 기록",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_POWER_RESET",
+      "eventTitle": "전력 리셋",
+      "choiceId": "ch01_power_main",
+      "mode": "force",
+      "before": {
+        "label": "주 전원을 리셋한다",
+        "preview": "전력 리셋의 설비 통제권을 회복한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "막힌 문틈을 어깨로 벌린다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "방송 기록",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_POWER_RESET",
+      "eventTitle": "전력 리셋",
+      "choiceId": "ch01_power_bypass",
+      "mode": "retreat",
+      "before": {
+        "label": "예비 회로로 우회",
+        "preview": "침수 자료실의 정면 충돌을 피하고 이동선을 보존한다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_EXTRACTION_PREP",
+      "eventTitle": "철수 준비",
+      "choiceId": "ch01_extract_salvage",
+      "mode": "retreat",
+      "before": {
+        "label": "잔해를 정리한다",
+        "preview": "샛강 비상계단에 남은 물자와 단서를 챙긴다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "물자와 단서",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_EXTRACTION_PREP",
+      "eventTitle": "철수 준비",
+      "choiceId": "ch01_extract_immediate",
+      "mode": "retreat",
+      "before": {
+        "label": "즉시 철수한다",
+        "preview": "샛강 비상계단에서 남은 시간을 지키며 벗어난다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_CONCOURSE_SKIRMISH",
+      "eventTitle": "회랑 교전",
+      "choiceId": "ch01_concourse_break",
+      "mode": "retreat",
+      "before": {
+        "label": "회랑 돌파",
+        "preview": "회랑 교전의 시간을 줄이고 막힌 길을 연다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "송출실 바깥 비상계단로 몸을 빼낸다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "짧아진 동선",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_CONCOURSE_SKIRMISH",
+      "eventTitle": "회랑 교전",
+      "choiceId": "ch01_concourse_scavenge",
+      "mode": "force",
+      "before": {
+        "label": "잔해를 수색한다",
+        "preview": "회랑 교전에 필요한 정보를 확보한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "시간을 버리지 않고 정면으로 건넌다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "방송 기록",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ARCHIVE_VAULT",
+      "eventTitle": "기록 보관함",
+      "choiceId": "ch01_archive_vault_open",
+      "mode": "force",
+      "before": {
+        "label": "보관함 정리",
+        "preview": "침수 자료실에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "멈추지 않고 안쪽으로 밀고 들어간다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ARCHIVE_VAULT",
+      "eventTitle": "기록 보관함",
+      "choiceId": "ch01_archive_vault_skip",
+      "mode": "retreat",
+      "before": {
+        "label": "지금은 이동을 우선",
+        "preview": "기록 보관함 이후 다음 경로가 열린다. 대신 침수 자료실을 돌아가는 시간이 길어진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_LOBBY_LOCKDOWN",
+      "eventTitle": "로비 봉쇄",
+      "choiceId": "ch01_lobby_manual",
+      "mode": "retreat",
+      "before": {
+        "label": "수동으로 해체한다",
+        "preview": "로비 봉쇄 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "송출실 바깥 비상계단로 몸을 빼낸다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_LOBBY_LOCKDOWN",
+      "eventTitle": "로비 봉쇄",
+      "choiceId": "ch01_lobby_force",
+      "mode": "force",
+      "before": {
+        "label": "강행 돌파한다",
+        "preview": "로비 봉쇄의 시간을 줄이고 막힌 길을 연다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "멈추지 않고 안쪽으로 밀고 들어간다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "방송 기록",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ARCHIVE_KEYPAD",
+      "eventTitle": "침수 자료실 키패드",
+      "choiceId": "ch01_archive_emergency",
+      "mode": "force",
+      "before": {
+        "label": "긴급 모드 해제",
+        "preview": "침수 자료실에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "복도 안쪽의 침식자보다 먼저 통로를 지난다",
+        "preview": "막힌 흐름을 힘으로 찢고 지나간다. 몇 초를 벌지만, 어깨 너머의 그림자도 함께 따라붙는다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ARCHIVE_KEYPAD",
+      "eventTitle": "침수 자료실 키패드",
+      "choiceId": "ch01_archive_bypass",
+      "mode": "retreat",
+      "before": {
+        "label": "우회 제어 단말 사용",
+        "preview": "침수 자료실의 정면 충돌을 피하고 이동선을 보존한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_STAIRWELL_AMBUSH",
+      "eventTitle": "계단실 매복",
+      "choiceId": "ch01_corridor_break",
+      "mode": "retreat",
+      "before": {
+        "label": "매복을 돌파한다",
+        "preview": "계단실 매복의 시간을 줄이고 막힌 길을 연다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ROOFTOP_CALIBRATION",
+      "eventTitle": "송신기 안정화",
+      "choiceId": "ch01_signal_fast",
+      "mode": "force",
+      "before": {
+        "label": "즉시 안정화한다",
+        "preview": "송신기 안정화의 설비 통제권을 회복한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "막힌 문틈을 어깨로 벌린다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "방송 기록",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ROOFTOP_CALIBRATION",
+      "eventTitle": "송신기 안정화",
+      "choiceId": "ch01_signal_spare",
+      "mode": "retreat",
+      "before": {
+        "label": "예비 라인을 사용한다",
+        "preview": "송신기 안정화 이후 다음 경로가 열린다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_EXIT_CHECK",
+      "eventTitle": "철수 점검",
+      "choiceId": "ch01_exit_check",
+      "mode": "retreat",
+      "before": {
+        "label": "장비를 다시 묶는다",
+        "preview": "철수 점검 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_EXIT_CHECK",
+      "eventTitle": "철수 점검",
+      "choiceId": "ch01_exit_skip",
+      "mode": "retreat",
+      "before": {
+        "label": "바로 빠져나간다",
+        "preview": "샛강 비상계단에서 남은 시간을 지키며 벗어난다. 대신 샛강 비상계단을 돌아가는 시간이 길어진다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_SECURITY_CLEAR",
+      "eventTitle": "편집실 복도 매복",
+      "choiceId": "ch01_security_to_archive",
+      "mode": "rescue",
+      "before": {
+        "label": "자료실로 밀어붙인다",
+        "preview": "편집실 복도 매복 이후 현장 신뢰와 구조 명분을 얻는다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "손을 잡아 넘어지기 전에 세운다",
+        "preview": "도움이 필요한 쪽으로 몸을 돌린다. 물자는 줄어도 현장의 눈빛이 달라진다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "복도 안쪽의 침식자",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_SECURITY_CLEAR",
+      "eventTitle": "편집실 복도 매복",
+      "choiceId": "ch01_security_to_writer",
+      "mode": "rescue",
+      "before": {
+        "label": "편집실로 우회한다",
+        "preview": "편집실 복도 매복 이후 현장 신뢰와 구조 명분을 얻는다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "이름을 확인하고 함께 움직인다",
+        "preview": "도움이 필요한 쪽으로 몸을 돌린다. 물자는 줄어도 현장의 눈빛이 달라진다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "복도 안쪽의 침식자",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_CACHE_SEARCH",
+      "eventTitle": "침수 은닉 물자 조사",
+      "choiceId": "ch01_cache_open",
+      "mode": "force",
+      "before": {
+        "label": "캐비닛을 연다",
+        "preview": "침수 자료실에 남은 물자와 단서를 챙긴다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "시간을 버리지 않고 정면으로 건넌다",
+        "preview": "막힌 흐름을 힘으로 찢고 지나간다. 몇 초를 벌지만, 어깨 너머의 그림자도 함께 따라붙는다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_CACHE_SEARCH",
+      "eventTitle": "침수 은닉 물자 조사",
+      "choiceId": "ch01_cache_skip",
+      "mode": "retreat",
+      "before": {
+        "label": "시간을 아낀다",
+        "preview": "침수 은닉 물자 조사 이후 다음 경로가 열린다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_POWER_RELAY",
+      "eventTitle": "송신기 릴레이 복구",
+      "choiceId": "ch01_relay_repair",
+      "mode": "force",
+      "before": {
+        "label": "정상 수리",
+        "preview": "송신기 릴레이 복구에 필요한 정보를 확보한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "멈추지 않고 안쪽으로 밀고 들어간다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "방송 기록",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_POWER_RELAY",
+      "eventTitle": "송신기 릴레이 복구",
+      "choiceId": "ch01_relay_bypass",
+      "mode": "retreat",
+      "before": {
+        "label": "임시 바이패스",
+        "preview": "송신기 릴레이 복구 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_CONCOURSE_SCAVENGE",
+      "eventTitle": "회랑 잔해 수색",
+      "choiceId": "ch01_scavenge_open",
+      "mode": "force",
+      "before": {
+        "label": "잔해를 뒤진다",
+        "preview": "국회 앞 잿길에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "시간을 버리지 않고 정면으로 건넌다",
+        "preview": "막힌 흐름을 힘으로 찢고 지나간다. 몇 초를 벌지만, 어깨 너머의 그림자도 함께 따라붙는다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_CONCOURSE_SCAVENGE",
+      "eventTitle": "회랑 잔해 수색",
+      "choiceId": "ch01_scavenge_skip",
+      "mode": "retreat",
+      "before": {
+        "label": "시간을 아낀다",
+        "preview": "회랑 잔해 수색 이후 다음 경로가 열린다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "송출실 바깥 비상계단로 몸을 빼낸다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_CONCOURSE_CACHE",
+      "eventTitle": "회랑 물자 더미",
+      "choiceId": "ch01_scavenge_more",
+      "mode": "force",
+      "before": {
+        "label": "더 깊게 수색한다",
+        "preview": "국회 앞 잿길에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "막힌 문틈을 어깨로 벌린다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_CONCOURSE_CACHE",
+      "eventTitle": "회랑 물자 더미",
+      "choiceId": "ch01_scavenge_exit",
+      "mode": "retreat",
+      "before": {
+        "label": "철수한다",
+        "preview": "국회 앞 잿길에서 남은 시간을 지키며 벗어난다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_CONCOURSE_CACHE",
+      "eventTitle": "회랑 물자 더미",
+      "choiceId": "ch01_scavenge_filtered",
+      "mode": "retreat",
+      "before": {
+        "label": "우회로를 연다",
+        "preview": "국회 앞 잿길에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "송출실 바깥 비상계단로 몸을 빼낸다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_CONCOURSE_CACHE",
+      "eventTitle": "회랑 물자 더미",
+      "choiceId": "ch01_scavenge_desperate",
+      "mode": "force",
+      "before": {
+        "label": "무리해서 뒤진다",
+        "preview": "국회 앞 잿길에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "복도 안쪽의 침식자보다 먼저 통로를 지난다",
+        "preview": "막힌 흐름을 힘으로 찢고 지나간다. 몇 초를 벌지만, 어깨 너머의 그림자도 함께 따라붙는다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_CONCOURSE_CACHE",
+      "eventTitle": "회랑 물자 더미",
+      "choiceId": "ch01_scavenge_repurpose",
+      "mode": "search",
+      "before": {
+        "label": "필터를 재활용한다",
+        "preview": "국회 앞 잿길에 남은 물자와 단서를 챙긴다. 탄약과 장비를 소모한다."
+      },
+      "after": {
+        "label": "방송 기록을 젖기 전에 챙긴다",
+        "preview": "젖은 기록을 접어 품에 넣는다. 물방울이 바닥에 떨어지는 동안 뒤쪽 통로가 어두워진다.",
+        "intent_tags": [
+          "단서",
+          "수색"
+        ],
+        "risk_label": "복도 안쪽의 침식자",
+        "gain_label": "물자와 단서",
+        "cost_label": "탄약과 장비"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_SECURITY_LOCKER",
+      "eventTitle": "보안실 락커",
+      "choiceId": "ch01_locker_archive_open",
+      "mode": "force",
+      "before": {
+        "label": "락커 열고 자료실로 간다",
+        "preview": "편집실 복도에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "복도 안쪽의 침식자보다 먼저 통로를 지난다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_SECURITY_LOCKER",
+      "eventTitle": "보안실 락커",
+      "choiceId": "ch01_locker_archive_skip",
+      "mode": "retreat",
+      "before": {
+        "label": "시간 아끼고 자료실로 간다",
+        "preview": "보안실 락커 이후 다음 경로가 열린다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "재 묻은 케이블과 끊긴 주파수 아래로 몸을 낮춘다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_SECURITY_LOCKER",
+      "eventTitle": "보안실 락커",
+      "choiceId": "ch01_locker_writer_open",
+      "mode": "force",
+      "before": {
+        "label": "락커 열고 편집실로 간다",
+        "preview": "편집실 복도에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "멈추지 않고 안쪽으로 밀고 들어간다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_SECURITY_LOCKER",
+      "eventTitle": "보안실 락커",
+      "choiceId": "ch01_locker_writer_skip",
+      "mode": "retreat",
+      "before": {
+        "label": "시간 아끼고 편집실로 간다",
+        "preview": "보안실 락커 이후 다음 경로가 열린다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "재 묻은 케이블과 끊긴 주파수 아래로 몸을 낮춘다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ARCHIVE_RUINS",
+      "eventTitle": "침수 통로 잔해",
+      "choiceId": "ch01_archive_clear",
+      "mode": "retreat",
+      "before": {
+        "label": "잔해를 치운다",
+        "preview": "침수 통로 잔해 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "송출실 바깥 비상계단로 몸을 빼낸다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ARCHIVE_RUINS",
+      "eventTitle": "침수 통로 잔해",
+      "choiceId": "ch01_archive_detour",
+      "mode": "retreat",
+      "before": {
+        "label": "좁은 우회로",
+        "preview": "침수 자료실의 정면 충돌을 피하고 이동선을 보존한다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_WRITER_SAFEHOUSE",
+      "eventTitle": "편집실 임시 대피처",
+      "choiceId": "ch01_writer_safe_loot",
+      "mode": "force",
+      "before": {
+        "label": "장비를 정리한다",
+        "preview": "편집실 복도에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "막힌 문틈을 어깨로 벌린다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_WRITER_SAFEHOUSE",
+      "eventTitle": "편집실 임시 대피처",
+      "choiceId": "ch01_writer_safe_skip",
+      "mode": "retreat",
+      "before": {
+        "label": "곧장 다음 구역으로 간다",
+        "preview": "편집실 임시 대피처 이후 다음 경로가 열린다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ROOFTOP_SWEEP",
+      "eventTitle": "옥상 주변 정리",
+      "choiceId": "ch01_rooftop_sweep",
+      "mode": "retreat",
+      "before": {
+        "label": "주변을 정리한다",
+        "preview": "옥상 주변 정리의 시간을 줄이고 막힌 길을 연다. 대신 옥상 송신기를 돌아가는 시간이 길어진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ROOFTOP_SWEEP",
+      "eventTitle": "옥상 주변 정리",
+      "choiceId": "ch01_rooftop_skip",
+      "mode": "force",
+      "before": {
+        "label": "즉시 보정한다",
+        "preview": "옥상 주변 정리에 필요한 정보를 확보한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "시간을 버리지 않고 정면으로 건넌다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "방송 기록",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ESCAPE_BACKTRACK",
+      "eventTitle": "샛강 잔해 회수",
+      "choiceId": "ch01_escape_loot",
+      "mode": "retreat",
+      "before": {
+        "label": "잔해를 회수한다",
+        "preview": "샛강 비상계단에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "송출실 바깥 비상계단로 몸을 빼낸다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH01",
+      "eventId": "EV_CH01_ESCAPE_BACKTRACK",
+      "eventTitle": "샛강 잔해 회수",
+      "choiceId": "ch01_escape_skip",
+      "mode": "retreat",
+      "before": {
+        "label": "곧장 철수",
+        "preview": "샛강 비상계단에서 남은 시간을 지키며 벗어난다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_ENTRY",
+      "eventTitle": "검은 수로 진입",
+      "choiceId": "ch02_entry_go",
+      "mode": "negotiate",
+      "before": {
+        "label": "수몰시장으로 들어간다",
+        "preview": "수몰시장 진입선과 철수 기준을 확인한다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "서로 숨긴 물건부터 확인한다",
+        "preview": "무기를 내보이지 않고 말을 먼저 둔다. 길은 살 수 있지만, 빚도 함께 따라온다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "시장 장부",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_MARKET_SWEEP",
+      "eventTitle": "썩은 시장",
+      "choiceId": "ch02_market_storage",
+      "mode": "negotiate",
+      "before": {
+        "label": "냉동창고를 먼저 턴다",
+        "preview": "수몰시장 입구에 남은 물자와 단서를 챙긴다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "말을 아끼고 표식만 넘긴다",
+        "preview": "무기를 내보이지 않고 말을 먼저 둔다. 길은 살 수 있지만, 빚도 함께 따라온다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_MARKET_SWEEP",
+      "eventTitle": "썩은 시장",
+      "choiceId": "ch02_market_tents",
+      "mode": "negotiate",
+      "before": {
+        "label": "암시장 천막촌으로 간다",
+        "preview": "썩은 시장 이후 현장 신뢰와 구조 명분을 얻는다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "서로 숨긴 물건부터 확인한다",
+        "preview": "표식과 약속을 맞바꾼다. 통로는 열리지만 누구도 공짜로 문을 열어 주지 않는다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "물길 아래의 발소리",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_COLD_STORAGE",
+      "eventTitle": "차갑게 남은 창고",
+      "choiceId": "ch02_cold_on",
+      "mode": "force",
+      "before": {
+        "label": "냉각기를 잠시 켠다",
+        "preview": "차갑게 남은 창고에서 기록과 단서를 손에 넣는다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "시간을 버리지 않고 정면으로 건넌다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_COLD_STORAGE",
+      "eventTitle": "차갑게 남은 창고",
+      "choiceId": "ch02_cold_off",
+      "mode": "retreat",
+      "before": {
+        "label": "배터리만 빼고 나온다",
+        "preview": "차갑게 남은 창고에서 기록과 단서를 손에 넣는다. 대신 냉동창고를 돌아가는 시간이 길어진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "물자와 단서",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_BLACKMARKET",
+      "eventTitle": "물 위의 거래",
+      "choiceId": "ch02_market_trade",
+      "mode": "negotiate",
+      "before": {
+        "label": "거래를 성사시킨다",
+        "preview": "물 위의 거래에서 기록과 단서를 손에 넣는다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "목소리를 낮춰 조건을 꺼낸다",
+        "preview": "무기를 내보이지 않고 말을 먼저 둔다. 길은 살 수 있지만, 빚도 함께 따라온다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "물길 아래의 발소리",
+        "gain_label": "물자와 단서",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_BLACKMARKET",
+      "eventTitle": "물 위의 거래",
+      "choiceId": "ch02_market_rob",
+      "mode": "negotiate",
+      "before": {
+        "label": "천막촌을 턴다",
+        "preview": "암시장 천막촌에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "말을 아끼고 표식만 넘긴다",
+        "preview": "상대가 숨긴 조건을 듣는다. 싸움은 피하지만 이후 선택의 문턱이 높아진다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_PIER_BARGAIN",
+      "eventTitle": "선착장의 거래",
+      "choiceId": "ch02_pier_boat",
+      "mode": "negotiate",
+      "before": {
+        "label": "보트를 빌린다",
+        "preview": "선착장의 거래에서 기록과 단서를 손에 넣는다. 탄약과 장비를 소모한다."
+      },
+      "after": {
+        "label": "말을 아끼고 표식만 넘긴다",
+        "preview": "무기를 내보이지 않고 말을 먼저 둔다. 길은 살 수 있지만, 빚도 함께 따라온다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "물길 아래의 발소리",
+        "gain_label": "물자와 단서",
+        "cost_label": "탄약과 장비"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_PIER_BARGAIN",
+      "eventTitle": "선착장의 거래",
+      "choiceId": "ch02_pier_land",
+      "mode": "negotiate",
+      "before": {
+        "label": "육로를 강행한다",
+        "preview": "선착장의 거래에서 기록과 단서를 손에 넣는다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "서로 숨긴 물건부터 확인한다",
+        "preview": "무기를 내보이지 않고 말을 먼저 둔다. 길은 살 수 있지만, 빚도 함께 따라온다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_SLUICE_BOSS",
+      "eventTitle": "청음",
+      "choiceId": "ch02_sluice_open",
+      "mode": "retreat",
+      "before": {
+        "label": "수문을 연다",
+        "preview": "청음의 설비 통제권을 회복한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "검은 물과 젖은 천막 아래로 몸을 낮춘다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "짧아진 동선",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_SLUICE_BOSS",
+      "eventTitle": "청음",
+      "choiceId": "ch02_sluice_close",
+      "mode": "retreat",
+      "before": {
+        "label": "수문을 닫아 둔다",
+        "preview": "청음의 설비 통제권을 회복한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "짧아진 동선",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_EXTRACTION",
+      "eventTitle": "동작 접근선 확보",
+      "choiceId": "ch02_finish",
+      "mode": "retreat",
+      "before": {
+        "label": "철수 경로를 확정한다",
+        "preview": "동작 접근 암거에서 다음 권역으로 넘어갈 명분을 확정한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "검은 물과 젖은 천막 아래로 몸을 낮춘다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "물자와 단서",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_ALLEY_SCOUT",
+      "eventTitle": "수로 정찰",
+      "choiceId": "ch02_alley_cold",
+      "mode": "negotiate",
+      "before": {
+        "label": "창고 방향으로 정찰",
+        "preview": "수몰시장 입구에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "서로 숨긴 물건부터 확인한다",
+        "preview": "무기를 내보이지 않고 말을 먼저 둔다. 길은 살 수 있지만, 빚도 함께 따라온다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_ALLEY_SCOUT",
+      "eventTitle": "수로 정찰",
+      "choiceId": "ch02_alley_market",
+      "mode": "negotiate",
+      "before": {
+        "label": "시장 골목으로 우회",
+        "preview": "수몰시장 입구의 정면 충돌을 피하고 이동선을 보존한다. 대신 수몰시장 입구를 돌아가는 시간이 길어진다."
+      },
+      "after": {
+        "label": "말을 아끼고 표식만 넘긴다",
+        "preview": "상대가 숨긴 조건을 듣는다. 싸움은 피하지만 이후 선택의 문턱이 높아진다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "물길 아래의 발소리",
+        "gain_label": "시장 장부",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_WATERLOGGED_AMBUSH",
+      "eventTitle": "수몰 골목 매복",
+      "choiceId": "ch02_ambush_clear",
+      "mode": "rescue",
+      "before": {
+        "label": "매복을 돌파한다",
+        "preview": "수몰 골목 매복 이후 현장 신뢰와 구조 명분을 얻는다. 부상 위험을 감수한다."
+      },
+      "after": {
+        "label": "사람을 먼저 끌어낸다",
+        "preview": "사람을 먼저 세우면 길은 느려진다. 그래도 다음 장면에서 네 편에 서 줄 목소리가 생긴다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "물길 아래의 발소리",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_SLUICE_DIAGNOSTIC",
+      "eventTitle": "배수문 점검",
+      "choiceId": "ch02_sluice_reset",
+      "mode": "retreat",
+      "before": {
+        "label": "동력 리셋",
+        "preview": "배수문 점검 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "배수로 옆 낮은 길로 몸을 빼낸다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_SLUICE_DIAGNOSTIC",
+      "eventTitle": "배수문 점검",
+      "choiceId": "ch02_sluice_bypass",
+      "mode": "retreat",
+      "before": {
+        "label": "우회 회로 열기",
+        "preview": "샛강 배수문 통제실의 정면 충돌을 피하고 이동선을 보존한다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "검은 물과 젖은 천막 아래로 몸을 낮춘다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_WATERLOCK",
+      "eventTitle": "수문 잠금",
+      "choiceId": "ch02_waterlock_storage",
+      "mode": "force",
+      "before": {
+        "label": "수문 개방",
+        "preview": "수문 잠금의 설비 통제권을 회복한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "물길 아래의 발소리보다 먼저 통로를 지난다",
+        "preview": "막힌 흐름을 힘으로 찢고 지나간다. 몇 초를 벌지만, 어깨 너머의 그림자도 함께 따라붙는다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "정면 노출",
+        "gain_label": "시장 장부",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_WATERLOCK",
+      "eventTitle": "수문 잠금",
+      "choiceId": "ch02_waterlock_tents",
+      "mode": "negotiate",
+      "before": {
+        "label": "우회로 확보",
+        "preview": "수몰시장 입구의 정면 충돌을 피하고 이동선을 보존한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "서로 숨긴 물건부터 확인한다",
+        "preview": "무기를 내보이지 않고 말을 먼저 둔다. 길은 살 수 있지만, 빚도 함께 따라온다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "물길 아래의 발소리",
+        "gain_label": "시장 장부",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_CHANNEL_CLEAR",
+      "eventTitle": "수로 정리",
+      "choiceId": "ch02_channel_clear",
+      "mode": "search",
+      "before": {
+        "label": "수로 정리",
+        "preview": "냉동창고에 남은 물자와 단서를 챙긴다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "수몰시장의 낮은 서랍까지 뒤진다",
+        "preview": "닫힌 서랍 하나를 더 열어 본다. 얻는 것은 작지만, 그만큼 뒤따라오는 소리도 가까워진다.",
+        "intent_tags": [
+          "단서",
+          "수색"
+        ],
+        "risk_label": "물길 아래의 발소리",
+        "gain_label": "물자와 단서",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_CHANNEL_CLEAR",
+      "eventTitle": "수로 정리",
+      "choiceId": "ch02_channel_bypass",
+      "mode": "retreat",
+      "before": {
+        "label": "우회로를 잡는다",
+        "preview": "냉동창고의 정면 충돌을 피하고 이동선을 보존한다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_SUBMERGED_AMBUSH",
+      "eventTitle": "수중 매복",
+      "choiceId": "ch02_ambush_fight",
+      "mode": "retreat",
+      "before": {
+        "label": "매복을 돌파한다",
+        "preview": "수중 매복의 시간을 줄이고 막힌 길을 연다. 부상 위험을 감수한다."
+      },
+      "after": {
+        "label": "배수로 옆 낮은 길로 몸을 빼낸다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "짧아진 동선",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_PIER_SIGNAL",
+      "eventTitle": "부두 신호 재정비",
+      "choiceId": "ch02_pier_signal_fix",
+      "mode": "force",
+      "before": {
+        "label": "신호기 정비",
+        "preview": "부두 신호 재정비에 필요한 정보를 확보한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "멈추지 않고 안쪽으로 밀고 들어간다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "시장 장부",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_PIER_SIGNAL",
+      "eventTitle": "부두 신호 재정비",
+      "choiceId": "ch02_pier_signal_skip",
+      "mode": "retreat",
+      "before": {
+        "label": "정비 생략",
+        "preview": "폐선착장의 정면 충돌을 피하고 이동선을 보존한다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "검은 물과 젖은 천막 아래로 몸을 낮춘다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_SLICE_ESCAPE",
+      "eventTitle": "수문 탈출",
+      "choiceId": "ch02_escape_boat",
+      "mode": "force",
+      "before": {
+        "label": "보트로 탈출",
+        "preview": "동작 접근 암거에서 남은 시간을 지키며 벗어난다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "막힌 문틈을 어깨로 벌린다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "시장 장부",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_SLICE_ESCAPE",
+      "eventTitle": "수문 탈출",
+      "choiceId": "ch02_escape_land",
+      "mode": "sacrifice",
+      "before": {
+        "label": "육상 탈출",
+        "preview": "동작 접근 암거에서 남은 시간을 지키며 벗어난다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "짐 하나를 내려놓고 시간을 산다",
+        "preview": "지금 붙잡을 수 없는 것을 내려놓는다. 남은 시간은 생기지만, 버린 선택은 나중에 이름을 묻는다.",
+        "intent_tags": [
+          "포기",
+          "침묵"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "남은 시간",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_DRAINAGE_CTRL",
+      "eventTitle": "배수 제어",
+      "choiceId": "ch02_drainage_open",
+      "mode": "force",
+      "before": {
+        "label": "수문 개방",
+        "preview": "배수 제어의 설비 통제권을 회복한다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "막힌 문틈을 어깨로 벌린다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "시장 장부",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_DRAINAGE_CTRL",
+      "eventTitle": "배수 제어",
+      "choiceId": "ch02_drainage_lock",
+      "mode": "negotiate",
+      "before": {
+        "label": "수문 봉쇄",
+        "preview": "암시장 천막촌의 정면 충돌을 피하고 이동선을 보존한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "목소리를 낮춰 조건을 꺼낸다",
+        "preview": "표식과 약속을 맞바꾼다. 통로는 열리지만 누구도 공짜로 문을 열어 주지 않는다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "시장 장부",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_BARGE_REPAIR",
+      "eventTitle": "바지선 응급수리",
+      "choiceId": "ch02_barge_patch",
+      "mode": "force",
+      "before": {
+        "label": "임시 보강",
+        "preview": "폐선착장에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "시간을 버리지 않고 정면으로 건넌다",
+        "preview": "막힌 흐름을 힘으로 찢고 지나간다. 몇 초를 벌지만, 어깨 너머의 그림자도 함께 따라붙는다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_BARGE_REPAIR",
+      "eventTitle": "바지선 응급수리",
+      "choiceId": "ch02_barge_rebuild",
+      "mode": "search",
+      "before": {
+        "label": "정밀 수리",
+        "preview": "폐선착장에 남은 물자와 단서를 챙긴다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "수로 표식이 남은 쪽부터 더듬는다",
+        "preview": "무릎 아래까지 들어찬 먼지 속에서 손끝이 쓸 만한 것을 건진다. 대신 머문 자리의 흔적이 남는다.",
+        "intent_tags": [
+          "단서",
+          "수색"
+        ],
+        "risk_label": "물길 아래의 발소리",
+        "gain_label": "물자와 단서",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_EXTRACTION_PREP",
+      "eventTitle": "수로 정리",
+      "choiceId": "ch02_extract_sort",
+      "mode": "search",
+      "before": {
+        "label": "정리하고 이동한다",
+        "preview": "동작 접근 암거에 남은 물자와 단서를 챙긴다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "수로 표식이 남은 쪽부터 더듬는다",
+        "preview": "닫힌 서랍 하나를 더 열어 본다. 얻는 것은 작지만, 그만큼 뒤따라오는 소리도 가까워진다.",
+        "intent_tags": [
+          "단서",
+          "수색"
+        ],
+        "risk_label": "물길 아래의 발소리",
+        "gain_label": "물자와 단서",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_EXTRACTION_PREP",
+      "eventTitle": "수로 정리",
+      "choiceId": "ch02_extract_run",
+      "mode": "force",
+      "before": {
+        "label": "즉시 이탈한다",
+        "preview": "동작 접근 암거에서 남은 시간을 지키며 벗어난다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "물길 아래의 발소리보다 먼저 통로를 지난다",
+        "preview": "막힌 흐름을 힘으로 찢고 지나간다. 몇 초를 벌지만, 어깨 너머의 그림자도 함께 따라붙는다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "시장 장부",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_WATERWAY_CHECK",
+      "eventTitle": "수로 점검",
+      "choiceId": "ch02_waterway_cold",
+      "mode": "retreat",
+      "before": {
+        "label": "창고 경유",
+        "preview": "수로 점검 이후 다음 경로가 열린다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_WATERWAY_CHECK",
+      "eventTitle": "수로 점검",
+      "choiceId": "ch02_waterway_market",
+      "mode": "retreat",
+      "before": {
+        "label": "장터 경유",
+        "preview": "수로 점검 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_GATE_ASSAULT",
+      "eventTitle": "수문 통제실 돌파",
+      "choiceId": "ch02_gate_assault",
+      "mode": "rescue",
+      "before": {
+        "label": "통제실 돌파",
+        "preview": "수문 통제실 돌파의 시간을 줄이고 막힌 길을 연다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "사람을 먼저 끌어낸다",
+        "preview": "도움이 필요한 쪽으로 몸을 돌린다. 물자는 줄어도 현장의 눈빛이 달라진다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_MARKET_LOCKDOWN",
+      "eventTitle": "수몰시장 잔해",
+      "choiceId": "ch02_market_clear",
+      "mode": "negotiate",
+      "before": {
+        "label": "잔해를 치운다",
+        "preview": "수몰시장 입구에 남은 물자와 단서를 챙긴다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "서로 숨긴 물건부터 확인한다",
+        "preview": "표식과 약속을 맞바꾼다. 통로는 열리지만 누구도 공짜로 문을 열어 주지 않는다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_MARKET_LOCKDOWN",
+      "eventTitle": "수몰시장 잔해",
+      "choiceId": "ch02_market_bypass",
+      "mode": "negotiate",
+      "before": {
+        "label": "우회로를 연다",
+        "preview": "수몰시장 입구의 정면 충돌을 피하고 이동선을 보존한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "목소리를 낮춰 조건을 꺼낸다",
+        "preview": "상대가 숨긴 조건을 듣는다. 싸움은 피하지만 이후 선택의 문턱이 높아진다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "시장 장부",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_COLD_SEAL",
+      "eventTitle": "냉동창고 봉인",
+      "choiceId": "ch02_cold_thaw",
+      "mode": "retreat",
+      "before": {
+        "label": "급속 해빙을 사용",
+        "preview": "냉동창고 봉인 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "배수로 옆 낮은 길로 몸을 빼낸다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_COLD_SEAL",
+      "eventTitle": "냉동창고 봉인",
+      "choiceId": "ch02_cold_manual",
+      "mode": "retreat",
+      "before": {
+        "label": "수동 해체한다",
+        "preview": "냉동창고 봉인 이후 다음 경로가 열린다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_PIER_AMBUSH",
+      "eventTitle": "폐선착장 매복",
+      "choiceId": "ch02_pier_break",
+      "mode": "force",
+      "before": {
+        "label": "매복을 돌파한다",
+        "preview": "폐선착장 매복의 시간을 줄이고 막힌 길을 연다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "시간을 버리지 않고 정면으로 건넌다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "시장 장부",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_SLUICE_OVERRIDE",
+      "eventTitle": "배수문 키 재설정",
+      "choiceId": "ch02_sluice_reset",
+      "mode": "retreat",
+      "before": {
+        "label": "수동으로 재설정한다",
+        "preview": "배수문 키 재설정 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "배수로 옆 낮은 길로 몸을 빼낸다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_SLUICE_OVERRIDE",
+      "eventTitle": "배수문 키 재설정",
+      "choiceId": "ch02_sluice_bypass",
+      "mode": "retreat",
+      "before": {
+        "label": "우회 절차로 연다",
+        "preview": "샛강 배수문 통제실의 정면 충돌을 피하고 이동선을 보존한다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_TIDE_SCAN",
+      "eventTitle": "수위 스캔",
+      "choiceId": "ch02_scan_cold",
+      "mode": "negotiate",
+      "before": {
+        "label": "냉동창고 쪽 수면을 훑는다",
+        "preview": "수몰시장 입구에 남은 물자와 단서를 챙긴다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "목소리를 낮춰 조건을 꺼낸다",
+        "preview": "무기를 내보이지 않고 말을 먼저 둔다. 길은 살 수 있지만, 빚도 함께 따라온다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_TIDE_SCAN",
+      "eventTitle": "수위 스캔",
+      "choiceId": "ch02_scan_blackmarket",
+      "mode": "negotiate",
+      "before": {
+        "label": "암시장 천막 주변을 스캔한다",
+        "preview": "수몰시장 입구에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "거래선을 살려 둔 채 길을 산다",
+        "preview": "상대가 숨긴 조건을 듣는다. 싸움은 피하지만 이후 선택의 문턱이 높아진다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_DROWNED_AMBUSH",
+      "eventTitle": "침수 매복",
+      "choiceId": "ch02_ambush_push",
+      "mode": "retreat",
+      "before": {
+        "label": "잔해를 치우고 전진한다",
+        "preview": "침수 매복 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "배수로 옆 낮은 길로 몸을 빼낸다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_MARKET_BACKALLEY",
+      "eventTitle": "수몰시장 뒤편",
+      "choiceId": "ch02_backalley_enter",
+      "mode": "negotiate",
+      "before": {
+        "label": "뒤편으로 들어간다",
+        "preview": "수몰시장 입구에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "말을 아끼고 표식만 넘긴다",
+        "preview": "표식과 약속을 맞바꾼다. 통로는 열리지만 누구도 공짜로 문을 열어 주지 않는다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_MARKET_BACKALLEY",
+      "eventTitle": "수몰시장 뒤편",
+      "choiceId": "ch02_backalley_skip",
+      "mode": "negotiate",
+      "before": {
+        "label": "바로 빠져나간다",
+        "preview": "수몰시장 입구에서 남은 시간을 지키며 벗어난다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "목소리를 낮춰 조건을 꺼낸다",
+        "preview": "표식과 약속을 맞바꾼다. 통로는 열리지만 누구도 공짜로 문을 열어 주지 않는다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "물길 아래의 발소리",
+        "gain_label": "시장 장부",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_MARKET_BACKALLEY_LOOP",
+      "eventTitle": "시장 반복 수색",
+      "choiceId": "ch02_backalley_more",
+      "mode": "negotiate",
+      "before": {
+        "label": "더 깊게 수색한다",
+        "preview": "수몰시장 입구에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "목소리를 낮춰 조건을 꺼낸다",
+        "preview": "상대가 숨긴 조건을 듣는다. 싸움은 피하지만 이후 선택의 문턱이 높아진다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_MARKET_BACKALLEY_LOOP",
+      "eventTitle": "시장 반복 수색",
+      "choiceId": "ch02_backalley_exit",
+      "mode": "negotiate",
+      "before": {
+        "label": "철수한다",
+        "preview": "수몰시장 입구에서 남은 시간을 지키며 벗어난다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "거래선을 살려 둔 채 길을 산다",
+        "preview": "무기를 내보이지 않고 말을 먼저 둔다. 길은 살 수 있지만, 빚도 함께 따라온다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "물길 아래의 발소리",
+        "gain_label": "시장 장부",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_MARKET_BACKALLEY_LOOP",
+      "eventTitle": "시장 반복 수색",
+      "choiceId": "ch02_market_loop_signal",
+      "mode": "negotiate",
+      "before": {
+        "label": "우회로를 연다",
+        "preview": "시장 반복 수색 이후 현장 신뢰와 구조 명분을 얻는다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "말을 아끼고 표식만 넘긴다",
+        "preview": "표식과 약속을 맞바꾼다. 통로는 열리지만 누구도 공짜로 문을 열어 주지 않는다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_COLD_CRAWL",
+      "eventTitle": "냉각로 탐색",
+      "choiceId": "ch02_cold_crawl_more",
+      "mode": "force",
+      "before": {
+        "label": "냉각로 깊게 수색",
+        "preview": "냉동창고에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "물길 아래의 발소리보다 먼저 통로를 지난다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_COLD_CRAWL",
+      "eventTitle": "냉각로 탐색",
+      "choiceId": "ch02_cold_crawl_exit",
+      "mode": "rescue",
+      "before": {
+        "label": "빠르게 빠져나간다",
+        "preview": "냉동창고에서 남은 시간을 지키며 벗어난다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "사람을 먼저 끌어낸다",
+        "preview": "도움이 필요한 쪽으로 몸을 돌린다. 물자는 줄어도 현장의 눈빛이 달라진다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "물길 아래의 발소리",
+        "gain_label": "시장 장부",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_COLD_CRAWL",
+      "eventTitle": "냉각로 탐색",
+      "choiceId": "ch02_cold_loop_stabilize",
+      "mode": "retreat",
+      "before": {
+        "label": "우회로를 연다",
+        "preview": "냉동창고의 정면 충돌을 피하고 이동선을 보존한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "검은 물과 젖은 천막 아래로 몸을 낮춘다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "짧아진 동선",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_BLACKMARKET_LEDGER",
+      "eventTitle": "암시장 장부",
+      "choiceId": "ch02_ledger_take",
+      "mode": "negotiate",
+      "before": {
+        "label": "장부를 확보한다",
+        "preview": "암시장 장부 이후 현장 신뢰와 구조 명분을 얻는다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "말을 아끼고 표식만 넘긴다",
+        "preview": "무기를 내보이지 않고 말을 먼저 둔다. 길은 살 수 있지만, 빚도 함께 따라온다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "물길 아래의 발소리",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_BLACKMARKET_LEDGER",
+      "eventTitle": "암시장 장부",
+      "choiceId": "ch02_ledger_skip",
+      "mode": "negotiate",
+      "before": {
+        "label": "무시하고 이동",
+        "preview": "암시장 장부 이후 다음 경로가 열린다. 기록국 신뢰와 명분이 흔들린다."
+      },
+      "after": {
+        "label": "목소리를 낮춰 조건을 꺼낸다",
+        "preview": "무기를 내보이지 않고 말을 먼저 둔다. 길은 살 수 있지만, 빚도 함께 따라온다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "물길 아래의 발소리",
+        "gain_label": "시장 장부",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_PIER_ENGINE",
+      "eventTitle": "부두 엔진 점검",
+      "choiceId": "ch02_pier_engine_fix",
+      "mode": "force",
+      "before": {
+        "label": "응급 수리",
+        "preview": "폐선착장에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "시간을 버리지 않고 정면으로 건넌다",
+        "preview": "막힌 흐름을 힘으로 찢고 지나간다. 몇 초를 벌지만, 어깨 너머의 그림자도 함께 따라붙는다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_PIER_ENGINE",
+      "eventTitle": "부두 엔진 점검",
+      "choiceId": "ch02_pier_engine_skip",
+      "mode": "retreat",
+      "before": {
+        "label": "빠르게 이동",
+        "preview": "부두 엔진 점검 이후 다음 경로가 열린다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "배수로 옆 낮은 길로 몸을 빼낸다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_SLUICE_PREP",
+      "eventTitle": "배수문 방벽 정비",
+      "choiceId": "ch02_sluice_prep",
+      "mode": "force",
+      "before": {
+        "label": "방벽을 정비한다",
+        "preview": "배수문 방벽 정비에 필요한 정보를 확보한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "물길 아래의 발소리보다 먼저 통로를 지난다",
+        "preview": "막힌 흐름을 힘으로 찢고 지나간다. 몇 초를 벌지만, 어깨 너머의 그림자도 함께 따라붙는다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "시장 장부",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH02",
+      "eventId": "EV_CH02_SLUICE_PREP",
+      "eventTitle": "배수문 방벽 정비",
+      "choiceId": "ch02_sluice_rush",
+      "mode": "retreat",
+      "before": {
+        "label": "결전으로 바로 돌입",
+        "preview": "배수문 방벽 정비 이후 다음 경로가 열린다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_ENTRY",
+      "eventTitle": "유리정원 진입",
+      "choiceId": "ch03_start",
+      "mode": "rescue",
+      "before": {
+        "label": "건물 내부로 들어간다",
+        "preview": "유리정원 진입선과 전력 기준을 확인한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "사람을 먼저 끌어낸다",
+        "preview": "도움이 필요한 쪽으로 몸을 돌린다. 물자는 줄어도 현장의 눈빛이 달라진다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "반사광 뒤의 움직임",
+        "gain_label": "전력 도면",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_BASEMENT_MEET",
+      "eventTitle": "안보경의 지하",
+      "choiceId": "ch03_basement_support",
+      "mode": "rescue",
+      "before": {
+        "label": "하층부터 지원한다",
+        "preview": "안보경의 지하 이후 현장 신뢰와 구조 명분을 얻는다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "이름을 확인하고 함께 움직인다",
+        "preview": "팔을 붙잡아 대피 줄 안으로 끌어들인다. 이동은 무거워지지만, 기록에 남길 이름이 살아난다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "반사광 뒤의 움직임",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_BASEMENT_MEET",
+      "eventTitle": "안보경의 지하",
+      "choiceId": "ch03_basement_neutral",
+      "mode": "retreat",
+      "before": {
+        "label": "중립을 지킨다",
+        "preview": "안보경의 지하 이후 다음 경로가 열린다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "깨진 유리와 흔들리는 외벽 아래로 몸을 낮춘다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_VERTICAL_ROUTE",
+      "eventTitle": "수직 이동 선택",
+      "choiceId": "ch03_vertical_stairs",
+      "mode": "retreat",
+      "before": {
+        "label": "계단으로 오른다",
+        "preview": "수직 이동 선택 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_VERTICAL_ROUTE",
+      "eventTitle": "수직 이동 선택",
+      "choiceId": "ch03_vertical_elevator",
+      "mode": "retreat",
+      "before": {
+        "label": "비상 엘리베이터를 강제로 연다",
+        "preview": "수직 이동 선택 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_VERTICAL_ROUTE",
+      "eventTitle": "수직 이동 선택",
+      "choiceId": "ch03_vertical_outer",
+      "mode": "retreat",
+      "before": {
+        "label": "외벽 보수레일을 탄다",
+        "preview": "수직 이동 선택 이후 다음 경로가 열린다. 대신 서비스 계단실을 돌아가는 시간이 길어진다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_SHOWROOM_SWEEP",
+      "eventTitle": "모델하우스 잔해",
+      "choiceId": "ch03_showroom_loot",
+      "mode": "force",
+      "before": {
+        "label": "철저히 수색한다",
+        "preview": "중층 쇼룸 존에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "막힌 문틈을 어깨로 벌린다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_SHOWROOM_SWEEP",
+      "eventTitle": "모델하우스 잔해",
+      "choiceId": "ch03_showroom_rush",
+      "mode": "search",
+      "before": {
+        "label": "핵심만 챙긴다",
+        "preview": "중층 쇼룸 존에 남은 물자와 단서를 챙긴다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "층간 전력선이 남은 쪽부터 더듬는다",
+        "preview": "젖은 기록을 접어 품에 넣는다. 물방울이 바닥에 떨어지는 동안 뒤쪽 통로가 어두워진다.",
+        "intent_tags": [
+          "단서",
+          "수색"
+        ],
+        "risk_label": "반사광 뒤의 움직임",
+        "gain_label": "물자와 단서",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_POWER_ROUTING",
+      "eventTitle": "전력 분배",
+      "choiceId": "ch03_power_elevator",
+      "mode": "retreat",
+      "before": {
+        "label": "엘리베이터 우선",
+        "preview": "전력 분배 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "서비스 계단실로 몸을 빼낸다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_POWER_ROUTING",
+      "eventTitle": "전력 분배",
+      "choiceId": "ch03_power_lower",
+      "mode": "rescue",
+      "before": {
+        "label": "하층 급수 펌프 우선",
+        "preview": "전력 분배 이후 현장 신뢰와 구조 명분을 얻는다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "이름을 확인하고 함께 움직인다",
+        "preview": "도움이 필요한 쪽으로 몸을 돌린다. 물자는 줄어도 현장의 눈빛이 달라진다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "반사광 뒤의 움직임",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_POWER_ROUTING",
+      "eventTitle": "전력 분배",
+      "choiceId": "ch03_power_upper",
+      "mode": "rescue",
+      "before": {
+        "label": "상층 방호 우선",
+        "preview": "전력 분배 이후 현장 신뢰와 구조 명분을 얻는다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "이름을 확인하고 함께 움직인다",
+        "preview": "도움이 필요한 쪽으로 몸을 돌린다. 물자는 줄어도 현장의 눈빛이 달라진다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "반사광 뒤의 움직임",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_UPPER_NEGOTIATION",
+      "eventTitle": "류세온의 상층",
+      "choiceId": "ch03_upper_side",
+      "mode": "rescue",
+      "before": {
+        "label": "류세온과 협력한다",
+        "preview": "상층 라운지에 남은 물자와 단서를 챙긴다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "사람을 먼저 끌어낸다",
+        "preview": "팔을 붙잡아 대피 줄 안으로 끌어들인다. 이동은 무거워지지만, 기록에 남길 이름이 살아난다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "반사광 뒤의 움직임",
+        "gain_label": "물자와 단서",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_UPPER_NEGOTIATION",
+      "eventTitle": "류세온의 상층",
+      "choiceId": "ch03_lower_side",
+      "mode": "rescue",
+      "before": {
+        "label": "안보경 쪽을 든다",
+        "preview": "상층 라운지에 남은 물자와 단서를 챙긴다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "대피 줄을 끊기지 않게 붙든다",
+        "preview": "도움이 필요한 쪽으로 몸을 돌린다. 물자는 줄어도 현장의 눈빛이 달라진다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "반사광 뒤의 움직임",
+        "gain_label": "물자와 단서",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_UPPER_NEGOTIATION",
+      "eventTitle": "류세온의 상층",
+      "choiceId": "ch03_negotiate_both",
+      "mode": "rescue",
+      "before": {
+        "label": "둘 다 설득한다",
+        "preview": "상층 라운지에 남은 물자와 단서를 챙긴다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "대피 줄을 끊기지 않게 붙든다",
+        "preview": "팔을 붙잡아 대피 줄 안으로 끌어들인다. 이동은 무거워지지만, 기록에 남길 이름이 살아난다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "반사광 뒤의 움직임",
+        "gain_label": "물자와 단서",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_SKYBRIDGE",
+      "eventTitle": "유리 위를 걷다",
+      "choiceId": "ch03_bridge_signal",
+      "mode": "rescue",
+      "before": {
+        "label": "구조 신호탄을 쏜다",
+        "preview": "스카이브리지에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "사람을 먼저 끌어낸다",
+        "preview": "사람을 먼저 세우면 길은 느려진다. 그래도 다음 장면에서 네 편에 서 줄 목소리가 생긴다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_SKYBRIDGE",
+      "eventTitle": "유리 위를 걷다",
+      "choiceId": "ch03_bridge_silent",
+      "mode": "retreat",
+      "before": {
+        "label": "조용히 건넌다",
+        "preview": "스카이브리지의 정면 충돌을 피하고 이동선을 보존한다. 기록국 신뢰와 명분이 흔들린다."
+      },
+      "after": {
+        "label": "서비스 계단실로 몸을 빼낸다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_BOSS_GARDEN",
+      "eventTitle": "유리정원",
+      "choiceId": "ch03_boss_clear",
+      "mode": "force",
+      "before": {
+        "label": "정면으로 밀고 간다",
+        "preview": "유리정원의 시간을 줄이고 막힌 길을 연다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "막힌 문틈을 어깨로 벌린다",
+        "preview": "막힌 흐름을 힘으로 찢고 지나간다. 몇 초를 벌지만, 어깨 너머의 그림자도 함께 따라붙는다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "정면 노출",
+        "gain_label": "전력 도면",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_EXTRACTION",
+      "eventTitle": "잠실권 이탈",
+      "choiceId": "ch03_finish",
+      "mode": "retreat",
+      "before": {
+        "label": "철수 경로를 확정한다",
+        "preview": "옥상 송신정원에서 다음 권역으로 넘어갈 명분을 확정한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_STAIR_AMBUSH",
+      "eventTitle": "계단실 매복",
+      "choiceId": "ch03_stair_continue",
+      "mode": "retreat",
+      "before": {
+        "label": "상층으로 이동한다",
+        "preview": "계단실 매복 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "깨진 유리와 흔들리는 외벽 아래로 몸을 낮춘다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "짧아진 동선",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_BLACKOUT_REPAIR",
+      "eventTitle": "정전 복구",
+      "choiceId": "ch03_blackout_fix",
+      "mode": "retreat",
+      "before": {
+        "label": "차단기 재정렬",
+        "preview": "발전실의 정면 충돌을 피하고 이동선을 보존한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_BLACKOUT_REPAIR",
+      "eventTitle": "정전 복구",
+      "choiceId": "ch03_blackout_bypass",
+      "mode": "retreat",
+      "before": {
+        "label": "우회 전원",
+        "preview": "발전실의 정면 충돌을 피하고 이동선을 보존한다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_BLACKOUT_REPAIR",
+      "eventTitle": "정전 복구",
+      "choiceId": "ch03_blackout_skip",
+      "mode": "force",
+      "before": {
+        "label": "위험을 감수하고 강행",
+        "preview": "정전 복구의 시간을 줄이고 막힌 길을 연다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "반사광 뒤의 움직임보다 먼저 통로를 지난다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "전력 도면",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_RESCUE_DETOUR",
+      "eventTitle": "구조 신호 응답",
+      "choiceId": "ch03_rescue_help",
+      "mode": "rescue",
+      "before": {
+        "label": "생존자를 끌어낸다",
+        "preview": "스카이브리지에 남은 물자와 단서를 챙긴다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "이름을 확인하고 함께 움직인다",
+        "preview": "사람을 먼저 세우면 길은 느려진다. 그래도 다음 장면에서 네 편에 서 줄 목소리가 생긴다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "반사광 뒤의 움직임",
+        "gain_label": "물자와 단서",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_RESCUE_DETOUR",
+      "eventTitle": "구조 신호 응답",
+      "choiceId": "ch03_rescue_mark",
+      "mode": "rescue",
+      "before": {
+        "label": "신호만 남긴다",
+        "preview": "구조 신호 응답의 설비 통제권을 회복한다. 팀 긴장이 남는다."
+      },
+      "after": {
+        "label": "사람을 먼저 끌어낸다",
+        "preview": "팔을 붙잡아 대피 줄 안으로 끌어들인다. 이동은 무거워지지만, 기록에 남길 이름이 살아난다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "반사광 뒤의 움직임",
+        "gain_label": "전력 도면",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_PREP_GLASS",
+      "eventTitle": "유리정원 준비",
+      "choiceId": "ch03_prep_ready",
+      "mode": "search",
+      "before": {
+        "label": "정비 후 진입",
+        "preview": "유리정원 준비에 필요한 정보를 확보한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "전력 도면을 젖기 전에 챙긴다",
+        "preview": "무릎 아래까지 들어찬 먼지 속에서 손끝이 쓸 만한 것을 건진다. 대신 머문 자리의 흔적이 남는다.",
+        "intent_tags": [
+          "단서",
+          "수색"
+        ],
+        "risk_label": "반사광 뒤의 움직임",
+        "gain_label": "전력 도면",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_PREP_GLASS",
+      "eventTitle": "유리정원 준비",
+      "choiceId": "ch03_prep_rush",
+      "mode": "retreat",
+      "before": {
+        "label": "내부로 바로 진입",
+        "preview": "유리정원 준비 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_EXTRACTION_PRESSURE",
+      "eventTitle": "추출 압박",
+      "choiceId": "ch03_extract_smoke",
+      "mode": "retreat",
+      "before": {
+        "label": "연막 투입",
+        "preview": "추출 압박 이후 다음 경로가 열린다. 대신 옥상 송신정원을 돌아가는 시간이 길어진다."
+      },
+      "after": {
+        "label": "서비스 계단실로 몸을 빼낸다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_EXTRACTION_PRESSURE",
+      "eventTitle": "추출 압박",
+      "choiceId": "ch03_extract_push",
+      "mode": "retreat",
+      "before": {
+        "label": "속도 유지",
+        "preview": "추출 압박 이후 다음 경로가 열린다. 부상 위험을 감수한다."
+      },
+      "after": {
+        "label": "깨진 유리와 흔들리는 외벽 아래로 몸을 낮춘다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_SHOWROOM_CACHE",
+      "eventTitle": "쇼룸 보급품",
+      "choiceId": "ch03_showroom_search",
+      "mode": "force",
+      "before": {
+        "label": "깊숙이 수색한다",
+        "preview": "중층 쇼룸 존에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "반사광 뒤의 움직임보다 먼저 통로를 지난다",
+        "preview": "막힌 흐름을 힘으로 찢고 지나간다. 몇 초를 벌지만, 어깨 너머의 그림자도 함께 따라붙는다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_SHOWROOM_CACHE",
+      "eventTitle": "쇼룸 보급품",
+      "choiceId": "ch03_showroom_pass",
+      "mode": "retreat",
+      "before": {
+        "label": "흔적만 확인하고 이동",
+        "preview": "쇼룸 보급품 이후 다음 경로가 열린다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "서비스 계단실로 몸을 빼낸다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_SHOWROOM_AMBUSH",
+      "eventTitle": "쇼룸 매복",
+      "choiceId": "ch03_showroom_clear",
+      "mode": "rescue",
+      "before": {
+        "label": "쇼룸을 정리한다",
+        "preview": "쇼룸 매복 이후 현장 신뢰와 구조 명분을 얻는다. 부상 위험을 감수한다."
+      },
+      "after": {
+        "label": "손을 잡아 넘어지기 전에 세운다",
+        "preview": "사람을 먼저 세우면 길은 느려진다. 그래도 다음 장면에서 네 편에 서 줄 목소리가 생긴다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "반사광 뒤의 움직임",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_SKYBRIDGE_ACCESS",
+      "eventTitle": "하늘다리 접근",
+      "choiceId": "ch03_bridge_direct",
+      "mode": "force",
+      "before": {
+        "label": "정면으로 접근한다",
+        "preview": "하늘다리 접근의 시간을 줄이고 막힌 길을 연다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "멈추지 않고 안쪽으로 밀고 들어간다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "전력 도면",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_SKYBRIDGE_ACCESS",
+      "eventTitle": "하늘다리 접근",
+      "choiceId": "ch03_bridge_detour",
+      "mode": "retreat",
+      "before": {
+        "label": "우회로로 접근한다",
+        "preview": "상층 라운지의 정면 충돌을 피하고 이동선을 보존한다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_BASEMENT_CACHE",
+      "eventTitle": "지하 은닉 물자",
+      "choiceId": "ch03_cache_open",
+      "mode": "rescue",
+      "before": {
+        "label": "보관함을 연다",
+        "preview": "B2 주차장 난민구역에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "대피 줄을 끊기지 않게 붙든다",
+        "preview": "팔을 붙잡아 대피 줄 안으로 끌어들인다. 이동은 무거워지지만, 기록에 남길 이름이 살아난다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_BASEMENT_CACHE",
+      "eventTitle": "지하 은닉 물자",
+      "choiceId": "ch03_cache_skip",
+      "mode": "retreat",
+      "before": {
+        "label": "무시하고 지나친다",
+        "preview": "지하 은닉 물자 이후 다음 경로가 열린다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "서비스 계단실로 몸을 빼낸다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_GLASS_PREP",
+      "eventTitle": "결전 준비",
+      "choiceId": "ch03_prep_done",
+      "mode": "search",
+      "before": {
+        "label": "장비 재정비",
+        "preview": "결전 준비에 필요한 정보를 확보한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "유리정원의 낮은 서랍까지 뒤진다",
+        "preview": "젖은 기록을 접어 품에 넣는다. 물방울이 바닥에 떨어지는 동안 뒤쪽 통로가 어두워진다.",
+        "intent_tags": [
+          "단서",
+          "수색"
+        ],
+        "risk_label": "반사광 뒤의 움직임",
+        "gain_label": "전력 도면",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_GLASS_PREP",
+      "eventTitle": "결전 준비",
+      "choiceId": "ch03_prep_rush",
+      "mode": "retreat",
+      "before": {
+        "label": "내부로 바로 진입",
+        "preview": "결전 준비 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_BASEMENT_SURVEY",
+      "eventTitle": "지하 구역 정찰",
+      "choiceId": "ch03_basement_scout",
+      "mode": "retreat",
+      "before": {
+        "label": "정찰을 마친다",
+        "preview": "지하 구역 정찰 이후 다음 경로가 열린다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_SERVICE_SPIRAL",
+      "eventTitle": "서비스 계단 교전",
+      "choiceId": "ch03_service_clear",
+      "mode": "rescue",
+      "before": {
+        "label": "계단을 정리한다",
+        "preview": "B2 주차장 난민구역에 남은 물자와 단서를 챙긴다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "이름을 확인하고 함께 움직인다",
+        "preview": "도움이 필요한 쪽으로 몸을 돌린다. 물자는 줄어도 현장의 눈빛이 달라진다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_SHOWROOM_STORAGE",
+      "eventTitle": "쇼룸 보급 라인",
+      "choiceId": "ch03_showroom_route",
+      "mode": "retreat",
+      "before": {
+        "label": "보급 라인 연다",
+        "preview": "쇼룸 보급 라인 이후 다음 경로가 열린다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_SHOWROOM_STORAGE",
+      "eventTitle": "쇼룸 보급 라인",
+      "choiceId": "ch03_showroom_route_skip",
+      "mode": "retreat",
+      "before": {
+        "label": "멈추지 않고 통과",
+        "preview": "쇼룸 보급 라인 이후 다음 경로가 열린다. 팀 긴장이 남는다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "짧아진 동선",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_LUXURY_SCAVENGE",
+      "eventTitle": "상층 반복 수색",
+      "choiceId": "ch03_luxury_more",
+      "mode": "force",
+      "before": {
+        "label": "더 깊게 수색한다",
+        "preview": "중층 쇼룸 존에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "멈추지 않고 안쪽으로 밀고 들어간다",
+        "preview": "막힌 흐름을 힘으로 찢고 지나간다. 몇 초를 벌지만, 어깨 너머의 그림자도 함께 따라붙는다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_LUXURY_SCAVENGE",
+      "eventTitle": "상층 반복 수색",
+      "choiceId": "ch03_luxury_exit",
+      "mode": "retreat",
+      "before": {
+        "label": "철수한다",
+        "preview": "중층 쇼룸 존에서 남은 시간을 지키며 벗어난다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "깨진 유리와 흔들리는 외벽 아래로 몸을 낮춘다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_LUXURY_SCAVENGE",
+      "eventTitle": "상층 반복 수색",
+      "choiceId": "ch03_luxury_recon",
+      "mode": "rescue",
+      "before": {
+        "label": "소리 나기 전에 빠진다",
+        "preview": "상층 반복 수색 이후 현장 신뢰와 구조 명분을 얻는다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "이름을 확인하고 함께 움직인다",
+        "preview": "도움이 필요한 쪽으로 몸을 돌린다. 물자는 줄어도 현장의 눈빛이 달라진다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_POWER_OVERRUN",
+      "eventTitle": "전력 과부하 조치",
+      "choiceId": "ch03_overrun_fix",
+      "mode": "retreat",
+      "before": {
+        "label": "전력을 안정화한다",
+        "preview": "전력 과부하 조치의 설비 통제권을 회복한다. 대신 발전실을 돌아가는 시간이 길어진다."
+      },
+      "after": {
+        "label": "깨진 유리와 흔들리는 외벽 아래로 몸을 낮춘다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_POWER_OVERRUN",
+      "eventTitle": "전력 과부하 조치",
+      "choiceId": "ch03_overrun_skip",
+      "mode": "retreat",
+      "before": {
+        "label": "우회로로 빠진다",
+        "preview": "발전실의 정면 충돌을 피하고 이동선을 보존한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "서비스 계단실로 몸을 빼낸다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_UPPER_SECURITY_SWEEP",
+      "eventTitle": "상층 경계 정리",
+      "choiceId": "ch03_upper_clear",
+      "mode": "rescue",
+      "before": {
+        "label": "경계를 정리한다",
+        "preview": "상층 경계 정리 이후 현장 신뢰와 구조 명분을 얻는다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "손을 잡아 넘어지기 전에 세운다",
+        "preview": "팔을 붙잡아 대피 줄 안으로 끌어들인다. 이동은 무거워지지만, 기록에 남길 이름이 살아난다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_UPPER_SUPPLY",
+      "eventTitle": "상층 보급 라운지",
+      "choiceId": "ch03_upper_supply_take",
+      "mode": "force",
+      "before": {
+        "label": "보급품을 확보한다",
+        "preview": "상층 라운지에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "반사광 뒤의 움직임보다 먼저 통로를 지난다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_UPPER_SUPPLY",
+      "eventTitle": "상층 보급 라운지",
+      "choiceId": "ch03_upper_supply_skip",
+      "mode": "retreat",
+      "before": {
+        "label": "빠르게 이동",
+        "preview": "상층 보급 라운지 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "짧아진 동선",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_SKYBRIDGE_WIND",
+      "eventTitle": "하늘다리 돌풍",
+      "choiceId": "ch03_bridge_secure",
+      "mode": "retreat",
+      "before": {
+        "label": "안전 장치 설치",
+        "preview": "스카이브리지의 정면 충돌을 피하고 이동선을 보존한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_SKYBRIDGE_WIND",
+      "eventTitle": "하늘다리 돌풍",
+      "choiceId": "ch03_bridge_rush",
+      "mode": "retreat",
+      "before": {
+        "label": "멈추지 않고 밀고 간다",
+        "preview": "하늘다리 돌풍 이후 다음 경로가 열린다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_GLASS_ARMORY",
+      "eventTitle": "유리정원 전초 정비",
+      "choiceId": "ch03_glass_armory",
+      "mode": "force",
+      "before": {
+        "label": "장비를 정비한다",
+        "preview": "옥상 송신정원에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "반사광 뒤의 움직임보다 먼저 통로를 지난다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_GLASS_ARMORY",
+      "eventTitle": "유리정원 전초 정비",
+      "choiceId": "ch03_glass_rush",
+      "mode": "retreat",
+      "before": {
+        "label": "결전으로 바로 돌입",
+        "preview": "유리정원 전초 정비 이후 다음 경로가 열린다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH03",
+      "eventId": "EV_CH03_GARDEN_APPROACH",
+      "eventTitle": "유리정원 접근",
+      "choiceId": "ch03_garden_enter",
+      "mode": "retreat",
+      "before": {
+        "label": "정면으로 돌입한다",
+        "preview": "유리정원 접근의 시간을 줄이고 막힌 길을 연다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "깨진 유리와 흔들리는 외벽 아래로 몸을 낮춘다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "짧아진 동선",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_ENTRY",
+      "eventTitle": "상자들의 도시",
+      "choiceId": "ch04_start",
+      "mode": "retreat",
+      "before": {
+        "label": "물류벨트로 진입한다",
+        "preview": "물류벨트 진입선과 판교 분류 기준을 확인한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "멈춘 컨베이어와 의료 상자 아래로 몸을 낮춘다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_COLD_ALLOC",
+      "eventTitle": "의료 상자 분배",
+      "choiceId": "ch04_cold_record",
+      "mode": "rescue",
+      "before": {
+        "label": "기록국용으로 확보",
+        "preview": "가락 냉장창고에 남은 물자와 단서를 챙긴다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "이름을 확인하고 함께 움직인다",
+        "preview": "팔을 붙잡아 대피 줄 안으로 끌어들인다. 이동은 무거워지지만, 기록에 남길 이름이 살아난다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "분류 레일 사이의 추격음",
+        "gain_label": "물자와 단서",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_COLD_ALLOC",
+      "eventTitle": "의료 상자 분배",
+      "choiceId": "ch04_cold_locals",
+      "mode": "rescue",
+      "before": {
+        "label": "현지 난민에게 배분",
+        "preview": "의료 상자 분배 이후 현장 신뢰와 구조 명분을 얻는다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "손을 잡아 넘어지기 전에 세운다",
+        "preview": "사람을 먼저 세우면 길은 느려진다. 그래도 다음 장면에서 네 편에 서 줄 목소리가 생긴다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "분류 레일 사이의 추격음",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_LOBBY_MEET",
+      "eventTitle": "한소명의 안내",
+      "choiceId": "ch04_lobby_help",
+      "mode": "rescue",
+      "before": {
+        "label": "한소명의 안내를 받는다",
+        "preview": "한소명의 안내 이후 현장 신뢰와 구조 명분을 얻는다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "이름을 확인하고 함께 움직인다",
+        "preview": "도움이 필요한 쪽으로 몸을 돌린다. 물자는 줄어도 현장의 눈빛이 달라진다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "분류 레일 사이의 추격음",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_LOBBY_MEET",
+      "eventTitle": "한소명의 안내",
+      "choiceId": "ch04_lobby_solo",
+      "mode": "rescue",
+      "before": {
+        "label": "혼자 밀어붙인다",
+        "preview": "한소명의 안내 이후 다음 경로가 열린다. 대신 자동분류센터 로비를 돌아가는 시간이 길어진다."
+      },
+      "after": {
+        "label": "손을 잡아 넘어지기 전에 세운다",
+        "preview": "사람을 먼저 세우면 길은 느려진다. 그래도 다음 장면에서 네 편에 서 줄 목소리가 생긴다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "분류 레일 사이의 추격음",
+        "gain_label": "물류 명단",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_ROUTE_SELECTION",
+      "eventTitle": "판교 진입 분류",
+      "choiceId": "ch04_route_rail",
+      "mode": "retreat",
+      "before": {
+        "label": "수서 철도선을 복구한다",
+        "preview": "판교 진입 분류 이후 다음 경로가 열린다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "하역장 뒤쪽 통로로 몸을 빼낸다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "짧아진 동선",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_ROUTE_SELECTION",
+      "eventTitle": "판교 진입 분류",
+      "choiceId": "ch04_route_delivery",
+      "mode": "retreat",
+      "before": {
+        "label": "배송터널을 우선 개방한다",
+        "preview": "판교 진입 분류 이후 다음 경로가 열린다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "짧아진 동선",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_SECURITY_BADGES",
+      "eventTitle": "보안 사무실 탈취",
+      "choiceId": "ch04_badge_original",
+      "mode": "search",
+      "before": {
+        "label": "원본 배지를 회수한다",
+        "preview": "보안 사무실에 남은 물자와 단서를 챙긴다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "멈춘 컨베이어와 의료 상자 사이에 손을 넣는다",
+        "preview": "닫힌 서랍 하나를 더 열어 본다. 얻는 것은 작지만, 그만큼 뒤따라오는 소리도 가까워진다.",
+        "intent_tags": [
+          "단서",
+          "수색"
+        ],
+        "risk_label": "분류 레일 사이의 추격음",
+        "gain_label": "물자와 단서",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_SECURITY_BADGES",
+      "eventTitle": "보안 사무실 탈취",
+      "choiceId": "ch04_badge_forge",
+      "mode": "force",
+      "before": {
+        "label": "위조 배지를 찍어낸다",
+        "preview": "보안 사무실에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "분류 레일 사이의 추격음보다 먼저 통로를 지난다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_LINE_DECISION",
+      "eventTitle": "라인을 살릴 것인가",
+      "choiceId": "ch04_line_on",
+      "mode": "retreat",
+      "before": {
+        "label": "라인을 재가동한다",
+        "preview": "라인을 살릴 것인가 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_LINE_DECISION",
+      "eventTitle": "라인을 살릴 것인가",
+      "choiceId": "ch04_line_off",
+      "mode": "retreat",
+      "before": {
+        "label": "라인을 죽여 둔다",
+        "preview": "라인을 살릴 것인가 이후 다음 경로가 열린다. 기록국 신뢰와 명분이 흔들린다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_BOSS_PICKER",
+      "eventTitle": "피커",
+      "choiceId": "ch04_boss_clear",
+      "mode": "force",
+      "before": {
+        "label": "분류홀을 장악한다",
+        "preview": "피커의 시간을 줄이고 막힌 길을 연다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "멈추지 않고 안쪽으로 밀고 들어간다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "정면 노출",
+        "gain_label": "물류 명단",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_EXTRACTION",
+      "eventTitle": "판교 진입권",
+      "choiceId": "ch04_finish",
+      "mode": "retreat",
+      "before": {
+        "label": "철수 경로를 확정한다",
+        "preview": "배송 터널에서 다음 권역으로 넘어갈 명분을 확정한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "하역장 뒤쪽 통로로 몸을 빼낸다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_RAIL_JAM",
+      "eventTitle": "의료 상자 선로",
+      "choiceId": "ch04_rail_continue",
+      "mode": "retreat",
+      "before": {
+        "label": "보안 사무실로 이동",
+        "preview": "의료 상자 선로 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "짧아진 동선",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_SECURITY_SWEEP",
+      "eventTitle": "한소명 기록",
+      "choiceId": "ch04_security_clear",
+      "mode": "rescue",
+      "before": {
+        "label": "구역을 정리한다",
+        "preview": "한소명 기록 이후 현장 신뢰와 구조 명분을 얻는다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "손을 잡아 넘어지기 전에 세운다",
+        "preview": "팔을 붙잡아 대피 줄 안으로 끌어들인다. 이동은 무거워지지만, 기록에 남길 이름이 살아난다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_PRE_BOSS_CHECK",
+      "eventTitle": "라인 재가동 점검",
+      "choiceId": "ch04_prep_on",
+      "mode": "force",
+      "before": {
+        "label": "전력 재가동",
+        "preview": "라인 재가동 점검의 설비 통제권을 회복한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "분류 레일 사이의 추격음보다 먼저 통로를 지난다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물류 명단",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_PRE_BOSS_CHECK",
+      "eventTitle": "라인 재가동 점검",
+      "choiceId": "ch04_prep_hold",
+      "mode": "retreat",
+      "before": {
+        "label": "임시 차단 유지",
+        "preview": "패키지 분류 메인홀의 정면 충돌을 피하고 이동선을 보존한다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "하역장 뒤쪽 통로로 몸을 빼낸다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_VENDOR_BARTER",
+      "eventTitle": "현장 거래",
+      "choiceId": "ch04_vendor_trade",
+      "mode": "negotiate",
+      "before": {
+        "label": "거래를 성사시킨다",
+        "preview": "자동분류센터 로비에 남은 물자와 단서를 챙긴다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "목소리를 낮춰 조건을 꺼낸다",
+        "preview": "표식과 약속을 맞바꾼다. 통로는 열리지만 누구도 공짜로 문을 열어 주지 않는다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "분류 레일 사이의 추격음",
+        "gain_label": "물자와 단서",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_VENDOR_BARTER",
+      "eventTitle": "현장 거래",
+      "choiceId": "ch04_vendor_skip",
+      "mode": "negotiate",
+      "before": {
+        "label": "거절한다",
+        "preview": "현장 거래 이후 다음 경로가 열린다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "목소리를 낮춰 조건을 꺼낸다",
+        "preview": "상대가 숨긴 조건을 듣는다. 싸움은 피하지만 이후 선택의 문턱이 높아진다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "분류 레일 사이의 추격음",
+        "gain_label": "물류 명단",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_VENDOR_BARTER",
+      "eventTitle": "현장 거래",
+      "choiceId": "ch04_vendor_farm",
+      "mode": "negotiate",
+      "before": {
+        "label": "우회로를 연다",
+        "preview": "자동분류센터 로비에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "말을 아끼고 표식만 넘긴다",
+        "preview": "표식과 약속을 맞바꾼다. 통로는 열리지만 누구도 공짜로 문을 열어 주지 않는다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_VENDOR_BARTER",
+      "eventTitle": "현장 거래",
+      "choiceId": "ch04_vendor_repair_trade",
+      "mode": "negotiate",
+      "before": {
+        "label": "남은 사람을 본다",
+        "preview": "자동분류센터 로비에 남은 물자와 단서를 챙긴다. 탄약과 장비를 소모한다."
+      },
+      "after": {
+        "label": "말을 아끼고 표식만 넘긴다",
+        "preview": "표식과 약속을 맞바꾼다. 통로는 열리지만 누구도 공짜로 문을 열어 주지 않는다.",
+        "intent_tags": [
+          "협상",
+          "거래"
+        ],
+        "risk_label": "분류 레일 사이의 추격음",
+        "gain_label": "물자와 단서",
+        "cost_label": "탄약과 장비"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_EXTRACTION_PREP",
+      "eventTitle": "추출 정리",
+      "choiceId": "ch04_extract_sort",
+      "mode": "search",
+      "before": {
+        "label": "정리하고 이동한다",
+        "preview": "배송 터널에 남은 물자와 단서를 챙긴다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "문정 물류벨트의 낮은 서랍까지 뒤진다",
+        "preview": "무릎 아래까지 들어찬 먼지 속에서 손끝이 쓸 만한 것을 건진다. 대신 머문 자리의 흔적이 남는다.",
+        "intent_tags": [
+          "단서",
+          "수색"
+        ],
+        "risk_label": "분류 레일 사이의 추격음",
+        "gain_label": "물자와 단서",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_EXTRACTION_PREP",
+      "eventTitle": "추출 정리",
+      "choiceId": "ch04_extract_run",
+      "mode": "force",
+      "before": {
+        "label": "즉시 이탈한다",
+        "preview": "배송 터널에서 남은 시간을 지키며 벗어난다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "멈추지 않고 안쪽으로 밀고 들어간다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물류 명단",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_LOADING_AMBUSH",
+      "eventTitle": "하역 구역 매복",
+      "choiceId": "ch04_loading_clear",
+      "mode": "force",
+      "before": {
+        "label": "하역 구역 정리",
+        "preview": "하역 구역 매복의 시간을 줄이고 막힌 길을 연다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "시간을 버리지 않고 정면으로 건넌다",
+        "preview": "막힌 흐름을 힘으로 찢고 지나간다. 몇 초를 벌지만, 어깨 너머의 그림자도 함께 따라붙는다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "물류 명단",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_COLD_AUDIT",
+      "eventTitle": "냉장창고 점검",
+      "choiceId": "ch04_cold_audit",
+      "mode": "force",
+      "before": {
+        "label": "점검을 진행한다",
+        "preview": "가락 냉장창고에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "분류 레일 사이의 추격음보다 먼저 통로를 지난다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_COLD_AUDIT",
+      "eventTitle": "냉장창고 점검",
+      "choiceId": "ch04_cold_skip",
+      "mode": "retreat",
+      "before": {
+        "label": "빠르게 통과한다",
+        "preview": "냉장창고 점검 이후 다음 경로가 열린다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "하역장 뒤쪽 통로로 몸을 빼낸다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_LINE_PREP",
+      "eventTitle": "라인 준비",
+      "choiceId": "ch04_line_ready",
+      "mode": "retreat",
+      "before": {
+        "label": "안전 점검을 완료한다",
+        "preview": "패키지 분류 메인홀의 정면 충돌을 피하고 이동선을 보존한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_EXIT_CHECK",
+      "eventTitle": "철수 점검",
+      "choiceId": "ch04_exit_check",
+      "mode": "retreat",
+      "before": {
+        "label": "장비를 다시 묶는다",
+        "preview": "철수 점검 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "하역장 뒤쪽 통로로 몸을 빼낸다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_EXIT_CHECK",
+      "eventTitle": "철수 점검",
+      "choiceId": "ch04_exit_skip",
+      "mode": "retreat",
+      "before": {
+        "label": "바로 빠져나간다",
+        "preview": "배송 터널에서 남은 시간을 지키며 벗어난다. 대신 배송 터널을 돌아가는 시간이 길어진다."
+      },
+      "after": {
+        "label": "멈춘 컨베이어와 의료 상자 아래로 몸을 낮춘다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_LINE_REPAIR",
+      "eventTitle": "라인 전원 복구",
+      "choiceId": "ch04_line_repair_on",
+      "mode": "force",
+      "before": {
+        "label": "전원을 안정화한다",
+        "preview": "라인 전원 복구의 설비 통제권을 회복한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "분류 레일 사이의 추격음보다 먼저 통로를 지난다",
+        "preview": "막힌 흐름을 힘으로 찢고 지나간다. 몇 초를 벌지만, 어깨 너머의 그림자도 함께 따라붙는다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물류 명단",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_LINE_REPAIR",
+      "eventTitle": "라인 전원 복구",
+      "choiceId": "ch04_line_repair_bypass",
+      "mode": "retreat",
+      "before": {
+        "label": "부분 우회한다",
+        "preview": "패키지 분류 메인홀의 정면 충돌을 피하고 이동선을 보존한다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "하역장 뒤쪽 통로로 몸을 빼낸다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_TUNNEL_CACHE",
+      "eventTitle": "판교 진입 분류표",
+      "choiceId": "ch04_cache_open",
+      "mode": "force",
+      "before": {
+        "label": "은닉 물자를 연다",
+        "preview": "배송 터널에 남은 물자와 단서를 챙긴다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "멈추지 않고 안쪽으로 밀고 들어간다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "정면 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_TUNNEL_CACHE",
+      "eventTitle": "판교 진입 분류표",
+      "choiceId": "ch04_cache_skip",
+      "mode": "search",
+      "before": {
+        "label": "바로 이동한다",
+        "preview": "배송 터널에 남은 물자와 단서를 챙긴다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "물류 명단을 젖기 전에 챙긴다",
+        "preview": "닫힌 서랍 하나를 더 열어 본다. 얻는 것은 작지만, 그만큼 뒤따라오는 소리도 가까워진다.",
+        "intent_tags": [
+          "단서",
+          "수색"
+        ],
+        "risk_label": "분류 레일 사이의 추격음",
+        "gain_label": "물자와 단서",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH04",
+      "eventId": "EV_CH04_TUNNEL_CACHE",
+      "eventTitle": "판교 진입 분류표",
+      "choiceId": "ch04_cache_farm",
+      "mode": "retreat",
+      "before": {
+        "label": "우회로를 연다",
+        "preview": "배송 터널에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_ENTRY",
+      "eventTitle": "미러센터 접근",
+      "choiceId": "ch05_start",
+      "mode": "search",
+      "before": {
+        "label": "판교로 진입한다",
+        "preview": "미러센터 진입선과 공개 기준을 확인한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "공개 증거을 젖기 전에 챙긴다",
+        "preview": "무릎 아래까지 들어찬 먼지 속에서 손끝이 쓸 만한 것을 건진다. 대신 머문 자리의 흔적이 남는다.",
+        "intent_tags": [
+          "단서",
+          "수색"
+        ],
+        "risk_label": "서버실 깊은 곳의 감시선",
+        "gain_label": "공개 증거",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_LOBBY_MAPPING",
+      "eventTitle": "죽은 캠퍼스 로비",
+      "choiceId": "ch05_lobby_map",
+      "mode": "retreat",
+      "before": {
+        "label": "내부지도를 확보한다",
+        "preview": "죽은 캠퍼스 로비에 필요한 정보를 확보한다. 대신 캠퍼스 로비동을 돌아가는 시간이 길어진다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_LOBBY_MAPPING",
+      "eventTitle": "죽은 캠퍼스 로비",
+      "choiceId": "ch05_lobby_logs",
+      "mode": "force",
+      "before": {
+        "label": "보안 로그까지 긁어온다",
+        "preview": "캠퍼스 로비동에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "멈추지 않고 안쪽으로 밀고 들어간다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_SKYWALK",
+      "eventTitle": "공중 보행로 가든",
+      "choiceId": "ch05_skywalk_fast",
+      "mode": "force",
+      "before": {
+        "label": "상부로 강행한다",
+        "preview": "공중 보행로 가든의 시간을 줄이고 막힌 길을 연다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "서버실 깊은 곳의 감시선보다 먼저 통로를 지난다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "공개 증거",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_SKYWALK",
+      "eventTitle": "공중 보행로 가든",
+      "choiceId": "ch05_skywalk_down",
+      "mode": "retreat",
+      "before": {
+        "label": "하부 냉각 라인부터 돈다",
+        "preview": "공중 보행로 가든의 설비 통제권을 회복한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_COOLING_ROUTE",
+      "eventTitle": "냉각 루프 제어",
+      "choiceId": "ch05_cooling_stable",
+      "mode": "force",
+      "before": {
+        "label": "냉각 루프를 안정화한다",
+        "preview": "냉각설비실에 남은 물자와 단서를 챙긴다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "막힌 문틈을 어깨로 벌린다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "정면 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_COOLING_ROUTE",
+      "eventTitle": "냉각 루프 제어",
+      "choiceId": "ch05_cooling_bypass",
+      "mode": "retreat",
+      "before": {
+        "label": "배관을 우회만 한다",
+        "preview": "냉각설비실의 정면 충돌을 피하고 이동선을 보존한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_KIM_ARA",
+      "eventTitle": "김아라",
+      "choiceId": "ch05_ara_first",
+      "mode": "rescue",
+      "before": {
+        "label": "김아라를 먼저 구조한다",
+        "preview": "연구 격리실에 남은 물자와 단서를 챙긴다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "이름을 확인하고 함께 움직인다",
+        "preview": "팔을 붙잡아 대피 줄 안으로 끌어들인다. 이동은 무거워지지만, 기록에 남길 이름이 살아난다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "서버실 깊은 곳의 감시선",
+        "gain_label": "물자와 단서",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_KIM_ARA",
+      "eventTitle": "김아라",
+      "choiceId": "ch05_ara_wait",
+      "mode": "rescue",
+      "before": {
+        "label": "서버를 먼저 열고 돌아온다",
+        "preview": "김아라에 필요한 정보를 확보한다. 팀 긴장이 남는다."
+      },
+      "after": {
+        "label": "손을 잡아 넘어지기 전에 세운다",
+        "preview": "팔을 붙잡아 대피 줄 안으로 끌어들인다. 이동은 무거워지지만, 기록에 남길 이름이 살아난다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "서버실 깊은 곳의 감시선",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "흔들린 신뢰"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_DATA_ACCESS",
+      "eventTitle": "공개 자료 접속",
+      "choiceId": "ch05_data_record",
+      "mode": "search",
+      "before": {
+        "label": "기록국 독점으로 보관한다",
+        "preview": "공개 자료 접속에서 기록과 단서를 손에 넣는다. 기록국 신뢰와 명분이 흔들린다."
+      },
+      "after": {
+        "label": "판교 미러센터의 낮은 서랍까지 뒤진다",
+        "preview": "젖은 기록을 접어 품에 넣는다. 물방울이 바닥에 떨어지는 동안 뒤쪽 통로가 어두워진다.",
+        "intent_tags": [
+          "단서",
+          "수색"
+        ],
+        "risk_label": "서버실 깊은 곳의 감시선",
+        "gain_label": "물자와 단서",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_DATA_ACCESS",
+      "eventTitle": "공개 자료 접속",
+      "choiceId": "ch05_data_limited",
+      "mode": "rescue",
+      "before": {
+        "label": "제한 공개용 패키지로 만든다",
+        "preview": "공개 자료 접속에서 기록과 단서를 손에 넣는다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "손을 잡아 넘어지기 전에 세운다",
+        "preview": "도움이 필요한 쪽으로 몸을 돌린다. 물자는 줄어도 현장의 눈빛이 달라진다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "서버실 깊은 곳의 감시선",
+        "gain_label": "물자와 단서",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_DATA_ACCESS",
+      "eventTitle": "공개 자료 접속",
+      "choiceId": "ch05_data_broadcast",
+      "mode": "force",
+      "before": {
+        "label": "즉시 방송 송출 큐에 올린다",
+        "preview": "공개 자료 접속에서 기록과 단서를 손에 넣는다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "막힌 문틈을 어깨로 벌린다",
+        "preview": "막힌 흐름을 힘으로 찢고 지나간다. 몇 초를 벌지만, 어깨 너머의 그림자도 함께 따라붙는다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_BOSS_LINES",
+      "eventTitle": "미러 회선 결전",
+      "choiceId": "ch05_core_preserve",
+      "mode": "retreat",
+      "before": {
+        "label": "코어를 살리고 탈출한다",
+        "preview": "하부 비상벙커에서 남은 시간을 지키며 벗어난다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_BOSS_LINES",
+      "eventTitle": "미러 회선 결전",
+      "choiceId": "ch05_core_break",
+      "mode": "retreat",
+      "before": {
+        "label": "코어 일부를 파기하고 탈출한다",
+        "preview": "하부 비상벙커에서 남은 시간을 지키며 벗어난다. 팀 긴장이 남는다."
+      },
+      "after": {
+        "label": "냉각 라인 아래 통로로 몸을 빼낸다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_EXTRACTION",
+      "eventTitle": "남하 결정",
+      "choiceId": "ch05_finish",
+      "mode": "retreat",
+      "before": {
+        "label": "남하를 시작한다",
+        "preview": "하부 비상벙커에서 다음 권역으로 넘어갈 명분을 확정한다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_SIGNAL_RELAY",
+      "eventTitle": "독도 신호 정체",
+      "choiceId": "ch05_signal_boost",
+      "mode": "force",
+      "before": {
+        "label": "신호 증폭",
+        "preview": "독도 신호 정체의 설비 통제권을 회복한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "서버실 깊은 곳의 감시선보다 먼저 통로를 지난다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "공개 증거",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_SIGNAL_RELAY",
+      "eventTitle": "독도 신호 정체",
+      "choiceId": "ch05_signal_cut",
+      "mode": "retreat",
+      "before": {
+        "label": "간섭 차단",
+        "preview": "공중 보행로 가든의 정면 충돌을 피하고 이동선을 보존한다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "냉각 라인 아래 통로로 몸을 빼낸다",
+        "preview": "빛이 닿지 않는 곳으로 돌아간다. 위협은 늦춰지지만 경로의 확신도 함께 흐려진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_CONTAINMENT_BREACH",
+      "eventTitle": "공개 범위",
+      "choiceId": "ch05_breach_clear",
+      "mode": "rescue",
+      "before": {
+        "label": "격리 구역 정리",
+        "preview": "공개 범위 이후 현장 신뢰와 구조 명분을 얻는다. 부상 위험을 감수한다."
+      },
+      "after": {
+        "label": "사람을 먼저 끌어낸다",
+        "preview": "팔을 붙잡아 대피 줄 안으로 끌어들인다. 이동은 무거워지지만, 기록에 남길 이름이 살아난다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "서버실 깊은 곳의 감시선",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "느려진 이동"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_PREP_FINAL",
+      "eventTitle": "최종 준비",
+      "choiceId": "ch05_prep_ready",
+      "mode": "force",
+      "before": {
+        "label": "장비 재정비",
+        "preview": "최종 준비에 필요한 정보를 확보한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "막힌 문틈을 어깨로 벌린다",
+        "preview": "망설이는 시간을 버리고 몸부터 밀어 넣는다. 길은 빨리 열리지만, 모두가 네 위치를 알게 된다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "공개 증거",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_PREP_FINAL",
+      "eventTitle": "최종 준비",
+      "choiceId": "ch05_prep_rush",
+      "mode": "retreat",
+      "before": {
+        "label": "즉시 돌입",
+        "preview": "최종 준비 이후 다음 경로가 열린다. 대신 하부 비상벙커를 돌아가는 시간이 길어진다."
+      },
+      "after": {
+        "label": "냉각 라인 아래 통로로 몸을 빼낸다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_SECURITY_CONSOLE",
+      "eventTitle": "보안 제어 단말",
+      "choiceId": "ch05_console_manual",
+      "mode": "retreat",
+      "before": {
+        "label": "단말을 수동 조작",
+        "preview": "보안 제어 단말 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "냉각 경보와 차가운 유리문 아래로 몸을 낮춘다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_SECURITY_CONSOLE",
+      "eventTitle": "보안 제어 단말",
+      "choiceId": "ch05_console_auto",
+      "mode": "retreat",
+      "before": {
+        "label": "자동 재가동을 건다",
+        "preview": "보안 제어 단말 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_SERVER_PURGE",
+      "eventTitle": "서버 정리",
+      "choiceId": "ch05_server_purge",
+      "mode": "retreat",
+      "before": {
+        "label": "서버 흔적을 지운다",
+        "preview": "서버 정리 이후 다음 경로가 열린다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_SERVER_PURGE",
+      "eventTitle": "서버 정리",
+      "choiceId": "ch05_server_grab",
+      "mode": "search",
+      "before": {
+        "label": "자료 추가 확보",
+        "preview": "아크-P 서버홀에 남은 물자와 단서를 챙긴다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "인증 로그이 남은 쪽부터 더듬는다",
+        "preview": "무릎 아래까지 들어찬 먼지 속에서 손끝이 쓸 만한 것을 건진다. 대신 머문 자리의 흔적이 남는다.",
+        "intent_tags": [
+          "단서",
+          "수색"
+        ],
+        "risk_label": "서버실 깊은 곳의 감시선",
+        "gain_label": "물자와 단서",
+        "cost_label": "남은 체온"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_SERVER_PURGE",
+      "eventTitle": "서버 정리",
+      "choiceId": "ch05_server_loop",
+      "mode": "retreat",
+      "before": {
+        "label": "우회로를 연다",
+        "preview": "아크-P 서버홀에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "발자국을 지우며 옆길로 빠진다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_SERVER_PURGE",
+      "eventTitle": "서버 정리",
+      "choiceId": "ch05_server_diag_loop",
+      "mode": "rescue",
+      "before": {
+        "label": "남은 사람을 본다",
+        "preview": "서버 정리 이후 현장 신뢰와 구조 명분을 얻는다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "대피 줄을 끊기지 않게 붙든다",
+        "preview": "사람을 먼저 세우면 길은 느려진다. 그래도 다음 장면에서 네 편에 서 줄 목소리가 생긴다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_EXIT_PRESSURE",
+      "eventTitle": "출구 압박",
+      "choiceId": "ch05_exit_smoke",
+      "mode": "retreat",
+      "before": {
+        "label": "연막 투입",
+        "preview": "출구 압박 이후 다음 경로가 열린다. 대신 하부 비상벙커를 돌아가는 시간이 길어진다."
+      },
+      "after": {
+        "label": "냉각 경보와 차가운 유리문 아래로 몸을 낮춘다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_EXIT_PRESSURE",
+      "eventTitle": "출구 압박",
+      "choiceId": "ch05_exit_push",
+      "mode": "retreat",
+      "before": {
+        "label": "속도 유지",
+        "preview": "출구 압박 이후 다음 경로가 열린다. 부상 위험을 감수한다."
+      },
+      "after": {
+        "label": "냉각 라인 아래 통로로 몸을 빼낸다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_LOBBY_SCAN",
+      "eventTitle": "로비 스캔",
+      "choiceId": "ch05_scan_extend",
+      "mode": "force",
+      "before": {
+        "label": "스캔을 확장한다",
+        "preview": "캠퍼스 로비동에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "서버실 깊은 곳의 감시선보다 먼저 통로를 지난다",
+        "preview": "막힌 흐름을 힘으로 찢고 지나간다. 몇 초를 벌지만, 어깨 너머의 그림자도 함께 따라붙는다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_LOBBY_SCAN",
+      "eventTitle": "로비 스캔",
+      "choiceId": "ch05_scan_skip",
+      "mode": "retreat",
+      "before": {
+        "label": "바로 이동한다",
+        "preview": "로비 스캔 이후 다음 경로가 열린다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "냉각 라인 아래 통로로 몸을 빼낸다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_LOBBY_SCAN",
+      "eventTitle": "로비 스캔",
+      "choiceId": "ch05_scan_loop",
+      "mode": "retreat",
+      "before": {
+        "label": "우회로를 연다",
+        "preview": "캠퍼스 로비동에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "냉각 라인 아래 통로로 몸을 빼낸다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "물자와 단서",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_LOBBY_SCAN",
+      "eventTitle": "로비 스캔",
+      "choiceId": "ch05_scan_rescue_loop",
+      "mode": "rescue",
+      "before": {
+        "label": "남은 사람을 본다",
+        "preview": "로비 스캔 이후 현장 신뢰와 구조 명분을 얻는다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "사람을 먼저 끌어낸다",
+        "preview": "도움이 필요한 쪽으로 몸을 돌린다. 물자는 줄어도 현장의 눈빛이 달라진다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_COOLING_AMBUSH",
+      "eventTitle": "냉각실 매복",
+      "choiceId": "ch05_cooling_clear",
+      "mode": "rescue",
+      "before": {
+        "label": "통로를 정리한다",
+        "preview": "냉각실 매복 이후 현장 신뢰와 구조 명분을 얻는다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "이름을 확인하고 함께 움직인다",
+        "preview": "사람을 먼저 세우면 길은 느려진다. 그래도 다음 장면에서 네 편에 서 줄 목소리가 생긴다.",
+        "intent_tags": [
+          "구조",
+          "신뢰"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "신뢰와 명분",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_LOBBY_CHECKPOINT",
+      "eventTitle": "로비 검문",
+      "choiceId": "ch05_lobby_forge",
+      "mode": "retreat",
+      "before": {
+        "label": "기록을 위조한다",
+        "preview": "로비 검문 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "냉각 라인 아래 통로로 몸을 빼낸다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_LOBBY_CHECKPOINT",
+      "eventTitle": "로비 검문",
+      "choiceId": "ch05_lobby_bypass",
+      "mode": "retreat",
+      "before": {
+        "label": "우회로를 찾는다",
+        "preview": "캠퍼스 로비동의 정면 충돌을 피하고 이동선을 보존한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "냉각 라인 아래 통로로 몸을 빼낸다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_COOLING_BREACH",
+      "eventTitle": "냉각설비 과열",
+      "choiceId": "ch05_cooling_break",
+      "mode": "force",
+      "before": {
+        "label": "과열체를 제거한다",
+        "preview": "냉각설비 과열의 시간을 줄이고 막힌 길을 연다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "서버실 깊은 곳의 감시선보다 먼저 통로를 지난다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "공개 증거",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_DATA_SANITIZE",
+      "eventTitle": "자료 정리",
+      "choiceId": "ch05_data_sanitize",
+      "mode": "force",
+      "before": {
+        "label": "정리를 완료한다",
+        "preview": "아크-P 서버홀에 남은 물자와 단서를 챙긴다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "막힌 문틈을 어깨로 벌린다",
+        "preview": "막힌 흐름을 힘으로 찢고 지나간다. 몇 초를 벌지만, 어깨 너머의 그림자도 함께 따라붙는다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "물자와 단서",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_COOLING_BREAK",
+      "eventTitle": "냉각 구간 폭주",
+      "choiceId": "ch05_cooling_continue",
+      "mode": "retreat",
+      "before": {
+        "label": "연구 격리실로 이동",
+        "preview": "냉각 구간 폭주 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "냉각 경보와 차가운 유리문 아래로 몸을 낮춘다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "짧아진 동선",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_ARC_RELAY",
+      "eventTitle": "릴레이 정리",
+      "choiceId": "ch05_relay_lock",
+      "mode": "force",
+      "before": {
+        "label": "릴레이 봉인",
+        "preview": "릴레이 정리의 설비 통제권을 회복한다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "멈추지 않고 안쪽으로 밀고 들어간다",
+        "preview": "숨을 고를 틈 없이 통과한다. 성공하면 빠르지만 실패하면 돌아설 공간이 사라진다.",
+        "intent_tags": [
+          "강행",
+          "노출"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "공개 증거",
+        "cost_label": "커진 발소리"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_ARC_RELAY",
+      "eventTitle": "릴레이 정리",
+      "choiceId": "ch05_relay_bypass",
+      "mode": "retreat",
+      "before": {
+        "label": "릴레이 우회",
+        "preview": "아크-P 서버홀의 정면 충돌을 피하고 이동선을 보존한다. 오염 부담이 커진다."
+      },
+      "after": {
+        "label": "냉각 라인 아래 통로로 몸을 빼낸다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "오염 노출",
+        "gain_label": "거리 확보",
+        "cost_label": "젖은 상처와 오염"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_CORE_PREP",
+      "eventTitle": "코어 방호 준비",
+      "choiceId": "ch05_core_prep",
+      "mode": "retreat",
+      "before": {
+        "label": "방호 준비",
+        "preview": "코어 방호 준비 이후 다음 경로가 열린다. 추가 위험은 낮지만 결정의 책임이 뒤로 밀린다."
+      },
+      "after": {
+        "label": "빛이 닿지 않는 선을 따라 물러난다",
+        "preview": "정면을 포기하고 낮은 길을 잡는다. 살아 남을 여지는 커지지만, 목적지까지의 시간이 길어진다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "길 잃음",
+        "gain_label": "거리 확보",
+        "cost_label": "늘어난 이동 시간"
+      }
+    },
+    {
+      "chapterId": "CH05",
+      "eventId": "EV_CH05_CORE_PREP",
+      "eventTitle": "코어 방호 준비",
+      "choiceId": "ch05_core_rush",
+      "mode": "retreat",
+      "before": {
+        "label": "내부로 바로 진입",
+        "preview": "코어 방호 준비 이후 다음 경로가 열린다. 소음이 올라 근처 반응이 빨라진다."
+      },
+      "after": {
+        "label": "냉각 경보와 차가운 유리문 아래로 몸을 낮춘다",
+        "preview": "발자국을 덮고 몸을 빼낸다. 지금은 멀어질 수 있지만, 챙기지 못한 것이 뒤에 남는다.",
+        "intent_tags": [
+          "우회",
+          "거리 확보"
+        ],
+        "risk_label": "추격 반응",
+        "gain_label": "거리 확보",
+        "cost_label": "커진 발소리"
+      }
+    }
+  ],
+  "remainingBannedHits": []
+}

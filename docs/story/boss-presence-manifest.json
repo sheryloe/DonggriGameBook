@@ -1,0 +1,849 @@
+{
+  "generated_by": "scripts/story/boss-presence-manifest.mjs",
+  "note": "보스가 본문에 이름조차 없는 자리. 문장은 canon 소유이므로 발주만 한다. fight_lines 에 그 전투 이벤트가 지금 무엇을 말하고 있는지를 그대로 담았다 - 대부분 추상적인 결전 서술이라 무엇과 싸우는지가 없다.",
+  "derivation": "챕터의 보스는 그 챕터 전투 이벤트의 combat.boss_id 다. 레지스트리의 introduced_in 으로 유도하면 P1 에서 틀린다 - CH01 은 일반 적도 함께 도입하므로 erosion_baic 이 나오고, 실제 보스 editing_aberration 은 유일하게 본문에 이름이 있는 항목이다.",
+  "counted_surfaces": [
+    "title",
+    "summary",
+    "carry_line",
+    "scene_blocks[].lines",
+    "scene_blocks[].emphasis",
+    "choices[].label",
+    "choices[].preview"
+  ],
+  "totals": {
+    "bosses": 20,
+    "named_in_prose": 20,
+    "absent": 0
+  },
+  "rows": [
+    {
+      "chapter": "ch01",
+      "boss_id": "editing_aberration",
+      "name_ko": "편집괴",
+      "name_en": "",
+      "registry_introduced_in": "CH01",
+      "fight_event": "EV_CH01_BOSS_BROADCAST",
+      "no_fight_by_canon": false,
+      "fight_event_type": "boss",
+      "appearances": 10,
+      "appearance_sites": [
+        "EV_CH01_BOSS_BROADCAST.title",
+        "EV_CH01_BOSS_BROADCAST.summary",
+        "EV_CH01_BOSS_BROADCAST.block[0][1]",
+        "EV_CH01_BOSS_BROADCAST.block[1].emphasis"
+      ],
+      "fight_summary": "편집괴가 송출실을 막는다. 살아 있는 방송과 회수한 기록을 지키려면 소음이 가득한 스튜디오를 통과해야 한다.",
+      "fight_lines": [
+        {
+          "where": "block[0][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "스튜디오 스피커마다 잘린 문장이 겹쳐 울린다."
+        },
+        {
+          "where": "block[0][1]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "편집괴는 소리를 따라 몸을 세우고 송출 콘솔 앞을 막아선다."
+        },
+        {
+          "where": "block[1][0]",
+          "kind": "dialogue",
+          "speaker_id": "npc_yoon_haein",
+          "text": "괴물보다 스피커부터 봐."
+        },
+        {
+          "where": "block[1][1]",
+          "kind": "dialogue",
+          "speaker_id": "npc_yoon_haein",
+          "text": "우리가 살린 목소리를 저 소음 속에 다시 묻히게 두면 안 돼."
+        },
+        {
+          "where": "block[2][0]",
+          "kind": "system",
+          "speaker_id": "",
+          "text": "승리하면 방송 기록 1건과 탈출 준비 상태가 확정된다."
+        }
+      ]
+    },
+    {
+      "chapter": "ch02",
+      "boss_id": "sluice_sac_cheongeum",
+      "name_ko": "수문 포낭체 청음",
+      "name_en": "",
+      "registry_introduced_in": "CH02",
+      "fight_event": "EV_CH02_SLUICE_BOSS",
+      "no_fight_by_canon": false,
+      "fight_event_type": "boss",
+      "appearances": 1,
+      "appearance_sites": [
+        "EV_CH02_SLUICE_BOSS.block[0][0]"
+      ],
+      "fight_summary": "청음이 배수문 통제실을 막는다. 앞서 정한 개방·잠금 원칙을 지킨 채 퇴로를 확정해야 한다.",
+      "fight_lines": [
+        {
+          "where": "block[0][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "수문 포낭체 청음이 물속 진동을 읽고 제어반 앞에 몸을 세운다."
+        },
+        {
+          "where": "block[0][1]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "열린 수문과 잠긴 수문이 서로 다른 소리로 울린다."
+        },
+        {
+          "where": "block[1][0]",
+          "kind": "dialogue",
+          "speaker_id": "npc_jung_noah",
+          "text": "저건 물소리로 우리 위치를 읽어."
+        },
+        {
+          "where": "block[1][1]",
+          "kind": "dialogue",
+          "speaker_id": "npc_jung_noah",
+          "text": "싸움이 끝나면 문을 열지 닫을지도 바로 확정해야 해."
+        },
+        {
+          "where": "block[2][0]",
+          "kind": "system",
+          "speaker_id": "",
+          "text": "승리 뒤 선택한 접근선과 탈출 준비 상태가 저장된다."
+        }
+      ]
+    },
+    {
+      "chapter": "ch03",
+      "boss_id": "vista_amalgam_glassgarden",
+      "name_ko": "전망 접합체 유리정원",
+      "name_en": "",
+      "registry_introduced_in": "CH03",
+      "fight_event": "EV_CH03_BOSS_GARDEN",
+      "no_fight_by_canon": false,
+      "fight_event_type": "boss",
+      "appearances": 1,
+      "appearance_sites": [
+        "EV_CH03_BOSS_GARDEN.block[0][0]"
+      ],
+      "fight_summary": "유리온실의 군락체가 중계 렌즈와 데이터 키 파편을 감싸고 있다. 전력과 구조 선택을 지킨 채 온실 출구를 열어야 한다.",
+      "fight_lines": [
+        {
+          "where": "block[0][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "관수관이 박동할 때마다 전망 접합체 유리정원의 뿌리가 유리 바닥 아래에서 솟는다."
+        },
+        {
+          "where": "block[0][1]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "중계 렌즈는 덩굴 한가운데서 희미한 송신광을 되쏜다."
+        },
+        {
+          "where": "block[1][0]",
+          "kind": "dialogue",
+          "speaker_id": "npc_ryu_seon",
+          "text": "렌즈를 깨뜨리면 길은 빨리 열립니다. 다음 도시와 연결할 방법은 사라집니다."
+        },
+        {
+          "where": "block[1][1]",
+          "kind": "dialogue",
+          "speaker_id": "npc_ryu_seon",
+          "text": "전력선을 살리셨다면 지금 그 선택값을 받아내실 때입니다."
+        },
+        {
+          "where": "block[2][0]",
+          "kind": "system",
+          "speaker_id": "",
+          "text": "승리 시 중계 렌즈 1개와 데이터 키 파편 1개가 확정된다."
+        }
+      ]
+    },
+    {
+      "chapter": "ch04",
+      "boss_id": "picker_prime",
+      "name_ko": "자동분류 접합체 피커",
+      "name_en": "",
+      "registry_introduced_in": "CH04",
+      "fight_event": "EV_CH04_BOSS_PICKER",
+      "no_fight_by_canon": false,
+      "fight_event_type": "boss",
+      "appearances": 1,
+      "appearance_sites": [
+        "EV_CH04_BOSS_PICKER.block[0][0]"
+      ],
+      "fight_summary": "피커는 패키지 분류 메인홀을 막아 선 괴물이 아니라, 의료 상자와 생존자 명단을 같은 속도로 삼키는 고장난 라인이다. 집게선이 내려올 때마다 누군가의 약과 누군가의 이름이 서로 바뀐다.",
+      "fight_lines": [
+        {
+          "where": "block[0][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "패키지 분류 메인홀 안쪽에서 자동분류 접합체 피커의 스캐너 빛이 칼날보다 먼저 도착했다."
+        },
+        {
+          "where": "block[0][1]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "집게선은 서지훈을 노리기 전에 의료 상자와 생존자 팔찌를 같은 칸에 밀어 넣었다. 피커의 약점은 철판이 아니라 순서표였다."
+        },
+        {
+          "where": "block[1][0]",
+          "kind": "dialogue",
+          "speaker_id": "npc_han_somyeong",
+          "text": "때려 부수면 길은 열려. 그런데 어느 칸을 먼저 살렸는지는 기록에 남아."
+        },
+        {
+          "where": "block[1][1]",
+          "kind": "dialogue",
+          "speaker_id": "npc_han_somyeong",
+          "text": "저 라인은 사람을 죽이는 게 아니라, 사람이 서로를 뒤로 미루게 만들어."
+        },
+        {
+          "where": "block[2][0]",
+          "kind": "system",
+          "speaker_id": "",
+          "text": "컨베이어의 마지막 금속음은 보급품의 무게와 놓친 명단의 무게를 같이 세었다."
+        }
+      ]
+    },
+    {
+      "chapter": "ch05",
+      "boss_id": "mirror_core_lines",
+      "name_ko": "미러코어 접합체 회선",
+      "name_en": "",
+      "registry_introduced_in": "CH05",
+      "fight_event": "EV_CH05_BOSS_LINES",
+      "no_fight_by_canon": false,
+      "fight_event_type": "boss",
+      "appearances": 1,
+      "appearance_sites": [
+        "EV_CH05_BOSS_LINES.block[0][0]"
+      ],
+      "fight_summary": "라인 키퍼가 하강 코어를 감싼다. 코어를 보존하면 다음 관문의 구조를 지키고, 파괴하면 숨은 증거를 얻는 대신 긴장 2가 남는다.",
+      "fight_lines": [
+        {
+          "where": "block[0][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "코어를 감싼 광섬유가 미러코어 접합체 회선의 팔다리처럼 천장까지 뻗는다."
+        },
+        {
+          "where": "block[0][1]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "하강 관문 표시가 보존과 긴급 파괴 두 경로로 갈라진다."
+        },
+        {
+          "where": "block[1][0]",
+          "kind": "dialogue",
+          "speaker_id": "npc_yoon_haein",
+          "text": "코어 회선이 살아 있으면 다음 문을 읽을 수 있어."
+        },
+        {
+          "where": "block[1][1]",
+          "kind": "dialogue",
+          "speaker_id": "npc_yoon_haein",
+          "text": "부수면 숨긴 게 나오는 대신 그 아래 길이 상해."
+        },
+        {
+          "where": "block[2][0]",
+          "kind": "system",
+          "speaker_id": "",
+          "text": "고른 코어 상태와 탈출 채비는 그대로 기록에 오른다."
+        }
+      ]
+    },
+    {
+      "chapter": "ch06",
+      "boss_id": "gate_mauler",
+      "name_ko": "관문 압쇄체",
+      "name_en": "",
+      "registry_introduced_in": "CH06",
+      "fight_event": "EV_CH06_BOSS",
+      "no_fight_by_canon": false,
+      "fight_event_type": "combat",
+      "appearances": 1,
+      "appearance_sites": [
+        "EV_CH06_BOSS.block[0][0]"
+      ],
+      "fight_summary": "도장을 받지 못한 줄이 하강 관문 앞에서 무너진다. 여기서 누구를 먼저 통과시켰는지가 그대로 되돌아온다.",
+      "fight_lines": [
+        {
+          "where": "block[0][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "관문 압쇄체는 문을 부수지 않는다. 문 앞에 선 줄을 부순다."
+        },
+        {
+          "where": "block[1][0]",
+          "kind": "dialogue",
+          "speaker_id": "npc_do_jaeyoon",
+          "text": "수문은 이겨도 그대로 내려가고."
+        },
+        {
+          "where": "block[1][1]",
+          "kind": "dialogue",
+          "speaker_id": "npc_do_jaeyoon",
+          "text": "어느 칸을 닫았는지는 장부에 남고."
+        },
+        {
+          "where": "block[2][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "도재윤은 승리보다 결과 문장이 더 오래 남는다는 걸 알고 있었다."
+        }
+      ]
+    },
+    {
+      "chapter": "ch07",
+      "boss_id": "red_tracker",
+      "name_ko": "적색 추적자",
+      "name_en": "",
+      "registry_introduced_in": "CH07",
+      "fight_event": "EV_CH07_BOSS",
+      "no_fight_by_canon": false,
+      "fight_event_type": "combat",
+      "appearances": 1,
+      "appearance_sites": [
+        "EV_CH07_BOSS.block[0][0]"
+      ],
+      "fight_summary": "적색 회랑의 누적 선택이 마지막 충돌로 응축된다.",
+      "fight_lines": [
+        {
+          "where": "block[0][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "적색 추적자는 앞을 막지 않는다. 뒤처진 쪽부터 지운다."
+        },
+        {
+          "where": "block[1][0]",
+          "kind": "dialogue",
+          "speaker_id": "npc_jung_noah",
+          "text": "추적 지수 셋까지는 경광등 사이로 뛰어."
+        },
+        {
+          "where": "block[1][1]",
+          "kind": "dialogue",
+          "speaker_id": "npc_jung_noah",
+          "text": "넷부터는 문이 닫혀. 그땐 쫓아온 쪽 번호부터 주워."
+        },
+        {
+          "where": "block[2][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "유민하는 승리보다 결과 문장이 더 오래 남는다는 걸 알고 있었다."
+        }
+      ]
+    },
+    {
+      "chapter": "ch08",
+      "boss_id": "seal_guardian",
+      "name_ko": "인장 수호체",
+      "name_en": "",
+      "registry_introduced_in": "CH08",
+      "fight_event": "EV_CH08_BOSS",
+      "no_fight_by_canon": false,
+      "fight_event_type": "combat",
+      "appearances": 1,
+      "appearance_sites": [
+        "EV_CH08_BOSS.block[0][0]"
+      ],
+      "fight_summary": "브로커 심야시장의 누적 선택이 마지막 충돌로 응축된다.",
+      "fight_lines": [
+        {
+          "where": "block[0][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "인장 수호체는 도장이 찍힌 것만 사람으로 셌다."
+        },
+        {
+          "where": "block[1][0]",
+          "kind": "dialogue",
+          "speaker_id": "npc_han_somyeong",
+          "text": "이겨도 상자는 안 줄어. 태그만 늘지."
+        },
+        {
+          "where": "block[1][1]",
+          "kind": "dialogue",
+          "speaker_id": "npc_han_somyeong",
+          "text": "뭘 대가로 적을지는 네가 고르는 건데."
+        },
+        {
+          "where": "block[2][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "한소명은 승리보다 결과 문장이 더 오래 남는다는 걸 알고 있었다."
+        }
+      ]
+    },
+    {
+      "chapter": "ch09",
+      "boss_id": "smoke_warehouse_mass",
+      "name_ko": "연기 창고군",
+      "name_en": "",
+      "registry_introduced_in": "CH09",
+      "fight_event": "EV_CH09_BOSS",
+      "no_fight_by_canon": false,
+      "fight_event_type": "combat",
+      "appearances": 1,
+      "appearance_sites": [
+        "EV_CH09_BOSS.block[0][0]"
+      ],
+      "fight_summary": "좌석, 보급, 증언을 어떻게 묶었는지가 마지막 적재 붕괴를 부르는 방식으로 되돌아온다.",
+      "fight_lines": [
+        {
+          "where": "block[0][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "연기 저장고의 마지막 충돌은 총이 아니라 연기 창고군이 밀어 올린 줄과 명단, 상자와 손목띠가 한꺼번에 뒤엉키는 붕괴였다."
+        },
+        {
+          "where": "block[1][0]",
+          "kind": "dialogue",
+          "speaker_id": "npc_lee_soran",
+          "text": "연기 셋 이하이거나 좌석 여력 둘 이상이면 정면 배출이 가능해."
+        },
+        {
+          "where": "block[1][1]",
+          "kind": "dialogue",
+          "speaker_id": "npc_lee_soran",
+          "text": "아니면 마지막 배송표만이라도 밖으로 보내."
+        },
+        {
+          "where": "block[2][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "누가 먼저 넘어지고 누가 문턱을 붙잡는지가 저장고 전체의 결론이 됐다."
+        }
+      ]
+    },
+    {
+      "chapter": "ch10",
+      "boss_id": "sinking_dock_hauler",
+      "name_ko": "침하 하역귀",
+      "name_en": "",
+      "registry_introduced_in": "CH10",
+      "fight_event": "EV_CH10_BOSS",
+      "no_fight_by_canon": false,
+      "fight_event_type": "combat",
+      "appearances": 1,
+      "appearance_sites": [
+        "EV_CH10_BOSS.block[0][0]"
+      ],
+      "fight_summary": "최종 기준으로 갈라진 줄과 선실, 증언 장비가 동시에 무너지기 시작한다.",
+      "fight_lines": [
+        {
+          "where": "block[0][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "침하 항만의 마지막 충돌은 침하 하역귀보다 먼저 무너지는 부두와, 그 위에서 서로 다른 기준으로 갈라진 줄이 만들어 냈다."
+        },
+        {
+          "where": "block[1][0]",
+          "kind": "dialogue",
+          "speaker_id": "npc_seo_jinseo",
+          "text": "여기서 버틴다고 해서 모두 태울 수 있는 건 아니야"
+        },
+        {
+          "where": "block[1][1]",
+          "kind": "dialogue",
+          "speaker_id": "npc_seo_jinseo",
+          "text": "다만 누구를 남기고 무엇을 기록으로 남길지는 끝까지 붙들 수 있어."
+        },
+        {
+          "where": "block[2][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "부두 끝의 물결이 기준 문장을 한 줄씩 갉아먹고 있었다."
+        }
+      ]
+    },
+    {
+      "chapter": "ch11",
+      "boss_id": "rail_guide",
+      "name_ko": "레일 인도자",
+      "name_en": "",
+      "registry_introduced_in": "CH11",
+      "fight_event": "EV_CH11_BOSS",
+      "no_fight_by_canon": false,
+      "fight_event_type": "combat",
+      "appearances": 1,
+      "appearance_sites": [
+        "EV_CH11_BOSS.block[0][0]"
+      ],
+      "fight_summary": "천 개의 차선이 한꺼번에 꺼진다. 중계기 코어에 남은 전력은 한 번만 더 쓸 수 있다.",
+      "fight_lines": [
+        {
+          "where": "block[0][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "레일 인도자는 길을 안내하는 것이 아니라 어느 차선을 비울지 골랐다."
+        },
+        {
+          "where": "block[1][0]",
+          "kind": "dialogue",
+          "speaker_id": "npc_park_isaac",
+          "text": "교전에서 이겨도 손실 항목은 그대로 남아. 일지에 칸이 따로 있어."
+        },
+        {
+          "where": "block[1][1]",
+          "kind": "dialogue",
+          "speaker_id": "npc_park_isaac",
+          "text": "어느 항목을 일지에 올릴지는 네가 정해."
+        },
+        {
+          "where": "block[2][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "박이삭은 승리보다 결과 문장이 더 오래 남는다는 걸 알고 있었다."
+        }
+      ]
+    },
+    {
+      "chapter": "ch12",
+      "boss_id": "resonance_priest",
+      "name_ko": "편향기지 접합체 잔향",
+      "name_en": "",
+      "registry_introduced_in": "CH12",
+      "fight_event": "EV_CH12_BOSS",
+      "no_fight_by_canon": false,
+      "fight_event_type": "combat",
+      "appearances": 1,
+      "appearance_sites": [
+        "EV_CH12_BOSS.block[0][0]"
+      ],
+      "fight_summary": "편향 기지의 누적 선택이 마지막 충돌로 응축된다.",
+      "fight_lines": [
+        {
+          "where": "block[0][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "편향기지 접합체 잔향은 같은 이름을 두 번 불러 뒤에 선 쪽을 지웠다."
+        },
+        {
+          "where": "block[1][0]",
+          "kind": "dialogue",
+          "speaker_id": "npc_nam_suryeon",
+          "text": "이긴 쪽 화면에도 끊긴 자리는 남아. 릴은 그걸 안 지워."
+        },
+        {
+          "where": "block[1][1]",
+          "kind": "dialogue",
+          "speaker_id": "npc_nam_suryeon",
+          "text": "대신 누가 편향의 피해를 떠안았는지는 네 기록에 남겨야 한다."
+        },
+        {
+          "where": "block[2][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "남수련은 승리보다 결과 문장이 더 오래 남는다는 걸 알고 있었다."
+        }
+      ]
+    },
+    {
+      "chapter": "ch13",
+      "boss_id": "white_yard_tower",
+      "name_ko": "백색 견인체",
+      "name_en": "",
+      "registry_introduced_in": "CH13",
+      "fight_event": "EV_CH13_BOSS",
+      "no_fight_by_canon": false,
+      "fight_event_type": "combat",
+      "appearances": 1,
+      "appearance_sites": [
+        "EV_CH13_BOSS.block[0][0]"
+      ],
+      "fight_summary": "백색 기록의 누적 선택이 마지막 충돌로 응축된다.",
+      "fight_lines": [
+        {
+          "where": "block[0][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "백색 견인체는 얼어붙은 기록을 통째로 끌고 갔다."
+        },
+        {
+          "where": "block[1][0]",
+          "kind": "dialogue",
+          "speaker_id": "npc_oh_gyeongtae",
+          "text": "이겨도 온도는 안 돌아와. 녹은 건 정확히 그만큼 녹은 거야."
+        },
+        {
+          "where": "block[1][1]",
+          "kind": "dialogue",
+          "speaker_id": "npc_oh_gyeongtae",
+          "text": "보관하지 못한 이름까지 기록할지는 네 몫으로 남는다."
+        },
+        {
+          "where": "block[2][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "오경태는 승리보다 결과 문장이 더 오래 남는다는 걸 알고 있었다."
+        }
+      ]
+    },
+    {
+      "chapter": "ch14",
+      "boss_id": "mist_transformer",
+      "name_ko": "변압수",
+      "name_en": "",
+      "registry_introduced_in": "CH14",
+      "fight_event": null,
+      "no_fight_by_canon": true,
+      "fight_event_type": "",
+      "appearances": 1,
+      "appearance_sites": [
+        "EV_CH14_ENTRY.block[1][1]"
+      ],
+      "fight_summary": "",
+      "fight_lines": []
+    },
+    {
+      "chapter": "ch15",
+      "boss_id": "quarantine_sentinel",
+      "name_ko": "파수 사령체",
+      "name_en": "",
+      "registry_introduced_in": "CH15",
+      "fight_event": "EV_CH15_BOSS",
+      "no_fight_by_canon": false,
+      "fight_event_type": "combat",
+      "appearances": 1,
+      "appearance_sites": [
+        "EV_CH15_BOSS.block[0][0]"
+      ],
+      "fight_summary": "봉인 중계선의 누적 선택이 마지막 충돌로 응축된다.",
+      "fight_lines": [
+        {
+          "where": "block[0][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "파수 사령체는 봉인을 지키는 것이 아니라 봉인 밖을 세지 않았다."
+        },
+        {
+          "where": "block[1][0]",
+          "kind": "dialogue",
+          "speaker_id": "npc_nam_suryeon",
+          "text": "중계는 이겨도 끊긴 구간을 메우지 않아. 그 자리에 이름이 남지."
+        },
+        {
+          "where": "block[1][1]",
+          "kind": "dialogue",
+          "speaker_id": "npc_nam_suryeon",
+          "text": "끝내 넘기지 못한 대가를 인계서에 적을지는 네가 정한다."
+        },
+        {
+          "where": "block[2][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "남수련은 승리보다 결과 문장이 더 오래 남는다는 걸 알고 있었다."
+        }
+      ]
+    },
+    {
+      "chapter": "ch16",
+      "boss_id": "harbor_reclaimer",
+      "name_ko": "항만 회수체",
+      "name_en": "",
+      "registry_introduced_in": "CH16",
+      "fight_event": "EV_CH16_BOSS",
+      "no_fight_by_canon": false,
+      "fight_event_type": "combat",
+      "appearances": 1,
+      "appearance_sites": [
+        "EV_CH16_BOSS.block[0][0]"
+      ],
+      "fight_summary": "서진서가 완장을 푼다. 균열 항만 인수대에서 이 줄을 이어 세울 사람이 정해진다.",
+      "fight_lines": [
+        {
+          "where": "block[0][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "항만 회수체는 부서진 것을 거두는 척하며 아직 서 있는 것까지 걷어 갔다."
+        },
+        {
+          "where": "block[1][0]",
+          "kind": "dialogue",
+          "speaker_id": "npc_seo_jinseo",
+          "text": "이겨도 잃은 무게는 안 돌아와."
+        },
+        {
+          "where": "block[1][1]",
+          "kind": "dialogue",
+          "speaker_id": "npc_seo_jinseo",
+          "text": "어느 무게를 장부에 적을지는 네 몫이야."
+        },
+        {
+          "where": "block[2][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "서진서는 승리보다 결과 문장이 더 오래 남는다는 걸 알고 있었다."
+        }
+      ]
+    },
+    {
+      "chapter": "ch17",
+      "boss_id": "fragment_gate_breaker",
+      "name_ko": "수문 분쇄체",
+      "name_en": "",
+      "registry_introduced_in": "CH17",
+      "fight_event": "EV_CH17_BOSS",
+      "no_fight_by_canon": false,
+      "fight_event_type": "combat",
+      "appearances": 1,
+      "appearance_sites": [
+        "EV_CH17_BOSS.block[0][0]"
+      ],
+      "fight_summary": "정격 120, 명단 120, 실인원 152. 파편 수문에서는 문을 여는 순서가 곧 사람의 생존 순서가 된다.",
+      "fight_lines": [
+        {
+          "where": "block[0][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "수문 분쇄체는 문을 여는 것이 아니라 문틀째 밀어 순서를 없앴다."
+        },
+        {
+          "where": "block[1][0]",
+          "kind": "dialogue",
+          "speaker_id": "npc_shin_dogyeom",
+          "text": "서진서가 이기고도 완장을 내려놨다."
+        },
+        {
+          "where": "block[1][1]",
+          "kind": "dialogue",
+          "speaker_id": "npc_shin_dogyeom",
+          "text": "인계 문서에 무엇을 적을지는 네가 고른다."
+        },
+        {
+          "where": "block[2][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "신도겸은 승리보다 결과 문장이 더 오래 남는다는 걸 알고 있었다."
+        }
+      ]
+    },
+    {
+      "chapter": "ch18",
+      "boss_id": "salt_ration_wretch",
+      "name_ko": "염정 배급체",
+      "name_en": "",
+      "registry_introduced_in": "CH18",
+      "fight_event": "EV_CH18_BOSS",
+      "no_fight_by_canon": false,
+      "fight_event_type": "combat",
+      "appearances": 1,
+      "appearance_sites": [
+        "EV_CH18_BOSS.block[0][0]"
+      ],
+      "fight_summary": "소금 정거장의 청문 질서와 증언 화면, 대기열이 한꺼번에 무너지기 시작한다.",
+      "fight_lines": [
+        {
+          "where": "block[0][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "청문홀은 전투 전 정적이 아니라 염정 배급체가 배급 줄을 세우는 동안 누가 질문받고 누가 줄 바깥으로 밀리는지가 드러나는 장소였다."
+        },
+        {
+          "where": "block[1][0]",
+          "kind": "dialogue",
+          "speaker_id": "npc_yoon_haein",
+          "text": "여기서 버틴다고 다 구해지는 건 아니야."
+        },
+        {
+          "where": "block[1][1]",
+          "kind": "dialogue",
+          "speaker_id": "npc_yoon_haein",
+          "text": "그래도 누구를 질문 밖에 세울지는 지금 우리 손으로 남길 수 있어."
+        },
+        {
+          "where": "block[2][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "윤해인은 질문지보다 뒤줄 얼굴을 더 오래 바라봤다."
+        }
+      ]
+    },
+    {
+      "chapter": "ch19",
+      "boss_id": "outer_wave_lord",
+      "name_ko": "외해 파고체",
+      "name_en": "",
+      "registry_introduced_in": "CH19",
+      "fight_event": "EV_CH19_BOSS",
+      "no_fight_by_canon": false,
+      "fight_event_type": "combat",
+      "appearances": 1,
+      "appearance_sites": [
+        "EV_CH19_BOSS.block[0][0]"
+      ],
+      "fight_summary": "잠긴 판결문 초안을 지키기 위해 전초의 검역선과 방송선이 동시에 흔들린다.",
+      "fight_lines": [
+        {
+          "where": "block[0][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "외해 전초의 충돌은 외해 파고체와의 힘겨루기가 아니라 마지막 문장을 누가 붙들고 끝낼지의 문제였다."
+        },
+        {
+          "where": "block[1][0]",
+          "kind": "dialogue",
+          "speaker_id": "npc_cha_munsik",
+          "text": "여기서 무너지면 마지막 게이트는 순서를 잃는다."
+        },
+        {
+          "where": "block[1][1]",
+          "kind": "dialogue",
+          "speaker_id": "npc_cha_munsik",
+          "text": "버틴다는 것은 문턱 밖에 남는 얼굴을 끝까지 본다는 뜻이다."
+        },
+        {
+          "where": "block[2][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "차문식은 승리보다 집행 문장이 더 오래 남는다는 걸 알고 있었다."
+        }
+      ]
+    },
+    {
+      "chapter": "ch20",
+      "boss_id": "dokdo_gate_warden",
+      "name_ko": "독도관문 접합체 집행",
+      "name_en": "",
+      "registry_introduced_in": "CH20",
+      "fight_event": "EV_CH20_BOSS",
+      "no_fight_by_canon": false,
+      "fight_event_type": "combat",
+      "appearances": 1,
+      "appearance_sites": [
+        "EV_CH20_BOSS.block[0][0]"
+      ],
+      "fight_summary": "잠긴 판결문을 실제로 집행하는 순간, 게이트 전체의 균열이 한꺼번에 되돌아온다.",
+      "fight_lines": [
+        {
+          "where": "block[0][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "독도의 문의 충돌은 독도관문 접합체 집행과의 승패가 아니라 이미 고정된 문장을 어느 상처와 함께 끝까지 밀고 갈지의 문제였다."
+        },
+        {
+          "where": "block[1][0]",
+          "kind": "dialogue",
+          "speaker_id": "npc_cha_munsik",
+          "text": "되돌릴 자리는 지나갔다."
+        },
+        {
+          "where": "block[1][1]",
+          "kind": "dialogue",
+          "speaker_id": "npc_cha_munsik",
+          "text": "남는 것은 하나다. 누가 문턱 안에 서고 누가 기록으로만 남는지 끝까지 본다."
+        },
+        {
+          "where": "block[2][0]",
+          "kind": "narration",
+          "speaker_id": "",
+          "text": "차문식은 승리보다 집행 뒤에 남을 얼굴을 먼저 봤다."
+        }
+      ]
+    }
+  ]
+}

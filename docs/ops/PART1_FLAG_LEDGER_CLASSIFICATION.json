@@ -1,0 +1,1264 @@
+{
+  "schema": "donggrol.p1_flag_ledger_classification.v1",
+  "decision": "USER-20260906-P1-DECISIONS-001 / APR-DGB-P1-DEC-004",
+  "generated_at_utc": "2026-09-06T06:59:26.743Z",
+  "basis": "1부(ch01~05)가 set_flag로 세우는 플래그 중 ch01~20의 어떤 조건식(이벤트·선택지 conditions, objectives, quest_tracks, ending_matrix)도 읽지 않는 것. 코드 참조는 apps/part1/src·packages/app-runtime/src 문자열 검색.",
+  "totals": {
+    "flags_set_in_p1": 269,
+    "dead_by_conditions": 96,
+    "by_class": {
+      "ledger": 75,
+      "runtime-read": 21
+    },
+    "by_chapter": {
+      "CH01": 20,
+      "CH02": 18,
+      "CH03": 21,
+      "CH04": 19,
+      "CH05": 18
+    },
+    "payoff_awaiting_read_point": 0
+  },
+  "scoring_rule": "D04(죽은 플래그)는 payoff 중 읽기 지점이 배정되지 않은 수만 채무로 센다. ledger와 runtime-read는 제외한다. payoff 배치는 P2~P4 lane에서 조건·대사 분기로 구현하고, 구현되면 이 표의 suggested_read_point를 실제 event_id로 바꾼다.",
+  "rows": [
+    {
+      "flag": "ch01_archive_cache",
+      "chapter": "CH01",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH01/EV_CH01_ARCHIVE_VAULT/ch01_archive_vault_open",
+        "CH01/EV_CH01_ARCHIVE_VAULT/ch01_archive_vault_skip"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch01_archive_cleared",
+      "chapter": "CH01",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH01/EV_CH01_ARCHIVE_AMBUSH/(event)"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json"
+      ]
+    },
+    {
+      "flag": "ch01_archive_fight",
+      "chapter": "CH01",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH01/EV_CH01_ARCHIVE_AMBUSH/ch01_archive_fight"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch01_boss_down",
+      "chapter": "CH01",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH01/EV_CH01_BOSS_BROADCAST/(event)"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json"
+      ]
+    },
+    {
+      "flag": "ch01_boss_route_direct",
+      "chapter": "CH01",
+      "class": "runtime-read",
+      "reason": "앱 코드가 읽음: apps/part1/src/utils/resultReceipt.ts",
+      "set_sites": [
+        "CH01/EV_CH01_BOSS_BROADCAST/ch01_boss_fight"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch01_boss_route_live",
+      "chapter": "CH01",
+      "class": "runtime-read",
+      "reason": "앱 코드가 읽음: apps/part1/src/utils/resultReceipt.ts",
+      "set_sites": [
+        "CH01/EV_CH01_BOSS_BROADCAST/ch01_boss_broadcast_live"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch01_concourse_break",
+      "chapter": "CH01",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH01/EV_CH01_CONCOURSE_SKIRMISH/ch01_concourse_break"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch01_concourse_cleared",
+      "chapter": "CH01",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH01/EV_CH01_CONCOURSE_SKIRMISH/(event)"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json"
+      ]
+    },
+    {
+      "flag": "ch01_corridor_cleared",
+      "chapter": "CH01",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH01/EV_CH01_CORRIDOR_TRAP/ch01_corridor_cut",
+        "CH01/EV_CH01_CORRIDOR_TRAP/ch01_corridor_dash",
+        "CH01/EV_CH01_STAIRWELL_AMBUSH/ch01_corridor_break"
+      ],
+      "set_count": 4,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch01_escape_route_ready",
+      "chapter": "CH01",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH01/EV_CH01_ESCAPE_RUN/ch01_escape_fast",
+        "CH01/EV_CH01_ESCAPE_RUN/ch01_escape_safe"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch01_lockdown_seen",
+      "chapter": "CH01",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH01/EV_CH01_LOCKDOWN/ch01_lockdown_archive",
+        "CH01/EV_CH01_LOCKDOWN/ch01_lockdown_corridor"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch01_patrol_cleared",
+      "chapter": "CH01",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH01/EV_CH01_PATROL_AMBUSH/(event)"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json",
+        "private/content/data/part1.quest-role-authority.json"
+      ]
+    },
+    {
+      "flag": "ch01_rooftop_sweep",
+      "chapter": "CH01",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH01/EV_CH01_ROOFTOP_SWEEP/ch01_rooftop_sweep"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch01_scavenge_started",
+      "chapter": "CH01",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH01/EV_CH01_CONCOURSE_SCAVENGE/ch01_scavenge_open"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch01_security_locker_opened",
+      "chapter": "CH01",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH01/EV_CH01_SECURITY_LOCKER/ch01_locker_archive_open",
+        "CH01/EV_CH01_SECURITY_LOCKER/ch01_locker_writer_open"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch01_signal_stable",
+      "chapter": "CH01",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH01/EV_CH01_ROOFTOP_CALIBRATION/ch01_signal_fast",
+        "CH01/EV_CH01_ROOFTOP_CALIBRATION/ch01_signal_spare"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch01_tunnel_passed",
+      "chapter": "CH01",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH01/EV_CH01_SERVICE_TUNNEL/ch01_tunnel_silent",
+        "CH01/EV_CH01_SERVICE_TUNNEL/ch01_tunnel_rush"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "chapter_01_completed",
+      "chapter": "CH01",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH01/EV_CH01_EXTRACTION/ch01_extract_finish"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.quest-arc-ledger.json"
+      ]
+    },
+    {
+      "flag": "part1_evidence_ch01",
+      "chapter": "CH01",
+      "class": "runtime-read",
+      "reason": "엔딩 선택이 증거 묶음 산출에 읽음(selectPart1Ending)",
+      "set_sites": [
+        "CH01/EV_CH01_ARCHIVE_DECISION/ch01_archive_open"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "tutorial_combat_seen",
+      "chapter": "CH01",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH01/EV_CH01_APPROACH/(event)"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "baek_dohyeong_network_disabled",
+      "chapter": "CH02",
+      "class": "runtime-read",
+      "reason": "앱 코드가 읽음: apps/part1/src/utils/campaignHandoff.ts, apps/part1/src/utils/relationshipLedger.ts",
+      "set_sites": [
+        "CH02/EV_CH02_PIER_BARGAIN/(event)",
+        "CH02/EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_take",
+        "CH02/EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_skip"
+      ],
+      "set_count": 3,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.character-canon.json"
+      ]
+    },
+    {
+      "flag": "ch02_battery_secured",
+      "chapter": "CH02",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH02/EV_CH02_COLD_SEAL/ch02_cold_thaw",
+        "CH02/EV_CH02_COLD_SEAL/ch02_cold_manual"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch02_blackmarket_lead",
+      "chapter": "CH02",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH02/EV_CH02_SUBMERGED_AMBUSH/(event)"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json"
+      ]
+    },
+    {
+      "flag": "ch02_boss_down",
+      "chapter": "CH02",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH02/EV_CH02_SLUICE_BOSS/(event)"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json"
+      ]
+    },
+    {
+      "flag": "ch02_channel_cleared",
+      "chapter": "CH02",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH02/EV_CH02_CHANNEL_CLEAR/ch02_channel_clear"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch02_cold_crawl_done",
+      "chapter": "CH02",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH02/EV_CH02_COLD_CRAWL/ch02_cold_crawl_exit"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch02_cold_stabilized",
+      "chapter": "CH02",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH02/EV_CH02_COLD_CRAWL/ch02_cold_loop_stabilize"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch02_drainage_stable",
+      "chapter": "CH02",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH02/EV_CH02_DRAINAGE_CTRL/ch02_drainage_open",
+        "CH02/EV_CH02_DRAINAGE_CTRL/ch02_drainage_lock"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch02_drowned_push",
+      "chapter": "CH02",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH02/EV_CH02_DROWNED_AMBUSH/ch02_ambush_push"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch02_engine_checked",
+      "chapter": "CH02",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH02/EV_CH02_PIER_ENGINE/ch02_pier_engine_fix"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch02_escape_ready",
+      "chapter": "CH02",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH02/EV_CH02_SLICE_ESCAPE/ch02_escape_boat",
+        "CH02/EV_CH02_SLICE_ESCAPE/ch02_escape_land"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch02_flood_patrol_clear",
+      "chapter": "CH02",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH02/EV_CH02_FLOOD_AMBUSH/(event)"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json",
+        "private/content/data/part1.quest-role-authority.json"
+      ]
+    },
+    {
+      "flag": "ch02_market_clear",
+      "chapter": "CH02",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH02/EV_CH02_MARKET_LOCKDOWN/ch02_market_clear",
+        "CH02/EV_CH02_MARKET_LOCKDOWN/ch02_market_bypass"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch02_market_opened",
+      "chapter": "CH02",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH02/EV_CH02_WATERLOCK/ch02_waterlock_storage",
+        "CH02/EV_CH02_WATERLOCK/ch02_waterlock_tents"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch02_pier_cleared",
+      "chapter": "CH02",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH02/EV_CH02_PIER_AMBUSH/ch02_pier_break",
+        "CH02/EV_CH02_PIER_AMBUSH/ch02_pier_lit"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch02_submerged_fight",
+      "chapter": "CH02",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH02/EV_CH02_SUBMERGED_AMBUSH/ch02_ambush_fight"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "chapter_02_completed",
+      "chapter": "CH02",
+      "class": "runtime-read",
+      "reason": "앱 코드가 읽음: apps/part1/src/content/flagLabels.json",
+      "set_sites": [
+        "CH02/EV_CH02_EXTRACTION/ch02_finish"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "part1_evidence_ch02",
+      "chapter": "CH02",
+      "class": "runtime-read",
+      "reason": "엔딩 선택이 증거 묶음 산출에 읽음(selectPart1Ending)",
+      "set_sites": [
+        "CH02/EV_CH02_BLACKMARKET_LEDGER/ch02_ledger_take"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch03_basement_cache",
+      "chapter": "CH03",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH03/EV_CH03_BASEMENT_CACHE/ch03_cache_open",
+        "CH03/EV_CH03_BASEMENT_CACHE/ch03_cache_skip"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch03_basement_scouted",
+      "chapter": "CH03",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH03/EV_CH03_BASEMENT_SURVEY/ch03_basement_scout"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch03_boss_down",
+      "chapter": "CH03",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH03/EV_CH03_BOSS_GARDEN/(event)"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json"
+      ]
+    },
+    {
+      "flag": "ch03_boss_prep",
+      "chapter": "CH03",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH03/EV_CH03_PREP_GLASS/ch03_prep_ready",
+        "CH03/EV_CH03_PREP_GLASS/ch03_prep_rush"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch03_boss_route_lens",
+      "chapter": "CH03",
+      "class": "runtime-read",
+      "reason": "앱 코드가 읽음: apps/part1/src/utils/resultReceipt.ts",
+      "set_sites": [
+        "CH03/EV_CH03_BOSS_GARDEN/ch03_boss_clear"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch03_boss_route_people",
+      "chapter": "CH03",
+      "class": "runtime-read",
+      "reason": "앱 코드가 읽음: apps/part1/src/utils/resultReceipt.ts",
+      "set_sites": [
+        "CH03/EV_CH03_BOSS_GARDEN/ch03_boss_garden_people"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch03_bridge_rush",
+      "chapter": "CH03",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH03/EV_CH03_SKYBRIDGE_WIND/ch03_bridge_rush"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch03_bridge_secure",
+      "chapter": "CH03",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH03/EV_CH03_SKYBRIDGE_WIND/ch03_bridge_secure"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch03_luxury_recon",
+      "chapter": "CH03",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH03/EV_CH03_LUXURY_SCAVENGE/ch03_luxury_recon"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.quest-arc-ledger.json",
+        "private/content/data/part1.quest-resolution-authority.json"
+      ]
+    },
+    {
+      "flag": "ch03_neutral_start",
+      "chapter": "CH03",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH03/EV_CH03_BASEMENT_MEET/ch03_basement_neutral"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch03_overrun_fixed",
+      "chapter": "CH03",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH03/EV_CH03_POWER_OVERRUN/ch03_overrun_fix"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch03_prep_rushed",
+      "chapter": "CH03",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH03/EV_CH03_GLASS_PREP/ch03_prep_rush",
+        "CH03/EV_CH03_GLASS_ARMORY/ch03_glass_rush"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch03_service_clear",
+      "chapter": "CH03",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH03/EV_CH03_SERVICE_AMBUSH/(event)",
+        "CH03/EV_CH03_SERVICE_SPIRAL/(event)"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json",
+        "private/content/data/part1.quest-role-authority.json"
+      ]
+    },
+    {
+      "flag": "ch03_showroom_clear_direct",
+      "chapter": "CH03",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH03/EV_CH03_SHOWROOM_AMBUSH/ch03_showroom_clear"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch03_showroom_rushed",
+      "chapter": "CH03",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH03/EV_CH03_SHOWROOM_STORAGE/ch03_showroom_route_skip"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch03_stair_push",
+      "chapter": "CH03",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH03/EV_CH03_STAIR_AMBUSH/ch03_stair_continue"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch03_started",
+      "chapter": "CH03",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH03/EV_CH03_ENTRY/ch03_start"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch03_upper_clear_direct",
+      "chapter": "CH03",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH03/EV_CH03_UPPER_SECURITY_SWEEP/ch03_upper_clear"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch03_upper_sweep",
+      "chapter": "CH03",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH03/EV_CH03_UPPER_SECURITY_SWEEP/(event)"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json"
+      ]
+    },
+    {
+      "flag": "chapter_03_completed",
+      "chapter": "CH03",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH03/EV_CH03_EXTRACTION/ch03_finish"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "part1_evidence_ch03",
+      "chapter": "CH03",
+      "class": "runtime-read",
+      "reason": "엔딩 선택이 증거 묶음 산출에 읽음(selectPart1Ending)",
+      "set_sites": [
+        "CH03/EV_CH03_SKYBRIDGE/ch03_bridge_signal"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch04_boss_down",
+      "chapter": "CH04",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH04/EV_CH04_BOSS_PICKER/(event)"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json"
+      ]
+    },
+    {
+      "flag": "ch04_boss_route_keep_line",
+      "chapter": "CH04",
+      "class": "runtime-read",
+      "reason": "앱 코드가 읽음: apps/part1/src/utils/resultReceipt.ts",
+      "set_sites": [
+        "CH04/EV_CH04_BOSS_PICKER/ch04_boss_picker_keep_line"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch04_boss_route_stop",
+      "chapter": "CH04",
+      "class": "runtime-read",
+      "reason": "앱 코드가 읽음: apps/part1/src/utils/resultReceipt.ts",
+      "set_sites": [
+        "CH04/EV_CH04_BOSS_PICKER/ch04_boss_clear"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch04_cold_audit",
+      "chapter": "CH04",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH04/EV_CH04_COLD_AUDIT/ch04_cold_audit",
+        "CH04/EV_CH04_COLD_AUDIT/ch04_cold_skip"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch04_formula_break",
+      "chapter": "CH04",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH04/EV_CH04_BOSS_PICKER/(event)"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json"
+      ]
+    },
+    {
+      "flag": "ch04_line_restarted",
+      "chapter": "CH04",
+      "class": "runtime-read",
+      "reason": "앱 코드가 읽음: packages/app-runtime/src/content/docNotes.ts",
+      "set_sites": [
+        "CH04/EV_CH04_PRE_BOSS_CHECK/ch04_prep_on",
+        "CH04/EV_CH04_PRE_BOSS_CHECK/ch04_prep_hold"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch04_loading_clear_direct",
+      "chapter": "CH04",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH04/EV_CH04_LOADING_AMBUSH/ch04_loading_clear"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch04_loading_cleared",
+      "chapter": "CH04",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH04/EV_CH04_LOADING_AMBUSH/(event)"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json"
+      ]
+    },
+    {
+      "flag": "ch04_med_to_locals",
+      "chapter": "CH04",
+      "class": "runtime-read",
+      "reason": "앱 코드가 읽음: apps/part1/src/utils/resultReceipt.ts",
+      "set_sites": [
+        "CH04/EV_CH04_COLD_ALLOC/ch04_cold_locals"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.dramatic-spine.json"
+      ]
+    },
+    {
+      "flag": "ch04_med_to_record",
+      "chapter": "CH04",
+      "class": "runtime-read",
+      "reason": "앱 코드가 읽음: apps/part1/src/utils/resultReceipt.ts",
+      "set_sites": [
+        "CH04/EV_CH04_COLD_ALLOC/ch04_cold_record"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch04_medical_priority",
+      "chapter": "CH04",
+      "class": "runtime-read",
+      "reason": "앱 코드가 읽음: apps/part1/src/utils/resultReceipt.ts",
+      "set_sites": [
+        "CH04/EV_CH04_LINE_DECISION/ch04_line_on"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch04_rail_continue",
+      "chapter": "CH04",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH04/EV_CH04_RAIL_JAM/ch04_rail_continue"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.quest-arc-ledger.json",
+        "private/content/data/part1.quest-resolution-authority.json",
+        "private/content/data/part1.quest-terminal-witness-authority.json"
+      ]
+    },
+    {
+      "flag": "ch04_security_clear_direct",
+      "chapter": "CH04",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH04/EV_CH04_SECURITY_SWEEP/ch04_security_clear"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch04_survivor_priority",
+      "chapter": "CH04",
+      "class": "runtime-read",
+      "reason": "앱 코드가 읽음: apps/part1/src/utils/resultReceipt.ts",
+      "set_sites": [
+        "CH04/EV_CH04_LINE_DECISION/ch04_line_off"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch04_tunnel_cache_farm",
+      "chapter": "CH04",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH04/EV_CH04_TUNNEL_CACHE/ch04_cache_farm"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch04_tunnel_clear",
+      "chapter": "CH04",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH04/EV_CH04_TUNNEL_AMBUSH/(event)"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json",
+        "private/content/data/part1.quest-role-authority.json"
+      ]
+    },
+    {
+      "flag": "ch04_vendor_farm",
+      "chapter": "CH04",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH04/EV_CH04_VENDOR_BARTER/ch04_vendor_farm"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.quest-arc-ledger.json",
+        "private/content/data/part1.quest-resolution-authority.json",
+        "private/content/data/part1.quest-terminal-witness-authority.json"
+      ]
+    },
+    {
+      "flag": "chapter_04_completed",
+      "chapter": "CH04",
+      "class": "runtime-read",
+      "reason": "앱 코드가 읽음: apps/part1/src/content/flagLabels.json",
+      "set_sites": [
+        "CH04/EV_CH04_EXTRACTION/ch04_finish"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "part1_evidence_ch04",
+      "chapter": "CH04",
+      "class": "runtime-read",
+      "reason": "엔딩 선택이 증거 묶음 산출에 읽음(selectPart1Ending)",
+      "set_sites": [
+        "CH04/EV_CH04_COLD_ALLOC/ch04_cold_record"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch05_boss_down",
+      "chapter": "CH05",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH05/EV_CH05_BOSS_LINES/(event)"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json"
+      ]
+    },
+    {
+      "flag": "ch05_breach_clear_direct",
+      "chapter": "CH05",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH05/EV_CH05_CONTAINMENT_BREACH/ch05_breach_clear"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch05_containment_secured",
+      "chapter": "CH05",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH05/EV_CH05_CONTAINMENT_BREACH/(event)"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json"
+      ]
+    },
+    {
+      "flag": "ch05_cooling_breach",
+      "chapter": "CH05",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH05/EV_CH05_COOLING_BREACH/ch05_cooling_break",
+        "CH05/EV_CH05_COOLING_BREACH/ch05_cooling_topple"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch05_cooling_clear_direct",
+      "chapter": "CH05",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH05/EV_CH05_COOLING_AMBUSH/ch05_cooling_clear"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch05_cooling_continue",
+      "chapter": "CH05",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH05/EV_CH05_COOLING_BREAK/ch05_cooling_continue",
+        "CH05/EV_CH05_COOLING_BREAK/ch05_cooling_mark"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch05_cooling_first",
+      "chapter": "CH05",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH05/EV_CH05_SKYWALK/ch05_skywalk_down"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch05_cooling_stable",
+      "chapter": "CH05",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH05/EV_CH05_COOLING_ROUTE/ch05_cooling_stable"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json"
+      ]
+    },
+    {
+      "flag": "ch05_data_first",
+      "chapter": "CH05",
+      "class": "runtime-read",
+      "reason": "앱 코드가 읽음: packages/app-runtime/src/services/campaignHandoff.ts",
+      "set_sites": [
+        "CH05/EV_CH05_DATA_ACCESS/ch05_data_record"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch05_data_partial",
+      "chapter": "CH05",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH05/EV_CH05_DATA_ACCESS/ch05_data_limited"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch05_hub_scan_loop",
+      "chapter": "CH05",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH05/EV_CH05_LOBBY_SCAN/ch05_scan_loop"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch05_logs_stolen",
+      "chapter": "CH05",
+      "class": "runtime-read",
+      "reason": "앱 코드가 읽음: apps/part1/src/utils/resultReceipt.ts",
+      "set_sites": [
+        "CH05/EV_CH05_LOBBY_MAPPING/ch05_lobby_logs"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch05_map_obtained",
+      "chapter": "CH05",
+      "class": "runtime-read",
+      "reason": "앱 코드가 읽음: apps/part1/src/utils/resultReceipt.ts",
+      "set_sites": [
+        "CH05/EV_CH05_LOBBY_MAPPING/ch05_lobby_map"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch05_ramp_cleared",
+      "chapter": "CH05",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH05/EV_CH05_RAMP_SWARM/(event)"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json",
+        "private/content/data/part1.quest-role-authority.json"
+      ]
+    },
+    {
+      "flag": "ch05_security_console",
+      "chapter": "CH05",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH05/EV_CH05_SECURITY_CONSOLE/ch05_console_manual",
+        "CH05/EV_CH05_SECURITY_CONSOLE/ch05_console_auto"
+      ],
+      "set_count": 2,
+      "suggested_read_point": null,
+      "data_refs": []
+    },
+    {
+      "flag": "ch05_server_diag",
+      "chapter": "CH05",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH05/EV_CH05_SERVER_PURGE/ch05_server_diag_loop"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json"
+      ]
+    },
+    {
+      "flag": "ch05_server_loop",
+      "chapter": "CH05",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH05/EV_CH05_SERVER_PURGE/ch05_server_loop"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": [
+        "private/content/data/part1.combat-reward-authority.json"
+      ]
+    },
+    {
+      "flag": "chapter_05_completed",
+      "chapter": "CH05",
+      "class": "ledger",
+      "reason": "진행·전투·관찰 장부 표식(회수 의미 없음)",
+      "set_sites": [
+        "CH05/EV_CH05_EXTRACTION/ch05_finish"
+      ],
+      "set_count": 1,
+      "suggested_read_point": null,
+      "data_refs": []
+    }
+  ]
+}
