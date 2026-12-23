@@ -1,17 +1,37 @@
 ﻿import React, { useEffect, useState } from "react";
 import { deathRestartRecovery, hardResetPart1Run, preBattleRetryState, restorePreBattle, useGameStore } from "../store/gameStore";
 import { eventRunner } from "../engine/eventRunner";
-import { chapterLabel } from "../utils/koreanLabels";
-import { resolveChoiceTargetLabel } from "../utils/choiceEconomy";
+import { chapterLabel, withObjectParticle, withSubjectParticle } from "../utils/koreanLabels";
+import type { TerminalFailureReceipt } from "../types/game";
 
-/** `injury +23` / `이동 오염 4` → 부상 +23 / 이동 오염 4 */
-function describeRiskSignal(signal: string | null | undefined): string {
-  const text = String(signal ?? "").trim();
-  if (!text) return "기록 없음";
-  const match = /^([A-Za-z_.]+)\s+([+-]?\d+)$/u.exec(text);
-  if (!match) return text;
-  const label = resolveChoiceTargetLabel(match[1]) ?? match[1];
-  return `${label} ${match[2]}`;
+const CAUSE_CLAUSE: Record<string, string> = {
+  choice_effect: "고른 카드의 대가로",
+  event_on_enter: "장면에 들어서면서",
+  event_on_complete: "장면을 마치면서",
+  combat_victory_effect: "조우에서 빠져나온 뒤 남은 대가로",
+  combat_defeat_effect: "조우에 진 대가로",
+  combat_exposure: "조우에서",
+  travel_contamination: "오염 구간을 지나면서",
+  combat_defeat_postcheck: "조우가 끝난 뒤",
+};
+
+/** r275: what ended the record, in one sentence with one set of numbers. The gauge stops at its limit, so the hit is written as it was (`부상 +49`), not as the part that fitted under the limit (+37). */
+export function failureCauseSentence(receipt: Pick<TerminalFailureReceipt, "exactCause" | "source">): string {
+  const { axis, before, after, delta, limit } = receipt.exactCause;
+  const signal = String(receipt.source.riskSignal ?? "");
+  const label = axis === "injury" ? "부상" : "감염 위험";
+  const written = Number(/([+-]?\d+)\s*$/u.exec(signal)?.[1] ?? 0);
+  // Contamination moves the infection gauge by a quarter, rounded up (eventRunner.applyEffect).
+  const fromContamination = axis === "infection" && /contamination|오염/u.test(signal);
+  const sameGauge = axis === "injury" ? /injury|부상/u.test(signal) : /infection|감염/u.test(signal);
+  const hit = Math.max(delta, fromContamination ? Math.ceil(written * 0.25) : sameGauge ? written : 0);
+  const outcome = /^대응 (부분 성공|실패|성공)/u.exec(signal)?.[1];
+  const how = outcome ? `조우에서 낸 카드가 ${outcome === "실패" ? "실패해" : outcome === "부분 성공" ? "부분 성공에 그쳐" : "성공했지만"}` : CAUSE_CLAUSE[receipt.source.sourceType] ?? "마지막 피해로";
+  if (hit <= 0) return `${how} ${withSubjectParticle(label)} 한계인 ${limit}%에 닿았습니다.`;
+  const added = fromContamination && hit === Math.ceil(written * 0.25)
+    ? `오염이 ${written} 올라 ${label} ${before}%에 ${withSubjectParticle(String(hit))} 더해졌습니다.`
+    : `${label} ${before}%에 ${withSubjectParticle(String(hit))} 더해졌습니다.`;
+  return `${how} ${added} ${after >= limit ? `한계인 ${limit}%에 닿아 기록이 끝났습니다.` : `${label} ${after}%에서 기록이 끝났습니다.`}`;
 }
 import { stopEmergencyHum, stopStoryBgm, playChoiceSelect, playFrameCue } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
@@ -28,16 +48,13 @@ const FAILURE_ART_KEY: Record<string, string> = {
   collapsed: "p1_survival_failure_infected",
 };
 
-const sourceLabel: Record<string, string> = {
-  choice_effect: "선택의 대가",
-  event_on_enter: "진입 위험",
-  event_on_complete: "장면 정산",
-  combat_victory_effect: "조우 직후 대가",
-  combat_defeat_effect: "조우 패배",
-  combat_exposure: "조우 노출",
-  travel_contamination: "오염 구간 이동",
-  combat_defeat_postcheck: "조우 직후 악화",
-};
+type Vitals = { injury: number; infection: number };
+/** r275: which way back leads. A fight retried from 80% injury or infection ends the same way, so the chapter start leads when it is lower. */
+export function recommendedRestart(battle: Vitals | null, chapter: Vitals | null): "battle" | "chapter" | "fresh" {
+  if (!battle) return chapter ? "chapter" : "fresh";
+  const now = Math.max(battle.injury, battle.infection);
+  return chapter && now >= 80 && Math.max(chapter.injury, chapter.infection) < now ? "chapter" : "battle";
+}
 
 export const FailureScreen: React.FC = () => {
   const { failureState, stats, currentChapterId, inventory, elapsedHours } = useGameStore();
@@ -84,11 +101,6 @@ export const FailureScreen: React.FC = () => {
   const injury = Number(stats.injury ?? 0);
   const receipt = failure.receipt ?? null;
   const fatalAxis = receipt?.exactCause.axis ?? (infection >= 100 ? "infection" : injury >= 100 ? "injury" : null);
-  const axisLabel = receipt?.exactCause.axis === "injury" ? "부상" : "감염 위험";
-  // The risk signal repeated the cause in other numbers (「부상 +95」 next to 「부상 11 → 100 (+89)」, the cap clipping it);
-  // it is kept only when it names something the cause line does not, such as the contamination of a map move.
-  const riskSignalRaw = receipt ? describeRiskSignal(receipt.source.riskSignal) : "";
-  const riskSignalText = riskSignalRaw && riskSignalRaw !== "기록 없음" && !riskSignalRaw.startsWith(axisLabel) ? riskSignalRaw : null;
   const questStates = failureChapter ? getQuestStates(failureChapter, useGameStore.getState()) : [];
   // r125 bug 1 (2026-10-03): 「잃는 것 … 끝낸 의뢰 1」 counted quest receipts while 「이 장 의뢰 상태 · 완료 2」 below counted the
   // quest view (a side quest finished by its objectives has no receipt). Every quest count on this screen now reads the
@@ -149,6 +161,37 @@ export const FailureScreen: React.FC = () => {
     quests: questsCompletedThisChapter,
     evidence: Math.max(0, receipt.lostState.evidenceCount - Object.keys(checkpointState.evidenceArchive ?? {}).length),
   } : null;
+  // r275: one way back is put first, with the reason read from the record.
+  const vitals = (injuryNow: number, infectionNow: number) => `부상 ${injuryNow}%, 감염 위험 ${infectionNow}%`;
+  const retryInjury = Math.ceil(Number(battleRetry?.stats?.injury ?? 0));
+  const retryInfection = Math.ceil(Number(battleRetry?.stats?.infection ?? 0));
+  const retryTooHurt = Boolean(battleRetry) && Math.max(retryInjury, retryInfection) >= 80;
+  const best = recommendedRestart(battleRetry ? { injury: retryInjury, infection: retryInfection } : null, checkpoint ? { injury: checkpointInjury ?? 0, infection: checkpointInfection ?? 0 } : null);
+  const chapterName = checkpoint ? chapterLabel(checkpoint.chapterId) : "";
+  const chapterLossParts = checkpointLoss ? [
+    checkpointLoss.events > 0 ? `연 장면 ${checkpointLoss.events}개` : null,
+    checkpointLoss.quests > 0 ? `끝낸 의뢰 ${checkpointLoss.quests}개` : null,
+    checkpointLoss.evidence > 0 ? `새 증거 ${checkpointLoss.evidence}개` : null,
+  ].filter((part): part is string => part !== null) : [];
+  const ways = ([
+    battleRetry ? {
+      id: "battle", title: "전투 직전에서 다시",
+      reason: retryTooHurt ? `전투 직전에 이미 ${vitals(retryInjury, retryInfection)}였습니다. 한 번만 실패해도 다시 끝날 수 있습니다.` : `전투 직전에는 ${vitals(retryInjury, retryInfection)}였습니다. ${Math.max(retryInjury, retryInfection) >= 60 ? "높은 편이지만, 되돌아갈 곳 가운데 잃는 것이 가장 적습니다." : "바로 다시 싸울 수 있는 몸이고, 잃는 것이 가장 적습니다."}`,
+      loss: "잃는 것은 이 전투뿐입니다. 쓴 물자와 받은 피해, 지난 시간은 되돌아갑니다. 새로고침하거나 창을 닫으면 이 지점은 사라집니다.",
+    } : null,
+    checkpoint ? {
+      id: "chapter", title: `${chapterName} 시작 지점에서 다시`,
+      reason: checkpointInjury !== null && checkpointInfection !== null
+        ? `${battleRetry && best === "chapter" ? `전투 직전에는 이미 ${vitals(retryInjury, retryInfection)}였습니다. 여기서는 ` : ""}${vitals(checkpointInjury, checkpointInfection)}에서 시작합니다.${Math.max(checkpointInjury, checkpointInfection) >= 60 ? " 아직 높으니 은신처부터 들르세요." : ""}`
+        : "앞 장까지의 기록은 그대로 남습니다.",
+      loss: chapterLossParts.length ? `${chapterName}에서 ${withObjectParticle(chapterLossParts.join(", "))} 잃습니다. 앞 장의 기록과 소지품은 남습니다.` : `${chapterName}에서 한 일을 잃습니다. 앞 장의 기록과 소지품은 남습니다.`,
+    } : null,
+    {
+      id: "fresh", title: "처음부터 새 기록",
+      reason: checkpoint ? "제1장 작전 브리핑부터 다시 합니다." : "되돌아갈 지점이 남아 있지 않아 제1장 작전 브리핑부터 다시 합니다.",
+      loss: "지금까지의 장면과 의뢰, 소지품, 증거를 모두 잃습니다.",
+    },
+  ] as const).filter((way) => way !== null).sort((left, right) => Number(right.id === best) - Number(left.id === best));
   return (
     <main className="screen-container failure-screen" data-failure-kind={failure.kind} data-failure-receipt={receipt?.receiptId ?? "unavailable"} style={{ backgroundImage: bgImage ? `linear-gradient(rgba(5,7,8,0.5), rgba(5,7,8,0.92)), url('${bgImage}')` : undefined }}>
       <div className="scanline-overlay" />
@@ -157,37 +200,70 @@ export const FailureScreen: React.FC = () => {
         <h1 className="glitch-text" data-text={failure.title}>{failure.title}</h1>
         <p className="failure-body">{failure.body}</p>
 
-        {/* Rows 10/93 (2026-10-03): the two readouts stacked as 110px boxes on a phone and neither said which one ended the
-            run. They sit side by side, and the axis that hit 100% is marked. */}
-        <div className="failure-readouts">
-          <div className="tactical-frame" data-fatal={fatalAxis === "injury" ? "true" : "false"}><span>부상</span><strong>{Math.ceil(injury)}%</strong>{fatalAxis === "injury" ? <small>한계 100%</small> : null}</div>
-          <div className="tactical-frame" data-fatal={fatalAxis === "infection" ? "true" : "false"}><span>감염 위험</span><strong>{Math.ceil(infection)}%</strong>{fatalAxis === "infection" ? <small>한계 100%</small> : null}</div>
-        </div>
-
-        {/* Rows 10/35/93 (2026-10-03): nine grey monospace lines mixed cause, losses, restart and advice; the next step sat
-            under the full request log (~1,700px down on a phone). Now: what ended it → what to do differently → what each
-            restart keeps and loses → the buttons. The request log folds below the buttons. */}
+        {/* r275: what ended it in one sentence, the way back that is recommended and why, the other ways, then the buttons. Every table is in the fold under them. */}
         <div className="failure-log">
           {receipt ? (
             <>
               <section className="failure-block failure-block--cause" aria-label="기록이 끝난 이유">
                 <p className="failure-block__label">무엇이 끝냈나</p>
-                <p data-testid="failure-exact-cause" className="failure-cause-line">
-                  <b>{sourceLabel[receipt.source.sourceType] ?? "마지막 피해"}</b>
-                  <span>{axisLabel} {receipt.exactCause.before}% → {receipt.exactCause.after}%{receipt.exactCause.delta !== 0 ? ` (${receipt.exactCause.delta > 0 ? "+" : ""}${receipt.exactCause.delta}${receipt.exactCause.after >= receipt.exactCause.limit ? ` · 상한 ${receipt.exactCause.limit}%에서 끊김` : ""})` : ""}</span>
-                </p>
-                <p className="failure-rule">부상이나 감염 위험 중 하나가 100%에 닿으면 그 자리에서 기록이 끝납니다.</p>
-                <p className="failure-where">
-                  {failureNodeName}{failureEventTitle ? ` · 「${failureEventTitle}」` : " · 지도 이동 중"}
-                  {riskSignalText ? ` · 직전 위험 신호 ${riskSignalText}` : ""}
-                </p>
+                <p data-testid="failure-exact-cause" className="failure-cause-line">{failureCauseSentence(receipt)}</p>
+                <p className="failure-where">{failureNodeName}{failureEventTitle ? ` · 「${failureEventTitle}」` : " · 지도 이동 중"}</p>
               </section>
-              <section className="failure-block failure-block--advice" aria-label="다음엔">
-                <p className="failure-block__label">다음엔</p>
-                <p data-failure-advice={receipt.exactCause.axis}>{receipt.exactCause.axis === "injury"
-                  ? "부상이 60%를 넘으면 은신처의 응급 처치나 조우 중 「상처를 묶고 버틴다」를 먼저 쓰세요. 기력이 0이면 실패 시 부상이 1.5배로 붙습니다."
-                  : "감염 위험이 60%를 넘으면 오염 +가 붙은 이동·강행을 피하고, 해독·의료 물자를 아껴 두었다가 쓰세요. 지도 이동 비용의 「오염」 숫자를 먼저 보세요."}</p>
-              </section>
+              {ways.map((way) => (
+                <section key={way.id} className={`failure-block failure-way${way.id === best ? " failure-way--best" : ""}`} data-failure-way={way.id} data-failure-best={way.id === best ? "true" : undefined} aria-label={way.id === best ? `추천: ${way.title}` : way.title}>
+                  <p className="failure-block__label">{way.id === best && ways.length > 1 ? <em>추천</em> : null}{way.title}</p>
+                  <p>{way.reason}</p>
+                  <p data-failure-way-loss="true">{way.loss}</p>
+                </section>
+              ))}
+            </>
+          ) : (
+            <>
+              <p>마지막 위치: {failureNodeName}{failureEventTitle ? ` · 「${failureEventTitle}」` : ""}</p>
+              <p>무엇이 기록을 끝냈는지는 남아 있지 않습니다.</p>
+            </>
+          )}
+        </div>
+
+        {!acknowledged ? (
+          <button className="primary-action tactical-frame" type="button" onClick={() => { playChoiceSelect(); setAcknowledged(true); }}>손실 내용을 확인했습니다</button>
+        ) : (
+          <div className="failure-actions" ref={actionsRef} style={{ display: "grid", gap: "10px" }}>
+            {ways.map((way) => way.id === "battle" ? (
+              <button key={way.id} className={way.id === best ? "primary-action tactical-frame" : "secondary-action tactical-frame"} type="button" data-failure-retry-battle={failure.eventId} onClick={() => { playChoiceSelect(); if (restorePreBattle()) stopStoryBgm(); }}>전투 직전에서 다시</button>
+            ) : way.id === "chapter" && checkpoint ? (
+              <button key={way.id} className={way.id === best ? "primary-action tactical-frame" : "secondary-action tactical-frame"} type="button" data-failure-resume-chapter={checkpoint.chapterId} onClick={() => { playChoiceSelect(); if (useGameStore.getState().restoreChapterCheckpoint() && (useGameStore.setState({ prologueSeen: true }), stopStoryBgm(), true)) void eventRunner.enterChapter(checkpoint.chapterId); }}>
+                {/* 2026-10-03: the card above says what this keeps and loses; the button no longer wraps to two lines on a phone. */}
+                {chapterLabel(checkpoint.chapterId)} 시작 지점에서 다시
+              </button>
+            ) : null)}
+            {battleRetryLost ? <p data-failure-battle-retry-lost="true">「전투 직전에서 다시」 지점은 남아 있지 않습니다. 이 지점은 저장되지 않아, 새로고침하거나 창을 닫으면 사라집니다.</p> : null}
+            {!confirmWipe ? (
+              <button className="secondary-action tactical-frame" type="button" onClick={() => { playChoiceSelect(); setConfirmWipe(true); }}>모든 진행을 지우고 새 기록 시작…</button>
+            ) : (
+              <button className="secondary-action tactical-frame" type="button" data-failure-wipe-confirm="true" onClick={() => { playChoiceSelect(); if (hardResetPart1Run()) { markRunStarted(true); stopStoryBgm(); useGameStore.setState({ prologueSeen: true }); void eventRunner.enterChapter("CH01"); } }}>정말 지웁니다 — 제1장 브리핑부터 새로 시작</button>
+            )}
+          </div>
+        )}
+
+        {receipt ? (
+          <section className="failure-block failure-block--advice" aria-label="다음엔">
+            <p className="failure-block__label">다음엔</p>
+            <p data-failure-advice={receipt.exactCause.axis}>{receipt.exactCause.axis === "injury"
+              ? "부상이 60%를 넘으면 은신처에서 쉬거나 조우 중 「상처를 묶고 버틴다」를 먼저 쓰세요. 기력이 0이면 실패했을 때 부상이 1.5배로 붙습니다."
+              : "감염 위험이 60%를 넘으면 「오염 +」가 적힌 이동을 피하고, 해독제와 의료 물자를 먼저 쓰세요."}</p>
+          </section>
+        ) : null}
+        {receipt ? (
+          <details className="result-record-fold failure-detail-fold" data-result-fold="failure-detail">
+            <summary>
+              <span className="result-record-fold__title">자세한 수치</span>
+              <span className="result-record-fold__meta">부상 {Math.ceil(injury)}% · 감염 위험 {Math.ceil(infection)}% · 지점마다 남는 것과 잃는 것</span>
+            </summary>
+            <div className="failure-readouts">
+              <div className="tactical-frame" data-fatal={fatalAxis === "injury" ? "true" : "false"}><span>부상</span><strong>{Math.ceil(injury)}%</strong>{fatalAxis === "injury" ? <small>한계 100%</small> : null}</div>
+              <div className="tactical-frame" data-fatal={fatalAxis === "infection" ? "true" : "false"}><span>감염 위험</span><strong>{Math.ceil(infection)}%</strong>{fatalAxis === "infection" ? <small>한계 100%</small> : null}</div>
+            </div>
               {/* Gamer review 10/93: the chapter restart keeps everything before the chapter; only the fresh run loses it all. */}
               <div className="failure-restart-grid">
                 {battleRetry ? (
@@ -217,36 +293,8 @@ export const FailureScreen: React.FC = () => {
                   <p data-failure-elapsed="true"><b>쓴 시간</b><span>이 기록에서 게임 안 {Math.round(elapsedHours)}시간</span></p>
                 </section>
               </div>
-            </>
-          ) : (
-            <>
-              <p>마지막 위치: {failureNodeName}{failureEventTitle ? ` · 「${failureEventTitle}」` : ""}</p>
-              <p>선택 계보 검증 불가: 원인 영수증 없는 기록은 복구나 회복을 주장하지 않습니다.</p>
-            </>
-          )}
-        </div>
-
-        {!acknowledged ? (
-          <button className="primary-action tactical-frame" type="button" onClick={() => { playChoiceSelect(); setAcknowledged(true); }}>손실 내용을 확인했습니다</button>
-        ) : (
-          <div className="failure-actions" ref={actionsRef} style={{ display: "grid", gap: "10px" }}>
-            {battleRetry ? (
-              <button className="primary-action tactical-frame" type="button" data-failure-retry-battle={failure.eventId} onClick={() => { playChoiceSelect(); if (restorePreBattle()) stopStoryBgm(); }}>전투 직전에서 다시</button>
-            ) : null}
-            {battleRetryLost ? <p data-failure-battle-retry-lost="true">「전투 직전에서 다시」 지점은 남아 있지 않습니다. 이 지점은 저장되지 않아, 새로고침하거나 창을 닫으면 사라집니다.</p> : null}
-            {checkpoint ? (
-              <button className="primary-action tactical-frame" type="button" data-failure-resume-chapter={checkpoint.chapterId} onClick={() => { playChoiceSelect(); if (useGameStore.getState().restoreChapterCheckpoint() && (useGameStore.setState({ prologueSeen: true }), stopStoryBgm(), true)) void eventRunner.enterChapter(checkpoint.chapterId); }}>
-                {/* 2026-10-03: the card above says what this keeps and loses; the button no longer wraps to two lines on a phone. */}
-                {chapterLabel(checkpoint.chapterId)} 시작 지점에서 다시
-              </button>
-            ) : null}
-            {!confirmWipe ? (
-              <button className="secondary-action tactical-frame" type="button" onClick={() => { playChoiceSelect(); setConfirmWipe(true); }}>모든 진행을 지우고 새 기록 시작…</button>
-            ) : (
-              <button className="secondary-action tactical-frame" type="button" data-failure-wipe-confirm="true" onClick={() => { playChoiceSelect(); if (hardResetPart1Run()) { markRunStarted(true); stopStoryBgm(); useGameStore.setState({ prologueSeen: true }); void eventRunner.enterChapter("CH01"); } }}>정말 지웁니다 — 제1장 브리핑부터 새로 시작</button>
-            )}
-          </div>
-        )}
+          </details>
+        ) : null}
 
         <details className="result-record-fold failure-quest-fold" data-result-fold="quests">
           <summary>

@@ -102,7 +102,7 @@ export const AxisShiftToast: React.FC = () => {
     if (!mutations.length) return;
     const use = routeShiftEndingUse(mutations);
     if (use.state === "unused") return;
-    setMessage({ key: receipt.sequence, text: mutations.map((mutation) => routeShiftText(mutation.key, mutation.after)).join(" · "), note: use.state === "used" ? "결말 조건에 쓰이는 축" : "" });
+    setMessage({ key: receipt.sequence, text: mutations.map((mutation) => `${routeShiftText(mutation.key, mutation.after, "바뀌었다")}.`).join(" "), note: use.state === "used" ? "결말이 달라질 수 있다." : "" });
     setExpiredOn(null);
     if (hideTimerRef.current !== null) window.clearTimeout(hideTimerRef.current);
     // Two parts (shift + ending note): 4.2 s to read them (was 2.6 s for one).
@@ -113,8 +113,7 @@ export const AxisShiftToast: React.FC = () => {
   return (
     <div ref={slotRef} className="axis-shift-slot" role="status" aria-live="polite" data-part1-axis-shift-slot="true" data-axis-shift-hold={holdSpace ? "true" : undefined} style={holdSpace && heldHeight ? { height: heldHeight } : undefined}>
       {message ? (
-        <p key={message.key} className="axis-shift-toast" data-part1-axis-shift="true" data-axis-shift-note="true" title={message.note ? `경로가 기울었다 · ${message.text} — ${message.note}` : `경로가 기울었다 · ${message.text}`}>
-          <span className="eyebrow">경로가 기울었다</span>
+        <p key={message.key} className="axis-shift-toast" data-part1-axis-shift="true" data-axis-shift-note="true" title={message.note ? `${message.text} ${message.note}` : message.text}>
           <strong>{message.text}</strong>
           {/* A space between the two: on a phone they flow as one text, and the live region read 「구조 쪽으로이 기울기는…」 without it. */}
           {" "}

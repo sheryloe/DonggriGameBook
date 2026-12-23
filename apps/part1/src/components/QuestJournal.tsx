@@ -5,6 +5,7 @@ import { getQuestStates, type QuestStatus } from "../utils/questState";
 import { getCompactQuestJournalEntries, QUEST_TAG_LABELS } from "../utils/questJournalModel";
 import { questDisplayTitle } from "../utils/survival";
 import { ch02Recovery } from "../utils/deadlineEventPolicy";
+import { strainDisplayName } from "../utils/koreanLabels";
 
 // The source payoff also describes authoring and handoff details. Show what the player can affect.
 const JOURNAL_PAYOFF: Readonly<Record<string, string>> = {
@@ -95,7 +96,7 @@ export const QuestJournal: React.FC<{ variant?: "journal" | "result" }> = ({ var
       </header>
       <ol className="quest-journal__list" data-compact={mobile && !expanded ? "true" : "false"}>
         {listedQuests.map(({ quest, status, objectives, completedObjectives, totalObjectives, resolutionOutcome, failureText, payoffText: sourcePayoff }) => {
-          const payoffText = JOURNAL_PAYOFF[quest.quest_track_id] ?? sourcePayoff;
+          const payoffText = JOURNAL_PAYOFF[quest.quest_track_id] ?? (sourcePayoff ? strainDisplayName(sourcePayoff) : sourcePayoff);
           const locked = status === "locked";
           // r251: the relay card is the record, not the rescue (its locked meta tag is rescue); the rescue gets its own row below.
           const tag = quest.quest_track_id === "qt_ch05_relay" ? "evidence" : quest.player_surface?.primary_tag;

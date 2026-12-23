@@ -8,7 +8,8 @@ export function layoutChapterMap(
   heights: Readonly<Record<string, number>> = {},
   // r234 (rubric 25/33): the authored top-to-bottom spread of the cards (360px). A board that shows only the player's place and the places open from here (the folded phone board) passes 0: the cards keep their authored
   // order and stack with the usual 12px gap instead of standing up to 175px apart, so the open places sit in the first window beside the player's own place at 320.
-  options: { ySpread?: number } = {},
+  // r275: `stack` = the board has one way on. Its cards take the whole width, in this order from the top, and the board is only as tall as they are.
+  options: { ySpread?: number; stack?: readonly string[] } = {},
 ) {
   const ySpread = options.ySpread ?? 360;
   const width = Math.max(1, Number.isFinite(measuredWidth) ? measuredWidth : 1);
@@ -20,6 +21,15 @@ export function layoutChapterMap(
   const nodeWidth = Math.min(width - padding * 2, 148);
   const points: Record<string, MapPoint> = {};
   if (!nodes.length) return { width, height: 440, nodeWidth, points };
+  if (options.stack && options.stack.length === nodes.length) {
+    let top = padding;
+    for (const id of options.stack) {
+      const height = heights[id] ?? 112;
+      points[id] = { x: width / 2, y: top + height / 2, height };
+      top += height + 22;
+    }
+    return { width, height: top - 22 + padding, nodeWidth: width - padding * 2, points };
+  }
   const minX = Math.min(...nodes.map((node) => node.coordinates.x));
   const maxX = Math.max(...nodes.map((node) => node.coordinates.x));
   const minY = Math.min(...nodes.map((node) => node.coordinates.y));

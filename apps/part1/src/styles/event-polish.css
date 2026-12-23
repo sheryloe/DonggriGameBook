@@ -610,3 +610,10 @@ main.event-screen .choice-card .choice-ending-shift[data-choice-ending-shift="fa
 .event-screen .event-ref-fold dd { margin: 2px 0 0; font-size: 0.94rem; line-height: 1.6; word-break: keep-all; }
 .event-screen .event-ref-fold .receipt-scene-sense { padding: 0 14px 12px; }
 .part1-receipt-strip--after { margin-top: 12px; padding-bottom: 72px; }
+
+/* ===== r275 ===== */
+@media (max-width: 480px) {
+  .event-choice-band strong, .event-screen .event-inline-band strong { font-size: max(0.94rem, 14px); }
+  .event-choice-band .event-choice-band-go { text-align: center; }
+  .event-screen .event-inline-band .event-inline-band-go { justify-content: center; }
+}

@@ -594,3 +594,13 @@
 @media (max-width: 480px) {
   .map-screen .route-goal__fold > summary { padding-block: 6px; }
 }
+
+/* ===== r275 ===== */
+/* While the saved chip is up, the place name keeps a whole line of its own instead of being cut beside it. */
+@media (max-width: 560px) {
+  .screen-dock-row:has(> .screen-dock-slot .autosave-badge) > .part1-atmosphere-readout span { display: none; }
+  .screen-dock-row:has(> .screen-dock-slot .autosave-badge) > .part1-atmosphere-readout strong { white-space: normal; overflow: visible; font-size: 0.74rem; line-height: 1.3; }
+  .screen-dock-slot .autosave-badge[data-docked="screen"] { margin-right: 4px; padding: 0 6px; }
+}
+.player-settings-panel .settings-route-help { margin: 4px 0; padding: 8px 10px; border-left: 2px solid var(--line-strong); font-size: 0.8rem; line-height: 1.55; color: var(--text-muted); word-break: keep-all; }
+.player-settings-panel .settings-route-help b { display: block; color: var(--text-main); }

@@ -5,7 +5,7 @@ import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
 import { Typewriter } from "../components/Typewriter";
 import { RouteSummaryReceipt } from "../components/RouteSummaryReceipt";
-import { chapterLabel, strainDisplayName, TERM_GUIDE } from "../utils/koreanLabels";
+import { chapterLabel, strainDisplayName, TERM_GUIDE, withSubjectParticle } from "../utils/koreanLabels";
 import { playFrameCue } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
 import { applyFrameTone, part1FrameTone, prefersReducedMotion, runFrameCue, SIGNAL_CUT_MS } from "../utils/frameFx";
@@ -28,7 +28,7 @@ import { getPlayerSettings, isSettingsPanelOpen, subscribeSettingsPanel, textSpe
 import { routeShiftText } from "../utils/koreanLabels";
 import { choiceClosedFlags, choiceEndingShiftLine, choiceGoalShift, goalPlaceOf, settledFinalChapterFlags, useRouteGoal } from "../components/EndingCompass";
 import { Part1AtmosphereFoldLine } from "../components/AmbientFX";
-import { routeShiftEndingNote, routeShiftMutations } from "../components/AxisShiftToast";
+import { routeShiftEndingNote, routeShiftEndingUse, routeShiftMutations } from "../components/AxisShiftToast";
 import "../styles/event-polish.css";
 
 declare global {
@@ -206,12 +206,14 @@ function choiceCardCopy(choice: Choice): Choice {
   }
 }
 
+type ChoiceChip = { label: string; value: string; tone: string; route?: { key: string; before: unknown; after: unknown } };
+
 function chipList(
   choice: Choice,
   event: NonNullable<ReturnType<typeof contentLoader.getChapter>>["events"][number],
   state: Pick<GameState, "stats" | "flags" | "inventory">,
   repeatAttempt = false,
-): Array<{ label: string; value: string; tone: string }> {
+): ChoiceChip[] {
   const authored = [
     choice.gain_label ? { label: "얻는 것", value: strainDisplayName(choice.gain_label), tone: "gain" } : null,
     choice.cost_label ? { label: "대가", value: strainDisplayName(choice.cost_label).replace(/소리(?=\s*[+-]?\d)/gu, "소음").replace(/경로 부담/gu, "누적 부담"), tone: "cost" } : null,
@@ -226,8 +228,8 @@ function chipList(
     if (previous) previous.value = `+${Number(previous.value) + Number(chip.value)}`;
     else computed.push(chip);
   }
-  // r270: a card that sets a route value and counts one toward the same route says both in one chip (「진실 경로 → 진실 (+1)」).
-  for (const set of computed.filter((chip) => chip.tone === "axis" && chip.value.startsWith("→"))) {
+  // r270: a card that sets a route and counts one toward the same route says both in one chip (r275: 「진실 경로가 「진실」로 바뀐다 (+1)」).
+  for (const set of computed.filter((chip) => chip.route)) {
     const at = computed.findIndex((chip) => chip.label === set.label && /^[+-]?\d+$/u.test(chip.value));
     if (at >= 0) set.value = `${set.value} (${computed.splice(at, 1)[0].value})`;
   }
@@ -977,7 +979,7 @@ const EventScreenBody: React.FC = () => {
     if (!isOutcome || !event || !lastChoiceReceipt || lastChoiceReceipt.nextEventId !== event.event_id) return [];
     return routeShiftMutations(lastChoiceReceipt.axisMutations);
   }, [isOutcome, event, lastChoiceReceipt]);
-  const outcomeRouteShift = outcomeRouteShiftMutations.map((mutation) => routeShiftText(mutation.key, mutation.after)).join(" · ");
+  const outcomeRouteShift = outcomeRouteShiftMutations.map((mutation) => `${routeShiftText(mutation.key, mutation.after, "바뀌었다")}.`).join(" ");
   const outcomeRouteShiftNote = outcomeRouteShiftMutations.length ? routeShiftEndingNote(outcomeRouteShiftMutations) : "";
 
   const singlePathHasVoice = React.useMemo(() => approvedVoiceCuesForEventLines(event?.event_id).length > 0, [event?.event_id]);
@@ -1021,6 +1023,8 @@ const EventScreenBody: React.FC = () => {
   // r224 (USER-20261201-P1-R224-APP-SCREENS-STABILITY, rubric 36/26): the fixed bar now stands only while the scene types (the cards are not drawn then). When the text is done the bar leaves the fixed place
   // and becomes a line in the flow right under the last line of the scene (`event-inline-band`, above the cards), so it never lies over text again. A long scene also gets one line above its text (`event-long-note`).
   const choiceBandCount = !isOutcome ? event?.choices?.length ?? 0 : 0;
+  // r275: one label for the button that finishes the text and goes to the cards.
+  const bandLabel = singlePathChoice ? "다음으로" : `선택 ${choiceBandCount}개 보기`;
   // r247: when the reader last moved the page (wheel, touch drag, scroll keys); the voice strip's one scroll correction is not done under a moving finger.
   const userScrollAtRef = React.useRef(0);
   React.useEffect(() => {
@@ -1539,9 +1543,8 @@ const EventScreenBody: React.FC = () => {
           {revealDone ? <RouteSummaryReceipt event={event} stats={stats} /> : null}
           {outcomeRouteShift ? (
             <p className="outcome-route-shift" data-outcome-route-shift="true">
-              <span className="eyebrow">경로가 기울었다</span>
               {outcomeRouteShift}
-              {outcomeRouteShiftNote ? <small className="outcome-route-shift__note" data-outcome-route-shift-note="true">{outcomeRouteShiftNote} 장이 끝나면 정산의 「결말 조건」에서 확인한다.</small> : null}
+              {outcomeRouteShiftNote ? <small className="outcome-route-shift__note" data-outcome-route-shift-note="true">{outcomeRouteShiftNote}</small> : null}
             </p>
           ) : null}
           {isOutcome && !isCompactOutcome ? <OutcomeAccessibilityStatus summary={outcomeCopy.summary} bodyLines={outcomeCopy.bodyLines} /> : null}
@@ -1551,8 +1554,7 @@ const EventScreenBody: React.FC = () => {
           {inlineBandShown ? (
             <div ref={inlineBandRef} className="event-inline-band" data-event-inline-band="true" data-event-inline-band-count={choiceBandCount} onClick={(clickEvent) => clickEvent.stopPropagation()}>
               <button type="button" className="event-inline-band-go" onClick={goToChoices}>
-                <span className="eyebrow">다음 행동</span>
-                <strong>{singlePathChoice ? "이어지는 길" : `선택 ${choiceBandCount}개`}<span aria-hidden="true"> ↓</span></strong>
+                <strong>{bandLabel}<span aria-hidden="true"> ↓</span></strong>
               </button>
             </div>
           ) : null}
@@ -1685,7 +1687,7 @@ const EventScreenBody: React.FC = () => {
                     {/* a11y: a focusable control inside the card's button was flattened by screen readers and added a stray Tab stop, so the opener is a plain span: every chip is in the card's name, and keyboard focus shows them all. */}
                     {chipView.map((chip, chipIndex) => (
                       <span key={`${choice.choice_id}-${chip.label}-${chipIndex}`} className={`choice-chip choice-chip-${chip.tone}${chipIndex >= 3 && !cardExpanded ? " choice-chip-extra" : ""}`}>
-                        <em>{chip.label}</em>{chip.value}
+                        <em>{chip.route ? withSubjectParticle(chip.label) : chip.label}</em>{chip.value}{chip.route && !endingShift && routeShiftEndingUse([chip.route]).state === "used" ? ". 결말이 달라질 수 있다" : null}
                       </span>
                     ))}
                     {(foldedChips > 0 || previewRest) && !cardExpanded ? (
@@ -1730,13 +1732,11 @@ const EventScreenBody: React.FC = () => {
         >
           {voiceShortcutMode ? (
             <button type="button" className="event-choice-band-go" data-event-voice-shortcut={choiceBandShown ? "shown" : "hidden"} tabIndex={choiceBandShown ? 0 : -1} title="음성은 끊기지 않습니다" onClick={goToChoices}>
-              <strong>{singlePathChoice ? "이어지는 길로" : "선택으로"}<span aria-hidden="true"> ↓</span></strong>
+              <strong>{bandLabel}<span aria-hidden="true"> ↓</span></strong>
             </button>
           ) : (
-            <button type="button" className="event-choice-band-go" tabIndex={choiceBandShown ? 0 : -1} onClick={goToChoices}>
-              <span className="eyebrow">다음 행동</span>
-              <strong>{singlePathChoice ? "이어지는 길" : `선택 ${choiceBandCount}개`}<span aria-hidden="true"> ↓</span></strong>
-              {!revealDone ? <small>누르면 본문을 끝까지 보여 주고 이동합니다</small> : null}
+            <button type="button" className="event-choice-band-go" tabIndex={choiceBandShown ? 0 : -1} title={!revealDone ? "본문을 끝까지 보여 주고 이동합니다" : undefined} onClick={goToChoices}>
+              <strong>{bandLabel}<span aria-hidden="true"> ↓</span></strong>
             </button>
           )}
         </div>,

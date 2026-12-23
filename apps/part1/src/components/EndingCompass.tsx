@@ -5,7 +5,7 @@ import { useGameStore } from "../store/gameStore";
 import { shouldApplyEffect } from "../engine/effectConditions";
 import type { Effect, GameState } from "../types/game";
 import { findReachableMapPath } from "../utils/chapterMapLayout";
-import { routeAxisLabel, routeShiftText, routeValueLabel, withDirectionParticle, withObjectParticle, withSubjectParticle, withTopicParticle } from "../utils/koreanLabels";
+import { routeAxisLabel, routeValueLabel, withDirectionParticle, withObjectParticle, withSubjectParticle, withTopicParticle } from "../utils/koreanLabels";
 import { resolvePart1EndingRule } from "@donggrol/app-runtime/ending-resolver";
 import type { EndingMatrixRule } from "@donggrol/app-runtime/ending-resolver";
 import { hasCompletePart1Evidence } from "@donggrol/app-runtime/campaign-handoff";
@@ -115,8 +115,7 @@ function conditionHint(condition: string, stats: Record<string, unknown>): strin
   const routeValue = /^(route\.[a-z_]+)=([a-z_]+)$/u.exec(condition);
   if (routeValue) {
     const raw = stats[routeValue[1]];
-    const current = raw == null || raw === "" ? "미정" : routeValueLabel(raw);
-    return `${routeAxisLabel(routeValue[1]) ?? "경로"} → ${routeValueLabel(routeValue[2])} (지금 ${current})`;
+    return `${routeAxisLabel(routeValue[1]) ?? "경로"} 「${routeValueLabel(routeValue[2])}」 (${raw == null || raw === "" ? "아직 고른 적 없음" : `지금 「${routeValueLabel(raw)}」`})`;
   }
   const strain = /^route\.strain>=(\d+)$/u.exec(condition);
   if (strain) return `누적 부담 ${strain[1]} 이상 (지금 ${Number(stats["route.strain"] ?? 0)})`;
@@ -182,7 +181,7 @@ export function endingMissedChoiceLines(
         if (!last) continue;
         const other = (last.event.choices ?? []).find((choice) => sets(choice, route[1], route[2]));
         const asks = other?.conditions?.length ? `(고르려면 ${describeConditions(other.conditions, itemName)})` : "";
-        return [`제${number}장 「${last.event.title}」에서 「${last.choice.label}」 카드를 골라 ${routeAxisLabel(route[1]) ?? "경로"} 값이 ${withDirectionParticle(`「${routeValueLabel(state.stats[route[1]])}」`)} 정해졌습니다.${other ? ` 이 조건을 채우는 카드는 같은 장면의 「${other.label}」입니다${asks}.` : ""}`];
+        return [`제${number}장 「${last.event.title}」에서 「${last.choice.label}」 카드를 골라 ${withSubjectParticle(routeAxisLabel(route[1]) ?? "경로")} ${withDirectionParticle(`「${routeValueLabel(state.stats[route[1]])}」`)} 정해졌습니다.${other ? ` 이 조건을 채우는 카드는 같은 장면의 「${other.label}」입니다${asks}.` : ""}`];
       }
       return [];
     }
@@ -219,7 +218,7 @@ export function endingRecordFacts(matrix: readonly EndingMatrixRule[], id: strin
 function conditionFact(condition: string, stats: Record<string, unknown>): string | null {
   if (condition.includes("|")) return null;
   const routeValue = /^(route\.[a-z_]+)=([a-z_]+)$/u.exec(condition);
-  if (routeValue) return `${routeAxisLabel(routeValue[1]) ?? "경로"} → ${routeValueLabel(routeValue[2])}`;
+  if (routeValue) return `${routeAxisLabel(routeValue[1]) ?? "경로"} 「${routeValueLabel(routeValue[2])}」`;
   if (/^route\.strain>=\d+$/u.test(condition)) return `누적 부담 ${Number(stats["route.strain"] ?? 0)}`;
   return CONDITION_HINTS[condition] ?? null;
 }
@@ -348,7 +347,7 @@ export function choiceEndingShiftLine(matrix: readonly EndingMatrixRule[] | null
         const unset = nextStats[target] == null || nextStats[target] === "";
         const axis = routeAxisLabel(target) ?? "경로";
         const value = routeValueLabel(effect.value);
-        shifts.push(`${axis.includes(value) ? `${value} 쪽으로` : `${withObjectParticle(axis)} ${withDirectionParticle(value)}`} ${unset ? "정함" : "바꿈"}`);
+        shifts.push(`${withSubjectParticle(axis)} ${withDirectionParticle(`「${value}」`)} ${unset ? "정해짐" : "바뀜"}`);
         shiftedAxes.add(target);
       }
       nextStats[target] = effect.value;
@@ -691,7 +690,7 @@ function goalMoves(matrix: readonly EndingMatrixRule[], id: string, before: Goal
     const route = /^(route\.[a-z_]+)=/u.exec(condition)?.[1];
     if (route) {
       const delta = goalProgress(condition, after, place) - goalProgress(condition, before, place);
-      if (delta !== 0) moves.push({ weight: delta, reason: routeShiftText(route, after.stats[route]) });
+      if (delta !== 0) moves.push({ weight: delta, reason: `${routeAxisLabel(route) ?? "경로"} 「${routeValueLabel(after.stats[route])}」` });
       continue;
     }
     if (/^route\.strain>=/u.test(condition)) {

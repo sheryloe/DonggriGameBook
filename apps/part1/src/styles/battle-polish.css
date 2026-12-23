@@ -865,3 +865,23 @@
 .part1-app .encounter-screen .encounter-buttons-head { justify-content: flex-end; }
 .part1-app .encounter-screen .encounter-buttons-head[data-auto-running] { order: -1; }
 .part1-app .encounter-screen .survivor-panel { order: -2; }
+
+/* ===== r275 ===== */
+/* What the threat is weak to is read whole. */
+.part1-app .encounter-screen .encounter-header .encounter-kind-rule,
+.part1-app .encounter-screen[data-encounter-head="folded"] .encounter-header .encounter-kind-rule { display: block !important; overflow: visible; -webkit-line-clamp: none; line-clamp: none; overflow-wrap: anywhere; }
+.part1-app .encounter-screen .encounter-buttons .bp-line [data-bp-reach] { color: #ff9c92; font-weight: 800; }
+@media (max-width: 430px) {
+  .part1-app .encounter-screen .encounter-header .encounter-kind-rule { margin-top: 3px !important; line-height: 1.4 !important; position: relative; z-index: 1; }
+}
+.encounter-screen .encounter-settlement[data-part1-encounter-settlement="lost"] { cursor: default; }
+.encounter-screen .encounter-settlement .encounter-settlement-cause { font-size: 0.95rem; font-weight: 700; line-height: 1.5; }
+.encounter-screen .encounter-settlement .encounter-settlement-retry { line-height: 1.55; font-size: 0.88rem; }
+.encounter-screen .encounter-settlement .encounter-settlement-retry b { margin-right: 6px; color: var(--gold-color); }
+.encounter-screen .encounter-settlement-fold > summary { min-height: 44px; display: flex; align-items: center; color: var(--text-muted); font-size: 0.86rem; cursor: pointer; }
+.encounter-screen .encounter-settlement-fold > summary::after { content: "펼치기 ▾"; margin-left: auto; }
+.encounter-screen .encounter-settlement-fold[open] > summary::after { content: "접기 ▴"; }
+.encounter-screen .encounter-settlement-fold[open] > summary { margin-bottom: 8px; }
+.encounter-screen .encounter-settlement-fold > summary:focus-visible { outline-offset: -2px; }
+.encounter-screen .encounter-settlement-fold > p { margin: 0 0 6px; font-family: inherit; }
+.encounter-screen .encounter-settlement-next { min-height: 44px; }

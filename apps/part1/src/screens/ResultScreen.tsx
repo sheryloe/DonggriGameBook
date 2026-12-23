@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { hardResetPart1Run, useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
-import { chapterLabel, routeAxisLabel, routeValueLabel } from "../utils/koreanLabels";
+import { chapterLabel, routeAxisLabel, routeValueLabel, strainDisplayName } from "../utils/koreanLabels";
 import { stopEmergencyHum, stopStoryBgm, playChoiceSelect, playResultReveal } from "../utils/audio";
 import { part1EndingCodaTrack, replayPart1EndingCoda, startPart1Bgm } from "../utils/bgm";
 import { applyFrameTone, runFrameCue } from "../utils/frameFx";
@@ -576,8 +576,8 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
             {title}
           </h1>
           {/* r268: the line under the title repeats the name the cards, the briefing and the map used on the way here. r269 (check M2): route words only for the conditions this record met, so a closest ending reached with 「침묵」 is not headed 「진실 … 쪽」. */}
-          {ending && endingRoute ? <p className="muted-copy" data-part1-ending-name={ending.endingId}>{[`결말 안내 · ${endingNameFor(chapter.ending_matrix ?? [], ending.endingId, { stats: stats as Record<string, unknown>, flags, inventory })}`,...(ending.basis === "closest" ? ["필수 목표와 별개인 결말 조건을 다 채운 결말이 없어 가장 가까운 결말로 정해졌습니다"] : endingFacts)].join(" · ")}</p> : null}
-          {ending ? <h2 style={{ opacity: 0.8, marginTop: "8px" }}>{ending.summary}</h2> : null}
+          {ending && endingRoute ? <p className="muted-copy" data-part1-ending-name={ending.endingId}>{[`결말 안내 · ${endingNameFor(chapter.ending_matrix ?? [], ending.endingId, { stats: stats as Record<string, unknown>, flags, inventory })}`,...(ending.basis === "closest" ? ["조건을 다 채운 결말이 없어 가장 가까운 결말로 정해졌습니다(필수 목표와는 별개)"] : endingFacts)].join(" · ")}</p> : null}
+          {ending ? <h2 style={{ opacity: 0.8, marginTop: "8px" }}>{strainDisplayName(ending.summary)}</h2> : null}
           {/* r261: only when the 「… 쪽 결말」 line above names a control route (통제 유지·우회) while the server-hall line was never touched. */}
           {ending?.basis === "conditions" && relayMissedHere && endingRecordFacts(chapter.ending_matrix ?? [], ending.endingId, stats).some((fact) => fact.startsWith("통제 경로")) ? (
             <p className="muted-copy" data-relay-missed-note="true">
@@ -779,7 +779,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                   <li key={entry.ending_id} data-ending-seen={seen ? "true" : "false"} data-ending-current={entry.ending_id === ending.endingId ? "true" : undefined}>
                     {/* r269 (check M3, Fable check recommendation B): r157 again. An unseen ending shows its route words and one scene line, not its title. */}
                     <strong>{seen ? entry.title : "미발견 결말"}</strong>
-                    <span>{seen ? (relayMissedHere && entry.ending_id === ending.endingId ? ending.summary : entry.summary) : leanWords.length ? `${leanWords.join(" · ")} 쪽으로 기울면 열립니다` : axes.length ? `${axes.join(" · ")} 조합이 달라지면 열립니다` : "다른 경로 조합에서 열립니다"}</span>
+                    <span>{seen ? (relayMissedHere && entry.ending_id === ending.endingId ? strainDisplayName(ending.summary) : strainDisplayName(entry.summary)) : leanWords.length ? `${leanWords.join(" · ")} 쪽을 고르면 열립니다` : axes.length ? `${axes.join(" · ")} 조합이 달라지면 열립니다` : "다른 경로 조합에서 열립니다"}</span>
                     {!seen && ENDING_SCENE_HINT[entry.ending_id] ? <em className="ending-gallery-scene" data-ending-scene-hint={entry.ending_id}>{ENDING_SCENE_HINT[entry.ending_id]}</em> : null}
                   </li>
                 );

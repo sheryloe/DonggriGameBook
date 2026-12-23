@@ -419,7 +419,7 @@ function carryRow(input: EndingReceiptInput, rule: EndingReceiptRule): EndingRec
     text = "남은 데이터와 코어에서 내린 결정을 하항에서 어떻게 다시 설명해야 할까?";
   }
   if (rule.carry === "ashen" && !ashenVerdict(input).ruleMatched) {
-    text = "어느 결말의 조건도 채우지 못한 채 판교를 빠져나왔습니다. 하항에서는 어떤 축을 먼저 세워야 이 탈출이 선택이 될까?";
+    text = "어느 결말의 조건도 채우지 못한 채 판교를 빠져나왔습니다. 하항에서는 어느 경로부터 정해야 이 탈출이 선택이 될까?";
   }
   return { label: "다음 파트로 넘기는 질문", text, refs };
 }

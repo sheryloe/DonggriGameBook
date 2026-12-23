@@ -170,7 +170,7 @@ export const StatsModal: React.FC = () => {
           </dl>
         </StatsFold>
 
-        <StatsFold title="진행 기록" hint="시간 · 휴식 · 기한 실패 · 결말 축">
+        <StatsFold title="진행 기록" hint="시간 · 휴식 · 기한 실패 · 경로">
           <div className="stats-detail-grid" style={{ gap: "8px" }}>
             {[...progressRows, ...routeRows].map(renderRow)}
           </div>

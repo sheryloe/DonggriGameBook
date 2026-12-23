@@ -501,3 +501,12 @@
 .map-screen .map-info .route-goal__fold > summary { flex-wrap: wrap; }
 .map-screen .map-info .map-rest-advice > button { flex: 1 1 100%; }
 .map-screen .map-rest-advice > button { flex: none; min-height: 44px; min-width: 88px; }
+
+/* ===== r275 ===== */
+/* One way on from here: its card is first, the full width, with a taller picture. The player's own place under it is a short card. */
+.map-screen .map-canvas .map-node .map-node-gain { margin-top: 2px; color: var(--accent-color); font-weight: 700; }
+.map-screen .map-canvas[data-map-only-way] .map-node.travel-target { padding: 10px; }
+.map-screen .map-canvas[data-map-only-way] .map-node.travel-target .map-node-thumb-frame { height: 96px; margin-bottom: 6px; }
+.map-screen .map-canvas[data-map-only-way] .map-node.travel-target .map-node-name { font-size: 1.1rem; }
+.map-screen .map-canvas[data-map-only-way] .map-node.travel-target :is(.map-node-state, .map-node-gain, .map-cost-chip) { font-size: max(0.88rem, 13px); }
+.map-screen .map-canvas[data-map-only-way] .map-node.current .map-node-thumb-frame { height: 34px; }
