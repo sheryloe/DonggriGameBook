@@ -10,7 +10,17 @@ const settings = (large) => JSON.stringify({ textSpeed: "fast", fontScale: large
 const read = (f) => fs.readFileSync(f, "utf8");
 const files = fs.readdirSync(trail).filter((f) => f.endsWith(".save.json")).sort();
 const trailSave = (f) => ({ file: f, raw: read(path.join(trail, f)), hand: fs.existsSync(path.join(trail, f.replace(".save.", ".hand."))) ? read(path.join(trail, f.replace(".save.", ".hand."))) : null });
-const pick = (screen, chapter) => { const hit = files.filter((f) => f.includes(`_${screen}_`) && (!chapter || f.includes(chapter))); return hit.length ? trailSave(hit[Math.floor(hit.length / 2)]) : null; };
+const inside = new Map(files.map((f) => [f, JSON.parse(read(path.join(trail, f))).state]));
+// A fight is saved as an interrupted one on the map. The same fight is put back to its first round, so both sites open it at full pressure with an unused hand.
+const fightAt = (chapter, boss) => {
+  const rows = files.map((f) => [f, inside.get(f)]).filter(([, s]) => s.interruptedFightEventId && s.interruptedFightProgress && (!chapter || s.currentChapterId === chapter))
+    .sort((a, b) => b[1].interruptedFightProgress.maxThreatPressure - a[1].interruptedFightProgress.maxThreatPressure);
+  const f = (boss ? rows[0] : rows[rows.length - 1])?.[0]; if (!f) return null;
+  const whole = JSON.parse(read(path.join(trail, f))); const p = whole.state.interruptedFightProgress; const st = whole.state.stats;
+  Object.assign(p, { turn: 1, threatPressure: p.maxThreatPressure, log: p.log.slice(0, 1), progress: { used: {}, read: false, recovery: false, rounds: 0, tally: { success: 0, partial: 0, failure: 0 }, start: { injury: st.injury, infection: st.infection, noise: st.noise, stamina: st.stamina } } });
+  return { file: f, raw: JSON.stringify(whole), hand: null };
+};
+const pick = (screen, chapter) => { if (screen === "BATTLE") return fightAt(chapter, false); const hit = files.filter((f) => inside.get(f).currentScreenId === screen && (!chapter || inside.get(f).currentChapterId === chapter)); return hit.length ? trailSave(hit[Math.floor(hit.length / 2)]) : null; };
 const pack = { url, checks: {}, errors: [] };
 const chrome = await chromium.launch({ headless: true, args: ["--autoplay-policy=no-user-gesture-required"] });
 async function open({ save = null, w = 390, h = 844, large = false, engine = chrome, ctxExtra = {}, continueRun = true } = {}) {
@@ -30,7 +40,7 @@ async function open({ save = null, w = 390, h = 844, large = false, engine = chr
 const state = (page) => page.evaluate((key) => {
   const s = JSON.parse(localStorage.getItem(key) ?? "null")?.state;
   const t = (sel) => [...document.querySelectorAll(sel)].filter((e) => e.checkVisibility()).map((e) => e.innerText.replace(/\s+/g, " ").trim());
-  return { screen: document.querySelector(".part1-app")?.getAttribute("data-screen-id") ?? null, stats: s?.stats ?? null, hours: s?.elapsedHours ?? null, chapter: s?.currentChapterId ?? null, cards: t(".bp-card"), pressure: /압박[^%]*?(\d+)\s*%/u.exec(document.body.innerText.replace(/\s+/g, " "))?.[1] ?? null };
+  return { screen: document.querySelector(".part1-app")?.getAttribute("data-screen-id") ?? null, stats: s?.stats ?? null, hours: s?.elapsedHours ?? null, chapter: s?.currentChapterId ?? null, cards: t(".bp-card"), kind: document.querySelector("[data-encounter-kind]")?.getAttribute("data-encounter-kind") ?? null, fight: s?.interruptedFightProgress ? { round: s.interruptedFightProgress.progress?.rounds, pressure: s.interruptedFightProgress.threatPressure, max: s.interruptedFightProgress.maxThreatPressure, used: s.interruptedFightProgress.progress?.used } : null };
 }, KEY);
 const layout = (page) => page.evaluate(() => {
   const vis = (el) => el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && el.getBoundingClientRect().width > 1;
@@ -50,8 +60,8 @@ await check("첫 로드", async () => {
 });
 await check("화면별 폭과 큰 글자", async () => {
   const rows = [];
-  for (const screen of ["CHAPTER_BRIEFING", "CHAPTER_MAP", "EVENT_DIALOGUE", "BATTLE", "SAFEHOUSE", "RESULT"]) {
-    const save = pick(screen) ?? pick(screen.split("_")[0]) ?? pick(screen.split("_").pop()); if (!save) { rows.push({ screen, missing: true }); continue; }
+  for (const screen of ["BRIEFING", "CHAPTER_MAP", "EVENT", "BATTLE", "RESULT"]) {
+    const save = pick(screen); if (!save) { rows.push({ screen, missing: true }); continue; }
     for (const [w, h, large] of [[390, 844, false], [320, 640, false], [320, 640, true]]) {
       const { ctx, page } = await open({ save, w, h, large }); const shot = `${screen}_${w}${large ? "_large" : ""}.png`;
       await page.screenshot({ path: path.join(out, shot) }); rows.push({ screen: (await state(page)).screen, w, large, shot, ...(await layout(page)) }); await ctx.close();
@@ -85,8 +95,11 @@ await check("자동 진행", async () => {
 await check("보스 첫 화면", async () => {
   const rows = [];
   for (const chapter of ["CH01", "CH02", "CH03", "CH04", "CH05"]) {
-    const fights = files.filter((f) => f.includes("_BATTLE_") && f.includes(chapter)); if (!fights.length) continue;
-    const { ctx, page } = await open({ save: trailSave(fights[fights.length - 1]) }); const shot = `boss_${chapter}.png`; await page.screenshot({ path: path.join(out, shot), fullPage: true });
+    const save = fightAt(chapter, true); if (!save) continue;
+    const { ctx, page } = await open({ save: save }); const shot = `boss_${chapter}.png`;
+    await page.screenshot({ path: path.join(out, `boss_${chapter}_intro.png`) });
+    if (await page.locator(".bp-card").count() === 0) { await page.getByText("누르면 바로 시작").first().click({ timeout: 5000 }).catch(() => undefined); await page.waitForTimeout(2500); }
+    await page.screenshot({ path: path.join(out, shot), fullPage: true });
     rows.push({ chapter, shot, text: (await page.locator("main").first().innerText()).replace(/\s+/g, " ").slice(0, 700) }); await ctx.close();
   }
   return rows;
@@ -103,21 +116,21 @@ await check("오래된 저장 이어하기", async () => {
   const { ctx, page } = await open({ save: { raw: read(oldSave), hand: null } }); await page.screenshot({ path: path.join(out, "old_save.png") }); const row = await state(page); await ctx.close(); return { file: path.basename(path.dirname(path.dirname(oldSave))), ...row };
 });
 await check("망이 끊긴 채 진행", async () => {
-  const save = pick("CHAPTER_MAP", "CH02") ?? pick("MAP", "CH02"); const { ctx, page } = await open({ save }); await ctx.setOffline(true);
+  const save = pick("CHAPTER_MAP", "CH02"); const { ctx, page } = await open({ save }); await ctx.setOffline(true);
   await page.locator("button.map-node.reachable:not(.current)").first().click({ timeout: 6000 }).catch(() => undefined); await page.waitForTimeout(5000);
   const off = await state(page); const text = (await page.locator("body").innerText()).replace(/\s+/g, " ").slice(0, 600); await page.screenshot({ path: path.join(out, "offline.png") });
   await ctx.setOffline(false); await page.reload({ waitUntil: "domcontentloaded" }); await page.getByRole("button", { name: /작전 계속/ }).first().click({ timeout: 45000 }).catch(() => undefined); await page.waitForTimeout(3500);
   const back = await state(page); await ctx.close(); return { offline: { screen: off.screen, hours: off.hours, text }, onlineAgain: { screen: back.screen, hours: back.hours } };
 });
 await check("키보드", async () => {
-  const save = pick("CHAPTER_MAP", "CH01") ?? pick("MAP", "CH01"); const { ctx, page } = await open({ save }); const rows = [];
+  const save = pick("CHAPTER_MAP", "CH01"); const { ctx, page } = await open({ save }); const rows = [];
   for (let i = 0; i < 14; i += 1) { await page.keyboard.press("Tab"); rows.push(await page.evaluate(() => { const e = document.activeElement; const s = getComputedStyle(e); return `${(e.innerText || e.getAttribute("aria-label") || e.tagName).replace(/\s+/g, " ").trim().slice(0, 40)} | 테두리 ${s.outlineStyle !== "none" || s.boxShadow !== "none" ? "있음" : "없음"}`; })); }
   await ctx.close(); return rows;
 });
 await check("WebKit 아이폰 화면", async () => {
   const wk = await webkit.launch({ headless: true }); const rows = [];
-  for (const screen of ["MAP", "EVENT", "BATTLE", "RESULT"]) {
-    const save = pick(screen) ?? files.filter((f) => f.includes(screen)).slice(0, 1).map(trailSave)[0]; if (!save) continue;
+  for (const screen of ["CHAPTER_MAP", "EVENT", "BATTLE", "RESULT"]) {
+    const save = pick(screen); if (!save) continue;
     const { ctx, page } = await open({ save, engine: wk, ctxExtra: devices["iPhone 13"] }); const shot = `webkit_${screen}.png`; await page.screenshot({ path: path.join(out, shot) }); rows.push({ screen, shot, ...(await layout(page)) }); await ctx.close();
   }
   await wk.close(); return rows;
