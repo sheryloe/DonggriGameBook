@@ -165,6 +165,8 @@ export function endingMissedChoiceLines(
   chapterOf: (chapterId: string) => TraceChapter | null | undefined,
   unmet: readonly string[],
   state: { stats: Record<string, unknown>; flags: Record<string, boolean>; completedEvents: readonly string[] },
+  /** r277: only where the card that would have filled the condition was, for the one line under the ending's title. */
+  brief = false,
 ): string[] {
   const finale = chapterOf("CH05");
   if (!finale) return [];
@@ -180,6 +182,7 @@ export function endingMissedChoiceLines(
           .filter((entry) => entry.at >= 0).sort((left, right) => right.at - left.at)[0];
         if (!last) continue;
         const other = (last.event.choices ?? []).find((choice) => sets(choice, route[1], route[2]));
+        if (brief) return [other ? `제${number}장 「${last.event.title}」의 「${other.label}」` : `제${number}장 「${last.event.title}」에서 고른 「${last.choice.label}」`];
         const asks = other?.conditions?.length ? `(고르려면 ${describeConditions(other.conditions, itemName)})` : "";
         return [`제${number}장 「${last.event.title}」에서 「${last.choice.label}」 카드를 골라 ${withSubjectParticle(routeAxisLabel(route[1]) ?? "경로")} ${withDirectionParticle(`「${routeValueLabel(state.stats[route[1]])}」`)} 정해졌습니다.${other ? ` 이 조건을 채우는 카드는 같은 장면의 「${other.label}」입니다${asks}.` : ""}`];
       }
@@ -189,13 +192,14 @@ export function endingMissedChoiceLines(
     if (flag) {
       const scene = finale.events.find((event) => (event.choices ?? []).some((choice) => setsFlag(choice, flag[1])));
       const chosen = scene?.choices?.find((choice) => takenAt(scene, choice, state) >= 0);
-      return scene && chosen ? [`제5장 「${scene.title}」에서 「${chosen.label}」 카드를 골랐습니다.`] : [];
+      return scene && chosen ? [brief ? `제5장 「${scene.title}」에서 고른 「${chosen.label}」` : `제5장 「${scene.title}」에서 「${chosen.label}」 카드를 골랐습니다.`] : [];
     }
     if (!/part1_evidence_bundle_complete/u.test(condition)) return [];
     const missing = [1, 2, 3, 4].filter((number) => state.flags[`part1_evidence_ch0${number}`] !== true).map((number) => {
       const scene = chapterOf(`CH0${number}`)?.events.find((event) => (event.choices ?? []).some((choice) => (choice.effects ?? []).some((effect) => effect.op === "set_flag" && effect.target === `flag:part1_evidence_ch0${number}`)));
       return scene ? `제${number}장 「${scene.title}」` : `제${number}장`;
     });
+    if (brief) return [`${missing[0]}의 증거`];
     const hidden = finale.events.flatMap((event) => (event.choices ?? []).filter((choice) => (choice.effects ?? []).some((effect) => effect.op === "set_flag" && effect.target === "flag:part1_hidden_evidence_ch05")).map((choice) => ({ event, choice })))[0];
     return [`증거는 제1장부터 제4장까지 넷을 모아야 하는데 ${missing.join(", ")}에서 빠졌습니다.${hidden ? ` 제5장 「${hidden.event.title}」에서 「${hidden.choice.label}」 카드를 골라도 이 조건이 채워집니다.` : ""}`];
   });
@@ -556,6 +560,86 @@ function goalNeed(condition: string, record: GoalRecord, place: GoalPlace): stri
   return conditionHint(condition, record.stats);
 }
 
+/** r278: a condition as something a person does, for the list to pick from. The axis words (「진실 경로 「공개」」) stay on the cards, where the changed value stands beside them. */
+const PLAIN_CONDITION: Record<string, string> = {
+  "route.truth=truth": "본 것을 바깥에 알린다",
+  "route.truth=silence": "본 것을 알리지 않고 둔다",
+  "route.compassion=rescue": "사람을 먼저 구한다",
+  "route.control=bypass": "통제선을 피해 간다",
+  "route.control=lock": "통제선을 지킨다",
+  "route.underworld=forge": "위조 통행권을 쓴다",
+  "flag:ch05_kim_ara_alive": "제5장에서 김아라를 구한다",
+  "!flag:ch05_kim_ara_alive": "제5장에서 김아라를 구하지 못한다",
+};
+function plainCondition(condition: string, record: GoalRecord): string {
+  if (condition.split("|").includes(BUNDLE)) return `제1~4장의 증거를 모은다(${evidenceHeld(record.flags)}/4). 놓치면 제5장의 숨은 증거로 채운다`;
+  const strain = /^route\.strain>=(\d+)$/u.exec(condition);
+  if (strain) return `누적 부담을 ${strain[1]}까지 쌓는다(지금 ${Number(record.stats["route.strain"] ?? 0)})`;
+  return PLAIN_CONDITION[condition] ?? conditionHint(condition, record.stats);
+}
+
+/** r278: the numbers a locked card of a later scene waits for, told while they can still be raised. */
+export type GoalGate = { condition: string; chapterId: string; have: number; /** Chapters whose open scenes raise it. */ raiseIn: string[] };
+const GATE = /^((?:trust|reputation)\.[a-z_]+)>=(\d+)$/u;
+
+/** Cards the aimed path hangs on that would be locked with the record as it is. A card counts when its scene decides the condition: another card there sets the same value the other way, or the condition is a flag only one scene
+ *  writes. A scene where a free card does the same is left out. Read from the chapters' own cards (their condition list), so nothing here names a scene. */
+export function goalGates(matrix: readonly EndingMatrixRule[] | null | undefined, id: string | null | undefined, record: GoalRecord, place: GoalPlace, chapters: ReadonlyArray<GoalChapter | null | undefined>): GoalGate[] {
+  const goal = goalStateOf(matrix, id, record, place);
+  const rule = matrix?.find((entry) => entry.ending_id === id);
+  if (!goal || goal.closed || !rule) return [];
+  const now = chapterNumber(place.chapterId);
+  const parts = (rule.conditions ?? []).map(String).flatMap((condition) => condition.split("|").map((part) => part.trim())
+    .filter((part) => /^route\.[a-z]+=/u.test(part) || (/^flag:/u.test(part) && goal.unmet.includes(condition) && (part === BUNDLE || condition === part))));
+  const scenesOf = (chapter: GoalChapter) => chapter.chapter_id === place.chapterId ? openScenes(place) : chapterNumber(chapter.chapter_id) > now ? chapter.events : [];
+  const known = chapters.filter((chapter): chapter is GoalChapter => Boolean(chapter)).sort((left, right) => chapterNumber(left.chapter_id) - chapterNumber(right.chapter_id));
+  const state = stateOf(record.stats, record.flags, record.inventory);
+  // A scene that cannot turn the axis away still counts once it is the last one that could fill it.
+  const unmet = new Set(goal.unmet.flatMap((condition) => condition.split("|").map((part) => part.trim())));
+  const freeElsewhere = (part: string) => known.some((chapter) => scenesOf(chapter).some((event) => (event.choices ?? []).some((choice) => (choice.effects ?? []).some((effect) => effectServes(part, effect, record.flags)) && !(choice.conditions ?? []).some((condition) => GATE.test(condition) && !checkConditions([condition], state)))));
+  const gates = new Map<string, GoalGate>();
+  for (const chapter of known) for (const event of scenesOf(chapter)) for (const part of parts) {
+    const choices = event.choices ?? [];
+    const serving = choices.filter((choice) => (choice.effects ?? []).some((effect) => effectServes(part, effect, record.flags)));
+    const waits = (choice: TraceChoice) => (choice.conditions ?? []).filter((condition) => GATE.test(condition) && !checkConditions([condition], state));
+    if (serving.length === 0 || serving.some((choice) => waits(choice).length === 0)) continue;
+    const axis = /^(route\.[a-z_]+)=/u.exec(part)?.[1];
+    if (axis && !choices.some((choice) => (choice.effects ?? []).some((effect) => isSet(effect) && effect.target === axis && `${axis}=${effect.value}` !== part)) && (!unmet.has(part) || freeElsewhere(part))) continue;
+    for (const condition of waits(serving[0])) {
+      const [, stat] = GATE.exec(condition)!;
+      const raiseIn = known.filter((entry) => chapterNumber(entry.chapter_id) <= chapterNumber(chapter.chapter_id) && scenesOf(entry).some((other) => other.event_id !== event.event_id && (other.choices ?? []).some((choice) => (choice.effects ?? []).some((effect) => effect.target === stat && /^add_/u.test(String(effect.op)) && Number(effect.value ?? 0) > 0)))).map((entry) => entry.chapter_id);
+      if (!gates.has(condition)) gates.set(condition, { condition, chapterId: chapter.chapter_id, have: Number(record.stats[stat] ?? 0), raiseIn });
+    }
+  }
+  return [...gates.values()];
+}
+
+/** One line for the nearest chapter with such a card: what it waits for, what the record holds, and where that is raised. No scene is named. `only` keeps the gates this chapter can raise (the map). */
+export function goalGateLine(gates: readonly GoalGate[], here: string | null | undefined, only = false): string | null {
+  const wanted = only ? gates.filter((gate) => gate.raiseIn.includes(here ?? "")) : gates;
+  if (wanted.length === 0) return null;
+  const first = wanted.reduce((left, right) => (chapterNumber(right.chapterId) < chapterNumber(left.chapterId) ? right : left)).chapterId;
+  const rows = wanted.filter((gate) => gate.chapterId === first);
+  const label = (chapterId: string) => (chapterId === here ? "이 장" : `제${chapterNumber(chapterId)}장`);
+  const list = rows.map((gate) => `${describeConditions([gate.condition])}(지금 ${gate.have})`).join(" · ");
+  const raise = [...new Set(rows.flatMap((gate) => gate.raiseIn))].sort();
+  return `${label(first)}에 ${list}이어야 열리는 이 길의 카드가 있습니다.${only || raise.length === 0 ? "" : ` 올릴 수 있는 곳: ${raise.map(label).join("·")}`}`;
+}
+
+/** r278: one card or piece of this chapter that would have filled a condition the path still lacks. A scene that was never opened is not named. */
+export function goalMissedHere(matrix: readonly EndingMatrixRule[] | null | undefined, id: string | null | undefined, record: GoalRecord & { completedEvents: readonly string[] }, place: GoalPlace): string | null {
+  const goal = goalStateOf(matrix, id, record, place);
+  if (!goal || !place.chapter) return null;
+  let unseen = false;
+  for (const condition of goal.unmet) for (const event of place.chapter.events) {
+    const serving = (event.choices ?? []).filter((choice) => (choice.effects ?? []).some((effect) => condition.split("|").some((part) => effectServes(part.trim(), effect, record.flags))));
+    if (serving.length === 0 || serving.some((choice) => takenAt(event, choice, record) >= 0)) continue;
+    if (record.completedEvents.includes(event.event_id)) return `「${event.title}」의 「${serving[0].label}」`;
+    unseen = true;
+  }
+  return unseen ? "열지 않은 장면에 이 길의 카드가 있었습니다" : null;
+}
+
 function goalClosedReason(condition: string): string {
   if (condition.split("|").includes(BUNDLE)) return "증거를 더 모을 수 없습니다";
   const route = /^(route\.[a-z_]+)=([a-z_]+)$/u.exec(condition);
@@ -604,6 +688,12 @@ export function goalNameOf(matrix: readonly EndingMatrixRule[], id: string): str
   return title && seenEndings().includes(id) ? `「${title}」` : endingLean(matrix, id) ?? "미발견 결말";
 }
 
+/** The trust/reputation numbers a scene's wanted cards still wait for; empty when one of those cards is free of them. */
+function gateWaits(event: GoalChapter["events"][number], serves: (effect: EffectLike) => boolean, state: Parameters<typeof checkConditions>[1]): string[] {
+  const lists = (event.choices ?? []).filter((choice) => (choice.effects ?? []).some(serves)).map((choice) => (choice.conditions ?? []).filter((condition) => GATE.test(condition) && !checkConditions([condition], state)));
+  return lists.some((list) => list.length === 0) ? [] : lists[0] ?? [];
+}
+
 export type GoalStep = { need: string; places: string[]; /** Places whose scene can open now; empty while it is still locked. */ nodeIds: string[]; /** The wanted scene is locked; these places unlock it. */ unlocks: boolean; later: string | null };
 
 /** One thing to do next for the aimed ending and the places of this chapter where a card settles it. What only one scene can settle comes first (evidence, the rescue), then route values, then the strain.
@@ -625,7 +715,7 @@ export function goalNextStep(matrix: readonly EndingMatrixRule[] | null | undefi
       const lone = condition.startsWith("!flag:") ? condition.slice(6) : null;
       return {
         condition,
-        need: goalNeed(condition, record, place).replace(/ \(지금 [^)]*\)$/u, ""),
+        need: goalNeed(condition, record, place).replace(/ \((?:지금 [^)]*|아직 고른 적 없음)\)$/u, ""),
         rank: /flag:/u.test(condition) ? 0 : /^route\.strain/u.test(condition) ? 2 : 1,
         serves: (effect: EffectLike) => lone ? false : parts.some((part) => effectServes(part, effect, record.flags)),
         // 「김아라를 잃음」 is settled in the scene that could save her.
@@ -638,14 +728,18 @@ export function goalNextStep(matrix: readonly EndingMatrixRule[] | null | undefi
     const { lone } = row;
     const serving = scenes.filter((event) => (event.choices ?? []).some((choice) => lone ? setsFlag(choice, lone) : (choice.effects ?? []).some(row.serves)));
     const found = serving
-      .map((event) => ({ node: nodeOf(event), unlocked: checkConditions(event.conditions ?? [], state), open: (event.choices ?? []).some((choice) => (choice.effects ?? []).some(row.serves) && checkConditions(choice.conditions ?? [], state)) ? 0 : 1 }))
+      .map((event) => ({ node: nodeOf(event), unlocked: checkConditions(event.conditions ?? [], state), open: (event.choices ?? []).some((choice) => (choice.effects ?? []).some(row.serves) && checkConditions(choice.conditions ?? [], state)) ? 0 : 1, waits: gateWaits(event, row.serves, state) }))
       .filter((entry) => entry.node?.name && (!visibleNodeIds || visibleNodeIds.has(entry.node.node_id)))
       .sort((left, right) => left.open - right.open);
     const placesOf = (list: typeof found) => [...new Map(list.map((entry) => [entry.node!.node_id, entry.node!])).values()].slice(0, 2);
-    const ready = placesOf(found.filter((entry) => entry.unlocked));
+    // r278: a place whose card waits for a trust or reputation the record does not hold is not offered as the next place; when it is the only one, the line says the number.
+    const unlocked = found.filter((entry) => entry.unlocked);
+    const free = unlocked.filter((entry) => entry.waits.length === 0);
+    const waits = free.length === 0 ? unlocked[0]?.waits ?? [] : [];
+    const ready = placesOf(free);
     // The scene is locked: send the player to what opens it. Without this the row named 하부 비상벙커, a place with no way out, while its scene was still locked.
     const keys = ready.length > 0 || serving.length === 0 ? [] : [...new Map(keyScenes(serving).map(nodeOf).filter((node) => node?.name && (!visibleNodeIds || visibleNodeIds.has(node.node_id))).map((node) => [node!.node_id, node!])).values()].slice(0, 2);
-    return { ...row, unlocks: keys.length > 0, ready: ready.length > 0 || keys.length > 0, nodes: ready.length > 0 ? ready : keys.length > 0 ? keys : placesOf(found) };
+    return { ...row, waits, unlocks: keys.length > 0, ready: ready.length > 0 || keys.length > 0, nodes: ready.length > 0 ? ready : keys.length > 0 ? keys : placesOf(found) };
   });
   // A place with no road on to another place this path still needs is named last. Without this the row sent the player to 하부 비상벙커 (no way out) for the hidden evidence before 김아라 was rescued.
   const nodes = place.chapter?.nodes ?? [];
@@ -653,7 +747,7 @@ export function goalNextStep(matrix: readonly EndingMatrixRule[] | null | undefi
   const cutsOff = (row: (typeof rows)[number]) => row.nodes.some((node) => goal.unmet.some((condition, index) => condition !== row.condition && needed[index].length > 0 && !needed[index].some((nodeId) => findReachableMapPath(nodes, node.node_id, nodeId, () => true).length > 0)));
   rows.sort((left, right) => Number(left.nodes.length === 0) - Number(right.nodes.length === 0) || Number(!left.ready) - Number(!right.ready) || Number(cutsOff(left)) - Number(cutsOff(right)) || left.rank - right.rank);
   const step = rows[0];
-  const later = step.nodes.length > 0 ? step.ready ? null : "아직 잠긴 사건" : chapterNumber(place.chapterId) >= 5 ? null : /ch05_|숨은 증거/u.test(`${step.condition}${step.need}`) && step.rank === 0 && !step.need.startsWith("증거 ") ? "제5장에서 정합니다" : "이 장 뒤에서 정합니다";
+  const later = step.nodes.length > 0 ? step.ready ? null : step.waits.length > 0 ? `${step.waits.map((condition) => `${describeConditions([condition])}, 지금 ${Number(record.stats[GATE.exec(condition)![1]] ?? 0)}`).join(" · ")}` : "아직 잠긴 사건" : chapterNumber(place.chapterId) >= 5 ? null : /ch05_|숨은 증거/u.test(`${step.condition}${step.need}`) && step.rank === 0 && !step.need.startsWith("증거 ") ? "제5장에서 정합니다" : "이 장 뒤에서 정합니다";
   return { need: step.need, places: step.nodes.map((node) => node.name!), nodeIds: step.ready ? step.nodes.map((node) => node.node_id) : [], unlocks: step.unlocks, later };
 }
 
@@ -787,8 +881,21 @@ export function useRouteGoal(): string | null {
   return useSyncExternalStore(subscribeRouteGoal, readRouteGoal, () => null);
 }
 
-/** The folded 「노리는 길」 row of the settlement, the briefing and the map. Closed it is one line (the path, its count, the next thing to do and where); opened it is the list to pick from. */
-function useEndingMatrix(): readonly EndingMatrixRule[] | null {
+/** The chapters from here on, for the lines that look ahead. They are small text files the game loads anyway; until they are in, the lines wait. */
+function useGoalChapters(goalId: string | null, chapterId: string | null | undefined): ReadonlyArray<GoalChapter | undefined> {
+  const ids = [1, 2, 3, 4, 5].filter((number) => number >= chapterNumber(chapterId)).map((number) => `CH0${number}`);
+  const [, setLoaded] = useState(0);
+  useEffect(() => {
+    if (!goalId) return undefined;
+    let cancelled = false;
+    void Promise.allSettled(ids.filter((id) => !contentLoader.getChapter(id)).map((id) => contentLoader.ensureChapter(id))).then((rows) => { if (!cancelled && rows.length) setLoaded((value) => value + 1); });
+    return () => { cancelled = true; };
+  }, [goalId, chapterId]);
+  return goalId ? ids.map((id) => contentLoader.getChapter(id) as unknown as GoalChapter | undefined) : [];
+}
+
+/** r278: exported because a scene can be the first screen after a reload. EventScreen read the table without loading it, so its cards had no 「가까워짐 · 멀어짐」 line until a map had been drawn. */
+export function useEndingMatrix(): readonly EndingMatrixRule[] | null {
   const [matrix, setMatrix] = useState<readonly EndingMatrixRule[] | null>(() => contentLoader.getChapter("CH05")?.ending_matrix ?? null);
   useEffect(() => {
     if (matrix) return undefined;
@@ -804,6 +911,7 @@ export const RouteGoalSettlement: React.FC = () => {
   const store = useGameStore();
   const goalId = useRouteGoal();
   const matrix = useEndingMatrix();
+  const chapters = useGoalChapters(goalId, store.currentChapterId);
   if (!matrix || !goalId) return <RouteGoalPanel where="result" />;
   const place = goalPlaceOf(store, true);
   const end: GoalRecord = { stats: store.stats, flags: store.flags, inventory: store.inventory };
@@ -813,21 +921,25 @@ export const RouteGoalSettlement: React.FC = () => {
   const after = goalStateOf(matrix, goalId, end, place);
   if (!after) return <RouteGoalPanel where="result" />;
   const rows = start ? goalChapterChoices(matrix, goalId, place.chapter, start, { ...end, completedEvents: store.completedEvents }, checkpoint?.completedEvents ?? []) : [];
+  const gateLine = goalGateLine(goalGates(matrix, goalId, end, place, chapters), null);
   return (
     <>
       <section className="route-goal-delta tactical-frame" data-part1-goal-delta={`${before?.met ?? after.met}-${after.met}`} aria-label="노리는 길 변화">
         <p><span className="route-goal-delta__label">노리는 길</span> {after.name} <strong>{before && before.met !== after.met ? `${before.met}/${after.total} → ${after.met}/${after.total}` : `${after.met}/${after.total}`}</strong>{after.closed ? ` · 닫힌 길 · ${after.closed}` : rows.length === 0 ? " · 이번 장에서는 그대로" : ""}</p>
         {rows.length ? <ul>{rows.slice(0, 3).map((row) => <li key={`${row.reason}-${row.card}`} data-goal-move={row.direction}><b>{row.direction === "closer" ? "가까워짐" : "멀어짐"} · {row.reason}</b> 「{row.card}」</li>)}</ul> : null}
+        {gateLine ? <p data-part1-goal-gate="true"><b>미리 알 것</b> {gateLine}</p> : null}
       </section>
       <RouteGoalPanel where="result" />
     </>
   );
 };
 
-export const RouteGoalPanel: React.FC<{ where: "result" | "briefing" | "map"; visibleNodeIds?: ReadonlySet<string> }> = ({ where, visibleNodeIds }) => {
+/** The folded 「노리는 길」 row of the settlement, the briefing and the map. Closed it is one line (the path, its count, the next thing to do and where); opened it is the list to pick from. */
+export const RouteGoalPanel: React.FC<{ where: "result" | "briefing" | "map"; visibleNodeIds?: ReadonlySet<string>; /** The map's 「다음 행동」 already names this path's next place. */ samePlace?: boolean; /** 「다음 행동」 is a deadline somewhere else. */ deadlineFirst?: boolean }> = ({ where, visibleNodeIds, samePlace = false, deadlineFirst = false }) => {
   const store = useGameStore();
   const goalId = useRouteGoal();
   const matrix = useEndingMatrix();
+  const chapters = useGoalChapters(where === "map" ? goalId : null, store.currentChapterId);
   if (!matrix || matrix.length === 0) return null;
   const record: GoalRecord = { stats: store.stats, flags: store.flags, inventory: store.inventory };
   const place = goalPlaceOf(store, where === "result");
@@ -837,24 +949,31 @@ export const RouteGoalPanel: React.FC<{ where: "result" | "briefing" | "map"; vi
   const lead = leaningRow(matrix, record.stats, record.flags, record.inventory, settled);
   const leadText = lead && lead.met > 0 ? `지금 기록은 ${endingNameFor(matrix, lead.id, record)}에 가장 가까움` : null;
   const meta = goal
-    ? where === "result" ? null : goalLineText(matrix, goalId, record, place, visibleNodeIds, where === "map")
-    : where === "result" && store.currentChapterId === "CH01"
-      ? "다섯 결말 중 하나를 고르면 다음 장부터 카드에 가까워짐·멀어짐이 적힙니다"
-      : where === "map" ? "정하지 않음" : ["정하지 않음", leadText].filter(Boolean).join(" · ");
+    ? where === "result" ? null : samePlace && !goal.closed ? `${goal.name} ${goal.met}/${goal.total} · 다음 행동과 같은 곳` : deadlineFirst && !goal.closed && goal.unmet.length > 0 ? `${goal.name} ${goal.met}/${goal.total} · 지금은 기한이 먼저` : goalLineText(matrix, goalId, record, place, visibleNodeIds, where === "map")
+    : where === "map" ? "정하지 않음" : ["정하지 않음", leadText].filter(Boolean).join(" · ");
+  // r278: nothing picked at a settlement. The row says so without being opened, names the path the record fills most and one thing this chapter could have added to it.
+  const asking = where === "result" && !goal;
+  // Chapter 1 has no nearest ending worth the name yet, so it names the path with the most conditions met; later settlements name the forecast's own pick.
+  const mostFilled = matrix.map((rule) => goalStateOf(matrix, rule.ending_id, record, place)!).filter((option) => !option.closed && option.met > 0).sort((left, right) => right.met - left.met || right.met / right.total - left.met / left.total)[0] ?? null;
+  const byForecast = store.currentChapterId !== "CH01" && Boolean(lead && lead.met > 0);
+  const leadGoal = asking ? byForecast && lead ? goalStateOf(matrix, lead.id, record, place) : mostFilled : null;
+  const missedHere = leadGoal ? goalMissedHere(matrix, leadGoal.id, { ...record, completedEvents: store.completedEvents }, place) : null;
+  const gateLine = where === "map" && goal ? goalGateLine(goalGates(matrix, goalId, record, place, chapters), store.currentChapterId, true) : null;
   const axes = AXES.map((key) => ({ key, label: routeAxisLabel(key) ?? key, value: record.stats[key] })).filter((axis) => axis.value != null && axis.value !== "");
   const forecast = finalChapter ? [closestEndingBriefingLine(matrix, record.stats, record.flags, record.inventory, settled), endingIfEndedNowLine(matrix, record.stats, record.flags, record.inventory, settled)] : [];
   const options = matrix.map((rule) => goalStateOf(matrix, rule.ending_id, record, place)!);
-  const seen = seenEndings();
   return (
-    <section className="objective-panel tactical-frame ending-compass ending-compass--folded route-goal" aria-label="노리는 길" data-part1-route-goal={goal?.id ?? "none"} data-part1-ending-compass={lead?.id} data-compass-mode="goal" data-compass-final={finalChapter ? "true" : undefined}>
+    <section className="objective-panel tactical-frame ending-compass ending-compass--folded route-goal" aria-label="노리는 길" data-part1-route-goal={goal?.id ?? "none"} data-part1-goal-ask={asking ? "true" : undefined} data-part1-ending-compass={lead?.id} data-compass-mode="goal" data-compass-final={finalChapter ? "true" : undefined}>
       <details className="result-record-fold ending-compass-fold route-goal__fold" data-result-fold="compass">
         <summary>
-          <span className="result-record-fold__title">{where === "map" ? "노리는 길" : goal ? where === "result" ? "노리는 길 바꾸기" : "노리는 길" : "노리는 길 고르기"}</span>
-          {meta ? <span className="result-record-fold__meta" data-route-goal-line="true">{meta}</span> : null}
+          <span className="result-record-fold__title">{asking ? store.currentChapterId === "CH01" ? "아직 정하지 않았다. 정하면 다음 장부터 카드에 가까워짐·멀어짐이 적힌다" : "노리는 길을 아직 정하지 않았다" : where === "map" ? "노리는 길" : goal ? where === "result" ? "노리는 길 바꾸기" : "노리는 길" : "노리는 길 고르기"}</span>
+          {asking ? leadGoal ? <span className="result-record-fold__meta" data-route-goal-line="true" data-route-goal-lead={leadGoal.id}>{byForecast ? "지금 가장 가까운 결말" : "지금 가장 많이 채운 길"}: {leadGoal.name} {leadGoal.met}/{leadGoal.total}{missedHere ? ` · 이번 장에서 놓친 것: ${missedHere}` : ""}</span> : null
+            : meta ? <span className="result-record-fold__meta" data-route-goal-line="true">{meta}</span> : null}
+          {gateLine ? <span className="result-record-fold__meta route-goal__gate" data-part1-goal-gate="true">{gateLine}</span> : null}
         </summary>
         <div className="ending-compass-fold__body">
           <fieldset className="route-goal__options">
-            <legend>어느 결말을 노릴까요? 언제든 바꿀 수 있습니다.</legend>
+            <legend>{where === "result" && store.currentChapterId === "CH01" ? "어느 결말을 노릴까요? 다섯 길 모두 필수 목표와 함께 채울 수 있고, 언제든 바꿀 수 있습니다." : "어느 결말을 노릴까요? 언제든 바꿀 수 있습니다."}</legend>
             {[null, ...options].map((option) => {
               const id = option?.id ?? null;
               const checked = (goal?.id ?? null) === id;
@@ -862,9 +981,9 @@ export const RouteGoalPanel: React.FC<{ where: "result" | "briefing" | "map"; vi
                 <label key={id ?? "none"} className="route-goal__option" data-goal-option={id ?? "none"} data-checked={checked ? "true" : undefined} data-closed={option?.closed ? "true" : undefined}>
                   <input type="radio" name={`route-goal-${where}`} value={id ?? ""} checked={checked} disabled={Boolean(option?.closed) && !checked} onChange={() => writeRouteGoal(id)} />
                   <span className="route-goal__text">
-                    <strong>{option ? option.name : "정하지 않고 가기"}{option ? <em>{option.closed ? "닫힌 길" : `조건 ${option.met}/${option.total}`}</em> : null}</strong>
-                    {option && !seen.includes(option.id) && ENDING_SCENE_HINT[option.id] ? <small data-ending-scene-hint={option.id}>{ENDING_SCENE_HINT[option.id]}</small> : null}
-                    {option ? <small>{option.closed ?? (option.needs.length ? `모자란 것: ${option.needs.join(" · ")}` : option.rival ? `지금은 ${option.rival} 조건이 먼저 갖춰져 있습니다` : "조건을 모두 채웠습니다")}</small> : null}
+                    <strong data-ending-scene-hint={id ?? undefined}>{option ? ENDING_SCENE_HINT[option.id] ?? option.name : "정하지 않고 가기"}</strong>
+                    {option ? <span>{option.name}<em>{option.closed ? "닫힌 길" : `조건 ${option.met}/${option.total}`}</em></span> : null}
+                    {option ? <small>{option.closed ?? (option.unmet.length ? `할 일: ${option.unmet.map((condition) => plainCondition(condition, record)).join(" · ")}` : option.rival ? `지금은 ${option.rival} 조건이 먼저 갖춰져 있습니다` : "조건을 모두 채웠습니다")}</small> : null}
                   </span>
                 </label>
               );

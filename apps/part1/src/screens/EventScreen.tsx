@@ -10,23 +10,23 @@ import { playFrameCue } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
 import { applyFrameTone, part1FrameTone, prefersReducedMotion, runFrameCue, SIGNAL_CUT_MS } from "../utils/frameFx";
 import { cancelNarration, eventNarrationText, playAuthoredOrBrowserTts } from "../utils/narration";
-import { applyConditionalSceneLines, ch02Recovery, choiceCardLabel, requiredObjectiveEventIdsAt } from "../utils/deadlineEventPolicy";
+import { applyConditionalSceneLines, ch02Recovery, choiceCardLabel, deadlineChoiceLeads, deadlineShortName, requiredObjectiveEventIdsAt, type ChoiceDeadlineLead } from "../utils/deadlineEventPolicy";
 import { markInteraction } from "../utils/telemetry";
-import { checkConditions, describeCondition, evaluateCondition, stripConditionPrefix } from "../engine/conditions";
+import { describeCondition, evaluateCondition, stripConditionPrefix } from "../engine/conditions";
 import type { Choice, GameState, SceneBlock } from "../types/game";
 import { resolvePart1RuntimeAssetUrl } from "@donggrol/app-runtime/part1-assets";
 import { approvedVoiceCueForEvent, approvedVoiceCuesForEventLines, isNarrationVoiceCue, orderLineCuesByScene } from "../content/approvedVoiceManifest";
-import { getActiveDeadlines, questDisplayTitle, withQuestDisplayTitles, type SurvivalDeadline } from "../utils/survival";
+import { getActiveDeadlines, withQuestDisplayTitles } from "../utils/survival";
 import { playVoiceLine, stopActiveVoiceLine } from "../utils/audio";
 import speakerVisualAuthority from "../content/speakerVisualAuthority.json";
 import { outcomePresentationKind } from "../content/outcomePresentationManifest";
 import { OutcomeAccessibilityStatus, OutcomeCopyReceipt, OutcomeProgressionControl } from "../components/OutcomePresentationControls";
 import { requiredChoiceItemCosts } from "../utils/itemSemantics";
-import { hasTrackedTrust, resolveChoiceEconomyChips } from "../utils/choiceEconomy";
+import { hasTrackedTrust, resolveChoiceEconomyChips, resolveChoiceTimeCost } from "../utils/choiceEconomy";
 import { relationshipTier } from "../utils/relationshipLedger";
 import { getPlayerSettings, isSettingsPanelOpen, subscribeSettingsPanel, textSpeedMultiplier } from "../utils/playerSettings";
 import { routeShiftText } from "../utils/koreanLabels";
-import { choiceClosedFlags, choiceEndingShiftLine, choiceGoalShift, goalPlaceOf, settledFinalChapterFlags, useRouteGoal } from "../components/EndingCompass";
+import { choiceClosedFlags, choiceEndingShiftLine, choiceGoalShift, goalPlaceOf, settledFinalChapterFlags, useEndingMatrix, useRouteGoal } from "../components/EndingCompass";
 import { Part1AtmosphereFoldLine } from "../components/AmbientFX";
 import { routeShiftEndingNote, routeShiftEndingUse, routeShiftMutations } from "../components/AxisShiftToast";
 import "../styles/event-polish.css";
@@ -99,73 +99,6 @@ function speakerVisual(speakerId: string | undefined) {
   return { kind: row.kind, src: resolvePart1RuntimeAssetUrl(row.runtime_path), label: null };
 }
 
-
-type LeadChoice = { choice_id: string; conditions?: string[]; next_event_id?: string | null; effects?: ReadonlyArray<{ op: string; target: string; value?: unknown }> };
-type LeadEvent = { event_id: string; conditions?: string[]; next_event_id?: string | null; choices?: readonly LeadChoice[] };
-type LeadState = Pick<GameState, "stats" | "flags" | "inventory">;
-
-/** How many events a card may look ahead. Past this the sentence would promise more than the story data shows. */
-const DEADLINE_LEAD_MAX_EVENTS = 6;
-
-/**
- * r149 (2026-10-21): the six deadline quests all succeed when chased, and every expiry in the playthroughs was a path nobody
- * walked (CH01 rescue closed at the lobby search, CH03 skybridge skipped, CH05 relay reached the long way round). Whether a
- * choice leads to a quest's completion event is read from the chapter data, not listed by hand: from the choice's
- * next_event_id (or the event's own), every branch that is open under the current flags — flags the path itself sets count as
- * set — must end at the completion event within DEADLINE_LEAD_MAX_EVENTS events. 「Might lead there」 is not enough: a card
- * says it only when taking it is enough. Kept here (not in utils/survival.ts, whose bytes the semantic-path authority pins).
- */
-function choiceAlwaysReaches(events: ReadonlyMap<string, LeadEvent>, event: LeadEvent, choice: LeadChoice, targetEventId: string, state: LeadState): boolean {
-  const withEffects = (from: LeadState, effects: LeadChoice["effects"]): LeadState => {
-    if (!effects?.some((effect) => effect.op === "set_flag" || effect.op === "clear_flag")) return from;
-    const flags = { ...from.flags };
-    for (const effect of effects) {
-      const key = String(effect.target).replace(/^flag:/u, "");
-      if (effect.op === "set_flag") flags[key] = effect.value !== false;
-      else if (effect.op === "clear_flag") delete flags[key];
-    }
-    return { ...from, flags };
-  };
-  const always = (eventId: string, from: LeadState, left: number, trail: ReadonlySet<string>): boolean => {
-    if (eventId === targetEventId) return true;
-    const next = events.get(eventId);
-    if (!next || left <= 0 || trail.has(eventId) || !checkConditions(next.conditions, from)) return false;
-    const trailHere = new Set(trail).add(eventId);
-    if ((next.choices?.length ?? 0) === 0) return next.next_event_id ? always(next.next_event_id, from, left - 1, trailHere) : false;
-    const open = (next.choices ?? []).filter((entry) => checkConditions(entry.conditions, from));
-    if (open.length === 0) return false;
-    return open.every((entry) => {
-      const following = entry.next_event_id ?? next.next_event_id;
-      return following ? always(following, withEffects(from, entry.effects), left - 1, trailHere) : false;
-    });
-  };
-  const first = choice.next_event_id ?? event.next_event_id;
-  return first ? always(first, withEffects(state, choice.effects), DEADLINE_LEAD_MAX_EVENTS - 1, new Set([event.event_id])) : false;
-}
-
-/**
- * choice_id → the running deadline that choice leads to. Only a real fork is marked: at least one open choice leads there
- * and at least one other open choice does not (when every open choice leads there the card has nothing to decide).
- * The event that is itself a completion event is never marked.
- */
-function deadlineLeadChoices(
-  chapterEvents: readonly LeadEvent[],
-  event: LeadEvent,
-  state: LeadState,
-  deadlines: ReadonlyArray<{ deadline: SurvivalDeadline }>,
-): Map<string, SurvivalDeadline> {
-  const leads = new Map<string, SurvivalDeadline>();
-  const open = (event.choices ?? []).filter((choice) => checkConditions(choice.conditions, state));
-  if (open.length < 2) return leads;
-  const events = new Map(chapterEvents.map((entry) => [entry.event_id, entry]));
-  for (const { deadline } of deadlines) {
-    if (event.event_id === deadline.completionEventId) continue;
-    const reaching = open.filter((choice) => choiceAlwaysReaches(events, event, choice, deadline.completionEventId, state));
-    if (reaching.length === 0 || reaching.length === open.length) continue;
-    for (const choice of reaching) if (!leads.has(choice.choice_id)) leads.set(choice.choice_id, deadline);
-  }
-  return leads;
-}
 
 /**
  * Walkthrough 1/6: a choice can start a fight directly (combat event) or lead through a single-continue outcome into an
@@ -906,7 +839,7 @@ const EventScreenBody: React.FC = () => {
   // Without one, the early chapters name the ending conditions a card fills and chapter 5 its forecast change, as before.
   const goalId = useRouteGoal();
   const endingShifts = new Map<string, { verdict: string; text: string }>();
-  const endingMatrix = contentLoader.getChapter("CH05")?.ending_matrix;
+  const endingMatrix = useEndingMatrix();
   if (chapter && endingMatrix && event && !isOutcome && (event.choices?.length ?? 0) > 1) {
     const lastChapter = chapter.chapter_id === "CH05";
     const context = lastChapter
@@ -1337,8 +1270,8 @@ const EventScreenBody: React.FC = () => {
   const termNote = !isOutcome && (event.choices?.length ?? 0) > 0
     ? TERM_GUIDE.find((term) => term.short !== "" && !termNotesSeen.includes(term.key) && (event.choices ?? []).some((choice) => chipList(choice, event, { stats, flags, inventory }, repeatVisit).some((chip) => term.chips.includes(chip.label))))
     : undefined;
-  // r149: at a fork, the open choices that lead on to a running deadline quest's completion event say so (deadlineLeadChoices above).
-  const deadlineLeads = chapter ? deadlineLeadChoices(chapter.events, event, { stats, flags, inventory }, getActiveDeadlines(useGameStore.getState(), currentChapterId)) : new Map<string, { questId: string; label: string }>();
+  // r149/r276: at a fork, a card says whether it opens a running deadline's scene in time, too late, or costs the hours that scene still needs.
+  const deadlineLeads = chapter ? deadlineChoiceLeads(chapter, event, useGameStore.getState(), getActiveDeadlines(useGameStore.getState(), currentChapterId), currentNodeId) : new Map<string, ChoiceDeadlineLead>();
 
   const fallbackBg = currentChapterId ? CH_BG[currentChapterId] : null;
   const bgImage = contentLoader.resolveEventImageUrl(currentChapterId, event, fallbackBg);
@@ -1605,7 +1538,8 @@ const EventScreenBody: React.FC = () => {
               className={`choice-list choice-list-${event.event_type}${isCh01VerticalSlice ? ` ch01-choice-list ${choicesRevealed ? "is-revealed" : "is-concealed"}` : ""}`}
               aria-label="현장 선택"
             >
-              {event.choices?.map((authoredChoice, idx) => {
+              {event.choices?.map((authoredChoice, idx, authoredChoices) => {
+              const sameTime = authoredChoices.every((entry) => resolveChoiceTimeCost(event, entry) === resolveChoiceTimeCost(event, authoredChoices[0]));
               const choice = incompleteRecovery && authoredChoice.choice_id === "ch02_finish"
                 ? { ...authoredChoice, label: "회수 기록을 봉인하고 수로를 떠난다", preview: incompleteRecovery, gain_label: "유리정원 진입" }
                 : choiceCardCopy(authoredChoice);
@@ -1619,7 +1553,8 @@ const EventScreenBody: React.FC = () => {
               const revealing = !revealDone;
               const disabled = !enabled || pendingChoiceId !== null;
               // r270: a card is its action, one preview sentence and three chips at most; the rest of the preview and the other chips open in place and stay in the accessible name.
-              const chips = chipList(choice, event, { stats, flags, inventory }, repeatVisit);
+              const chips = chipList(choice, event, { stats, flags, inventory }, repeatVisit)
+                .map((chip) => deadlineLeads.has(choice.choice_id) && chip.tone === "time" ? { ...chip, value: chip.value.replace(/ · 기한까지 [\d.]+시간$/u, "") } : chip);
               const cardExpanded = chipsExpanded[choice.choice_id] === true;
               const preview = strainDisplayName(choice.preview ?? "").trim();
               const previewFirst = previewLead(preview);
@@ -1627,8 +1562,14 @@ const EventScreenBody: React.FC = () => {
               const grantedNames = new Set((choice.effects ?? []).filter((effect) => effect.op === "grant_item").map((effect) => contentLoader.getItem(String(effect.target ?? "").replace(/^item:/u, ""))?.name_ko));
               const kit = chips.filter((chip) => chip.tone === "gain" && grantedNames.has(chip.label));
               const others = chips.filter((chip) => !kit.includes(chip));
-              const chipView = kit.length >= 3 && !cardExpanded ? [...others.slice(0, 2), { label: "받는 물자", value: `${kit.length}종`, tone: "gain" }, ...others.slice(2), ...kit] : chips;
-              const foldedChips = Math.max(0, chipView.length - 3);
+              // r280: four cards or more did not fit one phone window (유리정원 진입: 672px of cards at 390, 907px at 320 with large text). Such a card shows its action, one result sentence and one cost line;
+              // a condition already met and a time that is the same on every card wait behind 「펼치기」. What ends the record and what starts a fight are never folded.
+              const crowded = !isSinglePathCard && (event.choices?.length ?? 0) >= 4;
+              const heavy = crowded ? chips.filter((chip) => /기록 끝/u.test(chip.value) || chip.label === "교전") : [];
+              const main = crowded ? [...heavy, ...(heavy.length || !enabled ? [] : [chips.find((chip) => chip.tone === "risk") ?? chips.find((chip) => chip.tone === "cost") ?? chips.find((chip) => chip.tone !== "time" && chip.tone !== "gain")].filter((chip) => chip !== undefined)), ...chips.filter((chip) => chip.tone === "time" && (!sameTime || /기한/u.test(chip.value)))] : [];
+              const chipView = crowded ? [...main, ...chips.filter((chip) => !main.includes(chip))] : kit.length >= 3 && !cardExpanded ? [...others.slice(0, 2), { label: "받는 물자", value: `${kit.length}종`, tone: "gain" }, ...others.slice(2), ...kit] : chips;
+              const shownChips = crowded ? main.length : 3;
+              const foldedChips = Math.max(0, chipView.length - shownChips);
               const endingShift = isSinglePathCard ? null : endingShifts.get(choice.choice_id) ?? null;
               return (
                 <button
@@ -1666,9 +1607,8 @@ const EventScreenBody: React.FC = () => {
                   {enabled && endingShift ? <span className="choice-ending-shift" data-choice-ending-shift={endingShift.verdict}>{endingShift.text}</span> : null}
                   {enabled && deadlineLeads.has(choice.choice_id) ? (() => {
                     const lead = deadlineLeads.get(choice.choice_id)!;
-                    const quest = chapter?.quest_tracks?.find((entry) => entry.quest_track_id === lead.questId);
-                    const title = quest ? questDisplayTitle(quest) : lead.label;
-                    return <span className="choice-deadline-lead" data-deadline-lead={lead.questId}>기한 의뢰({title})로 이어짐</span>;
+                    const name = deadlineShortName(lead.label);
+                    return <span className={`choice-deadline-lead${lead.kind === "in-time" ? "" : " is-late"}`} data-deadline-lead={lead.questId} data-deadline-lead-kind={lead.kind}>{lead.kind === "in-time" ? `${name} 기한 안에 닿는 길` : lead.kind === "late" ? `${name}에 닿지만 기한이 지남` : `고르면 ${name} 기한에 늦음`}</span>;
                   })() : null}
                   {/* Gamer review 22: a card locked by its own conditions printed the lock twice — 「잠김: 앞선 단서: 강민재 동반
                       탈출」 and 「잠김 · 여의도에서 강민재를 데려왔을 때만 열린다.」. When the condition line carries a reason, it is
@@ -1679,21 +1619,21 @@ const EventScreenBody: React.FC = () => {
                     return (
                       <>
                         {lockReason && !conditionCarriesReason ? <span className="choice-lock-note">잠김: {lockReason}</span> : null}
-                        {conditionNote ? <span className={`choice-condition-note${conditionCarriesReason ? " is-lock-reason" : ""}`}>{conditionNote}</span> : null}
+                        {conditionNote ? <span className={`choice-condition-note${conditionCarriesReason ? " is-lock-reason" : ""}${crowded && enabled && !cardExpanded ? " choice-preview-rest" : ""}`}>{conditionNote}</span> : null}
                       </>
                     );
                   })()}
                   <span className="choice-chip-row">
                     {/* a11y: a focusable control inside the card's button was flattened by screen readers and added a stray Tab stop, so the opener is a plain span: every chip is in the card's name, and keyboard focus shows them all. */}
                     {chipView.map((chip, chipIndex) => (
-                      <span key={`${choice.choice_id}-${chip.label}-${chipIndex}`} className={`choice-chip choice-chip-${chip.tone}${chipIndex >= 3 && !cardExpanded ? " choice-chip-extra" : ""}`}>
+                      <span key={`${choice.choice_id}-${chip.label}-${chipIndex}`} className={`choice-chip choice-chip-${chip.tone}${chipIndex >= shownChips && !cardExpanded ? " choice-chip-extra" : ""}`}>
                         <em>{chip.route ? withSubjectParticle(chip.label) : chip.label}</em>{chip.value}{chip.route && !endingShift && routeShiftEndingUse([chip.route]).state === "used" ? ". 결말이 달라질 수 있다" : null}
                       </span>
                     ))}
                     {(foldedChips > 0 || previewRest) && !cardExpanded ? (
                       <span className="choice-chip choice-chip-more" aria-hidden="true" data-choice-chips-more={foldedChips}
                         onClick={(clickEvent) => { clickEvent.stopPropagation(); setChipsExpanded((value) => ({ ...value, [choice.choice_id]: true })); }}>
-                        {foldedChips > 0 ? `외 ${foldedChips}가지 펼치기` : "펼치기"}
+                        {foldedChips > 0 && !crowded ? `외 ${foldedChips}가지 펼치기` : "펼치기"}
                       </span>
                     ) : null}
                   </span>

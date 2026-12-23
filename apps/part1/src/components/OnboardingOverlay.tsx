@@ -1,14 +1,21 @@
 import React, { useEffect, useRef, useState } from "react";
+import { currentRunKey } from "../utils/runClock";
 
 // Gamer review O1: the four numbers a first-time player meets in the first five minutes, explained once.
 const ONBOARDING_KEY = "donggri-part1-onboarding-v1";
 
+// r280 (r271 eval B 9): resuming on the chapter 1 briefing opened the window again from page 1 when 「다시 보지 않기」 was off, or when the page was closed on page 2.
+// Both are now kept for the record they happened in: closed = not shown again in this record, page 1 read = the window opens on page 2. A new record starts over unless 「다시 보지 않기」 was on.
+function readOnboarding(): string | null {
+  try { return localStorage.getItem(ONBOARDING_KEY); } catch { return null; }
+}
+function writeOnboarding(value: string): void {
+  try { localStorage.setItem(ONBOARDING_KEY, value); } catch { /* storage unavailable */ }
+}
+
 export function hasSeenOnboarding(): boolean {
-  try {
-    return localStorage.getItem(ONBOARDING_KEY) === "seen";
-  } catch {
-    return false;
-  }
+  const value = readOnboarding();
+  return value === "seen" || value === `closed:${currentRunKey()}`;
 }
 
 const ROWS: Array<{ label: string; body: string }> = [
@@ -23,15 +30,14 @@ const STEP_ROWS: ReadonlyArray<ReadonlyArray<number>> = [[0, 1], [2, 3]];
 
 export const OnboardingOverlay: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const [remember, setRemember] = useState(true);
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(() => (readOnboarding() === `page2:${currentRunKey()}` ? 1 : 0));
   // Gamer review 97: the overlay opens over the briefing, so keyboard focus has to move into it, not stay on the body.
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   useEffect(() => { closeRef.current?.focus({ preventScroll: true }); }, [step]);
   const close = () => {
-    if (remember) {
-      try { localStorage.setItem(ONBOARDING_KEY, "seen"); } catch { /* storage unavailable */ }
-    }
+    if (remember) writeOnboarding("seen");
+    else if (readOnboarding() !== "seen") writeOnboarding(`closed:${currentRunKey()}`);
     onClose();
     // Give focus back to the screen the overlay sat on instead of dropping it to <body>.
     window.setTimeout(() => {
@@ -74,7 +80,7 @@ export const OnboardingOverlay: React.FC<{ onClose: () => void }> = ({ onClose }
           {step === 1 ? <label><input id="part1-onboarding-remember" type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} /> 다시 보지 않기</label> : null}
           {/* The primary button comes first in the DOM (and the Tab order); 「앞으로」 follows it and is drawn to its left (CSS order), so a tool or reader that takes the first button always moves on. */}
           {step === 0
-            ? <button ref={closeRef} type="button" className="primary-action tactical-frame" data-part1-onboarding-next="true" onClick={() => setStep(1)}>다음</button>
+            ? <button ref={closeRef} type="button" className="primary-action tactical-frame" data-part1-onboarding-next="true" onClick={() => { if (!hasSeenOnboarding()) writeOnboarding(`page2:${currentRunKey()}`); setStep(1); }}>다음</button>
             : <button ref={closeRef} type="button" className="primary-action tactical-frame" data-part1-onboarding-close="true" onClick={close}>알겠습니다</button>}
           {step === 1 ? <button type="button" className="secondary-action tactical-frame onboarding-back" data-part1-onboarding-back="true" onClick={() => setStep(0)}>이전</button> : null}
         </div>

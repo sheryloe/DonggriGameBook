@@ -243,6 +243,43 @@ export function ch05RelayMissed(input: Pick<GameState, "completedEvents" | "fail
   return input.failedQuestIds.includes("qt_ch05_relay") && !groups.relay.some((eventId) => input.completedEvents.includes(eventId));
 }
 
+/** What the party did at the server hall: the relay's own record, never the route axis (route.control also moves in CH01-CH04 and in other CH05 scenes). */
+export type RelayAct = "lock" | "bypass" | "missed" | null;
+export function ch05RelayAct(input: Pick<GameState, "completedEvents" | "failedQuestIds">): RelayAct {
+  if (input.completedEvents.includes(EVENT.relayLock)) return "lock";
+  if (input.completedEvents.includes(EVENT.relayBypass)) return "bypass";
+  return ch05RelayMissed(input) ? "missed" : null;
+}
+
+/**
+ * r277: the authored ending lines take the route axis for the act at the server hall (「우회 회선에 흔적」, 「잠긴 회선」). An axis moved by another scene can hold the opposite value of what
+ * was done there, so the screen reads the act. Only lines that name the line are rewritten; the verdict, its conditions and the hand-over record are the resolver's.
+ */
+const SIGNAL_RELAY_BYPASSED_TEXT = {
+  summary: "사람을 살렸고 구조 신호도 지켰다. 서버홀에는 우회 회선을 열어 둔 채 떠난다.",
+  closingScene: [
+    "사람과 신호를 함께 지켰다. 서버홀에서는 우회 회선을 열었다. 그 회선으로 들어오는 구조 요청을 누가 받을지는 정하지 못한 채 길을 나섰다.",
+    "김아라는 지켜 낸 신호를 안고 서지훈 일행과 함께 남쪽으로 내려간다. 다시는 한 사람이 구조 순서를 혼자 정하게 두지 않겠다고 했다. 듣던 사람들은 대답 대신 우회 회선을 밤에는 누가 지켜볼지 물었다.",
+    "이들은 아직 서로를 다 믿지 않는다. 그래서 우회 회선을 언제 닫을지는 누구 한 사람이 정하지 않고, 조건을 모두가 보는 앞에서 적는다.",
+    "하항의 통로는 좁다. 일행은 입구에서 우회 회선의 접속 번호를 한 번 넘겨 보고, 회선을 닫을 날짜는 그 자리에서 벽에 적기로 했다.",
+  ],
+} as const;
+const RELAY_LINE_REWRITES: Record<string, Partial<Record<"lock" | "bypass", ReadonlyArray<readonly [string, string]>>>> = {
+  P1_END_MIRROR_WITNESS: { lock: [["우회 회선에 흔적이 남았다", "통제를 피해 온 길에 흔적이 남았다"], ["우회 회선에는 흔적이 남았다", "통제를 피해 온 길에는 흔적이 남았다"]] },
+  P1_END_SMUGGLER_TIDE: { lock: [["위조와 우회로 일행은 살았다", "위조와 뒷길로 일행은 살았다"]] },
+  P1_END_CONTROLLED_PASSAGE: { bypass: [["회선은 잠긴 채라 그 뒤의 일은", "그 뒤의 일은"], ["회선을 잠그고 명단을 정리한 덕에 대열은 살았다.", "명단을 정리한 덕에 대열은 살았다. 서버홀에서는 우회 회선을 열었다."]] },
+};
+export function endingScreenText<T extends { endingId: string; basis: string; summary: string; closingScene: string[]; closestNote?: string | null; reasons: string[] }>(verdict: T, input: Pick<GameState, "completedEvents" | "failedQuestIds">): T {
+  const act = ch05RelayAct(input);
+  // 「못 채운 조건: 김아라를 잃음」 read as an accusation over a run that saved her: the default ending names no unmet condition.
+  const closestNote = verdict.basis === "default" ? "어느 결말의 조건도 다 채우지 못했고 가까운 결말도 없어 기본 결말로 정해졌다." : verdict.closestNote;
+  const ending: T = { ...verdict, closestNote, reasons: verdict.reasons.map((reason) => (reason === verdict.closestNote ? closestNote ?? reason : reason)) };
+  if (ending.endingId === "P1_END_SIGNAL_KEEPERS" && act === "bypass") return { ...ending, summary: SIGNAL_RELAY_BYPASSED_TEXT.summary, closingScene: [...SIGNAL_RELAY_BYPASSED_TEXT.closingScene] };
+  const pairs = act === "lock" || act === "bypass" ? RELAY_LINE_REWRITES[ending.endingId]?.[act] ?? [] : [];
+  const read = (line: string) => pairs.reduce((text, [from, to]) => text.replace(from, to), line);
+  return { ...ending, summary: read(ending.summary), closingScene: ending.closingScene.map(read) };
+}
+
 // The lobby skip goes straight to the relay room, so the companion choice never opens. The visited lobby with no
 // lobby outcome and no companion event is the witness; a missing ara record on any other route is still rejected.
 const LOBBY_EVENT = "EV_CH05_LOBBY_MAPPING";
@@ -381,8 +418,11 @@ function carryRow(input: EndingReceiptInput, rule: EndingReceiptRule): EndingRec
     const first = opened ? "공개한 증언" : "아직 공개하지 않은 증언";
     text = `${withObjectParticle(second ? `${withAndParticle(first)} ${second}` : first)} 하항에서 누구에게 맡겨야 다시 선별 명단이 되지 않을까?`;
   }
-  if (rule.carry === "controlled" && !corePreserved && !relayFailure) {
-    text = "잠근 회선과 비공개 기록을 하항에서도 유지한다면, 누가 명단 밖의 이름과 부서진 코어의 책임을 질까?";
+  const bypassedHere = input.completedEvents.includes(EVENT.relayBypass);
+  if (rule.carry === "controlled" && !relayFailure) {
+    // r277: the line and the data as this record left them; a record with the lock, the kept data and the kept core reads the fixed text.
+    const data = dataRecorded ? "비공개 기록" : input.completedEvents.includes(EVENT.dataLimited) ? "제한 공개한 기록" : "공개한 기록";
+    text = `${bypassedHere ? "우회 회선" : "잠근 회선"}과 ${data}을 하항에서도 유지한다면, 누가 명단 밖의 이름과 ${corePreserved ? "코어 보존" : "부서진 코어"}의 책임을 질까?`;
   }
   if (rule.carry === "controlled" && relayFailure) {
     // r252: no line was locked; the question names the failed relay and the data and core this record actually holds.
@@ -399,6 +439,9 @@ function carryRow(input: EndingReceiptInput, rule: EndingReceiptRule): EndingRec
   }
   if (rule.carry === "signal" && dataRecorded && !relayFailure) {
     text = "송출하지 않고 보관한 신호를 하항에 가져갔을 때, 누가 열쇠를 맡고 언제 회선을 다시 열어야 할까?";
+  }
+  if (rule.carry === "signal" && bypassedHere) {
+    text = `${dataRecorded ? "보관한" : "공개한"} 신호와 우회 회선을 들고 하항에 도착했을 때, 누가 회선을 맡고 언제 닫아야 할까?`;
   }
   if (rule.carry === "ashen") {
     // r215 (gap #10): the question names only what this record holds: a missed record (the archive left behind or the evidence bundle incomplete), a rescue put off or not made, and how the data was handled.

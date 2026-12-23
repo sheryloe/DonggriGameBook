@@ -2,8 +2,8 @@ import React, { useEffect } from "react";
 import { medicalStrength, useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
-import { describeDeadline, getActiveDeadlines, getItemUseEffect } from "../utils/survival";
-import { expiryClosedKeyEvents, requiredObjectiveEventIdsAt } from "../utils/deadlineEventPolicy";
+import { getActiveDeadlines, getItemUseEffect } from "../utils/survival";
+import { deadlineApproach, expiryClosedKeyEvents, requiredObjectiveEventIdsAt } from "../utils/deadlineEventPolicy";
 import { chapterLabel, strainDisplayName } from "../utils/koreanLabels";
 import { playChoiceSelect, stopEmergencyHum } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
@@ -43,7 +43,7 @@ function safehouseBackdrop(chapterId: string | null, nodeId: string | null): str
 }
 
 export const SafehouseScreen: React.FC = () => {
-  const { currentChapterId, currentNodeId, stats, inventory, day, timeBlock, elapsedHours, chapterEnteredAt, survivalLog, pendingDeadlineEvent, restAtSafehouse, setScreen } = useGameStore();
+  const { currentChapterId, currentNodeId, stats, inventory, day, timeBlock, elapsedHours, survivalLog, pendingDeadlineEvent, restAtSafehouse, setScreen } = useGameStore();
   const chapter = contentLoader.getChapter(currentChapterId ?? "");
   const node = chapter?.nodes.find((entry) => entry.node_id === currentNodeId);
   const pendingTravel = useGameStore((state) => state.pendingTravel);
@@ -54,7 +54,6 @@ export const SafehouseScreen: React.FC = () => {
     .filter((event): event is NonNullable<typeof event> => Boolean(event && eventRunner.canOpenEvent(event.event_id)));
   // r125 review 44 (2026-10-03): 「기한 임박」 from eight hours left (was six), as on the map, HUD and choice cards.
   const runningDeadlines = getActiveDeadlines(useGameStore.getState(), currentChapterId);
-  const deadline = runningDeadlines.find((row) => row.hoursLeft <= 8)?.deadline ?? null;
   // The first-aid rest spends the weakest medical supply first (gameStore); say which one before it is spent.
   const medicalToUse = inventory
     .filter((entry) => entry.quantity > 0 && isMedicalSupply(contentLoader.getItem(entry.item_id)))
@@ -123,7 +122,11 @@ export const SafehouseScreen: React.FC = () => {
   };
   const pendingTargetEventId = pendingHereId;
   // E2: the rest cards are a time decision; say what each one does to the nearest clock.
-  const nearestDeadline = runningDeadlines[0];
+  // r276: a clock is kept only when the hours left after the rest still cover the roads and scenes up to its own scene.
+  const clocks = runningDeadlines.map((row) => ({ ...row, approach: chapter ? deadlineApproach(chapter, currentNodeId, useGameStore.getState(), row) : null }));
+  const nearestDeadline = clocks[0];
+  const nearestNeed = nearestDeadline?.approach?.route?.hours ?? null;
+  const missesAfter = (row: (typeof clocks)[number], hours: number) => row.hoursLeft - hours <= Number(row.approach?.route?.hours ?? 0);
   const restDeadlineNote = ({ kind, hours }: RestOption) => {
     if (!runningDeadlines.length || !availability[kind].allowed) return null;
     const passed = runningDeadlines.filter((row) => row.hoursLeft <= hours);
@@ -132,17 +135,20 @@ export const SafehouseScreen: React.FC = () => {
     for (const { deadline } of passed) deadlineFlags[deadline.questId] = "expired";
     const closed = chapter && passed.length ? expiryClosedKeyEvents(chapter, { ...state, deadlineFlags }) : null;
     const labels = passed.map((row) => row.deadline.label);
+    const tooLate = clocks.filter((row) => row.hoursLeft > hours && !row.approach?.late && missesAfter(row, hours)).map((row) => row.deadline.label);
     const lost = closed && chapter ? chapter.events.filter((event) => {
       const why = closed.get(event.event_id);
       return why && labels.includes(why.label);
     }).map((event) => `「${event.title}」`) : [];
-    return <small className={`rest-deadline-line${passed.length ? " is-over" : ""}`} data-rest-deadline={kind}>
-      {passed.length ? `휴식하면 기한 실패 · ${labels.join(" · ")}` : `휴식하면 기한 ${Number((runningDeadlines[0].hoursLeft - hours).toFixed(1))}시간 남음`}
+    return <small className={`rest-deadline-line${passed.length || tooLate.length ? " is-over" : ""}`} data-rest-deadline={kind}>
+      {passed.length ? `휴식하면 기한 실패 · ${labels.join(" · ")}` : tooLate.length ? `쉬고 나면 「${tooLate.join("」·「")}」 기한에 못 닿음` : `휴식하면 기한 ${Number((runningDeadlines[0].hoursLeft - hours).toFixed(1))}시간 남음`}
       {lost.length ? ` · 핵심 사건 ${lost.join("·")} 닫힘` : ""}
     </small>;
   };
   // r150: an event of a running deadline quest (its entry or completion event) is listed above the rest cards, not under them (CH04 hub: the vendor meeting sat under three rest cards).
-  const deadlineOfEvent = (eventId: string) => runningDeadlines.find((row) => (chapter?.quest_tracks ?? []).some((quest) => quest.quest_track_id === row.deadline.questId && (quest.entry_event_id === eventId || quest.completion_event_id === eventId))) ?? null;
+  const deadlineOfEvent = (eventId: string) => runningDeadlines.find((row) => (chapter?.quest_tracks ?? []).some((quest) => quest.quest_track_id === row.deadline.questId && (quest.entry_event_id === eventId || quest.completion_event_id === eventId)))
+    // r276: also the scene here that leads on to a deadline's own scene (PG-06: nothing in the server hall opens the relay).
+    ?? clocks.find((row) => row.approach?.route && !row.approach.late && row.approach.route.stepNodeId === currentNodeId && row.approach.route.firstEventId === eventId) ?? null;
   const requiredIds = chapter ? requiredObjectiveEventIdsAt(chapter, currentNodeId, useGameStore.getState(), (id) => eventRunner.canOpenEvent(id)) : [];
   const eventRows = nodeEvents.map((event) => ({
     event, row: deadlineOfEvent(event.event_id), required: requiredIds.includes(event.event_id),
@@ -169,12 +175,9 @@ export const SafehouseScreen: React.FC = () => {
         </header>
         {recoveryWarning ? <p className="safehouse-recovery-warning" data-safehouse-recovery-warning="true" role="note" style={{ margin: "12px 0 0", color: "var(--primary-color)", fontSize: "0.9rem", lineHeight: 1.6 }}>{recoveryWarning}</p> : null}
         {nearestDeadline ? (
-          <p className="safehouse-deadline-hint" data-safehouse-deadline-hint="true" style={{ margin: "12px 0 0", color: "var(--gold-color)", fontSize: "0.9rem", lineHeight: 1.6 }}>
-            가장 급한 기한 · {nearestDeadline.deadline.label} {nearestDeadline.hoursLeft}시간 남음
-            {REST_OPTIONS.filter(({ kind }) => availability[kind].allowed).map(({ kind, label, hours }) => {
-              const left = nearestDeadline.hoursLeft - hours;
-              return <span key={kind}> · {label} 뒤 {left > 0 ? `${Number(left.toFixed(1))}시간` : "기한 실패"}</span>;
-            })}
+          // r276: one line for the clock. What each rest leaves of it is on the rest card itself.
+          <p className="safehouse-deadline-hint" data-safehouse-deadline-hint="true" style={{ margin: "12px 0 0", color: nearestDeadline.hoursLeft <= 8 ? "#ffb0a8" : "var(--gold-color)", fontSize: "0.9rem", lineHeight: 1.6 }}>
+            가장 급한 기한 · {nearestDeadline.deadline.label} {nearestDeadline.hoursLeft}시간 남음{nearestDeadline.approach?.late ? " · 이미 늦음" : nearestNeed ? ` · 거기까지 최단 ${nearestNeed}시간` : ""}
           </p>
         ) : null}
 
@@ -185,7 +188,6 @@ export const SafehouseScreen: React.FC = () => {
           <div className="tactical-frame" style={{ border: "none", background: "rgba(255,255,255,0.03)" }}><span className="eyebrow">판단력</span><strong>{mental}%</strong></div>
         </div>
 
-        {deadline ? <div className="tactical-frame flicker-anim" style={{ marginTop: "20px", border: "none", background: "rgba(227, 75, 75, 0.13)", padding: "14px 16px", color: "#ffb0a8" }}>기한 임박: {describeDeadline(deadline, elapsedHours, chapterEnteredAt)}</div> : null}
         <div className="status-chip tactical-frame" style={{ marginTop: "16px", background: restRemaining > 0 && !pendingDeadlineEvent ? "rgba(156, 207, 214, 0.12)" : "rgba(227,75,75,0.10)" }}>이 장의 휴식: {restRemaining}/{SAFEHOUSE_REST_BUDGET_MAX}</div>
 
         {priorityEvents.length > 0 ? (

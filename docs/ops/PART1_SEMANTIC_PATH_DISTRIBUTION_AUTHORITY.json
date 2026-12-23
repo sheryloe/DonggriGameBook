@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-12-18T14:03:39.011Z",
+  "frozen_at_utc": "2026-12-23T13:21:23.994Z",
   "approval": "USER-20261127-P1-R221-UNLOCK-BATTLE-ENDING",
   "status": "decision-h8-frozen",
   "source_files": [
@@ -57,7 +57,7 @@
     {
       "relative": "apps/part1/src/utils/survival.ts",
       "bytes": 33508,
-      "sha256": "d508fb76c3bdd90992f4d2e103feb0e0e4bc8aa2a379adbd8fe9c4dd7cbcbf38"
+      "sha256": "4a2a17541584dbc3b7b9e169f1147f7f6111eb10f6e50db107a96436553ef5fa"
     },
     {
       "relative": "apps/part1/src/store/gameStore.ts",
@@ -65,7 +65,7 @@
       "sha256": "8888e21e909e6141db55acf1170a3945253b166625b44f8c2d40c5cdd48d2c23"
     }
   ],
-  "source_fingerprint_sha256": "cda0126feefcbe21e50d33e50b499e1690361618a67692c7829f0c5ff239bfe9",
+  "source_fingerprint_sha256": "e7de92226078909d755778b78f9d19f588c997f7d5675737ea032b5799914090",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -422,7 +422,7 @@
     "reason": "with the closest-ending fallback the counts move from [24, 64, 64, 128, 232] (152 default-ending paths) to the declared distribution; the default ending is reached by at most 40 of 512 paths and every ending holds at least 5 % and at most 40 %."
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v62 r265 local refreeze, 2026-12-18. Only apps/part1/src/engine/eventRunner.ts and apps/part1/src/store/gameStore.ts drifted (r260 boss pre-battle retry, repeat-search ordering). Selector, calibration and thresholds are unchanged. Preflight comparison covered 512 paths [92,64,84,160,112], closest 120, default 32, population ea398f3871d9461000d09cbcfc0927ae4de4a195ec40055b1cf0131cd8c9bae0.",
-  "supersedes_authority_sha256": "d3d10d8782096d4ee00d2653d74a2dce3ff5a4948fb9d5acfc31eee2756b7e0b",
-  "authority_sha256": "0f96799b61fae56c7b8588d3ee2d1b6170a26a534661c84bffd2f0a268cf0eb5"
+  "refresh_reason": "P1 v63 r280 local refreeze, 2026-12-23. Only apps/part1/src/utils/survival.ts drifted: the CH05 relay deadline moved from 14 to 18 hours (user-approved 2026-12-23). Selector, calibration and thresholds are unchanged. Preflight comparison covered 512 paths [92,64,84,160,112], population ea398f3871d9461000d09cbcfc0927ae4de4a195ec40055b1cf0131cd8c9bae0.",
+  "supersedes_authority_sha256": "0f96799b61fae56c7b8588d3ee2d1b6170a26a534661c84bffd2f0a268cf0eb5",
+  "authority_sha256": "1c47dc8581e3e2d20bd9597b4c64bac83e077dd8cf0758040454f3c2e755d688"
 }

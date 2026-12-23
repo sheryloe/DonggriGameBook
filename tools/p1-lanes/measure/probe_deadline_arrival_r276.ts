@@ -2,7 +2,9 @@
 // Policies: guide = follow the map's required-goal step, cards at random; goal = the same with one of the five aimed endings and its card lines; beeline = walk straight to the deadline's place with the quickest cards.
 // araFirst = in CH05 walk to Kim Ara (PG-06) first, because the relay scene is not listed at the server hall: only the lobby card 「중계실로 직행한다」 or Kim Ara's scene leads to it.
 // Fights are settled as won (1 h each) and nobody rests, so real runs are later than this, never earlier.
-// Usage: npx tsx tools/p1-lanes/measure/probe_deadline_arrival_r276.ts [runs=40]
+// map = the map's own order of the highlighted step without the deadline lead (required goal first, then the story's target), cards at random. fixed = the same with the r276 deadline lead, cards at random.
+// fixedCards = fixed, and a card marked 「기한 안에 닿는 길」 is taken, a card marked as too late is left when another one is open. These three run once per limit, because the guidance reads the hours left.
+// Usage: npx tsx tools/p1-lanes/measure/probe_deadline_arrival_r276.ts [runs=40] [only=guided|old]
 import fs from "node:fs";
 
 const args = Object.fromEntries(process.argv.slice(2).map((entry) => entry.split("=")));
@@ -25,9 +27,9 @@ const { contentLoader } = await import("../../../apps/part1/src/loaders/contentL
 const { eventRunner } = await import("../../../apps/part1/src/engine/eventRunner");
 const { useGameStore } = await import("../../../apps/part1/src/store/gameStore");
 const { checkConditions } = await import("../../../apps/part1/src/engine/conditions");
-const { selectPart1Ending } = await import("../../../apps/part1/src/utils/survival");
+const { selectPart1Ending, getActiveDeadlines } = await import("../../../apps/part1/src/utils/survival");
 const { findReachableMapPath } = await import("../../../apps/part1/src/utils/chapterMapLayout");
-const { requiredGoalStep } = await import("../../../apps/part1/src/utils/deadlineEventPolicy");
+const { requiredGoalStep, requiredObjectivesClosedByMove, canDeferTravelTarget, deadlineLeadStep, deadlineApproach, choiceLeadsStraightTo } = await import("../../../apps/part1/src/utils/deadlineEventPolicy");
 const compass = await import("../../../apps/part1/src/components/EndingCompass");
 const { choiceClosedFlags, choiceGoalShift, endingMissedChoiceLines, goalNextStep, goalPlaceOf, goalStateOf } = compass;
 
@@ -58,11 +60,15 @@ const isDone = (questId: string) => Boolean(S().questTerminalStates?.[questId]) 
 
 let seed = 1;
 const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-type Policy = "guide" | "goal" | "beeline" | "araFirst";
+type Policy = "guide" | "goal" | "beeline" | "araFirst" | "map" | "fixed" | "fixedCards";
+const guided = (policy: Policy) => policy === "map" || policy === "fixed" || policy === "fixedCards";
 
-async function run(policy: Policy, goal: string | null, at: Map<string, number>, trail?: string[]) {
+// The relay limit changes nothing before CH05, so a guided run keeps its record at the CH05 door and the other limits start there.
+type Door = { state: any; seed: number; at: [string, number][] };
+async function run(policy: Policy, goal: string | null, at: Map<string, number>, trail?: string[], door?: { kept: Door | null }) {
   S().resetRun(); shelf.clear();
-  await eventRunner.enterChapter("CH01");
+  if (door?.kept) { useGameStore.setState(structuredClone(door.kept.state)); seed = door.kept.seed; for (const [id, hour] of door.kept.at) at.set(id, hour); }
+  else await eventRunner.enterChapter("CH01");
   const dead = new Set<string>();
   let last = "", same = 0;
   for (let step = 0; step < 1500; step += 1) {
@@ -74,7 +80,9 @@ async function run(policy: Policy, goal: string | null, at: Map<string, number>,
     const mark = `${state.currentScreenId}|${state.currentNodeId}|${state.currentEventId}|${state.completedEvents.length}|${state.fieldActionBudget}`;
     same = mark === last ? same + 1 : 0; last = mark;
     if (same > 12 || state.currentScreenId === "FAILURE") return false;
-    if (state.currentScreenId === "RESULT") { if (state.currentChapterId === "CH05") return true; await eventRunner.nextChapter(); dead.clear(); continue; }
+    if (state.currentScreenId === "RESULT") { if (state.currentChapterId === "CH05") return true; await eventRunner.nextChapter(); dead.clear();
+      if (door && S().currentChapterId === "CH05") door.kept = { state: structuredClone(Object.fromEntries(Object.entries(S()).filter(([, value]) => typeof value !== "function"))), seed, at: [...at] };
+      continue; }
     healthy();
     if (state.currentScreenId === "PROLOGUE" || state.currentScreenId === "BRIEFING") { S().setScreen("CHAPTER_MAP"); eventRunner.enterNode(chapter.entry_node_id); continue; }
     if (state.currentScreenId === "BATTLE") { if (state.currentChapterId === "CH05") trail?.push(`${hour}h fight`); eventRunner.finishBattle(true); continue; }
@@ -90,7 +98,17 @@ async function run(policy: Policy, goal: string | null, at: Map<string, number>,
       const pool = closer.length ? closer : calm.length ? calm : list;
       const quick = Math.min(...list.map((card) => resolveChoiceTimeCost(event, card.choice)));
       const from = (policy === "beeline" || policy === "araFirst" && state.currentChapterId === "CH05") && wanted.length ? list.filter((card) => resolveChoiceTimeCost(event, card.choice) === quick) : pool;
-      const picked = from[Math.floor(random() * from.length)];
+      let marked = from;
+      if (policy === "fixedCards") {
+        const rows = getActiveDeadlines(state, state.currentChapterId).filter((row: any) => row.deadline.completionEventId !== event.event_id);
+        const nearest = rows.find((row: any) => !deadlineApproach(chapter as any, state.currentNodeId, state, row).late || list.some((card) => !deadlineApproach(chapter as any, state.currentNodeId, state, row, { after: { eventId: event.event_id, choiceId: card.choice.choice_id } }).late));
+        if (nearest) {
+          const intime = list.filter((card) => !deadlineApproach(chapter as any, state.currentNodeId, state, nearest as any, { after: { eventId: event.event_id, choiceId: card.choice.choice_id } }).late);
+          const direct = intime.filter((card) => choiceLeadsStraightTo(chapter as any, event, card.choice, state, nearest.deadline.completionEventId));
+          marked = direct.length && direct.length < list.length ? direct : intime.length ? intime : from;
+        }
+      }
+      const picked = marked[Math.floor(random() * marked.length)];
       if (state.currentChapterId === "CH05") trail?.push(`${hour}h ${state.currentNodeId} ${event.title} (${resolveChoiceTimeCost(event, picked.choice)}h)`);
       eventRunner.selectChoice(picked.choice); continue;
     }
@@ -118,6 +136,22 @@ async function run(policy: Policy, goal: string | null, at: Map<string, number>,
     if (!here) { eventRunner.enterNode(chapter.entry_node_id); continue; }
     const node = chapter.nodes.find((entry) => entry.node_id === here)!;
     const target = S().pendingTravel?.chapterId === S().currentChapterId ? S().pendingTravel.targetNodeId : null;
+    if (guided(policy)) {
+      const travel = S().pendingTravel?.chapterId === S().currentChapterId ? S().pendingTravel : null;
+      const opensHere = travel?.targetNodeId === here && eventRunner.canOpenEvent(travel.eventId);
+      const railNext = travel ? findReachableMapPath(chapter.nodes, here, travel.targetNodeId, pass)[1] ?? null : null;
+      const goalStep = requiredGoalStep(chapter as any, here, S(), (id) => eventRunner.canOpenEvent(id), target);
+      const required = goalStep && !(goalStep.goalNodeId === target && goalStep.stepNodeId === railNext) ? goalStep : null;
+      const clock = policy === "map" ? null : deadlineLeadStep(chapter as any, here, S(), getActiveDeadlines(S(), S().currentChapterId) as any, required ? required.stepNodeId : railNext, (nodeId: string) => requiredObjectivesClosedByMove(chapter as any, here, nodeId, S()));
+      const lead = opensHere ? null : clock ?? required;
+      const step = opensHere ? here : lead ? lead.stepNodeId : railNext;
+      if (step && !dead.has(`${step}:${done}:map`)) {
+        if (step === here || same > 6) dead.add(`${step}:${done}:map`);
+        if (travel && step !== here && step !== travel.targetNodeId && step !== railNext && canDeferTravelTarget(chapter as any, travel)) S().setPendingTravel(null);
+        if (S().currentChapterId === "CH05") trail?.push(`${hour}h map -> ${step} (${clock && lead === clock ? "deadline " + clock.goalNodeId : required && lead === required ? "required " + required.goalNodeId : "rail " + travel?.targetNodeId})`);
+        eventRunner.enterNode(step); continue;
+      }
+    }
     if (policy === "beeline" && wanted.length) {
       const places = wanted.map((entry) => chapter.events.find((event) => event.event_id === entry.completionEventId)?.node_id).filter(Boolean) as string[];
       if (places.some((nodeId) => go(nodeId, "deadline"))) continue;
@@ -142,6 +176,32 @@ async function run(policy: Policy, goal: string | null, at: Map<string, number>,
   return false;
 }
 
+if (args.only !== "old") {
+  const LIMITS = [14, 16, 18, 20];
+  console.log("\nqt_ch05_relay in time, one set of runs per limit (the guidance reads the hours left)");
+  for (const policy of ["map", "fixed", "fixedCards"] as Policy[]) {
+    const counts: string[] = [];
+    const others = new Map<string, number>();
+    const doors = Array.from({ length: RUNS }, () => ({ kept: null as Door | null }));
+    for (const limit of LIMITS) {
+      for (const entry of PART1_DEADLINES as any[]) entry.hoursAfterChapterEntry = entry.questId === "qt_ch05_relay" ? limit : limits.get(entry.questId);
+      let hit = 0, finished = 0; const missed: string[] = [];
+      for (let index = 0; index < RUNS; index += 1) {
+        seed = 1000 + index * 7919;
+        const at = new Map<string, number>(); const lines: string[] = [];
+        if (await run(policy, null, at, lines, doors[index])) finished += 1;
+        if ((at.get("qt_ch05_relay") ?? Infinity) < limit) hit += 1; else missed.push(`run ${index}: ${lines.slice(0, 16).join(" / ")}`);
+        if (limit === 18) for (const [id, other] of limits) if ((at.get(id) ?? Infinity) < Number(other)) others.set(id, (others.get(id) ?? 0) + 1);
+      }
+      counts.push(`${limit}h ${hit}`);
+      if (finished < RUNS) counts.push(`(${finished} finished)`);
+      if (limit === 18 && policy !== "map") for (const line of missed.slice(0, 4)) console.log("  missed at 18h", policy, line);
+    }
+    console.log(`${policy}: ${counts.join(" · ")} (of ${RUNS}) | other deadlines: ${[...others].map(([id, count]) => `${id} ${count}`).join(" · ")}`);
+  }
+  for (const entry of PART1_DEADLINES as any[]) entry.hoursAfterChapterEntry = 999;
+  if (args.only === "guided") process.exit(0);
+}
 const table = new Map<string, Map<string, (number | null)[]>>();
 const trails: Record<string, { hour: number; lines: string[] }> = {};
 for (const policy of ["guide", "goal", "beeline", "araFirst"] as Policy[]) {

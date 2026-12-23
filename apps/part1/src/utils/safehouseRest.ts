@@ -30,8 +30,9 @@ export function restGains(option: RestOption, stats: Record<string, unknown>): A
 export const REST_ADVICE_AT = { injury: 70, infection: 60 } as const;
 export type RestAdvice = { cause: string; option: RestOption; gains: string; hours: number; hoursLeftAfter: number | null };
 
-/** r270: the rest worth walking to now, or null. The longest useful rest that keeps the nearest deadline; when none keeps it, the shortest one, and the line says the deadline fails. */
-export function restAdvice(stats: Record<string, unknown>, allowed: ReadonlySet<RestKind>, travelHours: number, deadlineHoursLeft: number | null): RestAdvice | null {
+/** r270: the rest worth walking to now, or null. The longest useful rest that keeps the nearest deadline; when none keeps it, the shortest one, and the line says the deadline fails.
+ *  r276: `deadlineNeed` is what the way from the rest to that deadline still takes. */
+export function restAdvice(stats: Record<string, unknown>, allowed: ReadonlySet<RestKind>, travelHours: number, deadlineHoursLeft: number | null, deadlineNeed = 0): RestAdvice | null {
   const injury = Math.round(Number(stats.injury ?? 0));
   const infection = Math.round(Number(stats.infection ?? stats.contamination ?? 0));
   const stamina = Math.max(0, Math.round(Number(stats.stamina ?? 100)));
@@ -42,7 +43,7 @@ export function restAdvice(stats: Record<string, unknown>, allowed: ReadonlySet<
   const wanted = (option: RestOption) => (hurt ? option.injury : 0) + (sick ? option.infection * 2 : 0) + (tired ? option.stamina / 2 : 0);
   const usable = REST_OPTIONS.filter((option) => allowed.has(option.kind) && wanted(option) > 0 && restGains(option, stats).length > 0);
   if (usable.length === 0) return null;
-  const keeps = usable.filter((option) => deadlineHoursLeft === null || option.hours + travelHours < deadlineHoursLeft);
+  const keeps = usable.filter((option) => deadlineHoursLeft === null || option.hours + travelHours + deadlineNeed < deadlineHoursLeft);
   const option = keeps.length > 0 ? [...keeps].sort((left, right) => wanted(right) - wanted(left))[0] : [...usable].sort((left, right) => left.hours - right.hours)[0];
   const hours = Number((option.hours + travelHours).toFixed(1));
   return {

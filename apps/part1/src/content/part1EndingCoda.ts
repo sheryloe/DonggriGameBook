@@ -108,7 +108,19 @@ const SIGNAL_RELAY_MISSED_BEATS = [
   "대열 끝에서 작은 수신등이 다시 깜박였다. 회선을 어떻게 할지는 그 불빛 옆에 모인 사람들이 함께 정하기로 했다.",
 ] as const;
 
-export function getPart1EndingCoda(endingId: string, options: { truthUndisclosed?: boolean; relayMissed?: boolean; relayClosedEarly?: boolean; kimAraAlive?: boolean } = {}): Part1EndingCoda | null {
+/** r277: the relay was settled the other way round from the route axis this ending asks for (see endingReceipt.endingScreenText). */
+const MIRROR_RELAY_LOCKED_BEAT = "통제를 피해 온 길에 남은 흔적을 따라 추적자가 올 수 있다. 증언은 이미 바깥으로 나갔다.";
+const MIRROR_RELAY_LOCKED_UNDISCLOSED_BEAT = "통제를 피해 온 길에 남은 흔적을 따라 추적자가 올 수 있다. 바깥에 알리지 못한 일을 아는 사람은 이제 일행뿐이었다.";
+const SMUGGLER_RELAY_LOCKED_BEAT = "무전 너머의 정노아는 구조를 호의라고 부르지 않았다. 위조 배지와 트럭 자리의 값을 사람마다 다른 장부에 적었다.";
+const CONTROLLED_RELAY_BYPASSED_BEAT = "우회 회선에서는 잡음만 들렸다. 대열이 멈추자 철문 바깥에서 누군가 문을 세 번 두드렸다.";
+const SIGNAL_RELAY_BYPASSED_BEATS = [
+  "구조 신호는 계속 들렸다. 우회 회선으로 들어온 호출 하나가 답을 받지 못한 채 잦아들었다.",
+  "김아라는 우회 회선의 접속 번호를 혼자 쥐지 않았다. 서지훈과 생존자들이 보는 앞에서 회선을 닫을 조건을 함께 적었다.",
+  "그 호출에 답하지 못했다는 죄책감이 남았고, 사람들은 들은 호출부호를 잊지 않으려 교대로 반복했다.",
+  "대열 끝에서 작은 수신등이 다시 깜박였다. 회선을 닫을지 말지는 그 불빛 옆에 모인 사람들이 함께 정하기로 했다.",
+] as const;
+
+export function getPart1EndingCoda(endingId: string, options: { truthUndisclosed?: boolean; relayMissed?: boolean; relayAct?: "lock" | "bypass" | "missed" | null; relayClosedEarly?: boolean; kimAraAlive?: boolean } = {}): Part1EndingCoda | null {
   const coda = PART1_ENDING_CODAS[endingId as Part1EndingId] ?? null;
   if (coda && options.relayMissed && coda.endingId === "P1_END_MIRROR_WITNESS") {
     const beat = options.truthUndisclosed
@@ -120,14 +132,23 @@ export function getPart1EndingCoda(endingId: string, options: { truthUndisclosed
     const beat = "정노아는 무전으로 트럭에 탄 사람들의 이름을 하나씩 물었다. 중계 기록이 비어 있으니 자기 장부에라도 남겨야 한다고 했다.";
     return { ...coda, beats: [coda.beats[0], beat, coda.beats[2], coda.beats[3]] };
   }
+  if (coda && options.relayAct === "lock" && coda.endingId === "P1_END_MIRROR_WITNESS") {
+    return { ...coda, beats: [coda.beats[0], coda.beats[1], options.truthUndisclosed ? MIRROR_RELAY_LOCKED_UNDISCLOSED_BEAT : MIRROR_RELAY_LOCKED_BEAT, coda.beats[3]] };
+  }
+  if (coda && options.relayAct === "lock" && coda.endingId === "P1_END_SMUGGLER_TIDE") {
+    return { ...coda, beats: [coda.beats[0], SMUGGLER_RELAY_LOCKED_BEAT, coda.beats[2], coda.beats[3]] };
+  }
+  if (coda && options.relayAct === "bypass" && coda.endingId === "P1_END_SIGNAL_KEEPERS") {
+    return { ...coda, namedHumanReaction: SIGNAL_RELAY_MISSED_REACTION, beats: SIGNAL_RELAY_BYPASSED_BEATS };
+  }
   if (coda && options.truthUndisclosed && coda.endingId === "P1_END_MIRROR_WITNESS") {
     return { ...coda, beats: [coda.beats[0], coda.beats[1], MIRROR_TRUTH_UNDISCLOSED_BEAT, coda.beats[3]] };
   }
-  if (coda?.endingId === "P1_END_CONTROLLED_PASSAGE" && (options.relayMissed || options.kimAraAlive)) {
+  if (coda?.endingId === "P1_END_CONTROLLED_PASSAGE" && (options.relayMissed || options.kimAraAlive || options.relayAct === "bypass")) {
     return {
       ...coda,
       namedHumanReaction: options.kimAraAlive ? CONTROLLED_ARA_RESCUED : coda.namedHumanReaction,
-      beats: options.relayMissed ? [options.relayClosedEarly ? CONTROLLED_RELAY_LEFT_EARLY_BEAT : CONTROLLED_RELAY_MISSED_BEAT, coda.beats[1], coda.beats[2], coda.beats[3]] : coda.beats,
+      beats: options.relayMissed ? [options.relayClosedEarly ? CONTROLLED_RELAY_LEFT_EARLY_BEAT : CONTROLLED_RELAY_MISSED_BEAT, coda.beats[1], coda.beats[2], coda.beats[3]] : options.relayAct === "bypass" ? [CONTROLLED_RELAY_BYPASSED_BEAT, coda.beats[1], coda.beats[2], coda.beats[3]] : coda.beats,
     };
   }
   if (coda && options.relayMissed && coda.endingId === "P1_END_SIGNAL_KEEPERS") {

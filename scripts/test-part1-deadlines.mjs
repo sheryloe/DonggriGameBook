@@ -12,7 +12,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { readReach, MARGIN, MAX_SLACK } from "./audit-part1-deadline-reach.mjs";
+import { openerHours, readReach, MARGIN, MAX_SLACK } from "./audit-part1-deadline-reach.mjs";
 
 const root = process.cwd();
 const source = fs.readFileSync(path.join(root, "apps", "part1", "src", "utils", "survival.ts"), "utf8");
@@ -60,6 +60,10 @@ for (const e of entries) {
     e.hours <= earliest + MAX_SLACK,
     `최단 ${earliest}시간 대비 여유 ${e.hours - earliest}시간`,
   );
+  // r276: when only another scene opens it, every such scene has to leave time (CH05 relay at 14 h: 15 h through the isolation lab, so only one lobby card could keep it).
+  for (const opener of openerHours(reach.get(e.chapterId).chapter, e.completionEventId)) {
+    check(`${e.questId} ${opener.eventId} 를 거쳐도 기한 안에 닿는다`, opener.hours !== null && opener.hours < e.hours, `최단 ${opener.hours}시간인데 기한이 ${e.hours}시간`);
+  }
 }
 
 // --- gating rules ------------------------------------------------------------

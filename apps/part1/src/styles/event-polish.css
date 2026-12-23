@@ -285,6 +285,8 @@
   overflow-wrap: anywhere;
   word-break: keep-all;
 }
+/* r276: the card whose hours cost a running deadline. */
+.event-screen .choice-card .choice-deadline-lead.is-late { background: rgba(227, 75, 75, 0.12); color: var(--primary-color); }
 
 /* r179 (rescore r178 defect 1): at 375 the chip's body text shrank the label in the inline-flex chip, and 「주의」 split into 「주 / 의」 on 67 chips (「얻는 것」 4, 「현재 노선」 1).
    The label keeps its width and one line; the body text wraps beside it. */

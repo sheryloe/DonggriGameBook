@@ -353,6 +353,14 @@
 .result-screen .result-detail-body { display: grid; gap: 12px; padding-top: 10px; }
 .result-screen .result-aimed-path { margin: 8px 0 0; padding: 10px 12px; border-left: 3px solid var(--gold-color); background: rgba(218, 178, 92, 0.08); line-height: 1.55; word-break: keep-all; }
 
+/* ===== r277 ===== */
+/* Ending title: a mark beside the name when no ending's conditions were all met, then the reason in one line. */
+.result-screen .result-title-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 14px; }
+.result-screen .result-title-row h1 { margin: 0; }
+.result-screen .result-ending-badge { padding: 4px 10px; border: 1px solid var(--line-soft); background: rgba(5, 7, 8, 0.6); color: var(--text-main); font-size: max(0.85rem, 13px); font-weight: 700; white-space: nowrap; }
+.result-screen .result-ending-why { margin: 8px auto 0; max-width: 40em; color: var(--text-muted); font-size: max(0.92rem, 13px); line-height: 1.55; word-break: keep-all; text-wrap: pretty; }
+.result-screen .ending-next .result-jump-new-game { flex: 1 1 auto; }
+
 /* ===== r275 ===== */
 .failure-screen .failure-card h1 { font-size: clamp(1.7rem, 4.4vw, 2.9rem); line-height: 1.12; }
 .failure-screen .failure-body { margin-bottom: 14px; }

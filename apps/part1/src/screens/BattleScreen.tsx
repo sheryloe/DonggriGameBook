@@ -535,7 +535,13 @@ const BattleEncounter: React.FC = () => {
   // Gamer review 39: the settlement said what the encounter cost but not how it went — count each response's result.
   const tallyRef = useRef({ success: resumed?.tally.success ?? 0, partial: resumed?.tally.partial ?? 0, failure: resumed?.tally.failure ?? 0 });
   const settlementShownRef = useRef(false);
-  const breatherGivenRef = useRef(false);
+  // r280 (r271 eval C 8): the page was closed on the settlement of a won fight. The save then holds the fight at 0% pressure, and reopening it drew the hand again for half a second and skipped the settlement.
+  // The settlement is drawn again from the saved round state instead. The breath it gave is read from the fight's own log, so it is not given twice.
+  const [reopenedWon] = useState(() => (resumed?.rounds ?? 0) > 0 && Number(battleState?.threatPressure ?? 1) <= 0);
+  const savedBreath = reopenedWon ? Number(/^\[이탈 회복\].*기력 (\d+) 회복/u.exec(battleState?.log.find((line) => line.startsWith("[이탈 회복]")) ?? "")?.[1] ?? 0) : 0;
+  const breatherGivenRef = useRef(savedBreath > 0);
+  const settleReopenedRef = useRef<(() => void) | null>(null);
+  useLayoutEffect(() => { if (reopenedWon) settleReopenedRef.current?.(); }, [reopenedWon]);
   const [popups, setPopups] = useState<SignalPopup[]>([]);
   const popupSequenceRef = useRef(0);
   const logEndRef = useRef<HTMLDivElement>(null);
@@ -643,6 +649,8 @@ const BattleEncounter: React.FC = () => {
   }, [currentChapterId, instanceId]);
 
   useEffect(() => {
+    // r280: a reopened won fight waits on its settlement like any other, not on this fallback.
+    if (reopenedWon) { if (!completionRef.current) settleReopenedRef.current?.(); return; }
     if (battleState && Number(battleState.threatPressure ?? 0) <= 0) {
       scheduleCompletion(true, 520, true);
     }
@@ -908,7 +916,7 @@ const BattleEncounter: React.FC = () => {
     if (!success) { const current = useGameStore.getState().battleState?.progress; if (current) useGameStore.getState().setBattleProgress({ ...current, lost: true }); }
     // D6: settle the encounter on screen (pressure curve + what it cost) before the runner moves on.
     // r238 (rubric 20): an escape gives a breath back (winBreatherGain) before the settlement reads the numbers, so the 기력 row, the HUD and the event effects after it start from the same stamina. Once per fight.
-    let breather = 0;
+    let breather = success ? savedBreath : 0;
     if (success && !breatherGivenRef.current) {
       const before = useGameStore.getState().stats;
       breather = winBreatherGain(Number(before.stamina ?? 0), Number(before.maxStamina ?? 100));
@@ -947,6 +955,8 @@ const BattleEncounter: React.FC = () => {
     // r275: a lost fight has three sentences to read (why, what stays open, what to do), so it stays longer.
     scheduleCompletion(success, Math.max(delay, success ? (autoTip ? 5200 : 3200) : LOST_SETTLEMENT_MS));
   };
+
+  settleReopenedRef.current = () => finishEncounter(true);
 
   const rerollPatterns = () => {
     scheduleEncounterTimer(() => setPatternRoll((value) => value + 1), 120);
@@ -1411,14 +1421,14 @@ const BattleEncounter: React.FC = () => {
               <p className="encounter-settlement-gain" data-part1-settlement-gain="true"><b>획득</b> {settlement.gain}</p>
               {/* r239 (rubric 23/30/8): the line is named 「이탈 회복」 (the card that gives stamina back inside a fight is 「숨 고르기」; the two shared the word 숨 on one screen), has no bracketed aside, and when the stamina given back equals what the fight cost (no 기력 row below) it says so instead of pointing at a row that is not there. */}
               {settlement.breather ? <p className="encounter-settlement-breather" data-part1-settlement-breather={settlement.breather} data-part1-settlement-breather-net={settlement.rows.some((row) => row.label === "기력") ? "row" : "zero"}>이탈 회복 · 기력 +{settlement.breather}{settlement.rows.some((row) => row.label === "기력") ? " · 아래 기력 숫자에 포함" : " · 쓴 기력과 상쇄되어 기력 변화 0"}</p> : null}
-              <p className="bp-settlement-caption">
+              {reopenedWon ? null : <p className="bp-settlement-caption">
                 <span>압박</span>
                 {/* On a resumed fight the first sample is the resume point (the start before the reload was not sampled), so that one reads 「재개 N%」 alone. */}
                 <span>{resumePressure !== null ? `재개 ${resumePressure}%` : `${Math.ceil(firstPressureRef.current ?? settlement.history[0] ?? 100)}%`} → {Math.ceil(settlement.history[settlement.history.length - 1] ?? 0)}%</span>
-              </p>
-              <svg viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true">
+              </p>}
+              {reopenedWon ? null : <svg viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true">
                 <polyline fill="none" strokeWidth="2" points={settlement.history.map((value, index) => `${settlement.history.length > 1 ? (index / (settlement.history.length - 1)) * 120 : 0},${32 - (value / 100) * 30}`).join(" ")} />
-              </svg>
+              </svg>}
               <ul>
                 {settlement.rows.length ? settlement.rows.map((row) => <li key={row.label} data-part1-settlement-stat={row.label} data-part1-settlement-value={row.value} data-sign={(row.label === "기력" ? row.value < 0 : row.value > 0) ? "up" : "down"}>{row.label} {row.value > 0 ? "+" : ""}{row.value}</li>) : <li>수치 변화 없음</li>}
               </ul>
@@ -1492,7 +1502,7 @@ const BattleEncounter: React.FC = () => {
               below the fold. It now leads only when the player actually needs breath; otherwise it closes the list. */}
           {!settlement && threatPressure > 0 ? (
             <p className="encounter-threat-line" data-part1-threat-move={threatMoveFor(resolutionContext)} data-part1-threat-move-line="true" title={`${threatMoveExplain(resolutionContext)}${` 손패에서 성공률이 가장 낮은 카드보다 ${Math.round(SURE_PRICE_BAND * 100)}%p 넘게 높은 카드는 성공해도 기력이 더 듭니다(그 위로 약 ${Math.round(100 / SURE_PRICE_PER_POINT)}%p마다 1, ${SURE_PRICE_KNEE}부터는 ${Math.round(100 / SURE_PRICE_SLOW_PER_POINT)}%p마다 1, 많아야 ${SURE_PRICE_CAP}. 가장 낮은 카드는 추가 비용이 없습니다).`}`}>
-              <strong>다음 움직임: {moveNow.label}.</strong> {answering > 0 ? `${moveNow.answers}가 잘 듣는다(+${Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p).` : `${moveNow.answers}가 잘 듣지만 지금 손패에는 없다.`} {battleNote && roundsPlayedRef.current === 0 ? <small data-part1-battle-note="true">{answering > 0 ? "이 움직임을 보고 「잘 듣는다」가 붙은 카드를 고른다." : "맞는 카드가 없을 때는 성공률과 실패 대가를 견준다."}</small> : <small>그다음은 {THREAT_MOVES[threatMoveFor(resolutionContext, 1)].label}.</small>}
+              <strong>다음 움직임: {moveNow.label}.</strong> {answering > 0 ? `${moveNow.answers}가 잘 듣는다(+${Math.round(THREAT_MOVE_CHANCE_BONUS * 100)}%p).` : `${moveNow.answers}가 잘 듣지만 지금 손패에는 없다.`} {battleNote && roundsPlayedRef.current === 0 ? <small data-part1-battle-note="true" data-bp-note-tag={answering > 0 ? "true" : undefined}>{answering > 0 ? "이 움직임을 보고 「잘 듣는다」가 붙은 카드를 고른다." : "맞는 카드가 없을 때는 성공률과 실패 대가를 견준다."}</small> : <small>그다음은 {THREAT_MOVES[threatMoveFor(resolutionContext, 1)].label}.</small>}
             </p>
           ) : null}
           {!settlement && (autoRun || autoLog.length > 0 || autoNote || highVital) ? (

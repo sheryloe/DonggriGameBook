@@ -166,7 +166,10 @@ const deadlineExpectations = [
   // the 17h window, so the rescue resolves for all five endings; 잿빛 탈출 still comes from strain>=7 ∧ companion lost.
   { quest: "qt_ch03_rescue", chapter: "CH03", event: "EV_CH03_RESCUE_DETOUR", hours: 33 },
   { quest: "qt_ch04_vendor", chapter: "CH04", event: "EV_CH04_VENDOR_BARTER", hours: 19 },
-  { quest: "qt_ch05_relay", chapter: "CH05", event: "EV_CH05_ARC_RELAY", hours: 15, expired: true, absentFlags: ["ch05_relay_locked", "ch05_relay_bypass"] }
+  // 2026-12-23 (user-approved 14 -> 18): all five plans were rerun at 18h before this row was touched, and the relay still closes in every one of them.
+  // They walk the ramp, the lobby, the skywalk and the cooling line before Kim Ara, and the relay scene only opens after her or from one lobby card these plans do not pick;
+  // the chapter clock reaches 18h on the way to her. So the row stays expired, `hours` is the new budget, and the close must also have come at or after it (closed_hour).
+  { quest: "qt_ch05_relay", chapter: "CH05", event: "EV_CH05_ARC_RELAY", hours: 18, expired: true, absentFlags: ["ch05_relay_locked", "ch05_relay_bypass"] }
 ];
 
 function deadlineWitnesses(current, endingId) {
@@ -176,15 +179,17 @@ function deadlineWitnesses(current, endingId) {
     const terminal = current.questTerminalStates?.[rule.quest] ?? null;
     const enteredAt = current.chapterEnteredAt?.[rule.chapter];
     const relativeHour = receipt && Number.isFinite(enteredAt) ? receipt.elapsedHours - enteredAt : null;
+    const closedHour = terminal && Number.isFinite(enteredAt) ? terminal.elapsedHours - enteredAt : null;
     const expected = rule.expired ? "failed" : rule.quest === "qt_ch01_writer" && endingId === "P1_END_ASHEN_ESCAPE" ? "declined" : "successful";
     const pass = rule.expired
       ? current.deadlineFlags?.[rule.quest] === "expired" && current.failed.includes(rule.quest)
         && terminal?.status === "failed" && terminal?.reason === "deadline"
+        && closedHour !== null && closedHour >= rule.hours
         && !receipt && !current.completed.includes(rule.event) && (rule.absentFlags ?? []).every((flag) => !current.flags[flag])
       : current.deadlineFlags?.[rule.quest] === "resolved" && !current.failed.includes(rule.quest)
         && receipt?.eventId === rule.event && receipt?.outcome === expected
         && relativeHour !== null && relativeHour >= 0 && relativeHour < rule.hours;
-    return { quest_id: rule.quest, expected, budget_hours: rule.hours, relative_receipt_hour: relativeHour, receipt, terminal, pass };
+    return { quest_id: rule.quest, expected, budget_hours: rule.hours, relative_receipt_hour: relativeHour, closed_hour: closedHour, receipt, terminal, pass };
   });
 }
 

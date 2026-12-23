@@ -11,14 +11,14 @@ import { persistPart1CampaignHandoff } from "../utils/campaignHandoff";
 import { resolvePart1CampaignHandoffAdvance } from "../utils/campaignHandoffAdvance";
 import { checkConditions } from "../engine/conditions";
 import { buildPart1ResultReceipt, part1ReceiptDecisionReached } from "../utils/resultReceipt";
-import { ch05RelayMissed, endingChoiceLabel, tryBuildPart1EndingReceipt } from "../utils/endingReceipt";
+import { ch05RelayAct, ch05RelayMissed, endingChoiceLabel, endingScreenText, tryBuildPart1EndingReceipt } from "../utils/endingReceipt";
 import { QuestJournal } from "../components/QuestJournal";
 import { RelationshipLedger } from "../components/RelationshipLedger";
 import { EvidenceArchive } from "../components/EvidenceArchive";
 import { ReplayDiscoveryArchive } from "../components/ReplayDiscoveryArchive";
 import { recordPart1ReplayDiscovery } from "../utils/replayDiscovery";
 import { getPart1EndingCoda } from "../content/part1EndingCoda";
-import { EndingCompass, ENDING_SCENE_HINT, endingLean, endingMissedChoiceLines, endingNameFor, endingRecordFacts, goalPlaceOf, goalStateOf, RouteGoalSettlement, useRouteGoal } from "../components/EndingCompass";
+import { EndingCompass, ENDING_SCENE_HINT, endingMissedChoiceLines, endingRecordFacts, goalPlaceOf, goalStateOf, RouteGoalSettlement, useRouteGoal } from "../components/EndingCompass";
 import { activeMinutes, formatMinutes, markRunStarted, runMinutes } from "../utils/runClock";
 import { EndingCodaPanel } from "../components/EndingCodaPanel";
 import { findReachableMapPath } from "../utils/chapterMapLayout";
@@ -133,15 +133,21 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
 
 
   const isLastChapter = currentChapterId === "CH05";
-  const ending = isLastChapter ? selectPart1Ending(store, chapter.ending_matrix ?? []) : null;
-  const endingRoute = ending && endingLean(chapter.ending_matrix ?? [], ending.endingId);
-  // r261: the facts beside the route words (김아라, 증거) that the reached ending's own conditions asked for.
-  const endingFacts = ending?.basis === "conditions" ? endingRecordFacts(chapter.ending_matrix ?? [], ending.endingId, stats, false) : [];
+  const ending = isLastChapter ? endingScreenText(selectPart1Ending(store, chapter.ending_matrix ?? []), store) : null;
   // r270: the path aimed at against the ending reached. When they differ, the lines name the scenes that settled what the aimed path lacks.
   const goalId = useRouteGoal();
   const aimed = isLastChapter && ending ? goalStateOf(chapter?.ending_matrix, goalId, { stats: stats as Record<string, unknown>, flags, inventory }, goalPlaceOf(store, true)) : null;
   const aimedElsewhere = Boolean(aimed && aimed.id !== ending?.endingId);
   const missedChoiceLines = aimedElsewhere ? endingMissedChoiceLines((id) => contentLoader.getChapter(id), aimed!.unmet, { stats: stats as Record<string, unknown>, flags, completedEvents }) : ending?.closestNote ? endingMissedChoiceLines((id) => contentLoader.getChapter(id), ending.unmetConditions, { stats: stats as Record<string, unknown>, flags, completedEvents }) : [];
+  // r277: why this ending, in one line. A full match lists what the record held; the closest one its count and the one card that would have filled a missing condition.
+  const endingConditionCount = ending ? (chapter.ending_matrix ?? []).find((rule) => rule.ending_id === ending.endingId)?.conditions?.length ?? 0 : 0;
+  const endingMetCount = endingConditionCount - (ending?.unmetConditions?.length ?? 0);
+  const endingMissedOne = ending?.basis === "closest" ? endingMissedChoiceLines((id) => contentLoader.getChapter(id), ending.unmetConditions, { stats: stats as Record<string, unknown>, flags, completedEvents }, true)[0] : undefined;
+  const endingWhy = !ending ? null
+    : ending.basis === "conditions" ? `조건 ${endingMetCount}/${endingConditionCount} · ${endingRecordFacts(chapter.ending_matrix ?? [], ending.endingId, stats).join(" · ")}`
+      : ending.basis === "closest" ? `조건 ${endingMetCount}/${endingConditionCount}만 채웠습니다.${endingMissedOne ? ` 놓친 선택: ${endingMissedOne}` : ""}`
+        : "다섯 결말의 조건 가운데 끝까지 채운 것이 없습니다.";
+  const endingBadge = ending?.basis === "closest" ? "가장 가까운 결말" : ending?.basis === "default" ? "기본 결말" : null;
   const endingReasonRows = ending?.reasons.map((reason) => {
     // r267: the lane line about publishing contradicts a record that kept the data private.
     if (reason === "공개를 받아 줄 곳이 있어야 증언이 남는다." && stats["route.truth"] !== "truth") return null;
@@ -310,7 +316,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   // r266 (review M3): a relay left unfinished is closed as a deadline failure when CH05 ends, clock or no clock. This tells the two apart (null: no CH05 entry hour, old wording).
   const relayClock = relayMissedHere ? ch05RelayDeadlineState(store) : null;
   const relayClosedEarly = relayClock !== null && !relayClock.reached;
-  const endingCoda = ending ? getPart1EndingCoda(ending.endingId, { truthUndisclosed: ending.basis === "closest" && (ending.unmetConditions ?? []).some((condition) => /^route\.truth=/u.test(condition)), relayMissed: relayMissedHere, relayClosedEarly, kimAraAlive: store.flags.ch05_kim_ara_alive === true }) : null;
+  const endingCoda = ending ? getPart1EndingCoda(ending.endingId, { truthUndisclosed: ending.basis === "closest" && (ending.unmetConditions ?? []).some((condition) => /^route\.truth=/u.test(condition)), relayMissed: relayMissedHere, relayAct: ch05RelayAct(store), relayClosedEarly, kimAraAlive: store.flags.ch05_kim_ara_alive === true }) : null;
   const endingCodaTrack = part1EndingCodaTrack(endingCoda?.audioSlot);
   // J4: reached endings persist per browser so the gallery can show what this player has and has not seen.
   const endingsSeen = React.useMemo(() => {
@@ -564,6 +570,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           <p className="eyebrow glitch-text" data-text="작전 정산">
             작전 정산 / {chapterLabel(chapter.chapter_id)}
           </p>
+          <div className="result-title-row">
           <h1
             className={isLastChapter ? "server-reveal" : ""}
             data-text={title}
@@ -575,72 +582,16 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           >
             {title}
           </h1>
-          {/* r268: the line under the title repeats the name the cards, the briefing and the map used on the way here. r269 (check M2): route words only for the conditions this record met, so a closest ending reached with 「침묵」 is not headed 「진실 … 쪽」. */}
-          {ending && endingRoute ? <p className="muted-copy" data-part1-ending-name={ending.endingId}>{[`결말 안내 · ${endingNameFor(chapter.ending_matrix ?? [], ending.endingId, { stats: stats as Record<string, unknown>, flags, inventory })}`,...(ending.basis === "closest" ? ["조건을 다 채운 결말이 없어 가장 가까운 결말로 정해졌습니다(필수 목표와는 별개)"] : endingFacts)].join(" · ")}</p> : null}
-          {ending ? <h2 style={{ opacity: 0.8, marginTop: "8px" }}>{strainDisplayName(ending.summary)}</h2> : null}
-          {/* r261: only when the 「… 쪽 결말」 line above names a control route (통제 유지·우회) while the server-hall line was never touched. */}
-          {ending?.basis === "conditions" && relayMissedHere && endingRecordFacts(chapter.ending_matrix ?? [], ending.endingId, stats).some((fact) => fact.startsWith("통제 경로")) ? (
-            <p className="muted-copy" data-relay-missed-note="true">
-              위의 ‘{routeValueLabel(stats["route.control"])}’는 앞서 일행이 택해 온 길입니다. 서버홀의 회선은 잠그지도, 우회하지도 못했습니다.
-            </p>
-          ) : null}
-          {ending ? <p className="muted-copy">하항은 판교를 떠난 일행이 기록을 들고 향하는 다음 목적지입니다.</p> : null}
-          {ending?.closestNote ? <p className="result-ending-basis" data-part1-ending-basis={ending.basis} style={{ margin: "6px 0 0", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)" }}>{ending.closestNote}</p> : null}
+          {endingBadge ? <span className="result-ending-badge" data-part1-ending-badge={ending?.basis}>{endingBadge}</span> : null}
+          </div>
+          {/* r277: name, why, what happened to people; every longer explanation is in the fold under it. */}
+          {ending && endingWhy ? <p className="result-ending-why" data-part1-ending-name={ending.endingId} data-part1-ending-basis={ending.basis}>{endingWhy}</p> : null}
           {aimed ? (
             <p className="result-aimed-path" data-part1-aimed-path={aimedElsewhere ? "missed" : "reached"}>
-              {aimedElsewhere
-                ? `노렸던 길은 ${aimed.name}(조건 ${aimed.met}/${aimed.total}), 닿은 결말은 「${ending!.title}」입니다.${missedChoiceLines.length ? " 갈라진 곳:" : aimed.needs.length ? ` 모자란 것: ${aimed.needs.join(" · ")}` : aimed.rival ? " 두 결말의 조건이 함께 갖춰져 이 결말이 먼저였습니다." : ""}`
-                : `노렸던 길에 닿았습니다. 조건 ${aimed.met}/${aimed.total}${aimed.needs.length && !ending?.closestNote ? ` · 모자란 것: ${aimed.needs.join(" · ")}` : ""}`}
+              {aimedElsewhere ? `노렸던 길은 ${aimed.name} · 조건 ${aimed.met}/${aimed.total}` : `노렸던 길에 닿았습니다. 조건 ${aimed.met}/${aimed.total}`}
             </p>
           ) : null}
-          {/* r267: which card settled each missing condition, and the card of the same scene that fills it. */}
-          {missedChoiceLines.length ? (
-            <ul className="result-ending-basis" data-part1-ending-missed-choices="true" style={{ margin: "6px 0 0", paddingLeft: "18px", textAlign: "left", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)" }}>
-              {missedChoiceLines.map((line) => <li key={line}>{line}</li>)}
-            </ul>
-          ) : null}
-          {/* Gamer review 75: the coda track is named under the ending title, with a way to hear it again from the top. */}
-          {ending && endingCodaTrack ? (
-            <p className="result-ending-coda-line" data-part1-ending-coda-title={endingCodaTrack.trackId}>
-              <span className="result-ending-coda-name">♪ 결말 테마 <b className="result-ending-coda-title">「{endingCodaTrack.title}」</b></span>
-              <button type="button" className="result-ending-coda-replay tactical-frame" data-part1-ending-coda-replay="true" aria-pressed={codaReplaying} onClick={() => { void replayPart1EndingCoda(endingCoda?.audioSlot); setCodaReplaying(true); window.setTimeout(() => setCodaReplaying(false), 4000); }}>{codaReplaying ? "듣는 중…" : "다시 듣기"}</button>
-            </p>
-          ) : null}
-          {ending && phase >= 3 ? (
-            <div className="result-jump-row">
-              <button type="button" className="result-jump-next tactical-frame" data-part1-jump-next="true" onClick={() => {
-                const target = document.getElementById("part1-ending-next");
-                if (!target) return;
-                target.scrollIntoView({ block: "start", behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-                if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
-                target.focus({ preventScroll: true });
-              }}>목표 확인 ↓</button>
-              {handoffStatus !== "failed" ? (
-                <button
-                  type="button"
-                  className="result-jump-next result-jump-new-game tactical-frame"
-                  data-testid="part1-new-game-from-ending"
-                  aria-expanded={newGameArmed}
-                  aria-controls="result-new-game-confirm"
-                  onClick={() => {
-                    playChoiceSelect();
-                    setNewGameArmed(true);
-                    window.requestAnimationFrame(() => {
-                      const confirm = document.getElementById("result-new-game-confirm");
-                      confirm?.scrollIntoView({ block: "center" });
-                      confirm?.querySelector<HTMLButtonElement>("button:last-child")?.focus({ preventScroll: true });
-                    });
-                  }}
-                >새 게임</button>
-              ) : null}
-            </div>
-          ) : null}
-          {/* Gamer review 100: a finished record says how long it took and how much of the ending set it leaves open. */}
-          {isLastChapter && ending && playedMinutes !== null ? (
-            <p className="result-run-length" data-part1-run-minutes={playedMinutes} style={{ marginTop: "10px", color: "var(--text-muted)", fontSize: "0.9rem" }}>
-              이번 기록 {activeRunMinutes === null ? "경과" : "활동"} {formatMinutes(playedMinutes)} · 게임 안에서 {Math.round(Number(store.elapsedHours ?? 0))}시간
-            </p>
-          ) : null}
+          {ending ? <h2 style={{ opacity: 0.8, marginTop: "8px" }}>{strainDisplayName(ending.summary)}</h2> : null}
         </header>
 
         {/* The ending screen drops this pair: the coda opens with the named reaction and the next step sits right under the
@@ -675,8 +626,24 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           </div>
         ) : null}
 
-        {/* Gamer review 88: the ending's own cut and coda lead, straight under the title. */}
-        {endingCoda && phase >= 1 ? <EndingCodaPanel coda={endingCoda} revealAll={codaRevealAll} ownSkip={false} /> : null}
+        {/* r277: right under the title. The next Part's place is explained once, here; the scene's last line names it. */}
+        {ending && phase >= 1 ? (
+          <section
+            className="objective-panel tactical-frame fx-result-loot"
+            data-testid="part1-ending-closing-scene"
+            aria-labelledby="part1-ending-closing-scene-title"
+            style={{ background: "rgba(0,0,0,0.48)", border: "1px solid rgba(255,176,110,0.28)", marginBottom: "20px" }}
+          >
+            <p id="part1-ending-closing-scene-title" className="panel-label">그 뒤, 남은 것 · 다음 목적지 하항</p>
+            <div style={{ display: "grid", gap: "12px", marginTop: "10px", lineHeight: 1.75 }}>
+              {ending.closingScene.map((line, index) => (
+                <p key={`${ending.endingId}-closing-${index}`} style={{ margin: 0, color: index === ending.closingScene.length - 1 ? "#ffd29d" : "var(--text-color)" }}>
+                  {line}
+                </p>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         {/* Gamer review 95/96 (2026-10-03): on a phone the record-keeping and new-game buttons sat ~8,300px down, under every
             ledger. They now follow the closing scene, with one line on the goals and one on the endings still unseen. */}
@@ -700,34 +667,63 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
             {failedPanel}
             {newGameConfirm}
             {bottomCtaRow}
+            {handoffStatus !== "failed" ? (
+              <div className="result-jump-row">
+                <button
+                  type="button"
+                  className="result-jump-next result-jump-new-game tactical-frame"
+                  data-testid="part1-new-game-from-ending"
+                  aria-expanded={newGameArmed}
+                  aria-controls="result-new-game-confirm"
+                  onClick={() => {
+                    playChoiceSelect();
+                    setNewGameArmed(true);
+                    window.requestAnimationFrame(() => {
+                      const confirm = document.getElementById("result-new-game-confirm");
+                      confirm?.scrollIntoView({ block: "center" });
+                      confirm?.querySelector<HTMLButtonElement>("button:last-child")?.focus({ preventScroll: true });
+                    });
+                  }}
+                >새 게임</button>
+              </div>
+            ) : null}
             {/* r224 (rubric 29): the count of endings seen sits under the buttons now; above them it pushed 「다른 선택으로 새 게임」 about 45px lower, past two screens at 360 once the coda fold is open. */}
             <p className="ending-next__replay" data-endings-seen={endingsSeen.length}>
               {endingsSeen.length >= endingMatrixSize
                 ? `결말 ${endingMatrixSize}곳을 모두 봤습니다.`
                 : `결말 ${endingMatrixSize}곳 중 ${endingsSeen.length}곳을 봤습니다. 나머지 ${endingMatrixSize - endingsSeen.length}곳은 다른 선택에서 열립니다.`}
+              {playedMinutes !== null ? <span data-part1-run-minutes={playedMinutes}> 이번 기록 {activeRunMinutes === null ? "경과" : "활동"} {formatMinutes(playedMinutes)} · 게임 안에서 {Math.round(Number(store.elapsedHours ?? 0))}시간.</span> : null}
             </p>
           </section>
         ) : null}
 
-        {/* r218: the closing scene follows the goal and 「새 게임」 action (it sat between the coda and the action, 500px of text, and pushed the action to the third screen at 375).
-            The coda paragraphs, the closing lines and their order are unchanged. */}
-        {ending && phase >= 1 ? (
-          <section
-            className="objective-panel tactical-frame fx-result-loot"
-            data-testid="part1-ending-closing-scene"
-            aria-labelledby="part1-ending-closing-scene-title"
-            style={{ background: "rgba(0,0,0,0.48)", border: "1px solid rgba(255,176,110,0.28)", marginBottom: "20px" }}
-          >
-            <p id="part1-ending-closing-scene-title" className="panel-label">그 뒤, 남은 것</p>
-            <div style={{ display: "grid", gap: "12px", marginTop: "10px", lineHeight: 1.75 }}>
-              {ending.closingScene.map((line, index) => (
-                <p key={`${ending.endingId}-closing-${index}`} style={{ margin: 0, color: index === ending.closingScene.length - 1 ? "#ffd29d" : "var(--text-color)" }}>
-                  {line}
-                </p>
-              ))}
-            </div>
-          </section>
+        {ending && phase >= 1 && (ending.closestNote || missedChoiceLines.length) ? (
+          <details className="result-record-fold" data-result-fold="ending-why">
+            <summary>
+              <span className="result-record-fold__title">이 결말이 된 이유</span>
+              <span className="result-record-fold__meta">{missedChoiceLines.length ? `갈라진 선택 ${missedChoiceLines.length}곳` : "못 채운 조건"}</span>
+            </summary>
+            {ending.closestNote ? <p className="result-ending-basis" style={{ margin: "10px 0 0", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)" }}>{ending.closestNote}</p> : null}
+            {aimedElsewhere && !missedChoiceLines.length && aimed ? <p className="result-ending-basis" style={{ margin: "6px 0 0", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)" }}>{aimed.needs.length ? `노렸던 길에 모자란 것: ${aimed.needs.join(" · ")}` : aimed.rival ? "노렸던 길의 조건도 갖춰졌지만 이 결말이 먼저였습니다." : ""}</p> : null}
+            {/* r267: which card settled each missing condition, and the card of the same scene that fills it. */}
+            {missedChoiceLines.length ? (
+              <ul className="result-ending-basis" data-part1-ending-missed-choices="true" style={{ margin: "6px 0 0", paddingLeft: "18px", textAlign: "left", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)" }}>
+                {missedChoiceLines.map((line) => <li key={line}>{line}</li>)}
+              </ul>
+            ) : null}
+          </details>
         ) : null}
+
+        {/* Gamer review 75: the coda track is named under the ending title, with a way to hear it again from the top. */}
+        {ending && endingCodaTrack ? (
+          <p className="result-ending-coda-line" data-part1-ending-coda-title={endingCodaTrack.trackId}>
+            <span className="result-ending-coda-name">♪ 결말 테마 <b className="result-ending-coda-title">「{endingCodaTrack.title}」</b></span>
+            <button type="button" className="result-ending-coda-replay tactical-frame" data-part1-ending-coda-replay="true" aria-pressed={codaReplaying} onClick={() => { void replayPart1EndingCoda(endingCoda?.audioSlot); setCodaReplaying(true); window.setTimeout(() => setCodaReplaying(false), 4000); }}>{codaReplaying ? "듣는 중…" : "다시 듣기"}</button>
+          </p>
+        ) : null}
+        {/* Gamer review 88 put the coda first; r277 puts what is left to the people and the next step before it. */}
+        {endingCoda && phase >= 1 ? <EndingCodaPanel coda={endingCoda} revealAll={codaRevealAll} ownSkip={false} /> : null}
+
 
         {endingReceipt ? (
           <section className="objective-panel tactical-frame" data-testid="part1-ending-result-snapshots" data-snapshot-count="3" style={{ background: "rgba(0,0,0,0.44)", border: "1px solid rgba(255,176,110,0.28)", marginTop: "16px" }}>
@@ -779,7 +775,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                   <li key={entry.ending_id} data-ending-seen={seen ? "true" : "false"} data-ending-current={entry.ending_id === ending.endingId ? "true" : undefined}>
                     {/* r269 (check M3, Fable check recommendation B): r157 again. An unseen ending shows its route words and one scene line, not its title. */}
                     <strong>{seen ? entry.title : "미발견 결말"}</strong>
-                    <span>{seen ? (relayMissedHere && entry.ending_id === ending.endingId ? strainDisplayName(ending.summary) : strainDisplayName(entry.summary)) : leanWords.length ? `${leanWords.join(" · ")} 쪽을 고르면 열립니다` : axes.length ? `${axes.join(" · ")} 조합이 달라지면 열립니다` : "다른 경로 조합에서 열립니다"}</span>
+                    <span>{seen ? strainDisplayName(entry.ending_id === ending.endingId ? ending.summary : entry.summary) : leanWords.length ? `${leanWords.join(" · ")} 쪽을 고르면 열립니다` : axes.length ? `${axes.join(" · ")} 조합이 달라지면 열립니다` : "다른 경로 조합에서 열립니다"}</span>
                     {!seen && ENDING_SCENE_HINT[entry.ending_id] ? <em className="ending-gallery-scene" data-ending-scene-hint={entry.ending_id}>{ENDING_SCENE_HINT[entry.ending_id]}</em> : null}
                   </li>
                 );

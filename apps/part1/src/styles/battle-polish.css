@@ -885,3 +885,13 @@
 .encounter-screen .encounter-settlement-fold > summary:focus-visible { outline-offset: -2px; }
 .encounter-screen .encounter-settlement-fold > p { margin: 0 0 6px; font-family: inherit; }
 .encounter-screen .encounter-settlement-next { min-height: 44px; }
+
+/* ===== r280 ===== */
+/* 320 with large text: three cards with name and chance in the first window of a fight. The 「잘 듣는다」 tag stands on the cost line, so a card name takes one line, and the first-fight sentence that repeats the tag is left out. */
+@media (max-width: 374px) {
+  :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-buttons .bp-card[data-bp-move] { position: relative; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-buttons .bp-card[data-bp-move] .bp-card-move { position: absolute; right: 8px; bottom: 8px; margin: 0; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-buttons .bp-card[data-bp-move] .bp-card-costs { padding-right: 80px; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen [data-bp-note-tag] { display: none; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-threat-line { padding: 4px 8px; font-size: 0.86rem; line-height: 1.36; }
+}

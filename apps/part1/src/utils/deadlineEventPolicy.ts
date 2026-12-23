@@ -3,9 +3,11 @@ import { contentLoader } from "../loaders/contentLoader";
 import { isItemEligibleForChapter } from "./itemSemantics";
 import { checkConditions, inventoryQuantity } from "../engine/conditions";
 import { isQuestObjectiveComplete } from "./questState";
-import { PART1_DEADLINES } from "./survival";
+import { isRestEligibleNode, PART1_DEADLINES } from "./survival";
 import { effectiveQuestReceipt } from "./questReceipt";
-import { fastestMapRouteHours } from "./chapterMapLayout";
+import { fastestMapRouteHours, findReachableMapPath } from "./chapterMapLayout";
+import { shouldApplyEffect } from "../engine/effectConditions";
+import { resolveChoiceTimeCost } from "./choiceEconomy";
 
 /** Only the dedicated opportunity and its outcomes close. Shared main events remain open. */
 export const DEADLINE_EVENT_ROUTES = [
@@ -143,8 +145,8 @@ function objectiveRewards(chapter: Chapter, event: Chapter["events"][number]): E
  *  An objective is counted only when that is certain. Everything still obtainable from there is gathered as a best case: every scene on a place that can still be walked to, every choice
  *  of it, every scene those chain into on such a place (a chained boss/extraction/priority>=70 scene still has to pass its own conditions, as in the engine). A condition this cannot decide (a stat, a negation, a flag or item that no scene of the chapter hands out) counts as met.
  *  Roads are re-opened with what the best case holds, and each objective's own `complete_when` is asked of the engine's checkConditions against it. */
-export function requiredObjectivesClosedFrom(chapter: Chapter, fromNodeId: string, state: ObjectiveReachState): { unfinished: string[]; closed: string[] } {
-  const unfinished = chapter.objectives.filter((objective) => objective.required && !(objective.complete_when ?? []).some((condition) => (
+export function requiredObjectivesClosedFrom(chapter: Chapter, fromNodeId: string, state: ObjectiveReachState, /** r279: other objectives to ask about (side requests). */ asked: (objective: Chapter["objectives"][number]) => boolean = (objective) => objective.required): { unfinished: string[]; closed: string[] } {
+  const unfinished = chapter.objectives.filter((objective) => asked(objective) && !(objective.complete_when ?? []).some((condition) => (
     condition.startsWith("event:") ? state.completedEvents.includes(condition.replace(/^event:/u, "")) : checkConditions([condition], state)
   )));
   if (unfinished.length === 0) return { unfinished: [], closed: [] };
@@ -226,6 +228,16 @@ export function requiredObjectivesClosedFrom(chapter: Chapter, fromNodeId: strin
 export function requiredObjectivesClosedByMove(chapter: Chapter, fromNodeId: string | null | undefined, toNodeId: string, state: ObjectiveReachState): number {
   const before = new Set(fromNodeId ? requiredObjectivesClosedFrom(chapter, fromNodeId, state).closed : []);
   return requiredObjectivesClosedFrom(chapter, toNodeId, state).closed.filter((id) => !before.has(id)).length;
+}
+
+/** r279: side requests under way that a move to `toNodeId` ends for good: something they still ask for can be had from here and not from there. A request that was already out of reach is not blamed on the move. */
+export function requestsClosedByMove(chapter: Chapter, fromNodeId: string | null | undefined, toNodeId: string, state: ObjectiveReachState, requests: ReadonlyArray<{ title: string; objectiveIds: readonly string[] }>): string[] {
+  if (!fromNodeId || requests.length === 0) return [];
+  const ids = new Set(requests.flatMap((request) => request.objectiveIds));
+  const asked = (objective: Chapter["objectives"][number]) => ids.has(objective.objective_id) && !objective.required;
+  const before = new Set(requiredObjectivesClosedFrom(chapter, fromNodeId, state, asked).closed);
+  const lost = new Set(requiredObjectivesClosedFrom(chapter, toNodeId, state, asked).closed.filter((id) => !before.has(id)));
+  return requests.filter((request) => request.objectiveIds.some((id) => lost.has(id)) && !request.objectiveIds.some((id) => before.has(id))).map((request) => request.title);
 }
 
 /** r254: for each unfinished required objective, the places whose scenes hand out what it asks for (flag or item in complete_when), so the map can say where to go. A scene already completed or closed by its deadline is not named. */
@@ -353,6 +365,283 @@ export function requiredGoalStep(
   const best = steps[0];
   return best ? { objectiveId: best.objectiveId, goalNodeId: best.nodeId, stepNodeId: best.stepNodeId, here: false } : null;
 }
+
+
+/** r276: the travel target the map may drop when another place is pressed (moved here from ChapterMapScreen so the deadline route walks by the same rule). */
+export function canDeferTravelTarget(chapter: Chapter, travel: GameState["pendingTravel"], stranded = false): boolean {
+  const event = travel?.chapterId === chapter.chapter_id ? chapter.events.find((entry) => entry.event_id === travel.eventId) : undefined;
+  if (!travel || !event) return false;
+  const main = new Set((chapter.quest_tracks ?? []).filter((quest) => quest.kind === "main").flatMap((quest) => [quest.entry_event_id, quest.completion_event_id].filter(Boolean)));
+  const priority = Number(event.priority ?? 0);
+  if (priority >= 70 || ["boss", "extraction"].includes(String(event.event_type ?? "").toLowerCase()) || main.has(event.event_id)) return false;
+  return !(travel.sourceEventId && main.has(travel.sourceEventId)) && (priority < 70 || stranded);
+}
+
+export interface DeadlineEventRoute {
+  /** Least hours until the scene opens: roads, and the scenes that have to be played on the way. */
+  hours: number;
+  /** The hours of `hours` spent in scenes. */
+  sceneHours: number;
+  /** The place to press now; the current place when a scene here comes first. */
+  stepNodeId: string;
+  /** The place whose scene leads to it, while that scene is still to be played. null: the scene opens at its own place. */
+  openerNodeId: string | null;
+  /** The first scene of the way, wherever it stands. */
+  firstEventId: string | null;
+}
+
+type RouteWalk = {
+  hours: number; sceneHours: number; node: string; open: string | null; travel: GameState["pendingTravel"];
+  flags: GameState["flags"]; stats: GameState["stats"]; items: GameState["inventory"]; done: string[]; budget: number;
+  step: string | null; opener: string | null; first: string | null;
+};
+const ROUTE_WALK_LIMIT = 6000;
+const ROUTE_TOKEN = /(?:flag:|item:|stat:)?[A-Za-z_][A-Za-z0-9_.]*/gu;
+
+/** r276: how a deadline's scene can still be opened, by eventRunner's own rules: a place opens only the scenes it lists, every other scene is chained into (next_event_id), a travel target
+ *  is walked to without opening what lies between, a fight takes an hour. Nothing is named by hand. Stats of the body, drops and loot are left as they are, and fights count as won.
+ *  `via`: the first move is fixed. `after`: the walk starts by picking that card of that scene. null: no way is left. undefined: the search gave up (nothing may be claimed). */
+function walkDeadlineRoute(
+  chapter: Chapter, fromNodeId: string | null | undefined, state: ObjectiveReachState, targetEventId: string,
+  start: DeadlineRouteStart = {},
+): DeadlineEventRoute | null | undefined {
+  const events = new Map(chapter.events.map((event) => [event.event_id, event]));
+  const nodes = new Map(chapter.nodes.map((node) => [node.node_id, node]));
+  const target = events.get(targetEventId);
+  const from = nodes.get(fromNodeId ?? chapter.entry_node_id);
+  if (!target || !from || expiredDeadlineEventRoute(targetEventId, state)) return null;
+  const isKey = (event: Chapter["events"][number]) => ["boss", "extraction"].includes(String(event.event_type ?? "").toLowerCase()) || Number(event.priority ?? 0) >= 70;
+  const isFight = (event: Chapter["events"][number]) => Boolean(event.combat) || event.event_type === "BATTLE" || event.event_type === "boss";
+  // Only what some condition of the chapter reads can tell two walks apart.
+  const read = new Set<string>();
+  const note = (conditions: unknown) => { for (const token of JSON.stringify(conditions ?? "").match(ROUTE_TOKEN) ?? []) read.add(token.replace(/^(flag|item|stat):/u, "")); };
+  for (const node of chapter.nodes) for (const road of node.connections ?? []) note(road.requires);
+  for (const event of chapter.events) { note(event.conditions); for (const choice of event.choices ?? []) note(choice.conditions); }
+  const holds = (walk: RouteWalk, conditions: string[] | undefined) => checkConditions(conditions, { flags: walk.flags, stats: walk.stats, inventory: walk.items });
+  const finished = (walk: RouteWalk, event: Chapter["events"][number]) => walk.done.includes(event.event_id) && (!event.repeatable || Boolean(event.once_per_run) || walk.budget <= 0);
+  const canOpen = (walk: RouteWalk, event: Chapter["events"][number]) => !finished(walk, event) && !expiredDeadlineEventRoute(event.event_id, state) && holds(walk, event.conditions)
+    && (isFight(event) || !event.choices?.length || event.choices.some((choice) => holds(walk, choice.conditions)));
+  const listed = (walk: RouteWalk, node: Chapter["nodes"][number]) => (node.event_ids ?? []).map((id) => events.get(id)).filter((event): event is Chapter["events"][number] => Boolean(event && canOpen(walk, event)))
+    .sort((left, right) => Number(walk.done.includes(left.event_id)) - Number(walk.done.includes(right.event_id)) || right.priority - left.priority);
+  const apply = (walk: RouteWalk, effects: Effect[] | undefined): RouteWalk => {
+    let next = walk;
+    for (const effect of effects ?? []) {
+      if (!shouldApplyEffect(effect, { flags: next.flags, stats: next.stats, inventory: next.items })) continue;
+      const key = String(effect.target).replace(/^(flag|item|loot|stat):/u, "");
+      if (!read.has(key)) continue;
+      if (effect.op === "set_flag" || effect.op === "clear_flag") next = { ...next, flags: { ...next.flags, [key]: effect.op === "set_flag" && effect.value !== false } };
+      else if (effect.op === "set_value" || effect.op === "set_route") next = { ...next, stats: { ...next.stats, [key]: effect.value as never } };
+      else if (effect.op === "add_trust" || effect.op === "add_reputation" || (effect.op === "add_stat" && key.startsWith("route."))) next = { ...next, stats: { ...next.stats, [key]: Number(next.stats[key] ?? 0) + Number(effect.value ?? 1) } };
+      else if (effect.op === "grant_item" || effect.op === "remove_item") {
+        const quantity = Math.max(0, inventoryQuantity({ inventory: next.items }, key) + (effect.op === "grant_item" ? 1 : -1) * Number(effect.value ?? 1));
+        next = { ...next, items: [...next.items.filter((item) => item.item_id !== key), { item_id: key, quantity }] as GameState["inventory"] };
+      }
+    }
+    return next;
+  };
+  /** Same as eventRunner.resolveNextUncompletedEventId, without the last receipt. */
+  const resolve = (walk: RouteWalk, eventId: string, seen: string[] = []): string | null => {
+    const event = events.get(eventId);
+    if (eventId.startsWith("END_") || !event || seen.includes(eventId)) return null;
+    const expired = expiredDeadlineEventRoute(eventId, state);
+    if (expired) return expired.nextEventId ? resolve(walk, expired.nextEventId, [...seen, eventId]) : null;
+    if (!finished(walk, event)) return eventId;
+    const onward = event.next_event_id ? [event.next_event_id] : [...new Set((event.choices ?? []).map((choice) => choice.next_event_id).filter((id): id is string => Boolean(id && walk.done.includes(id))))];
+    const found = onward.map((id) => resolve(walk, id, [...seen, eventId]));
+    return found.length > 0 && found.every((id) => id === found[0]) ? found[0] : null;
+  };
+  const queue: RouteWalk[] = [];
+  const seen = new Set<string>();
+  const push = (walk: RouteWalk) => {
+    if (start.prune && start.within !== undefined && walk.hours >= start.within) return;
+    let low = 0, high = queue.length;
+    while (low < high) { const middle = (low + high) >> 1; if (queue[middle].hours > walk.hours) low = middle + 1; else high = middle; }
+    queue.splice(low, 0, walk);
+  };
+  const lead = (walk: RouteWalk, eventId: string | null | undefined, sourceEventId: string) => {
+    const id = eventId ? resolve(walk, eventId) : null;
+    const event = id ? events.get(id) : undefined;
+    if (!event) {
+      const next = eventId ? undefined : listed(walk, nodes.get(walk.node)!).find((entry) => Number(entry.priority ?? 0) >= 70 && !walk.done.includes(entry.event_id));
+      if (!eventId?.startsWith("END_")) push({ ...walk, open: next?.event_id ?? null, opener: null });
+    } else if (event.node_id && event.node_id !== walk.node) push({ ...walk, open: null, travel: { chapterId: chapter.chapter_id, eventId: event.event_id, targetNodeId: event.node_id, sourceEventId } });
+    else push({ ...walk, open: isKey(event) && !holds(walk, event.conditions) ? null : event.event_id });
+  };
+  const pick = (walk: RouteWalk, event: Chapter["events"][number], choice: NonNullable<Chapter["events"][number]["choices"]>[number]) => {
+    const fight = isFight(event) && choice.resolution_mode !== "bypass";
+    const cost = fight ? 1 : resolveChoiceTimeCost(event, choice);
+    let next = apply(walk, choice.effects);
+    if (fight) next = apply(next, event.combat?.victory_effects);
+    next = apply(next, event.on_complete_effects);
+    lead({ ...next, hours: walk.hours + cost, sceneHours: walk.sceneHours + cost, opener: walk.node, budget: walk.done.includes(event.event_id) ? walk.budget - 1 : walk.budget,
+      done: walk.done.includes(event.event_id) ? walk.done : [...walk.done, event.event_id] }, choice.next_event_id ?? event.next_event_id, event.event_id);
+  };
+  const move = (walk: RouteWalk, toId: string) => {
+    const road = nodes.get(walk.node)?.connections.find((entry) => entry.to === toId);
+    const to = nodes.get(toId);
+    if (!road || !to || !holds(walk, road.requires)) return;
+    const pass = (requires: string[] | undefined) => holds(walk, requires);
+    const kept = walk.travel && walk.travel.targetNodeId !== toId && canDeferTravelTarget(chapter, walk.travel) && findReachableMapPath(chapter.nodes, walk.node, walk.travel.targetNodeId, pass)[1] !== toId ? null : walk.travel;
+    const next: RouteWalk = { ...walk, node: toId, travel: kept, opener: kept ? walk.opener : null, hours: walk.hours + Math.max(0, Number(road.cost?.time ?? 0)), step: walk.step ?? toId };
+    if (isRestEligibleNode(chapter.chapter_id, to)) { push(next); return; }
+    if (kept) {
+      const event = events.get(kept.eventId);
+      if (kept.targetNodeId !== toId) push(next);
+      else if (event) push({ ...next, travel: null, open: isKey(event) && !holds(next, event.conditions) ? null : event.event_id });
+      return;
+    }
+    const first = listed(next, to)[0];
+    push({ ...next, open: first && !next.done.includes(first.event_id) ? first.event_id : null });
+  };
+  const base: RouteWalk = {
+    hours: 0, sceneHours: 0, node: from.node_id, open: null, travel: state.pendingTravel?.chapterId === chapter.chapter_id ? state.pendingTravel ?? null : null,
+    flags: state.flags, stats: state.stats, items: state.inventory, done: state.completedEvents, budget: Number(state.fieldActionBudget ?? 0), step: null, opener: null, first: null,
+  };
+  if (start.after) {
+    const event = events.get(start.after.eventId);
+    const choice = event?.choices?.find((entry) => entry.choice_id === start.after!.choiceId);
+    if (!event || !choice) return null;
+    pick(base, event, choice);
+  } else if (start.via) move(base, start.via);
+  else if (!fromNodeId) {
+    // First map of a chapter: pressing the entry opens its first scene.
+    const first = isRestEligibleNode(chapter.chapter_id, from) ? undefined : listed(base, from)[0];
+    push({ ...base, step: from.node_id, open: first?.event_id ?? null });
+  } else push(base);
+  const known = new Set(state.completedEvents);
+  for (let count = 0; queue.length > 0 && count < ROUTE_WALK_LIMIT; count += 1) {
+    const walk = queue.pop()!;
+    const event = walk.open ? events.get(walk.open) : undefined;
+    if (event?.event_id === targetEventId) {
+      const opener = walk.opener && walk.opener !== walk.node ? walk.opener : null;
+      return { hours: Number(walk.hours.toFixed(2)), sceneHours: Number(walk.sceneHours.toFixed(2)), stepNodeId: walk.step ?? from.node_id, openerNodeId: opener, firstEventId: walk.first ?? event.event_id };
+    }
+    const mark = [walk.node, walk.open, walk.travel?.eventId, walk.budget, walk.done.filter((id) => !known.has(id) && events.get(id)?.event_type !== "outcome").sort().join(","),
+      [...read].map((key) => `${walk.flags[key] === true ? 1 : 0}${walk.stats[key] ?? ""}${inventoryQuantity({ inventory: walk.items }, key)}`).join("|")].join("~");
+    if (seen.has(mark)) continue;
+    seen.add(mark);
+    if (event) {
+      const here = apply({ ...walk, step: walk.step ?? walk.node, first: walk.first ?? event.event_id }, event.on_enter_effects);
+      const cards = (event.choices ?? []).filter((choice) => holds(here, choice.conditions));
+      for (const choice of cards) pick(here, event, choice);
+      if (!event.choices?.length) {
+        const done = { ...apply(apply(here, isFight(event) ? event.combat?.victory_effects : undefined), event.on_complete_effects), done: [...here.done, event.event_id], open: null };
+        if (isFight(event)) lead({ ...done, hours: here.hours + 1, sceneHours: here.sceneHours + 1, opener: here.node }, event.next_event_id, event.event_id);
+        else push(done);
+      }
+      continue;
+    }
+    const node = nodes.get(walk.node)!;
+    const arrived = walk.travel?.targetNodeId === walk.node ? events.get(walk.travel.eventId) : undefined;
+    if (arrived && (!isKey(arrived) || holds(walk, arrived.conditions))) push({ ...walk, travel: null, open: arrived.event_id });
+    const here = listed(walk, node);
+    if (isRestEligibleNode(chapter.chapter_id, node)) for (const entry of here) push({ ...walk, open: entry.event_id, opener: null });
+    else if (!arrived && here[0]) push({ ...walk, open: here[0].event_id, opener: null });
+    for (const road of node.connections ?? []) move(walk, road.to);
+  }
+  return queue.length > 0 && !(start.within !== undefined && queue[queue.length - 1].hours >= start.within) ? undefined : null;
+}
+
+/** `within`: hours left on the clock. A search that has to stop early still answers null once every way left to try is at least that long. `prune`: ways that long are not walked at all, for callers that only ask 「in time?」. */
+export type DeadlineRouteStart = { via?: string; after?: { eventId: string; choiceId: string }; within?: number; prune?: boolean };
+// The record object is replaced on every change, so a route is searched once per record and question.
+const routeMemo = new WeakMap<object, Map<string, DeadlineEventRoute | null | undefined>>();
+export function deadlineEventRoute(chapter: Chapter, fromNodeId: string | null | undefined, state: ObjectiveReachState, targetEventId: string, start: DeadlineRouteStart = {}): DeadlineEventRoute | null | undefined {
+  const known = routeMemo.get(state) ?? new Map<string, DeadlineEventRoute | null | undefined>();
+  routeMemo.set(state, known);
+  const key = [chapter.chapter_id, fromNodeId, targetEventId, start.via, start.after?.eventId, start.after?.choiceId, start.within, start.prune].join("|");
+  if (!known.has(key)) known.set(key, walkDeadlineRoute(chapter, fromNodeId, state, targetEventId, start));
+  return known.get(key);
+}
+
+export type RunningDeadline = { deadline: { questId: string; completionEventId: string; label: string }; hoursLeft: number };
+export interface DeadlineApproach {
+  /** The place to go for now: the one whose scene leads there, or the deadline's own place. */
+  placeId: string | null;
+  finalId: string | null;
+  route: DeadlineEventRoute | null | undefined;
+  /** Even the quickest way comes too late (a clock that reaches the limit is a miss). */
+  late: boolean;
+}
+export function deadlineApproach(chapter: Chapter, fromNodeId: string | null | undefined, state: ObjectiveReachState, row: RunningDeadline, start: DeadlineRouteStart = {}): DeadlineApproach {
+  const finalId = chapter.events.find((event) => event.event_id === row.deadline.completionEventId)?.node_id ?? null;
+  const route = deadlineEventRoute(chapter, fromNodeId, state, row.deadline.completionEventId, { within: row.hoursLeft, ...start });
+  return { route, finalId, placeId: route?.openerNodeId ?? finalId, late: route === null || (route !== undefined && route.hours >= row.hoursLeft) };
+}
+
+/** Spare hours at which a deadline goes before the required goals on the map. */
+export const DEADLINE_LEAD_SLACK = 4;
+/** r276: the running deadline that has to be worked on now: little time to spare, or the move the map would name (`otherStepId`) makes it late. A step that closes a required goal never leads. */
+export function deadlineLeadStep(
+  chapter: Chapter, fromNodeId: string | null | undefined, state: ObjectiveReachState, rows: readonly RunningDeadline[], otherStepId: string | null, closedByStep: (nodeId: string) => number,
+): { questId: string; label: string; goalNodeId: string; stepNodeId: string; here: boolean; firstEventId: string | null } | null {
+  for (const row of rows) {
+    const { route, late, placeId } = deadlineApproach(chapter, fromNodeId, state, row);
+    if (!route || late || !placeId || !fromNodeId) continue;
+    const otherLate = Boolean(otherStepId && otherStepId !== fromNodeId && otherStepId !== route.stepNodeId && deadlineApproach(chapter, fromNodeId, state, row, { via: otherStepId, prune: true }).late);
+    if (row.hoursLeft - route.hours > DEADLINE_LEAD_SLACK && !otherLate) continue;
+    const here = route.stepNodeId === fromNodeId;
+    if (!here && closedByStep(route.stepNodeId) > 0) continue;
+    return { questId: row.deadline.questId, label: row.deadline.label, goalNodeId: here ? fromNodeId : placeId, stepNodeId: route.stepNodeId, here, firstEventId: route.firstEventId };
+  }
+  return null;
+}
+
+/** r149, moved here from EventScreen in r276: true when taking this card is enough, i.e. every branch open under the flags of the way ends at `targetEventId` within six scenes. */
+export function choiceLeadsStraightTo(chapter: Chapter, event: Chapter["events"][number], choice: NonNullable<Chapter["events"][number]["choices"]>[number], state: Pick<GameState, "stats" | "flags" | "inventory">, targetEventId: string): boolean {
+  const events = new Map(chapter.events.map((entry) => [entry.event_id, entry]));
+  const withEffects = (from: typeof state, effects: Effect[] | undefined): typeof state => {
+    if (!effects?.some((effect) => effect.op === "set_flag" || effect.op === "clear_flag")) return from;
+    const flags = { ...from.flags };
+    for (const effect of effects) {
+      const key = String(effect.target).replace(/^flag:/u, "");
+      if (effect.op === "set_flag") flags[key] = effect.value !== false;
+      else if (effect.op === "clear_flag") delete flags[key];
+    }
+    return { ...from, flags };
+  };
+  const always = (eventId: string, from: typeof state, left: number, trail: ReadonlySet<string>): boolean => {
+    if (eventId === targetEventId) return true;
+    const next = events.get(eventId);
+    if (!next || left <= 0 || trail.has(eventId) || !checkConditions(next.conditions, from)) return false;
+    const trailHere = new Set(trail).add(eventId);
+    if ((next.choices?.length ?? 0) === 0) return next.next_event_id ? always(next.next_event_id, from, left - 1, trailHere) : false;
+    const open = (next.choices ?? []).filter((entry) => checkConditions(entry.conditions, from));
+    return open.length > 0 && open.every((entry) => {
+      const following = entry.next_event_id ?? next.next_event_id;
+      return following ? always(following, withEffects(from, entry.effects), left - 1, trailHere) : false;
+    });
+  };
+  const first = choice.next_event_id ?? event.next_event_id;
+  return first ? always(first, withEffects(state, choice.effects), 5, new Set([event.event_id])) : false;
+}
+
+export type ChoiceDeadlineLead = { questId: string; label: string; kind: "in-time" | "late" | "makes-late" };
+/** r149/r276: what the open cards of a scene do to the running deadlines. in-time / late: taking the card is enough to open the deadline's scene, before or after its limit. makes-late: another open card still gets there in time, this one does not.
+ *  Nothing is said when every open card does the same. */
+export function deadlineChoiceLeads(chapter: Chapter, event: Chapter["events"][number], state: ObjectiveReachState, rows: readonly RunningDeadline[], fromNodeId: string | null | undefined): Map<string, ChoiceDeadlineLead> {
+  const leads = new Map<string, ChoiceDeadlineLead>();
+  const open = (event.choices ?? []).filter((choice) => checkConditions(choice.conditions, state));
+  if (open.length < 2) return leads;
+  for (const row of rows) {
+    if (row.deadline.completionEventId === event.event_id) continue;
+    const seen = open.map((choice) => ({
+      id: choice.choice_id,
+      direct: choiceLeadsStraightTo(chapter, event, choice, state, row.deadline.completionEventId),
+      late: deadlineApproach(chapter, fromNodeId, state, row, { after: { eventId: event.event_id, choiceId: choice.choice_id }, prune: true }).late,
+    }));
+    const fork = seen.some((entry) => entry.direct) && seen.some((entry) => !entry.direct);
+    for (const { id, direct, late } of seen) {
+      if (leads.has(id)) continue;
+      const kind = direct && fork ? late ? "late" : "in-time" : late && seen.some((entry) => !entry.late) ? "makes-late" : null;
+      if (kind) leads.set(id, { questId: row.deadline.questId, label: row.deadline.label, kind });
+    }
+  }
+  return leads;
+}
+
+/** The deadline's name without a code in front (「아크-P 중계 기록」 → 「중계 기록」). */
+export const deadlineShortName = (label: string): string => label.replace(/^\S*[A-Za-z]\S*\s+/u, "");
 
 // Extraction succeeds independently of the two item objectives. A past acquisition is not proof of current possession.
 const BATTERY = "itm_river_relay_battery";

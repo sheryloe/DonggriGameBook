@@ -35,7 +35,7 @@ const ROUTE_GOAL_KEY = "donggri-part1-route-goal-v1";
 let routeGoalMemory: { run: string; id: string | null } | null = null;
 const routeGoalListeners = new Set<() => void>();
 
-function currentRunKey(): string {
+export function currentRunKey(): string {
   try { return localStorage.getItem(RUN_START_KEY) ?? ""; } catch { return ""; }
 }
 

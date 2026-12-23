@@ -167,7 +167,7 @@ export const PART1_DEADLINES: SurvivalDeadline[] = [
     label: "아크-P 중계 기록",
     chapterId: "CH05",
     completionEventId: "EV_CH05_ARC_RELAY",
-    hoursAfterChapterEntry: 14,
+    hoursAfterChapterEntry: 18,
     failFlag: "deadline_ch05_relay_missed",
     failText: "아크-P 중계 기록이 봉인 절차에 들어갔다.",
     consequence: {
