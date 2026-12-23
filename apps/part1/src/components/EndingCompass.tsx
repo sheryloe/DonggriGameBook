@@ -965,11 +965,12 @@ export const RouteGoalPanel: React.FC<{ where: "result" | "briefing" | "map"; vi
   return (
     <section className="objective-panel tactical-frame ending-compass ending-compass--folded route-goal" aria-label="노리는 길" data-part1-route-goal={goal?.id ?? "none"} data-part1-goal-ask={asking ? "true" : undefined} data-part1-ending-compass={lead?.id} data-compass-mode="goal" data-compass-final={finalChapter ? "true" : undefined}>
       <details className="result-record-fold ending-compass-fold route-goal__fold" data-result-fold="compass">
-        <summary>
+        <summary role="button">
           <span className="result-record-fold__title">{asking ? store.currentChapterId === "CH01" ? "아직 정하지 않았다. 정하면 다음 장부터 카드에 가까워짐·멀어짐이 적힌다" : "노리는 길을 아직 정하지 않았다" : where === "map" ? "노리는 길" : goal ? where === "result" ? "노리는 길 바꾸기" : "노리는 길" : "노리는 길 고르기"}</span>
           {asking ? leadGoal ? <span className="result-record-fold__meta" data-route-goal-line="true" data-route-goal-lead={leadGoal.id}>{byForecast ? "지금 가장 가까운 결말" : "지금 가장 많이 채운 길"}: {leadGoal.name} {leadGoal.met}/{leadGoal.total}{missedHere ? ` · 이번 장에서 놓친 것: ${missedHere}` : ""}</span> : null
             : meta ? <span className="result-record-fold__meta" data-route-goal-line="true">{meta}</span> : null}
           {gateLine ? <span className="result-record-fold__meta route-goal__gate" data-part1-goal-gate="true">{gateLine}</span> : null}
+          <FoldWord open={asking ? "고르기" : "펼치기"} close={asking ? "닫기" : "접기"} />
         </summary>
         <div className="ending-compass-fold__body">
           <fieldset className="route-goal__options">
@@ -1118,13 +1119,19 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: 
   );
 };
 
+/** r282: 「펼치기」「접기」「고르기」 were drawn by CSS alone, so a screen reader and a text search had no name for the fold. Both words are in the page; result-polish.css shows the one that fits the state. */
+export const FoldWord: React.FC<{ open?: string; close?: string }> = ({ open = "펼치기", close = "접기" }) => (
+  <span className="fold-word"><span className="fold-word__open">{open}</span><span className="fold-word__close">{close}</span></span>
+);
+
 const CompassFold: React.FC<{ folded: boolean; label: React.ReactNode; meta: string; title: string; children: React.ReactNode }> = ({ folded, label, meta, title, children }) => {
   if (!folded) return <>{label}{children}</>;
   return (
     <details className="result-record-fold ending-compass-fold" data-result-fold="compass">
-      <summary>
+      <summary role="button">
         <span className="result-record-fold__title">{title}</span>
         <span className="result-record-fold__meta">{meta}</span>
+        <FoldWord />
       </summary>
       <div className="ending-compass-fold__body">{children}</div>
     </details>

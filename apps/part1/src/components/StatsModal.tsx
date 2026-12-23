@@ -4,6 +4,7 @@ import { QuestJournal } from "./QuestJournal";
 import { RelationshipLedger } from "./RelationshipLedger";
 import { ROUTE_AXIS_LABELS, routeValueLabel, strainDisplayName, strainThresholdFromEndingTable, TERM_GUIDE } from "../utils/koreanLabels";
 import { contentLoader } from "../loaders/contentLoader";
+import { choiceRecordText } from "../utils/deadlineEventPolicy";
 import { SAFEHOUSE_REST_BUDGET_MAX } from "../utils/safehouseRest";
 import { captureOpenerFocus } from "./InventoryModal";
 import { MENTAL_RULE_LINES, NOISE_RULE_LINES, noiseRuleFacts } from "./HUD";
@@ -22,7 +23,7 @@ function renderRow({ label, value, color }: StatRow) {
 // r185 (row 59): a closed fold for the blocks below the rules and the core numbers; the summary line says what is inside, one tap opens it.
 const StatsFold: React.FC<{ title: string; hint: string; children: React.ReactNode }> = ({ title, hint, children }) => (
   <details className="stats-fold">
-    <summary><strong>{title}</strong><span>{hint}</span></summary>
+    <summary role="button"><strong>{title}</strong><span>{hint}</span></summary>
     <div className="stats-fold-body">{children}</div>
   </details>
 );
@@ -186,7 +187,7 @@ export const StatsModal: React.FC = () => {
 
         <StatsFold title="최근 기록" hint="마지막 4건">
           <ul style={{ margin: "0", paddingLeft: "18px", fontSize: "0.78rem", lineHeight: 1.6, color: "var(--text-muted)" }}>
-            {survivalLog.filter((entry) => !/\(\+0시간\)$/u.test(entry)).slice(-4).map((entry, index) => <li key={`${entry}-${index}`}>{strainDisplayName(entry)}</li>)}
+            {survivalLog.filter((entry) => !/\(\+0시간\)$/u.test(entry)).slice(-4).map((entry, index) => <li key={`${entry}-${index}`}>{strainDisplayName(choiceRecordText(entry))}</li>)}
           </ul>
         </StatsFold>
       </section>

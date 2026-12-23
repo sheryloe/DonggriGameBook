@@ -80,14 +80,13 @@
   list-style: none;
 }
 .result-record-fold > summary::-webkit-details-marker { display: none; }
-.result-record-fold > summary::after {
+.result-record-fold > summary > .fold-word {
   grid-area: mark;
-  content: "펼치기";
   color: var(--accent-color);
   font-size: 0.78rem;
   font-weight: 700;
 }
-.result-record-fold[open] > summary::after { content: "접기"; }
+details:not([open]) > summary > .fold-word > .fold-word__close, details[open] > summary > .fold-word > .fold-word__open { display: none; }
 .result-record-fold > summary:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 .result-record-fold__title { grid-area: title; color: var(--text-main); font-weight: 800; font-size: 0.95rem; }
 .result-record-fold__meta { grid-area: meta; color: var(--text-muted); font-size: 0.8rem; line-height: 1.45; word-break: keep-all; }
@@ -302,8 +301,7 @@
 .ending-coda-fold { margin-top: 12px; }
 .ending-coda-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 6px 12px; background: rgba(156, 207, 214, 0.1); border: 1px solid var(--line-soft); color: var(--accent-color); font-weight: 800; cursor: pointer; list-style: none; }
 .ending-coda-fold > summary::-webkit-details-marker { display: none; }
-.ending-coda-fold > summary::after { content: "펴기"; font-size: 0.78rem; font-weight: 800; white-space: nowrap; flex: none; } /* r241: at 320px the two letters broke into 「펴 / 기」; the label keeps its width and the title beside it wraps instead. */
-.ending-coda-fold[open] > summary::after { content: "접기"; }
+.ending-coda-fold > summary > .fold-word { font-size: 0.78rem; font-weight: 800; white-space: nowrap; flex: none; } /* r241: at 320px the two letters broke into 「펴 / 기」; the label keeps its width and the title beside it wraps instead. */
 .ending-coda-fold > summary:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 
 /* r216 (gap #19): on a page narrower than 320px (a 375px phone at 200% zoom is 188px) the result column took its widest child's width and ran off the right edge. Only pages under 320px are affected. */

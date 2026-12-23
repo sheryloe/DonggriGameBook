@@ -64,7 +64,7 @@
 
 /* The current ending is marked. Let each unseen hint wrap in full. */
 .result-screen--ending .ending-gallery-list li[data-ending-current="true"] { border-color: var(--ending-accent); background: color-mix(in srgb, var(--ending-accent) 10%, transparent); }
-.result-screen--ending .ending-gallery-list li[data-ending-current="true"] strong::after { content: " · 이번 결말"; color: var(--text-muted); font-weight: 400; font-size: 0.8rem; }
+.result-screen--ending .ending-gallery-list li[data-ending-current="true"] strong > small { color: var(--text-muted); font-weight: 400; font-size: 0.8rem; }
 @media (max-width: 720px) {
   .result-screen--ending .ending-gallery-list { gap: 6px; }
   .result-screen--ending .ending-gallery-list li { padding: 8px 10px; font-size: 0.82rem; gap: 2px; }
@@ -304,6 +304,12 @@
   word-break: keep-all;
 }
 .safehouse-screen .safehouse-deadline-action > button { width: 100%; min-height: 44px; white-space: normal; }
+/* r281: the scenes that can wait are a plain list under the one that leads. */
+.safehouse-screen .safehouse-other-events { margin-top: 16px; }
+.safehouse-screen .safehouse-other-events h2 { margin: 0 0 6px; color: var(--text-muted); font-size: max(0.8rem, 12.5px); font-weight: 700; }
+.safehouse-screen .safehouse-other-events ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.safehouse-screen .safehouse-other-events button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; padding: 8px 12px; text-align: left; white-space: normal; word-break: keep-all; }
+.safehouse-screen .safehouse-other-events small { flex: 0 0 auto; color: var(--text-muted); font-size: max(0.75rem, 12px); }
 
 /* r159 (rescore r153 row 70): next to the two dock buttons at 1280 the scene-sense pill ended its first line in an ellipsis (「끊긴 구조 요청 아래에서, 같은 호출이…」, 254 of 209px,
    29 steps of a run). Wider than a phone the line wraps instead; phones keep their own narrow-pill layout above. */

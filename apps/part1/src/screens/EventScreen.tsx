@@ -125,7 +125,12 @@ function choiceCardCopy(choice: Choice): Choice {
     case "ch01_escape_skip":
       return { ...choice, label: choiceCardLabel(choice.choice_id, choice.label), preview: "출구에서 마지막 방송 순서를 복원한 뒤 철수를 준비한다. 안쪽으로 돌아가지는 않는다.", gain_label: "방송 순서 복원" };
     case "ch01_lobby_archive":
-      return { ...choice, label: choiceCardLabel(choice.choice_id, choice.label), preview: "여기서는 위치만 찾고 방송 로그는 침수 자료실에서 회수한다. 먼지 때문에 오염이 2 오른다." };
+      return { ...choice, label: choiceCardLabel(choice.choice_id, choice.label), preview: "여기서는 위치만 찾고 방송 로그는 침수 자료실에서 회수한다. 먼지 때문에 오염이 2 오른다.", risk_label: "" };
+    case "ch01_lockdown_archive":
+    case "ch01_archive_clear":
+    case "ch01_archive_detour":
+    case "ch02_finish":
+      return { ...choice, label: choiceCardLabel(choice.choice_id, choice.label) };
     case "ch01_security_to_archive":
     case "ch01_locker_archive_open":
     case "ch01_locker_archive_skip":
@@ -835,6 +840,8 @@ const EventScreenBody: React.FC = () => {
   const [termNotesSeen, setTermNotesSeen] = React.useState<string[]>(readTermNotesSeen);
   const outcomeChoice = isOutcome ? event?.choices?.[0] ?? null : null;
   const singlePathChoice = !isOutcome && event && !event.combat && event.choices?.length === 1 ? event.choices[0] : null;
+  /** r282: one way on is not a choice, so it is a 「계속」 button (a scene that starts a fight included). */
+  const onlyChoice = !isOutcome && event?.choices?.length === 1;
   // r270: with a path aimed at, a card says whether it moves toward or away from that path (every chapter; chapter 5's forecast change joins the same line).
   // Without one, the early chapters name the ending conditions a card fills and chapter 5 its forecast change, as before.
   const goalId = useRouteGoal();
@@ -957,7 +964,7 @@ const EventScreenBody: React.FC = () => {
   // and becomes a line in the flow right under the last line of the scene (`event-inline-band`, above the cards), so it never lies over text again. A long scene also gets one line above its text (`event-long-note`).
   const choiceBandCount = !isOutcome ? event?.choices?.length ?? 0 : 0;
   // r275: one label for the button that finishes the text and goes to the cards.
-  const bandLabel = singlePathChoice ? "다음으로" : `선택 ${choiceBandCount}개 보기`;
+  const bandLabel = onlyChoice ? "계속" : `선택 ${choiceBandCount}개 보기`;
   // r247: when the reader last moved the page (wheel, touch drag, scroll keys); the voice strip's one scroll correction is not done under a moving finger.
   const userScrollAtRef = React.useRef(0);
   React.useEffect(() => {
@@ -1570,6 +1577,8 @@ const EventScreenBody: React.FC = () => {
               const chipView = crowded ? [...main, ...chips.filter((chip) => !main.includes(chip))] : kit.length >= 3 && !cardExpanded ? [...others.slice(0, 2), { label: "받는 물자", value: `${kit.length}종`, tone: "gain" }, ...others.slice(2), ...kit] : chips;
               const shownChips = crowded ? main.length : 3;
               const foldedChips = Math.max(0, chipView.length - shownChips);
+              // The one card's sentence stays only where it names a price or a loss; its chips are always drawn.
+              const continueNeedsPreview = Boolean(incompleteRecovery) || chips.some((chip) => ["cost", "risk"].includes(chip.tone));
               const endingShift = isSinglePathCard ? null : endingShifts.get(choice.choice_id) ?? null;
               return (
                 <button
@@ -1579,7 +1588,7 @@ const EventScreenBody: React.FC = () => {
                   data-resolution-mode={choice.resolution_mode ?? undefined}
                   data-choice-kind={isSinglePathCard ? "single-path" : "branch"}
                   data-single-path-continue={isSinglePathCard ? "true" : undefined}
-                  className={`choice-card novel-choice-card fx-choice-enter ${isSinglePathCard ? "is-single-path" : ""} ${!revealDone ? "is-locked" : ""} ${isPending ? "is-pending" : ""} ${enabled ? "is-available" : "is-unavailable"}`}
+                  className={`choice-card novel-choice-card fx-choice-enter ${isSinglePathCard ? "is-single-path" : ""} ${onlyChoice ? "is-continue" : ""} ${!revealDone ? "is-locked" : ""} ${isPending ? "is-pending" : ""} ${enabled ? "is-available" : "is-unavailable"}`}
                   onClick={() => { if (revealing) { skipReveal(); return; } selectChoice(authoredChoice); }}
                   onFocus={() => { if (isSinglePathCard) setSinglePathFocused(true); }}
                   onBlur={() => { if (isSinglePathCard) setSinglePathFocused(false); }}
@@ -1587,18 +1596,17 @@ const EventScreenBody: React.FC = () => {
                   aria-disabled={disabled || revealing}
                   style={{ animationDelay: `${idx * 90}ms` }}
                 >
-                  <strong className="choice-label" data-choice-key={idx < 9 ? idx + 1 : undefined}>{choice.label}{!isSinglePathCard && choiceStartsEncounter(event, choice) ? <span className="choice-fight-tag"> 교전 선택</span> : null}</strong>
+                  {onlyChoice ? <strong className="choice-continue">계속</strong> : null}
+                  <strong className="choice-label" data-choice-key={idx < 9 && !onlyChoice ? idx + 1 : undefined}>{choice.label}{!isSinglePathCard && choiceStartsEncounter(event, choice) ? <span className="choice-fight-tag"> 교전 선택</span> : null}</strong>
                   {isSinglePathCard ? (
                     <>
-                      {preview ? <small className="choice-preview-line">{previewFirst}{previewRest ? <span className={cardExpanded ? undefined : "choice-preview-rest"}> {previewRest}</span> : null}</small> : null}
+                      {preview && continueNeedsPreview ? <small className="choice-preview-line">{previewFirst}{previewRest ? <span className={cardExpanded ? undefined : "choice-preview-rest"}> {previewRest}</span> : null}</small> : null}
                       {voiceLinesPending || !autoAdvance || singlePathFocused || modalOpen ? null : <span key={`armed-${event.event_id}-${pageVisible ? "on" : "off"}`} className="single-path-timer" aria-hidden="true" style={{ animationDuration: `${singlePathAdvanceDelay}ms` }} />}
                       {/* Gamer review 7: the note repeated the card's own head line ("자동 진행 경로") in a 60-character sentence;
                           it now says only when the scene moves on and that a tap moves it now. */}
-                      <small id="single-path-note" className="single-path-note" data-single-path-voice-hold={voiceLinesPending ? "true" : undefined}>한 갈래 길 · {voiceLinesPending
-                        ? "대사가 끝나면 이어집니다 · 누르면 바로 진행"
-                        : !autoAdvance ? "자동 진행 꺼짐 · 누르면 진행"
-                        : singlePathFocused || modalOpen ? "잠시 멈춤 · 누르면 진행"
-                        : <>{Math.ceil(singlePathAdvanceDelay / 1000)}초 뒤 이어집니다 · 누르면 바로 진행</>}</small>
+                      {autoAdvance ? <small id="single-path-note" className="single-path-note" data-single-path-voice-hold={voiceLinesPending ? "true" : undefined}>{voiceLinesPending ? "대사가 끝나면 이어집니다"
+                        : singlePathFocused || modalOpen ? "자동 진행 잠시 멈춤"
+                        : `${Math.ceil(singlePathAdvanceDelay / 1000)}초 뒤 이어집니다`}</small> : null}
                     </>
                   ) : preview ? (
                     <small className="choice-preview-line" data-preview-mode={previewRest && !cardExpanded ? "lead" : "full"}>{previewFirst}{previewRest ? <span className={cardExpanded ? undefined : "choice-preview-rest"}> {previewRest}</span> : null}</small>
@@ -1630,7 +1638,7 @@ const EventScreenBody: React.FC = () => {
                         <em>{chip.route ? withSubjectParticle(chip.label) : chip.label}</em>{chip.value}{chip.route && !endingShift && routeShiftEndingUse([chip.route]).state === "used" ? ". 결말이 달라질 수 있다" : null}
                       </span>
                     ))}
-                    {(foldedChips > 0 || previewRest) && !cardExpanded ? (
+                    {(foldedChips > 0 || (previewRest && (!isSinglePathCard || continueNeedsPreview))) && !cardExpanded ? (
                       <span className="choice-chip choice-chip-more" aria-hidden="true" data-choice-chips-more={foldedChips}
                         onClick={(clickEvent) => { clickEvent.stopPropagation(); setChipsExpanded((value) => ({ ...value, [choice.choice_id]: true })); }}>
                         {foldedChips > 0 && !crowded ? `외 ${foldedChips}가지 펼치기` : "펼치기"}
@@ -1643,7 +1651,7 @@ const EventScreenBody: React.FC = () => {
             </nav>
             {/* r270: one fold for the scene's side notes. A word's note counts as read once the fold was open when a card was chosen. */}
             <details className="event-ref-fold" data-event-ref-fold="true" open={refOpenFor === event.event_id} onToggle={(toggleEvent) => { const open = toggleEvent.currentTarget.open; setRefOpenFor((current) => (open ? event.event_id : current === event.event_id ? null : current)); }}>
-              <summary>참고<span>{[carryLine ? "이 선택이 남기는 것" : null, singlePathFork ? "다음 갈림길" : null, ch01Cue ? "첫 목표" : null, termNote ? termNote.label : null].filter(Boolean).join(" · ")}</span></summary>
+              <summary role="button">참고<span>{[carryLine ? "이 선택이 남기는 것" : null, singlePathFork ? "다음 갈림길" : null, ch01Cue ? "첫 목표" : null, termNote ? termNote.label : null].filter(Boolean).join(" · ")}</span></summary>
               <dl>
                 {carryLine ? <div data-event-carry-line="true"><dt>이 선택이 남기는 것</dt><dd>{carryLine}</dd></div> : null}
                 {singlePathFork ? <div data-single-path-fork="true"><dt>다음 갈림길</dt><dd>{singlePathFork.labels.map((label) => `「${label}」`).join(" 또는 ")}{singlePathFork.more > 0 ? ` 외 ${singlePathFork.more}가지` : ""}</dd></div> : null}

@@ -20,7 +20,7 @@ export const ReplayDiscoveryArchive: React.FC = () => {
   return (
     <section className="objective-panel tactical-frame" data-testid="part1-replay-discovery-archive" data-discovered-count={entries.length} data-spoiler-safe="true" data-hint-level={hints.length} style={{ background: "rgba(0,0,0,0.38)", border: "1px solid rgba(156,207,214,0.28)", marginTop: "16px" }}>
       <details className="replay-archive-fold" open={openByDefault}>
-        <summary className="panel-label">다회차 발견 기록 · {entries.length}/5</summary>
+        <summary role="button" className="panel-label">다회차 발견 기록 · {entries.length}/5</summary>
       {entries.length ? (
         <ol style={{ margin: "10px 0 0", paddingLeft: "22px", display: "grid", gap: "10px" }}>
           {entries.map((entry) => (

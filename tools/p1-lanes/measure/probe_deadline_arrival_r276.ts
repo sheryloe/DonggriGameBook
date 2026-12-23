@@ -142,7 +142,7 @@ async function run(policy: Policy, goal: string | null, at: Map<string, number>,
       const railNext = travel ? findReachableMapPath(chapter.nodes, here, travel.targetNodeId, pass)[1] ?? null : null;
       const goalStep = requiredGoalStep(chapter as any, here, S(), (id) => eventRunner.canOpenEvent(id), target);
       const required = goalStep && !(goalStep.goalNodeId === target && goalStep.stepNodeId === railNext) ? goalStep : null;
-      const clock = policy === "map" ? null : deadlineLeadStep(chapter as any, here, S(), getActiveDeadlines(S(), S().currentChapterId) as any, required ? required.stepNodeId : railNext, (nodeId: string) => requiredObjectivesClosedByMove(chapter as any, here, nodeId, S()));
+      const clock = policy === "map" ? null : deadlineLeadStep(chapter as any, here, S(), getActiveDeadlines(S(), S().currentChapterId) as any, (nodeId: string) => requiredObjectivesClosedByMove(chapter as any, here, nodeId, S()));
       const lead = opensHere ? null : clock ?? required;
       const step = opensHere ? here : lead ? lead.stepNodeId : railNext;
       if (step && !dead.has(`${step}:${done}:map`)) {

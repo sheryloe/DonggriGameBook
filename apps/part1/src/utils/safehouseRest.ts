@@ -26,8 +26,8 @@ export function restGains(option: RestOption, stats: Record<string, unknown>): A
   ].filter((row) => row.delta !== 0);
 }
 
-/** When the map suggests a rest: the HUD's danger mark (부상 70), the map's own infection warning (감염 위험 60) and LOW_STAMINA_WARNING. */
-export const REST_ADVICE_AT = { injury: 70, infection: 60 } as const;
+/** When the map suggests a rest (and when a lost fight says to rest before the next try). r284: 60 and 50, was 70 and 60; one bad boss round costs up to 40. */
+export const REST_ADVICE_AT = { injury: 60, infection: 50 } as const;
 export type RestAdvice = { cause: string; option: RestOption; gains: string; hours: number; hoursLeftAfter: number | null };
 
 /** r270: the rest worth walking to now, or null. The longest useful rest that keeps the nearest deadline; when none keeps it, the shortest one, and the line says the deadline fails.

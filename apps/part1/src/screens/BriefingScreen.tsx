@@ -147,7 +147,7 @@ export const BriefingScreen: React.FC = () => {
               ))}
             </ul>
             <details className="briefing-conditions-fold" data-briefing-conditions-fold={conditionsOpen ? "open" : "closed"} open={conditionsOpen}>
-              <summary aria-expanded={conditionsOpen} onClick={(event) => { event.preventDefault(); setConditionsToggled(!conditionsOpen); }}>
+              <summary role="button" aria-expanded={conditionsOpen} onClick={(event) => { event.preventDefault(); setConditionsToggled(!conditionsOpen); }}>
                 <span>{conditionsOpen ? "기한·끊김 조건 접기" : "기한·끊김 조건 보기"}</span>
                 <span className="briefing-conditions-fold__meta">{chapterDeadlines.length > 0 ? `기한 ${chapterDeadlines.length}건 · ` : ""}부상 {currentInjury}% · 감염 위험 {currentInfection}%</span>
               </summary>

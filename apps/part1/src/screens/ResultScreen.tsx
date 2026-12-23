@@ -6,7 +6,9 @@ import { chapterLabel, routeAxisLabel, routeValueLabel, strainDisplayName } from
 import { stopEmergencyHum, stopStoryBgm, playChoiceSelect, playResultReveal } from "../utils/audio";
 import { part1EndingCodaTrack, replayPart1EndingCoda, startPart1Bgm } from "../utils/bgm";
 import { applyFrameTone, runFrameCue } from "../utils/frameFx";
-import { selectPart1Ending } from "../utils/survival";
+import { getItemUseEffect, isRestEligibleNode, selectPart1Ending } from "../utils/survival";
+import { getSafehouseRestAvailability, REST_OPTIONS } from "../utils/safehouseRest";
+import { itemUseHelpsNow } from "../utils/itemUseAvailability";
 import { persistPart1CampaignHandoff } from "../utils/campaignHandoff";
 import { resolvePart1CampaignHandoffAdvance } from "../utils/campaignHandoffAdvance";
 import { checkConditions } from "../engine/conditions";
@@ -18,10 +20,10 @@ import { EvidenceArchive } from "../components/EvidenceArchive";
 import { ReplayDiscoveryArchive } from "../components/ReplayDiscoveryArchive";
 import { recordPart1ReplayDiscovery } from "../utils/replayDiscovery";
 import { getPart1EndingCoda } from "../content/part1EndingCoda";
-import { EndingCompass, ENDING_SCENE_HINT, endingMissedChoiceLines, endingRecordFacts, goalPlaceOf, goalStateOf, RouteGoalSettlement, useRouteGoal } from "../components/EndingCompass";
+import { EndingCompass, FoldWord, ENDING_SCENE_HINT, endingMissedChoiceLines, endingRecordFacts, goalPlaceOf, goalStateOf, RouteGoalSettlement, useRouteGoal } from "../components/EndingCompass";
 import { activeMinutes, formatMinutes, markRunStarted, runMinutes } from "../utils/runClock";
 import { EndingCodaPanel } from "../components/EndingCodaPanel";
-import { findReachableMapPath } from "../utils/chapterMapLayout";
+import { fastestMapRouteHours, findReachableMapPath } from "../utils/chapterMapLayout";
 import { getQuestStates } from "../utils/questState";
 import { ch05RelayClosedLine, ch05RelayDeadlineState } from "../utils/questLifecycle";
 import { requiredObjectivesFillableFrom } from "../utils/deadlineEventPolicy";
@@ -77,9 +79,10 @@ const EndingRecordGroup: React.FC<{ enabled: boolean; openByDefault: boolean; ch
   if (!enabled) return <>{children}</>;
   return (
     <details className="result-record-fold ending-record-group" data-result-fold="records" open={openByDefault}>
-      <summary>
+      <summary role="button">
         <span className="result-record-fold__title">남은 기록 전체</span>
         <span className="result-record-fold__meta">최종 상태 · 물자 · 회수 기록 · 의뢰 · 관계와 인계</span>
+        <FoldWord />
       </summary>
       <div className="ending-record-group__body">{children}</div>
     </details>
@@ -144,8 +147,8 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const endingMetCount = endingConditionCount - (ending?.unmetConditions?.length ?? 0);
   const endingMissedOne = ending?.basis === "closest" ? endingMissedChoiceLines((id) => contentLoader.getChapter(id), ending.unmetConditions, { stats: stats as Record<string, unknown>, flags, completedEvents }, true)[0] : undefined;
   const endingWhy = !ending ? null
-    : ending.basis === "conditions" ? `조건 ${endingMetCount}/${endingConditionCount} · ${endingRecordFacts(chapter.ending_matrix ?? [], ending.endingId, stats).join(" · ")}`
-      : ending.basis === "closest" ? `조건 ${endingMetCount}/${endingConditionCount}만 채웠습니다.${endingMissedOne ? ` 놓친 선택: ${endingMissedOne}` : ""}`
+    : ending.basis === "conditions" ? `「${ending.title}」 조건 ${endingMetCount}/${endingConditionCount} · ${endingRecordFacts(chapter.ending_matrix ?? [], ending.endingId, stats).join(" · ")}`
+      : ending.basis === "closest" ? `「${ending.title}」 조건 ${endingMetCount}/${endingConditionCount}만 채웠습니다.${endingMissedOne ? ` 놓친 선택: ${endingMissedOne}` : ""}`
         : "다섯 결말의 조건 가운데 끝까지 채운 것이 없습니다.";
   const endingBadge = ending?.basis === "closest" ? "가장 가까운 결말" : ending?.basis === "default" ? "기본 결말" : null;
   const endingReasonRows = ending?.reasons.map((reason) => {
@@ -253,6 +256,23 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
     return sorted.length > 5 ? `${shown} 외 ${sorted.length - 5}가지` : shown;
   };
   const vitalsPeak = Math.max(injury, infection);
+  // r284: a body at 80% or more is told, before the next chapter, what can still mend it here and how far the next chapter's first rest is (no name: the place has not been seen).
+  const crossing = !isLastChapter && vitalsPeak >= 80 ? (() => {
+    const open = (requires: Parameters<typeof checkConditions>[0]) => checkConditions(requires ?? [], store);
+    const restNode = chapter.nodes.filter((node) => isRestEligibleNode(chapter.chapter_id, node) && (node.node_id === store.currentNodeId || findReachableMapPath(chapter.nodes, store.currentNodeId, node.node_id, open).length > 0))[0];
+    const rest = restNode ? REST_OPTIONS.filter((option) => getSafehouseRestAvailability(option.kind, store, (id) => contentLoader.getItem(id)).allowed)
+      .sort((left, right) => (injury >= 80 ? right.injury - left.injury : 0) + (infection >= 80 ? right.infection - left.infection : 0))[0] : undefined;
+    const supplies = store.inventory.filter((entry) => { const effect = entry.quantity > 0 ? getItemUseEffect(contentLoader.getItem(entry.item_id)) : null; return Boolean(effect) && itemUseHelpsNow(store.stats, effect!, true) && ((injury >= 80 && Number(effect!.statDeltas.injury ?? 0) < 0) || (infection >= 80 && Number(effect!.statDeltas.infection ?? 0) < 0)); }).slice(0, 2).map((entry) => contentLoader.getItem(entry.item_id)?.name_ko ?? entry.item_id);
+    const ways = [rest && restNode ? `「${restNode.name}」에서 ${rest.label}(${[injury >= 80 ? `부상 −${Math.min(injury, rest.injury)}` : "", infection >= 80 && rest.infection > 0 ? `감염 위험 −${rest.infection}` : ""].filter(Boolean).join(" · ") || `부상 −${rest.injury}`})` : "", supplies.length ? `보관함의 ${supplies.join("·")}` : ""].filter(Boolean);
+    const nextChapter = contentLoader.getChapter(`CH0${Number(chapter.chapter_id.slice(-1)) + 1}`);
+    const hours = nextChapter ? nextChapter.nodes.filter((node) => isRestEligibleNode(nextChapter.chapter_id, node)).map((node) => node.node_id === nextChapter.entry_node_id ? 0 : fastestMapRouteHours(nextChapter.nodes, nextChapter.entry_node_id, node.node_id, () => true)).filter((value): value is number => value !== null).sort((left, right) => left - right)[0] : undefined;
+    return {
+      canGoBack: Boolean(rest),
+      canUse: supplies.length > 0,
+      here: ways.length ? `이 장에서 회복할 수 있는 것: ${ways.join(", ")}.` : "이 장에는 더 쉴 곳도 쓸 의료품도 없습니다.",
+      next: hours === undefined ? "" : hours === 0 ? "다음 장은 들어서는 곳에서 바로 쉴 수 있습니다." : `다음 장의 첫 은신처는 입구에서 ${hours}시간 떨어져 있습니다.`,
+    };
+  })() : null;
   // Gamer review 56: a chapter result read 「작전 정산 / 제2장」 → 「작전 정산」 → 「검은 수로」 — the same words twice
   // and the chapter's name demoted to a subtitle. The eyebrow already says it is the settlement; the heading names the place.
   const title = ending?.title ?? chapter.title;
@@ -358,6 +378,14 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   }, [ending?.endingId, ending?.title, endingReceipt?.receiptFingerprint]);
 
   React.useEffect(() => { stopEmergencyHum(); }, []);
+  // The crossing warning reads the next chapter's map; after a reload on this screen it is not loaded yet.
+  const [, setNextChapterReady] = useState(false);
+  useEffect(() => {
+    if (isLastChapter) return;
+    let cancelled = false;
+    contentLoader.ensureChapter(`CH0${Number(chapter.chapter_id.slice(-1)) + 1}`).then(() => { if (!cancelled) setNextChapterReady(true); }).catch(() => undefined);
+    return () => { cancelled = true; };
+  }, [chapter.chapter_id, isLastChapter]);
   const [newGameArmed, setNewGameArmed] = useState(false);
   // r232 (rubric 8): the two-sentence note about 부상·감염 위험 carrying over was word for word the same on all four chapter results of a run; the full wording shows on the first one in this browser (read here, written in an effect; nothing in the save), later ones keep the numbers line.
   const [vitalsNoteFull] = useState(() => { try { return localStorage.getItem("donggri-part1-vitals-note-v1") !== "1"; } catch { return true; } });
@@ -538,9 +566,10 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   // Phones: the loot list is secondary (the bag fold below keeps the full inventory), so it folds behind one line.
   const lootPanel = isPhone ? (
     <details className="result-record-fold fx-result-loot" data-result-fold="loot-delta">
-      <summary>
+      <summary role="button">
         <span className="result-record-fold__title">{lootTitle}</span>
         <span className="result-record-fold__meta">{inventoryDelta ? `얻은 것 ${inventoryDelta.gained.length}가지${inventoryDelta.spent.length ? ` · 쓴 것 ${inventoryDelta.spent.length}가지` : ""}` : `${inventory.length}가지`}</span>
+        <FoldWord />
       </summary>
       <div className="objective-panel tactical-frame" style={{ background: "rgba(0,0,0,0.4)", border: "none" }}>{lootBody}</div>
     </details>
@@ -567,8 +596,8 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         style={{ border: "none", background: "rgba(5, 7, 8, 0.85)", padding: "48px" }}
       >
         <header className="result-intro" style={{ textAlign: "center", marginBottom: "32px" }}>
-          <p className="eyebrow glitch-text" data-text="작전 정산">
-            작전 정산 / {chapterLabel(chapter.chapter_id)}
+          <p className="eyebrow glitch-text" data-text={isLastChapter ? "도달한 결말" : "작전 정산"}>
+            {isLastChapter ? "도달한 결말" : "작전 정산"} / {chapterLabel(chapter.chapter_id)}
           </p>
           <div className="result-title-row">
           <h1
@@ -588,16 +617,26 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           {ending && endingWhy ? <p className="result-ending-why" data-part1-ending-name={ending.endingId} data-part1-ending-basis={ending.basis}>{endingWhy}</p> : null}
           {aimed ? (
             <p className="result-aimed-path" data-part1-aimed-path={aimedElsewhere ? "missed" : "reached"}>
-              {aimedElsewhere ? `노렸던 길은 ${aimed.name} · 조건 ${aimed.met}/${aimed.total}` : `노렸던 길에 닿았습니다. 조건 ${aimed.met}/${aimed.total}`}
+              {aimedElsewhere ? `노렸던 길은 ${aimed.name} · 그 길의 조건 ${aimed.met}/${aimed.total}` : "노렸던 길에 닿았습니다."}
             </p>
           ) : null}
           {ending ? <h2 style={{ opacity: 0.8, marginTop: "8px" }}>{strainDisplayName(ending.summary)}</h2> : null}
+          {/* r282 (r280 eval): what was not done is said first, right under the place's name. */}
+          {!isLastChapter && hasIncompleteRequired ? (
+            <div className="result-missed-goals" data-part1-missed-goals={requiredObjectives.length - completedRequiredCount}>
+              <h2>필수 목표 {requiredObjectives.length}개 중 {requiredObjectives.length - completedRequiredCount}개를 못 채웠습니다</h2>
+              <ul className="result-readiness-missing">
+                {requiredObjectiveStates.filter((entry) => !entry.completed).map(({ objective }) => <li key={objective.objective_id}>{objective.text}</li>)}
+              </ul>
+            </div>
+          ) : null}
         </header>
 
         {/* The ending screen drops this pair: the coda opens with the named reaction and the next step sits right under the
             closing scene (gamer review 96). */}
         {/* r270: a chapter settlement reads people, the aimed path, what changed, the next button. Everything that did not change, and every explanation, is in 「자세한 정산」 under the button. */}
-        {phase >= 1 && !isLastChapter ? (
+        {/* The heading already lists the missed goals, so the sentence that lists them again is left out. */}
+        {phase >= 1 && !isLastChapter && !(hasIncompleteRequired && humanReaction.startsWith("필수 목표")) ? (
           <section className="result-human-next tactical-frame" aria-label="사람에게 남은 결과">
             <div>
               <h2>사람에게 남은 결과</h2>
@@ -606,6 +645,12 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           </section>
         ) : null}
         {phase >= 1 && !isLastChapter ? <RouteGoalSettlement /> : null}
+        {crossing ? (
+          <div className="result-missed-goals" data-part1-crossing-warning="true">
+            <h2>{[injury >= 80 ? `부상 ${injury}%` : "", infection >= 80 ? `감염 위험 ${infection}%` : ""].filter(Boolean).join(" · ")}로 다음 장에 들어갑니다</h2>
+            <p>{crossing.here} {crossing.next}</p>
+          </div>
+        ) : null}
         {phase >= 1 && !isLastChapter && changedValues.length > 0 ? (
           <ul className="result-changes" aria-label="이번 장에서 바뀐 값" data-part1-result-changes={changedValues.length}>
             {changedValues.map((row) => <li key={row.label} data-worse={row.worse ? "true" : undefined}><span>{row.label}</span><b>{row.text}</b></li>)}
@@ -614,14 +659,6 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         {phase >= 1 && !isLastChapter && vitalsPeak >= 50 ? <p className="result-stats-limit" data-risk="high">부상이나 감염 위험이 100%가 되면 기록이 끝납니다.</p> : null}
         {phase >= 1 && !isLastChapter ? (
           <div className="result-next-note" data-part1-no-return="true">
-            {hasIncompleteRequired ? (
-              <>
-                <p><b>필수 목표 {completedRequiredCount}/{requiredObjectives.length || 0}</b> · 남은 목표</p>
-                <ul className="result-readiness-missing" aria-label="남은 필수 목표">
-                  {requiredObjectiveStates.filter((entry) => !entry.completed).map(({ objective }) => <li key={objective.objective_id}>{objective.text}</li>)}
-                </ul>
-              </>
-            ) : null}
             <p className="result-no-return-note">다음 구역으로 넘어가면 이 구역으로 돌아올 수 없습니다.</p>
           </div>
         ) : null}
@@ -699,9 +736,10 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
 
         {ending && phase >= 1 && (ending.closestNote || missedChoiceLines.length) ? (
           <details className="result-record-fold" data-result-fold="ending-why">
-            <summary>
+            <summary role="button">
               <span className="result-record-fold__title">이 결말이 된 이유</span>
               <span className="result-record-fold__meta">{missedChoiceLines.length ? `갈라진 선택 ${missedChoiceLines.length}곳` : "못 채운 조건"}</span>
+              <FoldWord />
             </summary>
             {ending.closestNote ? <p className="result-ending-basis" style={{ margin: "10px 0 0", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)" }}>{ending.closestNote}</p> : null}
             {aimedElsewhere && !missedChoiceLines.length && aimed ? <p className="result-ending-basis" style={{ margin: "6px 0 0", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)" }}>{aimed.needs.length ? `노렸던 길에 모자란 것: ${aimed.needs.join(" · ")}` : aimed.rival ? "노렸던 길의 조건도 갖춰졌지만 이 결말이 먼저였습니다." : ""}</p> : null}
@@ -731,7 +769,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                 and these three cards say them again from the record (counts and percentages). On a phone the two blocks were 1,130px in a row at 320. The closing scene stays open; the cards fold behind one 44px row there
                 (closed on phones, open from 721px like the gallery and the discovery record). Nothing is removed: the three cards are in the DOM, one press shows them, and 「후일담·최종 기록 전체 보기」 opens this fold too. */}
             <details className="ending-gallery-fold ending-snapshot-fold" data-part1-ending-snapshot-fold="true" open={metaOpenByDefault}>
-              <summary className="panel-label">결말 스냅샷 · 3장<span className="ending-gallery-fold__hint"> · 생존 상태와 신뢰, 마지막 장의 기록</span></summary>
+              <summary role="button" className="panel-label">결말 스냅샷 · 3장<span className="ending-gallery-fold__hint"> · 생존 상태와 신뢰, 마지막 장의 기록</span></summary>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "12px", marginTop: "10px" }}>
               {([
                 ["사람", `부상 ${injury}% · 감염 위험 ${infection}% · 기력 ${stamina}`],
@@ -759,7 +797,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         {ending && phase >= 1 ? (
           <section className="objective-panel tactical-frame ending-gallery" data-part1-ending-gallery={endingsSeen.length} aria-label="결말 갤러리">
             <details className="ending-gallery-fold" open={metaOpenByDefault}>
-            <summary className="panel-label">결말 갤러리 · {endingsSeen.length}/{(chapter.ending_matrix ?? []).length}<span className="ending-gallery-fold__hint"> · 나머지 결말의 방향과 장면 보기</span></summary>
+            <summary role="button" className="panel-label">결말 갤러리 · {endingsSeen.length}/{(chapter.ending_matrix ?? []).length}<span className="ending-gallery-fold__hint"> · 나머지 결말의 방향과 장면 보기</span></summary>
             <ul className="ending-gallery-list">
               {(chapter.ending_matrix ?? []).map((entry) => {
                 const seen = endingsSeen.includes(entry.ending_id);
@@ -774,7 +812,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                 return (
                   <li key={entry.ending_id} data-ending-seen={seen ? "true" : "false"} data-ending-current={entry.ending_id === ending.endingId ? "true" : undefined}>
                     {/* r269 (check M3, Fable check recommendation B): r157 again. An unseen ending shows its route words and one scene line, not its title. */}
-                    <strong>{seen ? entry.title : "미발견 결말"}</strong>
+                    <strong>{seen ? entry.title : "미발견 결말"}{entry.ending_id === ending.endingId ? <small> · 이번 결말</small> : null}</strong>
                     <span>{seen ? strainDisplayName(entry.ending_id === ending.endingId ? ending.summary : entry.summary) : leanWords.length ? `${leanWords.join(" · ")} 쪽을 고르면 열립니다` : axes.length ? `${axes.join(" · ")} 조합이 달라지면 열립니다` : "다른 경로 조합에서 열립니다"}</span>
                     {!seen && ENDING_SCENE_HINT[entry.ending_id] ? <em className="ending-gallery-scene" data-ending-scene-hint={entry.ending_id}>{ENDING_SCENE_HINT[entry.ending_id]}</em> : null}
                   </li>
@@ -794,6 +832,10 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           <div className="result-cta-row fx-result-cta" data-part1-result-top-cta="true" style={{ marginTop: "16px" }}>
             {hasIncompleteRequired && canComplementOnMap ? (
               <button className="secondary-action tactical-frame" type="button" onClick={() => { playChoiceSelect(); store.setScreen("CHAPTER_MAP"); }}>지도에서 보완</button>
+            ) : crossing?.canGoBack ? (
+              <button className="secondary-action tactical-frame" type="button" data-part1-crossing-back="true" onClick={() => { playChoiceSelect(); store.setScreen("CHAPTER_MAP"); }}>지도로 돌아가 쉬기</button>
+            ) : crossing?.canUse ? (
+              <button className="secondary-action tactical-frame" type="button" data-part1-crossing-bag="true" onClick={() => { playChoiceSelect(); if (!store.isInventoryOpen) store.toggleInventory(); }}>보관함 열기</button>
             ) : null}
             <button className="primary-action tactical-frame" type="button" data-part1-result-advance={ctaReady ? "ready" : "settling"} aria-disabled={ctaReady ? undefined : "true"} onClick={() => { if (ctaReady) advance(); }}>{advanceLabel}</button>
           </div>
@@ -801,9 +843,10 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
 
         {!isLastChapter && phase >= 1 ? (
           <details className="result-record-fold" data-result-fold="chapter-detail">
-            <summary>
+            <summary role="button">
               <span className="result-record-fold__title">자세한 정산</span>
               <span className="result-record-fold__meta">{closedCount > 0 ? `닫힌 의뢰 ${closedCount}건 · 모든 수치` : "모든 수치와 활동 시간"}</span>
+              <FoldWord />
             </summary>
             <div className="result-detail-body">
               {statTiles}
@@ -840,9 +883,10 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           {/* Ending: the final tiles, bag and evidence fold behind one line each (rows 20/68 pattern). */}
           {phase >= 1 && isLastChapter ? (
             <details className="result-record-fold" data-result-fold="final-state">
-              <summary>
+              <summary role="button">
                 <span className="result-record-fold__title">최종 상태</span>
                 <span className="result-record-fold__meta">{finalStateLine}</span>
+                <FoldWord />
               </summary>
               {statTiles}
             </details>
@@ -850,9 +894,10 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           {phase >= 2 && !isLastChapter ? lootPanel : null}
           {phase >= 2 && isLastChapter ? (
             <details className="result-record-fold" data-result-fold="loot">
-              <summary>
+              <summary role="button">
                 <span className="result-record-fold__title">가방에 남은 물자</span>
                 <span className="result-record-fold__meta">{inventory.length ? `${inventory.length}가지 · ${inventory.slice(-3).map((item) => contentLoader.getItem(item.item_id)?.name_ko).filter(Boolean).join(" · ")}` : "남은 물자 없음"}</span>
+                <FoldWord />
               </summary>
               {lootPanel}
             </details>
@@ -871,9 +916,10 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           ) : null}
           {phase >= 2 && isLastChapter ? (
             <details className="result-record-fold" data-result-fold="evidence">
-              <summary>
+              <summary role="button">
                 <span className="result-record-fold__title">이 장에서 회수한 기록</span>
                 <span className="result-record-fold__meta">무엇을 어디서 얻었는지</span>
+                <FoldWord />
               </summary>
               <EvidenceArchive variant="result" chapterId={currentChapterId} eventId={store.currentEventId} />
             </details>
@@ -884,18 +930,20 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
               2026-10-03 (rows 16/96): the ending screen folds them the same way (they were ~2,250px open on a phone). */}
           {phase >= 2 ? (
             <details className="result-record-fold" data-result-fold="quests">
-              <summary>
+              <summary role="button">
                 <span className="result-record-fold__title">{isLastChapter ? "제5장 의뢰 기록" : "이 장의 의뢰 기록"}</span>
                 <span className="result-record-fold__meta">완료 {questCount("completed")} · 미완료 {questCount("active")} · 포기 {questCount("declined")} · 놓침 {questCount("missed")} · 실패 {questCount("failed")}</span>
+                <FoldWord />
               </summary>
               <QuestJournal variant="result" />
             </details>
           ) : null}
           {phase >= 2 ? (
             <details className="result-record-fold" data-result-fold="relations">
-              <summary>
+              <summary role="button">
                 <span className="result-record-fold__title">관계와 인계 기록</span>
                 <span className="result-record-fold__meta">{relationships.map((entry) => `${entry.label} ${entry.status}`).join(" · ")}{carryRows.length ? ` · 인계 ${carryRows.length}건` : ""}</span>
+                <FoldWord />
               </summary>
               <RelationshipLedger variant="result" />
             </details>
@@ -913,7 +961,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
             style={{ background: "rgba(0,0,0,0.44)", border: "1px solid rgba(156,207,214,0.32)", marginTop: "16px" }}
           >
             <details className="result-audit-detail" data-result-audit-fold="merged">
-              <summary>선택·판정 기록 전체 보기</summary>
+              <summary role="button">선택·판정 기록 전체 보기</summary>
               {phase >= 2 && decisionReceipt.length > 0 ? (
                 <div className="result-audit-part" data-testid="part1-decision-receipt">
                   <h3 className="result-audit-part__title">마지막 장에서 고른 것과 치른 값</h3>
@@ -958,7 +1006,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           /* r206: an ending with no state receipt (older saves) showed the cost receipt and the verdict reasons as two folds; it now uses the same one fold. */
           <section className="objective-panel tactical-frame" data-audit-fold-host="ending-no-receipt" style={{ background: "rgba(0,0,0,0.44)", border: "1px solid rgba(156,207,214,0.32)", marginTop: "16px" }}>
             <details className="result-audit-detail" data-result-audit-fold="merged">
-              <summary>선택·판정 기록 전체 보기</summary>
+              <summary role="button">선택·판정 기록 전체 보기</summary>
               {phase >= 2 && decisionReceipt.length > 0 ? (
                 <div className="result-audit-part" data-testid="part1-decision-receipt">
                   <h3 className="result-audit-part__title">마지막 장에서 고른 것과 치른 값</h3>
@@ -976,7 +1024,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         ) : phase >= 2 && decisionReceipt.length > 0 ? (
           <section className="objective-panel tactical-frame" data-testid="part1-decision-receipt" style={{ background: "rgba(0,0,0,0.42)", border: "1px solid rgba(255,176,110,0.28)", marginTop: "16px" }}>
             <details className="result-audit-detail">
-              <summary>선택 계보 · 비용 영수증 전체 보기</summary>
+              <summary role="button">선택 계보 · 비용 영수증 전체 보기</summary>
               {decisionReceiptList}
             </details>
           </section>

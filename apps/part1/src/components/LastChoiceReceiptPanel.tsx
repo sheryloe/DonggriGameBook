@@ -85,7 +85,7 @@ export const LastChoiceReceiptPanel: React.FC = () => {
   const receiptSequence = model.receipt?.sequence ?? null;
   useEffect(() => { setCollapsed(true); setExpanded(false); }, [receiptSequence]);
   if (!model.receipt || model.stale) return null;
-  const choiceLabel = model.receipt.choiceId === "ch02_finish" ? "회수 기록을 봉인하고 수로를 떠난다" : choiceCardLabel(model.receipt.choiceId, model.receipt.choiceLabel);
+  const choiceLabel = choiceCardLabel(model.receipt.choiceId, model.receipt.choiceLabel);
   const rows = expanded ? model.allRows : model.rows;
   const open = collapsed === false;
   const axisRow = model.allRows.find((row) => row.kind === "axes");

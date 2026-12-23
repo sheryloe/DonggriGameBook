@@ -68,7 +68,7 @@ function hear(goal: string, where: "settlement" | "map") {
   const visible = new Set<string>([S().currentNodeId, ...(node?.connections ?? []).filter((connection: any) => checkConditions(connection.requires ?? [], S())).map((connection: any) => connection.to)]);
   // The row gives way to a deadline that leads 「다음 행동」 (r279), so it says nothing here then.
   const required = requiredGoalStep(chapter, S().currentNodeId, S(), (id) => eventRunner.canOpenEvent(id), S().pendingTravel?.targetNodeId ?? null);
-  if (deadlineLeadStep(chapter, S().currentNodeId, S(), getActiveDeadlines(S(), S().currentChapterId) as any, required?.stepNodeId ?? null, (nodeId: string) => requiredObjectivesClosedByMove(chapter, S().currentNodeId, nodeId, S()))) return;
+  if (deadlineLeadStep(chapter, S().currentNodeId, S(), getActiveDeadlines(S(), S().currentChapterId) as any, (nodeId: string) => requiredObjectivesClosedByMove(chapter, S().currentNodeId, nodeId, S()))) return;
   const line = goalLineText(matrix, goal, record() as any, goalPlaceOf(S()), visible);
   if (line && told.at(-1)?.text !== line) told.push({ where, chapter: S().currentChapterId, text: line });
 }

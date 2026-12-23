@@ -590,8 +590,7 @@
 /* nothing picked yet: the settlement and the briefing mark the row, so a first run does not walk past it */
 .result-screen .route-goal[data-part1-route-goal="none"] .route-goal__fold, .briefing-screen .route-goal[data-part1-route-goal="none"] .route-goal__fold { border-left: 3px solid var(--gold-color); }
 /* r278: at a settlement with nothing picked the row is the notice itself; its opener reads 「고르기」 and looks like the button it is. */
-.result-screen .route-goal[data-part1-goal-ask] .route-goal__fold > summary::after { content: "고르기"; padding: 8px 14px; border: 1px solid var(--gold-color); color: var(--gold-color); font-weight: 800; }
-.result-screen .route-goal[data-part1-goal-ask] .route-goal__fold[open] > summary::after { content: "닫기"; }
+.result-screen .route-goal[data-part1-goal-ask] .route-goal__fold > summary > .fold-word { padding: 8px 14px; border: 1px solid var(--gold-color); color: var(--gold-color); font-weight: 800; }
 .route-goal__fold > summary > .route-goal__gate { grid-area: 3 / 1 / 4 / 2; flex-basis: 100%; color: var(--gold-color); }
 .route-goal .ending-compass-fold__body { padding: 0 14px 14px; }
 .route-goal__text em { margin-left: 8px; color: var(--gold-color); font-size: 0.86em; font-style: normal; font-weight: 700; white-space: nowrap; }

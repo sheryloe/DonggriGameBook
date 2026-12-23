@@ -113,7 +113,7 @@ export function ch05RelayDeadlineState(state: Pick<GameState, "elapsedHours" | "
 
 /** r266 (review M3): the result screen's line on why the relay record closed (shown only when `ch05RelayMissed`). Kept here so the unit tests read the same sentence. */
 export function ch05RelayClosedLine(state: Pick<GameState, "elapsedHours" | "chapterEnteredAt" | "questTerminalStates">): string {
-  const head = "필수 목표와 따로, 서버홀의 「아크-P 중계 기록」은";
+  const head = "중계 임무(서버홀의 「아크-P 중계 기록」)는 필수 목표에 들지 않습니다. 이번에는";
   if (state.questTerminalStates?.qt_ch05_relay?.reason === "mission_failure") return `${head} 작전 실패로 닫혔습니다.`;
   const clock = ch05RelayDeadlineState(state);
   if (clock && !clock.reached) return `${head} 기한 ${clock.limitHours}시간 중 ${clock.spentHours}시간째에 중계 기록을 남기지 않고 판교를 떠나 닫혔습니다.`;

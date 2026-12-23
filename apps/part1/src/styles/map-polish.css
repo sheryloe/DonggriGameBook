@@ -168,6 +168,11 @@
 }
 
 /* ---- 42/64: phone-only bar that carries 「다음 행동」 while the summary is scrolled away ---- */
+/* r281: one filled button does the next action: in the box, in the folded head row, and in the bar while those are scrolled away. */
+.map-do-next__go { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 4px 12px; background: var(--accent-color); color: #08262a; font-size: 0.82rem; font-weight: 800; line-height: 1.25; white-space: nowrap; }
+.map-do-next__ask { display: block; color: #ffb0a8; font-size: 0.82rem; font-weight: 700; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+.map-do-next--box { min-height: 44px; white-space: nowrap; }
+.map-do-next-cancel { min-height: 44px; min-width: 0; width: auto; padding: 6px 12px; font-size: 0.8rem; white-space: nowrap; }
 .map-mobile-next { display: none; }
 @media (max-width: 720px) {
   .map-screen { padding-bottom: 84px; }
@@ -190,7 +195,11 @@
     transition: transform 0.18s ease, opacity 0.18s ease;
   }
   .map-mobile-next[data-map-mobile-next="hidden"] { transform: translateY(130%); opacity: 0; pointer-events: none; }
+  .map-mobile-next-text { flex: 1 1 auto; min-width: 0; display: block; }
   .map-mobile-next-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     min-width: 0;
     min-height: 44px;
     padding: 0;
@@ -204,7 +213,7 @@
   /* r163 (rescore r159 defect): 「현재 위치에 남은 사건 · 「현재 위치 열기」」 was cut at 242 of 260px in the bar's first line; it wraps to a second line instead. */
   .map-mobile-next-summary strong { display: block; font-size: 0.86rem; line-height: 1.3; overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; word-break: keep-all; }
   .map-mobile-next-summary small { display: -webkit-box; color: var(--text-muted); font-size: 0.75rem; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: normal; -webkit-line-clamp: 3; -webkit-box-orient: vertical; word-break: keep-all; }
-  .map-mobile-next .map-mobile-next-locate { min-height: 44px; min-width: 0; width: auto; padding: 6px 12px; font-size: 0.76rem; white-space: nowrap; }
+  .map-mobile-next-summary:not(:has(+ .map-do-next-cancel)) { grid-column: 1 / -1; }
   .map-canvas .map-node .map-node-key-why { -webkit-line-clamp: 3; }
 }
 /* r214 (N6): the bar also carries the recovery and strain lines (one line each).
@@ -215,13 +224,26 @@
   .part1-app[data-screen-id="CHAPTER_MAP"] .screen-container.map-screen { padding-bottom: 12px; }
   .part1-app[data-screen-id="CHAPTER_MAP"] .screen-wrapper { padding-bottom: calc(var(--map-bar-height, 63px) + 16px + env(safe-area-inset-bottom, 0px)); }
 }
+/* r281: on wide screens the board scrolls the 「다음 행동」 box away too, so the same bar stands at the bottom of the board. */
+@media (min-width: 721px) {
+  /* r285: room for the bar under the last strip, as on phones. */
+  .part1-app[data-screen-id="CHAPTER_MAP"] .screen-wrapper { padding-bottom: calc(var(--map-bar-height, 63px) + 28px); }
+  .map-mobile-next { position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 850; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; width: min(620px, calc(100vw - 48px)); padding: 8px 10px 8px 14px; background: #050708; border: 1px solid var(--line-soft); transform: translate(-50%, 0); transition: transform 0.18s ease, opacity 0.18s ease; }
+  .map-mobile-next[data-map-mobile-next="hidden"] { visibility: hidden; transform: translate(-50%, 130%); opacity: 0; pointer-events: none; }
+  .map-mobile-next-text { flex: 1 1 auto; min-width: 0; display: block; }
+  .map-mobile-next-summary { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 44px; padding: 0; background: none; border: 0; color: var(--text-main); text-align: left; cursor: pointer; }
+  .map-mobile-next-summary:not(:has(+ .map-do-next-cancel)) { grid-column: 1 / -1; }
+  .map-mobile-next-summary .eyebrow { display: none; }
+  .map-mobile-next-summary strong { display: block; font-size: 0.95rem; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+  .map-mobile-next-summary small { display: block; color: var(--text-muted); font-size: 0.8rem; line-height: 1.35; word-break: keep-all; }
+}
 @media (prefers-reduced-motion: reduce) { .map-mobile-next { transition: none; } }
 /* r219 (rubric 33): at 360 and below the bar is two lines at most: the action (one line, cut with an ellipsis; the full text is the summary above the map), then one line of
    alerts (recovery and strain read as one) or, with none, the cost line. */
 .map-mobile-next-summary small.map-mobile-next-merged { display: none; }
 @media (max-width: 360px) {
   .map-mobile-next-summary .eyebrow { display: none; }
-  .map-mobile-next-summary strong { display: -webkit-box; -webkit-line-clamp: 1; line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; white-space: normal; }
+  .map-mobile-next-summary strong { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; white-space: normal; }
   .map-mobile-next-summary small { -webkit-line-clamp: 1; line-clamp: 1; }
   .map-mobile-next-summary small.map-mobile-next-alert { display: none; }
   .map-mobile-next-summary small.map-mobile-next-merged { display: -webkit-box; -webkit-line-clamp: 1; line-clamp: 1; }
@@ -429,7 +451,8 @@
    (MJ-04, MJ-07) had no reachable card 60 % inside the first window. Wider layouts never render the row. */
 @media (max-width: 480px) {
   .map-screen .map-board-heading > .map-head-fold-row { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 4px 0 0; padding: 0 0 0 10px; background: rgba(0, 0, 0, 0.28); }
-  .map-screen .map-board-heading > .map-head-fold-row > .map-head-fold-line { flex: 1 1 auto; min-width: 0; margin: 0; color: var(--text-main); font-size: 0.8rem; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .map-screen .map-board-heading > .map-head-fold-row > .map-do-next--row { flex: 1 1 0; display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 44px; padding: 2px 0; background: none; border: 0; text-align: left; white-space: normal; cursor: pointer; }
+  .map-screen .map-head-fold-row .map-head-fold-line { flex: 1 1 auto; min-width: 0; margin: 0; color: var(--text-main); font-size: 0.8rem; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
   .map-screen .map-board-heading > .map-head-fold-row .map-head-fold-line__label { color: var(--accent-color); font-weight: 700; }
   .map-screen .map-board-heading > .map-head-fold-row .map-head-fold-line__tight { color: var(--primary-color); font-weight: 700; }
   .map-screen .map-board-heading > .map-head-fold-row > button { flex: 0 0 auto; width: auto; min-width: 64px; min-height: 44px; margin: 0; padding: 4px 10px; font-size: 0.8rem; white-space: nowrap; }
@@ -442,13 +465,13 @@
 /* r244 (USER-20261206-P1-R244-FIRST-NOTE, r243 report ⑥-2): the folded head row names the route value the last choice moved (「방금 진실 경로 미정→진실」) on a line of its own; a row with that line is not clamped (nothing is cut short, the row grows by the line). */
 @media (max-width: 480px) {
   .map-screen .map-board-heading > .map-head-fold-row .map-head-fold-line__moved { display: block; }
-  .map-screen .map-board-heading > .map-head-fold-row > .map-head-fold-line[data-map-head-fold-moved="true"] { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; padding-block: 3px; }
+  .map-screen .map-board-heading > .map-head-fold-row .map-head-fold-line[data-map-head-fold-moved="true"] { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; padding-block: 3px; }
 }
 /* r246 (USER-20261206-P1-R246-FOLD-LINES, r245 report ⑥-2): the ending line of the folded row is a line of its own under the next action and the button, at the row's full width (r245 drew it in the column beside the 64px button: five lines
    at 320, row 139px). Only a row that carries it wraps; every other folded row is laid out as before. */
 @media (max-width: 480px) {
   .map-screen .map-board-heading > .map-head-fold-row[data-map-head-fold-has-ending="true"] { flex-wrap: wrap; row-gap: 0; }
-  .map-screen .map-board-heading > .map-head-fold-row[data-map-head-fold-has-ending="true"] > .map-head-fold-line { flex: 1 1 0; padding-block: 2px; }
+  .map-screen .map-board-heading > .map-head-fold-row[data-map-head-fold-has-ending="true"] .map-head-fold-line { flex: 1 1 0; padding-block: 2px; }
   .map-screen .map-board-heading > .map-head-fold-row > .map-head-fold-ending { flex: 0 0 100%; min-width: 0; margin: 0; padding: 0 10px 3px 0; color: var(--text-main); font-size: max(0.75rem, 12px); line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
 }
 /* r244 (r243 report ⑥-5): at 340px and below the fixed bar under the map gives back 14px (4px under it instead of 10px, 3px of padding above and below instead of 7px; its two 44px buttons and its lines are unchanged), so the band between the HUD
@@ -510,3 +533,8 @@
 .map-screen .map-canvas[data-map-only-way] .map-node.travel-target .map-node-name { font-size: 1.1rem; }
 .map-screen .map-canvas[data-map-only-way] .map-node.travel-target :is(.map-node-state, .map-node-gain, .map-cost-chip) { font-size: max(0.88rem, 13px); }
 .map-screen .map-canvas[data-map-only-way] .map-node.current .map-node-thumb-frame { height: 34px; }
+/* r285: at 320 the button beside the line takes a third of the row; the way there (「… 경유」) was cut off at three lines. */
+@media (max-width: 340px) { .map-screen .map-head-fold-row .map-do-next--row .map-head-fold-line { -webkit-line-clamp: 4; line-clamp: 4; } }
+/* r285: three columns in the 200px side panel squeezed an ending name to one letter per line; the phone layout fits there. */
+.map-screen .map-info .ending-compass-list li { grid-template-columns: minmax(0, 1fr) auto; }
+.map-screen .map-info .ending-compass-list small { grid-column: 1 / -1; }

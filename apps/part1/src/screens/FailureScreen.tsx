@@ -1,4 +1,5 @@
 ﻿import React, { useEffect, useState } from "react";
+import { FoldWord } from "../components/EndingCompass";
 import { deathRestartRecovery, hardResetPart1Run, preBattleRetryState, restorePreBattle, useGameStore } from "../store/gameStore";
 import { eventRunner } from "../engine/eventRunner";
 import { chapterLabel, withObjectParticle, withSubjectParticle } from "../utils/koreanLabels";
@@ -256,9 +257,10 @@ export const FailureScreen: React.FC = () => {
         ) : null}
         {receipt ? (
           <details className="result-record-fold failure-detail-fold" data-result-fold="failure-detail">
-            <summary>
+            <summary role="button">
               <span className="result-record-fold__title">자세한 수치</span>
               <span className="result-record-fold__meta">부상 {Math.ceil(injury)}% · 감염 위험 {Math.ceil(infection)}% · 지점마다 남는 것과 잃는 것</span>
+              <FoldWord />
             </summary>
             <div className="failure-readouts">
               <div className="tactical-frame" data-fatal={fatalAxis === "injury" ? "true" : "false"}><span>부상</span><strong>{Math.ceil(injury)}%</strong>{fatalAxis === "injury" ? <small>한계 100%</small> : null}</div>
@@ -297,9 +299,10 @@ export const FailureScreen: React.FC = () => {
         ) : null}
 
         <details className="result-record-fold failure-quest-fold" data-result-fold="quests">
-          <summary>
+          <summary role="button">
             <span className="result-record-fold__title">이 장 의뢰 상태</span>
             <span className="result-record-fold__meta">{questSummary}</span>
+            <FoldWord />
           </summary>
           <QuestJournal variant="result" />
         </details>

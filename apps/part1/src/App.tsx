@@ -321,7 +321,7 @@ function interruptedFightDestination(store: ReturnType<typeof useGameStore.getSt
 
 // r216 (gap #25): the settings panel's 「만든 것 · 버전」. The release number is the one hand-kept value here; the content and media ids come from the build's own runtimeClosure.json,
 // and the credit sentences are read from the same public/media-rights.json the footer notice and /service-info.html are built from (nothing is retyped, so it cannot drift from it).
-const PART1_RELEASE_LABEL = "r280";
+const PART1_RELEASE_LABEL = "r285";
 interface MediaRightsFile { declarations?: { art?: string; tts?: string; bgm_sfx?: string }; counts?: Record<string, number>; release_boundary?: string }
 function shortClosureId(value: string): string {
   const parts = String(value ?? "").split("-");
@@ -339,7 +339,7 @@ const SettingsCredits: React.FC = () => {
   const declarations = rights && rights !== "failed" ? rights.declarations : undefined;
   return (
     <details className="settings-credits" data-part1-credits="true" onToggle={(event) => { if ((event.currentTarget as HTMLDetailsElement).open) loadRights(); }}>
-      <summary>서비스 정보 · 화면 버전 {PART1_RELEASE_LABEL}</summary>
+      <summary role="button">서비스 정보 · 화면 버전 {PART1_RELEASE_LABEL}</summary>
       <div className="settings-credits__body">
         <p data-part1-version="true">릴리스 {PART1_RELEASE_LABEL} · 콘텐츠 {shortClosureId(runtimeClosure.content_version)}</p>
         <p>글꼴: 글꼴 파일을 내려받지 않고 기기에 설치된 시스템 글꼴을 씁니다.</p>

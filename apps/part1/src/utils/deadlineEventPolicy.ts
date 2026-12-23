@@ -569,18 +569,17 @@ export function deadlineApproach(chapter: Chapter, fromNodeId: string | null | u
   return { route, finalId, placeId: route?.openerNodeId ?? finalId, late: route === null || (route !== undefined && route.hours >= row.hoursLeft) };
 }
 
-/** Spare hours at which a deadline goes before the required goals on the map. */
-export const DEADLINE_LEAD_SLACK = 4;
-/** r276: the running deadline that has to be worked on now: little time to spare, or the move the map would name (`otherStepId`) makes it late. A step that closes a required goal never leads. */
+export const DEADLINE_HERE_SLACK = 5;
+/** r281: a running deadline that can still be kept always goes first. r276 waited until four hours were left to spare, and in 7 of 40 runs of the map button the CH05 relay was missed by then. A step that closes a required goal never leads.
+ *  `goalHere`: a required goal's scene stands on this place. It is played on the way while at least DEADLINE_HERE_SLACK hours stay to spare (CH02: the battery is lost when the player walks past the cold store). */
 export function deadlineLeadStep(
-  chapter: Chapter, fromNodeId: string | null | undefined, state: ObjectiveReachState, rows: readonly RunningDeadline[], otherStepId: string | null, closedByStep: (nodeId: string) => number,
+  chapter: Chapter, fromNodeId: string | null | undefined, state: ObjectiveReachState, rows: readonly RunningDeadline[], closedByStep: (nodeId: string) => number, goalHere = false,
 ): { questId: string; label: string; goalNodeId: string; stepNodeId: string; here: boolean; firstEventId: string | null } | null {
   for (const row of rows) {
     const { route, late, placeId } = deadlineApproach(chapter, fromNodeId, state, row);
     if (!route || late || !placeId || !fromNodeId) continue;
-    const otherLate = Boolean(otherStepId && otherStepId !== fromNodeId && otherStepId !== route.stepNodeId && deadlineApproach(chapter, fromNodeId, state, row, { via: otherStepId, prune: true }).late);
-    if (row.hoursLeft - route.hours > DEADLINE_LEAD_SLACK && !otherLate) continue;
     const here = route.stepNodeId === fromNodeId;
+    if (!here && goalHere && row.hoursLeft - route.hours >= DEADLINE_HERE_SLACK) continue;
     if (!here && closedByStep(route.stepNodeId) > 0) continue;
     return { questId: row.deadline.questId, label: row.deadline.label, goalNodeId: here ? fromNodeId : placeId, stepNodeId: route.stepNodeId, here, firstEventId: route.firstEventId };
   }
@@ -640,6 +639,16 @@ export function deadlineChoiceLeads(chapter: Chapter, event: Chapter["events"][n
   return leads;
 }
 
+const clockHours = (hours: number) => `${Math.round(hours * 10) / 10}시간`;
+/** r282 (r280 eval C): 「10시간 남음 · 이미 늦음」 read as two things that cannot both be true. One sentence with the reason, the same on the map and in the safehouse. */
+export function deadlineClockText(hoursLeft: number, approach: Pick<DeadlineApproach, "route" | "late"> | null): string {
+  const route = approach?.route;
+  if (approach?.late) return !route ? `${clockHours(hoursLeft)} 남았지만 그 안에 닿는 길이 없다`
+    // A deadline ends when the clock reaches it, so arriving with nothing left is already too late.
+    : `${clockHours(hoursLeft)} 남았지만 ${route.sceneHours > 0 ? "가는 길의 사건까지" : "가는 데"} ${route.hours <= hoursLeft ? `${clockHours(route.hours)}이 들어 닿을 때 끝난다` : `${clockHours(route.hours)}이 든다`}`;
+  return `${clockHours(hoursLeft)} 남음${route && route.hours > 0 ? ` · 가는 데 ${route.sceneHours > 0 ? "사건 포함 " : ""}${clockHours(route.hours)}` : ""}`;
+}
+
 /** The deadline's name without a code in front (「아크-P 중계 기록」 → 「중계 기록」). */
 export const deadlineShortName = (label: string): string => label.replace(/^\S*[A-Za-z]\S*\s+/u, "");
 
@@ -690,11 +699,33 @@ export function applyConditionalSceneLines(
   return { blocks: replaced.length > 0 ? next : blocks, replaced };
 }
 
-// Receipts keep the authored label for integrity checks. Display the same name as the card.
+// Receipts and the survival log keep the authored label for integrity checks. Every place that prints one shows the card's own name.
+// [authored label, the card's name]. r282 (r280 eval C 4): the card said 「단서를 찾는다」, the log 「방송 원본을 회수한다」; the last three promised a record their preview does not give.
+const CARD_LABELS: Readonly<Record<string, readonly [string, string]>> = {
+  ch01_escape_skip: ["탈출을 보류한다", "비상함 대신 송출표를 맞춘다"],
+  ch01_lobby_archive: ["오염된 재를 헤쳐 방송 원본을 회수한다", "재를 헤쳐 방송 로그의 단서를 찾는다"],
+  ch01_security_to_archive: ["편집실 복도에서 기록을 회수한다", "편집실 복도에서 기록 보관함 위치를 찾는다"],
+  ch02_market_trade: ["정노아와 정식 거래한다", "정노아와 위조 검역 패스를 거래한다"],
+  ch02_finish: ["배터리와 수로 지도를 봉인한다", "회수 기록을 봉인하고 수로를 떠난다"],
+  ch01_lockdown_archive: ["기록을 회수한다", "봉쇄문 앞에서 기록 상자를 끌어낸다"],
+  ch01_archive_clear: ["서둘러 기록을 회수한다", "선반을 밀어 기록함 앞을 치운다"],
+  ch01_archive_detour: ["오염을 무릅쓰고 기록을 회수한다", "오염을 무릅쓰고 기록함까지 돌아간다"],
+};
 export function choiceCardLabel(choiceId: string, label: string): string {
-  if (choiceId === "ch01_escape_skip") return "비상함 대신 송출표를 맞춘다";
-  if (choiceId === "ch01_lobby_archive") return "재를 헤쳐 방송 로그의 단서를 찾는다";
-  if (choiceId === "ch01_security_to_archive") return "편집실 복도에서 기록 보관함 위치를 찾는다";
-  if (choiceId === "ch02_market_trade") return "정노아와 위조 검역 패스를 거래한다";
-  return label;
+  return CARD_LABELS[choiceId]?.[1] ?? label;
+}
+/** The parts of the record line that the card says in other words: [authored label, authored part, the card's part]. */
+const RECORD_PARTS: ReadonlyArray<readonly [string, string, string]> = [
+  ["오염된 재를 헤쳐 방송 원본을 회수한다", " / 위험: 편집실 구조 경로가 닫힌다", ""],
+  ["흔적을 지우고 빠진다", "위험: 방송 원본 미회수", "위험: 방송 로그 단서를 놓침"],
+  ["탈출을 보류한다", "얻은 것: 기록 복원", "얻은 것: 방송 순서 복원"],
+  ["정노아와 정식 거래한다", "얻은 것: 검역패스 1장", "얻은 것: 위조 검역 패스 1장"],
+];
+/** A line of the survival log (「선택: …」, 「선택 결과 - …」) in the words the card had. */
+export function choiceRecordText(entry: string): string {
+  const [, head, label, tail = ""] = /^(선택: |선택 결과 - )(.+?)( \(\+.*| \/ .*)?$/u.exec(entry) ?? [];
+  if (!label) return entry;
+  const card = Object.values(CARD_LABELS).find(([authored]) => authored === label)?.[1] ?? label;
+  const rest = RECORD_PARTS.filter(([authored]) => authored === label).reduce((text, [, was, now]) => text.replace(was, now), tail);
+  return `${head}${card}${rest}`;
 }

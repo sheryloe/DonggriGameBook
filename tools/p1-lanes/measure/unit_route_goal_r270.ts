@@ -99,11 +99,12 @@ check("a locked scene sends the player to what opens it", () => {
 });
 
 // ---- rest advice
+// r284: the thresholds are 60/50 (were 70/60). The infection warning was brought forward on request; the injury one now equals the lost fight's own 「먼저 쉽니다」 line, which said 60 while the map waited for 70.
 const every = new Set(["short", "medical", "overnight"] as const);
-check("no advice while well", () => assert.equal(restAdvice({ injury: 69, infection: 59, stamina: 30 }, every, 0, null), null));
+check("no advice while well", () => assert.equal(restAdvice({ injury: 59, infection: 49, stamina: 30 }, every, 0, null), null));
 check("advice at each threshold", () => {
-  assert.equal(restAdvice({ injury: 70, infection: 0, stamina: 100 }, every, 0, null)!.cause, "부상 70%");
-  assert.equal(restAdvice({ injury: 0, infection: 60, stamina: 100 }, every, 0, null)!.option.kind, "medical");
+  assert.equal(restAdvice({ injury: 60, infection: 0, stamina: 100 }, every, 0, null)!.cause, "부상 60%");
+  assert.equal(restAdvice({ injury: 0, infection: 50, stamina: 100 }, every, 0, null)!.option.kind, "medical");
   assert.equal(restAdvice({ injury: 0, infection: 0, stamina: 29 }, every, 0, null)!.cause, "기력 29");
 });
 check("a deadline picks a shorter rest", () => {

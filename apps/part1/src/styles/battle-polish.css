@@ -764,7 +764,7 @@
 .encounter-result-lane { display: none; }
 @media (max-width: 720px) and (min-height: 620px) {
   .part1-app .encounter-screen[data-result-lane] .encounter-result-lane { display: block; position: relative; z-index: 8; margin: 0; padding: 2px 8px; border: 0; background: rgb(5, 7, 8); font-family: var(--heading-font); font-size: 0.84rem; font-weight: 900; line-height: 1.2; text-align: left; word-break: keep-all; overflow-wrap: anywhere; animation: encounter-lane-in 0.4s ease-out; }
-  .part1-app .encounter-screen[data-result-lane] .encounter-result-lane::before { content: "직전 "; color: var(--text-muted); font-weight: 700; }
+  .part1-app .encounter-screen[data-result-lane] .encounter-result-lane__label { color: var(--text-muted); font-weight: 700; }
   .part1-app .encounter-screen[data-result-lane] .encounter-result-lane[data-outcome="success"] { color: #9ee0c8; }
   .part1-app .encounter-screen[data-result-lane] .encounter-result-lane[data-outcome="partial"] { color: var(--gold-color); }
   .part1-app .encounter-screen[data-result-lane] .encounter-result-lane[data-outcome="failure"] { color: #ff9c92; }
@@ -879,8 +879,7 @@
 .encounter-screen .encounter-settlement .encounter-settlement-retry { line-height: 1.55; font-size: 0.88rem; }
 .encounter-screen .encounter-settlement .encounter-settlement-retry b { margin-right: 6px; color: var(--gold-color); }
 .encounter-screen .encounter-settlement-fold > summary { min-height: 44px; display: flex; align-items: center; color: var(--text-muted); font-size: 0.86rem; cursor: pointer; }
-.encounter-screen .encounter-settlement-fold > summary::after { content: "펼치기 ▾"; margin-left: auto; }
-.encounter-screen .encounter-settlement-fold[open] > summary::after { content: "접기 ▴"; }
+.encounter-screen .encounter-settlement-fold > summary > .fold-word { margin-left: auto; }
 .encounter-screen .encounter-settlement-fold[open] > summary { margin-bottom: 8px; }
 .encounter-screen .encounter-settlement-fold > summary:focus-visible { outline-offset: -2px; }
 .encounter-screen .encounter-settlement-fold > p { margin: 0 0 6px; font-family: inherit; }

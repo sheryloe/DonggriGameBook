@@ -186,7 +186,7 @@ export const HUD: React.FC = () => {
   const maxNoise = Number(stats.maxNoise ?? 200);
   // r219 (rubric 27): the engine takes 1%p off a fight's success chance per 6 noise and stops at 16%p (noise 96, encounterResolver.resolvePatternChance);
   // the number keeps rising after that, so the chip says what it costs now and that the cost is at its limit.
-  const { points: noisePenaltyPoints, atLimit: noiseAtLimit, injuryStarted: noiseInjuryStarted, extraInjuryPct: noiseExtraInjuryPct, locksChoices: noiseLocksChoices } = noiseRuleFacts(noise);
+  const { points: noisePenaltyPoints, atLimit: noiseAtLimit } = noiseRuleFacts(noise);
   // r258: 판단력 is on the bar from the first point it drops (the lock is at MENTAL_CHOICE_MIN); red when one more bad card could cross it.
   const mental = Math.round(Number(stats.mental ?? 0));
   const maxMental = Number(stats.maxMental ?? 100);
@@ -194,7 +194,8 @@ export const HUD: React.FC = () => {
   const isLowMental = mental <= MENTAL_CHOICE_MIN + 10;
   const mentalTitle = `판단력 ${mental}/${maxMental} — ${MENTAL_RULE_LINES.lock} ${MENTAL_RULE_LINES.change}`;
   const noiseTitle = `${NOISE_RULE_LINES.odds} ${noiseInjuryClause(noise)}${NOISE_RULE_LINES.lock} 눌러서 규칙 보기`;
-  const showPressureNote = noiseAtLimit || mental <= MENTAL_CHOICE_MIN + 15;
+  // r282: the limits and factors of 소음 are in 「규칙 보기」 (내 정보); the bar keeps the rate alone.
+  const showPressureNote = mental <= MENTAL_CHOICE_MIN + 15;
   const showContamination = contamination > 0;
   const isHighContamination = contamination > 70;
   const showInfection = infection > 0 || isHighInfection;
@@ -229,7 +230,7 @@ export const HUD: React.FC = () => {
               <span className="hud-fold-vitals">
                 <span className="hud-fold-token" data-hud-fold-danger={isHighInjury ? "true" : undefined}>부상 {injury}%</span>
                 {showInfection ? <span className="hud-fold-token" data-hud-fold-danger={isHighInfection ? "true" : undefined}>감염 위험 {Math.round(clampPercent(infection, maxInfection))}%</span> : null}
-                {showNoise ? <span className="hud-fold-token" data-hud-fold-danger={isHighNoise ? "true" : undefined}>소음 {noise}/{maxNoise}{noisePenaltyPoints > 0 ? ` (성공 −${noisePenaltyPoints}%p${noiseAtLimit ? " 최대" : ""})` : ""}</span> : null}
+                {showNoise ? <span className="hud-fold-token" data-hud-fold-danger={isHighNoise ? "true" : undefined}>소음 {noise}/{maxNoise}{noisePenaltyPoints > 0 ? ` (성공률 −${noisePenaltyPoints}%p)` : ""}</span> : null}
                 {showStamina ? <span className="hud-fold-token" data-hud-fold-danger={isLowStamina ? "true" : undefined}>기력 {Math.floor(stamina)}</span> : null}
                 {showMental && isLowMental ? <span className="hud-fold-token" data-hud-fold-danger="true" data-hud-fold-mental="true">판단력 {mental}</span> : null}
               </span>
@@ -264,8 +265,8 @@ export const HUD: React.FC = () => {
               <div className="hud-mini-label" title={noiseTitle}>소음</div>
               <div className="hud-mini-value">{noise}<small className="hud-noise-scale" style={{ fontSize: "max(0.72em, 12px)", fontWeight: 400, opacity: 0.75 }}>/{maxNoise}</small></div>
               {/* r250 (hud-a11y): 「성공」 in front of 「−N%p」 says what the number is the cost of; chrome-polish.css draws it from 331px up (stacked under the value at 360-399px, on its own line above 「−N%p」 at 331-359px); 330px and narrower and large text keep 「−N%p」 alone, the examples of the opened phone HUD say it too (STAT_CAUSE_EXAMPLES). aria-hidden like the line, the sr-only sentence below carries the meaning. */}
-              {noisePenaltyPoints > 0 ? <div className="hud-mini-sub" aria-hidden="true" data-hud-explain="noise-penalty" style={{ color: noiseAtLimit ? "var(--primary-color)" : undefined }}><span className="hud-mini-sub-lead" data-hud-explain="noise-effect">성공</span>{`−${noisePenaltyPoints}%p`}</div> : null}
-              <span className="sr-only">{`${noisePenaltyPoints > 0 ? `교전 성공률 ${noisePenaltyPoints}%p 감소${noiseAtLimit ? `(성공률 감소는 96에서 한도${noiseInjuryStarted ? `, 실패한 대응의 부상 계수 +${noiseExtraInjuryPct}%` : ", 부상 가중은 96을 넘으면 시작"}${noiseLocksChoices ? `, 소음 ${NOISE_CHOICE_LOCK_AT} 미만 선택지 잠김` : ""})` : ""} ` : ""}— 눌러서 규칙 보기`}</span>
+              {noisePenaltyPoints > 0 ? <div className="hud-mini-sub" aria-hidden="true" data-hud-explain="noise-penalty" style={{ color: noiseAtLimit ? "var(--primary-color)" : undefined }}><span className="hud-mini-sub-lead" data-hud-explain="noise-effect">성공률 </span>{`−${noisePenaltyPoints}%p`}</div> : null}
+              <span className="sr-only">{`${noisePenaltyPoints > 0 ? `교전 성공률 ${noisePenaltyPoints}%p 감소 ` : ""}— 눌러서 규칙 보기`}</span>
             </button>
           ) : null}
           {showInfection || showContamination ? (
@@ -313,7 +314,6 @@ export const HUD: React.FC = () => {
       {/* r258: the opened phone HUD says what the capped noise number and a low 판단력 still cost; it is drawn only while one of them is in play, inside the already-opened bar (the closed bar keeps its height). */}
       {foldable && !folded && showPressureNote ? (
         <div className="hud-pressure-note" role="note" data-hud-pressure-note="true">
-          {noiseAtLimit ? <p data-hud-pressure="noise">{`소음 ${noise}: 성공률 −16%p는 여기서 멈춥니다. ${noiseInjuryClause(noise)}${noiseLocksChoices ? `「소음 ${NOISE_CHOICE_LOCK_AT} 미만」 선택지가 잠겨 있습니다.` : `${NOISE_CHOICE_LOCK_AT}부터 「소음 ${NOISE_CHOICE_LOCK_AT} 미만」 선택지가 잠깁니다.`}`}</p> : null}
           {mental <= MENTAL_CHOICE_MIN + 15 ? <p data-hud-pressure="mental">{`판단력 ${mental}: ${mental < MENTAL_CHOICE_MIN ? `「판단력 ${MENTAL_CHOICE_MIN} 이상」 선택지가 잠겨 있습니다.` : `${MENTAL_CHOICE_MIN} 미만이면 「판단력 ${MENTAL_CHOICE_MIN} 이상」 선택지가 잠깁니다.`}`}</p> : null}
         </div>
       ) : null}

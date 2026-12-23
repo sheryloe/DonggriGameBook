@@ -1,4 +1,5 @@
 import React from "react";
+import { FoldWord } from "./EndingCompass";
 import type { Part1EndingCoda } from "../content/part1EndingCoda";
 import { contentLoader } from "../loaders/contentLoader";
 import { prefersReducedMotion } from "../utils/frameFx";
@@ -121,7 +122,7 @@ export const EndingCodaPanel: React.FC<{ coda: Part1EndingCoda; revealAll?: bool
             className="ending-coda-visual"
             style={{ transformOrigin: `${originX}% ${originY}%`, transform: `scale(${scale})` }}
           />
-          <span className="ending-coda-beat-mark" aria-hidden="true">{seen ? `${visibleBeat + 1} / ${coda.beats.length}` : ""}</span>
+          <span className="ending-coda-beat-mark" aria-hidden="true">{seen ? `후일담 ${visibleBeat + 1}/${coda.beats.length}문단` : ""}</span>
         </div>
       ) : null}
       <p className="panel-label">결말 후일담</p>
@@ -134,7 +135,7 @@ export const EndingCodaPanel: React.FC<{ coda: Part1EndingCoda; revealAll?: bool
       <div className="sr-only" role="status" aria-live="polite" aria-atomic="true" data-testid="part1-ending-coda-announce">{announcement}</div>
       {lastBeat > 0 ? (
         <details className="ending-coda-fold" data-testid="part1-ending-coda-fold" data-part1-coda-fold={foldOpen ? "open" : "closed"} open={foldOpen} onToggle={onFoldToggle}>
-          <summary>후일담 이어 읽기 ({lastBeat}문단)</summary>
+          <summary role="button">후일담 이어 읽기 ({lastBeat}문단)<FoldWord /></summary>
           {foldOpen ? (
             <div className="ending-coda-fold__beats" style={{ display: "grid", gap: "12px", lineHeight: 1.75, marginTop: "10px" }}>
               {coda.beats.slice(1, visibleBeat + 1).map((beat, index) => <p key={`${coda.endingId}-coda-${index + 1}`} style={{ margin: 0 }}>{beat}</p>)}
