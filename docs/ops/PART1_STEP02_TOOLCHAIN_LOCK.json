@@ -22,7 +22,7 @@
     "package_lock_sha256": "1f5dd2e6a53affdba803965df792bd06ab9aea8149898bbc74ecd0d9ed12609a",
     "source": {
       "files": 203,
-      "sha256": "62bd5cc40c05f1450cf73216691d187545550f33b6007f261e8e373de25e8c91"
+      "sha256": "c37b449f6379e9ee04ebc5603c8740f0a3b09284a5decfeca21ab4291c2d0a12"
     },
     "binaries": {
       "typescript": {
