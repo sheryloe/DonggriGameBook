@@ -49,7 +49,9 @@ const layout = (page) => page.evaluate(() => {
   const unnamed = act.filter((el) => !(el.innerText || el.getAttribute("aria-label") || el.getAttribute("title") || el.labels?.length)).length;
   return { overflowX: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth, controls: act.length, small, unnamed, pageHeight: document.documentElement.scrollHeight, words: document.body.innerText.replace(/\s/g, "").length };
 });
-async function check(name, run) { try { pack.checks[name] = await run(); } catch (e) { pack.checks[name] = { failed: String(e.message).split("\n")[0] }; } fs.writeFileSync(path.join(out, "pack.json"), JSON.stringify(pack, null, 1)); console.log(name, "done"); }
+// ONLY=<name> repeats one check and keeps the others already in pack.json.
+if (process.env.ONLY) Object.assign(pack, JSON.parse(read(path.join(out, "pack.json"))));
+async function check(name, run) { if (process.env.ONLY && process.env.ONLY !== name) return; try { pack.checks[name] = await run(); } catch (e) { pack.checks[name] = { failed: String(e.message).split("\n")[0] }; } fs.writeFileSync(path.join(out, "pack.json"), JSON.stringify(pack, null, 1)); console.log(name, "done"); }
 
 await check("첫 로드", async () => {
   const ctx = await chrome.newContext({ viewport: { width: 390, height: 844 } }); const page = await ctx.newPage(); let bytes = 0, n = 0;
@@ -98,9 +100,9 @@ await check("보스 첫 화면", async () => {
     const save = fightAt(chapter, true); if (!save) continue;
     const { ctx, page } = await open({ save: save }); const shot = `boss_${chapter}.png`;
     await page.screenshot({ path: path.join(out, `boss_${chapter}_intro.png`) });
-    if (await page.locator(".bp-card").count() === 0) { await page.getByText("누르면 바로 시작").first().click({ timeout: 5000 }).catch(() => undefined); await page.waitForTimeout(2500); }
+    const intro = page.getByText("누르면 바로 시작").first(); if (await intro.isVisible()) { await intro.click({ timeout: 5000 }).catch(() => undefined); await page.locator(".bp-card").first().waitFor({ state: "visible", timeout: 10000 }).catch(() => undefined); await page.waitForTimeout(1500); }
     await page.screenshot({ path: path.join(out, shot), fullPage: true });
-    rows.push({ chapter, shot, text: (await page.locator("main").first().innerText()).replace(/\s+/g, " ").slice(0, 700) }); await ctx.close();
+    rows.push({ chapter, shot, text: (await page.locator("main").first().innerText()).replace(/\s+/g, " ").slice(0, 1200) }); await ctx.close();
   }
   return rows;
 });
