@@ -464,6 +464,8 @@ let lastBattleSnap = null; let curBattle = null; const stepsByScreen = {};
 let result = { ended: null };
 
 async function click(locator, desc, timeout = 4000) {
+  // The pointer left by the last press can stand on the edge of a button whose hover lift moves it off and on again; Playwright then never calls it stable. A finger leaves no pointer.
+  await page.mouse.move(0, 0).catch(() => {});
   try { await locator.click({ timeout }); return true; }
   catch (e) { rec({ ev: "clickfail", desc, err: String(e.message).split("\n")[0].slice(0, 160) }); events.push({ kind: "clickfail", desc, step }); return false; }
 }
