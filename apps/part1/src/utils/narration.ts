@@ -1,4 +1,4 @@
-import { getAudioMix, playVoiceLine, stopActiveVoiceLine } from "./audio";
+import { audioLevel, getAudioMix, playVoiceLine, stopActiveVoiceLine } from "./audio";
 import { getPlayerSettings } from "./playerSettings";
 import type { GameEvent, SceneBlock } from "../types/game";
 
@@ -156,7 +156,7 @@ export function playAuthoredOrBrowserTts(audioSrc: string | null, fallbackText: 
       );
       if (options.onSettled) {
         const settled = options.onSettled;
-        if (!audio || audio.volume === 0) {
+        if (!audio || audioLevel(audio) === 0) {
           settled();
         } else {
           // r237: the recording's end releases the body fold; a watchdog (file length + 3 s, 25 s until the length is known) keeps a stuck element from holding the page open.

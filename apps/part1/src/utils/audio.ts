@@ -183,6 +183,38 @@ function channelVolume(channel: AudioChannel, volume: number): number {
   return Math.max(0, Math.min(1, volume * ensureAudioMix()[channel]));
 }
 
+// r295: iPhone Safari keeps HTMLMediaElement.volume at 1 whatever is assigned, so music, hum and voice all played at file level: no ducking, no fades, dead sliders.
+// An element whose volume did not take the value is routed through a gain node of the shared context. Everywhere else only element.volume is used, as before.
+const lockedLevels = new WeakMap<HTMLAudioElement, number>();
+const levelGains = new WeakMap<HTMLAudioElement, GainNode>();
+function setLevel(element: HTMLAudioElement, level: number): void {
+  element.volume = level;
+  if (!lockedLevels.has(element) && Math.abs(element.volume - level) < 0.01) return;
+  lockedLevels.set(element, level);
+  let gain = levelGains.get(element);
+  // Only on a running context: a source routed into a suspended one would be silent.
+  if (!gain && audioContext?.state === "running") {
+    gain = audioContext.createGain();
+    gain.connect(audioContext.destination);
+    audioContext.createMediaElementSource(element).connect(gain);
+    levelGains.set(element, gain);
+    audioContext.onstatechange = askResumeWhenContextStops;
+  }
+  if (gain) gain.gain.value = level;
+}
+
+/** A call or Siri can stop the context while the page stays visible; routed elements then play in silence. The next press resumes it, as after a hidden page. */
+function askResumeWhenContextStops(): void {
+  if (!audioContext || audioContext.state === "running" || audioContext.state === "closed" || document.hidden || lifecycleResumeRequired) return;
+  setResumeRequired(true);
+  promptLifecycleResume("context-stopped");
+}
+
+/** The level the app asked for; element.volume cannot tell it on iPhone. */
+export function audioLevel(element: HTMLAudioElement): number {
+  return lockedLevels.get(element) ?? element.volume;
+}
+
 function currentBgmDuckFactor(): number {
   let latest = { factor: 1, sequence: -1 };
   for (const entry of bgmDuckReasons.values()) {
@@ -222,8 +254,8 @@ function clearBgmDuck(reason: string): void {
 function applyBgmAuthorityToActiveElements(): void {
   const ceiling = currentBgmVolume();
   for (const element of ownedBgmElements) {
-    if (element === bgmElement) element.volume = ceiling;
-    if (element !== bgmElement) element.volume = Math.min(element.volume, ceiling);
+    if (element === bgmElement) setLevel(element, ceiling);
+    if (element !== bgmElement) setLevel(element, Math.min(audioLevel(element), ceiling));
   }
 }
 
@@ -250,7 +282,7 @@ function retireBgmElement(element: HTMLAudioElement): void {
   };
   if (starting) {
     // r229 (rubric 42/47): pause() on an element whose play() has not settled rejects that promise with an AbortError (the media spec; WebKit shows it on a slow load). The element is made silent at once and stopped when its start settles.
-    element.volume = 0;
+    setLevel(element, 0);
     void starting.then(halt, halt);
     return;
   }
@@ -267,7 +299,7 @@ function fadeAudioElement(
   const version = (bgmFadeVersions.get(element) ?? 0) + 1;
   bgmFadeVersions.set(element, version);
   fadingBgmElements.add(element);
-  const initialVolume = element.volume;
+  const initialVolume = audioLevel(element);
   const startedAt = typeof performance !== "undefined" ? performance.now() : Date.now();
   const step = () => {
     if (bgmFadeVersions.get(element) !== version) return;
@@ -276,7 +308,7 @@ function fadeAudioElement(
     const currentTarget = typeof targetVolume === "function" ? targetVolume() : targetVolume;
     let nextVolume = initialVolume + (currentTarget - initialVolume) * progress;
     if (ceiling) nextVolume = Math.min(nextVolume, ceiling());
-    element.volume = Math.max(0, Math.min(1, nextVolume));
+    setLevel(element, Math.max(0, Math.min(1, nextVolume)));
     if (progress >= 1) {
       fadingBgmElements.delete(element);
       onDone?.();
@@ -295,8 +327,8 @@ function syncAudioMixerDebug(): void {
 
 function applyAudioMixerToActiveElements(): void {
   applyBgmAuthorityToActiveElements();
-  if (humElement) humElement.volume = channelVolume("sfx", humBaseVolume);
-  if (activeVoiceLine) activeVoiceLine.volume = channelVolume("voice", voiceBaseVolume);
+  if (humElement) setLevel(humElement, channelVolume("sfx", humBaseVolume));
+  if (activeVoiceLine) setLevel(activeVoiceLine, channelVolume("voice", voiceBaseVolume));
 }
 
 export function getAudioMix(): AudioMix {
@@ -377,7 +409,7 @@ export async function unlockAudio(): Promise<void> {
     debug.unlockAttempts++;
   }
   const context = getAudioContext();
-  if (context?.state === "suspended") {
+  if (context && context.state !== "running" && context.state !== "closed") {
     await context.resume().catch((error) => recordAudioFailure(error, "AudioContext.resume"));
   }
   updateAudioContextState();
@@ -651,7 +683,7 @@ function armBgmWatchdog(src: string, volume: number, generation: number): void {
   bgmWatchdogTimer = window.setTimeout(() => {
     bgmWatchdogTimer = null;
     if (generation !== bgmStartGeneration || document.hidden || playerChoseSilence || lifecycleResumeRequired || currentBgmVolume() <= 0) return;
-    const audible = [...ownedBgmElements].some((element) => !element.paused && !element.ended && element.volume > 0);
+    const audible = [...ownedBgmElements].some((element) => !element.paused && !element.ended && audioLevel(element) > 0);
     if (audible) { if (bgmWatchdogTrack.src === src) bgmWatchdogTrack = { src, restarts: 0 }; return; }
     if (bgmWatchdogTrack.src !== src) bgmWatchdogTrack = { src, restarts: 0 };
     if (bgmWatchdogTrack.restarts >= BGM_WATCHDOG_MAX_RESTARTS) return;
@@ -701,7 +733,7 @@ export async function startStoryBgm(src = "/audio/story1.mp3", volume = 0.22): P
     }
   }
   bgmBaseVolume = volume;
-  if (!adopted) activeBgmElement.volume = trackChanged ? 0 : currentBgmVolume();
+  if (!adopted) setLevel(activeBgmElement, trackChanged ? 0 : currentBgmVolume());
   const shouldPlay = activeBgmElement.paused || activeBgmElement.ended;
   if (shouldPlay) {
     await playBgmElement(activeBgmElement, src, requestGeneration);
@@ -768,7 +800,7 @@ export async function startEmergencyHum(src = "/generated/audio/sfx/P1/CH01/P1_C
     humElement.preload = "auto";
   }
   humBaseVolume = volume;
-  humElement.volume = channelVolume("sfx", volume);
+  setLevel(humElement, channelVolume("sfx", volume));
   const debug = ensureAudioDebug();
   if (debug) delete debug.pendingHumSrc;
   markAudioEvent("humStarts", src);
@@ -794,7 +826,7 @@ export async function restartStoryBgm(src: string, volume?: number): Promise<voi
     if (starting) await starting;
     if (!bgmElement || bgmElement.src !== resolvedSrc) { await startStoryBgm(src, volume ?? bgmBaseVolume); return; }
     try { bgmElement.currentTime = 0; } catch { /* not seekable yet: the play() below starts from the top */ }
-    bgmElement.volume = currentBgmVolume();
+    setLevel(bgmElement, currentBgmVolume());
     if (bgmElement.paused || bgmElement.ended) await bgmElement.play().catch((error) => recordAudioFailure(error, src));
     markAudioEvent("bgmStarts", resolvedSrc);
     return;
@@ -892,7 +924,7 @@ function playOneShot(src: string, volume: number, key?: "signalBursts" | "choice
   }
   audio.currentTime = 0;
   const adjustedVolume = channelVolume(key === "voiceLines" ? "voice" : "sfx", volume);
-  audio.volume = adjustedVolume;
+  setLevel(audio, adjustedVolume);
   if (key) {
     markAudioEvent(key, src);
   } else {
@@ -1283,7 +1315,7 @@ export function playVoiceLine(src: string, volume = 0.86): HTMLAudioElement | nu
   const generation = ++voiceDuckGeneration;
   const audio = new Audio(src);
   audio.preload = "auto";
-  audio.volume = channelVolume("voice", volume);
+  setLevel(audio, channelVolume("voice", volume));
   activeVoiceLine = audio;
   markAudioEvent("voiceLines", src);
   const publishVoiceState = (kind: "voice-playback-started" | "voice-playback-stopped", reason: string) => {
@@ -1305,7 +1337,7 @@ export function playVoiceLine(src: string, volume = 0.86): HTMLAudioElement | nu
   audio.addEventListener("play", start, { once: true });
   audio.addEventListener("ended", finish, { once: true });
   audio.addEventListener("error", finish, { once: true });
-  if (audio.volume > 0) {
+  if (audioLevel(audio) > 0) {
     setBgmDuck("voice", 0.34);
     const playing = audio.play();
     if (playing && typeof playing.then === "function") {
@@ -1329,7 +1361,7 @@ export function stopActiveVoiceLine(_reason = "cancelled"): void {
     const pending = voicePlayPending.get(element);
     const halt = () => { element.pause(); element.currentTime = 0; };
     if (pending) {
-      element.volume = 0;
+      setLevel(element, 0);
       void pending.then(halt, halt);
     } else {
       halt();

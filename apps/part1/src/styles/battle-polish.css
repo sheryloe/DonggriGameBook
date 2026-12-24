@@ -50,6 +50,7 @@
 }
 .encounter-screen .encounter-buttons .bp-card-title .encounter-action-icon { flex: 0 0 auto; }
 .encounter-screen .encounter-buttons .bp-card-num {
+  flex: 0 0 auto;
   display: inline !important;
   margin: 0 0 0 auto !important;
   padding-left: 8px;
@@ -382,7 +383,7 @@
 }
 
 /* r212: 「이 교전 자동 진행」 sits beside 「수치 펼치기」; the record of what it chose (one short line per round) and its stop reason sit in one panel under the header. */
-.encounter-screen .encounter-head-actions { display: flex; flex: 0 0 auto; gap: 6px; align-items: center; }
+.encounter-screen .encounter-head-actions { display: flex; flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; min-width: 0; gap: 6px; align-items: center; }
 .encounter-screen .encounter-auto-toggle { flex: 0 0 auto; white-space: nowrap; }
 .encounter-screen .encounter-auto-toggle[aria-pressed="true"] { background: rgba(219, 176, 92, 0.16); color: var(--gold-color); }
 .encounter-screen .encounter-auto-toggle:disabled { opacity: 0.5; cursor: default; }
@@ -543,6 +544,9 @@
 .encounter-screen .encounter-head-note-toggle > span:first-child { min-width: 0; flex: 1 1 auto; word-break: keep-all; }
 .encounter-screen .encounter-head-note-toggle > span:last-child { flex: 0 0 auto; color: var(--accent-color); white-space: nowrap; }
 .encounter-screen .encounter-head-note-toggle[aria-expanded="true"] { background: rgba(156, 207, 214, 0.12); }
+/* r295: the first-fight guide, one line per word on the card. */
+.encounter-screen .encounter-guide-list:not([hidden]) { display: grid; gap: 6px; padding: 6px 10px 6px 26px; color: var(--text-main); font-size: 0.88rem; line-height: 1.5; list-style: disc; }
+.encounter-screen .encounter-guide-list[hidden], .encounter-screen .encounter-readout:empty { display: none; }
 /* r231 (rubric 36): the settlement panel sat absolutely at the bottom of a stage whose height was a guess per line combination (min-height above), so a long 「획득」 list (3 named items wrapping to 3 lines at 320) or large text made the panel taller than the stage and the stage cut its top 6-8px (4 of 84 real panels). While a panel shows, a phone stage is a one-cell grid and the panel is an ordinary item at its bottom: the stage is always as tall as the panel (the guessed min-heights stay as the floor). Measured by probe_settlement_fit_r231.mjs with the longest real wording: top clip +19..+66px -> -1 (320, large text). */
 @media (max-width: 720px) {
   .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement) { display: grid !important; align-items: end; }

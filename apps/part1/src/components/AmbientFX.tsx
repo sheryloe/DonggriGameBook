@@ -384,7 +384,8 @@ export const Part1AtmosphereReadout: React.FC = () => {
     >
       <span>현장 감각 · {stageLabel}</span>
       <strong>{placeName}</strong>
-      <p>{prose}</p>
+      {/* r295: the screen header says the place line too, so it was read twice from 561px up; phones already hide this line. */}
+      <p aria-hidden="true">{prose}</p>
       <small>{atmosphere.soundscape}</small>
     </aside>
   );

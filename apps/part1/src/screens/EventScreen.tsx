@@ -17,7 +17,7 @@ import type { Choice, GameState, SceneBlock } from "../types/game";
 import { resolvePart1RuntimeAssetUrl } from "@donggrol/app-runtime/part1-assets";
 import { approvedVoiceCueForEvent, approvedVoiceCuesForEventLines, isNarrationVoiceCue, orderLineCuesByScene } from "../content/approvedVoiceManifest";
 import { getActiveDeadlines, withQuestDisplayTitles } from "../utils/survival";
-import { playVoiceLine, stopActiveVoiceLine } from "../utils/audio";
+import { audioLevel, playVoiceLine, stopActiveVoiceLine } from "../utils/audio";
 import speakerVisualAuthority from "../content/speakerVisualAuthority.json";
 import { outcomePresentationKind } from "../content/outcomePresentationManifest";
 import { OutcomeAccessibilityStatus, OutcomeCopyReceipt, OutcomeProgressionControl } from "../components/OutcomePresentationControls";
@@ -124,6 +124,11 @@ function choiceStartsEncounter(event: { combat?: unknown; event_type?: string; c
 const RESULT_WORDS: Readonly<Record<string, readonly (readonly [string, string])[]>> = {
   EV_CH01_AGENCY_OUTCOME_CH01_SIGNAL_PRECISE: [["그 사이 계기판 한 칸이 꺼지며 단서 하나를 잃었다.", "그 사이 계기판 한 칸이 꺼졌다."], ["화면 한쪽 좌표가 사라졌다. 윤해인이 빈 칸을 보고 입술을 깨물었다.", "계기판 불 하나가 나갔다. 윤해인이 꺼진 칸을 보고 입술을 깨물었다."]],
   EV_CH01_DIRECTOR98_CH01_LOCKER_WRITER_OPEN: [["건조포로 탄약과 필터를 감싸 보급을 지켰다.", "락커에서 꺼낸 물자를 건조포로 감싸 지켰다."], ["건조포로 탄약과 필터를 감싸자", "건조포로 물자를 감싸자"]],
+  // r295: these results told another action than the card, and two of them told the same thing in the summary and in the body.
+  EV_CH01_DIRECTOR98_CH01_SCAVENGE_FILTERED: [["숨소리를 세며", "흔들리지 않는 것만 골라"], ["필터 너머 숨소리를 세어 터널 안 위협의 위치를 가렸다. 확인을 마쳤을 때 재 위 그림자가 한 칸 가까워졌다.", "흔들리지 않는 물건만 골라 가방에 담았다. 유리병 하나가 부딪혀 짧은 소리가 났다."], ["확인한 위협 위치를 피해 국회 앞 잿길 정비 터널 입구로 미끄러진다.", "담은 것을 끈으로 묶고 국회 앞 잿길 정비 터널 입구로 옮겨 간다."]],
+  EV_CH01_DIRECTOR98_CH01_ESCAPE_LOOT: [["출구까지 이어진 흰 화살표", "계단 밑 비상함"], ["샛강 비상계단의 퇴로 표식을 끝까지 확인했다. 잔해를 넘은 다리가 풀려 마지막 층에서 비틀거렸다.", "계단 밑 비상함을 열어 보급품을 챙겼다. 경첩 소리가 계단통을 타고 올라갔다."]],
+  EV_CH01_DIRECTOR98_CH01_EXIT_ESCORT: [["식량바를 받은 정노아가 계단을 먼저 밟았다. 위협 위치는 소리 없이 확인됐고, 외상 장부에는 이름이 하나 더 적혔다.", ""], ["벽의 주파수 표는 그가 떼어 건넸다. ", ""]],
+  EV_CH01_AGENCY_OUTCOME_CH01_SIGNAL_ROOFTOP_LURE: [["송출선을 끊고 증폭기를 떼어 냈다. 예비 배터리를 물린 옥상 스피커만 빗속에서 계속 울린다.", "증폭기를 떼어 가방에 넣었다."]],
 };
 function resultWords(eventId: string | undefined, text: string): string {
   return (RESULT_WORDS[eventId ?? ""] ?? []).reduce((line, [from, to]) => line.replace(from, to), text);
@@ -136,6 +141,8 @@ function lootMayRepeat(choice: Choice, itemId: string): boolean {
 // The lobby gives a lead, not the broadcast log itself. The exit choice leads to extraction prep either way.
 function choiceCardCopy(choice: Choice): Choice {
   switch (choice.choice_id) {
+    case "ch01_escape_fast":
+      return { ...choice, preview: `난간을 넘어 층계를 단숨에 내려간다. ${useGameStore.getState().flags.ch01_rooftop_lure_set ? "배터리를 물려 둔 옥상 스피커가 발소리를 덮어 소음이 오르지 않는다." : "발소리가 계단통을 울려 소음이 2 오른다."}` };
     case "ch01_escape_skip":
       return { ...choice, label: choiceCardLabel(choice.choice_id, choice.label), preview: "출구에서 마지막 방송 순서를 복원한 뒤 철수를 준비한다. 안쪽으로 돌아가지는 않는다.", gain_label: "방송 순서 복원" };
     case "ch01_lobby_archive":
@@ -154,7 +161,7 @@ function choiceCardCopy(choice: Choice): Choice {
     case "ch01_writer_rescue":
       return { ...choice, preview: choice.preview?.replace("필자 1명을 구조하고", "강민재를 구조하고") };
     case "ch01_lobby_corridor":
-      return { ...choice, risk_label: "방송 로그 단서를 놓침" };
+      return { ...choice, preview: "재 위의 발자국을 흩어 놓고 복도로 빠진다. 로비에 있는 단서는 두고 가지만, 방송 로그는 침수 자료실에서 건질 수 있다.", risk_label: "로비 단서를 놓침" };
     default:
       return choice;
   }
@@ -330,6 +337,8 @@ const THRESHOLD_STAT_LABELS: Record<string, string> = { mental: "판단력", noi
 function statThresholdHint(conditions: readonly string[], stats: Record<string, unknown>): string | null {
   if (conditions.length === 0) return null;
   const parts: string[] = [];
+  // r295: a lock names only what is missing; it also listed the conditions already met (「오염 6 이하(지금 8) · 소음 9 이하(지금 7)」).
+  const missing: string[] = [];
   for (const raw of conditions) {
     // 「noise>=8|contamination>=8」: either threshold opens the choice.
     const alternatives: string[] = [];
@@ -341,8 +350,9 @@ function statThresholdHint(conditions: readonly string[], stats: Record<string, 
       alternatives.push(`${THRESHOLD_STAT_LABELS[key]} ${value} ${symbol}(지금 ${Math.round(Number(stats[key] ?? 0))})`);
     }
     parts.push(alternatives.join(" 또는 "));
+    if (!String(raw).split("|").some((entry) => evaluateCondition(entry.trim(), { stats, flags: {}, inventory: [] }))) missing.push(alternatives.join(" 또는 "));
   }
-  return parts.join(" · ");
+  return (missing.length ? missing : parts).join(" · ");
 }
 
 function statThresholdMargin(conditions: readonly string[], stats: Record<string, unknown>): number {
@@ -462,7 +472,7 @@ function runLineVoiceSequence(
     const audio = playVoiceLine(cue.runtimePath, 0.86);
     index += 1;
     if (!audio) { playNext(); return; }
-    if (audio.volume === 0) { release("skipped"); return; }
+    if (audioLevel(audio) === 0) { release("skipped"); return; }
     playedAny = true;
     hooks.onLine(cue);
     armWatchdog(Number(cue.durationSeconds ?? 0) * 1.25 + 1);
@@ -572,6 +582,14 @@ function sceneDecisionNotes(blocks: SceneBlock[]): SceneBlock[] {
         return { ...block, emphasis: "상처부터 고정할지, 소음을 감수하고 바로 돌파할지 정한다." };
       case "EV_CH05_DATA_ACCESS_lit_dialogue":
         return { ...block, emphasis: "단말에는 규칙만 따로 보내는 기능이 없다. 판교에만 알리면 바깥에는 공개되지 않는다." };
+      // r295: 「둘 다 데려올 수 없다」 is not so (both can be brought out); the other lines below say again what a recorded line of the same scene says.
+      case "EV_CH01_BRIEFING_lit_dialogue":
+      case "EV_CH01_APPROACH_lit_dialogue":
+      case "EV_CH01_ROOFTOP_SIGNAL_lit_dialogue":
+      case "EV_CH01_EXTRACTION_lit_dialogue":
+      case "EV_CH02_BLACKMARKET_lit_dialogue":
+      case "EV_CH04_SECURITY_BADGES_lit_dialogue":
+      case "EV_CH04_EXTRACTION_PREP_lit_dialogue":
       case "EV_CH05_ENTRY_han_somyeong_boundary":
       case "EV_CH05_ENTRY_kim_reply":
       case "EV_CH05_COOLING_ROUTE_lit_dialogue":
@@ -707,7 +725,7 @@ const EventScreenBody: React.FC = () => {
   );
   // The 16 「인물 장면」 outcomes have no scene blocks; their summary is the scene itself (「강민재는 편집실에 남고 …」) and
   // was only in the screen-reader status — the page showed the two receipt-like body lines under it and nothing else.
-  const outcomeSceneLead = isOutcome && !isCompactOutcome && !hasAuthoredSceneBlocks ? (event?.text?.summary ?? "").trim() : "";
+  const outcomeSceneLead = isOutcome && !isCompactOutcome && !hasAuthoredSceneBlocks ? resultWords(event?.event_id, event?.text?.summary ?? "").trim() : "";
   const revealUnitCount = React.useMemo(() => {
     if (isCompactOutcome) return 1;
     const textLineCount = hasAuthoredSceneBlocks
@@ -730,7 +748,7 @@ const EventScreenBody: React.FC = () => {
       ? coreSceneBlocks.flatMap((block) => block.lines.map((line) => ({ key: `${block.block_id}::${line}`, length: line.length })))
       : [...(outcomeSceneLead ? [outcomeSceneLead] : []), ...bodyLines].map((line, index) => ({ key: `body::${index}`, length: line.length }));
     const lineBase = hasAuthoredSceneBlocks ? TYPING_MS_PER_LETTER_SCENE : TYPING_MS_PER_LETTER_BODY;
-    const titleLength = (outcomeSceneTitle ?? event?.title ?? "").length;
+    const titleLength = (outcomeSceneTitle ?? resultWords(event?.event_id, event?.title ?? "")).length;
     const mult = textSpeedMultiplier();
     const unscaled = (titleLength * TYPING_MS_PER_LETTER_TITLE + textLines.reduce((sum, line) => sum + line.length * lineBase, 0)) * mult + textLines.length * TYPING_PARAGRAPH_GAP_MS;
     const scale = unscaled > TYPING_BUDGET_MS ? TYPING_BUDGET_MS / unscaled : 1;
@@ -1074,6 +1092,9 @@ const EventScreenBody: React.FC = () => {
         if (!show && voiceShortcutMode) {
           const targetRect = target.getBoundingClientRect();
           voice = targetRect.height > 2 && targetRect.top > viewport - 44;
+          // r295: the note right above the first card is not covered by the shortcut (320, large text); it already shows that the cards come next.
+          const coachRect = document.querySelector<HTMLElement>(".event-screen .choice-coach")?.getBoundingClientRect();
+          if (coachRect && coachRect.height > 2 && coachRect.top < viewport - 44) voice = false;
           // r246 (r245 report ⑥-4): the in-flow 「다음 행동 · 선택 N개 ↓」 line under the text does the same thing (goToChoices, the recording goes on). While its button stands in the window (under the HUD, 36px or more of it showing)
           // the floating shortcut would only say it a second time, lifted over the ends of the lines above it (two of the three lifted boxes of a 320 run): it is not drawn then. A line that only peeks in at the bottom edge still lifts it.
           if (voice) {
@@ -1427,7 +1448,7 @@ const EventScreenBody: React.FC = () => {
               {outcomeSceneTitle || (isOutcome && event && !/결과$/u.test(event.title)) ? <div className="status-tag tactical-frame event-outcome-tag" data-outcome-scene-title={outcomeSceneTitle ? "true" : "authored"}>결과</div> : null}
             </div>
             <h1 className={`event-title${outcomeSceneTitle ? " is-scene-result" : ""}`}>
-              <Typewriter key={`${event.event_id}-title`} text={outcomeSceneTitle ?? event.title} speed={TYPING_MS_PER_LETTER_TITLE * typingPlan.scale} onComplete={markRevealComplete} instant={revealSkipped || isCompactOutcome} />
+              <Typewriter key={`${event.event_id}-title`} text={outcomeSceneTitle ?? resultWords(event.event_id, event.title)} speed={TYPING_MS_PER_LETTER_TITLE * typingPlan.scale} onComplete={markRevealComplete} instant={revealSkipped || isCompactOutcome} />
             </h1>
           </header>
           {/* Gamer review 7/25: on a phone the 「지금 이동」 control sits below the fold, so the result used to vanish with no
@@ -1521,7 +1542,8 @@ const EventScreenBody: React.FC = () => {
               {outcomeRouteShiftNote ? <small className="outcome-route-shift__note" data-outcome-route-shift-note="true">{outcomeRouteShiftNote}</small> : null}
             </p>
           ) : null}
-          {isOutcome && !isCompactOutcome ? <OutcomeAccessibilityStatus summary={outcomeCopy.summary} bodyLines={outcomeCopy.bodyLines} /> : null}
+          {/* r295: only while the text types; afterwards the same words are on the page and would be read twice. */}
+          {isOutcome && !isCompactOutcome && !revealDone ? <OutcomeAccessibilityStatus summary={outcomeCopy.summary} bodyLines={outcomeCopy.bodyLines} /> : null}
           {carryLine && isOutcome && !isCompactOutcome && revealDone ? (
             <p className="event-carry-line" data-event-carry-line="true"><span className="eyebrow">이 장면이 남기는 것</span>{carryLine}</p>
           ) : null}

@@ -1039,10 +1039,13 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: 
   const finale = inFinalChapter ? contentLoader.getChapter("CH05") : null;
   const settledFlags = inFinalChapter ? settledFinalChapterFlags(matrix, finale?.events, completedEvents, flags, finale ? { nodes: finale.nodes, nodeId: currentNodeId } : undefined) : undefined;
   const rows = buildEndingRows(matrix, stats, flags, inventory, retrospectiveEndingId, false, settledFlags);
-  const best = retrospectiveEndingId ? rows.find((row) => row.reached) ?? rows[0] : resolverLeadRow(rows, matrix, stats, flags, inventory, settledFlags);
+  const forecastLead = retrospectiveEndingId ? null : resolverLeadRow(rows, matrix, stats, flags, inventory, settledFlags);
+  // r295: while the forecast's own row has nothing met, the row a set route already counts for leads the list (the fold kept saying 「아직 뚜렷한 결말이 없습니다」 after the truth route was set).
+  const started = forecastLead && forecastLead.met === 0 && closestForecastRow(rows).met > 0 ? closestForecastRow(rows) : null;
+  const best = retrospectiveEndingId ? rows.find((row) => row.reached) ?? rows[0] : started ?? forecastLead ?? rows[0];
   // r269 (check M2·M3): the lead row (forecast) or the reached ending (ending screen) is the pointed one — its title, and route words only for what the record meets. Every other row is named as r157 approved.
   const record = { stats, flags, inventory };
-  const rowName = (id: string) => endingNameFor(matrix, id, id === best.id ? record : undefined);
+  const rowName = (id: string) => endingNameFor(matrix, id, id === best.id && !started ? record : undefined);
   const defaultEnding = Boolean(retrospectiveEndingId) && resolvePart1EndingRule(matrix, (condition) => checkConditions([condition], stateOf(stats, flags, inventory))).basis === "default";
   const foldableNeeds = rows.filter((row) => row.id !== best.id && row.needs.length > 0).length;
   // Gamer review 17 (2026-10-03): between chapters five rows all read 「미발견 결말」 — nothing told them apart. Each unseen
@@ -1072,7 +1075,9 @@ export const EndingCompass: React.FC<{ retrospectiveEndingId?: string; folded?: 
   };
   const label = <p className="panel-label">{retrospectiveEndingId ? "다른 결말까지 이번 기록에 모자랐던 것" : "결말 조건"}</p>;
   const asFold = Boolean(retrospectiveEndingId && folded) || Boolean(phoneFold && isPhone && !retrospectiveEndingId);
-  const forecastFoldMeta = best.met === 0 && best.total > 0
+  const forecastFoldMeta = started
+    ? `조건이 채워지기 시작한 곳: ${rowName(best.id)} · 조건 ${best.met}/${best.total + best.pending}`
+    : best.met === 0 && best.total > 0
     ? "아직 뚜렷한 결말이 없습니다. 조건을 펼쳐 보세요."
     : best.total > 0
     ? `지금은 ${rowName(best.id)} · 조건 ${best.met}/${best.total + best.pending}`

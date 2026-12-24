@@ -164,7 +164,9 @@ async function preloadElement(kind: "image" | "audio", resourceId: string, signa
       lastError = error;
     }
   }
-  emitPart1ResourceState({ kind, status: "error", resourceId, attempt: policy.maxAttempts, maxAttempts: policy.maxAttempts, message: message(kind, "error") });
+  // r295: a picture still on its way after both waits is slow, not failed (400 kbps: a 211 KB background takes 24 s and the scene draws it as it arrives). A broken one fails at once through onerror.
+  const onlySlow = lastError instanceof Error && lastError.message === "image_timeout";
+  if (!onlySlow) emitPart1ResourceState({ kind, status: "error", resourceId, attempt: policy.maxAttempts, maxAttempts: policy.maxAttempts, message: message(kind, "error") });
   throw new Part1ResourceError(kind, resourceId, lastError instanceof Error ? lastError.message : String(lastError));
 }
 

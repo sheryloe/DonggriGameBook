@@ -42,7 +42,7 @@
 
 /* CTA: a lone button spans the row and never wraps its label (desktop squeezed it into a 150px column on two lines). */
 .result-screen:not(.result-screen--ending) .result-layout .result-cta-row:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
-.result-screen:not(.result-screen--ending) .result-layout .result-cta-row .primary-action { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.result-screen:not(.result-screen--ending) .result-layout .result-cta-row .primary-action { white-space: normal; word-break: keep-all; }
 @media (min-width: 641px) {
   .result-screen:not(.result-screen--ending) .result-layout .result-cta-row:has(> :only-child) > * { justify-self: center; width: min(100%, 440px); }
 }

@@ -165,7 +165,9 @@ export function chanceExposureFactor(chance: number): number {
   return within(1 + (chance - CHANCE_TRADE_AT) * CHANCE_EXPOSURE_SLOPE, CHANCE_EXPOSURE_RANGE);
 }
 /** What answering the move is worth, for the card, the hover title and the screen reader (one source: the constants above). */
-export const THREAT_MOVE_WORTH = `거리 +${Math.round((THREAT_MOVE_RELIEF - 1) * 100)}%, 실패해도 부상·감염 ${Math.round((1 - THREAT_MOVE_EXPOSURE) * 100)}% 적음`;
+export const THREAT_MOVE_WORTH = `성공하면 압박이 ${Math.round((THREAT_MOVE_RELIEF - 1) * 100)}% 더 줄고, 실패해도 부상·감염이 ${Math.round((1 - THREAT_MOVE_EXPOSURE) * 100)}% 적다`;
+/** r295: the most pressure one card takes off a boss, so no boss ends on its first card (r290 simulator: up to 18.5% of chapter 4 bosses did). */
+export const BOSS_RELIEF_CAP = 56;
 const habitOf = (chapterId: string | null): readonly ThreatMove[] => CHAPTER_HABITS[chapterId ?? ""] ?? DEFAULT_HABIT;
 export function encounterCardsPressed(usedPatterns: Readonly<Record<string, number>> | undefined): number {
   return Object.values(usedPatterns ?? {}).reduce((sum, count) => sum + Math.max(0, Math.floor(Number(count) || 0)), 0);
@@ -736,7 +738,7 @@ export function resolveEncounterPattern(
     patternId: pattern.id,
     outcome,
     chance,
-    pressureRelief: pressureReliefForOutcome(pattern, outcome, rolls.relief, repeatReliefFactor(pattern, patternRepeatUses(pattern, context)) * (encounterBossProfile(context) && inBossSecondPhase(context) && pattern.bossProfile === encounterBossProfile(context) ? SECOND_PHASE_WEAKNESS_RELIEF : 1) * chanceReliefFactor(chance) * (answered ? THREAT_MOVE_RELIEF : 1)),
+    pressureRelief: Math.min(context.isBoss ? BOSS_RELIEF_CAP : Infinity, pressureReliefForOutcome(pattern, outcome, rolls.relief, repeatReliefFactor(pattern, patternRepeatUses(pattern, context)) * (encounterBossProfile(context) && inBossSecondPhase(context) && pattern.bossProfile === encounterBossProfile(context) ? SECOND_PHASE_WEAKNESS_RELIEF : 1) * chanceReliefFactor(chance) * (answered ? THREAT_MOVE_RELIEF : 1))),
     baseStaminaCost: pattern.staminaCost,
     exposure: adjusted.exposure,
     exposureStatDeltas,

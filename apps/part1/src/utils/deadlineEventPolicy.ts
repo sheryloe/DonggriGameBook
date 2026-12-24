@@ -717,7 +717,7 @@ export function choiceCardLabel(choiceId: string, label: string): string {
 /** The parts of the record line that the card says in other words: [authored label, authored part, the card's part]. */
 const RECORD_PARTS: ReadonlyArray<readonly [string, string, string]> = [
   ["오염된 재를 헤쳐 방송 원본을 회수한다", " / 위험: 편집실 구조 경로가 닫힌다", ""],
-  ["흔적을 지우고 빠진다", "위험: 방송 원본 미회수", "위험: 방송 로그 단서를 놓침"],
+  ["흔적을 지우고 빠진다", "위험: 방송 원본 미회수", "위험: 로비 단서를 놓침"],
   ["탈출을 보류한다", "얻은 것: 기록 복원", "얻은 것: 방송 순서 복원"],
   ["정노아와 정식 거래한다", "얻은 것: 검역패스 1장", "얻은 것: 위조 검역 패스 1장"],
 ];
