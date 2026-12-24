@@ -708,6 +708,7 @@ const CARD_LABELS: Readonly<Record<string, readonly [string, string]>> = {
   ch02_market_trade: ["정노아와 정식 거래한다", "정노아와 위조 검역 패스를 거래한다"],
   ch02_finish: ["배터리와 수로 지도를 봉인한다", "회수 기록을 봉인하고 수로를 떠난다"],
   ch01_lockdown_archive: ["기록을 회수한다", "봉쇄문 앞에서 기록 상자를 끌어낸다"],
+  ch01_lobby_manual: ["동행자 위치를 확인한다", "레버를 붙잡고 윤해인을 먼저 보낸다"],
   ch01_archive_clear: ["서둘러 기록을 회수한다", "선반을 밀어 기록함 앞을 치운다"],
   ch01_archive_detour: ["오염을 무릅쓰고 기록을 회수한다", "오염을 무릅쓰고 기록함까지 돌아간다"],
 };
@@ -721,6 +722,52 @@ const RECORD_PARTS: ReadonlyArray<readonly [string, string, string]> = [
   ["탈출을 보류한다", "얻은 것: 기록 복원", "얻은 것: 방송 순서 복원"],
   ["정노아와 정식 거래한다", "얻은 것: 검역패스 1장", "얻은 것: 위조 검역 패스 1장"],
 ];
+/** r296 (r295 eval A): words that still look forward to something this record has already settled (the card sent the player to 「강민재」 after the rescue).
+ *  Keyed by card id or, for the carry line and result lines, by event id. `by`: any of these flags or finished events; 「!」 = not set. None of the lines is recorded. */
+type SettledWords = { by: readonly string[]; label?: string; preview?: string; gain_label?: string; risk_label?: string; carry?: string; lines?: readonly (readonly [string, string])[] };
+const WRITER_SETTLED = ["rescued_writer", "left_writer"] as const;
+export const SETTLED_WORDS: Readonly<Record<string, SettledWords>> = {
+  ch01_corridor_break: { by: WRITER_SETTLED, label: "편집실 복도를 끝까지 밀고 나간다", preview: "편집실 복도에서 소음 3을 치르고 길을 뚫는다." },
+  ch01_corridor_break_continue: { by: WRITER_SETTLED, label: "울린 복도를 마저 빠져나간다", preview: "복도를 가로지르자 꺼진 스피커들이 발소리를 되받았다." },
+  EV_CH01_STAIRWELL_AMBUSH_OUTCOME_BREAK: { by: WRITER_SETTLED, carry: "뒤따라오는 소리를 등지고 복도를 빠져나간다." },
+  ch01_stairwell_dark_continue: { by: WRITER_SETTLED, label: "어둠을 유지한 채 복도를 빠져나간다", preview: "불을 내리고 계단참에서 하나씩 처리해 소리를 아래에 묶었다." },
+  EV_CH01_STAIRWELL_AMBUSH_OUTCOME_DARK: { by: WRITER_SETTLED, carry: "계단을 지킨 채 어둠 속에서 복도를 빠져나간다." },
+  ch01_security_to_writer: { by: WRITER_SETTLED, label: "강민재가 쓰던 락커를 살핀다", preview: "편집실 쪽 락커를 확인해 잠실 아래층 평판이 1 오른다. 문을 천으로 받쳐 닫자 금속 반향도 줄어든다." },
+  ch01_locker_writer_skip: { by: WRITER_SETTLED, label: "락커는 열지 않고 복도만 살핀다", preview: "편집실 복도만 확인하고 다음 구간으로 이동한다.", gain_label: "" },
+  EV_CH01_DIRECTOR98_CH01_LOCKER_WRITER_SKIP: { by: WRITER_SETTLED, lines: [["락커는 열지 않고 복도에 남은 생존자 흔적을 확인했다. 다음 구간에서 강민재를 찾기로 했다.", "락커는 열지 않고 복도에 남은 흔적을 확인했다."], ["물자는 그대로 두고 강민재가 있는 복도 끝으로 향했다.", "물자는 그대로 두고 복도 끝으로 향했다."]] },
+  EV_CH01_WRITER_SAFEHOUSE: { by: ["!rescued_writer"], carry: "강민재는 아직 편집실에 있다. 여기서 들은 말만 적어 간다." },
+  ch02_ambush_fight_continue: { by: ["EV_CH02_BLACKMARKET"], label: "조용히 연 문으로 천막촌에 돌아간다", preview: "미끄러진 손으로 문고리를 끝까지 돌린다." },
+  EV_CH02_SUBMERGED_AMBUSH_OUTCOME_QUIET: { by: ["EV_CH02_BLACKMARKET"], carry: "문을 조용히 연 덕에 상인들은 총구를 들지 않는다." },
+  ch02_submerged_force_continue: { by: ["EV_CH02_BLACKMARKET"], label: "부서진 문을 넘어 천막촌으로 돌아간다" },
+  EV_CH02_SUBMERGED_AMBUSH_OUTCOME_FORCE: { by: ["EV_CH02_BLACKMARKET"], carry: "부서진 문과 쏟아진 물을 본 상인들이 해명을 요구한다." },
+  ch02_pier_break_continue: { by: ["EV_CH02_PIER_BARGAIN"], label: "꺼진 조명 아래 선착장을 빠져나간다", preview: "매복이 물러난 어둠에서 계류줄을 짚으며 나온다." },
+  EV_CH02_PIER_AMBUSH_OUTCOME_DARK: { by: ["EV_CH02_PIER_BARGAIN"], carry: "꺼진 조명 아래 흰 계류줄을 따라 선착장을 나온다." },
+  ch02_pier_lit_continue: { by: ["EV_CH02_PIER_BARGAIN"], label: "밝은 계류장을 지나 선착장을 나온다", preview: "연 상자 두 개를 닫아 두고 불빛 아래를 지나 나온다." },
+  EV_CH02_PIER_AMBUSH_OUTCOME_LIT: { by: ["EV_CH02_PIER_BARGAIN"], carry: "선착장에서 바꿀 것은 이미 정했다. 상인들은 불빛 아래서 이쪽 얼굴을 봤다." },
+  EV_CH01_ESCAPE_BACKTRACK: { by: ["ch01_boss_down"], carry: "비상함에서 꺼낸 것은 가방에 넣어 들고 나간다." },
+  ch03_garden_enter_continue: { by: ["ch03_boss_down"], label: "엇갈린 무전 날짜를 적고 온실을 나온다", preview: "먼저 들어온 자리는 들켰지만 기록의 시간차는 알아냈다." },
+  EV_CH03_GARDEN_APPROACH_OUTCOME_CROSSCHECK: { by: ["ch03_boss_down"], carry: "어긋난 날짜 두 군데를 기록에 적어 둔다." },
+  ch03_garden_record_continue: { by: ["ch03_boss_down"], label: "기록 사본을 송신하고 정원 문 앞을 떠난다" },
+  EV_CH03_GARDEN_APPROACH_OUTCOME_RECORD: { by: ["ch03_boss_down"], carry: "기록 사본은 기록국에 닿았고, 정원 문은 열린 채로 둔다." },
+  ch04_prep_on: { by: ["ch04_boss_down"], label: "분류 라인을 시험 가동한다", preview: "피커가 물러난 라인을 시험 가동한다. 모터와 경보음 때문에 소음이 2 오른다." },
+  ch04_prep_hold: { by: ["ch04_boss_down"], label: "라인을 멈춘 채 메인홀을 치운다", preview: "라인을 멈춘 채 카트를 옆으로 옮긴다. 오염된 카트 손잡이를 잡아 오염이 1 오른다." },
+  EV_CH04_PRE_BOSS_CHECK: { by: ["ch04_boss_down"], carry: "피커와의 싸움은 끝났다. 라인을 돌리면 소음만 더 난다." },
+  ch04_line_repair_on: { by: ["ch04_boss_down"], label: "분류선 전원을 복구해 레일을 확인한다", preview: "분류선에 전원을 넣어 레일 얼룩을 확인한다. 재가동음 때문에 소음이 1 오른다." },
+  EV_CH04_LINE_REPAIR: { by: ["ch04_boss_down"], carry: "피커와의 싸움은 끝났다. 전원을 올리면 레일 소리가 메인홀에 퍼진다." },
+  ch04_skip_tunnel_cache: { by: ["ch04_boss_down"], risk_label: "" },
+  EV_CH04_LINE_DECISION_OUTCOME_CH04_LINE_OFF: { by: ["ch04_boss_down"], lines: [["피커가 멎고 메인홀에", "벨트가 멎고 메인홀에"]] },
+  EV_CH04_LINE_DECISION_OUTCOME_CH04_LINE_ON: { by: ["ch04_boss_down"], lines: [["피커의 경보음이", "재가동 경보음이"]] },
+  EV_CH04_SECURITY_SWEEP_OUTCOME_COPY: { by: ["ch04_boss_down"], carry: "붉게 표시된 한소명의 출입 기록도 복사본에 함께 남는다." },
+  ch05_ara_wait: { by: ["EV_CH05_DATA_ACCESS"], label: "삭제부터 멈추고 구조를 미룬다", preview: "삭제를 멈출 시간을 얻지만 김아라 신뢰가 1 내려가고 긴장 2가 오른다. [연민 점수 -3 · 문정 +3]", gain_label: "삭제 멈출 시간" },
+  ch05_data_photograph_continue: { by: ["EV_CH05_DATA_ACCESS"], label: "파일명 목록을 들고 랙 사이를 빠져나온다", preview: "원본이 남은 서버를 등지고 촬영한 파일명 마흔둘을 챙긴다." },
+  ch05_data_sanitize_continue: { by: ["EV_CH05_DATA_ACCESS"], label: "뜨거운 원본을 들고 랙 사이를 빠져나온다", preview: "손바닥까지 올라오는 열을 견디며 드라이브를 챙긴다." },
+};
+type SettledState = Pick<GameState, "flags" | "completedEvents">;
+export function settledWords(id: string | null | undefined, state: SettledState): SettledWords | null {
+  const rule = SETTLED_WORDS[id ?? ""];
+  const holds = (key: string) => key.startsWith("!") ? state.flags[key.slice(1)] !== true : key.startsWith("EV_") ? state.completedEvents.includes(key) : state.flags[key] === true;
+  return rule && rule.by.some(holds) ? rule : null;
+}
 /** A line of the survival log (「선택: …」, 「선택 결과 - …」) in the words the card had. */
 export function choiceRecordText(entry: string): string {
   const [, head, label, tail = ""] = /^(선택: |선택 결과 - )(.+?)( \(\+.*| \/ .*)?$/u.exec(entry) ?? [];

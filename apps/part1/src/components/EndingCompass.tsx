@@ -211,7 +211,9 @@ export function endingRecordFacts(matrix: readonly EndingMatrixRule[], id: strin
     if (/^route\./u.test(condition)) {
       if (!routes) return [];
       const routeValue = /^(route\.[a-z_]+)=([a-z_]+)$/u.exec(condition);
-      return routeValue ? [`${routeAxisLabel(routeValue[1]) ?? "경로"} 「${routeValueLabel(routeValue[2])}」`] : [`누적 부담 ${Number(stats["route.strain"] ?? 0)}`];
+      // r296 (r295 eval C): the ending's text (chapter file) calls this 「우회 회선」, so the condition under its title says both once.
+      const alias = condition === "route.control=bypass" ? "(우회 회선)" : "";
+      return routeValue ? [`${routeAxisLabel(routeValue[1]) ?? "경로"} 「${routeValueLabel(routeValue[2])}」${alias}`] : [`누적 부담 ${Number(stats["route.strain"] ?? 0)}`];
     }
     if (condition.includes("|")) return /evidence/u.test(condition) ? ["증거 확보"] : [];
     return CONDITION_HINTS[condition] ? [CONDITION_HINTS[condition]] : [];
@@ -921,12 +923,16 @@ export const RouteGoalSettlement: React.FC = () => {
   const after = goalStateOf(matrix, goalId, end, place);
   if (!after) return <RouteGoalPanel where="result" />;
   const rows = start ? goalChapterChoices(matrix, goalId, place.chapter, start, { ...end, completedEvents: store.completedEvents }, checkpoint?.completedEvents ?? []) : [];
+  // r296 (r295 evals A and C): three lines at most, and a card that pushed the path away is never the one cut.
+  const away = rows.filter((row) => row.direction === "farther").slice(-2);
+  const kept = new Set([...away, ...rows.filter((row) => row.direction === "closer").slice(0, 3 - away.length)]);
+  const shown = rows.filter((row) => kept.has(row));
   const gateLine = goalGateLine(goalGates(matrix, goalId, end, place, chapters), null);
   return (
     <>
       <section className="route-goal-delta tactical-frame" data-part1-goal-delta={`${before?.met ?? after.met}-${after.met}`} aria-label="노리는 길 변화">
         <p><span className="route-goal-delta__label">노리는 길</span> {after.name} <strong>{before && before.met !== after.met ? `${before.met}/${after.total} → ${after.met}/${after.total}` : `${after.met}/${after.total}`}</strong>{after.closed ? ` · 닫힌 길 · ${after.closed}` : rows.length === 0 ? " · 이번 장에서는 그대로" : ""}</p>
-        {rows.length ? <ul>{rows.slice(0, 3).map((row) => <li key={`${row.reason}-${row.card}`} data-goal-move={row.direction}><b>{row.direction === "closer" ? "가까워짐" : "멀어짐"} · {row.reason}</b> 「{row.card}」</li>)}</ul> : null}
+        {shown.length ? <ul>{shown.map((row) => <li key={`${row.reason}-${row.card}`} data-goal-move={row.direction}><b>{row.direction === "closer" ? "가까워짐" : "멀어짐"} · {row.reason}</b> 「{row.card}」</li>)}</ul> : null}
         {gateLine ? <p data-part1-goal-gate="true"><b>미리 알 것</b> {gateLine}</p> : null}
       </section>
       <RouteGoalPanel where="result" />

@@ -321,7 +321,7 @@ function interruptedFightDestination(store: ReturnType<typeof useGameStore.getSt
 
 // r216 (gap #25): the settings panel's 「만든 것 · 버전」. The release number is the one hand-kept value here; the content and media ids come from the build's own runtimeClosure.json,
 // and the credit sentences are read from the same public/media-rights.json the footer notice and /service-info.html are built from (nothing is retyped, so it cannot drift from it).
-const PART1_RELEASE_LABEL = "r295";
+const PART1_RELEASE_LABEL = "r296";
 interface MediaRightsFile { declarations?: { art?: string; tts?: string; bgm_sfx?: string }; counts?: Record<string, number>; release_boundary?: string }
 function shortClosureId(value: string): string {
   const parts = String(value ?? "").split("-");
@@ -1072,7 +1072,7 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
             <output>{playerSettings.highContrast ? "켬 (흐린 글자·테두리를 밝게)" : "끔"}</output>
           </label>
           {/* r275: the one place that says a route's count and a route's name are two things. */}
-          <p className="settings-route-help" data-part1-route-help="true"><b>경로 읽는 법</b> 「진실 경로 +1」은 그쪽 카드를 고른 횟수입니다. 「진실 경로가 「침묵」으로 바뀐다」는 그 경로에 붙은 이름이 바뀐다는 뜻입니다. 결말은 이름을 보고 갈립니다. 횟수는 결말을 바꾸지 않습니다.</p>
+          <p className="settings-route-help" data-part1-route-help="true"><b>경로 읽는 법</b> 「진실 경로 +1」은 그쪽 카드를 고른 횟수입니다. 「경로가 침묵 쪽으로 기운다」는 진실 경로에 붙은 이름이 「침묵」이 된다는 뜻입니다. 결말은 이름을 보고 갈립니다. 횟수는 결말을 바꾸지 않습니다.</p>
           <button type="button" className="secondary-action tactical-frame settings-reopen-guide" data-part1-onboarding-reopen="true" onClick={() => { setSettingsOpen(false); setOnboardingReopened(true); }}>처음 안내 다시 보기</button>
           <SettingsSaveTransfer />
           <SettingsCredits />

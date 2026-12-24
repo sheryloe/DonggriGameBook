@@ -5,12 +5,12 @@ import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
 import { Typewriter } from "../components/Typewriter";
 import { RouteSummaryReceipt } from "../components/RouteSummaryReceipt";
-import { chapterLabel, strainDisplayName, TERM_GUIDE, withSubjectParticle } from "../utils/koreanLabels";
+import { chapterLabel, strainDisplayName, TERM_GUIDE } from "../utils/koreanLabels";
 import { playFrameCue } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
 import { applyFrameTone, part1FrameTone, prefersReducedMotion, runFrameCue, SIGNAL_CUT_MS } from "../utils/frameFx";
 import { cancelNarration, eventNarrationText, playAuthoredOrBrowserTts } from "../utils/narration";
-import { applyConditionalSceneLines, ch02Recovery, choiceCardLabel, deadlineChoiceLeads, deadlineShortName, requiredObjectiveEventIdsAt, type ChoiceDeadlineLead } from "../utils/deadlineEventPolicy";
+import { applyConditionalSceneLines, ch02Recovery, choiceCardLabel, deadlineChoiceLeads, deadlineShortName, requiredObjectiveEventIdsAt, settledWords, type ChoiceDeadlineLead } from "../utils/deadlineEventPolicy";
 import { markInteraction } from "../utils/telemetry";
 import { describeCondition, evaluateCondition, stripConditionPrefix } from "../engine/conditions";
 import type { Choice, GameState, SceneBlock } from "../types/game";
@@ -67,11 +67,12 @@ const TYPING_MS_PER_LETTER_BODY = 12;
 const TYPING_MS_PER_LETTER_TITLE = 30;
 const ROUTINE_OUTCOME_MIN_ADVANCE_MS = 1800;
 // r290 (r285 paired evaluation): eight seconds was short for a slow reader, and the 9 s ceiling cut the longest results. 75 ms a letter, up to 16 s; a press still moves on at once.
-const ROUTINE_OUTCOME_MAX_ADVANCE_MS = 16000;
-const OUTCOME_READ_BASE_MS = 1000;
-const OUTCOME_READ_MS_PER_LETTER = 75;
+// r296 (r295 eval B): a first reader takes about nine letters a second, spaces counted, and two seconds to find the place. Every result was shorter than that.
+const ROUTINE_OUTCOME_MAX_ADVANCE_MS = 30000;
+const OUTCOME_READ_BASE_MS = 2000;
+const OUTCOME_READ_MS_PER_LETTER = 112;
 export function outcomeReadingDelayMs(visibleText: string, multiplier = 1): number {
-  const letters = visibleText.replace(/\s+/gu, "").length;
+  const letters = visibleText.replace(/\s+/gu, " ").trim().length;
   const base = Math.min(ROUTINE_OUTCOME_MAX_ADVANCE_MS, Math.max(ROUTINE_OUTCOME_MIN_ADVANCE_MS, OUTCOME_READ_BASE_MS + letters * OUTCOME_READ_MS_PER_LETTER));
   return Math.round(base * multiplier);
 }
@@ -127,19 +128,27 @@ const RESULT_WORDS: Readonly<Record<string, readonly (readonly [string, string])
   // r295: these results told another action than the card, and two of them told the same thing in the summary and in the body.
   EV_CH01_DIRECTOR98_CH01_SCAVENGE_FILTERED: [["숨소리를 세며", "흔들리지 않는 것만 골라"], ["필터 너머 숨소리를 세어 터널 안 위협의 위치를 가렸다. 확인을 마쳤을 때 재 위 그림자가 한 칸 가까워졌다.", "흔들리지 않는 물건만 골라 가방에 담았다. 유리병 하나가 부딪혀 짧은 소리가 났다."], ["확인한 위협 위치를 피해 국회 앞 잿길 정비 터널 입구로 미끄러진다.", "담은 것을 끈으로 묶고 국회 앞 잿길 정비 터널 입구로 옮겨 간다."]],
   EV_CH01_DIRECTOR98_CH01_ESCAPE_LOOT: [["출구까지 이어진 흰 화살표", "계단 밑 비상함"], ["샛강 비상계단의 퇴로 표식을 끝까지 확인했다. 잔해를 넘은 다리가 풀려 마지막 층에서 비틀거렸다.", "계단 밑 비상함을 열어 보급품을 챙겼다. 경첩 소리가 계단통을 타고 올라갔다."]],
+  // r296 (r295 eval A): 「동행자」 named nobody; 윤해인 is with the player through CH01.
+  EV_CH01_DIRECTOR98_CH01_LOBBY_MANUAL: [["동행자가 지날 폭을 열었다.", "윤해인이 지날 폭을 열었다."]],
   EV_CH01_DIRECTOR98_CH01_EXIT_ESCORT: [["식량바를 받은 정노아가 계단을 먼저 밟았다. 위협 위치는 소리 없이 확인됐고, 외상 장부에는 이름이 하나 더 적혔다.", ""], ["벽의 주파수 표는 그가 떼어 건넸다. ", ""]],
   EV_CH01_AGENCY_OUTCOME_CH01_SIGNAL_ROOFTOP_LURE: [["송출선을 끊고 증폭기를 떼어 냈다. 예비 배터리를 물린 옥상 스피커만 빗속에서 계속 울린다.", "증폭기를 떼어 가방에 넣었다."]],
 };
 function resultWords(eventId: string | undefined, text: string): string {
-  return (RESULT_WORDS[eventId ?? ""] ?? []).reduce((line, [from, to]) => line.replace(from, to), text);
+  const settled = settledWords(eventId, useGameStore.getState())?.lines ?? [];
+  return [...(RESULT_WORDS[eventId ?? ""] ?? []), ...settled].reduce((line, [from, to]) => line.replace(from, to), text);
 }
 /** r290: whether the loot roll of a card can also hold an item the card already promises (「방송 로그 +1」, and the result said +2). */
 function lootMayRepeat(choice: Choice, itemId: string): boolean {
   return (choice.effects ?? []).some((effect) => effect.op === "grant_loot_table" && contentLoader.getLootTable(String(effect.target).replace(/^loot:/u, ""))?.entries?.some((entry) => entry.item_id === itemId));
 }
 
-// The lobby gives a lead, not the broadcast log itself. The exit choice leads to extraction prep either way.
 function choiceCardCopy(choice: Choice): Choice {
+  const { label, preview, gain_label, risk_label } = settledWords(choice.choice_id, useGameStore.getState()) ?? {};
+  const copy = Object.fromEntries(Object.entries({ label, preview, gain_label, risk_label }).filter(([, value]) => value !== undefined));
+  return { ...authoredCardCopy(choice), ...copy };
+}
+// The lobby gives a lead, not the broadcast log itself. The exit choice leads to extraction prep either way.
+function authoredCardCopy(choice: Choice): Choice {
   switch (choice.choice_id) {
     case "ch01_escape_fast":
       return { ...choice, preview: `난간을 넘어 층계를 단숨에 내려간다. ${useGameStore.getState().flags.ch01_rooftop_lure_set ? "배터리를 물려 둔 옥상 스피커가 발소리를 덮어 소음이 오르지 않는다." : "발소리가 계단통을 울려 소음이 2 오른다."}` };
@@ -158,6 +167,8 @@ function choiceCardCopy(choice: Choice): Choice {
       return { ...choice, label: choiceCardLabel(choice.choice_id, choice.label), condition_hint: "로비에서 방송 로그의 단서를 찾으면 열린다. 로그는 침수 자료실에서 회수한다." };
     case "ch02_market_trade":
       return { ...choice, label: choiceCardLabel(choice.choice_id, choice.label), preview: choice.preview?.replace("위조 검역패스", "위조 검역 패스"), gain_label: "위조 검역 패스 1장" };
+    case "ch01_lobby_manual":
+      return { ...choice, label: choiceCardLabel(choice.choice_id, choice.label), preview: choice.preview?.replace("동행자가 지날", useGameStore.getState().flags.rescued_writer ? "윤해인과 강민재가 지날" : "윤해인이 지날") };
     case "ch01_writer_rescue":
       return { ...choice, preview: choice.preview?.replace("필자 1명을 구조하고", "강민재를 구조하고") };
     case "ch01_lobby_corridor":
@@ -195,7 +206,7 @@ function chipList(
     const chip = lootMayRepeat(choice, itemId) ? computed.find((entry) => entry.tone === "gain" && entry.label === contentLoader.getItem(itemId)?.name_ko) : undefined;
     if (chip) chip.value = `${chip.value} 이상`;
   }
-  // r270: a card that sets a route and counts one toward the same route says both in one chip (r275: 「진실 경로가 「진실」로 바뀐다 (+1)」).
+  // r270: a card that sets a route and counts one toward the same route says both in one chip (「경로가 진실 쪽으로 기운다 (+1)」).
   for (const set of computed.filter((chip) => chip.route)) {
     const at = computed.findIndex((chip) => chip.label === set.label && /^[+-]?\d+$/u.test(chip.value));
     if (at >= 0) set.value = `${set.value} (${computed.splice(at, 1)[0].value})`;
@@ -283,6 +294,12 @@ function chipList(
   return [...timeChips, ...gaugeRiskChips, ...authoredRisk, ...otherChips, ...forced, ...authoredRest];
 }
 
+/** r296 (r295 eval A): the preview's first sentence is left out where the card's name already says all of it (「난간 아래로 손을 내려 …」 stood twice). */
+function withoutRepeatedLead(preview: string, label: string): string {
+  const bare = (text: string) => text.replace(/[\s.,·]/gu, "");
+  const lead = /^(.+?[.!?…])(?=\s|$)/u.exec(preview)?.[1] ?? "";
+  return lead.length >= 8 && bare(label).includes(bare(lead)) ? preview.slice(lead.length).trim() : preview;
+}
 /** First sentence of an authored preview (the action); the rest is the cost, which the chips already show. */
 function previewLead(preview: string): string {
   const match = /^(.+?[.!?…])(\s|$)/u.exec(preview.trim());
@@ -713,7 +730,7 @@ const EventScreenBody: React.FC = () => {
   const bodyLines = React.useMemo(() => (event?.text?.body ?? []).map((line) => resultWords(event?.event_id, line)), [event]);
   // Gamer review 8/26: every scene is authored with a line saying how this choice is read again later (523 of them),
   // and part1 never put it on screen — so the opening choices landed without any stated weight.
-  const carryLine = event?.text?.carry_line?.trim() ?? "";
+  const carryLine = settledWords(event?.event_id, { flags, completedEvents: useGameStore.getState().completedEvents })?.carry ?? event?.text?.carry_line?.trim() ?? "";
   const outcomeCopy = React.useMemo(
     () => outcomeCopyFromVisibleSceneBlocks(
       resultWords(event?.event_id, event?.text?.summary ?? ""),
@@ -949,9 +966,19 @@ const EventScreenBody: React.FC = () => {
     }, SIGNAL_CUT_MS);
   };
 
-  // What the player has to read before the scene moves on: the heading and the result lines.
+  // Gamer review 27: the 「경로가 기울었다」 toast leaves after 2.6 s while the result stays on screen; the result that
+  // the shifting choice led to keeps the shift in its own copy.
+  // r125 review 27 (2026-10-03): the result also says what the shift moves — the endings it leans toward or away from.
+  const outcomeRouteShiftMutations = React.useMemo(() => {
+    if (!isOutcome || !event || !lastChoiceReceipt || lastChoiceReceipt.nextEventId !== event.event_id) return [];
+    return routeShiftMutations(lastChoiceReceipt.axisMutations);
+  }, [isOutcome, event, lastChoiceReceipt]);
+  const outcomeRouteShift = outcomeRouteShiftMutations.length ? `${routeShiftText(outcomeRouteShiftMutations)}.` : "";
+  const outcomeRouteShiftNote = outcomeRouteShiftMutations.length ? routeShiftEndingNote(outcomeRouteShiftMutations) : "";
+
+  // What the player has to read before the scene moves on: the heading, the result lines and the route line.
   const outcomeVisibleText = isCompactOutcome && event
-    ? [outcomeSceneTitle ?? event.title, outcomeCopy.summary, ...outcomeCopy.bodyLines].join(" ")
+    ? [outcomeSceneTitle ?? event.title, outcomeCopy.summary, ...outcomeCopy.bodyLines, outcomeRouteShift, outcomeRouteShiftNote].join(" ")
     : "";
   const routineOutcomeAdvanceMs = outcomeReadingDelayMs(outcomeVisibleText, textSpeedMultiplier());
   const outcomeAutoArmed = isCompactOutcome && Boolean(outcomeChoice) && revealDone && !pendingChoiceId && autoAdvance && pageVisible && !modalOpen && !outcomeHeld;
@@ -960,16 +987,6 @@ const EventScreenBody: React.FC = () => {
     const timer = window.setTimeout(() => selectChoice(outcomeChoice), routineOutcomeAdvanceMs);
     return () => window.clearTimeout(timer);
   }, [event?.event_id, isCompactOutcome, outcomeChoice, pendingChoiceId, revealDone, pageVisible, autoAdvance, modalOpen, outcomeHeld, routineOutcomeAdvanceMs]);
-
-  // Gamer review 27: the 「경로가 기울었다」 toast leaves after 2.6 s while the result stays on screen; the result that
-  // the shifting choice led to keeps the shift in its own copy.
-  // r125 review 27 (2026-10-03): the result also says what the shift moves — the endings it leans toward or away from.
-  const outcomeRouteShiftMutations = React.useMemo(() => {
-    if (!isOutcome || !event || !lastChoiceReceipt || lastChoiceReceipt.nextEventId !== event.event_id) return [];
-    return routeShiftMutations(lastChoiceReceipt.axisMutations);
-  }, [isOutcome, event, lastChoiceReceipt]);
-  const outcomeRouteShift = outcomeRouteShiftMutations.map((mutation) => `${routeShiftText(mutation.key, mutation.after, "바뀌었다")}.`).join(" ");
-  const outcomeRouteShiftNote = outcomeRouteShiftMutations.length ? routeShiftEndingNote(outcomeRouteShiftMutations) : "";
 
   const singlePathHasVoice = React.useMemo(() => approvedVoiceCuesForEventLines(event?.event_id).length > 0, [event?.event_id]);
   // Scorecard 8: with an unopened 「더 듣기」 fold the short voice tail would leave no time to open it.
@@ -1019,8 +1036,9 @@ const EventScreenBody: React.FC = () => {
   React.useEffect(() => {
     const eventId = event?.event_id ?? null;
     if (!eventId || typeof window === "undefined") return undefined;
-    const mark = () => { userScrollAtRef.current = Date.now(); };
-    const markKey = (keyEvent: KeyboardEvent) => { if (["PageDown", "PageUp", "ArrowDown", "ArrowUp", "End", "Home", " "].includes(keyEvent.key)) mark(); };
+    // r296 (r295 eval B): moving the page also holds a result that was about to move on.
+    const mark = () => { userScrollAtRef.current = Date.now(); if (isCompactOutcome) setOutcomeHeld(true); };
+    const markKey = (keyEvent: KeyboardEvent) => { if (!(keyEvent.target as HTMLElement | null)?.closest?.("button, input, select") && ["PageDown", "PageUp", "ArrowDown", "ArrowUp", "End", "Home", " "].includes(keyEvent.key)) mark(); };
     window.addEventListener("wheel", mark, { passive: true });
     window.addEventListener("touchmove", mark, { passive: true });
     window.addEventListener("keydown", markKey);
@@ -1437,7 +1455,7 @@ const EventScreenBody: React.FC = () => {
           full-width strip above the card (CSS shows it up to 560px only). */}
       {bgImage && artStripFocus !== null ? <div className="event-art-strip" data-event-art-strip="true" aria-hidden="true" style={{ backgroundImage: `url('${bgImage}')`, backgroundPosition: `center ${artStripFocus}%` }} /> : null}
       <section className="event-layout novel-event-layout" data-vertical-slice={isCh01VerticalSlice ? "ch01" : undefined}>
-        <article className={`event-copy glass-panel tactical-frame event-pressure-${event.event_type}${isOutcome && outcomeKind !== "unique-emotional-beat" ? " is-outcome-compact" : ""}`} onClick={skipReveal} onKeyDown={(keyEvent) => { if (!revealDone && (keyEvent.key === "Enter" || keyEvent.key === " ")) { keyEvent.preventDefault(); skipReveal(); } }}>
+        <article className={`event-copy glass-panel tactical-frame event-pressure-${event.event_type}${isOutcome && outcomeKind !== "unique-emotional-beat" ? " is-outcome-compact" : ""}`} onClick={isCompactOutcome ? () => setOutcomeHeld(true) : skipReveal} onKeyDown={(keyEvent) => { if (!revealDone && (keyEvent.key === "Enter" || keyEvent.key === " ")) { keyEvent.preventDefault(); skipReveal(); } }}>
           {!revealDone ? <button type="button" className="event-reveal-skip" data-reveal-skip="true" aria-label="건너뛰기 — 본문 표시를 건너뛰고 선택지를 바로 엽니다" onClick={(clickEvent) => { clickEvent.stopPropagation(); skipReveal(); }}>건너뛰기</button> : null}
           <header className="novel-event-header">
             <div className="novel-event-meta">
@@ -1447,7 +1465,7 @@ const EventScreenBody: React.FC = () => {
               {/* Outcomes re-titled with what happened (2026-10-03) keep their own title; they still read as a result. */}
               {outcomeSceneTitle || (isOutcome && event && !/결과$/u.test(event.title)) ? <div className="status-tag tactical-frame event-outcome-tag" data-outcome-scene-title={outcomeSceneTitle ? "true" : "authored"}>결과</div> : null}
             </div>
-            <h1 className={`event-title${outcomeSceneTitle ? " is-scene-result" : ""}`}>
+            <h1 id="event-title" className={`event-title${outcomeSceneTitle ? " is-scene-result" : ""}`}>
               <Typewriter key={`${event.event_id}-title`} text={outcomeSceneTitle ?? resultWords(event.event_id, event.title)} speed={TYPING_MS_PER_LETTER_TITLE * typingPlan.scale} onComplete={markRevealComplete} instant={revealSkipped || isCompactOutcome} />
             </h1>
           </header>
@@ -1471,7 +1489,7 @@ const EventScreenBody: React.FC = () => {
 
           <div className="scene-stack scrollbar-hide novel-scene-stack">
             {isCompactOutcome ? (
-              <OutcomeCopyReceipt summary={outcomeCopy.summary} bodyLines={outcomeCopy.bodyLines} />
+              <OutcomeCopyReceipt summary={outcomeCopy.summary} bodyLines={outcomeCopy.bodyLines} labelledBy="event-title" />
             ) : hasAuthoredSceneBlocks
               ? coreSceneBlocks.map((block, bIdx) => {
                   const speakerId = block.kind === "dialogue" ? block.speaker_id : undefined;
@@ -1619,7 +1637,7 @@ const EventScreenBody: React.FC = () => {
               const chips = chipList(choice, event, { stats, flags, inventory }, repeatVisit)
                 .map((chip) => deadlineLeads.has(choice.choice_id) && chip.tone === "time" ? { ...chip, value: chip.value.replace(/ · 기한까지 [\d.]+시간$/u, "") } : chip);
               const cardExpanded = chipsExpanded[choice.choice_id] === true;
-              const preview = strainDisplayName(choice.preview ?? "").trim();
+              const preview = withoutRepeatedLead(strainDisplayName(choice.preview ?? "").trim(), choice.label);
               const previewFirst = previewLead(preview);
               const previewRest = preview.slice(previewFirst.length).trim();
               const grantedNames = new Set((choice.effects ?? []).filter((effect) => effect.op === "grant_item").map((effect) => contentLoader.getItem(String(effect.target ?? "").replace(/^item:/u, ""))?.name_ko));
@@ -1691,7 +1709,7 @@ const EventScreenBody: React.FC = () => {
                     {/* a11y: a focusable control inside the card's button was flattened by screen readers and added a stray Tab stop, so the opener is a plain span: every chip is in the card's name, and keyboard focus shows them all. */}
                     {chipView.map((chip, chipIndex) => (
                       <span key={`${choice.choice_id}-${chip.label}-${chipIndex}`} className={`choice-chip choice-chip-${chip.tone}${chipIndex >= shownChips && !cardExpanded ? " choice-chip-extra" : ""}`}>
-                        <em>{chip.route ? withSubjectParticle(chip.label) : chip.label}</em>{chip.value}{chip.route && !endingShift && routeShiftEndingUse([chip.route]).state === "used" ? ". 결말이 달라질 수 있다" : null}
+                        <em>{chip.route ? "경로가" : chip.label}</em>{chip.value}{chip.route && !endingShift && routeShiftEndingUse([chip.route]).state === "used" ? ". 결말이 달라질 수 있다" : null}
                       </span>
                     ))}
                     {(foldedChips > 0 || (previewRest && (!isSinglePathCard || continueNeedsPreview))) && !cardExpanded ? (

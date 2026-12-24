@@ -276,6 +276,9 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   // Gamer review 56: a chapter result read 「작전 정산 / 제2장」 → 「작전 정산」 → 「검은 수로」 — the same words twice
   // and the chapter's name demoted to a subtitle. The eyebrow already says it is the settlement; the heading names the place.
   const title = ending?.title ?? chapter.title;
+  // r296: the settlement names the chapter that comes next; the outcome line above does not in every run.
+  const nextChapterNumber = Number(chapter.chapter_id.slice(-1)) + 1;
+  const nextTitle = isLastChapter ? undefined : contentLoader.getChapter(`CH0${nextChapterNumber}`)?.title;
   // "지도에서 보완" is only offered when something on the map can still be opened; otherwise the
   // button would drop the player onto a map with zero open routes and no way back.
   const canOpenSomethingOnMap = chapter.events.some((event) => !completedEvents.includes(event.event_id)
@@ -651,7 +654,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         {phase >= 1 && !isLastChapter && vitalsPeak >= 50 ? <p className="result-stats-limit" data-risk="high">부상이나 감염 위험이 100%가 되면 기록이 끝납니다.</p> : null}
         {phase >= 1 && !isLastChapter ? (
           <div className="result-next-note" data-part1-no-return="true">
-            <p className="result-no-return-note">다음 구역으로 넘어가면 이 구역으로 돌아올 수 없습니다.</p>
+            <p className="result-no-return-note">{nextTitle ? `다음은 제${nextChapterNumber}장 「${nextTitle}」입니다. 넘어가면 이 구역으로 돌아올 수 없습니다.` : "다음 구역으로 넘어가면 이 구역으로 돌아올 수 없습니다."}</p>
           </div>
         ) : null}
 

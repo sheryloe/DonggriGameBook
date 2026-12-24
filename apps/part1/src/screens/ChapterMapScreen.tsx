@@ -4,7 +4,7 @@ import { resolvePart1RuntimeAssetUrl } from "@donggrol/app-runtime/part1-assets"
 import { useGameStore } from "../store/gameStore";
 import type { MapNode } from "../types/game";
 import { contentLoader } from "../loaders/contentLoader";
-import { AXIS_VS_STAT_FIRST_MOVE_TAIL, AXIS_VS_STAT_SHORT, chapterLabel, routeShiftText, routeValueLabel, strainThresholdFromEndingTable, withTopicParticle } from "../utils/koreanLabels";
+import { AXIS_VS_STAT_FIRST_MOVE_TAIL, AXIS_VS_STAT_SHORT, chapterLabel, routeShiftText, routeValueLabel, strainThresholdFromEndingTable, withSubjectParticle, withTopicParticle } from "../utils/koreanLabels";
 import { AxisStatNote } from "../components/HUD";
 import { EndingCompass, goalBarText, goalNextStep, goalPlaceOf, ROUTE_MOVE_ENDING_NAMES_PHONE, RouteGoalPanel, routeMoveEndingLine, useRouteGoal } from "../components/EndingCompass";
 import { eventRunner } from "../engine/eventRunner";
@@ -1036,7 +1036,11 @@ export const ChapterMapScreen: React.FC = () => {
   const otherTaskHere = travelTarget && missedDeadlines.some((deadline) =>
     chapter.events.find((event) => event.event_id === deadline.completionEventId)?.node_id === travelTarget.node_id);
   const lateOnArrival = suggestedHoursLeft !== null && suggestedHoursLeft <= 0;
-  const arrivalNote = travelBlocked && mapNotice?.startsWith("이동 목표(")
+  // r296 (r295 evals A and C): eventRunner logs 「…의 사건은 열지 않았다. 현재 위치를 다시 누르면…」 wherever a move target passes a place, also where every scene is done. The map names the scene that is left, or says nothing; the bar alone says what to do next.
+  const leftHere = openableHere ? eventRunner.openableEvents(chapter, currentNode).find((event) => !store.completedEvents.includes(event.event_id)) : undefined;
+  const passedNote = Boolean(mapNotice?.startsWith("이동 목표(") && mapNotice.includes("열지 않았다"));
+  const arrivalNote = passedNote && !travelBlocked ? leftHere ? `이곳에 열지 않은 사건 ${withSubjectParticle(`「${leftHere.title}」`)} 남아 있다.` : null
+    : travelBlocked && mapNotice?.startsWith("이동 목표(")
     ? hasLocalEvent ? "이곳에 열 수 있는 사건이 있습니다." : "이곳에서 지금 열 수 있는 사건이 없습니다."
     : mapNotice?.includes("현재 위치를 다시 누르면") && !hasLocalEvent
     ? restHere ? "이곳에 열 사건은 없습니다. 은신처에서 쉴 수 있습니다." : "이곳에서 지금 열 수 있는 사건이 없습니다."
@@ -1189,17 +1193,17 @@ export const ChapterMapScreen: React.FC = () => {
     : [];
   const lastAxisText = lastChoiceReceipt
     ? lastAxisMoves.length > 0
-      ? `방금: ${lastAxisMoves.map((mutation) => routeShiftText(mutation.key, mutation.after, "바뀜")).join(" · ")}`
+      ? `방금: ${routeShiftText(lastAxisMoves)}`
       : null
     : null;
   // r244 (USER-20261206-P1-R244-FIRST-NOTE, r243 report ⑥-2): with the head folded the route line is not on the first screen (the bar under the window carries it only once the page has scrolled). When the choice just made moved a route
   // value, the folded row says so on a line of its own under the next action (same axis and value names as the route line; nothing when no value moved).
   const lastAxisFoldText = lastAxisMoves.length > 0
-    ? lastAxisMoves.map((mutation) => routeShiftText(mutation.key, mutation.after, "바뀜")).join(" · ")
+    ? routeShiftText(lastAxisMoves)
     : null;
   // r231: the one-sentence meaning of the axes that just moved (the facts are the 용어 풀이 「경로」: the ending table reads route values, a later choice overwrites them). Only at the first move in this browser.
   const lastAxisWhat = lastAxisMoves.length > 0 && !axisExplainedBefore
-    ? `${lastAxisMoves.map((mutation) => String(routeAxes.find(([, key]) => key === mutation.key)?.[0] ?? "").replace(/ 경로$/u, "")).join("·")} 경로가 바뀌면 결말이 달라질 수 있습니다. 뒤에 고른 카드가 다시 바꿀 수 있습니다. ${AXIS_VS_STAT_FIRST_MOVE_TAIL}`
+    ? `${lastAxisMoves.map((mutation) => String(routeAxes.find(([, key]) => key === mutation.key)?.[0] ?? "").replace(/ 경로$/u, "")).join("·")} 경로가 기울면 결말이 달라질 수 있습니다. 뒤에 고른 카드가 다시 바꿀 수 있습니다. ${AXIS_VS_STAT_FIRST_MOVE_TAIL}`
     : null;
   // r245 (USER-20261206-P1-R245-LARGE-TEXT-TERMS, rubric 10): the first time a route move changes how near an ending is, the line names the endings it brought closer or pushed away (EndingCompass.routeMoveEndingLine: the compass's own names,
   // no condition text). Once per browser, with a flag of its own: a first move that no ending reads (거래 경로 강행→대피 통로: only 「위조」 is a condition) draws no line and does not use the turn up. Afterwards the chapter result's
@@ -1227,10 +1231,11 @@ export const ChapterMapScreen: React.FC = () => {
     : requiredPlaces.places.length > 0
     ? `필수 목표 ${requiredPlaces.unfinished - requiredPlaces.closed}개 남음${requiredPlaces.closed ? ` · ${requiredPlaces.closed}개 놓침` : ""} · ${requiredPlaces.groups.join(" · ")}${blockedPlaces.length ? ` (현재 길 없음 · ${blockedPlaces.map((node) => node.name).join(" · ")})` : goalAndTargetDiffer && !requiredPlaces.places.includes(travelTarget!.name) ? ` / 이동 목표는 ${travelTarget!.name}(필수 아님)` : ""}`
     : null;
-  // r285: the button names the next place, so the folded head only counts; the places are listed once it is opened.
+  // r285: the button names the next place, so the folded head only counts. r296 (r295 evals A and C): with two or more left it lists them again, and the row leaves the count to this line.
+  const manyPlaces = requiredPlaces.places.length > 1;
   const requiredPlacesShort = !noGoalsLeft && blockedPlaces.length === 0 && requiredPlaces.places.length > 0 ? `필수 목표 ${requiredPlaces.unfinished - requiredPlaces.closed}개 남음${requiredPlaces.closed ? ` · ${requiredPlaces.closed}개 놓침` : ""}` : null;
   // r275: with the head folded the goal is said once, in the 「다음 행동」 row. The line under it stays when it carries something the row does not (a goal lost, no road to it).
-  const goalInRow = headFolded && Boolean(goalLead && goalPlace && suggestedNode) && goalWord === "필수 목표" && !noGoalsLeft && requiredPlaces.closed === 0 && blockedPlaces.length === 0;
+  const goalInRow = headFolded && Boolean(goalLead && goalPlace && suggestedNode) && goalWord === "필수 목표" && !noGoalsLeft && !manyPlaces && requiredPlaces.closed === 0 && blockedPlaces.length === 0;
   // r260: a press on the current place opens eventRunner's first scene there. When that is a finished search, the press spends an extra search whichever card is picked (walking in does not open it).
   const firstHere = eventRunner.openableEvents(chapter, currentNode)[0];
   const searchHere = !targetIsHere && !restHere && Boolean(firstHere && store.completedEvents.includes(firstHere.event_id));
@@ -1548,7 +1553,7 @@ export const ChapterMapScreen: React.FC = () => {
             {/* Next to the board: arriving on a phone scrolls the top of this header under the HUD. */}
             {compactMap ? goalRow : null}
             {compactMap ? restAdviceBox : null}
-            {requiredPlacesLine && !goalInRow && !(compactMap && restTip) ? <p className="map-required-places" data-map-required-places="true">{headFolded && requiredPlacesShort ? requiredPlacesShort : requiredPlacesLine}</p> : null}
+            {requiredPlacesLine && !goalInRow && !(compactMap && restTip) ? <p className="map-required-places" data-map-required-places="true">{headFolded && requiredPlacesShort && !manyPlaces ? requiredPlacesShort : requiredPlacesLine}</p> : null}
             <p id="map-route-help">밝은 구역 = 이동 · 「이곳 사건 열기」 = 이곳의 사건·휴식·추가 탐색</p>
             <details id="map-help-fold" className="map-help-fold tactical-frame" data-map-help-fold="true" onToggle={(toggle) => { if ((toggle.currentTarget as HTMLDetailsElement).open) setHelpFoldOpens((count) => count + 1); }}>
               <summary role="button">이동 규칙 더 보기</summary>

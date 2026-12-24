@@ -4,7 +4,7 @@ import { useGameStore } from "../store/gameStore";
 import { describeConditions } from "../engine/conditions";
 import { buildLastChoiceSelectorModel, type LastChoiceSelectorRow } from "../utils/lastChoiceSelector";
 import { resolveChoiceTargetLabel } from "../utils/choiceEconomy";
-import { choiceCardLabel } from "../utils/deadlineEventPolicy";
+import { choiceCardLabel, settledWords } from "../utils/deadlineEventPolicy";
 import { routeAxisLabel, routeShiftText, routeValueLabel } from "../utils/koreanLabels";
 import { questDisplayTitle } from "../utils/survival";
 import "../styles/receipt-polish.css";
@@ -85,7 +85,7 @@ export const LastChoiceReceiptPanel: React.FC = () => {
   const receiptSequence = model.receipt?.sequence ?? null;
   useEffect(() => { setCollapsed(true); setExpanded(false); }, [receiptSequence]);
   if (!model.receipt || model.stale) return null;
-  const choiceLabel = choiceCardLabel(model.receipt.choiceId, model.receipt.choiceLabel);
+  const choiceLabel = settledWords(model.receipt.choiceId, state)?.label ?? choiceCardLabel(model.receipt.choiceId, model.receipt.choiceLabel);
   const rows = expanded ? model.allRows : model.rows;
   const open = collapsed === false;
   const axisRow = model.allRows.find((row) => row.kind === "axes");
@@ -108,7 +108,7 @@ export const LastChoiceReceiptPanel: React.FC = () => {
     ? axisRow.mutations
       .filter((mutation) => routeAxisLabel(mutation.key) && mutation.before !== mutation.after && typeof mutation.after === "string")
       .slice(0, 2)
-      .map((mutation) => routeShiftText(mutation.key, mutation.after, "바뀜"))
+      .map((mutation) => routeShiftText([mutation]))
       .join(" · ")
     : "";
   return (

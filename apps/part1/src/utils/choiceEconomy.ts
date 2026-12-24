@@ -1,6 +1,6 @@
 import type { Choice, Effect, GameEvent, GameState } from "../types/game";
 import { shouldApplyEffect } from "../engine/effectConditions";
-import { routeAxisLabel, routeValueLabel, withDirectionParticle } from "./koreanLabels";
+import { routeAxisLabel, routeValueLabel } from "./koreanLabels";
 
 export type ChoiceEconomyChip = { label: string; value: string; tone: "gain" | "cost" | "time" | "axis"; /** Set on a chip that names a route's new value; the card reads label and value as one clause. */ route?: { key: string; before: unknown; after: unknown } };
 
@@ -50,7 +50,7 @@ export function resolveChoiceEffectChips(
     if ((effect.op === "set_value" || effect.op === "set_route") && routeAxisLabel(target)) {
       const before = state.stats?.[target];
       const after = effect.value;
-      if (before !== after) chips.push({ label: routeAxisLabel(target) ?? target, value: `${withDirectionParticle(`「${routeValueLabel(after)}」`)} 바뀐다`, tone: "axis", route: { key: target, before, after } });
+      if (before !== after) chips.push({ label: routeAxisLabel(target) ?? target, value: `${routeValueLabel(after)} 쪽으로 기운다`, tone: "axis", route: { key: target, before, after } });
       continue;
     }
     const itemLabel = effect.op === "remove_item" || effect.op === "grant_item" || effect.op === "grant_loot_table" ? labelForItem(target) : null;

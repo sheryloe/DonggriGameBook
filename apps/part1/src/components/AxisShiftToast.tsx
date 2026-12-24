@@ -102,7 +102,7 @@ export const AxisShiftToast: React.FC = () => {
     if (!mutations.length) return;
     const use = routeShiftEndingUse(mutations);
     if (use.state === "unused") return;
-    setMessage({ key: receipt.sequence, text: mutations.map((mutation) => `${routeShiftText(mutation.key, mutation.after, "바뀌었다")}.`).join(" "), note: use.state === "used" ? "결말이 달라질 수 있다." : "" });
+    setMessage({ key: receipt.sequence, text: `${routeShiftText(mutations)}.`, note: use.state === "used" ? "결말이 달라질 수 있다." : "" });
     setExpiredOn(null);
     if (hideTimerRef.current !== null) window.clearTimeout(hideTimerRef.current);
     // Two parts (shift + ending note): 4.2 s to read them (was 2.6 s for one).

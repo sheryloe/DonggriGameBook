@@ -225,6 +225,8 @@ function successStaminaCost(preview: EncounterPatternPreview, stamina: number): 
 
 /** r295: from this much noise a failure's noise is named on the folded card. */
 const LOUD_FAILURE_NOISE = 10;
+/** r296 (r295 eval A): from this much more stamina than a success takes, a failure's stamina is named on the folded card (「기력 −8」 went 97 to 80 on a failure). */
+const HEAVY_FAILURE_STAMINA = 5;
 
 /** The folded card's numbers: the price of a success, everything a failure costs with the run-ending gauges first, and the fatal chance on its own. */
 function keyCostLine(preview: EncounterPatternPreview, stats: Record<string, unknown>, gaugeMax: number, pressureNow: number) {
@@ -260,7 +262,8 @@ function keyCostLine(preview: EncounterPatternPreview, stats: Record<string, unk
   const second = Number(others.length ? amount(others[0]) : 0);
   const loud = noiseGain >= LOUD_FAILURE_NOISE && noiseGain >= second * 2 && injuryAfter < 80 && infectionAfter < 80 ? others.find((entry) => entry.startsWith("소음")) : undefined;
   const top = [...(worst ? [worst] : []), ...(loud ? [loud] : others)].slice(0, 2);
-  return { top, stamina: price > 0 && left < 30 ? (left <= 0 ? "탈진" : `남음 ${left}`) : null, left, failure, worst, fatal, fatalWorst: fatalPercent(Math.max(fatalChance, partial)), fatalShown: Math.max(fatalChance, partial) >= 0.01, price };
+  const heavyStamina = staminaLoss - price >= HEAVY_FAILURE_STAMINA ? `기력 −${staminaLoss}` : null;
+  return { top, heavyStamina, heavyStaminaGap: staminaLoss - price, amount, stamina: price > 0 && left < 30 ? (left <= 0 ? "탈진" : `남음 ${left}`) : null, left, failure, worst, fatal, fatalWorst: fatalPercent(Math.max(fatalChance, partial)), fatalShown: Math.max(fatalChance, partial) >= 0.01, price };
 }
 
 /** r275: whether this card can end the record from the gauges as they stand, by the cost of a partial result or of a failure. */
@@ -1413,7 +1416,7 @@ const BattleEncounter: React.FC = () => {
               <p className="eyebrow">중대 감염체 · {chapterLabel(currentChapterId)}</p>
               <strong>{enemyName}</strong>
               <span>{bossRule ?? "다 쓰러뜨리지 않아도 됩니다. 길이 열리면 빠져나갑니다."}</span>
-              <small>누르면 바로 시작</small>
+              <small>압박을 0%로 내리면 길이 열린다 · 누르면 시작</small>
             </div>
           ) : null}
           {settlement && !settlement.success ? (
@@ -1438,7 +1441,7 @@ const BattleEncounter: React.FC = () => {
             </div>
           ) : settlement ? (
             <div className="encounter-settlement tactical-frame" role="button" tabIndex={0} ref={focusSettlement} data-part1-encounter-settlement="escaped" onClick={skipSettlement} onKeyDown={(keyEvent) => { if (keyEvent.key === "Enter" || keyEvent.key === " ") { keyEvent.preventDefault(); skipSettlement(); } }}>
-              <p className="eyebrow">이탈 정산</p>
+              <p className="eyebrow">이탈 정산{isBoss ? " · 압박 0%, 길이 열렸다" : ""}</p>
               {settlement.cause ? <p className="encounter-settlement-cause" data-part1-settlement-cause="true">{settlement.cause}</p> : null}
               {lastBeat ? <p className="encounter-settlement-beat" data-part1-settlement-beat="true">{lastBeat}</p> : null}
               {settlement.tally.success + settlement.tally.partial + settlement.tally.failure > 0 ? (
@@ -1530,7 +1533,7 @@ const BattleEncounter: React.FC = () => {
           ) : null}
           {!settlement && (autoRun || autoLog.length > 0 || autoNote || highVital) ? (
             <div className="encounter-auto-panel" role="status" aria-live="polite" data-part1-auto-panel={autoRun ? "running" : "stopped"}>
-              {highVital && !autoNote?.includes(highVital) ? <p className="encounter-auto-vitals" data-part1-auto-vitals="true">{highVital} · 80% 이상이면 자동 진행을 멈춥니다. 직접 고르세요.</p> : null}
+              {highVital && !autoNote?.includes(highVital) ? <p className="encounter-auto-vitals" data-part1-auto-vitals="true">{highVital} · 직접 고르세요.</p> : null}
               {autoLog.length > 0 ? <ol className="encounter-auto-log" data-part1-auto-log="true">{autoLog.map((line, index) => <li key={`${autoRoundsRef.current}-${index}-${line}`}>{line}</li>)}</ol> : null}
               {autoRun || autoNote ? <p className="encounter-auto-note" data-part1-auto-note={autoRun ? "running" : "stopped"}>{autoRun ? `자동 진행 중${autoNote ? ` · ${autoNote}` : ""}` : autoNote}</p> : null}
               {autoRun ? <button type="button" className="encounter-detail-toggle encounter-auto-skip" data-part1-auto-skip="true" onClick={skipAutoWaits}>건너뛰기</button> : null}
@@ -1575,6 +1578,11 @@ const BattleEncounter: React.FC = () => {
               const gain = dangerous && !exposed ? null : recoveryDropLabel(recoveryAfter);
               // r290: five numbers at most on a face: chance, the stamina a success takes, two costs of a failure, the fatal chance. A card that heals gives up its second cost when it can also be fatal.
               const failureShown = key.top.slice(0, gain && key.fatalShown && !exposed ? 1 : 2);
+              // r296: the heavy stamina loss takes a free place; with none left it takes the second one when that cost is the smaller number and not the noise.
+              if (key.heavyStamina && !exposed && !failureShown.includes(key.heavyStamina)) {
+                if (failureShown.length + 1 + (key.price > 0 ? 1 : 0) + (gain ? 1 : 0) + (key.fatalShown ? 1 : 0) < 5) failureShown.push(key.heavyStamina);
+                else if (failureShown.length === 2 && !failureShown[1].startsWith("소음") && key.amount(failureShown[1]) < key.heavyStaminaGap) failureShown[1] = key.heavyStamina;
+              }
               const staminaNote = key.price > 0 ? `기력 −${key.price}${!key.stamina ? "" : key.left <= 0 ? " (바닥남)" : " (얼마 안 남음)"}` : null;
               const trait = affordable ? traitLabel({ ends: !escapeReach ? null : escapeReach === "성공하면 이탈" ? "sure" : "maybe", risky: dangerous || worstFailure, lightest: lightestFailureId === pattern.id, quiet: quiet > 0, heals: Boolean(recoveryAfter) }) : null;
               const cardTags = bossWeakness || opensWeakness ? (
@@ -1623,11 +1631,12 @@ const BattleEncounter: React.FC = () => {
           <div className="encounter-buttons-head" data-auto-running={autoRun ? "true" : undefined}>
             {/* UI polish: one toggle folds every card; the label says what it will do, aria-expanded says the state. */}
             <span className="encounter-head-actions">
-              <button type="button" className="encounter-detail-toggle encounter-auto-toggle" data-part1-auto-run={autoRun ? "on" : "off"} aria-pressed={autoRun} disabled={!autoRun && Boolean(autoStartBlockedBy())} title={autoRun ? "자동 진행을 멈추고 직접 고릅니다" : (autoStartBlockedBy() ?? "라운드마다 지금 손패에서 성공률이 가장 높은 카드를 대신 고릅니다(같으면 실패했을 때 잃는 게 작은 쪽). 기력 0이면 먼저 「숨 고르기」를 한 번 씁니다(압박이 늘 수 있습니다). 그 뒤에도 고를 카드가 없으면 숨 고르기 전에 멈춥니다. 다른 카드가 없으면 이미 읽은 관찰 카드를 다시 고릅니다. 실패 시 치명 5% 이상인 카드는 뒤로 미루고, 그런 카드뿐이면 그중 성공률이 가장 높은 카드를 고릅니다(보스 카드는 대개 여기에 듭니다). 치명 20% 이상인 카드나 물자를 쓰는 카드만 남으면 멈추고 직접 고르게 합니다. 부상이나 감염 위험이 80% 이상일 때, 또는 30라운드를 넘기기 전에도 멈춥니다.")} data-part1-auto-first={bossFirstFold ? "true" : undefined} aria-describedby={bossFirstFold ? "bp-auto-why" : undefined} onClick={toggleAutoRun}>{autoRun ? "자동 진행 멈추기" : bossFirstFold ? "자동 진행 첫 카드 뒤" : "이 교전 자동 진행"}</button>
+              <button type="button" className="encounter-detail-toggle encounter-auto-toggle" data-part1-auto-run={autoRun ? "on" : "off"} aria-pressed={autoRun} disabled={!autoRun && Boolean(autoStartBlockedBy())} title={autoRun ? "자동 진행을 멈추고 직접 고릅니다" : (autoStartBlockedBy() ?? "라운드마다 지금 손패에서 성공률이 가장 높은 카드를 대신 고릅니다(같으면 실패했을 때 잃는 게 작은 쪽). 기력 0이면 먼저 「숨 고르기」를 한 번 씁니다(압박이 늘 수 있습니다). 그 뒤에도 고를 카드가 없으면 숨 고르기 전에 멈춥니다. 다른 카드가 없으면 이미 읽은 관찰 카드를 다시 고릅니다. 실패 시 치명 5% 이상인 카드는 뒤로 미루고, 그런 카드뿐이면 그중 성공률이 가장 높은 카드를 고릅니다(보스 카드는 대개 여기에 듭니다). 치명 20% 이상인 카드나 물자를 쓰는 카드만 남으면 멈추고 직접 고르게 합니다. 부상이나 감염 위험이 80% 이상일 때, 또는 30라운드를 넘기기 전에도 멈춥니다.")} data-part1-auto-first={bossFirstFold ? "true" : undefined} aria-describedby={!autoRun ? "bp-auto-why" : undefined} onClick={toggleAutoRun}>{autoRun ? "자동 진행 멈추기" : bossFirstFold ? "자동 진행 첫 카드 뒤" : "이 교전 자동 진행"}</button>
               <button type="button" className="encounter-detail-toggle" data-part1-encounter-detail={detailMode} aria-expanded={detailMode === "full"} onClick={() => setDetailMode((mode) => (mode === "full" ? "compact" : "full"))}>{detailMode === "full" ? "수치 접기" : "수치 펼치기"}</button>
             </span>
           </div>
-          {isBoss && !settlement && threatPressure > 0 && (!bossCardSeen || roundsPlayedRef.current === 0) ? <p id="bp-auto-why" className={bossFirstFold ? "encounter-head-note sr-only" : "encounter-head-note"} aria-hidden={bossFirstFold ? true : undefined} data-part1-auto-why={bossFirstFold ? "label" : "true"}>보스전은 규칙을 읽고 첫 라운드를 직접 고릅니다.</p> : null}
+          {/* r296 (r295 eval C): when the auto run stops was only in the button's title. */}
+          {!settlement && !autoRun && threatPressure > 0 ? <p id="bp-auto-why" className={bossFirstFold ? "encounter-head-note sr-only" : "encounter-head-note"} aria-hidden={bossFirstFold ? true : undefined} data-part1-auto-why={bossFirstFold ? "label" : "true"}>{isBoss && (!bossCardSeen || roundsPlayedRef.current === 0) ? "보스전 첫 카드는 직접 고릅니다. 자동 진행은 부상이나 감염 위험이 80% 이상이면 멈춥니다." : "자동 진행은 부상이나 감염 위험이 80% 이상이거나 고를 카드가 없으면 멈춥니다."}</p> : null}
           {battleNote && !settlement ? (
             <div className="encounter-head-note-fold" data-part1-battle-guide="true">
               <button type="button" className="encounter-head-note-toggle" aria-expanded={battleNoteOpen} aria-controls="encounter-battle-guide" onClick={() => setBattleNoteOpen((value) => !value)}>

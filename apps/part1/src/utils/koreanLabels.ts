@@ -88,9 +88,9 @@ export function routeAxisLabel(key: string): string | null {
   return ROUTE_AXIS_LABELS[key] ?? null;
 }
 
-/** One route shift as a whole clause (r275): 「거래 경로가 「강행」으로 바뀐다」. `ending` = how the clause closes where it stands. */
-export function routeShiftText(key: string, after: unknown, ending = "바뀐다"): string {
-  return `${withSubjectParticle(routeAxisLabel(key) ?? "경로")} ${withDirectionParticle(`「${routeValueLabel(after)}」`)} ${ending}`;
+/** The moved routes as one clause. r296 (r295 evals B and C): 「구조 경로가 「구조」로 바뀌었다」 said one word twice; r270's 「구조 쪽으로」 read easier. Card, result, toast and map share it. */
+export function routeShiftText(shifts: ReadonlyArray<{ after: unknown }>, ending = "기울었다"): string {
+  return `경로가 ${shifts.map((shift) => routeValueLabel(shift.after)).join("·")} 쪽으로 ${ending}`;
 }
 
 export function routeValueLabel(value: unknown): string {
@@ -222,8 +222,8 @@ export const TERM_GUIDE: readonly TermGuideEntry[] = [
     key: "route",
     label: "경로",
     chips: ["진실 경로", "통제 경로", "구조 경로", "거래 경로"],
-    short: "경로는 진실·통제·구조·거래 넷입니다. 카드에 「진실 경로가 「침묵」으로 바뀐다」고 적혀 있으면 결말이 달라질 수 있습니다. 뒤에 고른 카드가 다시 바꿀 수 있습니다.",
-    body: () => "경로는 진실·통제·구조·거래 넷이고, 넷이 어떻게 정해졌는지에 따라 결말이 갈립니다. 진실 경로는 「진실」이나 「침묵」으로 정해집니다. 뒤에 고른 카드가 다시 바꿀 수 있습니다. 「노리는 길」은 닿고 싶은 결말 하나를 골라 둔 것입니다. 지금 경로는 지도에서 볼 수 있고, 「진실 경로 +1」의 뜻은 설정에 있습니다.",
+    short: "경로는 진실·통제·구조·거래 넷입니다. 카드에 「경로가 침묵 쪽으로 기운다」고 적혀 있으면 결말이 달라질 수 있습니다. 뒤에 고른 카드가 다시 바꿀 수 있습니다.",
+    body: () => "경로는 진실·통제·구조·거래 넷이고, 넷이 어떻게 정해졌는지에 따라 결말이 갈립니다. 진실 경로는 「진실」이나 「침묵」, 통제 경로는 「통제 유지」나 「통제 회피」로 정해집니다. 결말 글의 「우회 회선」은 「통제 회피」를 고른 자리에서 나옵니다. 뒤에 고른 카드가 다시 바꿀 수 있습니다. 「노리는 길」은 닿고 싶은 결말 하나를 골라 둔 것입니다. 지금 경로는 지도에서 볼 수 있고, 「진실 경로 +1」의 뜻은 설정에 있습니다.",
   },
   {
     key: "pressure",
