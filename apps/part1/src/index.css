@@ -1802,8 +1802,8 @@ input:focus-visible {
   color: var(--accent-color);
 }
 
+/* No opacity: 0 here: fill-mode both already hides the card before it enters, and a rule that swaps the animation (.choice-list-boss) would leave it invisible. */
 .choice-card.fx-choice-enter {
-  opacity: 0;
   animation: fx-choice-enter 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
