@@ -628,3 +628,19 @@ main.event-screen .choice-card .choice-ending-shift[data-choice-ending-shift="fa
   .event-choice-band .event-choice-band-go { text-align: center; }
   .event-screen .event-inline-band .event-inline-band-go { justify-content: center; }
 }
+
+/* ===== r287 ===== */
+/* A scene may hold one more paragraph (an earlier choice coming back). On a phone the empty space above the title goes, and at 320px the lines stand a little closer, so the first card is not pushed down. */
+@media (max-width: 480px) {
+  main.event-screen .event-layout.novel-event-layout { padding-top: 4px !important; }
+}
+@media (max-width: 340px) {
+  main.event-screen.screen-container { padding-top: 0 !important; }
+  main.event-screen .event-layout.novel-event-layout { padding-top: 0 !important; }
+  main.event-screen .event-copy.event-copy { padding-block: 8px 6px !important; }
+  main.event-screen .event-copy .novel-event-header { gap: 2px; }
+  main.event-screen .event-layout.novel-event-layout > .event-copy { gap: 4px; }
+  main.event-screen .event-copy .novel-event-header .event-title.event-title { font-size: 1.7rem; line-height: 1.1; }
+  main.event-screen .event-copy .scene-stack.novel-scene-stack { gap: 6px; }
+  main.event-screen .event-copy .scene-block p { line-height: 1.55; }
+}

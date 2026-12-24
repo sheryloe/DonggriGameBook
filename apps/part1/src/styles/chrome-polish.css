@@ -548,7 +548,11 @@
 .player-settings-panel .player-settings-close:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 .part1-app .player-settings-panel .audio-mixer-row { min-height: 44px; }
 .part1-app .player-settings-panel .audio-mixer-row:has(input[type="checkbox"]) { cursor: pointer; }
-.player-settings-panel .audio-mixer-row input[type="checkbox"] { width: 24px; height: 24px; }
+/* r290: the box itself is the 44px target (it was 24px wide in a 44px row); the mark is drawn inside it, as on the first-visit guide. */
+.part1-app .player-settings-panel .audio-mixer-row input[type="checkbox"] { appearance: none; -webkit-appearance: none; display: grid; place-content: center; width: 44px; min-width: 44px; height: 44px; margin: 0; border: 0; background: transparent; cursor: pointer; }
+.player-settings-panel .audio-mixer-row input[type="checkbox"]::before { content: ""; width: 22px; height: 22px; border: 1px solid var(--line-strong); border-radius: 4px; background: rgba(255, 255, 255, 0.04); }
+.player-settings-panel .audio-mixer-row input[type="checkbox"]:checked::before { background: var(--accent-color); box-shadow: inset 0 0 0 3px rgba(5, 7, 8, 0.78); }
+.player-settings-panel .audio-mixer-row input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -4px; }
 .player-settings-panel .settings-credits__body a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 @media (max-width: 640px), (max-height: 500px) {
   .part1-app .audio-mixer-shell:has(.player-settings-panel) { z-index: 1200; opacity: 1; }
@@ -593,7 +597,7 @@
 .result-screen .route-goal[data-part1-goal-ask] .route-goal__fold > summary > .fold-word { padding: 8px 14px; border: 1px solid var(--gold-color); color: var(--gold-color); font-weight: 800; }
 .route-goal__fold > summary > .route-goal__gate { grid-area: 3 / 1 / 4 / 2; flex-basis: 100%; color: var(--gold-color); }
 .route-goal .ending-compass-fold__body { padding: 0 14px 14px; }
-.route-goal__text em { margin-left: 8px; color: var(--gold-color); font-size: 0.86em; font-style: normal; font-weight: 700; white-space: nowrap; }
+.route-goal__text em { margin-left: 8px; color: var(--gold-color); font-size: max(0.86em, 12.5px); font-style: normal; font-weight: 700; white-space: nowrap; }
 @media (max-width: 480px) {
   .map-screen .route-goal__fold > summary { padding-block: 6px; }
 }

@@ -58,9 +58,15 @@
 .result-screen--ending .ending-next [data-part1-final-record-saved] { margin-top: 0 !important; }
 .result-screen--ending .ending-next .resume-abandon-confirm { margin: 0; }
 
-/* Snapshots: three short cards, compact. */
-.result-screen--ending [data-testid="part1-ending-result-snapshots"] { margin-top: 0 !important; }
-.result-screen--ending [data-testid="part1-ending-result-snapshots"] article p { font-size: 0.9rem; line-height: 1.6; word-break: keep-all; }
+/* r289: three earlier choices as they stand now, one under the other (beside each other from 721px). */
+.result-screen--ending .ending-returning { display: grid; gap: 12px; margin: 0 0 20px !important; border: 1px solid color-mix(in srgb, var(--ending-accent) 28%, transparent); background: rgba(0, 0, 0, 0.44); }
+.result-screen--ending .ending-returning h2 { margin: 0; }
+.result-screen--ending .ending-returning h3 { margin: 0; color: var(--ending-accent); font-size: 0.95rem; line-height: 1.4; }
+.result-screen--ending .ending-returning p { margin: 2px 0 0; color: var(--text-main); font-size: 1rem; line-height: 1.65; word-break: keep-all; }
+@media (min-width: 721px) {
+  .result-screen--ending .ending-returning { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 20px; }
+  .result-screen--ending .ending-returning h2 { grid-column: 1 / -1; }
+}
 
 /* The current ending is marked. Let each unseen hint wrap in full. */
 .result-screen--ending .ending-gallery-list li[data-ending-current="true"] { border-color: var(--ending-accent); background: color-mix(in srgb, var(--ending-accent) 10%, transparent); }

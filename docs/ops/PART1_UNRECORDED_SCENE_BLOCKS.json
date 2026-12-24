@@ -1,0 +1,351 @@
+{
+  "schema": "donggrol.p1_unrecorded_scene_blocks.v1",
+  "approval": "user 2026-12-23: lines without a recording are allowed",
+  "source": "tools/p1-lanes/content/r286_returning_scenes.json",
+  "blocks": [
+    {
+      "block_id": "EV_CH02_MARKET_SWEEP_r286_broadcast_kept",
+      "event_id": "EV_CH02_MARKET_SWEEP",
+      "kind": "narration",
+      "line_sha256": [
+        "2c4871ed1d62a5f51b2b7612a4164daefc1dde6b5547f3bdf51299a368295365"
+      ]
+    },
+    {
+      "block_id": "EV_CH02_MARKET_SWEEP_r286_broadcast_cut",
+      "event_id": "EV_CH02_MARKET_SWEEP",
+      "kind": "narration",
+      "line_sha256": [
+        "55d68f351cc7aa17ddb715731a28ac311fed0cafcfc50f801eb5cc3fcdbbe2b2"
+      ]
+    },
+    {
+      "block_id": "EV_CH02_MARKET_SWEEP_r286_rooftop_lure",
+      "event_id": "EV_CH02_MARKET_SWEEP",
+      "kind": "narration",
+      "line_sha256": [
+        "226dc80200dd217a2ddcea1c6b15a3e81a31048fc312891304d300bfe3218fd8"
+      ]
+    },
+    {
+      "block_id": "EV_CH02_MARKET_BACKALLEY_r286_noah_escort",
+      "event_id": "EV_CH02_MARKET_BACKALLEY",
+      "kind": "narration",
+      "line_sha256": [
+        "f850deb0cd634ec050f1dce4847af63baeed0fbd4c932e4bedb76baebb0d4ebd"
+      ]
+    },
+    {
+      "block_id": "EV_CH02_MARKET_BACKALLEY_r286_noah_apart",
+      "event_id": "EV_CH02_MARKET_BACKALLEY",
+      "kind": "narration",
+      "line_sha256": [
+        "1f83dd1bce6470fa649c89db5b4d0267777b794bb3d4152d1de89862144437bb"
+      ]
+    },
+    {
+      "block_id": "EV_CH02_COLD_STORAGE_r286_archive_opened",
+      "event_id": "EV_CH02_COLD_STORAGE",
+      "kind": "narration",
+      "line_sha256": [
+        "17d187db06510307b7d896b13b788a74b63cb75bacd0d92d9b48ac822a363f6b"
+      ]
+    },
+    {
+      "block_id": "EV_CH02_COLD_STORAGE_r286_archive_skipped",
+      "event_id": "EV_CH02_COLD_STORAGE",
+      "kind": "narration",
+      "line_sha256": [
+        "dc97ef86cc10c1293c23f71f0583aa1f92c14c5918bcc629b616c73a0f7e733c"
+      ]
+    },
+    {
+      "block_id": "EV_CH03_BASEMENT_MEET_r286_gate_opened",
+      "event_id": "EV_CH03_BASEMENT_MEET",
+      "kind": "narration",
+      "line_sha256": [
+        "a299edb185ecf61c78f2be3db92bd50f8ffb2002d591437db7946027ddbb667f"
+      ]
+    },
+    {
+      "block_id": "EV_CH03_BASEMENT_MEET_r286_gate_closed",
+      "event_id": "EV_CH03_BASEMENT_MEET",
+      "kind": "narration",
+      "line_sha256": [
+        "295a71ec2e85edbff51e29b0128b70df945e08c7fa9735cc085c60c68c528942"
+      ]
+    },
+    {
+      "block_id": "EV_CH03_BLACKOUT_REPAIR_r286_sluice_prepared",
+      "event_id": "EV_CH03_BLACKOUT_REPAIR",
+      "kind": "narration",
+      "line_sha256": [
+        "470dd3b539a0c8d9b66031940fde2bd909024499d558a49f80d5eacb0e53bd2b"
+      ]
+    },
+    {
+      "block_id": "EV_CH03_BLACKOUT_REPAIR_r286_sluice_rushed",
+      "event_id": "EV_CH03_BLACKOUT_REPAIR",
+      "kind": "narration",
+      "line_sha256": [
+        "53885fd4d2e1d55905a9d6c7f0623aaaf2777f43d1465b10168949212310f419"
+      ]
+    },
+    {
+      "block_id": "EV_CH03_RESCUE_DETOUR_r286_callsign_shared",
+      "event_id": "EV_CH03_RESCUE_DETOUR",
+      "kind": "narration",
+      "line_sha256": [
+        "0ba721ae9d9266b15a62110e7ed88b728671057e94173d22676099c298043dbf"
+      ]
+    },
+    {
+      "block_id": "EV_CH03_RESCUE_DETOUR_r286_callsign_unasked",
+      "event_id": "EV_CH03_RESCUE_DETOUR",
+      "kind": "narration",
+      "line_sha256": [
+        "6a09d9e6ab133f7d9c470fe2d87516c69d94ef981e424302dfec2c4b40ea1843"
+      ]
+    },
+    {
+      "block_id": "EV_CH03_UPPER_NEGOTIATION_r286_boat_fare",
+      "event_id": "EV_CH03_UPPER_NEGOTIATION",
+      "kind": "narration",
+      "line_sha256": [
+        "f8a269fe10ebcd245ad80866bc257d4e165c55d9049868809ee111b4cce6f1ac"
+      ]
+    },
+    {
+      "block_id": "EV_CH03_UPPER_NEGOTIATION_r286_land_water",
+      "event_id": "EV_CH03_UPPER_NEGOTIATION",
+      "kind": "narration",
+      "line_sha256": [
+        "70513317a560b2ca2f65a2248e61cf340aab5ccaa037101a43b355d0a3fc6048"
+      ]
+    },
+    {
+      "block_id": "EV_CH03_SKYBRIDGE_ACCESS_r286_white_rope",
+      "event_id": "EV_CH03_SKYBRIDGE_ACCESS",
+      "kind": "narration",
+      "line_sha256": [
+        "c6eae2479b6e6c8ee33affb2f43bf7fc72fe624c2d3bc24a38f9484816b13fc5"
+      ]
+    },
+    {
+      "block_id": "EV_CH03_SKYBRIDGE_ACCESS_r286_full_bag",
+      "event_id": "EV_CH03_SKYBRIDGE_ACCESS",
+      "kind": "narration",
+      "line_sha256": [
+        "00c6d159f1c8d21abda89f5b1e7fa3696b4d0852cd7b7f52862e5c4263b72a59"
+      ]
+    },
+    {
+      "block_id": "EV_CH03_EXTRACTION_r286_kang_radio",
+      "event_id": "EV_CH03_EXTRACTION",
+      "kind": "narration",
+      "line_sha256": [
+        "5ca54b5cf03fbab41a31ee9dd6e9aaa8a56e9f2078fad0c67b23faa6dd828a82"
+      ]
+    },
+    {
+      "block_id": "EV_CH03_EXTRACTION_r286_kang_manuscript",
+      "event_id": "EV_CH03_EXTRACTION",
+      "kind": "narration",
+      "line_sha256": [
+        "66041ec6ae893414eea8aae403fa697e9c41be1a2b0ef041e7a5a24d7748b714"
+      ]
+    },
+    {
+      "block_id": "EV_CH04_ENTRY_r286_upper_side",
+      "event_id": "EV_CH04_ENTRY",
+      "kind": "narration",
+      "line_sha256": [
+        "eea3a02a50cb1796c72e7d8e0cb8945c7132a7df6a4925f8dc39bb5c340fbf2d"
+      ]
+    },
+    {
+      "block_id": "EV_CH04_ENTRY_r286_lower_side",
+      "event_id": "EV_CH04_ENTRY",
+      "kind": "narration",
+      "line_sha256": [
+        "d83949106e4e9a8be78d520a7a717a699cf16d2af7dc1b50dba921c82c62603f"
+      ]
+    },
+    {
+      "block_id": "EV_CH04_ENTRY_r286_two_seals",
+      "event_id": "EV_CH04_ENTRY",
+      "kind": "narration",
+      "line_sha256": [
+        "0a50b94b0cf49cc04f05b35c9315c5a3d759cf2438bdc4461c7feaf19a80bf8e"
+      ]
+    },
+    {
+      "block_id": "EV_CH04_LOBBY_MEET_r286_pulled_up",
+      "event_id": "EV_CH04_LOBBY_MEET",
+      "kind": "narration",
+      "line_sha256": [
+        "c2d6a5ee44f6bdc0c8a24c3e77256ede7de6b80989eae6d3b086b9ceb94ecc1f"
+      ]
+    },
+    {
+      "block_id": "EV_CH04_LOBBY_MEET_r286_low_path",
+      "event_id": "EV_CH04_LOBBY_MEET",
+      "kind": "narration",
+      "line_sha256": [
+        "7be78f14e6fe7cfc4003c188f4914b34b8de4a6da311a815ec1d68f61867e315"
+      ]
+    },
+    {
+      "block_id": "EV_CH04_PRE_BOSS_CHECK_r286_people_first",
+      "event_id": "EV_CH04_PRE_BOSS_CHECK",
+      "kind": "narration",
+      "line_sha256": [
+        "4042ea8dee93716a7f22577db8f576aa17c822e9c1d6dd49634ef334dc260e54"
+      ]
+    },
+    {
+      "block_id": "EV_CH04_PRE_BOSS_CHECK_r286_lens_first",
+      "event_id": "EV_CH04_PRE_BOSS_CHECK",
+      "kind": "narration",
+      "line_sha256": [
+        "87ccb0d6a3f6d12a16cd55d70ab2d5d584dc4dc1a884f8b79c2825d0664252fc"
+      ]
+    },
+    {
+      "block_id": "EV_CH04_LINE_PREP_r286_breaker_hands",
+      "event_id": "EV_CH04_LINE_PREP",
+      "kind": "narration",
+      "line_sha256": [
+        "49cfcc8a58777fc026eab972b2c98ad0fae5b7777ef5cce27f656762b79f1a73"
+      ]
+    },
+    {
+      "block_id": "EV_CH04_LINE_PREP_r286_pipe_gap",
+      "event_id": "EV_CH04_LINE_PREP",
+      "kind": "narration",
+      "line_sha256": [
+        "929f281dcaab2edc8714810cf5ef764355212ea8370e46779b973e483757ead1"
+      ]
+    },
+    {
+      "block_id": "EV_CH04_LINE_PREP_r286_spent_light",
+      "event_id": "EV_CH04_LINE_PREP",
+      "kind": "narration",
+      "line_sha256": [
+        "062da2ef5debc0d5373e83f1e095562c4554418ad5a6926fa2cc98d745846acc"
+      ]
+    },
+    {
+      "block_id": "EV_CH04_EXTRACTION_r286_ledger_names",
+      "event_id": "EV_CH04_EXTRACTION",
+      "kind": "narration",
+      "line_sha256": [
+        "39eb9496972cd7a143b06f9c71513b0e57993efbb3249bcbc6113a6043d8d438"
+      ]
+    },
+    {
+      "block_id": "EV_CH04_EXTRACTION_r286_ledger_blank",
+      "event_id": "EV_CH04_EXTRACTION",
+      "kind": "narration",
+      "line_sha256": [
+        "28368d6964105fc93c0d22fd6c1dc09e14879fb15f343345e4e7cc1b9a7235ac"
+      ]
+    },
+    {
+      "block_id": "EV_CH05_ENTRY_r286_badge_original",
+      "event_id": "EV_CH05_ENTRY",
+      "kind": "narration",
+      "line_sha256": [
+        "026bd6dfd1f1a798b1f5a9ff4df50ca50d6b2a0ebd69a7b3a0a70f8c9ad31c4d"
+      ]
+    },
+    {
+      "block_id": "EV_CH05_ENTRY_r286_badge_forged",
+      "event_id": "EV_CH05_ENTRY",
+      "kind": "narration",
+      "line_sha256": [
+        "1c9660aed22761385df43eed1eb2bcd98e19aa01e39a84857a748caed6eeba2d"
+      ]
+    },
+    {
+      "block_id": "EV_CH05_LOBBY_MAPPING_r286_rail_numbers",
+      "event_id": "EV_CH05_LOBBY_MAPPING",
+      "kind": "narration",
+      "line_sha256": [
+        "f674149672b8295758cbd06fe3cee811a9a1977239badaf20d2db0b777c12d87"
+      ]
+    },
+    {
+      "block_id": "EV_CH05_LOBBY_MAPPING_r286_grey_prints",
+      "event_id": "EV_CH05_LOBBY_MAPPING",
+      "kind": "narration",
+      "line_sha256": [
+        "2624230b7fbc3cd3bd61d497c7b3890cc0dfeb7b95ea23d430dfd7becf314d04"
+      ]
+    },
+    {
+      "block_id": "EV_CH05_KIM_ARA_r286_folded_list",
+      "event_id": "EV_CH05_KIM_ARA",
+      "kind": "narration",
+      "line_sha256": [
+        "da673d7549a4ddc86e0c4b1b3a378bf9fa9ab66abd0a6e5b1216292fba5d3ab5"
+      ]
+    },
+    {
+      "block_id": "EV_CH05_KIM_ARA_r286_crossed_list",
+      "event_id": "EV_CH05_KIM_ARA",
+      "kind": "narration",
+      "line_sha256": [
+        "6f1ba332698ea07672f54cb2646bf5f1fee133bbd936755169de631db6f431f0"
+      ]
+    },
+    {
+      "block_id": "EV_CH05_DATA_ACCESS_r286_log_beside",
+      "event_id": "EV_CH05_DATA_ACCESS",
+      "kind": "narration",
+      "line_sha256": [
+        "0f7ca2168aedbe27a2e375c67ebc80705629dae5e043d1af982f9ddce4f48381"
+      ]
+    },
+    {
+      "block_id": "EV_CH05_DATA_ACCESS_r286_log_missing",
+      "event_id": "EV_CH05_DATA_ACCESS",
+      "kind": "narration",
+      "line_sha256": [
+        "f19f967f64d35e7d150722f702474780f4b22eb9d75ca3d0c1e64ae7d82565ec"
+      ]
+    },
+    {
+      "block_id": "EV_CH05_BOSS_LINES_r286_picker_sensor",
+      "event_id": "EV_CH05_BOSS_LINES",
+      "kind": "narration",
+      "line_sha256": [
+        "5dacc5a433dc638847dfb84b6a93040bf9f7b45df4eed06753b390189804158c"
+      ]
+    },
+    {
+      "block_id": "EV_CH05_BOSS_LINES_r286_belt_hand",
+      "event_id": "EV_CH05_BOSS_LINES",
+      "kind": "narration",
+      "line_sha256": [
+        "a3b5f02ae5ba4050352e41da4b3343b4e63fe323a5d6a5a3b39c16ce9fdd25e4"
+      ]
+    },
+    {
+      "block_id": "EV_CH05_EXTRACTION_r286_kang_cough",
+      "event_id": "EV_CH05_EXTRACTION",
+      "kind": "narration",
+      "line_sha256": [
+        "eadd62eb5a0d9f57e4e1a3599571928f1287c6c5b007ca11f449c823c894a7d3"
+      ]
+    },
+    {
+      "block_id": "EV_CH05_EXTRACTION_r286_kang_blank",
+      "event_id": "EV_CH05_EXTRACTION",
+      "kind": "narration",
+      "line_sha256": [
+        "f993436434c9643817a077ad6ee2b29901b6e2df49aa0ac860449ae6eda8941a"
+      ]
+    }
+  ]
+}

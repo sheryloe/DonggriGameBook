@@ -166,7 +166,8 @@ assert.equal(sha(noncombatPreview), "2d5b795e8f51790bd60a5f87225bc14dd02b030e058
 // 2026-11-15 r208 (P1 closeout A8/A11): CH02 sluice-bypass result and 5 AI-sounding carry/body lines outside the voice lock rewritten; re-pinned from the measured value.
 // 2026-11-27 r220 (USER-20261127-P1-R220-UNLOCK-TEXT-RUNNER): 긴장→누적 부담 in summaries and two outcome lines, one typo (방수포), CH03 boss summary, route-summary carry lines in CH04/CH05 entries; re-pinned from the measured value (previous 23e391f4…).
 // r226 (USER-20261202-P1-R226-CHAPTER-TEXT-ENDINGS): measured re-pin after deliberate chapter-text edits (copy outside the voice lock: 군락체 -> 유리정원, 지하층 -> 아래층 (the protected previews of ch03_basement_support and ch03_power_lower stay as authored), 소리/경로 부담 -> 소음/누적 부담 in labels and previews); effects, conditions and next events untouched. Was 00d9b73e586d.
-assert.equal(sha(dialogue), "8ec64322888cd5b6b5d7907347e9973e32d1dd5ea627d9e5ed3070f9ad96447f","approved dialogue changed outside the exact P0 text ledger");
+// 2026-12-24 r290: 43 unrecorded returning-choice blocks added to 20 scenes (listed one by one in docs/ops/PART1_UNRECORDED_SCENE_BLOCKS.json); without them the text still measures 8ec64322...; re-pinned from the measured value.
+assert.equal(sha(dialogue), "c6d8ac380c6320bc033beddac72261394c75aab9d6532c830d7ead7c9d3c93a8","approved dialogue changed outside the exact P0 text ledger");
 assert.equal(approvedP0TextObserved.size, APPROVED_P0_TEXT.size, "approved P0 text block count changed");
 assert.equal(approvedMovementTextObserved.size, APPROVED_MOVEMENT_TEXT.size, "approved movement text count changed");
 assert.equal(approvedQuestResolutionObserved.size, APPROVED_QUEST_RESOLUTION_EFFECTS.size, "approved quest-resolution choice count changed");

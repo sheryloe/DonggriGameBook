@@ -1,7 +1,7 @@
 import React from "react";
 import { buildPart1DiegeticReplayHints, readPart1ReplayDiscoveries } from "../utils/replayDiscovery";
 
-export const ReplayDiscoveryArchive: React.FC = () => {
+export const ReplayDiscoveryArchive: React.FC<{ currentEndingId?: string }> = ({ currentEndingId }) => {
   const [entries, setEntries] = React.useState(() => readPart1ReplayDiscoveries());
   const hints = buildPart1DiegeticReplayHints(entries.length);
   // r166: folded on a phone (the final screen was 4,272px at 375); open on wider screens.
@@ -26,7 +26,8 @@ export const ReplayDiscoveryArchive: React.FC = () => {
           {entries.map((entry) => (
             <li key={entry.endingId} data-ending-id={entry.endingId}>
               <strong style={{ display: "block", color: "#ffd29d" }}>{entry.title}</strong>
-              <span style={{ color: "var(--text-muted)" }}>{entry.clue}</span>
+              {/* r290: the clue of the ending on this page is the last line of its scene above. */}
+              {entry.endingId === currentEndingId ? <span style={{ color: "var(--text-muted)" }}>이번 결말</span> : <span style={{ color: "var(--text-muted)" }}>{entry.clue}</span>}
             </li>
           ))}
         </ol>

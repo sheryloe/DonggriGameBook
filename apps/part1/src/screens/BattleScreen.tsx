@@ -109,7 +109,6 @@ function appliedReliefPercent(pressureBefore: number, pressureAfter: number, gau
   return Math.abs(units) < 1e-9 ? 0 : gaugePercent(units, gaugeMax);
 }
 
-const LOST_SETTLEMENT_MS = 9000;
 // A low card can leave the settlement above the viewport. A stable ref reveals it only on mount.
 function focusSettlement(node: HTMLDivElement | null) {
   if (!node) return;
@@ -249,7 +248,13 @@ function keyCostLine(preview: EncounterPatternPreview, stats: Record<string, unk
   const injuryFills = injuryAfter >= Number(stats.maxInjury ?? 100);
   const infectionFirst = !injuryFills && (infectionAfter >= Number(stats.maxInfection ?? 100) || (deltas.infection ?? 0) > (deltas.injury ?? 0));
   const worst = (infectionFirst ? failure.find((entry) => entry.startsWith("감염 위험")) : null) ?? failure[0] ?? null;
-  return { stamina: price > 0 && left < 30 ? (left <= 0 ? "탈진" : `남음 ${left}`) : null, left, failure, worst, fatal, fatalWorst: fatalPercent(Math.max(fatalChance, partial)), price };
+  // r290: a face names two costs of a failure. The gauges that end the run come first, then the larger of the others; stamina only where a failure takes more of it than a success, which the chance line prices.
+  const amount = (entry: string) => Math.abs(Number(/[+−-]\s*(\d+(?:\.\d+)?)/u.exec(entry)?.[1] ?? 0));
+  const others = failure.filter((entry) => entry !== worst && !entry.startsWith("압박") && (!entry.startsWith("기력") || staminaLoss > price));
+  const rank = (entry: string) => (/^(부상|감염 위험)/u.test(entry) ? 1 : 0);
+  others.sort((left2, right2) => rank(right2) - rank(left2) || amount(right2) - amount(left2));
+  const top = [...(worst ? [worst] : []), ...others].slice(0, 2);
+  return { top, stamina: price > 0 && left < 30 ? (left <= 0 ? "탈진" : `남음 ${left}`) : null, left, failure, worst, fatal, fatalWorst: fatalPercent(Math.max(fatalChance, partial)), fatalShown: Math.max(fatalChance, partial) >= 0.01, price };
 }
 
 /** r275: whether this card can end the record from the gauges as they stand, by the cost of a partial result or of a failure. */
@@ -266,6 +271,10 @@ function traitLabel(card: { ends: "sure" | "maybe" | null; risky: boolean; light
   if (card.lightest) return { text: end ? "실패해도 덜 다침" : "덜 다치지만 끝나지 않음", tone: "safe" };
   if (card.quiet) return { text: end ? "조용히 이탈" : "조용하지만 끝나지 않음", tone: "safe" };
   return end ? null : { text: "끝나지 않음", tone: "plain" };
+}
+/** r290: which of the cards that answer the threat's move carry 「잘 듣는다」: all of them up to two, else the two with the best chance. */
+export function markedAnswers(answers: ReadonlyArray<{ id: string; chance: number }>): string[] {
+  return (answers.length <= 2 ? [...answers] : [...answers].sort((left, right) => right.chance - left.chance).slice(0, 2)).map((entry) => entry.id);
 }
 /** Whether a clean success on this card ends the encounter from where the gauge stands now. */
 function escapeReachLabel(preview: EncounterPatternPreview, threatPressure: number): string | null {
@@ -427,7 +436,6 @@ export const BattleScreen: React.FC = () => {
 const BattleEncounter: React.FC = () => {
   const { battleState, stats, inventory, equippedItems, currentChapterId, currentNodeId, currentEventId, updateStat, addBattleLog, updateThreatPressure, removeInventoryItem, consumeEncounterResource } = useGameStore();
   const [isProcessing, setIsProcessing] = useState(false);
-  const [settlementHeld, setSettlementHeld] = useState(false);
   const battleNote = useFirstVisitsNote("donggri-part1-battle-note-v1", 1);
   // r245: the folded state-chip row of a boss fight at the large text size under 375px (see tagChips below)
   const tagsRef = useRef<HTMLDivElement>(null);
@@ -600,27 +608,17 @@ const BattleEncounter: React.FC = () => {
       eventRunner.finishBattle(success);
     };
     completion.finish = finish;
-    // With auto-advance off the settlement waits for the player (tap, Enter or Space on the card).
-    if (!fallback && settlementShownRef.current && !getPlayerSettings().autoAdvance) return;
+    // r290: the settlement waits for the player (tap, Enter or Space on the card), also after an auto run.
+    if (!fallback && settlementShownRef.current) return;
     completion.timer = scheduleEncounterTimer(finish, delay);
   };
 
-  // The settlement can be read at leisure-ish (3.2 s) or skipped with a tap.
   const skipSettlement = () => {
     const pending = completionRef.current;
     if (!pending || pending.completed || pending.fallback || !pending.finish || !isCurrentEncounter()) return;
     window.clearTimeout(pending.timer);
     timersRef.current.delete(pending.timer);
     pending.finish();
-  };
-
-  /** Opening the numbers of a lost fight stops its timer; the button still moves on. */
-  const holdSettlement = () => {
-    const pending = completionRef.current;
-    if (!pending || pending.completed) return;
-    window.clearTimeout(pending.timer);
-    timersRef.current.delete(pending.timer);
-    setSettlementHeld(true);
   };
 
   useEffect(() => {
@@ -883,7 +881,6 @@ const BattleEncounter: React.FC = () => {
     scheduleEncounterTimer(() => setShake(false), 320);
   };
 
-  const settlementAutoAdvance = getPlayerSettings().autoAdvance;
   const lostNext = (() => {
     if (!settlement || settlement.success || !keyFight || settlement.projected.injury >= 100 || settlement.projected.infection >= 100) return null;
     const state = useGameStore.getState();
@@ -957,8 +954,7 @@ const BattleEncounter: React.FC = () => {
     // r214 (N2): the settlement is the end of the run; its 「자동 진행 중」 panel and 「건너뛰기」 button come down with it.
     if (autoRunRef.current) stopAutoRun(null);
     playResultReveal();
-    // r275: a lost fight has three sentences to read (why, what stays open, what to do), so it stays longer.
-    scheduleCompletion(success, Math.max(delay, success ? 3200 : LOST_SETTLEMENT_MS));
+    scheduleCompletion(success, delay);
   };
 
   settleReopenedRef.current = () => finishEncounter(true);
@@ -1322,6 +1318,11 @@ const BattleEncounter: React.FC = () => {
   // r270: the threat's next move and the cards that answer it, as a sentence above the hand (THREAT_MOVES, threatMoveAnswered).
   const moveNow = THREAT_MOVES[threatMoveFor(resolutionContext)];
   const answering = offeredPatterns.filter((pattern) => threatMoveAnswered(pattern, threatMoveFor(resolutionContext)) && canAffordEncounterPattern(pattern, stamina)).length;
+  // r290: a mark on every card says nothing. When more than two answer the move, the two likeliest to land carry it, and the line above the hand says so.
+  const markedIds = (() => {
+    const answers = offeredPatterns.filter((pattern) => threatMoveAnswered(pattern, threatMoveFor(resolutionContext)) && canAffordEncounterPattern(pattern, stamina));
+    return new Set(markedAnswers(answers.map((pattern) => ({ id: pattern.id, chance: (offeredPreviews.get(pattern.id) ?? previewEncounterPattern(pattern, resolutionContext)).chance }))));
+  })();
   // The card whose failure hurts least (injury + infection), named only when it is clearly lighter than every other open card.
   const lightestFailureId = (() => {
     const rows = offeredPatterns.filter((pattern) => canAffordEncounterPattern(pattern, stamina)).map((pattern) => {
@@ -1406,7 +1407,7 @@ const BattleEncounter: React.FC = () => {
               <ul>
                 {settlement.rows.length ? settlement.rows.map((row) => <li key={row.label} data-part1-settlement-stat={row.label} data-part1-settlement-value={row.value} data-sign={(row.label === "기력" ? row.value < 0 : row.value > 0) ? "up" : "down"}>{row.label} {row.value > 0 ? "+" : ""}{row.value}</li>) : <li>수치 변화 없음</li>}
               </ul>
-              <details className="encounter-settlement-fold" data-part1-settlement-fold="true" onToggle={(toggleEvent) => { if (toggleEvent.currentTarget.open) holdSettlement(); }}>
+              <details className="encounter-settlement-fold" data-part1-settlement-fold="true">
                 <summary role="button">자세한 수치<FoldWord /></summary>
                 <p className="encounter-settlement-vitals" data-part1-settlement-vitals="true">지금 상태 · 부상 {Math.round(settlement.projected.injury)}% · 감염 위험 {Math.round(settlement.projected.infection)}% · 소음 {settlement.projected.noise} · 기력 {Math.floor(settlement.projected.stamina)}</p>
                 <p className="encounter-settlement-tally" data-part1-settlement-tally="true">{settlement.tally.success + settlement.tally.partial + settlement.tally.failure}라운드 · 성공 {settlement.tally.success} · 부분 {settlement.tally.partial} · 실패 {settlement.tally.failure} · 압박 {resumePressure !== null ? `재개 ${resumePressure}%` : `${Math.ceil(firstPressureRef.current ?? settlement.history[0] ?? 100)}%`} → {Math.ceil(settlement.history[settlement.history.length - 1] ?? 0)}%</p>
@@ -1415,7 +1416,6 @@ const BattleEncounter: React.FC = () => {
                 {settlement.afterRows.length > 0 ? <p className="encounter-settlement-defeat" data-part1-settlement-after={settlement.afterRows.map((row) => `${row.label}:${row.value}`).join(",")}>{settlement.afterLabel} {settlement.afterRows.map((row) => `${row.label} ${row.value > 0 ? "+" : ""}${row.value}`).join(" · ")} ({settlement.afterRows.some((row) => row.label === "오염") ? "오염 말고는 " : ""}위 숫자에 들어 있음)</p> : null}
               </details>
               <button type="button" className="primary-action tactical-frame encounter-settlement-next" data-part1-settlement-next="true" onClick={lostNext ? retryLost : skipSettlement}>{!lostNext ? "다음으로" : lostNext.kind === "retry" ? "바로 다시 싸우기" : lostNext.kind === "search" ? "지도로 나가기" : "회복한 뒤 다시 싸우기"}</button>
-              {settlementAutoAdvance && !settlementHeld ? <span className="single-path-timer bp-settlement-timer" aria-hidden="true" style={{ animationDuration: `${LOST_SETTLEMENT_MS}ms` }} /> : null}
             </div>
           ) : settlement ? (
             <div className="encounter-settlement tactical-frame" role="button" tabIndex={0} ref={focusSettlement} data-part1-encounter-settlement="escaped" onClick={skipSettlement} onKeyDown={(keyEvent) => { if (keyEvent.key === "Enter" || keyEvent.key === " ") { keyEvent.preventDefault(); skipSettlement(); } }}>
@@ -1441,9 +1441,7 @@ const BattleEncounter: React.FC = () => {
               </ul>
               <p className="encounter-settlement-vitals" data-part1-settlement-vitals="true">정산 후 상태 · 부상 {Math.round(settlement.projected.injury)}% · 감염 위험 {Math.round(settlement.projected.infection)}% · 소음 {settlement.projected.noise} · 기력 {Math.floor(settlement.projected.stamina)}</p>
               {settlement.afterRows.length > 0 ? <p className="encounter-settlement-defeat" data-part1-settlement-after={settlement.afterRows.map((row) => `${row.label}:${row.value}`).join(",")}>{settlement.afterLabel} {settlement.afterRows.map((row) => `${row.label} ${row.value > 0 ? "+" : ""}${row.value}`).join(" · ")} ({settlement.afterRows.some((row) => row.label === "오염") ? "오염 말고는 " : ""}위 숫자에 들어 있음)</p> : null}
-              <small className="encounter-settlement-skip">{settlementAutoAdvance ? "잠시 뒤 다음 장면 · 누르면 바로" : "누르면 다음 장면"}</small>
-              {/* UI polish (gamer review 39): with auto-advance on, the panel left after 3.2 s with no warning. */}
-              {settlementAutoAdvance ? <span className="single-path-timer bp-settlement-timer" aria-hidden="true" /> : null}
+              <small className="encounter-settlement-skip">누르면 다음 장면</small>
             </div>
           ) : null}
           <div className="visual-scanner encounter-scanner" aria-hidden="true">
@@ -1508,7 +1506,7 @@ const BattleEncounter: React.FC = () => {
               below the fold. It now leads only when the player actually needs breath; otherwise it closes the list. */}
           {!settlement && threatPressure > 0 ? (
             <p className="encounter-threat-line" data-part1-threat-move={threatMoveFor(resolutionContext)} data-part1-threat-move-line="true" title={`${threatMoveExplain(resolutionContext)}${` 손패에서 성공률이 가장 낮은 카드보다 ${Math.round(SURE_PRICE_BAND * 100)}%p 넘게 높은 카드는 성공해도 기력이 더 듭니다(그 위로 약 ${Math.round(100 / SURE_PRICE_PER_POINT)}%p마다 1, ${SURE_PRICE_KNEE}부터는 ${Math.round(100 / SURE_PRICE_SLOW_PER_POINT)}%p마다 1, 많아야 ${SURE_PRICE_CAP}. 가장 낮은 카드는 추가 비용이 없습니다).`}`}>
-              <strong>다음 움직임: {moveNow.label}.</strong> {answering > 0 ? `${moveNow.answers}가 잘 듣는다.` : `${moveNow.answers}가 잘 듣지만 지금 손패에는 없다.`} {battleNote && roundsPlayedRef.current === 0 ? <small data-part1-battle-note="true" data-bp-note-tag={answering > 0 ? "true" : undefined}>{answering > 0 ? "이 움직임을 보고 「잘 듣는다」가 붙은 카드를 고른다." : "맞는 카드가 없을 때는 성공률과 실패 대가를 견준다."}</small> : <small>그다음은 {THREAT_MOVES[threatMoveFor(resolutionContext, 1)].label}.</small>}
+              <strong>다음 움직임: {moveNow.label}.</strong> {answering > 2 ? `손패 ${answering}장이 맞는다. 성공률이 높은 두 장에 표시했다.` : answering > 0 ? `${moveNow.answers}가 잘 듣는다.` : `${moveNow.answers}가 잘 듣지만 지금 손패에는 없다.`} {battleNote && roundsPlayedRef.current === 0 ? <small data-part1-battle-note="true" data-bp-note-tag={answering > 0 ? "true" : undefined}>{answering > 0 ? "이 움직임을 보고 「잘 듣는다」가 붙은 카드를 고른다." : "맞는 카드가 없을 때는 성공률과 실패 대가를 견준다."}</small> : <small>그다음은 {THREAT_MOVES[threatMoveFor(resolutionContext, 1)].label}.</small>}
             </p>
           ) : null}
           {!settlement && (autoRun || autoLog.length > 0 || autoNote || highVital) ? (
@@ -1546,7 +1544,8 @@ const BattleEncounter: React.FC = () => {
               const quiet = -(preview.success.statDeltas.noise ?? 0);
               const usedCount = usedPatterns[pattern.id] ?? 0;
               const foldedRepeat = repeatShortNote(pattern, usedCount, isObserved, isExhausted(stamina));
-              const moveHit = affordable && threatMoveAnswered(pattern, threatMoveFor(resolutionContext));
+              const answersMove = affordable && threatMoveAnswered(pattern, threatMoveFor(resolutionContext));
+              const moveHit = markedIds.has(pattern.id);
               const foldedPhase = bossSecondPhaseNote(pattern, { chapterId: currentChapterId, enemyGroupId: battleState?.enemyGroupId ?? "", isBoss, pressurePercent });
               // r228 (rubric 33/34): the tag row (성공하면 이탈, 빠져나가기, boss weakness) was its own 28px line between the title and the chance line; it now rides in the chance line (same flex-wrap row), so a card with a tag is one row shorter wherever the line has room.
               const worstFailure = affordable && worstFailureId === pattern.id;
@@ -1554,10 +1553,10 @@ const BattleEncounter: React.FC = () => {
               const reach = affordable ? gaugeReach(preview, stats) : null;
               const fatalEnds = Boolean(fatalLose?.details.some((detail) => detail.id === pattern.id && detail.ended));
               const exposed = affordable && (injuryPercent >= 80 || infectionPercent >= 80 || Boolean(reach) || fatalEnds);
-              const failureShown = exposed ? key.failure.filter((entry) => /^(부상|감염 위험)/u.test(entry)) : [];
-              const failureCount = Math.max(1, failureShown.length);
               const gain = dangerous && !exposed ? null : recoveryDropLabel(recoveryAfter);
-              const staminaNote = !key.stamina ? null : key.left <= 0 ? "기력 바닥" : gain || (dangerous && !exposed) ? "기력 얼마 안 남음" : `기력 ${key.left} 남음`;
+              // r290: five numbers at most on a face: chance, the stamina a success takes, two costs of a failure, the fatal chance. A card that heals gives up its second cost when it can also be fatal.
+              const failureShown = key.top.slice(0, gain && key.fatalShown && !exposed ? 1 : 2);
+              const staminaNote = key.price > 0 ? `기력 −${key.price}${!key.stamina ? "" : key.left <= 0 ? " (바닥남)" : " (얼마 안 남음)"}` : null;
               const trait = affordable ? traitLabel({ ends: !escapeReach ? null : escapeReach === "성공하면 이탈" ? "sure" : "maybe", risky: dangerous || worstFailure, lightest: lightestFailureId === pattern.id, quiet: quiet > 0, heals: Boolean(recoveryAfter) }) : null;
               const cardTags = bossWeakness || opensWeakness ? (
                 <span className="bp-card-tags">
@@ -1567,15 +1566,15 @@ const BattleEncounter: React.FC = () => {
               ) : null;
               return (
                 <button key={`${pattern.id}-${patternRoll}-${index}`} type="button" className="tactical-frame encounter-action-card bp-card" data-affordable={affordable} data-bp-danger={dangerous || undefined} data-bp-move={moveHit ? threatMoveFor(resolutionContext) : undefined} data-encounter-slip={isSlipPast ? "true" : undefined} data-bp-chance={chancePct >= 55 ? "high" : chancePct >= 40 ? "mid" : "low"} onClick={() => handlePattern(pattern)} disabled={isProcessing || !affordable} aria-describedby={`bp-cost-${index}${fatalLoseLineText && affordable && cardFatalShown(preview) ? " encounter-fatal-lose" : ""}`} title={`실패 시 전체: ${outcomeCostLabel(preview.failure, maxThreatPressure, threatPressure)}\n부분 성공: ${outcomeCostLabel(preview.partial, maxThreatPressure, threatPressure)}`}>
-                  <span className="bp-card-title">{dangerous ? <em className="encounter-action-icon" aria-hidden="true">!</em> : null}<span className="bp-card-name">{dangerous ? "위험 · " : ""}{pattern.label}</span>{moveHit ? <i className="bp-card-move">잘 듣는다</i> : null}{moveHit ? <span className="sr-only">{` (${moveNow.label} 대응, ${THREAT_MOVE_WORTH})`}</span> : null}<small className="bp-card-num" aria-hidden="true">[{index + 1}]</small></span>
+                  <span className="bp-card-title">{dangerous ? <em className="encounter-action-icon" aria-hidden="true">!</em> : null}<span className="bp-card-name">{dangerous ? "위험 · " : ""}{pattern.label}</span>{moveHit ? <i className="bp-card-move">잘 듣는다</i> : null}{answersMove ? <span className="sr-only">{` (${moveNow.label} 대응, ${THREAT_MOVE_WORTH})`}</span> : null}<small className="bp-card-num" aria-hidden="true">[{index + 1}]</small></span>
                   {/* UI polish (gamer review 32/40): folded, a card is the chance and the costs that decide it. */}
                   <span className="bp-card-key">
                     {affordable ? (
                       <>
                         {/* r275: a success and what it gives, a failure and its heaviest cost, the card's character. The other numbers are in 「수치 펼치기」 and bp-cost-*. */}
-                        <span className="bp-line"><b className="bp-chance">성공 {chancePct}%</b>{escapeReach ? <span className="bp-gain"> → {escapeReach.replace(/^성공하면 /u, "")}</span> : null}{gain ? <span className="bp-gain" data-bp-recovery-after="true"> · {gain}</span> : null}{staminaNote ? <span className="bp-card-price" data-bp-stamina-low={key.left}> · {staminaNote}</span> : null}</span>
-                        <span className="bp-line bp-card-costs" data-bp-exposed={exposed || undefined}>{key.failure.length ? <>실패하면 <strong>{failureShown.length ? failureShown.join(" · ") : key.worst}</strong>{key.failure.length > failureCount ? <span data-bp-more-costs={key.failure.length - failureCount}> 등</span> : null}{reach ? <strong data-bp-reach={reach}>{reach === "partial" ? " — 부분 성공이어도 기록 끝" : " — 기록 끝"}</strong> : null}</> : "실패 대가 적음"}</span>
-                        {((dangerous || exposed) && key.fatal) || trait || cardTags ? <span className="bp-line bp-line-trait">{trait ? <em className="bp-trait" data-bp-trait={trait.tone}>{trait.text}</em> : null}{exposed && key.fatal ? <span className="bp-fatal">{key.fatal}</span> : dangerous ? <span className="bp-fatal">치명 {key.fatalWorst}%</span> : null}{cardTags}</span> : null}
+                        <span className="bp-line"><b className="bp-chance">성공 {chancePct}%</b>{escapeReach ? <span className="bp-gain"> → {escapeReach.replace(/^성공하면 /u, "")}</span> : null}{gain ? <span className="bp-gain" data-bp-recovery-after="true"> · {gain}</span> : null}{staminaNote ? <span className="bp-card-price" data-bp-stamina-low={key.left}> · <span className="bp-keep">{staminaNote}</span></span> : null}</span>
+                        <span className="bp-line bp-card-costs" data-bp-exposed={exposed || undefined} data-bp-more-costs={key.failure.length > failureShown.length ? key.failure.length - failureShown.length : undefined}>{failureShown.length ? <>실패하면 <strong>{failureShown.join(" · ")}</strong>{reach ? <strong data-bp-reach={reach}>{reach === "partial" ? " — 부분 성공이어도 기록 끝" : " — 기록 끝"}</strong> : null}</> : "실패 대가 적음"}</span>
+                        {key.fatalShown || (exposed && key.fatal) || trait || cardTags ? <span className="bp-line bp-line-trait">{trait ? <em className="bp-trait" data-bp-trait={trait.tone}>{trait.text}</em> : null}{exposed && key.fatal ? <span className="bp-fatal">{key.fatal}</span> : key.fatalShown ? <span className="bp-fatal">치명 {key.fatalWorst}%</span> : null}{cardTags}</span> : null}
                         {foldedRepeat || foldedPhase ? <span className="bp-line bp-card-notes">
                           {foldedRepeat ? <small className="bp-card-repeat" data-bp-repeat={usedCount}>다시 쓰는 카드 · 효과가 줄었다</small> : null}
                           {foldedPhase ? <small className="bp-card-repeat bp-card-phase" data-bp-phase="true">{foldedPhase.split(" · ").slice(0, 2).join(" · ")}</small> : null}

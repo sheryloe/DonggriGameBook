@@ -1,6 +1,6 @@
 {
   "schema": "donggrol.p1_semantic_path_distribution_authority.v1",
-  "frozen_at_utc": "2026-12-23T13:21:23.994Z",
+  "frozen_at_utc": "2026-12-24T09:09:09.769Z",
   "approval": "USER-20261127-P1-R221-UNLOCK-BATTLE-ENDING",
   "status": "decision-h8-frozen",
   "source_files": [
@@ -11,23 +11,23 @@
     },
     {
       "relative": "private/content/data/chapters/ch02.json",
-      "bytes": 272219,
-      "sha256": "b6b00b0baacd2386b62cea976383b826ee589bbb393da7cc971e1a11d7a0d7d0"
+      "bytes": 274936,
+      "sha256": "1dd17a6b18a64e83b41058aa3c6a5c4e9259d7d15b7c29a872982b390b7f90ed"
     },
     {
       "relative": "private/content/data/chapters/ch03.json",
-      "bytes": 261277,
-      "sha256": "8c447f2ae06c88d68540dc7fb255b490e514e97f43c66e8ac36d47e4f6d23d18"
+      "bytes": 265898,
+      "sha256": "f739c4cde81c350c060166a327b2673499cefdd7c486e283ee57fb5b4f282eb2"
     },
     {
       "relative": "private/content/data/chapters/ch04.json",
-      "bytes": 252686,
-      "sha256": "b2409c528e0bc4e1d6c620279f74a11d12b39d79504e17261e35bb1ca59c9b25"
+      "bytes": 257237,
+      "sha256": "a5b649e0e53c0e333489d2cb51636e318e1bb2229d9380608bbbe85c7e180be8"
     },
     {
       "relative": "private/content/data/chapters/ch05.json",
-      "bytes": 287218,
-      "sha256": "c1b702e8c12ad5d6ff6d5d987f6aa0c39a70e1921984e06523fa0b37274a0c60"
+      "bytes": 291918,
+      "sha256": "d47af2013f625b5d0cba960827612a11ed5590083f29af5d9f46b26073ad9c40"
     },
     {
       "relative": "apps/part1/src/engine/eventRunner.ts",
@@ -65,7 +65,7 @@
       "sha256": "8888e21e909e6141db55acf1170a3945253b166625b44f8c2d40c5cdd48d2c23"
     }
   ],
-  "source_fingerprint_sha256": "e7de92226078909d755778b78f9d19f588c997f7d5675737ea032b5799914090",
+  "source_fingerprint_sha256": "05e279761550ecc63a483def0949e2b1d2fc9e0d827e3c4b58f8d4dc9f9f29a5",
   "selector_projection": [
     {
       "ending_id": "P1_END_MIRROR_WITNESS",
@@ -422,7 +422,7 @@
     "reason": "with the closest-ending fallback the counts move from [24, 64, 64, 128, 232] (152 default-ending paths) to the declared distribution; the default ending is reached by at most 40 of 512 paths and every ending holds at least 5 % and at most 40 %."
   },
   "mutation_rule": "Any source fingerprint, selector, canonicalizer, axes, or range edit invalidates this authority before D-05. Post-counter threshold or range edits are rejected.",
-  "refresh_reason": "P1 v63 r280 local refreeze, 2026-12-23. Only apps/part1/src/utils/survival.ts drifted: the CH05 relay deadline moved from 14 to 18 hours (user-approved 2026-12-23). Selector, calibration and thresholds are unchanged. Preflight comparison covered 512 paths [92,64,84,160,112], population ea398f3871d9461000d09cbcfc0927ae4de4a195ec40055b1cf0131cd8c9bae0.",
-  "supersedes_authority_sha256": "0f96799b61fae56c7b8588d3ee2d1b6170a26a534661c84bffd2f0a268cf0eb5",
-  "authority_sha256": "1c47dc8581e3e2d20bd9597b4c64bac83e077dd8cf0758040454f3c2e755d688"
+  "refresh_reason": "P1 v64 r290 local refreeze, 2026-12-24. Only ch02-ch05.json drifted: 43 conditional text-only scene blocks in 20 events (chapter files unlocked for new scenes by the user 2026-12-23). Without them the files equal the previous ones; ending matrix, choices, effects and flags are unchanged. Selector, calibration and thresholds are unchanged. Preflight comparison covered 512 paths [92,64,84,160,112], population ea398f3871d9461000d09cbcfc0927ae4de4a195ec40055b1cf0131cd8c9bae0.",
+  "supersedes_authority_sha256": "1c47dc8581e3e2d20bd9597b4c64bac83e077dd8cf0758040454f3c2e755d688",
+  "authority_sha256": "7d8edbfe1a3c900deaee05b2ff58f8cde2576b7a8b1c89c3a656e64724894510"
 }

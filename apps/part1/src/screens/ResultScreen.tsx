@@ -19,7 +19,7 @@ import { RelationshipLedger } from "../components/RelationshipLedger";
 import { EvidenceArchive } from "../components/EvidenceArchive";
 import { ReplayDiscoveryArchive } from "../components/ReplayDiscoveryArchive";
 import { recordPart1ReplayDiscovery } from "../utils/replayDiscovery";
-import { getPart1EndingCoda } from "../content/part1EndingCoda";
+import { getPart1EndingCoda, part1ReturningChoices } from "../content/part1EndingCoda";
 import { EndingCompass, FoldWord, ENDING_SCENE_HINT, endingMissedChoiceLines, endingRecordFacts, goalPlaceOf, goalStateOf, RouteGoalSettlement, useRouteGoal } from "../components/EndingCompass";
 import { activeMinutes, formatMinutes, markRunStarted, runMinutes } from "../utils/runClock";
 import { EndingCodaPanel } from "../components/EndingCodaPanel";
@@ -27,7 +27,7 @@ import { fastestMapRouteHours, findReachableMapPath } from "../utils/chapterMapL
 import { getQuestStates } from "../utils/questState";
 import { ch05RelayClosedLine, ch05RelayDeadlineState } from "../utils/questLifecycle";
 import { requiredObjectivesFillableFrom } from "../utils/deadlineEventPolicy";
-import { getCarryLedgerEntries, getRelationshipEntries, P1_RELATION_AXES } from "../utils/relationshipLedger";
+import { getCarryLedgerEntries, getRelationshipEntries } from "../utils/relationshipLedger";
 import { NOISE_CHOICE_LOCK_AT, noiseInjuryClause, noiseRuleFacts } from "../components/HUD";
 import "../styles/result-polish.css";
 import "../styles/ending-safehouse-polish.css";
@@ -93,7 +93,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
   const store = useGameStore();
   const { currentChapterId, stats, flags, inventory, failedQuestIds, day, timeBlock, survivalLog, completedEvents } = store;
   const [phase, setPhase] = useState(0);
-  // r166: on a phone the final screen (4,272px at 375) keeps the closing scene, the three snapshots and the next steps open and folds the meta lists (gallery, discovery record).
+  // r166: on a phone the final screen (4,272px at 375) keeps the closing scene, the next steps and the three earlier choices open and folds the meta lists (gallery, discovery record).
   const [metaOpenByDefault] = useState(() => typeof window === "undefined" || !window.matchMedia || window.matchMedia("(min-width: 721px)").matches);
   const [handoffStatus, setHandoffStatus] = useState<"idle" | "failed" | "saved">("idle");
   const [warnedExitArmed, setWarnedExitArmed] = useState(false);
@@ -307,16 +307,8 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
     : hasIncompleteRequired ? "손실 기록하고 다음 구역 이동" : "다음 구역으로 이동";
   const decisionReceipt = buildPart1ResultReceipt({ chapterId: chapter.chapter_id, flags, stats, completedEvents, survivalLog, startStats, requiredObjectives: requiredObjectiveStates.map((entry) => ({ id: entry.objective.objective_id, done: entry.completed })) });
   const endingReceipt = ending ? tryBuildPart1EndingReceipt(store, ending.endingId) : null;
-  // r266 (review S1): the 「관계」 snapshot showed Kim Ara when she was alive and Jung Noah otherwise, so the witness and signal-keeper endings (which are about Kim Ara)
-  // could show Noah. It now names the people the receipt's 「살아남은 관계」 row reads (its trust refs), the same row the closing receipt prints.
-  const relationSnapshotText = (() => {
-    const refs = endingReceipt?.survivingRelationship.refs ?? [];
-    const araAlive = refs.some((ref) => ref.kind === "flag" && ref.key === "ch05_kim_ara_alive" && ref.observed === true);
-    const people = refs
-      .filter((ref) => ref.kind === "stat" && ref.key.startsWith("trust."))
-      .map((ref) => `${P1_RELATION_AXES.find((axis) => axis.key === ref.key)?.label ?? ref.key}${araAlive && ref.key === "trust.npc_kim_ara" ? " 생존" : ""} · 신뢰 ${ref.observed}`);
-    return people.length > 0 ? people.join(" / ") : "신뢰가 남은 사람 없음";
-  })();
+  // r289: three things this run chose in chapters 1 to 4, as they stand now. They took the place of the three number cards, whose figures are in the final state line and the record folds.
+  const returningChoices = ending ? part1ReturningChoices(ending.endingId, flags) : [];
   // r205: the cost-receipt list is shared by the one ending fold and the chapter-result fold.
   const decisionReceiptList = (
     <ol style={{ margin: "10px 0 0", paddingLeft: "22px", display: "grid", gap: "12px" }}>
@@ -734,6 +726,18 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           </section>
         ) : null}
 
+        {returningChoices.length && phase >= 1 ? (
+          <section className="objective-panel tactical-frame ending-returning" data-testid="part1-ending-result-snapshots" data-snapshot-count="3" data-part1-returning-choices={returningChoices.length} aria-labelledby="part1-ending-returning-title">
+            <h2 id="part1-ending-returning-title" className="panel-label">앞에서 고른 일</h2>
+            {returningChoices.map((row) => (
+              <article key={row.key} data-ending-snapshot={row.key}>
+                <h3>{row.label}</h3>
+                <p>{row.text}</p>
+              </article>
+            ))}
+          </section>
+        ) : null}
+
         {ending && phase >= 1 && (ending.closestNote || missedChoiceLines.length) ? (
           <details className="result-record-fold" data-result-fold="ending-why">
             <summary role="button">
@@ -763,29 +767,6 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         {endingCoda && phase >= 1 ? <EndingCodaPanel coda={endingCoda} revealAll={codaRevealAll} ownSkip={false} /> : null}
 
 
-        {endingReceipt ? (
-          <section className="objective-panel tactical-frame" data-testid="part1-ending-result-snapshots" data-snapshot-count="3" style={{ background: "rgba(0,0,0,0.44)", border: "1px solid rgba(255,176,110,0.28)", marginTop: "16px" }}>
-            {/* r243 (USER-20261206-P1-R243-NARROW-READING, rubric 29): 「그 뒤, 남은 것」 right above tells the same three things in the ending's own sentences (the price paid by people, who stays beside whom, what is carried to the next part),
-                and these three cards say them again from the record (counts and percentages). On a phone the two blocks were 1,130px in a row at 320. The closing scene stays open; the cards fold behind one 44px row there
-                (closed on phones, open from 721px like the gallery and the discovery record). Nothing is removed: the three cards are in the DOM, one press shows them, and 「후일담·최종 기록 전체 보기」 opens this fold too. */}
-            <details className="ending-gallery-fold ending-snapshot-fold" data-part1-ending-snapshot-fold="true" open={metaOpenByDefault}>
-              <summary role="button" className="panel-label">결말 스냅샷 · 3장<span className="ending-gallery-fold__hint"> · 생존 상태와 신뢰, 마지막 장의 기록</span></summary>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "12px", marginTop: "10px" }}>
-              {([
-                ["사람", `부상 ${injury}% · 감염 위험 ${infection}% · 기력 ${stamina}`],
-                ["관계", relationSnapshotText],
-                ["회수 기록", `이 장에서 확보한 증거 ${evidenceCount}건 · 완료한 의뢰 ${questCount("completed")}건`],
-              ] as const).map(([label, text]) => (
-                <article key={label} className="tactical-frame" data-ending-snapshot={label} style={{ background: "rgba(255,255,255,0.03)", border: "none" }}>
-                  <strong style={{ display: "block", color: "var(--accent-color)" }}>{label}</strong>
-                  <p style={{ marginBottom: 0, color: "var(--text-muted)" }}>{text}</p>
-                </article>
-              ))}
-            </div>
-            </details>
-          </section>
-        ) : null}
-
         {ending && !endingReceipt ? (
           <section className="objective-panel tactical-frame" role="status" data-testid="part1-ending-state-receipt-unavailable" style={{ background: "rgba(0,0,0,0.44)", border: "1px solid rgba(255,176,110,0.28)", marginTop: "16px" }}>
             {/* r266 (review S2): the title promised decisions the panel does not list when the ending receipt cannot be built; it now names what the panel points to. */}
@@ -813,7 +794,8 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
                   <li key={entry.ending_id} data-ending-seen={seen ? "true" : "false"} data-ending-current={entry.ending_id === ending.endingId ? "true" : undefined}>
                     {/* r269 (check M3, Fable check recommendation B): r157 again. An unseen ending shows its route words and one scene line, not its title. */}
                     <strong>{seen ? entry.title : "미발견 결말"}{entry.ending_id === ending.endingId ? <small> · 이번 결말</small> : null}</strong>
-                    <span>{seen ? strainDisplayName(entry.ending_id === ending.endingId ? ending.summary : entry.summary) : leanWords.length ? `${leanWords.join(" · ")} 쪽을 고르면 열립니다` : axes.length ? `${axes.join(" · ")} 조합이 달라지면 열립니다` : "다른 경로 조합에서 열립니다"}</span>
+                    {/* r290: this run's own ending is the heading of the page; its card keeps the name only. */}
+                    {entry.ending_id === ending.endingId ? null : <span>{seen ? strainDisplayName(entry.summary) : leanWords.length ? `${leanWords.join(" · ")} 쪽을 고르면 열립니다` : axes.length ? `${axes.join(" · ")} 조합이 달라지면 열립니다` : "다른 경로 조합에서 열립니다"}</span>}
                     {!seen && ENDING_SCENE_HINT[entry.ending_id] ? <em className="ending-gallery-scene" data-ending-scene-hint={entry.ending_id}>{ENDING_SCENE_HINT[entry.ending_id]}</em> : null}
                   </li>
                 );
@@ -823,7 +805,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           </section>
         ) : null}
         {ending && phase >= 1 ? <EndingCompass retrospectiveEndingId={ending.endingId} folded /> : null}
-        {ending ? <ReplayDiscoveryArchive /> : null}
+        {ending ? <ReplayDiscoveryArchive currentEndingId={ending.endingId} /> : null}
 
         {!isLastChapter ? savedPanel : null}
         {/* r183 (row 20): the same 「다음 구역으로 이동」 button used to appear here and again at the foot of the page; the one row now sits here and carries 「지도에서 보완」 too. */}

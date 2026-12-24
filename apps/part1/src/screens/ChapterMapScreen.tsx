@@ -407,7 +407,7 @@ export const ChapterMapScreen: React.FC = () => {
   // r231 (rubric 10): the first time a route axis value moves, the map bar says what the axis is (one sentence); from then on the 「방금」 line only carries the short tail 「결말이 읽는 값」. Read once per mount, written at the first arrival that shows a move (this browser only, nothing in the save).
   const [axisExplainedBefore] = useState(() => { try { return localStorage.getItem("donggri-part1-axis-explained-v1") === "1"; } catch { return false; } });
   const [axisEndingShownBefore] = useState(() => { try { return localStorage.getItem(AXIS_ENDING_SHOWN_KEY) === "1"; } catch { return false; } });
-  const { currentChapterId, currentNodeId, visitedNodes, day, timeBlock, elapsedHours, fieldActionBudget, pendingTravel } = store;
+  const { currentChapterId, currentNodeId, visitedNodes, elapsedHours, fieldActionBudget, pendingTravel } = store;
   const chapter = contentLoader.getChapter(currentChapterId ?? "");
   const mapNoteRef = useFirstMapNote(Boolean(chapter));
   const goalId = useRouteGoal();
@@ -1486,7 +1486,7 @@ export const ChapterMapScreen: React.FC = () => {
           {compactMap ? null : restAdviceBox}
           {compactMap ? null : goalRow}
           <div className="map-meta">
-            <div className="status-chip tactical-frame" style={{ width: "100%", background: "rgba(156, 207, 214, 0.05)", justifyContent: "start" }}><span style={{ opacity: 0.6 }}>현재 시간:&nbsp;</span>D{day} · {timeBlock} · {elapsedHours}시간 경과</div>
+            {/* r290: the clock stands in the HUD over this same screen; its row is gone. */}
             <div className="status-chip tactical-frame" style={{ width: "100%", background: repeatActionsRemaining > 0 ? "rgba(156, 207, 214, 0.08)" : "rgba(227,75,75,0.10)", color: repeatActionsRemaining > 0 ? "var(--text-main)" : "#ffb0a8", justifyContent: "start" }}>추가 탐색: {repeatActionsRemaining}/{chapter.field_action_budget}</div>
             {activeDeadlines.map((row) => (
               <div key={row.deadline.questId} className={`status-chip tactical-frame map-deadline-row${row.urgent ? " is-urgent flicker-anim" : ""}`} data-map-deadline={row.deadline.questId} style={{ width: "100%", justifyContent: "start" }}>
@@ -1502,7 +1502,7 @@ export const ChapterMapScreen: React.FC = () => {
             ))}
             {currentNode && isRestEligibleNode(chapter.chapter_id, currentNode) ? <div className="status-chip tactical-frame" style={{ width: "100%", background: "rgba(156, 207, 214, 0.12)", justifyContent: "start" }}>휴식 가능 구역</div> : null}
             {/* r281: where to go next is said by the 「다음 행동」 button; this line stays for a move target somewhere else. */}
-            {travelTarget && travelTarget !== goalPlace ? <div className={holdMove || goalLead ? "status-chip tactical-frame" : "status-chip tactical-frame flicker-anim"} data-travel-objective={pendingTravel?.eventId} style={{ width: "100%", background: holdMove || goalLead ? undefined : "rgba(219,176,92,0.16)", color: holdMove || goalLead ? undefined : "var(--gold-color)", justifyContent: "start" }}>{targetLabel}: {travelTarget.name}</div> : null}
+            {travelTarget && travelTarget !== goalPlace && travelTarget !== nextMoveNode ? <div className={holdMove || goalLead ? "status-chip tactical-frame" : "status-chip tactical-frame flicker-anim"} data-travel-objective={pendingTravel?.eventId} style={{ width: "100%", background: holdMove || goalLead ? undefined : "rgba(219,176,92,0.16)", color: holdMove || goalLead ? undefined : "var(--gold-color)", justifyContent: "start" }}>{targetLabel}: {travelTarget.name}</div> : null}
             {canDeferTravel ? <button type="button" className="secondary-action tactical-frame" data-testid="defer-optional-travel" onClick={() => {
               playChoiceSelect();
               store.appendSurvivalLog(`선택 탐색 보류: ${travelTarget?.name ?? pendingTravel?.targetNodeId} 경로는 지도에 남겼다.`);
@@ -1530,7 +1530,7 @@ export const ChapterMapScreen: React.FC = () => {
             {narrowHead ? (
               <div ref={headFoldRowRef} className="map-head-fold-row" data-map-next-asking={askingNext ? "true" : undefined} data-map-head-fold-row="true" data-map-head-fold-has-ending={!headOpen && lastAxisFoldText && lastAxisEnding ? "true" : undefined}>
                 {headOpen ? <p className="map-head-fold-line" data-map-head-fold-line="true">이동 규칙 · 다음 행동 · 경로</p> : (
-                  <button {...nextProps} disabled={!nextStep} className="map-do-next map-do-next--row">
+                  <button {...nextProps} {...(showNextBar ? { "aria-hidden": true, tabIndex: -1 } : {})} disabled={!nextStep} className="map-do-next map-do-next--row">
                     <span className="map-head-fold-line" data-map-head-fold-line="true" data-map-head-fold-moved={lastAxisFoldText ? "true" : undefined}>
                       {askLine ?? <><span className="map-head-fold-line__label">다음 행동</span>{` ${nextIsRecovery ? nextTitle : rowTitle}${nextStep?.kind === "bag" ? ` · ${bagItem!.name}` : ""}`}{nextIsRecovery ? null : !holdMove && suggestedDeadlineNote && suggestedHoursLeft !== null && suggestedTight && !((travelTarget || goalLead) && !suggestedNode) ? <span className="map-head-fold-line__tight" data-map-head-fold-deadline="true">{` · ${suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft)}${suggestedNeed > 0 ? `, 거기까지 최단 ${hoursText(suggestedNeed)}` : " 남음"}`}`}</span>
                         : lateDeadlineText ? <span className="map-head-fold-line__tight" data-map-head-fold-late="true">{` · ${lateDeadlineText}`}</span> : null}{lastAxisFoldText ? <span className="map-head-fold-line__moved" data-map-head-fold-axis="true"><span className="map-head-fold-line__label">방금</span>{` ${lastAxisFoldText}`}</span> : null}</>}
@@ -1561,14 +1561,15 @@ export const ChapterMapScreen: React.FC = () => {
               {combatAhead ? <p className="map-route-rule" data-map-rule="sure-card-price">손패에서 성공률이 높을수록 기력이 더 듭니다. 가장 낮은 카드는 추가 비용이 없습니다. 「성공해도 기력 −N」은 기본 소모를 포함한 총량입니다. 기력은 휴식과 장이 바뀔 때의 하룻밤으로 돌아옵니다.</p> : null}
             </details>
             <section ref={primaryActionRef} id="map-next-action" className="map-primary-action tactical-frame" aria-label="다음 이동 요약">
-              <div>
+              {/* r290: while the bar carries the next action, this copy of it is scrolled away and is not read a second time. */}
+              <div aria-hidden={showNextBar || undefined}>
                 <p className="eyebrow">다음 행동</p>
                 <strong>{nextTitle}</strong>
                 {travelTarget && !travelBlocked && (goalLead || !holdMove) && !otherTaskHere ? <small>{targetLabel} · {travelTarget.name}{targetNeedsIntermediateStep ? ` · ${railStep!.name} 경유` : ""}{requiredPlaces.places.length > 0 && !requiredPlaces.places.includes(travelTarget.name) && !(goalLead && suggestedNode === travelTarget) ? " · 필수 목표 장소 아님" : ""}</small> : null}
                 <small className="map-primary-action-detail" data-map-next-detail="true">{askLine ?? (nextStep?.kind === "rest" ? restLine : nextStep?.kind === "bag" ? bagLine : nextActionDetail)}{!holdMove && suggestedDeadlineNote && !((travelTarget || goalLead) && !suggestedNode) ? <span className={`map-primary-action-deadline-note${suggestedTight ? " is-tight" : ""}`} data-map-next-deadline="true">{suggestedDeadlineNote}</span> : lateDeadlineText ? <span className="map-primary-action-deadline-note is-tight" data-map-next-late="true">{lateDeadlineText}</span> : null}</small>
               </div>
               <div className="map-primary-action-chips">
-                {nextStep ? <button {...nextProps} className="primary-action tactical-frame map-do-next map-do-next--box">{nextVerb}</button> : null}
+                {nextStep ? <button {...nextProps} {...(showNextBar ? { "aria-hidden": true, tabIndex: -1 } : {})} className="primary-action tactical-frame map-do-next map-do-next--box">{nextVerb}</button> : null}
                 {cancelNext}
                 <span className="status-chip tactical-frame" title="이미 뒤진 수색 구역을 장마다 정해진 횟수만큼 다시 뒤질 수 있습니다. 표시된 구역에서 현재 위치를 다시 누르면 씁니다.">{repeatActionsRemaining > 0 ? `추가 탐색 ${repeatActionsRemaining}회 남음` : "추가 탐색 모두 씀"}</span>
                 {deadline ? <span className="status-chip tactical-frame map-primary-deadline">기한 {describeDeadline(deadline, elapsedHours, store.chapterEnteredAt)}</span>

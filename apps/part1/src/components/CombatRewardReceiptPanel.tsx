@@ -55,8 +55,19 @@ export const CombatRewardReceiptView: React.FC<{ receipt: CombatRewardReceipt; c
 // one with no rewards) the previous fight's panel came back labelled 「방금 전투 보상」. Remember the reward sequence at
 // the start of each encounter; a receipt no newer than that belongs to an earlier fight.
 let rewardSequenceAtLastEncounterStart: number | null = null;
+// r290: the strip belongs to the one screen that follows the fight. It stayed over five later scenes, because nothing but the next fight took it down.
+type Place = { currentScreenId?: string | null; currentNodeId?: string | null; currentEventId?: string | null };
+const placeOf = (state: Place) => [state.currentScreenId, state.currentNodeId, state.currentEventId].join("|");
+let placeAfterFight: string | null = null;
+let settling = false;
 useGameStore.subscribe((state, previous) => {
   if (state.battleState && !previous.battleState) rewardSequenceAtLastEncounterStart = Number(state.combatRewardSequence ?? 0);
+  if (previous.currentScreenId === "BATTLE" && state.currentScreenId !== "BATTLE") {
+    placeAfterFight = placeOf(state);
+    // finishBattle writes the screen, the place and the scene one after another; the place is read once they are all in.
+    setTimeout(() => { if (placeAfterFight !== null) placeAfterFight = placeOf(useGameStore.getState()); settling = false; }, 0);
+    settling = true;
+  } else if (!settling && placeAfterFight !== null && placeOf(state) !== placeAfterFight) placeAfterFight = null;
 });
 
 export const CombatRewardReceiptPanel: React.FC = () => {
@@ -64,10 +75,12 @@ export const CombatRewardReceiptPanel: React.FC = () => {
   const rewardSequence = useGameStore((state) => Number(state.combatRewardSequence ?? 0));
   const currentChapterId = useGameStore((state) => state.currentChapterId);
   const screen = useGameStore((state) => state.currentScreenId);
+  const place = useGameStore(placeOf);
   // The receipt belongs to the chapter it was earned in and to play screens only: it must not
   // linger over the next chapter's briefing, a fresh battle, or a failure/prologue screen.
   if (!receipt || receipt.chapterId !== currentChapterId) return null;
   if (["BRIEFING", "BATTLE", "FAILURE", "PROLOGUE", "SAFEHOUSE"].includes(screen ?? "")) return null;
+  if (placeAfterFight === null || (!settling && place !== placeAfterFight)) return null;
   if (rewardSequenceAtLastEncounterStart !== null && rewardSequence <= rewardSequenceAtLastEncounterStart) return null;
   // r124 review 28/39: a fight that only moved story markers left a 「전투 정산 · 확보 0」 panel over the next scene.
   // The play-screen panel now appears only when the fight gave something the player can see: an item or a stat change.

@@ -66,9 +66,10 @@ const TYPING_MS_PER_LETTER_SCENE = 15;
 const TYPING_MS_PER_LETTER_BODY = 12;
 const TYPING_MS_PER_LETTER_TITLE = 30;
 const ROUTINE_OUTCOME_MIN_ADVANCE_MS = 1800;
-const ROUTINE_OUTCOME_MAX_ADVANCE_MS = 9000;
+// r290 (r285 paired evaluation): eight seconds was short for a slow reader, and the 9 s ceiling cut the longest results. 75 ms a letter, up to 16 s; a press still moves on at once.
+const ROUTINE_OUTCOME_MAX_ADVANCE_MS = 16000;
 const OUTCOME_READ_BASE_MS = 1000;
-const OUTCOME_READ_MS_PER_LETTER = 55;
+const OUTCOME_READ_MS_PER_LETTER = 75;
 export function outcomeReadingDelayMs(visibleText: string, multiplier = 1): number {
   const letters = visibleText.replace(/\s+/gu, "").length;
   const base = Math.min(ROUTINE_OUTCOME_MAX_ADVANCE_MS, Math.max(ROUTINE_OUTCOME_MIN_ADVANCE_MS, OUTCOME_READ_BASE_MS + letters * OUTCOME_READ_MS_PER_LETTER));
@@ -119,6 +120,19 @@ function choiceStartsEncounter(event: { combat?: unknown; event_type?: string; c
   return false;
 }
 
+/** r290: result lines that name a loss or goods the card never dealt with. None of them is recorded; the chapter file keeps its own words. */
+const RESULT_WORDS: Readonly<Record<string, readonly (readonly [string, string])[]>> = {
+  EV_CH01_AGENCY_OUTCOME_CH01_SIGNAL_PRECISE: [["그 사이 계기판 한 칸이 꺼지며 단서 하나를 잃었다.", "그 사이 계기판 한 칸이 꺼졌다."], ["화면 한쪽 좌표가 사라졌다. 윤해인이 빈 칸을 보고 입술을 깨물었다.", "계기판 불 하나가 나갔다. 윤해인이 꺼진 칸을 보고 입술을 깨물었다."]],
+  EV_CH01_DIRECTOR98_CH01_LOCKER_WRITER_OPEN: [["건조포로 탄약과 필터를 감싸 보급을 지켰다.", "락커에서 꺼낸 물자를 건조포로 감싸 지켰다."], ["건조포로 탄약과 필터를 감싸자", "건조포로 물자를 감싸자"]],
+};
+function resultWords(eventId: string | undefined, text: string): string {
+  return (RESULT_WORDS[eventId ?? ""] ?? []).reduce((line, [from, to]) => line.replace(from, to), text);
+}
+/** r290: whether the loot roll of a card can also hold an item the card already promises (「방송 로그 +1」, and the result said +2). */
+function lootMayRepeat(choice: Choice, itemId: string): boolean {
+  return (choice.effects ?? []).some((effect) => effect.op === "grant_loot_table" && contentLoader.getLootTable(String(effect.target).replace(/^loot:/u, ""))?.entries?.some((entry) => entry.item_id === itemId));
+}
+
 // The lobby gives a lead, not the broadcast log itself. The exit choice leads to extraction prep either way.
 function choiceCardCopy(choice: Choice): Choice {
   switch (choice.choice_id) {
@@ -137,6 +151,8 @@ function choiceCardCopy(choice: Choice): Choice {
       return { ...choice, label: choiceCardLabel(choice.choice_id, choice.label), condition_hint: "로비에서 방송 로그의 단서를 찾으면 열린다. 로그는 침수 자료실에서 회수한다." };
     case "ch02_market_trade":
       return { ...choice, label: choiceCardLabel(choice.choice_id, choice.label), preview: choice.preview?.replace("위조 검역패스", "위조 검역 패스"), gain_label: "위조 검역 패스 1장" };
+    case "ch01_writer_rescue":
+      return { ...choice, preview: choice.preview?.replace("필자 1명을 구조하고", "강민재를 구조하고") };
     case "ch01_lobby_corridor":
       return { ...choice, risk_label: "방송 로그 단서를 놓침" };
     default:
@@ -165,6 +181,12 @@ function chipList(
       : undefined;
     if (previous) previous.value = `+${Number(previous.value) + Number(chip.value)}`;
     else computed.push(chip);
+  }
+  for (const effect of choice.effects ?? []) {
+    if (effect.op !== "grant_item") continue;
+    const itemId = String(effect.target).replace(/^item:/u, "");
+    const chip = lootMayRepeat(choice, itemId) ? computed.find((entry) => entry.tone === "gain" && entry.label === contentLoader.getItem(itemId)?.name_ko) : undefined;
+    if (chip) chip.value = `${chip.value} 이상`;
   }
   // r270: a card that sets a route and counts one toward the same route says both in one chip (r275: 「진실 경로가 「진실」로 바뀐다 (+1)」).
   for (const set of computed.filter((chip) => chip.route)) {
@@ -554,6 +576,15 @@ function sceneDecisionNotes(blocks: SceneBlock[]): SceneBlock[] {
       case "EV_CH05_ENTRY_kim_reply":
       case "EV_CH05_COOLING_ROUTE_lit_dialogue":
       case "EV_CH05_KIM_ARA_lit_dialogue":
+      // r287: these yellow lines said again what the scene's own narration or closing line says; an earlier choice coming back has the room now.
+      case "EV_CH02_MARKET_SWEEP_lit_dialogue":
+      case "EV_CH03_BASEMENT_MEET_lit_dialogue":
+      case "EV_CH03_UPPER_NEGOTIATION_lit_dialogue":
+      case "EV_CH03_EXTRACTION_lit_dialogue":
+      case "EV_CH03_EXTRACTION_ahn_reaction":
+      case "EV_CH04_ENTRY_lit_dialogue":
+      case "EV_CH04_EXTRACTION_lit_dialogue":
+      case "EV_CH05_LOBBY_MAPPING_lit_dialogue":
         return { ...block, emphasis: undefined };
       default:
         return block;
@@ -661,18 +692,18 @@ const EventScreenBody: React.FC = () => {
   const narrationText = hasConditionalSceneBlocks ? narration.text : voiceCue?.transcript ?? narration.text;
   const frameTone = part1FrameTone(currentChapterId);
   const hasAuthoredSceneBlocks = (authoredSceneBlocks?.length ?? 0) > 0;
-  const bodyLines = event?.text?.body ?? [];
+  const bodyLines = React.useMemo(() => (event?.text?.body ?? []).map((line) => resultWords(event?.event_id, line)), [event]);
   // Gamer review 8/26: every scene is authored with a line saying how this choice is read again later (523 of them),
   // and part1 never put it on screen — so the opening choices landed without any stated weight.
   const carryLine = event?.text?.carry_line?.trim() ?? "";
   const outcomeCopy = React.useMemo(
     () => outcomeCopyFromVisibleSceneBlocks(
-      event?.text?.summary ?? "",
+      resultWords(event?.event_id, event?.text?.summary ?? ""),
       bodyLines,
       authoredSceneBlocks ?? [],
       sceneBlocks,
     ),
-    [authoredSceneBlocks, bodyLines, event?.text?.summary, sceneBlocks],
+    [authoredSceneBlocks, bodyLines, event, sceneBlocks],
   );
   // The 16 「인물 장면」 outcomes have no scene blocks; their summary is the scene itself (「강민재는 편집실에 남고 …」) and
   // was only in the screen-reader status — the page showed the two receipt-like body lines under it and nothing else.
@@ -1285,12 +1316,15 @@ const EventScreenBody: React.FC = () => {
   const artStripFocus = contentLoader.getEventArtStripFocus(event.event_id);
   const ch01Cue = firstThreeCue(currentChapterId, event.event_id);
   // A loot roll and a fixed reward can grant the same item. Show the inventory change once per item.
-  const itemTotals = new Map<string, number>();
+  const itemTotals = new Map<string, number>(), itemsFromLoot = new Map<string, number>();
   if (outcomeKind === "numeric-only-receipt" && lastChoiceReceipt?.nextEventId === event.event_id) {
-    for (const { itemId, delta } of lastChoiceReceipt.itemMutations) itemTotals.set(itemId, (itemTotals.get(itemId) ?? 0) + delta);
+    for (const { itemId, delta, source } of lastChoiceReceipt.itemMutations) {
+      itemTotals.set(itemId, (itemTotals.get(itemId) ?? 0) + delta);
+      if (source.op === "grant_loot_table") itemsFromLoot.set(itemId, (itemsFromLoot.get(itemId) ?? 0) + delta);
+    }
   }
   const outcomeItems = Array.from(itemTotals).filter(([, delta]) => delta !== 0).map(([itemId, delta]) =>
-    `${contentLoader.getItem(itemId)?.name_ko ?? "물자"} ${delta > 0 ? "+" : ""}${delta}`).join(" · ");
+    `${contentLoader.getItem(itemId)?.name_ko ?? "물자"} ${delta > 0 ? "+" : ""}${delta}${(itemsFromLoot.get(itemId) ?? 0) > 0 && itemsFromLoot.get(itemId) !== delta ? ` (수색에서 ${itemsFromLoot.get(itemId)})` : ""}`).join(" · ");
   const renderRecordBlock = (block: SceneBlock) => {
     const speakerId = block.kind === "dialogue" ? block.speaker_id : undefined;
     const visual = speakerVisual(speakerId);

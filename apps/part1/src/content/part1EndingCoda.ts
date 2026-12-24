@@ -156,3 +156,76 @@ export function getPart1EndingCoda(endingId: string, options: { truthUndisclosed
   }
   return coda;
 }
+
+/** r289: what an earlier choice of this run left behind, seen after the ending. A row is read only from the flag its card set, so a choice the run never met says nothing. */
+interface ReturningRow { flag: string; also?: string; not?: string; label: string; text: string }
+const RETURNING: Record<string, { chapter: number; rows: readonly ReturningRow[] }> = {
+  kang: { chapter: 1, rows: [
+    { flag: "rescued_writer", also: "chapter_02_completed", label: "강민재", text: "강민재는 여의도 기록국에 있다. 누락 명단의 이름 옆에 무전으로 확인한 날짜를 적는다." },
+    { flag: "left_writer", label: "강민재의 원고", text: "강민재의 대조 원고는 서지훈의 가방 밑에 접혀 있다. 여의도 편집실에서는 소식이 없다." },
+  ] },
+  broadcast: { chapter: 1, rows: [
+    { flag: "ch01_broadcast_kept", label: "여의도 방송", text: "노량진 천막의 라디오에서 여의도 구조 방송이 아직 나온다. 노인이 옆 사람에게 소리를 키워 준다." },
+    { flag: "ch01_rooftop_lure_set", label: "옥상 스피커", text: "여의도 옥상 스피커는 배터리가 닳아 멎었다. 빗물 고인 난간에 배선만 늘어져 있다." },
+    { flag: "ch01_broadcast_cut", label: "꺼진 라디오", text: "노량진 천막의 라디오는 꺼져 있다. 노인은 그 위에 물컵을 올려 둔다." },
+  ] },
+  archive: { chapter: 1, rows: [
+    { flag: "ch01_archive_opened", label: "방송 로그", text: "윤해인은 여의도 자료실에서 건진 방송 로그를 펴 말린다. 읽히는 줄만 수첩에 옮긴다." },
+    { flag: "ch01_archive_skipped", label: "빈 칸", text: "윤해인의 수첩에는 여의도 송출 시각 칸이 비어 있다. 윤해인은 그 쪽 모서리를 접어 둔다." },
+  ] },
+  noah: { chapter: 1, rows: [
+    { flag: "ch01_noah_escort", label: "정노아", text: "정노아의 외상 장부에는 식량바 한 개와 우리 이름이 적혀 있다. 정노아는 그 줄을 지우지 않았다." },
+  ] },
+  gate: { chapter: 2, rows: [
+    { flag: "ch02_gate_opened", label: "노량진 천막", text: "노량진 천막은 물이 빠진 자리에 다시 섰다. 사람들이 말뚝의 흙물 자국 위에 새 줄을 묶는다." },
+    { flag: "ch02_gate_closed", label: "잠긴 수문", text: "노량진 수문 안쪽에는 두드린 자국이 남았다. 문 뒤에 있던 사람들은 윗길로 돌아 천막을 옮겼다." },
+  ] },
+  baek: { chapter: 2, rows: [
+    { flag: "ch02_ledger_taken", label: "백도형", text: "백도형은 노량진 정비 컨테이너에 갇혀 있다. 열쇠와 장부는 정노아가 가지고 있다." },
+    { flag: "baek_dohyeong_expelled", not: "ch02_ledger_taken", label: "백도형의 출입표", text: "노량진 철문에는 백도형의 출입표가 두 조각으로 찢겨 걸려 있다. 경비가 그 밑에 새 자물쇠를 채운다." },
+  ] },
+  route: { chapter: 2, rows: [
+    { flag: "ch02_boat_route", label: "서진서의 보트", text: "서진서는 장부에서 연료 한 통을 지우고 보트를 뒤집어 말린다." },
+    { flag: "ch02_land_route", label: "검은 솔기", text: "서지훈은 방호복 솔기에 밴 노량진의 검은 물을 칼끝으로 긁어 낸다." },
+  ] },
+  rescue: { chapter: 3, rows: [
+    { flag: "ch03_rescue_complete", label: "난간에서 구한 사람", text: "캐슬원 난간에서 구한 사람은 문정 로비를 나와 번호표를 떼었다. 젖은 가방은 아직 손에 들고 있다." },
+    { flag: "ch03_rescue_marked", label: "난간의 표식", text: "캐슬원 난간의 표식은 바람에 해졌다. 지나가는 사람이 한 번씩 고쳐 묶는다." },
+  ] },
+  garden: { chapter: 3, rows: [
+    { flag: "ch03_boss_route_people", label: "안보경", text: "유리정원에서 끌어낸 사람들은 안보경의 배급표에 이름을 올렸다. 안보경이 물통을 하나 더 꺼낸다." },
+    { flag: "ch03_boss_route_lens", label: "안보경", text: "안보경은 유리정원 바닥에 남은 사람을 아직 찾는다. 중계 렌즈에는 그 정원의 마른 덩굴이 붙어 있다." },
+  ] },
+  picker: { chapter: 4, rows: [
+    { flag: "ch04_boss_route_stop", label: "멈춘 피커", text: "문정의 피커는 멈춰 있다. 한소명은 사람들의 팔찌에서 번호를 잘라 낸다." },
+    { flag: "ch04_boss_route_keep_line", label: "벨트에 쓸린 손", text: "피커 벨트에 쓸린 서지훈의 손등에는 한소명이 묶은 붕대가 감겨 있다." },
+  ] },
+  crates: { chapter: 4, rows: [
+    { flag: "ch04_medical_crates_first", label: "한소명", text: "한소명은 냉장 상자 송장 뒤에 문정에서 뒤로 밀린 사람들의 이름을 적는다. 자리가 모자라 봉투를 뜯는다." },
+    { flag: "ch04_survivors_first", label: "한소명", text: "한소명은 문정에서 먼저 보낸 명단을 한 줄씩 맞춰 본다. 깨진 약 상자는 거기 두고 왔다." },
+  ] },
+  badges: { chapter: 4, rows: [
+    { flag: "ch04_badges_original", label: "원본 배지", text: "한소명은 문정 금고에서 꺼낸 원본 배지 뒷면에 돌려줄 사람의 이름을 적는다." },
+    { flag: "ch04_badges_forged", label: "위조 배지", text: "위조 배지의 홀로그램은 하루 만에 벗겨졌다. 윤해인이 남은 조각을 손톱으로 떼어 낸다." },
+  ] },
+};
+/** Which earlier choices an ending looks back on first. */
+const RETURNING_ORDER: Record<Part1EndingId, readonly string[]> = {
+  P1_END_MIRROR_WITNESS: ["archive", "kang", "gate", "garden", "crates", "rescue", "broadcast", "route", "picker"],
+  P1_END_SIGNAL_KEEPERS: ["broadcast", "rescue", "gate", "crates", "garden", "kang", "picker", "route", "archive"],
+  P1_END_SMUGGLER_TIDE: ["baek", "badges", "noah", "route", "rescue", "kang", "gate", "picker", "garden"],
+  P1_END_CONTROLLED_PASSAGE: ["gate", "crates", "rescue", "broadcast", "picker", "garden", "kang", "baek", "archive"],
+  P1_END_ASHEN_ESCAPE: ["kang", "garden", "picker", "route", "archive", "gate", "rescue", "broadcast", "crates"],
+};
+
+/** Three things this run really chose in chapters 1 to 4: one per chapter first, then whatever is left in the ending's own order. */
+export function part1ReturningChoices(endingId: string, flags: Record<string, unknown>, count = 3): { key: string; chapter: number; label: string; text: string }[] {
+  const order = RETURNING_ORDER[endingId as Part1EndingId] ?? RETURNING_ORDER.P1_END_ASHEN_ESCAPE;
+  const on = (flag: string) => flags[flag] === true;
+  const found = order.flatMap((key) => {
+    const row = RETURNING[key].rows.find((entry) => on(entry.flag) && (!entry.also || on(entry.also)) && !(entry.not && on(entry.not)));
+    return row ? [{ key, chapter: RETURNING[key].chapter, label: row.label, text: row.text }] : [];
+  });
+  const first = found.filter((row, index) => found.findIndex((other) => other.chapter === row.chapter) === index);
+  return [...first, ...found.filter((row) => !first.includes(row))].slice(0, count).sort((left, right) => left.chapter - right.chapter);
+}

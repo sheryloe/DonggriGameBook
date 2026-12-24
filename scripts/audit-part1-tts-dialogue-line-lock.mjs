@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { isUnrecordedBlock, readUnrecordedBlocks } from "./part1-unrecorded-scene-blocks.mjs";
 
 const ROOT = process.cwd();
 const LOCK_PATH = "docs/ops/PART1_TTS_DIALOGUE_LINE_LOCK.json";
@@ -26,12 +27,13 @@ const clone = (value) => structuredClone(value);
 function expectedLock() {
   const chapterSources = [];
   const entries = [];
+  const unrecorded = readUnrecordedBlocks(ROOT);
   for (const filePath of CHAPTER_PATHS) {
     const raw = readBuffer(filePath);
     const chapter = JSON.parse(raw.toString("utf8").replace(/^\uFEFF/u, ""));
     chapterSources.push({ chapter_id: chapter.chapter_id, path: filePath, bytes: raw.length, sha256: sha256(raw) });
     for (const event of chapter.events ?? []) for (const block of event.text?.scene_blocks ?? []) {
-      if (block.kind !== "dialogue") continue;
+      if (block.kind !== "dialogue" || isUnrecordedBlock(unrecorded, event.event_id, block)) continue;
       for (const [lineIndex, value] of (block.lines ?? []).entries()) {
         const transcript = String(value ?? "");
         const lineNumber = lineIndex + 1;
