@@ -1,7 +1,7 @@
 # P1 r271~r300 계획
 
 작성 2026-12-23. 출발점은 production r270(배포 `d4758ae6`, main `bbd33875`), 도착점은 r300 production 배포다.
-r271~r299는 preview까지만 올린다. production은 r300에서 한 번 바꾸고, 그 전까지 이용자는 r270을 본다.
+r271~r299는 preview까지만 올린다. production은 r300에서 한 번 바꾸고, 그 전까지 이용자는 r270을 본다. 2026-12-25에 사용자 승인으로 보스 선택 카드 오류만 고친 r270 수정본을 production에 먼저 올렸다(배포 `5127f57c`).
 
 ## 지금 무엇이 문제인가
 
@@ -120,7 +120,7 @@ r270까지의 구현 한 회차는 러너 작업만 51~99분이었다.
 - JSON ID와 장 순서, 저장 형식 v8, 음성 잠금 754줄, `apps/`·`packages/` 파일 수 203개.
 - 새 그림과 새 녹음은 넣지 않는다. 새로 쓴 본문에는 녹음된 음성이 없다.
 - `survival.ts`, `eventRunner.ts`, `gameStore.ts`, `conditions.ts`, `questState.ts`, `itemSemantics.ts`, `part1EndingResolver.ts`는 고치지 않는다. r281~r284에서 꼭 필요하면 근거를 내고 먼저 묻는다.
-- 되돌릴 배포: r240 `65769636`과 r270 `d4758ae6`에는 보스 선택 카드가 안 보이는 오류가 있다. r300을 되돌릴 때는 그 오류만 고친 r270 수정본(preview `30362621`, 빌드 `20261224-r270-hotfix-boss-cards/p1/81d4e56c7de-boss`)을 쓴다.
+- 되돌릴 배포: r240 `65769636`과 r270 `d4758ae6`에는 보스 선택 카드가 안 보이는 오류가 있다. r300을 되돌릴 때는 그 오류만 고친 r270 수정본(production 배포 `5127f57c`, preview `30362621`, 빌드 `20261224-r270-hotfix-boss-cards/p1/81d4e56c7de-boss`)을 쓴다.
 
 ## 사용자가 정할 것
 | 때 | 정할 것 | 권하는 답 |
