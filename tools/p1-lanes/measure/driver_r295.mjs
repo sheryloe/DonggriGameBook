@@ -458,7 +458,7 @@ async function axeScan(key, step) {
     try { const tree = await page.locator("body").ariaSnapshot(); fs.mkdirSync(path.join(out, "a11y"), { recursive: true }); fs.writeFileSync(path.join(out, "a11y", `${String(r231.dumps).padStart(2, "0")}_${chapterNow ?? "x"}_${key.replace(/[^A-Za-z0-9_-]+/g, "_")}.yml`), tree); r231.dumps += 1; } catch (e) { rec({ ev: "a11y-dump-fail", err: String(e.message).slice(0, 120) }); }
   } catch (e) { rec({ ev: "axe-fail", key, err: String(e.message).slice(0, 160) }); }
 }
-const prepWaits = []; let restsHere = 0; let prevScreen = null; let prepCount = 0; let prepStart = 0; let step = 0; const fights = []; let fightPrev = null; let fightChapter = null; let softlockCount = 0; let lastSig = ""; let sameCount = 0; let chapterNow = null; const chaptersSeen = new Set();
+const prepWaits = []; let restsHere = 0; let roomExits = { node: null, n: 0 }; let prevScreen = null; let prepCount = 0; let prepStart = 0; let step = 0; const fights = []; let fightPrev = null; let fightChapter = null; let softlockCount = 0; let lastSig = ""; let sameCount = 0; let chapterNow = null; const chaptersSeen = new Set();
 let prologueMs = null; let prologueClicked = null; const events = []; const battleLog = []; const battleClicks = { cardTaps: 0, autoClicks: 0, waits: 0, autoStops: [] }; const r248Stamps = []; let autoPressed = false;
 let lastBattleSnap = null; let curBattle = null; const stepsByScreen = {};
 let result = { ended: null };
@@ -594,6 +594,7 @@ while (step < steps && (Date.now() - startT) < maxMinutes * 60000) {
     r244rows.push({ chapter: chapterNow, step, ...fr }); if (fr.axis && r244shots < 6) { r244shots += 1; await page.screenshot({ path: path.join(out, `foldaxis_${r244shots}.png`) }).catch(() => {}); } } } }
   r228.mapPrev = screen;
   if (screen !== prevScreen) { if (screen === "SAFEHOUSE") restsHere = 0; prevScreen = screen; }
+  if (screen === "EVENT" || screen === "BATTLE" || screen === "RESULT") roomExits = { node: null, n: 0 };
   if (screen === "BATTLE" && fightPrev !== "BATTLE") { const hs = /기력\s*(\d+)/.exec(p.hud); fights.push({ chapter: chapterNow, picks: [], marked: [], moveLines: [], boss: await page.evaluate(() => document.querySelector("[data-encounter-kind]")?.getAttribute("data-encounter-kind") === "boss"), obs: 0, startStamina: hs ? Number(hs[1]) : null, startHud: p.hud.slice(0, 120), bossIntro: /보스/.test(p.main) }); }
   fightPrev = screen;
   // r229: a fight record of its own (two fights can follow each other on the BATTLE screen, so the screen id alone does not mark the start of one): the autosaved stats at the first BATTLE step, the settlement panel when it shows,
@@ -821,7 +822,13 @@ while (step < steps && (Date.now() - startT) < maxMinutes * 60000) {
     const pr = acted ? null : p.primary.find((x) => !x.d);
     if (acted) { /* rested */ }
     else if (pr) { acted = await click(page.locator("button.primary-action").nth(pr.i), "safehouse-primary:" + pr.t); desc = "safehouse-primary:" + pr.t; }
-    else { const sc = p.secondary.find((x) => /지도로 나가기/.test(x.t)); if (sc) { acted = await click(page.locator("button.secondary-action").nth(sc.i), "safehouse-exit"); desc = "safehouse-exit"; } }
+    else {
+      // r297: with no scene marked as the first, the run only ever left the room (900 steps in one save). After two exits in a row from the same room it opens the first scene listed there.
+      const node = await page.evaluate(() => document.querySelector("[data-safehouse-node]")?.getAttribute("data-safehouse-node") ?? null);
+      const listedScene = page.locator("[data-safehouse-event-id]:visible").first();
+      if (roomExits.node === node && roomExits.n >= 2 && await listedScene.count()) { const t = (await listedScene.innerText()).replace(/\s+/g, " ").slice(0, 40); acted = await click(listedScene, "safehouse-scene:" + t); desc = "safehouse-scene:" + t; }
+      else { const sc = p.secondary.find((x) => /지도로 나가기/.test(x.t)); if (sc) { acted = await click(page.locator("button.secondary-action").nth(sc.i), "safehouse-exit"); desc = "safehouse-exit"; roomExits = { node, n: roomExits.node === node ? roomExits.n + 1 : 1 }; } }
+    }
   } else if (screen === "DEADLINE_CONSEQUENCE") {
     const pr = p.primary.find((x) => !x.d);
     if (pr) { acted = await click(page.locator("button.primary-action").nth(pr.i), "deadline-continue"); desc = "deadline:" + pr.t; }

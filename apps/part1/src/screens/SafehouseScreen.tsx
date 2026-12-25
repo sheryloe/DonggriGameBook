@@ -3,7 +3,8 @@ import { medicalStrength, useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
 import { getActiveDeadlines, getItemUseEffect } from "../utils/survival";
-import { choiceRecordText, deadlineApproach, deadlineClockText, expiryClosedKeyEvents, requiredObjectiveEventIdsAt } from "../utils/deadlineEventPolicy";
+import { goalNextStep, goalPlaceOf, useEndingMatrix, useRouteGoal } from "../components/EndingCompass";
+import { choiceRecordText, deadlineApproach, deadlineClockText, deadlineLeadStep, expiryClosedKeyEvents, requiredGoalStep, requiredObjectiveEventIdsAt, requiredObjectivesClosedByMove } from "../utils/deadlineEventPolicy";
 import { chapterLabel, strainDisplayName } from "../utils/koreanLabels";
 import { playChoiceSelect, stopEmergencyHum } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
@@ -47,6 +48,8 @@ export const SafehouseScreen: React.FC = () => {
   const chapter = contentLoader.getChapter(currentChapterId ?? "");
   const node = chapter?.nodes.find((entry) => entry.node_id === currentNodeId);
   const pendingTravel = useGameStore((state) => state.pendingTravel);
+  const goalId = useRouteGoal();
+  const endingMatrix = useEndingMatrix();
   // The pending travel target belongs on this screen even when the node's event_ids omit it (WI-150).
   const pendingHereId = pendingTravel?.chapterId === currentChapterId && pendingTravel.targetNodeId === currentNodeId ? pendingTravel.eventId : null;
   const nodeEventIds = [...new Set([...(pendingHereId ? [pendingHereId] : []), ...(node?.event_ids ?? [])])];
@@ -151,12 +154,21 @@ export const SafehouseScreen: React.FC = () => {
     // r276: also the scene here that leads on to a deadline's own scene (PG-06: nothing in the server hall opens the relay).
     ?? clocks.find((row) => row.approach?.route && !row.approach.late && row.approach.route.stepNodeId === currentNodeId && row.approach.route.firstEventId === eventId) ?? null;
   const requiredIds = chapter ? requiredObjectiveEventIdsAt(chapter, currentNodeId, useGameStore.getState(), (id) => eventRunner.canOpenEvent(id)) : [];
+  // r297: the scenes here that move the aimed path, by the map's own reading (goalNextStep). They lead only when the map would let the path lead: no deadline and no required goal goes first.
+  const routeStep = chapter && goalId && chapter.chapter_id !== "CH01" ? goalNextStep(endingMatrix, goalId, { stats, flags: useGameStore.getState().flags, inventory }, goalPlaceOf(useGameStore.getState())) : null;
   const eventRows = nodeEvents.map((event) => ({
-    event, row: deadlineOfEvent(event.event_id), required: requiredIds.includes(event.event_id),
+    event, row: deadlineOfEvent(event.event_id), required: requiredIds.includes(event.event_id), route: Boolean(routeStep?.hereEventIds.includes(event.event_id)),
   }));
-  // r281 (r280 eval C): every scene had the same filled button. One scene leads: the running deadline's, then a required goal's, then the travel target. The rest are a plain list under it.
+  const routeWord = routeStep?.unlocks ? "노리는 길 준비" : "노리는 길";
+  const otherFirst = () => {
+    const state = useGameStore.getState();
+    const goalStep = requiredGoalStep(chapter!, currentNodeId, state, (id) => eventRunner.canOpenEvent(id), pendingTravel?.chapterId === currentChapterId ? pendingTravel?.targetNodeId : null);
+    return Boolean(goalStep || deadlineLeadStep(chapter!, currentNodeId, state, runningDeadlines, (nodeId) => requiredObjectivesClosedByMove(chapter!, currentNodeId, nodeId, state)));
+  };
+  const routeRow = eventRows.some(({ route }) => route) && !otherFirst() ? eventRows.find(({ event }) => event.event_id === routeStep?.hereEventIds.find((id) => eventRows.some((entry) => entry.event.event_id === id))) : undefined;
+  // r281 (r280 eval C): every scene had the same filled button. One scene leads: the running deadline's, then a required goal's, then the aimed path's, then the travel target. The rest are a plain list under it.
   const lead = eventRows.find(({ event }) => clocks.some((row) => row.approach?.route && !row.approach.late && row.approach.route.firstEventId === event.event_id))
-    ?? eventRows.find(({ row }) => row) ?? eventRows.find(({ required }) => required) ?? eventRows.find(({ event }) => event.event_id === pendingTargetEventId) ?? null;
+    ?? eventRows.find(({ row }) => row) ?? eventRows.find(({ required }) => required) ?? routeRow ?? eventRows.find(({ event }) => event.event_id === pendingTargetEventId) ?? null;
   const otherRows = eventRows.filter((entry) => entry !== lead);
   /** The clock the leading scene belongs to: its line stands on the scene, not once more above it. */
   const leadClock = lead ? clocks.find((row) => row.approach?.route?.firstEventId === lead.event.event_id && !row.approach.late) ?? clocks.find((row) => row.deadline.questId === lead.row?.deadline.questId) ?? null : null;
@@ -200,7 +212,7 @@ export const SafehouseScreen: React.FC = () => {
           <section className="safehouse-deadline-actions tactical-frame" data-safehouse-deadline-actions="true" aria-label="먼저 할 사건">
             <div className="safehouse-deadline-action">
               <small className="safehouse-deadline-action-note">
-                {lead.required ? "필수 목표" : lead.row ? "기한 의뢰" : "이동 목표"}
+                {lead.required ? "필수 목표" : lead.row ? "기한 의뢰" : lead === routeRow ? routeWord : "이동 목표"}
                 {leadClock ? ` · ${leadClock.deadline.label} · ${deadlineClockText(leadClock.hoursLeft, leadClock.approach)}` : ""}
               </small>
               <button className="primary-action tactical-frame" type="button" data-safehouse-event-id={lead.event.event_id} data-deadline-event={lead.row?.deadline.questId} data-pending-travel-target={lead.event.event_id === pendingTargetEventId ? "true" : undefined} onClick={() => enterEvent(lead.event.event_id)}>{lead.event.title}</button>
@@ -210,7 +222,7 @@ export const SafehouseScreen: React.FC = () => {
         {otherRows.length > 0 ? (
           <section className="safehouse-other-events" aria-labelledby="safehouse-other-events-title">
             <h2 id="safehouse-other-events-title">{lead ? "그 밖의 사건" : "이곳의 사건"}</h2>
-            <ul>{otherRows.map(({ event, row, required }) => <li key={event.event_id}><button className="secondary-action tactical-frame" type="button" data-safehouse-event-id={event.event_id} data-deadline-event={row?.deadline.questId} data-pending-travel-target={event.event_id === pendingTargetEventId ? "true" : undefined} onClick={() => enterEvent(event.event_id)}>{event.title}<small>{required ? "필수 목표" : row ? "기한 의뢰" : "선택"}</small></button></li>)}</ul>
+            <ul>{otherRows.map(({ event, row, required, route }) => <li key={event.event_id}><button className="secondary-action tactical-frame" type="button" data-safehouse-event-id={event.event_id} data-deadline-event={row?.deadline.questId} data-pending-travel-target={event.event_id === pendingTargetEventId ? "true" : undefined} onClick={() => enterEvent(event.event_id)}>{event.title}<small>{required ? "필수 목표" : row ? "기한 의뢰" : route ? routeWord : goalId && event.event_id === pendingTargetEventId ? "이동 목표" : "선택"}</small></button></li>)}</ul>
           </section>
         ) : null}
         <div className="choice-list" style={{ marginTop: "28px", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>

@@ -3,13 +3,14 @@ import { contentLoader } from "../loaders/contentLoader";
 import { checkConditions, describeConditions } from "../engine/conditions";
 import { useGameStore } from "../store/gameStore";
 import { shouldApplyEffect } from "../engine/effectConditions";
-import type { Effect, GameState } from "../types/game";
+import type { Choice, Effect, GameState } from "../types/game";
 import { findReachableMapPath } from "../utils/chapterMapLayout";
 import { routeAxisLabel, routeValueLabel, withDirectionParticle, withObjectParticle, withSubjectParticle, withTopicParticle } from "../utils/koreanLabels";
 import { resolvePart1EndingRule } from "@donggrol/app-runtime/ending-resolver";
 import type { EndingMatrixRule } from "@donggrol/app-runtime/ending-resolver";
 import { hasCompletePart1Evidence } from "@donggrol/app-runtime/campaign-handoff";
 import { expiredDeadlineEventRoute } from "../utils/deadlineEventPolicy";
+import { canAffordChoiceItemCosts } from "../utils/itemSemantics";
 import { readRouteGoal, subscribeRouteGoal, writeRouteGoal } from "../utils/runClock";
 
 // Gamer review 17/27/95: between chapters, show which way the record is leaning — the route axes the player has set and,
@@ -491,7 +492,7 @@ export function endingIfEndedNowLine(matrix: readonly EndingMatrixRule[] | null 
 // it adds no rule of its own. The screens and the headless proof (tools/p1-lanes/measure/proof_route_goal_r270.ts) call the same functions.
 export type GoalRecord = { stats: Record<string, unknown>; flags: Record<string, boolean>; inventory: unknown };
 type GoalNode = Parameters<typeof findReachableMapPath>[0][number] & { name?: string; event_ids?: readonly string[] };
-export type GoalChapter = { chapter_id: string; nodes: readonly GoalNode[]; events: ReadonlyArray<Omit<ChapterEventLike, "choices"> & { title: string; conditions?: string[]; choices?: ReadonlyArray<TraceChoice> }> };
+export type GoalChapter = { chapter_id: string; nodes: readonly GoalNode[]; events: ReadonlyArray<Omit<ChapterEventLike, "choices"> & { title: string; conditions?: string[]; priority?: number; next_event_id?: string | null; choices?: ReadonlyArray<TraceChoice> }> };
 export type GoalPlace = {
   chapter: GoalChapter | null | undefined;
   chapterId: string | null | undefined;
@@ -501,9 +502,11 @@ export type GoalPlace = {
   chapterOver?: boolean;
   /** Scenes a passed deadline has shut. */
   isShut?: (eventId: string) => boolean;
+  /** The story's move target: it opens at its place even when the place does not list it. */
+  targetEventId?: string | null;
 };
 
-export function goalPlaceOf(state: Pick<GameState, "currentChapterId" | "currentNodeId" | "completedEvents"> & Parameters<typeof expiredDeadlineEventRoute>[1], chapterOver = false): GoalPlace {
+export function goalPlaceOf(state: Pick<GameState, "currentChapterId" | "currentNodeId" | "completedEvents" | "pendingTravel"> & Parameters<typeof expiredDeadlineEventRoute>[1], chapterOver = false): GoalPlace {
   return {
     chapter: contentLoader.getChapter(state.currentChapterId ?? "") as unknown as GoalChapter | undefined,
     chapterId: state.currentChapterId,
@@ -511,6 +514,7 @@ export function goalPlaceOf(state: Pick<GameState, "currentChapterId" | "current
     completedEvents: state.completedEvents,
     chapterOver,
     isShut: (eventId) => Boolean(expiredDeadlineEventRoute(eventId, state)),
+    targetEventId: state.pendingTravel?.chapterId === state.currentChapterId ? state.pendingTravel?.eventId : null,
   };
 }
 
@@ -696,10 +700,12 @@ function gateWaits(event: GoalChapter["events"][number], serves: (effect: Effect
   return lists.some((list) => list.length === 0) ? [] : lists[0] ?? [];
 }
 
-export type GoalStep = { need: string; places: string[]; /** Places whose scene can open now; empty while it is still locked. */ nodeIds: string[]; /** The wanted scene is locked; these places unlock it. */ unlocks: boolean; later: string | null };
+export type GoalStep = { need: string; places: string[]; /** Places whose scene can open now; empty while it is still locked. A place that would shut another condition for good is left out (r297). */ nodeIds: string[]; /** r297: those scenes at the player's own place. The map button and the safehouse both open the first. */ hereEventIds: string[]; /** The wanted scene is locked; these places unlock it. */ unlocks: boolean; later: string | null };
 
 /** One thing to do next for the aimed ending and the places of this chapter where a card settles it. What only one scene can settle comes first (evidence, the rescue), then route values, then the strain.
- *  Places are read from the chapter's own scenes; only the ones the caller says are named on the map are returned, and no scene title is. */
+ *  Places are read from the chapter's own scenes; only the ones the caller says are named on the map are returned, and no scene title is.
+ *  r297: a place counts only when a press there opens a scene with a card that comes closer, and the player's own place goes before every other. 「폐선착장」 was named for a scene that only follows another one, so the map sent the
+ *  player there, found nothing to open, and sent them back (9 of 240 headless runs never left the two places). */
 export function goalNextStep(matrix: readonly EndingMatrixRule[] | null | undefined, id: string | null | undefined, record: GoalRecord, place: GoalPlace, visibleNodeIds?: ReadonlySet<string>): GoalStep | null {
   const goal = goalStateOf(matrix, id, record, place);
   if (!matrix || !goal || goal.closed) return null;
@@ -707,8 +713,32 @@ export function goalNextStep(matrix: readonly EndingMatrixRule[] | null | undefi
   const rivalParts = goal.unmet.length === 0 && rival ? (rival.conditions ?? []).map(String).filter((condition) => /^route\.[a-z]+=/u.test(condition)) : [];
   if (goal.unmet.length === 0 && rivalParts.length === 0) return null;
   const state = record as unknown as Parameters<typeof checkConditions>[1];
-  const scenes = openScenes(place);
-  const nodeOf = (event: GoalChapter["events"][number]) => place.chapter?.nodes.find((node) => node.node_id === event.node_id);
+  type Scene = GoalChapter["events"][number];
+  const nodeOf = (event: Scene) => place.chapter?.nodes.find((node) => node.node_id === event.node_id);
+  const listed = (event: Scene) => Boolean(nodeOf(event)?.event_ids?.includes(event.event_id)) || place.targetEventId === event.event_id;
+  const canPick = (choice: TraceChoice) => checkConditions(choice.conditions ?? [], state) && canAffordChoiceItemCosts(choice as unknown as Choice, record.inventory as GameState["inventory"]);
+  const canOpen = (event: Scene) => listed(event) && checkConditions(event.conditions ?? [], state) && (!event.choices?.length || event.choices.some(canPick));
+  const left = openScenes(place);
+  /** The listed scenes that lead on to a scene no place lists, at most four steps back. */
+  const openersOf = (event: Scene): Scene[] => {
+    const found: Scene[] = [];
+    const seen = new Set([event.event_id]);
+    let wanted = [event.event_id];
+    for (let depth = 0; depth < 4 && wanted.length > 0; depth += 1) {
+      const before = left.filter((entry) => !seen.has(entry.event_id) && [entry.next_event_id, ...(entry.choices ?? []).map((choice) => choice.next_event_id)].some((id) => Boolean(id && wanted.includes(id))));
+      before.forEach((entry) => seen.add(entry.event_id));
+      found.push(...before.filter(listed));
+      wanted = before.filter((entry) => !listed(entry)).map((entry) => entry.event_id);
+    }
+    return found;
+  };
+  const scenes = left.filter((event) => listed(event) || openersOf(event).length > 0);
+  /** The same verdict the card itself prints. */
+  const comesCloser = (event: Scene, choice: TraceChoice) => {
+    const shift = choiceGoalShift(matrix, goal.id, record, choice.effects ?? [], place, { closedFlags: choiceClosedFlags(event, choice, record.stats, record.flags, record.inventory) });
+    return shift !== null && shift.verdict !== "farther";
+  };
+  const hereFirst = (events: Scene[]) => [...events].sort((one, other) => Number(one.node_id !== place.nodeId) - Number(other.node_id !== place.nodeId) || (one.node_id === place.nodeId && other.node_id === place.nodeId ? Number(other.priority ?? 0) - Number(one.priority ?? 0) : 0));
   type Wanted = { condition: string; need: string; rank: number; serves: (effect: EffectLike) => boolean; lone: string | null };
   const wanted: Wanted[] = rivalParts.length
     ? rivalParts.map((condition) => ({ condition, lone: null, need: `${routeAxisLabel(condition.split("=")[0]) ?? "경로"} 바꾸기`, rank: 1, serves: (effect: EffectLike) => isSet(effect) && effect.target === condition.split("=")[0] && effect.value !== condition.split("=")[1] }))
@@ -725,32 +755,38 @@ export function goalNextStep(matrix: readonly EndingMatrixRule[] | null | undefi
       };
     });
   // Scenes the map itself can open now and that write a flag a locked scene waits for (a scene missing from its place's event_ids only follows another one).
-  const keyScenes = (locked: GoalChapter["events"]) => scenes.filter((event) => nodeOf(event)?.event_ids?.includes(event.event_id) && checkConditions(event.conditions ?? [], state) && eventEffects(event).some((effect) => effect.op === "set_flag" && locked.some((entry) => (entry.conditions ?? []).some((condition) => !checkConditions([condition], state) && conditionFlagNames(condition).includes(flagNameOf(effect.target))))));
+  const keyScenes = (locked: GoalChapter["events"]) => scenes.filter((event) => canOpen(event) && eventEffects(event).some((effect) => effect.op === "set_flag" && locked.some((entry) => (entry.conditions ?? []).some((condition) => !checkConditions([condition], state) && conditionFlagNames(condition).includes(flagNameOf(effect.target))))));
   const rows = wanted.map((row) => {
     const { lone } = row;
     const serving = scenes.filter((event) => (event.choices ?? []).some((choice) => lone ? setsFlag(choice, lone) : (choice.effects ?? []).some(row.serves)));
     const found = serving
-      .map((event) => ({ node: nodeOf(event), unlocked: checkConditions(event.conditions ?? [], state), open: (event.choices ?? []).some((choice) => (choice.effects ?? []).some(row.serves) && checkConditions(choice.conditions ?? [], state)) ? 0 : 1, waits: gateWaits(event, row.serves, state) }))
+      .map((event) => ({ event, node: nodeOf(event), unlocked: listed(event) && checkConditions(event.conditions ?? [], state), free: canOpen(event) && (event.choices ?? []).some((choice) => canPick(choice) && (lone ? !setsFlag(choice, lone) : (choice.effects ?? []).some(row.serves)) && comesCloser(event, choice)), open: (event.choices ?? []).some((choice) => (choice.effects ?? []).some(row.serves) && checkConditions(choice.conditions ?? [], state)) ? 0 : 1, waits: gateWaits(event, row.serves, state) }))
       .filter((entry) => entry.node?.name && (!visibleNodeIds || visibleNodeIds.has(entry.node.node_id)))
       .sort((left, right) => left.open - right.open);
-    const placesOf = (list: typeof found) => [...new Map(list.map((entry) => [entry.node!.node_id, entry.node!])).values()].slice(0, 2);
+    const placesOf = (events: Scene[]) => [...new Map(events.map(nodeOf).filter((node) => node?.name && (!visibleNodeIds || visibleNodeIds.has(node.node_id))).map((node) => [node!.node_id, node!])).values()].slice(0, 2);
     // r278: a place whose card waits for a trust or reputation the record does not hold is not offered as the next place; when it is the only one, the line says the number.
     const unlocked = found.filter((entry) => entry.unlocked);
-    const free = unlocked.filter((entry) => entry.waits.length === 0);
-    const waits = free.length === 0 ? unlocked[0]?.waits ?? [] : [];
+    const free = hereFirst(unlocked.filter((entry) => entry.waits.length === 0 && entry.free).map((entry) => entry.event));
+    const waits = free.length === 0 ? unlocked.find((entry) => entry.waits.length > 0)?.waits ?? [] : [];
     const ready = placesOf(free);
     // The scene is locked: send the player to what opens it. Without this the row named 하부 비상벙커, a place with no way out, while its scene was still locked.
-    const keys = ready.length > 0 || serving.length === 0 ? [] : [...new Map(keyScenes(serving).map(nodeOf).filter((node) => node?.name && (!visibleNodeIds || visibleNodeIds.has(node.node_id))).map((node) => [node!.node_id, node!])).values()].slice(0, 2);
-    return { ...row, waits, unlocks: keys.length > 0, ready: ready.length > 0 || keys.length > 0, nodes: ready.length > 0 ? ready : keys.length > 0 ? keys : placesOf(found) };
+    const keyEvents = ready.length > 0 || serving.length === 0 ? [] : hereFirst([...new Set([...keyScenes(serving), ...serving.filter((event) => !listed(event)).flatMap(openersOf).filter(canOpen)])]);
+    const keys = placesOf(keyEvents);
+    const here = (ready.length > 0 ? free : keyEvents).filter((event) => event.node_id === place.nodeId).map((event) => event.event_id);
+    return { ...row, waits, here, unlocks: keys.length > 0, ready: ready.length > 0 || keys.length > 0, nodes: ready.length > 0 ? ready : keys.length > 0 ? keys : placesOf(found.flatMap(({ event }) => listed(event) ? [event] : openersOf(event))) };
   });
   // A place with no road on to another place this path still needs is named last. Without this the row sent the player to 하부 비상벙커 (no way out) for the hidden evidence before 김아라 was rescued.
   const nodes = place.chapter?.nodes ?? [];
   const needed = goal.unmet.map((condition) => scenes.filter((event) => event.node_id && (event.choices ?? []).some((choice) => (choice.effects ?? []).some((effect) => condition.split("|").some((part) => effectServes(part.trim(), effect, record.flags))) || (condition.startsWith("!flag:") && setsFlag(choice, condition.slice(6))))).map((event) => event.node_id!));
-  const cutsOff = (row: (typeof rows)[number]) => row.nodes.some((node) => goal.unmet.some((condition, index) => condition !== row.condition && needed[index].length > 0 && !needed[index].some((nodeId) => findReachableMapPath(nodes, node.node_id, nodeId, () => true).length > 0)));
-  rows.sort((left, right) => Number(left.nodes.length === 0) - Number(right.nodes.length === 0) || Number(!left.ready) - Number(!right.ready) || Number(cutsOff(left)) - Number(cutsOff(right)) || left.rank - right.rank);
+  // In the last chapter a condition with no scene left to play is as good as shut: no other place is offered for the rest of the path.
+  const lost = chapterNumber(place.chapterId) >= 5 && needed.some((list) => list.length === 0);
+  const shutsPath = (row: (typeof rows)[number], node: GoalNode) => lost || goal.unmet.some((condition, index) => condition !== row.condition && needed[index].length > 0 && !needed[index].some((nodeId) => findReachableMapPath(nodes, node.node_id, nodeId, () => true).length > 0));
+  const cutsOff = (row: (typeof rows)[number]) => row.nodes.some((node) => shutsPath(row, node));
+  const playHere = (row: (typeof rows)[number]) => row.here.length > 0 && !row.unlocks;
+  rows.sort((left, right) => Number(!playHere(left)) - Number(!playHere(right)) || Number(left.nodes.length === 0) - Number(right.nodes.length === 0) || Number(!left.ready) - Number(!right.ready) || Number(cutsOff(left)) - Number(cutsOff(right)) || left.rank - right.rank);
   const step = rows[0];
   const later = step.nodes.length > 0 ? step.ready ? null : step.waits.length > 0 ? `${step.waits.map((condition) => `${describeConditions([condition])}, 지금 ${Number(record.stats[GATE.exec(condition)![1]] ?? 0)}`).join(" · ")}` : "아직 잠긴 사건" : chapterNumber(place.chapterId) >= 5 ? null : /ch05_|숨은 증거/u.test(`${step.condition}${step.need}`) && step.rank === 0 && !step.need.startsWith("증거 ") ? "제5장에서 정합니다" : "이 장 뒤에서 정합니다";
-  return { need: step.need, places: step.nodes.map((node) => node.name!), nodeIds: step.ready ? step.nodes.map((node) => node.node_id) : [], unlocks: step.unlocks, later };
+  return { need: step.need, places: step.nodes.map((node) => node.name!), nodeIds: step.ready ? step.nodes.filter((node) => node.node_id === place.nodeId || !shutsPath(step, node)).map((node) => node.node_id) : [], hereEventIds: step.here, unlocks: step.unlocks, later };
 }
 
 function goalProgress(part: string, record: GoalRecord, place: GoalPlace): number {
