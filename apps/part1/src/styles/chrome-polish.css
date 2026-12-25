@@ -356,7 +356,8 @@
 
 /* r198 (rescore r197 row 30): r195 drew the 「탐색 N/M」 chip from 375px up only; at 360px it was still display:none (0x0). The row needs 363px at 375, so 360 gets the same chip with 3px more air taken out:
    chip padding 5->3px, row gap 4->3px, 보관함·내 정보 min width 48->44px (the 44px touch target is unchanged), 설정·오디오 padding 6->4px. Below 360px the chip stays hidden as in r195. */
-@media (min-width: 360px) and (max-width: 374px) {
+/* r298 (r296 eval B): with 기력 and a deadline place on the bar the row needed 364px of the 363px at 375, so 설정·오디오 fell to a third line. 375-389px takes the same spacing as 360px. */
+@media (min-width: 360px) and (max-width: 389px) {
   .part1-app .hud-container .hud-actions > .status-chip[data-hud-field-actions] {
     display: block;
     flex: 0 0 auto;

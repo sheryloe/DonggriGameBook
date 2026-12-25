@@ -1253,7 +1253,7 @@ export const ChapterMapScreen: React.FC = () => {
   const backToResult = canReturnToResult && !safehouseEvent && !deadlineLead && requiredPlaces.unfinished === requiredPlaces.closed;
   const nextActionTitle = backToResult ? "정산으로 돌아가기" : safehouseEvent ? `${deadlineLead?.here ? "기한 우선" : routeEventId ? goalWord : "필수 목표"} · ${safehouseEvent}`
     : routeEventId ? `${goalWord} · 이곳 사건 열기`
-    : checkHere ? deadlineLead?.here ? `기한 우선 · 이곳 사건 열기` : "먼저 이곳 사건 열기"
+    : checkHere ? deadlineLead?.here ? "기한 우선 · 이곳 사건" : "먼저 이곳 사건 열기"
     : railLeads && travelExpired ? "기한 만료 · 다른 길 확인"
     : alternative ? `다른 길 · ${alternative.name}`
     : leaveClosedCount > 0 ? `이동 전 주의 · 필수 목표 ${leaveClosedCount}개 포기`
@@ -1277,11 +1277,11 @@ export const ChapterMapScreen: React.FC = () => {
     : suggestedNode ? `${suggestedNode.name} 이동 가능` : "밝은 구역을 선택";
   const routeDetail = routeStep?.unlocks ? "여기서 고르는 카드에 따라 노리는 길의 사건이 열립니다." : "이곳 사건에 노리는 길의 조건을 채우는 카드가 있습니다.";
   const rowTitle = goalInRow && nextActionTitle.startsWith("필수 목표 · ") ? nextActionTitle.replace("필수 목표 · ", `필수 목표 ${requiredPlaces.unfinished}개 남음 · 먼저 `) : nextActionTitle;
-  const nextActionDetail = backToResult ? "이 장에서 더 할 일이 없으면 정산에서 다음 구역으로 갑니다." : safehouseEvent ? deadlineLead?.here ? `이곳 사건이 「${deadlineLead.label}」까지 이어집니다.` : routeEventId ? routeDetail : "이곳에서 필수 목표와 관련된 사건입니다."
+  const nextActionDetail = backToResult ? "이 장에서 더 할 일이 없으면 정산에서 다음 구역으로 갑니다." : safehouseEvent ? deadlineLead?.here ? `${deadlineLead.why}.` : routeEventId ? routeDetail : "이곳에서 필수 목표와 관련된 사건입니다."
     : railLeads && travelExpired ? "이동 목표였던 사건의 기한이 지났습니다."
     : leaveClosedCount > 0 && suggestedNode
     ? `지금 ${suggestedNode.name} 방향으로 가면 필수 목표 ${leaveClosedCount}개를 놓칩니다.`
-    : checkHere && deadlineLead ? `이곳 사건이 「${deadlineLead.label}」까지 이어집니다.`
+    : checkHere && deadlineLead?.why ? `${deadlineLead.why}.`
     : routeEventId ? routeDetail
     : checkHere ? "이곳에서 필수 목표와 관련된 사건을 열 수 있습니다."
     : lateOnArrival ? suggestedDeadlineNote
@@ -1379,6 +1379,8 @@ export const ChapterMapScreen: React.FC = () => {
     : nextStep.kind === "open" && exitOpen ? "손실을 안고 탈출" : nextStep.kind === "open" && atExit && !openableHere ? "탈출" : nextStep.kind === "open" && restHere && !hasLocalEvent ? "은신처 열기" : "사건 열기";
   const nextIsRecovery = nextStep?.kind === "rest" || nextStep?.kind === "bag";
   const nextTitle = nextStep?.kind === "rest" ? `회복 먼저 · ${restTip!.cause}` : nextStep?.kind === "bag" ? `회복 먼저 · ${bagCause}` : nextActionTitle;
+  /** r298: why the scene on this place goes first, said on the row and the bar as well (only the opened head had it). */
+  const deadlineWhy = deadlineLead?.why && (nextStep?.kind === "open" || nextStep?.kind === "scene") ? deadlineLead.why : null;
   const bagLine = bagItem ? `보관함의 ${bagItem.name} · ${bagItem.label}` : null;
   const pressNext = () => {
     if (!nextStep) return;
@@ -1549,7 +1551,7 @@ export const ChapterMapScreen: React.FC = () => {
                 {headOpen ? <p className="map-head-fold-line" data-map-head-fold-line="true">이동 규칙 · 다음 행동 · 경로</p> : (
                   <button {...nextProps} {...(showNextBar ? { "aria-hidden": true, tabIndex: -1 } : {})} disabled={!nextStep} className="map-do-next map-do-next--row">
                     <span className="map-head-fold-line" data-map-head-fold-line="true" data-map-head-fold-moved={lastAxisFoldText ? "true" : undefined}>
-                      {askLine ?? <><span className="map-head-fold-line__label">다음 행동</span>{` ${nextIsRecovery ? nextTitle : rowTitle}${nextStep?.kind === "bag" ? ` · ${bagItem!.name}` : ""}`}{nextIsRecovery ? null : !holdMove && suggestedDeadlineNote && suggestedHoursLeft !== null && suggestedTight && !((travelTarget || goalLead) && !suggestedNode) ? <span className="map-head-fold-line__tight" data-map-head-fold-deadline="true">{` · ${suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft)}${suggestedNeed > 0 ? `, 거기까지 최단 ${hoursText(suggestedNeed)}` : " 남음"}`}`}</span>
+                      {askLine ?? <><span className="map-head-fold-line__label">다음 행동</span>{` ${nextIsRecovery ? nextTitle : rowTitle}${nextStep?.kind === "bag" ? ` · ${bagItem!.name}` : ""}`}{nextIsRecovery ? null : deadlineWhy ? <span data-map-deadline-why="true">{` · ${deadlineWhy}`}</span> : !holdMove && suggestedDeadlineNote && suggestedHoursLeft !== null && suggestedTight && !((travelTarget || goalLead) && !suggestedNode) ? <span className="map-head-fold-line__tight" data-map-head-fold-deadline="true">{` · ${suggestedHoursLeft <= 0 ? "기한 실패" : `도착 뒤 기한 ${hoursText(suggestedHoursLeft)}${suggestedNeed > 0 ? `, 거기까지 최단 ${hoursText(suggestedNeed)}` : " 남음"}`}`}</span>
                         : lateDeadlineText ? <span className="map-head-fold-line__tight" data-map-head-fold-late="true">{` · ${lateDeadlineText}`}</span> : null}{lastAxisFoldText ? <span className="map-head-fold-line__moved" data-map-head-fold-axis="true"><span className="map-head-fold-line__label">방금</span>{` ${lastAxisFoldText}`}</span> : null}</>}
                     </span>
                     {nextVerb ? <span className="map-do-next__go">{nextVerb}</span> : null}
@@ -1575,7 +1577,7 @@ export const ChapterMapScreen: React.FC = () => {
               <p className="map-route-rule" data-map-rule="travel-detour">이동 목표가 걸려 있으면 처음 들른 경유 노드는 이동만 하고 사건이 열리지 않습니다. 열 수 있는 사건이 있으면 해당 구역을 다시 눌러 엽니다.</p>
               <p className="map-route-rule" data-map-rule="optional-travel-defer">선택 탐색 목표가 걸린 채 다른 길을 누르면 그 목표는 자동으로 보류됩니다.</p>
               {combatAhead ? <p className="map-combat-hour-note" data-map-combat-hour="true">이동 시간은 카드마다 적혀 있습니다. 교전은 이기든 지든 1시간이 더 흐릅니다.</p> : null}
-              {combatAhead ? <p className="map-route-rule" data-map-rule="sure-card-price">손패에서 성공률이 높을수록 기력이 더 듭니다. 가장 낮은 카드는 추가 비용이 없습니다. 「성공해도 기력 −N」은 기본 소모를 포함한 총량입니다. 기력은 휴식과 장이 바뀔 때의 하룻밤으로 돌아옵니다.</p> : null}
+              {combatAhead ? <p className="map-route-rule" data-map-rule="sure-card-price">손패에서 성공률이 높은 카드는 성공하면 기력이 더 듭니다. 가장 낮은 카드는 추가 비용이 없습니다. 「성공 시 기력 −N」은 기본 소모를 포함한 총량입니다. 기력은 휴식과 장이 바뀔 때의 하룻밤으로 돌아옵니다.</p> : null}
             </details>
             <section ref={primaryActionRef} id="map-next-action" className="map-primary-action tactical-frame" aria-label="다음 이동 요약">
               {/* r290: while the bar carries the next action, this copy of it is scrolled away and is not read a second time. */}
@@ -1801,7 +1803,7 @@ export const ChapterMapScreen: React.FC = () => {
                   <span className="eyebrow">다음 행동</span>
                   {askLine ?? <>
                     <strong>{nextTitle}</strong>
-                    {nextStep?.kind === "rest" ? <small className="map-mobile-next-rest" data-map-bar-rest="true">{restBarLine}</small> : nextStep?.kind === "bag" ? <small className="map-mobile-next-rest" data-map-bar-bag="true">{bagLine}</small> : null}
+                    {nextStep?.kind === "rest" ? <small className="map-mobile-next-rest" data-map-bar-rest="true">{restBarLine}</small> : nextStep?.kind === "bag" ? <small className="map-mobile-next-rest" data-map-bar-bag="true">{bagLine}</small> : deadlineWhy ? <small data-map-bar-deadline-why="true">{deadlineWhy}</small> : null}
                     {barRecoveryLine ? <small className="map-mobile-next-alert" data-map-bar-recovery="true" style={{ color: "var(--primary-color)", fontWeight: 700 }}>{barRecoveryLine}</small> : null}
                     {barStrainLine ? <small className="map-mobile-next-alert" data-map-bar-strain="true" style={{ color: "var(--gold-color)" }}>{barStrainLine}</small> : null}
                     {goalBarLine && !nextIsRecovery && !nextActionTitle.includes("노리는 길") ? <small className="map-mobile-next-goal" data-map-bar-goal="true">{goalBarLine}</small> : null}

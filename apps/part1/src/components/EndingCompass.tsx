@@ -212,9 +212,7 @@ export function endingRecordFacts(matrix: readonly EndingMatrixRule[], id: strin
     if (/^route\./u.test(condition)) {
       if (!routes) return [];
       const routeValue = /^(route\.[a-z_]+)=([a-z_]+)$/u.exec(condition);
-      // r296 (r295 eval C): the ending's text (chapter file) calls this 「우회 회선」, so the condition under its title says both once.
-      const alias = condition === "route.control=bypass" ? "(우회 회선)" : "";
-      return routeValue ? [`${routeAxisLabel(routeValue[1]) ?? "경로"} 「${routeValueLabel(routeValue[2])}」${alias}`] : [`누적 부담 ${Number(stats["route.strain"] ?? 0)}`];
+      return routeValue ? [`${routeAxisLabel(routeValue[1]) ?? "경로"} 「${routeValueLabel(routeValue[2])}」`] : [`누적 부담 ${Number(stats["route.strain"] ?? 0)}`];
     }
     if (condition.includes("|")) return /evidence/u.test(condition) ? ["증거 확보"] : [];
     return CONDITION_HINTS[condition] ? [CONDITION_HINTS[condition]] : [];
@@ -571,7 +569,7 @@ const PLAIN_CONDITION: Record<string, string> = {
   "route.truth=truth": "본 것을 바깥에 알린다",
   "route.truth=silence": "본 것을 알리지 않고 둔다",
   "route.compassion=rescue": "사람을 먼저 구한다",
-  "route.control=bypass": "통제선을 피해 간다",
+  "route.control=bypass": "통제선을 우회한다",
   "route.control=lock": "통제선을 지킨다",
   "route.underworld=forge": "위조 통행권을 쓴다",
   "flag:ch05_kim_ara_alive": "제5장에서 김아라를 구한다",

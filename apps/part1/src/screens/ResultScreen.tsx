@@ -234,6 +234,8 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
     ? `이 장에서 포기·놓침·실패로 닫힌 의뢰 ${closedCount}건${[declinedQuests.length ? ` · 포기 ${declinedQuests.length}` : "", missedQuests.length ? ` · 놓침 ${missedQuests.length}` : "", failedByDeadline ? ` · 기한 실패 ${failedByDeadline}` : "", failedByMission ? ` · 작전 실패 ${failedByMission}` : ""].join("")}`
     : "";
   const closedNames = [declinedQuests.length ? `포기한 의뢰 ${declinedQuests.length}건` : "", missedQuests.length ? `놓친 의뢰 ${missedQuests.length}건` : "", failedByDeadline ? `기한 실패한 의뢰 ${failedByDeadline}건` : "", failedByMission ? `작전 실패로 끝난 의뢰 ${failedByMission}건` : ""].filter(Boolean).join(", ");
+  /** r298 (r296 eval C): 「포기 1」 did not say which request it was until two folds were opened. */
+  const closedLines = [["포기한 의뢰", declinedQuests], ["놓친 의뢰", missedQuests], ["실패한 의뢰", failedQuests]].flatMap(([word, list]) => (list.length ? [{ word: String(word), names: (list as typeof declinedQuests).map(({ quest }) => `「${quest.title}」`).join(" ") }] : []));
   const questCount = (status: string) => questStates.filter((entry) => entry.status === status).length;
   const relationships = getRelationshipEntries(stats, currentChapterId);
   const carryRows = getCarryLedgerEntries(flags, currentChapterId);
@@ -654,6 +656,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
         {phase >= 1 && !isLastChapter && vitalsPeak >= 50 ? <p className="result-stats-limit" data-risk="high">부상이나 감염 위험이 100%가 되면 기록이 끝납니다.</p> : null}
         {phase >= 1 && !isLastChapter ? (
           <div className="result-next-note" data-part1-no-return="true">
+            {closedLines.map(({ word, names }) => <p key={word} data-part1-closed-requests={word}><b>{word}</b> {names}</p>)}
             <p className="result-no-return-note">{nextTitle ? `다음은 제${nextChapterNumber}장 「${nextTitle}」입니다. 넘어가면 이 구역으로 돌아올 수 없습니다.` : "다음 구역으로 넘어가면 이 구역으로 돌아올 수 없습니다."}</p>
           </div>
         ) : null}
@@ -830,7 +833,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
           <details className="result-record-fold" data-result-fold="chapter-detail">
             <summary role="button">
               <span className="result-record-fold__title">자세한 정산</span>
-              <span className="result-record-fold__meta">{closedCount > 0 ? `닫힌 의뢰 ${closedCount}건 · 모든 수치` : "모든 수치와 활동 시간"}</span>
+              <span className="result-record-fold__meta">모든 수치와 활동 시간</span>
               <FoldWord />
             </summary>
             <div className="result-detail-body">
@@ -917,7 +920,7 @@ const ResultScreenBody: React.FC<{ chapter: NonNullable<ReturnType<typeof conten
             <details className="result-record-fold" data-result-fold="quests">
               <summary role="button">
                 <span className="result-record-fold__title">{isLastChapter ? "제5장 의뢰 기록" : "이 장의 의뢰 기록"}</span>
-                <span className="result-record-fold__meta">완료 {questCount("completed")} · 미완료 {questCount("active")} · 포기 {questCount("declined")} · 놓침 {questCount("missed")} · 실패 {questCount("failed")}</span>
+                <span className="result-record-fold__meta">{[["완료", "completed"], ["미완료", "active"], ["포기", "declined"], ["놓침", "missed"], ["실패", "failed"]].filter(([, status]) => status === "completed" || questCount(status) > 0).map(([word, status]) => `${word} ${questCount(status)}`).join(" · ")}</span>
                 <FoldWord />
               </summary>
               <QuestJournal variant="result" />

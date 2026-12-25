@@ -4,7 +4,7 @@ import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
 import { getActiveDeadlines, getItemUseEffect } from "../utils/survival";
 import { goalNextStep, goalPlaceOf, useEndingMatrix, useRouteGoal } from "../components/EndingCompass";
-import { choiceRecordText, deadlineApproach, deadlineClockText, deadlineLeadStep, expiryClosedKeyEvents, requiredGoalStep, requiredObjectiveEventIdsAt, requiredObjectivesClosedByMove } from "../utils/deadlineEventPolicy";
+import { choiceRecordText, deadlineApproach, deadlineClockText, deadlineLeadStep, deadlineSceneHere, deadlineSceneWhy, expiryClosedKeyEvents, requiredGoalStep, requiredObjectiveEventIdsAt, requiredObjectivesClosedByMove } from "../utils/deadlineEventPolicy";
 import { chapterLabel, strainDisplayName } from "../utils/koreanLabels";
 import { playChoiceSelect, stopEmergencyHum } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
@@ -128,6 +128,13 @@ export const SafehouseScreen: React.FC = () => {
   // E2: the rest cards are a time decision; say what each one does to the nearest clock.
   // r276: a clock is kept only when the hours left after the rest still cover the roads and scenes up to its own scene.
   const clocks = runningDeadlines.map((row) => ({ ...row, approach: chapter ? deadlineApproach(chapter, currentNodeId, useGameStore.getState(), row) : null }));
+  // r298: the scene here a clock's way starts with. It leads even when the road is as quick (without it the player opened scenes the clock has no use for: CH03 rescue 11h -> 15h), and its line then says the hours stay the same. In the list under it only a scene that is needed or quicker is marked.
+  const clockScenes = clocks.flatMap((row) => {
+    const route = row.approach?.route;
+    if (!chapter || !currentNodeId || !route?.firstEventId || row.approach?.late || route.stepNodeId !== currentNodeId) return [];
+    const { saves } = deadlineSceneHere(chapter, currentNodeId, useGameStore.getState(), row, route, (nodeId) => requiredObjectivesClosedByMove(chapter, currentNodeId, nodeId, useGameStore.getState()));
+    return [{ row, eventId: route.firstEventId, needed: saves === null || saves > 0, why: deadlineSceneWhy(row.deadline.label, route, saves) }];
+  });
   const nearestDeadline = clocks[0];
   const missesAfter = (row: (typeof clocks)[number], hours: number) => row.hoursLeft - hours <= Number(row.approach?.route?.hours ?? 0);
   const restMissesDeadline = ({ hours }: RestOption) => clocks.some((row) => row.hoursLeft <= hours || (!row.approach?.late && missesAfter(row, hours)));
@@ -152,7 +159,7 @@ export const SafehouseScreen: React.FC = () => {
   // r150: an event of a running deadline quest (its entry or completion event) is listed above the rest cards, not under them (CH04 hub: the vendor meeting sat under three rest cards).
   const deadlineOfEvent = (eventId: string) => runningDeadlines.find((row) => (chapter?.quest_tracks ?? []).some((quest) => quest.quest_track_id === row.deadline.questId && (quest.entry_event_id === eventId || quest.completion_event_id === eventId)))
     // r276: also the scene here that leads on to a deadline's own scene (PG-06: nothing in the server hall opens the relay).
-    ?? clocks.find((row) => row.approach?.route && !row.approach.late && row.approach.route.stepNodeId === currentNodeId && row.approach.route.firstEventId === eventId) ?? null;
+    ?? clockScenes.find((scene) => scene.needed && scene.eventId === eventId)?.row ?? null;
   const requiredIds = chapter ? requiredObjectiveEventIdsAt(chapter, currentNodeId, useGameStore.getState(), (id) => eventRunner.canOpenEvent(id)) : [];
   // r297: the scenes here that move the aimed path, by the map's own reading (goalNextStep). They lead only when the map would let the path lead: no deadline and no required goal goes first.
   const routeStep = chapter && goalId && chapter.chapter_id !== "CH01" ? goalNextStep(endingMatrix, goalId, { stats, flags: useGameStore.getState().flags, inventory }, goalPlaceOf(useGameStore.getState())) : null;
@@ -167,11 +174,12 @@ export const SafehouseScreen: React.FC = () => {
   };
   const routeRow = eventRows.some(({ route }) => route) && !otherFirst() ? eventRows.find(({ event }) => event.event_id === routeStep?.hereEventIds.find((id) => eventRows.some((entry) => entry.event.event_id === id))) : undefined;
   // r281 (r280 eval C): every scene had the same filled button. One scene leads: the running deadline's, then a required goal's, then the aimed path's, then the travel target. The rest are a plain list under it.
-  const lead = eventRows.find(({ event }) => clocks.some((row) => row.approach?.route && !row.approach.late && row.approach.route.firstEventId === event.event_id))
+  const lead = eventRows.find(({ event }) => clockScenes.some((scene) => scene.eventId === event.event_id))
     ?? eventRows.find(({ row }) => row) ?? eventRows.find(({ required }) => required) ?? routeRow ?? eventRows.find(({ event }) => event.event_id === pendingTargetEventId) ?? null;
   const otherRows = eventRows.filter((entry) => entry !== lead);
   /** The clock the leading scene belongs to: its line stands on the scene, not once more above it. */
-  const leadClock = lead ? clocks.find((row) => row.approach?.route?.firstEventId === lead.event.event_id && !row.approach.late) ?? clocks.find((row) => row.deadline.questId === lead.row?.deadline.questId) ?? null : null;
+  const leadScene = lead ? clockScenes.find((scene) => scene.eventId === lead.event.event_id) ?? null : null;
+  const leadClock = lead ? leadScene?.row ?? clocks.find((row) => row.deadline.questId === lead.row?.deadline.questId) ?? null : null;
 
   const backdrop = safehouseBackdrop(currentChapterId, currentNodeId);
 
@@ -212,8 +220,8 @@ export const SafehouseScreen: React.FC = () => {
           <section className="safehouse-deadline-actions tactical-frame" data-safehouse-deadline-actions="true" aria-label="먼저 할 사건">
             <div className="safehouse-deadline-action">
               <small className="safehouse-deadline-action-note">
-                {lead.required ? "필수 목표" : lead.row ? "기한 의뢰" : lead === routeRow ? routeWord : "이동 목표"}
-                {leadClock ? ` · ${leadClock.deadline.label} · ${deadlineClockText(leadClock.hoursLeft, leadClock.approach)}` : ""}
+                {lead.required ? "필수 목표" : lead.row || leadScene ? "기한 의뢰" : lead === routeRow ? routeWord : "이동 목표"}
+                {leadClock ? ` · ${leadScene?.why ?? leadClock.deadline.label} · ${deadlineClockText(leadClock.hoursLeft, leadClock.approach)}` : ""}
               </small>
               <button className="primary-action tactical-frame" type="button" data-safehouse-event-id={lead.event.event_id} data-deadline-event={lead.row?.deadline.questId} data-pending-travel-target={lead.event.event_id === pendingTargetEventId ? "true" : undefined} onClick={() => enterEvent(lead.event.event_id)}>{lead.event.title}</button>
             </div>

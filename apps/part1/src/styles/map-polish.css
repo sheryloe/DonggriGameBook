@@ -538,3 +538,6 @@
 /* r285: three columns in the 200px side panel squeezed an ending name to one letter per line; the phone layout fits there. */
 .map-screen .map-info .ending-compass-list li { grid-template-columns: minmax(0, 1fr) auto; }
 .map-screen .map-info .ending-compass-list small { grid-column: 1 / -1; }
+/* ===== r298 ===== */
+/* The reason the scene on this place goes first is the last part of the row, so a clamp cut exactly that. A row with it is never cut. */
+@media (max-width: 480px) { .map-screen .map-head-fold-row .map-do-next--row .map-head-fold-line:has([data-map-deadline-why]) { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; padding-block: 3px; } }

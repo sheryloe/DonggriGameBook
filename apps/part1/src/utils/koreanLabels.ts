@@ -80,7 +80,7 @@ export const ROUTE_AXIS_LABELS: Record<string, string> = {
 
 const ROUTE_VALUE_LABELS: Record<string, string> = {
   force: "강행", careful: "신중", truth: "진실", control: "통제", compassion: "구조", rescue: "구조", underworld: "지하",
-  silence: "침묵", pragmatic: "실리", lock: "통제 유지", bypass: "통제 회피", clean: "정식 거래", forge: "위조", service: "대피 통로",
+  silence: "침묵", pragmatic: "실리", lock: "통제 유지", bypass: "통제 우회", clean: "정식 거래", forge: "위조", service: "대피 통로",
   broker: "복구 거래", dongjak_fast: "빠른 동작선", dongjak_safe: "안전 동작선", suseo_rail: "수서 철로", pangyo_delivery_tunnel: "판교 배송 터널",
 };
 
@@ -158,7 +158,7 @@ export function strainDisplayName(text: string): string {
     // r270: score, leaning and route are one word on screen, 「경로」, with the four names the map uses (연민 = 구조, 암시장·지하 = 거래).
     `${axis === "연민" ? "구조" : axis === "암시장" || axis === "지하" ? "거래" : axis} 경로`).replace(/정신력/gu, "판단력").replace(/진실 루트/gu, "진실 경로").replace(/부상 누적/gu, "부상").replace(/기력 여분/gu, "기력")
     // r275: 「노선」 of a choice is the same 「경로」. The five strings that name something else with it are said as what they are (a kept broadcast, the sluice way, the record office's standing); the rest take the word with its particle.
-    .replace(/방송 노선, 진실·평판 변화/gu, "방송 여부, 진실 경로·평판 변화").replace(/수문 노선/gu, "수문으로 가는 길").replace(/진실·기록국 노선/gu, "진실 경로·기록국 평판").replace(/공개 노선·평판/gu, "진실 경로·평판").replace(/통제 또는 우회 노선이/gu, "통제 경로의 유지 또는 회피가")
+    .replace(/방송 노선, 진실·평판 변화/gu, "방송 여부, 진실 경로·평판 변화").replace(/수문 노선/gu, "수문으로 가는 길").replace(/진실·기록국 노선/gu, "진실 경로·기록국 평판").replace(/공개 노선·평판/gu, "진실 경로·평판").replace(/통제 또는 우회 노선이/gu, "통제 경로의 유지 또는 우회가")
     .replace(/연민 노선/gu, "구조 노선").replace(/노선 점수/gu, "경로 횟수").replace(/진실 공개 노선/gu, "진실 노선").replace(/노선(을|이|은|과|으로|도)?(?![가-힣])/gu, (_, particle?: string) => `경로${particle ? { 을: "를", 이: "가", 은: "는", 과: "와", 으로: "로", 도: "도" }[particle] : ""}`)
     .replace(/^잠긴 경로: /u, "잠긴 길: ")
     // r268: the stored record lines begin 「Day 3 새벽: …」; they are drawn with the clock's 「D3 새벽」.
@@ -223,7 +223,7 @@ export const TERM_GUIDE: readonly TermGuideEntry[] = [
     label: "경로",
     chips: ["진실 경로", "통제 경로", "구조 경로", "거래 경로"],
     short: "경로는 진실·통제·구조·거래 넷입니다. 카드에 「경로가 침묵 쪽으로 기운다」고 적혀 있으면 결말이 달라질 수 있습니다. 뒤에 고른 카드가 다시 바꿀 수 있습니다.",
-    body: () => "경로는 진실·통제·구조·거래 넷이고, 넷이 어떻게 정해졌는지에 따라 결말이 갈립니다. 진실 경로는 「진실」이나 「침묵」, 통제 경로는 「통제 유지」나 「통제 회피」로 정해집니다. 결말 글의 「우회 회선」은 「통제 회피」를 고른 자리에서 나옵니다. 뒤에 고른 카드가 다시 바꿀 수 있습니다. 「노리는 길」은 닿고 싶은 결말 하나를 골라 둔 것입니다. 지금 경로는 지도에서 볼 수 있고, 「진실 경로 +1」의 뜻은 설정에 있습니다.",
+    body: () => "경로는 진실·통제·구조·거래 넷이고, 넷이 어떻게 정해졌는지에 따라 결말이 갈립니다. 진실 경로는 「진실」이나 「침묵」, 통제 경로는 「통제 유지」나 「통제 우회」로 정해집니다. 뒤에 고른 카드가 다시 바꿀 수 있습니다. 「노리는 길」은 닿고 싶은 결말 하나를 골라 둔 것입니다. 지금 경로는 지도에서 볼 수 있고, 「진실 경로 +1」의 뜻은 설정에 있습니다.",
   },
   {
     key: "pressure",
@@ -251,6 +251,6 @@ export const TERM_GUIDE: readonly TermGuideEntry[] = [
     label: "기력",
     chips: [],
     short: "",
-    body: () => "교전 카드와 무리한 행동을 쓸 때 줄어듭니다. 손패에서 성공률이 가장 낮은 카드보다 4%p 넘게 높은 카드는 성공해도 기력이 더 듭니다(카드에 「기력 −N」, 그 위로 약 3%p마다 1, 6부터는 10%p마다 1, 많아야 8, 기력이 40 아래로 내려가면 줄어 10 이하에서는 없습니다). 가장 낮은 카드는 추가 비용이 없습니다. 「기력 −N」은 성공해도 드는 기력이고, 기본 비용과 추가 비용을 합친 값입니다. 0이 되면 탈진해서 쓸 수 있는 카드가 줄어듭니다. 교전 중 숨 고르기, 은신처 휴식, 장이 바뀔 때의 하룻밤으로 회복합니다.",
+    body: () => "교전 카드와 무리한 행동을 쓸 때 줄어듭니다. 손패에서 성공률이 가장 낮은 카드보다 4%p 넘게 높은 카드는 성공하면 기력이 더 듭니다(그 위로 약 3%p마다 1, 6부터는 10%p마다 1, 많아야 8, 기력이 40 아래로 내려가면 줄어 10 이하에서는 없습니다). 가장 낮은 카드는 추가 비용이 없습니다. 카드의 「성공 시 기력 −N」은 성공했을 때 빠지는 기본 비용과 추가 비용의 합이고, 실패하면 추가 비용은 빠지지 않습니다. 「쓰면 기력 −N」은 어떤 결과든 같습니다. 0이 되면 탈진해서 쓸 수 있는 카드가 줄어듭니다. 교전 중 숨 고르기, 은신처 휴식, 장이 바뀔 때의 하룻밤으로 회복합니다.",
   },
 ];

@@ -271,6 +271,10 @@
 
 /* r183 (rescore r181 row 39): the settlement card's 「획득」 line — what a victory grants (named items; loot-table draws are counted, their content is rolled afterwards). */
 .encounter-screen .encounter-settlement .encounter-settlement-gain { margin: 0; font-size: 0.84rem; line-height: 1.4; color: var(--text-main); word-break: keep-all; }
+.encounter-screen .encounter-settlement .encounter-settlement-rounds { margin: 0; font-size: max(0.8rem, 12.5px); line-height: 1.45; color: var(--text-main); word-break: keep-all; }
+.encounter-screen .encounter-settlement .encounter-settlement-rounds > :is(b, span) { display: block; }
+.encounter-screen .encounter-settlement .encounter-settlement-rounds > b { color: var(--text-muted); font-weight: 400; }
+.encounter-screen .encounter-settlement .encounter-settlement-rounds em { margin-left: 4px; color: var(--accent-color); font-style: normal; font-weight: 700; }
 .encounter-screen .encounter-settlement .encounter-settlement-gain b { margin-right: 6px; color: var(--gold-color); font-weight: 700; }
 /* r238: an escape gives a breath back; one line under the 획득 line (the 기력 row below already carries the number). */
 .encounter-screen .encounter-settlement .encounter-settlement-breather { margin: 0; font-size: max(0.75rem, 12px); line-height: 1.35; color: var(--text-muted); word-break: keep-all; }

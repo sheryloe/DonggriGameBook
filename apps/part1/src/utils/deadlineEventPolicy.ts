@@ -388,6 +388,8 @@ export interface DeadlineEventRoute {
   openerNodeId: string | null;
   /** The first scene of the way, wherever it stands. */
   firstEventId: string | null;
+  /** r298: how many scenes are still to be played on this way, the deadline's own scene included. */
+  scenesLeft: number;
 }
 
 type RouteWalk = {
@@ -514,7 +516,8 @@ function walkDeadlineRoute(
     const event = walk.open ? events.get(walk.open) : undefined;
     if (event?.event_id === targetEventId) {
       const opener = walk.opener && walk.opener !== walk.node ? walk.opener : null;
-      return { hours: Number(walk.hours.toFixed(2)), sceneHours: Number(walk.sceneHours.toFixed(2)), stepNodeId: walk.step ?? from.node_id, openerNodeId: opener, firstEventId: walk.first ?? event.event_id };
+      return { hours: Number(walk.hours.toFixed(2)), sceneHours: Number(walk.sceneHours.toFixed(2)), stepNodeId: walk.step ?? from.node_id, openerNodeId: opener, firstEventId: walk.first ?? event.event_id,
+        scenesLeft: walk.done.filter((id) => !known.has(id) && events.get(id)?.event_type !== "outcome").length + 1 };
     }
     const mark = [walk.node, walk.open, walk.travel?.eventId, walk.budget, walk.done.filter((id) => !known.has(id) && events.get(id)?.event_type !== "outcome").sort().join(","),
       [...read].map((key) => `${walk.flags[key] === true ? 1 : 0}${walk.stats[key] ?? ""}${inventoryQuantity({ inventory: walk.items }, key)}`).join("|")].join("~");
@@ -569,19 +572,39 @@ export function deadlineApproach(chapter: Chapter, fromNodeId: string | null | u
   return { route, finalId, placeId: route?.openerNodeId ?? finalId, late: route === null || (route !== undefined && route.hours >= row.hoursLeft) };
 }
 
+/** r298 (r296 evals A and C): the search breaks a tie in favour of the scene on this place, so the CH01 lobby was called 「기한 우선」 three times while the road was just as quick. This asks the roads alone.
+ *  `road`: the quickest way that starts by leaving and closes no required goal. `saves`: hours the scene here saves over it (0 or less: the deadline does not need the scene), null: no road gets there in time. */
+export function deadlineSceneHere(
+  chapter: Chapter, fromNodeId: string, state: ObjectiveReachState, row: RunningDeadline, route: DeadlineEventRoute, closedByStep: (nodeId: string) => number,
+): { road: DeadlineEventRoute | null; saves: number | null } {
+  let road: DeadlineEventRoute | null = null;
+  for (const { to } of chapter.nodes.find((node) => node.node_id === fromNodeId)?.connections ?? []) {
+    const way = deadlineEventRoute(chapter, fromNodeId, state, row.deadline.completionEventId, { via: to, within: row.hoursLeft, prune: true });
+    if (way && (!road || way.hours < road.hours) && closedByStep(to) === 0) road = way;
+  }
+  return { road, saves: road ? Number((road.hours - route.hours).toFixed(2)) : null };
+}
+/** Why a scene on this place goes first: which request it leads to, and how many scenes are left or what it saves. */
+export const deadlineSceneWhy = (label: string, route: Pick<DeadlineEventRoute, "scenesLeft">, saves: number | null): string =>
+  saves !== null && saves <= 0 ? `「${label}」까지 걸리는 시간은 그대로` : saves !== null ? `「${label}」까지 ${Math.round(saves * 10) / 10}시간 빨라짐` : route.scenesLeft > 1 ? `「${label}」까지 사건 ${route.scenesLeft}개 중 첫째` : `「${label}」 의뢰의 사건`;
+
 export const DEADLINE_HERE_SLACK = 5;
 /** r281: a running deadline that can still be kept always goes first. r276 waited until four hours were left to spare, and in 7 of 40 runs of the map button the CH05 relay was missed by then. A step that closes a required goal never leads.
  *  `goalHere`: a required goal's scene stands on this place. It is played on the way while at least DEADLINE_HERE_SLACK hours stay to spare (CH02: the battery is lost when the player walks past the cold store). */
 export function deadlineLeadStep(
   chapter: Chapter, fromNodeId: string | null | undefined, state: ObjectiveReachState, rows: readonly RunningDeadline[], closedByStep: (nodeId: string) => number, goalHere = false,
-): { questId: string; label: string; goalNodeId: string; stepNodeId: string; here: boolean; firstEventId: string | null } | null {
+): { questId: string; label: string; goalNodeId: string; stepNodeId: string; here: boolean; firstEventId: string | null; why: string | null } | null {
   for (const row of rows) {
-    const { route, late, placeId } = deadlineApproach(chapter, fromNodeId, state, row);
-    if (!route || late || !placeId || !fromNodeId) continue;
+    const approach = deadlineApproach(chapter, fromNodeId, state, row);
+    if (!approach.route || approach.late || !approach.placeId || !fromNodeId) continue;
+    const atHand = approach.route.stepNodeId === fromNodeId ? deadlineSceneHere(chapter, fromNodeId, state, row, approach.route, closedByStep) : null;
+    const byRoad = atHand?.road && atHand.saves !== null && atHand.saves <= 0 ? atHand.road : null;
+    const route = byRoad ?? approach.route;
+    const placeId = byRoad ? byRoad.openerNodeId ?? approach.finalId ?? approach.placeId : approach.placeId;
     const here = route.stepNodeId === fromNodeId;
     if (!here && goalHere && row.hoursLeft - route.hours >= DEADLINE_HERE_SLACK) continue;
     if (!here && closedByStep(route.stepNodeId) > 0) continue;
-    return { questId: row.deadline.questId, label: row.deadline.label, goalNodeId: here ? fromNodeId : placeId, stepNodeId: route.stepNodeId, here, firstEventId: route.firstEventId };
+    return { questId: row.deadline.questId, label: row.deadline.label, goalNodeId: here ? fromNodeId : placeId, stepNodeId: route.stepNodeId, here, firstEventId: route.firstEventId, why: here ? deadlineSceneWhy(row.deadline.label, route, atHand?.saves ?? null) : null };
   }
   return null;
 }

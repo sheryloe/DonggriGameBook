@@ -269,6 +269,16 @@ function cancelBgmFade(element: HTMLAudioElement): void {
 const bgmResumePositions = new Map<string, { time: number; at: number }>();
 const BGM_RESUME_WINDOW_MS = 180_000;
 
+/** r298: WebKit keeps a stopped element, and its player, for as long as it has a source: a run of 200 steps ended with 160 of them. Dropping the source lets it go.
+ *  A second later, because the listeners of "pause" and "ended" still read the element and load() cancels events that are not delivered yet. */
+function releaseMediaElement(element: HTMLAudioElement): void {
+  window.setTimeout(() => {
+    if (!element.paused || element === activeVoiceLine || element === bgmElement || ownedBgmElements.has(element)) return;
+    element.removeAttribute("src");
+    element.load();
+  }, 1000);
+}
+
 function retireBgmElement(element: HTMLAudioElement): void {
   cancelBgmFade(element);
   if (element.src && Number.isFinite(element.currentTime) && element.currentTime > 2) {
@@ -279,6 +289,7 @@ function retireBgmElement(element: HTMLAudioElement): void {
   const halt = () => {
     element.pause();
     try { element.currentTime = 0; } catch { /* not seekable */ }
+    releaseMediaElement(element);
   };
   if (starting) {
     // r229 (rubric 42/47): pause() on an element whose play() has not settled rejects that promise with an AbortError (the media spec; WebKit shows it on a slow load). The element is made silent at once and stopped when its start settles.
@@ -1333,6 +1344,7 @@ export function playVoiceLine(src: string, volume = 0.86): HTMLAudioElement | nu
     clearBgmDuck("voice");
     if (activeVoiceLine === audio) activeVoiceLine = null;
     publishVoiceState("voice-playback-stopped", event?.type ?? "play-rejected");
+    releaseMediaElement(audio);
   };
   audio.addEventListener("play", start, { once: true });
   audio.addEventListener("ended", finish, { once: true });
@@ -1359,7 +1371,7 @@ export function stopActiveVoiceLine(_reason = "cancelled"): void {
   if (activeVoiceLine) {
     const element = activeVoiceLine;
     const pending = voicePlayPending.get(element);
-    const halt = () => { element.pause(); element.currentTime = 0; };
+    const halt = () => { element.pause(); element.currentTime = 0; releaseMediaElement(element); };
     if (pending) {
       setLevel(element, 0);
       void pending.then(halt, halt);
