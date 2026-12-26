@@ -4,7 +4,7 @@ import { useGameStore } from "../store/gameStore";
 import { contentLoader } from "../loaders/contentLoader";
 import { eventRunner } from "../engine/eventRunner";
 import { Typewriter } from "../components/Typewriter";
-import { RouteSummaryReceipt } from "../components/RouteSummaryReceipt";
+import { RouteSummaryReceipt, resolveRouteSummary } from "../components/RouteSummaryReceipt";
 import { chapterLabel, strainDisplayName, TERM_GUIDE } from "../utils/koreanLabels";
 import { playFrameCue } from "../utils/audio";
 import { startPart1Bgm } from "../utils/bgm";
@@ -17,7 +17,7 @@ import type { Choice, GameState, SceneBlock } from "../types/game";
 import { resolvePart1RuntimeAssetUrl } from "@donggrol/app-runtime/part1-assets";
 import { approvedVoiceCueForEvent, approvedVoiceCuesForEventLines, isNarrationVoiceCue, orderLineCuesByScene } from "../content/approvedVoiceManifest";
 import { getActiveDeadlines, withQuestDisplayTitles } from "../utils/survival";
-import { audioLevel, playVoiceLine, stopActiveVoiceLine } from "../utils/audio";
+import { audioLevel, getAudioMix, isPlayerSilent, playVoiceLine, stopActiveVoiceLine } from "../utils/audio";
 import speakerVisualAuthority from "../content/speakerVisualAuthority.json";
 import { outcomePresentationKind } from "../content/outcomePresentationManifest";
 import { OutcomeAccessibilityStatus, OutcomeCopyReceipt, OutcomeProgressionControl } from "../components/OutcomePresentationControls";
@@ -81,6 +81,27 @@ const SINGLE_PATH_FALLBACK_MIN_MS = 3000;
 const SINGLE_PATH_FALLBACK_MAX_MS = 5000;
 // Gamer review 73/80: a voiced single-path scene waits for its dialogue, then gives this short beat before moving on.
 const VOICE_TAIL_ADVANCE_MS = 1600;
+// r301 (user decision 2026-12-26): with the voice turned off in the sound settings, a single-path scene that has recordings stays for the reading time of the text on screen
+// (the pace of the result screens) less the time the text took to type, never under the 3-5 s above. A player who hears the voice keeps every wait as it was,
+// and so do a file that did not load, a refused play and a scene without recordings.
+export function singlePathSilentReadDelayMs(visibleText: string, multiplier: number, typedMs: number, fallbackMs: number): number {
+  return Math.max(fallbackMs, outcomeReadingDelayMs(visibleText, multiplier) - Math.max(0, Math.round(typedMs)));
+}
+/** r301: the text a single-path scene shows: its title, the lines and yellow lines of the blocks that are drawn (the 「더 듣기」 fold only once it is open) and the carry-over box. */
+export function singlePathVisibleText(title: string, shownBlocks: readonly SceneBlock[], bodyLines: readonly string[], carryOver: string | null): string {
+  return [title, ...shownBlocks.flatMap((block) => [...block.lines, block.emphasis ?? ""]), ...bodyLines, carryOver ?? ""].filter(Boolean).join(" ");
+}
+/** r301: whether the player's own sound settings leave these recordings silent: the 음성 channel at 0 or 「소리 없이 계속」, or 「내레이션 음성」 off when all of them are narration. No recording, no setting to blame. */
+export function voiceSilencedBySetting(cues: readonly Parameters<typeof isNarrationVoiceCue>[0][], sound: { voiceOff: boolean; narrationVoice: boolean }): boolean {
+  if (cues.length === 0) return false;
+  return sound.voiceOff || (!sound.narrationVoice && cues.every((cue) => isNarrationVoiceCue(cue)));
+}
+// Read from the settings themselves, not from how a line ended: a refused play ends "skipped" too.
+const voiceOffBySetting = (): boolean => getAudioMix().voice <= 0 || isPlayerSilent();
+const subscribeAudioState = (onChange: () => void): (() => void) => {
+  window.addEventListener("part1-audio-state", onChange);
+  return () => window.removeEventListener("part1-audio-state", onChange);
+};
 
 // Each cue must name what the player actually does in that event. "북문 표식" was
 // a leftover from the injected slot vocabulary and meant nothing at the briefing,
@@ -590,7 +611,7 @@ export const EventScreen: React.FC = () => {
 
 // Keep the recorded discussion separate from the decisions actually available on this screen.
 // The core's old closing line asserted a suit handoff that neither choice performs.
-function sceneDecisionNotes(blocks: SceneBlock[]): SceneBlock[] {
+export function sceneDecisionNotes(blocks: SceneBlock[]): SceneBlock[] {
   return blocks.filter((block) => block.block_id !== "EV_CH05_CORE_PREP_lit_consequence").map((block) => {
     switch (block.block_id) {
       case "EV_CH05_LOBBY_CHECKPOINT_lit_dialogue":
@@ -641,6 +662,11 @@ const EventScreenBody: React.FC = () => {
   // Recorded dialogue for this scene: "pending" while it plays (the single-path auto-advance waits), "played" once it ran
   // to the end (then only a short beat before moving on), "skipped" when muted/blocked (the normal reading delay applies).
   const [voiceHold, setVoiceHold] = React.useState<"none" | "pending" | "played" | "skipped">("none");
+  // r301: the voice setting as it stands now, when this scene came up, how long its text took to type, and the scene in which the setting was seen to silence the recordings.
+  const voiceOffSetting = React.useSyncExternalStore(subscribeAudioState, voiceOffBySetting, () => false);
+  const sceneShownAtRef = React.useRef(0);
+  const [typedMs, setTypedMs] = React.useState(0);
+  const [silentSceneFor, setSilentSceneFor] = React.useState<string | null>(null);
   const pageVisible = usePageVisible();
   // Walkthrough 8: the briefing's ten voice lines come from three people, but 「현재 발화자」 stayed on the first block.
   const [speaking, setSpeaking] = React.useState<{ eventId: string; blockId: string | null } | null>(null);
@@ -794,7 +820,13 @@ const EventScreenBody: React.FC = () => {
     setSpeaking(null);
     setVoiceRevealThrough(0);
     setFoldOpenFor(null);
+    sceneShownAtRef.current = performance.now();
+    setTypedMs(0);
   }, [event?.event_id]);
+  // r301: the time the text took to appear, at most what the typing plan allows; a text shown at once by a press has no typing time. Before paint, so the first 「N초 뒤」 drawn is the one that holds.
+  React.useLayoutEffect(() => {
+    setTypedMs(revealDone && !revealSkipped ? Math.min(typingPlan.totalMs, Math.max(0, performance.now() - sceneShownAtRef.current)) : 0);
+  }, [event?.event_id, revealDone, revealSkipped]);
 
   // WI-188: a click or Enter/Space on the copy skips the typewriter instead of waiting up to 4.2s for the fallback.
   const skipReveal = React.useCallback(() => {
@@ -992,7 +1024,26 @@ const EventScreenBody: React.FC = () => {
   // Scorecard 8: with an unopened 「더 듣기」 fold the short voice tail would leave no time to open it.
   const singlePathVoiceTailDelay = singlePathHasVoice && voiceHold === "played" && (foldBlocks.length === 0 || foldOpen) ? VOICE_TAIL_ADVANCE_MS : singlePathFallbackDelay;
   // r168 (rescore r167): a tap that skipped the typing armed this timer at once and the scene moved on 0.85 s later, before the player could read what the tap revealed; a skipped scene waits the reading time.
-  const singlePathAdvanceDelay = revealSkipped ? Math.max(singlePathVoiceTailDelay, singlePathFallbackDelay) : singlePathVoiceTailDelay;
+  const singlePathHeardDelay = revealSkipped ? Math.max(singlePathVoiceTailDelay, singlePathFallbackDelay) : singlePathVoiceTailDelay;
+  // r301: the recordings of the blocks on screen, before the 「내레이션 음성」 setting takes its part out.
+  const shownVoiceCues = React.useMemo(() => orderLineCuesByScene(
+    approvedVoiceCuesForEventLines(event?.event_id).filter((cue) => !replacedSceneLines.includes(`${cue.blockId}::${cue.lineIndex ?? 0}`)),
+    (foldOpen ? sceneBlocks : coreSceneBlocks).map((block) => block.block_id),
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  ), [coreSceneBlocks, event?.event_id, foldOpen, sceneBlocks]);
+  const voiceSilentNow = Boolean(singlePathChoice) && voiceSilencedBySetting(shownVoiceCues, { voiceOff: voiceOffSetting, narrationVoice });
+  // Once the setting has silenced this scene it reads at the text's pace until it is left: turning the voice back on does not start its lines again, and must not cut the wait short.
+  React.useEffect(() => {
+    if (voiceSilentNow && event?.event_id) setSilentSceneFor(event.event_id);
+  }, [event?.event_id, voiceSilentNow]);
+  const singlePathSilentScene = voiceSilentNow || (Boolean(singlePathChoice) && Boolean(event?.event_id) && silentSceneFor === event?.event_id);
+  const singlePathVisible = singlePathSilentScene && event
+    ? singlePathVisibleText(resultWords(event.event_id, event.title), hasAuthoredSceneBlocks ? (foldOpen ? sceneBlocks : coreSceneBlocks) : [], hasAuthoredSceneBlocks ? [] : bodyLines, resolveRouteSummary(event, stats))
+    : "";
+  // The timer below starts again whenever this wait changes, and so does the bar on the card (its key carries the wait), so 「N초 뒤 이어집니다」 is counted from the same moment.
+  const singlePathAdvanceDelay = singlePathSilentScene
+    ? singlePathSilentReadDelayMs(singlePathVisible, textSpeedMultiplier(), typedMs, singlePathFallbackDelay)
+    : singlePathHeardDelay;
   React.useEffect(() => {
     if (!singlePathChoice || !revealDone || pendingChoiceId || singlePathFocused || voiceLinesPending || !autoAdvance || !pageVisible || modalOpen) return;
     const timer = window.setTimeout(() => selectChoice(singlePathChoice), singlePathAdvanceDelay);
@@ -1675,10 +1726,10 @@ const EventScreenBody: React.FC = () => {
                   {isSinglePathCard ? (
                     <>
                       {preview && continueNeedsPreview ? <small className="choice-preview-line">{previewFirst}{previewRest ? <span className={cardExpanded ? undefined : "choice-preview-rest"}> {previewRest}</span> : null}</small> : null}
-                      {voiceLinesPending || !autoAdvance || singlePathFocused || modalOpen ? null : <span key={`armed-${event.event_id}-${pageVisible ? "on" : "off"}`} className="single-path-timer" aria-hidden="true" style={{ animationDuration: `${singlePathAdvanceDelay}ms` }} />}
+                      {voiceLinesPending || !autoAdvance || singlePathFocused || modalOpen ? null : <span key={`armed-${event.event_id}-${pageVisible ? "on" : "off"}-${singlePathAdvanceDelay}`} className="single-path-timer" aria-hidden="true" style={{ animationDuration: `${singlePathAdvanceDelay}ms` }} />}
                       {/* Gamer review 7: the note repeated the card's own head line ("자동 진행 경로") in a 60-character sentence;
                           it now says only when the scene moves on and that a tap moves it now. */}
-                      {autoAdvance ? <small id="single-path-note" className="single-path-note" data-single-path-voice-hold={voiceLinesPending ? "true" : undefined}>{voiceLinesPending ? "대사가 끝나면 이어집니다"
+                      {autoAdvance ? <small id="single-path-note" className="single-path-note" data-single-path-voice-hold={voiceLinesPending ? "true" : undefined} data-single-path-wait={singlePathSilentScene ? "reading" : undefined}>{voiceLinesPending ? "대사가 끝나면 이어집니다"
                         : singlePathFocused || modalOpen ? "자동 진행 잠시 멈춤"
                         : `${Math.ceil(singlePathAdvanceDelay / 1000)}초 뒤 이어집니다`}</small> : null}
                     </>

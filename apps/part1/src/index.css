@@ -5983,7 +5983,8 @@ html { scroll-padding-top: calc(var(--hud-height) + 8px); }
 .onboarding-actions label { font-size: 0.86rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: 6px; }
 @media (max-width: 480px) { .onboarding-rows li { grid-template-columns: 1fr; gap: 2px; } }
 /* O2: auto-advance timer under the single-path card */
-.single-path-timer { display: block; height: 3px; margin: 8px 0 4px; background: var(--accent-color); transform-origin: left center; animation: single-path-timer linear forwards; }
+/* r301: the bar is taken out when the card gets the focus; a press that began on it lost its click (the card only paused). It takes no pointer now, so the press lands on the card. */
+.single-path-timer { display: block; height: 3px; margin: 8px 0 4px; background: var(--accent-color); transform-origin: left center; animation: single-path-timer linear forwards; pointer-events: none; }
 @keyframes single-path-timer { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .single-path-timer { animation: none; opacity: 0.4; } }
 /* S1 */
