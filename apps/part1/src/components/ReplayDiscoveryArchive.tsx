@@ -1,7 +1,7 @@
 import React from "react";
 import { buildPart1DiegeticReplayHints, readPart1ReplayDiscoveries } from "../utils/replayDiscovery";
 
-export const ReplayDiscoveryArchive: React.FC = () => {
+export const ReplayDiscoveryArchive: React.FC<{ currentEndingId?: string }> = ({ currentEndingId }) => {
   const [entries, setEntries] = React.useState(() => readPart1ReplayDiscoveries());
   const hints = buildPart1DiegeticReplayHints(entries.length);
   // r166: folded on a phone (the final screen was 4,272px at 375); open on wider screens.
@@ -20,13 +20,14 @@ export const ReplayDiscoveryArchive: React.FC = () => {
   return (
     <section className="objective-panel tactical-frame" data-testid="part1-replay-discovery-archive" data-discovered-count={entries.length} data-spoiler-safe="true" data-hint-level={hints.length} style={{ background: "rgba(0,0,0,0.38)", border: "1px solid rgba(156,207,214,0.28)", marginTop: "16px" }}>
       <details className="replay-archive-fold" open={openByDefault}>
-        <summary className="panel-label">다회차 발견 기록 · {entries.length}/5</summary>
+        <summary role="button" className="panel-label">다회차 발견 기록 · {entries.length}/5</summary>
       {entries.length ? (
         <ol style={{ margin: "10px 0 0", paddingLeft: "22px", display: "grid", gap: "10px" }}>
           {entries.map((entry) => (
             <li key={entry.endingId} data-ending-id={entry.endingId}>
               <strong style={{ display: "block", color: "#ffd29d" }}>{entry.title}</strong>
-              <span style={{ color: "var(--text-muted)" }}>{entry.clue}</span>
+              {/* r290: the clue of the ending on this page is the last line of its scene above. */}
+              {entry.endingId === currentEndingId ? <span style={{ color: "var(--text-muted)" }}>이번 결말</span> : <span style={{ color: "var(--text-muted)" }}>{entry.clue}</span>}
             </li>
           ))}
         </ol>

@@ -321,7 +321,7 @@ function interruptedFightDestination(store: ReturnType<typeof useGameStore.getSt
 
 // r216 (gap #25): the settings panel's 「만든 것 · 버전」. The release number is the one hand-kept value here; the content and media ids come from the build's own runtimeClosure.json,
 // and the credit sentences are read from the same public/media-rights.json the footer notice and /service-info.html are built from (nothing is retyped, so it cannot drift from it).
-const PART1_RELEASE_LABEL = "r270";
+const PART1_RELEASE_LABEL = "r300";
 interface MediaRightsFile { declarations?: { art?: string; tts?: string; bgm_sfx?: string }; counts?: Record<string, number>; release_boundary?: string }
 function shortClosureId(value: string): string {
   const parts = String(value ?? "").split("-");
@@ -339,7 +339,7 @@ const SettingsCredits: React.FC = () => {
   const declarations = rights && rights !== "failed" ? rights.declarations : undefined;
   return (
     <details className="settings-credits" data-part1-credits="true" onToggle={(event) => { if ((event.currentTarget as HTMLDetailsElement).open) loadRights(); }}>
-      <summary>서비스 정보 · 화면 버전 {PART1_RELEASE_LABEL}</summary>
+      <summary role="button">서비스 정보 · 화면 버전 {PART1_RELEASE_LABEL}</summary>
       <div className="settings-credits__body">
         <p data-part1-version="true">릴리스 {PART1_RELEASE_LABEL} · 콘텐츠 {shortClosureId(runtimeClosure.content_version)}</p>
         <p>글꼴: 글꼴 파일을 내려받지 않고 기기에 설치된 시스템 글꼴을 씁니다.</p>
@@ -486,6 +486,25 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
     if (event.shiftKey && (document.activeElement === first || !inside)) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && (document.activeElement === last || !inside)) { event.preventDefault(); first.focus(); }
   };
+  // r290: only the scene host was inert, so the HUD, the skip link, the strips and the map's bar could still be reached and read behind the panel. Everything beside the panel's own branch is inert while it is open; a press outside closes it.
+  useEffect(() => {
+    if (!settingsOpen) return undefined;
+    const panel = settingsPanelRef.current;
+    if (!panel) return undefined;
+    const quiet: Element[] = [];
+    for (let node: Element | null = panel; node && node !== document.body; node = node.parentElement) {
+      for (const sibling of Array.from(node.parentElement?.children ?? [])) {
+        if (sibling === node || sibling.id === "part1-main" || sibling.hasAttribute("inert") || /^(SCRIPT|STYLE)$/u.test(sibling.tagName)) continue;
+        sibling.setAttribute("inert", "");
+        quiet.push(sibling);
+      }
+    }
+    const outside = (event: MouseEvent) => { if (event.target instanceof Node && !panel.contains(event.target)) closeSettings(); };
+    const armed = window.setTimeout(() => document.addEventListener("click", outside), 0);
+    return () => { window.clearTimeout(armed); document.removeEventListener("click", outside); quiet.forEach((element) => element.removeAttribute("inert")); };
+  }, [settingsOpen]);
+  // r290: the volume panel stayed open over the next screen and covered the map's cards.
+  useEffect(() => { setAudioMixerOpen(false); }, [currentScreenId]);
   const audioBarAway = useScrollAwayBar(settingsOpen || audioMixerOpen);
   // Gamer review 62 (2026-10-03): on phones the two buttons live in the HUD row (see useHudDockSlot in components/AutosaveBadge.tsx).
   const hudDockSlot = useHudDockSlot(currentScreenId);
@@ -1033,25 +1052,27 @@ const App: React.FC<AppProps> = ({ initialContentLoad }) => {
             </select>
           </label>
           <label className="audio-mixer-row"><span>내레이션 음성</span>
-            <input id="part1-setting-narration-voice" type="checkbox" checked={playerSettings.narrationVoice} onChange={(event) => updatePlayerSettings({ narrationVoice: event.target.checked })} />
+            <input id="part1-setting-narration-voice" aria-label="내레이션 음성" type="checkbox" checked={playerSettings.narrationVoice} onChange={(event) => updatePlayerSettings({ narrationVoice: event.target.checked })} />
             <output>{playerSettings.narrationVoice ? "켬" : "끔 (대사만 음성으로)"}</output>
           </label>
           <label className="audio-mixer-row"><span>합성음 대체</span>
-            <input id="part1-setting-browser-tts" type="checkbox" checked={playerSettings.browserTts} onChange={(event) => updatePlayerSettings({ browserTts: event.target.checked })} />
+            <input id="part1-setting-browser-tts" aria-label="합성음 대체" type="checkbox" checked={playerSettings.browserTts} onChange={(event) => updatePlayerSettings({ browserTts: event.target.checked })} />
             <output>{playerSettings.browserTts ? "켬 (녹음 없는 대사를 기기 합성음으로)" : "끔"}</output>
           </label>
           <label className="audio-mixer-row"><span>흔들림·번쩍임</span>
-            <input id="part1-setting-shake" type="checkbox" checked={playerSettings.screenShake} onChange={(event) => updatePlayerSettings({ screenShake: event.target.checked })} />
+            <input id="part1-setting-shake" aria-label="흔들림·번쩍임" type="checkbox" checked={playerSettings.screenShake} onChange={(event) => updatePlayerSettings({ screenShake: event.target.checked })} />
             <output>{playerSettings.screenShake ? "켬" : "끔 (잔상·깜빡임·화면 번쩍임도 멈춤)"}</output>
           </label>
           <label className="audio-mixer-row"><span>자동 진행</span>
-            <input id="part1-setting-auto-advance" type="checkbox" checked={playerSettings.autoAdvance} onChange={(event) => updatePlayerSettings({ autoAdvance: event.target.checked })} />
+            <input id="part1-setting-auto-advance" aria-label="자동 진행" type="checkbox" checked={playerSettings.autoAdvance} onChange={(event) => updatePlayerSettings({ autoAdvance: event.target.checked })} />
             <output>{playerSettings.autoAdvance ? "켬" : "끔 (직접 눌러 진행)"}</output>
           </label>
           <label className="audio-mixer-row"><span>고대비</span>
-            <input id="part1-setting-contrast" type="checkbox" checked={playerSettings.highContrast} onChange={(event) => updatePlayerSettings({ highContrast: event.target.checked })} />
+            <input id="part1-setting-contrast" aria-label="고대비" type="checkbox" checked={playerSettings.highContrast} onChange={(event) => updatePlayerSettings({ highContrast: event.target.checked })} />
             <output>{playerSettings.highContrast ? "켬 (흐린 글자·테두리를 밝게)" : "끔"}</output>
           </label>
+          {/* r275: the one place that says a route's count and a route's name are two things. */}
+          <p className="settings-route-help" data-part1-route-help="true"><b>경로 읽는 법</b> 「진실 경로 +1」은 그쪽 카드를 고른 횟수입니다. 「경로가 침묵 쪽으로 기운다」는 진실 경로에 붙은 이름이 「침묵」이 된다는 뜻입니다. 결말은 이름을 보고 갈립니다. 횟수는 결말을 바꾸지 않습니다.</p>
           <button type="button" className="secondary-action tactical-frame settings-reopen-guide" data-part1-onboarding-reopen="true" onClick={() => { setSettingsOpen(false); setOnboardingReopened(true); }}>처음 안내 다시 보기</button>
           <SettingsSaveTransfer />
           <SettingsCredits />

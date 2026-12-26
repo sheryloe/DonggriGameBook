@@ -1,3 +1,4 @@
+// r285: MODE=r285 npx tsx sim_battle_r239.ts <srcRoot> <out.json> [hands=4000]: share of hands with one card at least as good as every other in odds, success and failure; the best kind of card per chapter; three strategies (TOP highest odds, HABIT answers the announced move, RAND).
 // r239 (USER-20261204-P1-R239-RELEASE-STEP1): campaign mode retries a lost key (boss) fight (RETRY=1, up to 3 times, presses counted), reports the press distribution of finished runs (mean / p50 / p90 / share over 40) and, for every run whose record ended, what the screen had shown on the card that ended it (「치명 N%」 on the face, the fatal line's 「기록이 끝납니다」, gauges before the press) and how many flagged cards the run had pressed before.
 // r238 (USER-20261204-P1-R238-STAMINA-BALANCE): POST_APP=1 takes the breather from the app's own winBreatherGain (srcRoot), POST_FRAC/POST_FLAT/POST_MAX are the exploration knobs; campaign mode runs the fights a real driver run meets (ROUTE=real: 18 fights, CH03 six), puts the non-combat stamina in (CH02 WATERLOCK -6/-10), takes the chapter-entry gain and the rest cards from env (ENTRY_GAIN, REST=DRV|HUM|NONE) and reports chapter-entry mean / p5 / share of runs that reach exhaustion.
 // r238 (USER-20261204-P1-R238-STAMINA-BALANCE): campaign mode runs the fights a real driver run meets (ROUTE=real: 18 fights, CH03 six), puts the non-combat stamina in (CH02 WATERLOCK -6/-10), takes the chapter-entry gain and the rest cards from env (ENTRY_GAIN, REST=DRV|HUM|NONE) and reports chapter-entry mean / p5 / share of runs that reach exhaustion.
@@ -14,12 +15,12 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const [srcRoot, outJson, trialsArg = "1500", seedArg = "30"] = process.argv.slice(2);
-const MODE = process.env.MODE ?? "press";
+const MODE = process.env.MODE ?? process.argv[6] ?? "press";
 const TRIALS = Number(trialsArg);
 const SEED = Number(seedArg);
 const OBS_BONUS = 0.12;
 const REPO = "G:/Donggri_DevDrive/repos/DonggrolGameBook";
-const EVAL_SAVES = "F:/temp/eval-5000-r235/runs/f_m375_first";
+const EVAL_SAVES = process.env.EVAL_SAVES ?? "F:/temp/p1-r280/impl/play/final390";
 const CALIB = "F:/temp/r236/calib.json";
 const FATAL_W = Number(process.env.FATAL_W ?? 40);
 const NOISE_W = Number(process.env.NOISE_W ?? 0.5);
@@ -83,7 +84,7 @@ async function main() {
   };
 
   type Hand = any[];
-  function simulate(fight: any, start: Stats, policy: "FIRST" | "SECOND" | "SMART" | "HIGH" | "LOW" | "RAND" | "GREEDY", loadout: any, seed: number) {
+  function simulate(fight: any, start: Stats, policy: "TOP" | "HABIT" | "FIRST" | "SECOND" | "SMART" | "HIGH" | "LOW" | "RAND" | "GREEDY", loadout: any, seed: number) {
     reseed(seed);
     const s: Stats = { ...start };
     const max = R.initialEncounterPressure(fight.noiseResponse, fight.isBoss);
@@ -93,7 +94,7 @@ async function main() {
     let sureSuccess = 0; let minSt = s.stamina; let noAfford = 0; let flaggedPresses = 0; let flagged5 = 0; let flagged10 = 0; let lastPress: any = null; const faceHist: number[] = [];
     while (pressure > 0 && rounds < 60) {
       rounds += 1; const obsNow = observed || (R.encounterReadByRounds ? R.encounterReadByRounds(used) : false);
-      const drawn: Hand = R.ensureAffordableEncounterPatterns(R.pickEncounterPatterns(fight.chapterId, fight.chapterId === "CH01" ? "ruin" : "x", obsNow, loadout, fight.contextKey, s.injury, s.infection, fight.isBoss && (pressure / max) * 100 <= (R.SECOND_PHASE_PERCENT ?? -1)), s.stamina);
+      const drawn: Hand = R.ensureAffordableEncounterPatterns(R.pickEncounterPatterns(fight.chapterId, fight.chapterId === "CH01" ? "ruin" : "x", obsNow, loadout, fight.contextKey, s.injury, s.infection, fight.isBoss && (pressure / max) * 100 <= (R.SECOND_PHASE_PERCENT ?? -1), R.threatMoveFor({ chapterId: fight.chapterId, enemyGroupId: fight.tableId, usedPatterns: used })), s.stamina);
       const hand: Hand = R.orderOfferedPatterns ? R.orderOfferedPatterns(drawn, used) : drawn;
       const pressurePercent = Math.max(0, Math.min(100, (pressure / max) * 100));
       const ctx = { chapterId: fight.chapterId, enemyGroupId: fight.tableId, isBoss: fight.isBoss, isHumanThreat: fight.human, observedBonus: obsNow ? OBS_BONUS : 0, noise: s.noise, pressurePercent, injury: s.injury, infection: s.infection, loadout, stamina: s.stamina, usedPatterns: used };
@@ -126,6 +127,16 @@ async function main() {
         // the player who ignores the odds and takes the card that opens the most distance (success relief mid-point), the "무리" way to play
         const reliefOf = (x: any) => (x.preview.success.pressureRelief[0] + x.preview.success.pressureRelief[1]) / 2;
         pick = open.reduce((a, b) => (reliefOf(b) > reliefOf(a) ? b : a), open[0]);
+      } else if (policy === "TOP") {
+        pick = open.reduce((a, b) => (b.chance > a.chance ? b : a), open[0]);
+      } else if (policy === "HABIT") {
+        // Reads the line above the hand: the cards that answer this move (a boss's second half: the kind that lands now), the best odds among them; none in the hand: the lightest failure.
+        const profile = R.encounterBossProfile(ctx);
+        const late = profile && R.inBossSecondPhase(ctx) ? open.filter((x) => x.pattern.tags.includes(R.BOSS_SECOND_MOVE[profile].tag) && x.pattern.bossProfile !== profile) : [];
+        const answers = open.filter((x) => R.threatMoveAnswered(x.pattern, R.threatMoveFor(ctx)));
+        const both = late.filter((x) => answers.includes(x));
+        const pool = both.length ? both : answers.length ? answers : late;
+        pick = pool.length ? pool.reduce((a, b) => (b.chance > a.chance ? b : a), pool[0]) : open.reduce((a, b) => (b.failCost < a.failCost ? b : a), open[0]);
       } else if (policy === "LOW") {
         pick = open.reduce((a, b) => (b.chance < a.chance ? b : a), open[0]);
       } else if (policy === "RAND") {
@@ -204,6 +215,86 @@ async function main() {
     }
     for (const r of out.refRun) { delete r.FIRST.raw; delete r.SECOND.raw; delete r.SMART.raw; delete r.HIGH.raw; }
     for (const r of out.refRun) console.log(r.eventId.padEnd(30), "FIRST", r.FIRST.presses, "one", r.FIRST.hist[0], "| HIGH", r.HIGH.presses, "| SMART", r.SMART.presses, "fatal F/H", r.FIRST.fatal, r.HIGH.fatal);
+  }
+
+  if (MODE === "r285") {
+    const N = Number(trialsArg);
+    const KINDS: [string, string[]][] = [["숨기", ["stealth"]], ["읽기", ["observe"]], ["막기", ["barrier", "armor", "weapon"]], ["물러나기", ["retreat"]], ["유인", ["utility", "decoy", "light", "water"]]];
+    const kindsOf = (p: any) => KINDS.filter(([, tags]) => p.tags.some((tag: string) => tags.includes(tag))).map(([name]) => name);
+    const loss = (o: any) => Math.max(0, o.statDeltas.injury ?? 0) + Math.max(0, o.statDeltas.infection ?? 0) + 0.5 * Math.max(0, o.statDeltas.noise ?? 0);
+    const count: Record<string, { n: number; three: number; four: number; face: number; cards: number; under: number; best: Record<string, number>; seen: Record<string, number>; card: Record<string, number> }> = {};
+    const domBy: Record<string, number> = {}; const halves: Record<string, any> = {};
+    const first = { n: 0, three: 0, face: 0, rows: {} as Record<string, number> };
+    const bump = (bag: Record<string, number>, key: string) => { bag[key] = (bag[key] ?? 0) + 1; };
+    reseed(SEED * 11 + 3);
+    for (const f of fights) for (let i = 0; i < N; i += 1) {
+      const start = chapterStart[f.chapterId];
+      const opening = f.eventId === "EV_CH01_PATROL_AMBUSH" && i % 2 === 0;
+      const st: Stats = opening ? { injury: 0, infection: 0, contamination: 0, noise: 5, stamina: 100, mental: 60 } : { injury: start.injury + rnd() * 25, infection: start.infection + rnd() * 20, contamination: 5, noise: start.noise * (0.5 + rnd()), stamina: 40 + rnd() * 60, mental: 60 };
+      const max = R.initialEncounterPressure(f.noiseResponse, f.isBoss);
+      const pressed = opening ? 0 : Math.floor(rnd() * (f.isBoss ? 5 : 3));
+      const pressure = pressed === 0 ? max : max * (0.25 + rnd() * 0.75);
+      const used: Record<string, number> = {}; let observed = false;
+      for (let j = 0; j < pressed; j += 1) { const hand = R.pickEncounterPatterns(f.chapterId, "x", observed, loadouts[f.chapterId], f.contextKey, st.injury, st.infection, false); const p = hand[Math.floor(rnd() * hand.length)]; used[p.id] = (used[p.id] ?? 0) + 1; if (p.observedAfterUse && rnd() < 0.7) observed = true; }
+      const obsNow = observed || R.encounterReadByRounds(used);
+      const percent = pressure / max * 100;
+      const hand = R.ensureAffordableEncounterPatterns(R.pickEncounterPatterns(f.chapterId, f.chapterId === "CH01" ? "ruin" : "x", obsNow, loadouts[f.chapterId], f.contextKey, st.injury, st.infection, f.isBoss && percent <= R.SECOND_PHASE_PERCENT, R.threatMoveFor({ chapterId: f.chapterId, enemyGroupId: f.tableId, usedPatterns: used })), st.stamina);
+      const ctx: any = { chapterId: f.chapterId, enemyGroupId: f.tableId, isBoss: f.isBoss, isHumanThreat: f.human, observedBonus: obsNow ? OBS_BONUS : 0, noise: st.noise, pressurePercent: percent, injury: st.injury, infection: st.infection, loadout: loadouts[f.chapterId], stamina: st.stamina, usedPatterns: used };
+      ctx.sureFloor = R.handSureFloor(hand, ctx);
+      const rows = hand.filter((p: any) => R.canAffordEncounterPattern(p, st.stamina)).map((p: any) => {
+        const pv = R.previewEncounterPattern(p, ctx);
+        const relief = (o: any) => { const [low, high] = o.pressureRelief; return (Math.min(pressure, low) + Math.min(pressure, high)) / 2; };
+        const partial = Math.min(1, pv.chance + R.PARTIAL_BAND) - pv.chance, fail = Math.max(0, 1 - pv.chance - partial);
+        const heal = -Math.min(0, pv.success.statDeltas.injury ?? 0) - Math.min(0, pv.success.statDeltas.infection ?? 0);
+        const value = 22 * (pv.chance * relief(pv.success) + partial * relief(pv.partial) + fail * relief(pv.failure)) / Math.min(max, 40) - harmOf(pv) + pv.chance * heal;
+        return { id: p.id, hit: R.threatMoveAnswered(p, R.threatMoveFor(ctx)), kinds: kindsOf(p), chance: R.chancePercent(pv.chance), gain: relief(pv.success) + heal, price: -(pv.success.statDeltas.stamina ?? 0), loss: loss(pv.failure), value,
+          // The card's face: the odds, whether a success ends the fight (surely / maybe / no), the heaviest failure number.
+          reach: pressure <= pv.success.pressureRelief[0] ? 2 : pressure <= pv.success.pressureRelief[1] ? 1 : 0, worst: Math.max(0, pv.failure.statDeltas.injury ?? 0, pv.failure.statDeltas.infection ?? 0) };
+      });
+      if (rows.length < 2) continue;
+      const beats = (four: boolean) => rows.some((a: any) => rows.every((b: any) => a === b || (a.chance >= b.chance && a.gain >= b.gain && a.loss <= b.loss && (!four || a.price <= b.price))));
+      const row = (count[f.chapterId] ??= { n: 0, three: 0, four: 0, face: 0, cards: 0, under: 0, best: {}, seen: {}, card: {} });
+      row.n += 1; const three = beats(false); if (three) { row.three += 1; const top = rows.find((a: any) => rows.every((b: any) => a === b || (a.chance >= b.chance && a.gain >= b.gain && a.loss <= b.loss)))!; bump(domBy, `${f.chapterId} ${top.id}${top.hit ? " 맞음" : ""}`); } if (beats(true)) row.four += 1;
+      const face = rows.some((a: any) => rows.every((b: any) => a === b || (a.chance >= b.chance && a.reach >= b.reach && a.worst <= b.worst))); if (face) row.face += 1;
+      row.cards += rows.length; row.under += rows.filter((b: any) => rows.some((a: any) => a !== b && a.chance >= b.chance && a.gain >= b.gain && a.loss <= b.loss)).length;
+      if (opening) { first.n += 1; if (face) first.face += 1; if (three) { first.three += 1; bump(first.rows, rows.find((a: any) => rows.every((b: any) => a === b || (a.chance >= b.chance && a.gain >= b.gain && a.loss <= b.loss)))!.id); } }
+      const best = rows.reduce((a: any, b: any) => (b.value > a.value ? b : a), rows[0]);
+      for (const kind of best.kinds) bump(row.best, kind); bump(row.card, best.id);
+      if (f.isBoss) { const half = (halves[f.chapterId] ??= { early: { n: 0, seen: {}, best: {} }, late: { n: 0, seen: {}, best: {} } })[percent <= R.SECOND_PHASE_PERCENT ? "late" : "early"]; half.n += 1; for (const kind of best.kinds) bump(half.best, kind); for (const kind of new Set(rows.flatMap((entry: any) => entry.kinds))) bump(half.seen, kind as string); }
+      for (const kind of new Set(rows.flatMap((entry: any) => entry.kinds))) bump(row.seen, kind as string);
+    }
+    const pct = (a: number, b: number) => +(100 * a / Math.max(1, b)).toFixed(1);
+    out.dominant = Object.fromEntries(Object.entries(count).map(([ch, row]) => [ch, { hands: row.n, three: pct(row.three, row.n), face: pct(row.face, row.n), under: pct(row.under, row.cards), four: pct(row.four, row.n) }]));
+    const all = Object.values(count).reduce((sum, row) => ({ n: sum.n + row.n, three: sum.three + row.three, four: sum.four + row.four, face: sum.face + row.face, cards: sum.cards + row.cards, under: sum.under + row.under }), { n: 0, three: 0, four: 0, face: 0, cards: 0, under: 0 });
+    out.dominantAll = { hands: all.n, three: pct(all.three, all.n), face: pct(all.face, all.n), under: pct(all.under, all.cards), four: pct(all.four, all.n) };
+    out.first = { hands: first.n, three: pct(first.three, first.n), face: pct(first.face, first.n), by: first.rows };
+    console.log("우세 카드 % (three 실제 수치, face 화면 글자, under 다른 카드보다 모두 못한 카드 비율, four 기력까지)", JSON.stringify(out.dominant), "전체", JSON.stringify(out.dominantAll), "첫 전투 첫 손패", JSON.stringify(out.first));
+    out.dominantBy = Object.entries(domBy).sort((a, b) => b[1] - a[1]).slice(0, 14);
+    console.log("우세 카드", JSON.stringify(out.dominantBy));
+    // Chance that a kind is the best card when the hand holds it.
+    out.best = Object.fromEntries(Object.entries(count).map(([ch, row]) => [ch, { kinds: Object.fromEntries(KINDS.map(([kind]) => [kind, pct(row.best[kind] ?? 0, row.seen[kind] ?? 0)])), cards: Object.entries(row.card).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([id, n]) => `${id} ${pct(n, row.n)}`) }]));
+    for (const [ch, row] of Object.entries(out.best) as any) console.log(ch, "손에 있을 때 가장 좋은 카드일 확률", JSON.stringify(row.kinds), row.cards.join(", "));
+    // Boss: which kind is best in the first and in the second half of the fight.
+    out.bossHalves = Object.fromEntries(Object.entries(halves).map(([ch, h]: any) => [ch, Object.fromEntries(["early", "late"].map((name) => [name, { hands: h[name].n, ...Object.fromEntries(KINDS.map(([kind]) => [kind, pct(h[name].best[kind] ?? 0, h[name].seen[kind] ?? 0)])) }]))]));
+    for (const [ch, h] of Object.entries(out.bossHalves) as any) console.log(ch, "보스 전반", JSON.stringify(h.early), "후반", JSON.stringify(h.late));
+    out.strategies = {};
+    const trials = Number(process.env.TRIALS ?? 600);
+    for (const policy of ["TOP", "HABIT", "RAND"] as const) {
+      const bag: Record<string, number[]> = { injury: [], infection: [], rounds: [], lost: [] }; const per: Record<string, any> = {};
+      const boss: Record<string, number[]> = { injury: [], infection: [], rounds: [], lost: [] };
+      for (const f of fights) for (let i = 0; i < trials; i += 1) {
+        const first = f.eventId === "EV_CH01_PATROL_AMBUSH";
+        const start = first ? { injury: 0, infection: 0, contamination: 0, noise: 5, stamina: 100, mental: 60 } : { ...chapterStart[f.chapterId], contamination: 5, mental: 60 };
+        const r = simulate(f, start, policy, loadouts[f.chapterId], SEED * 100003 + i * 7919 + f.eventId.length);
+        const target = f.isBoss ? boss : bag;
+        const lost = r.win ? 0 : 1;
+        for (const to of [target, first ? (per.first ??= { injury: [], infection: [], rounds: [], lost: [] }) : null, (per[f.chapterId] ??= { injury: [], infection: [], rounds: [], lost: [] })]) if (to) { to.injury.push(r.dInjury); to.infection.push(r.dInfection); to.rounds.push(r.rounds); to.lost.push(lost); }
+      }
+      const mean = (values: number[]) => +(values.reduce((a, b) => a + b, 0) / Math.max(1, values.length)).toFixed(2);
+      const show = (row: any) => `부상 ${mean(row.injury)} 감염 ${mean(row.infection)} 라운드 ${mean(row.rounds)} 실패 ${(100 * mean(row.lost)).toFixed(0)}%`;
+      out.strategies[policy] = { ordinary: show(bag), boss: show(boss), ...Object.fromEntries(Object.entries(per).map(([key, row]) => [key, show(row)])) };
+      console.log(policy, "보통", show(bag), "| 보스", show(boss), "| 첫 전투", show(per.first), "|", ["CH01", "CH02", "CH03", "CH04", "CH05"].map((ch) => `${ch} ${show(per[ch])}`).join(" / "));
+    }
   }
 
   if (MODE === "hands") {

@@ -79,9 +79,9 @@ for (const core of [CORE_PRESERVE, CORE_BREAK]) {
 }
 
 // 4b. r266 (review M3): the relay failed past its clock vs. CH05 left before the clock ran out. Leaving CH05 closes the relay as a deadline failure either way
-// (questLifecycle.closeChapterQuestLifecycle); the first coda beat says 「기한은 지났다」 only when chapterEnteredAt.CH05 + 14h was reached.
+// (questLifecycle.closeChapterQuestLifecycle); the first coda beat says 「기한은 지났다」 only when chapterEnteredAt.CH05 + 18h was reached (r276: 14 -> 18, approved 2026-12-23).
 {
-  const limit = 14;
+  const limit = 18;
   const entered = 40;
   const record = (failedAt: number | null, now: number) => ({
     elapsedHours: now,
@@ -96,7 +96,7 @@ for (const core of [CORE_PRESERVE, CORE_BREAK]) {
   check(lateCoda.beats[0].startsWith("중계 기록을 남길 기한은 지났다."), "M3 late: coda says the deadline passed");
   // Closed at the deadline hour exactly counts as reached (same test as expireDeadlinesForState: hour >= entered + limit).
   check(ch05RelayDeadlineState(record(entered + limit, entered + limit + 1))!.reached, "M3 at the hour: reached");
-  // Left early: CH05 closed at hour 9 of 14; the result screen later shows a later hour, but the failure record's hour decides.
+  // Left early: CH05 closed at hour 9 of 18; the result screen later shows a later hour, but the failure record's hour decides.
   const early = ch05RelayDeadlineState(record(entered + 9, entered + limit + 5));
   check(early !== null && !early.reached && early.spentHours === 9, "M3 early: deadline not reached, 9h spent");
   const earlyCoda = coda(early !== null && !early.reached);
@@ -106,7 +106,12 @@ for (const core of [CORE_PRESERVE, CORE_BREAK]) {
   // The result screen's line (ResultScreen reads ch05RelayClosedLine).
   check(ch05RelayClosedLine(record(null, entered + limit + 3)).endsWith("기한이 지나 닫혔습니다."), "M3 late: result line says the deadline passed");
   const earlyLine = ch05RelayClosedLine(record(entered + 9, entered + limit + 5));
-  check(!earlyLine.includes("기한이 지나") && earlyLine.includes("기한 14시간 중 9시간째에 중계 기록을 남기지 않고 판교를 떠나 닫혔습니다."), `M3 early: result line names leaving early (${earlyLine})`);
+  check(!earlyLine.includes("기한이 지나") && earlyLine.includes("기한 18시간 중 9시간째에 중계 기록을 남기지 않고 판교를 떠나 닫혔습니다."), `M3 early: result line names leaving early (${earlyLine})`);
+  // r276: a record whose clock ran out under the old 14 h limit (hour 14-17, the chapter went on) still reads as a passed deadline; leaving at that hour under 18 h does not.
+  for (const hour of [14, 15, 17]) {
+    check(ch05RelayDeadlineState(record(entered + hour, entered + hour + 6))!.reached && ch05RelayClosedLine(record(entered + hour, entered + hour + 6)).endsWith("기한이 지나 닫혔습니다."), `r276 old limit at ${hour}h: deadline passed`);
+    check(!ch05RelayDeadlineState(record(entered + hour, entered + hour + 1))!.reached, `r276 left at ${hour}h: not passed`);
+  }
   // No CH05 entry hour: nothing to measure, the old wording stays.
   check(ch05RelayDeadlineState({ elapsedHours: 99, chapterEnteredAt: {}, questTerminalStates: {} } as unknown as GameState) === null, "M3 unknown entry: null");
   // relayClosedEarly alone does nothing without relayMissed (a recorded lock keeps the authored beat).

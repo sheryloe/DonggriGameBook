@@ -50,6 +50,7 @@
 }
 .encounter-screen .encounter-buttons .bp-card-title .encounter-action-icon { flex: 0 0 auto; }
 .encounter-screen .encounter-buttons .bp-card-num {
+  flex: 0 0 auto;
   display: inline !important;
   margin: 0 0 0 auto !important;
   padding-left: 8px;
@@ -149,8 +150,6 @@
 }
 .encounter-screen .encounter-settlement ul { font-weight: 800; }
 .encounter-screen .encounter-settlement-vitals { margin: 0; font-size: max(0.8rem, 12.5px); line-height: 1.4; color: var(--text-main); }
-.encounter-screen .bp-settlement-timer { margin: 2px 0 0; height: 2px; animation-duration: 3.2s; opacity: 0.8; }
-:root[data-motion="reduced"] .encounter-screen .bp-settlement-timer { animation: none; opacity: 0.4; }
 
 /* ---------- desktop (≥1100px) ---------- */
 /* The near-square boss art ran 520px tall, which pushed the pressure gauge — the one number the fight is about — to
@@ -272,6 +271,10 @@
 
 /* r183 (rescore r181 row 39): the settlement card's 「획득」 line — what a victory grants (named items; loot-table draws are counted, their content is rolled afterwards). */
 .encounter-screen .encounter-settlement .encounter-settlement-gain { margin: 0; font-size: 0.84rem; line-height: 1.4; color: var(--text-main); word-break: keep-all; }
+.encounter-screen .encounter-settlement .encounter-settlement-rounds { margin: 0; font-size: max(0.8rem, 12.5px); line-height: 1.45; color: var(--text-main); word-break: keep-all; }
+.encounter-screen .encounter-settlement .encounter-settlement-rounds > :is(b, span) { display: block; }
+.encounter-screen .encounter-settlement .encounter-settlement-rounds > b { color: var(--text-muted); font-weight: 400; }
+.encounter-screen .encounter-settlement .encounter-settlement-rounds em { margin-left: 4px; color: var(--accent-color); font-style: normal; font-weight: 700; }
 .encounter-screen .encounter-settlement .encounter-settlement-gain b { margin-right: 6px; color: var(--gold-color); font-weight: 700; }
 /* r238: an escape gives a breath back; one line under the 획득 line (the 기력 row below already carries the number). */
 .encounter-screen .encounter-settlement .encounter-settlement-breather { margin: 0; font-size: max(0.75rem, 12px); line-height: 1.35; color: var(--text-muted); word-break: keep-all; }
@@ -384,7 +387,7 @@
 }
 
 /* r212: 「이 교전 자동 진행」 sits beside 「수치 펼치기」; the record of what it chose (one short line per round) and its stop reason sit in one panel under the header. */
-.encounter-screen .encounter-head-actions { display: flex; flex: 0 0 auto; gap: 6px; align-items: center; }
+.encounter-screen .encounter-head-actions { display: flex; flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; min-width: 0; gap: 6px; align-items: center; }
 .encounter-screen .encounter-auto-toggle { flex: 0 0 auto; white-space: nowrap; }
 .encounter-screen .encounter-auto-toggle[aria-pressed="true"] { background: rgba(219, 176, 92, 0.16); color: var(--gold-color); }
 .encounter-screen .encounter-auto-toggle:disabled { opacity: 0.5; cursor: default; }
@@ -545,6 +548,9 @@
 .encounter-screen .encounter-head-note-toggle > span:first-child { min-width: 0; flex: 1 1 auto; word-break: keep-all; }
 .encounter-screen .encounter-head-note-toggle > span:last-child { flex: 0 0 auto; color: var(--accent-color); white-space: nowrap; }
 .encounter-screen .encounter-head-note-toggle[aria-expanded="true"] { background: rgba(156, 207, 214, 0.12); }
+/* r295: the first-fight guide, one line per word on the card. */
+.encounter-screen .encounter-guide-list:not([hidden]) { display: grid; gap: 6px; padding: 6px 10px 6px 26px; color: var(--text-main); font-size: 0.88rem; line-height: 1.5; list-style: disc; }
+.encounter-screen .encounter-guide-list[hidden], .encounter-screen .encounter-readout:empty { display: none; }
 /* r231 (rubric 36): the settlement panel sat absolutely at the bottom of a stage whose height was a guess per line combination (min-height above), so a long 「획득」 list (3 named items wrapping to 3 lines at 320) or large text made the panel taller than the stage and the stage cut its top 6-8px (4 of 84 real panels). While a panel shows, a phone stage is a one-cell grid and the panel is an ordinary item at its bottom: the stage is always as tall as the panel (the guessed min-heights stay as the floor). Measured by probe_settlement_fit_r231.mjs with the longest real wording: top clip +19..+66px -> -1 (320, large text). */
 @media (max-width: 720px) {
   .part1-app .encounter-screen .battle-stage.encounter-stage:has(.encounter-settlement) { display: grid !important; align-items: end; }
@@ -764,7 +770,7 @@
 .encounter-result-lane { display: none; }
 @media (max-width: 720px) and (min-height: 620px) {
   .part1-app .encounter-screen[data-result-lane] .encounter-result-lane { display: block; position: relative; z-index: 8; margin: 0; padding: 2px 8px; border: 0; background: rgb(5, 7, 8); font-family: var(--heading-font); font-size: 0.84rem; font-weight: 900; line-height: 1.2; text-align: left; word-break: keep-all; overflow-wrap: anywhere; animation: encounter-lane-in 0.4s ease-out; }
-  .part1-app .encounter-screen[data-result-lane] .encounter-result-lane::before { content: "직전 "; color: var(--text-muted); font-weight: 700; }
+  .part1-app .encounter-screen[data-result-lane] .encounter-result-lane__label { color: var(--text-muted); font-weight: 700; }
   .part1-app .encounter-screen[data-result-lane] .encounter-result-lane[data-outcome="success"] { color: #9ee0c8; }
   .part1-app .encounter-screen[data-result-lane] .encounter-result-lane[data-outcome="partial"] { color: var(--gold-color); }
   .part1-app .encounter-screen[data-result-lane] .encounter-result-lane[data-outcome="failure"] { color: #ff9c92; }
@@ -835,6 +841,7 @@
 .part1-app .encounter-screen .encounter-buttons .bp-line { display: block !important; min-width: 0; font-size: inherit; line-height: 1.42; word-break: keep-all; overflow-wrap: anywhere; }
 .part1-app .encounter-screen .encounter-buttons .bp-line :is(b, span, strong, em) { display: inline !important; font-size: inherit; }
 .part1-app .encounter-screen .encounter-buttons .bp-line .bp-gain { color: #9ee0c8; }
+.part1-app .encounter-screen .encounter-buttons .bp-line .bp-keep { white-space: nowrap; }
 .part1-app .encounter-screen .encounter-buttons .bp-line .bp-card-price { white-space: normal; font-size: inherit; font-weight: 600; }
 .part1-app .encounter-screen .encounter-buttons .bp-line.bp-card-costs strong { color: #ffb3ab; font-weight: 800; }
 .part1-app .encounter-screen .encounter-buttons .bp-line-trait { display: flex !important; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
@@ -865,3 +872,37 @@
 .part1-app .encounter-screen .encounter-buttons-head { justify-content: flex-end; }
 .part1-app .encounter-screen .encounter-buttons-head[data-auto-running] { order: -1; }
 .part1-app .encounter-screen .survivor-panel { order: -2; }
+
+/* ===== r275 ===== */
+/* What the threat is weak to is read whole. */
+.part1-app .encounter-screen .encounter-header .encounter-kind-rule,
+.part1-app .encounter-screen[data-encounter-head="folded"] .encounter-header .encounter-kind-rule { display: block !important; overflow: visible; -webkit-line-clamp: none; line-clamp: none; overflow-wrap: anywhere; }
+.part1-app .encounter-screen .encounter-buttons .bp-line [data-bp-reach] { color: #ff9c92; font-weight: 800; }
+@media (max-width: 430px) {
+  .part1-app .encounter-screen .encounter-header .encounter-kind-rule { margin-top: 3px !important; line-height: 1.4 !important; position: relative; z-index: 1; }
+}
+.encounter-screen .encounter-settlement[data-part1-encounter-settlement="lost"] { cursor: default; }
+.encounter-screen .encounter-settlement .encounter-settlement-cause { font-size: 0.95rem; font-weight: 700; line-height: 1.5; }
+.encounter-screen .encounter-settlement .encounter-settlement-retry { line-height: 1.55; font-size: 0.88rem; }
+.encounter-screen .encounter-settlement .encounter-settlement-retry b { margin-right: 6px; color: var(--gold-color); }
+.encounter-screen .encounter-settlement-fold > summary { min-height: 44px; display: flex; align-items: center; color: var(--text-muted); font-size: 0.86rem; cursor: pointer; }
+.encounter-screen .encounter-settlement-fold > summary > .fold-word { margin-left: auto; }
+.encounter-screen .encounter-settlement-fold[open] > summary { margin-bottom: 8px; }
+.encounter-screen .encounter-settlement-fold > summary:focus-visible { outline-offset: -2px; }
+.encounter-screen .encounter-settlement-fold > p { margin: 0 0 6px; font-family: inherit; }
+.encounter-screen .encounter-settlement-next { min-height: 44px; }
+
+/* ===== r280 ===== */
+/* 320 with large text: three cards with name and chance in the first window of a fight. The 「잘 듣는다」 tag stands on the cost line, so a card name takes one line, and the first-fight sentence that repeats the tag is left out. */
+@media (max-width: 374px) {
+  :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-buttons .bp-card[data-bp-move] { position: relative; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-buttons .bp-card[data-bp-move] .bp-card-move { position: absolute; right: 8px; bottom: 8px; margin: 0; }
+  /* r290: the tag is on the card's last line, which is no longer the cost line. */
+  :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-buttons .bp-card[data-bp-move] .bp-card-key > .bp-line:last-child { padding-right: 84px; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-buttons .bp-card[data-bp-move] .bp-card-key > .bp-line:last-child .bp-trait:only-child { min-width: 0; white-space: normal; }
+  /* r290: the stamina price joined the chance line; at 18px it fell to a line of its own and the third card left the first window. */
+  :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-buttons .bp-card-key { font-size: 0.89rem; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-buttons .bp-line { line-height: 1.36; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen [data-bp-note-tag] { display: none; }
+  :root[data-font-scale="large"] .part1-app .encounter-screen .encounter-threat-line { padding: 4px 8px; font-size: 0.86rem; line-height: 1.36; }
+}

@@ -4,8 +4,8 @@ import { useGameStore } from "../store/gameStore";
 import { describeConditions } from "../engine/conditions";
 import { buildLastChoiceSelectorModel, type LastChoiceSelectorRow } from "../utils/lastChoiceSelector";
 import { resolveChoiceTargetLabel } from "../utils/choiceEconomy";
-import { choiceCardLabel } from "../utils/deadlineEventPolicy";
-import { routeAxisLabel, routeValueLabel } from "../utils/koreanLabels";
+import { choiceCardLabel, settledWords } from "../utils/deadlineEventPolicy";
+import { routeAxisLabel, routeShiftText, routeValueLabel } from "../utils/koreanLabels";
 import { questDisplayTitle } from "../utils/survival";
 import "../styles/receipt-polish.css";
 
@@ -17,9 +17,7 @@ function signed(value: number | undefined): string {
 /** A stat that had no prior value reads as 0, never as the literal "null". */
 function axisValue(value: unknown, key: string): string {
   if (["route.current", "route.truth", "route.control", "route.compassion", "route.underworld"].includes(key) && (value == null || typeof value === "string")) {
-    if (value == null || value === "") return "미정";
-    const labels: Record<string, string> = { force: "강행", careful: "신중", truth: "진실", control: "통제", compassion: "구조", rescue: "구조", underworld: "지하", silence: "침묵", pragmatic: "실리", lock: "통제 유지", bypass: "우회", clean: "정식 거래", forge: "위조", service: "대피 통로", broker: "복구 거래", dongjak_fast: "빠른 동작선", dongjak_safe: "안전 동작선", suseo_rail: "수서 철로", pangyo_delivery_tunnel: "판교 배송 터널" };
-    return labels[String(value)] ?? "변경됨";
+    return routeValueLabel(value);
   }
   if (value === null || value === undefined) return "0";
   return String(value);
@@ -87,7 +85,7 @@ export const LastChoiceReceiptPanel: React.FC = () => {
   const receiptSequence = model.receipt?.sequence ?? null;
   useEffect(() => { setCollapsed(true); setExpanded(false); }, [receiptSequence]);
   if (!model.receipt || model.stale) return null;
-  const choiceLabel = model.receipt.choiceId === "ch02_finish" ? "회수 기록을 봉인하고 수로를 떠난다" : choiceCardLabel(model.receipt.choiceId, model.receipt.choiceLabel);
+  const choiceLabel = settledWords(model.receipt.choiceId, state)?.label ?? choiceCardLabel(model.receipt.choiceId, model.receipt.choiceLabel);
   const rows = expanded ? model.allRows : model.rows;
   const open = collapsed === false;
   const axisRow = model.allRows.find((row) => row.kind === "axes");
@@ -110,7 +108,7 @@ export const LastChoiceReceiptPanel: React.FC = () => {
     ? axisRow.mutations
       .filter((mutation) => routeAxisLabel(mutation.key) && mutation.before !== mutation.after && typeof mutation.after === "string")
       .slice(0, 2)
-      .map((mutation) => `${routeAxisLabel(mutation.key)} ${routeValueLabel(mutation.before)}→${routeValueLabel(mutation.after)}`)
+      .map((mutation) => routeShiftText([mutation]))
       .join(" · ")
     : "";
   return (

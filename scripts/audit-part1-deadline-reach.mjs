@@ -12,6 +12,13 @@
  * for every quest, the earliest in-game hour its completion event can be reached.
  * A deadline has to sit above that with room to spare, or the quest is decorative.
  *
+ * r276: the graph above cannot see that some completion events are missing from their own place's
+ * list. Arriving there opens nothing; only a card or scene that chains into the event does (CH05
+ * relay: one lobby card, or the scene in the isolation lab). The quest hours now come from the chain
+ * solver, which walks by eventRunner's own rules (forced scenes, travel targets, fights won in an
+ * hour), and such a quest is also reported once per opener: the shortest number holds only for the
+ * player who takes that one card. The graph is kept for the boss reference.
+ *
  * Usage:
  *   node scripts/audit-part1-deadline-reach.mjs
  *   node scripts/audit-part1-deadline-reach.mjs --suggest   # proposed table
@@ -20,6 +27,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { solve } from "../tools/p1-lanes/measure/quest_chain_solver.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CHAPTER_DIR = join(ROOT, "private", "content", "data", "chapters");
@@ -100,12 +108,59 @@ export function readQuests() {
   }));
 }
 
+/** The scenes that lead into a completion event its own place does not list, result scenes followed back to the card. Empty: walking in opens it. */
+export function chainOpeners(chapter, eventId) {
+  const target = chapter.events.find((e) => e.event_id === eventId);
+  if (!target || (chapter.nodes.find((n) => n.node_id === target.node_id)?.event_ids ?? []).includes(eventId)) return [];
+  const openers = new Set();
+  const seen = new Set([eventId]);
+  const back = (id) => {
+    for (const event of chapter.events) {
+      const leads = (event.choices ?? []).length ? event.choices.some((c) => (c.next_event_id ?? event.next_event_id) === id) : event.next_event_id === id;
+      if (!leads || seen.has(event.event_id)) continue;
+      if (event.event_type === "outcome") { seen.add(event.event_id); back(event.event_id); } else openers.add(event.event_id);
+    }
+  };
+  back(eventId);
+  return [...openers];
+}
+
+/** Least hours until the event opens, by the engine's rules, from the chapter entry. `shut`: scenes whose cards into it are left out. null: no way. */
+export function leastHours(chapter, eventId, shut = []) {
+  const leadsIn = (id, seen = new Set()) => {
+    if (id === eventId) return true;
+    const event = chapter.events.find((e) => e.event_id === id);
+    if (event?.event_type !== "outcome" || seen.has(id)) return false;
+    seen.add(id);
+    return [event.next_event_id, ...(event.choices ?? []).map((c) => c.next_event_id)].some((next) => next && leadsIn(next, seen));
+  };
+  const cut = shut.length === 0 ? chapter : { ...chapter, events: chapter.events.map((event) => !shut.includes(event.event_id) ? event : {
+    ...event, next_event_id: leadsIn(event.next_event_id) ? null : event.next_event_id,
+    choices: (event.choices ?? []).filter((c) => !leadsIn(c.next_event_id ?? event.next_event_id)),
+  }) };
+  return solve(cut, { target: eventId, deadline: 40, cap: 400_000 }).minT;
+}
+
+/** Per opener, least hours when the other openers are not used, soonest first. */
+export function openerHours(chapter, eventId) {
+  const openers = chainOpeners(chapter, eventId);
+  return openers.map((id) => ({
+    eventId: id, nodeId: chapter.events.find((e) => e.event_id === id)?.node_id, hours: leastHours(chapter, eventId, openers.filter((other) => other !== id)),
+  })).sort((a, b) => (a.hours ?? Infinity) - (b.hours ?? Infinity));
+}
+
 export function readReach() {
   const reach = new Map();
+  const quests = readQuests();
   for (let n = 1; n <= 5; n += 1) {
     const id = `ch${String(n).padStart(2, "0")}`;
     const chapter = JSON.parse(readFileSync(join(CHAPTER_DIR, `${id}.json`), "utf8"));
-    reach.set(chapter.chapter_id, { dist: earliestHours(chapter), boss: chapter.boss_event_id });
+    const dist = earliestHours(chapter);
+    for (const quest of quests.filter((q) => q.chapterId === chapter.chapter_id)) {
+      const hours = leastHours(chapter, quest.completionEventId);
+      if (hours === null) dist.delete(quest.completionEventId); else dist.set(quest.completionEventId, hours);
+    }
+    reach.set(chapter.chapter_id, { dist, boss: chapter.boss_event_id, chapter });
   }
   return reach;
 }
@@ -150,6 +205,9 @@ for (const q of quests) {
   console.log(
     `  ${q.questId.padEnd(18)}${String(`${earliest}h`).padStart(9)}  ${String(`${q.hours}h`).padStart(8)}  ${verdict.padEnd(12)}${suggested}h`,
   );
+  for (const opener of openerHours(info.chapter, q.completionEventId)) {
+    console.log(`      이어져야 열림 · ${opener.eventId} (${opener.nodeId}): ${opener.hours === null ? "닿지 않음" : `최단 ${opener.hours}h, 기한까지 ${q.hours - opener.hours}h`}`);
+  }
 }
 
 console.log("\n보스 도달 시각 (참고)");

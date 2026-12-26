@@ -69,7 +69,11 @@
   .hud-container > .hud-status-group { flex: 0 0 auto; flex-wrap: nowrap !important; }
   .hud-container .hud-mini-stats { flex-wrap: nowrap !important; }
   .hud-container > .hud-chapter { flex: 0 0 auto; white-space: nowrap; }
-  .hud-container > .hud-actions { flex: 1 1 360px; min-width: 0; flex-wrap: nowrap !important; justify-content: flex-end; }
+  /* r295: index.css loads later, so its 80px height won and a second row was drawn outside the bar. */
+  .part1-app .hud-container { height: auto; }
+  .hud-container > .hud-status-group > .hud-stat-card { min-width: max-content; }
+  /* r295: 22.5em is the same 360px at normal text size; with doubled text the row drops under the vitals instead of drawing over them. */
+  .hud-container > .hud-actions { flex: 1 1 22.5em; min-width: 0; flex-wrap: nowrap !important; justify-content: flex-end; }
   .hud-container .hud-actions > .hud-btn,
   .hud-container .hud-actions > .hud-dock-slot { flex: 0 0 auto; white-space: nowrap; }
   .hud-container .hud-actions > .status-chip {
@@ -352,7 +356,8 @@
 
 /* r198 (rescore r197 row 30): r195 drew the 「탐색 N/M」 chip from 375px up only; at 360px it was still display:none (0x0). The row needs 363px at 375, so 360 gets the same chip with 3px more air taken out:
    chip padding 5->3px, row gap 4->3px, 보관함·내 정보 min width 48->44px (the 44px touch target is unchanged), 설정·오디오 padding 6->4px. Below 360px the chip stays hidden as in r195. */
-@media (min-width: 360px) and (max-width: 374px) {
+/* r298 (r296 eval B): with 기력 and a deadline place on the bar the row needed 364px of the 363px at 375, so 설정·오디오 fell to a third line. 375-389px takes the same spacing as 360px. */
+@media (min-width: 360px) and (max-width: 389px) {
   .part1-app .hud-container .hud-actions > .status-chip[data-hud-field-actions] {
     display: block;
     flex: 0 0 auto;
@@ -463,6 +468,13 @@
 }
 /* r216 (gap #19): at 200% browser zoom a 375px phone is a 188px page and a 640px-wide desktop window is a 640px page. Below 320px the top button row wraps instead of running off the right edge
    (360 and 375 keep their rows exactly as before; this only applies to pages narrower than 320px). */
+/* r295: with doubled text the phone button row ran 79-140px past the right edge. It may wrap; at normal text size it still fits one line. */
+@media (min-width: 320px) and (max-width: 480px) {
+  .part1-app .hud-container:not([data-hud-fold="folded"]) > .hud-actions:has(.hud-dock-slot .audio-mixer-toggle) { flex-wrap: wrap !important; }
+}
+@media (min-width: 320px) and (max-width: 343px) {
+  .part1-app .hud-container:not([data-hud-fold="folded"]) > .hud-actions:has(.hud-dock-slot .audio-mixer-toggle) > .hud-btn { padding-inline: 6px !important; }
+}
 @media (max-width: 319px) {
   .part1-app .hud-container .hud-actions,
   .part1-app .hud-container .hud-actions:has(.hud-dock-slot .audio-mixer-toggle) { flex-wrap: wrap !important; justify-content: flex-end; }
@@ -548,7 +560,11 @@
 .player-settings-panel .player-settings-close:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 .part1-app .player-settings-panel .audio-mixer-row { min-height: 44px; }
 .part1-app .player-settings-panel .audio-mixer-row:has(input[type="checkbox"]) { cursor: pointer; }
-.player-settings-panel .audio-mixer-row input[type="checkbox"] { width: 24px; height: 24px; }
+/* r290: the box itself is the 44px target (it was 24px wide in a 44px row); the mark is drawn inside it, as on the first-visit guide. */
+.part1-app .player-settings-panel .audio-mixer-row input[type="checkbox"] { appearance: none; -webkit-appearance: none; display: grid; place-content: center; width: 44px; min-width: 44px; height: 44px; margin: 0; border: 0; background: transparent; cursor: pointer; }
+.player-settings-panel .audio-mixer-row input[type="checkbox"]::before { content: ""; width: 22px; height: 22px; border: 1px solid var(--line-strong); border-radius: 4px; background: rgba(255, 255, 255, 0.04); }
+.player-settings-panel .audio-mixer-row input[type="checkbox"]:checked::before { background: var(--accent-color); box-shadow: inset 0 0 0 3px rgba(5, 7, 8, 0.78); }
+.player-settings-panel .audio-mixer-row input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -4px; }
 .player-settings-panel .settings-credits__body a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 @media (max-width: 640px), (max-height: 500px) {
   .part1-app .audio-mixer-shell:has(.player-settings-panel) { z-index: 1200; opacity: 1; }
@@ -589,8 +605,21 @@
 .part1-app .route-goal__fold { margin: 0; }
 /* nothing picked yet: the settlement and the briefing mark the row, so a first run does not walk past it */
 .result-screen .route-goal[data-part1-route-goal="none"] .route-goal__fold, .briefing-screen .route-goal[data-part1-route-goal="none"] .route-goal__fold { border-left: 3px solid var(--gold-color); }
+/* r278: at a settlement with nothing picked the row is the notice itself; its opener reads 「고르기」 and looks like the button it is. */
+.result-screen .route-goal[data-part1-goal-ask] .route-goal__fold > summary > .fold-word { padding: 8px 14px; border: 1px solid var(--gold-color); color: var(--gold-color); font-weight: 800; }
+.route-goal__fold > summary > .route-goal__gate { grid-area: 3 / 1 / 4 / 2; flex-basis: 100%; color: var(--gold-color); }
 .route-goal .ending-compass-fold__body { padding: 0 14px 14px; }
-.route-goal__text em { margin-left: 8px; color: var(--gold-color); font-size: 0.86em; font-style: normal; font-weight: 700; white-space: nowrap; }
+.route-goal__text em { margin-left: 8px; color: var(--gold-color); font-size: max(0.86em, 12.5px); font-style: normal; font-weight: 700; white-space: nowrap; }
 @media (max-width: 480px) {
   .map-screen .route-goal__fold > summary { padding-block: 6px; }
 }
+
+/* ===== r275 ===== */
+/* While the saved chip is up, the place name keeps a whole line of its own instead of being cut beside it. */
+@media (max-width: 560px) {
+  .screen-dock-row:has(> .screen-dock-slot .autosave-badge) > .part1-atmosphere-readout span { display: none; }
+  .screen-dock-row:has(> .screen-dock-slot .autosave-badge) > .part1-atmosphere-readout strong { white-space: normal; overflow: visible; font-size: 0.74rem; line-height: 1.3; }
+  .screen-dock-slot .autosave-badge[data-docked="screen"] { margin-right: 4px; padding: 0 6px; }
+}
+.player-settings-panel .settings-route-help { margin: 4px 0; padding: 8px 10px; border-left: 2px solid var(--line-strong); font-size: 0.8rem; line-height: 1.55; color: var(--text-muted); word-break: keep-all; }
+.player-settings-panel .settings-route-help b { display: block; color: var(--text-main); }

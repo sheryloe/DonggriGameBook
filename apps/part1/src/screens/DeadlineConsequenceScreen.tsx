@@ -63,15 +63,20 @@ export const DeadlineConsequenceScreen: React.FC = () => {
   const deadlineRule = PART1_DEADLINES.find((deadline) => deadline.questId === event.questId) ?? null;
   const enteredAt = Number(chapterEnteredAt?.[event.chapterId ?? ""] ?? 0);
   const spentHours = Math.max(0, Math.round(Number(elapsedHours ?? 0) - enteredAt));
-  const leftEarly = Boolean(deadlineRule && spentHours < deadlineRule.hoursAfterChapterEntry);
+  // r276: a record saved while the relay limit was 14 hours can wait here below today's limit without having left the chapter (leaving returns to the result screen).
+  const oldLimit = Boolean(deadlineRule && spentHours < deadlineRule.hoursAfterChapterEntry && deadlineReturnScreen !== "RESULT");
+  const leftEarly = Boolean(deadlineRule && spentHours < deadlineRule.hoursAfterChapterEntry && !oldLimit);
   const lateSummary = deadlineRule && leftEarly
     ? `기한(진입 후 ${deadlineRule.hoursAfterChapterEntry}시간)이 오기 전, ${spentHours}시간 만에 이 장을 떠나면서 이 신호를 두고 왔다. 장을 나서면 끝내지 못한 기한 의뢰는 그 자리에서 실패로 남는다. 다음에는 출구로 가기 전에 브리핑의 기한 의뢰부터 확인한다.`
+    : deadlineRule && oldLimit
+    ? `이 장에 들어온 뒤 ${spentHours}시간이 흐르는 사이 이 신호의 기한이 지났다. 이 기록은 기한이 더 짧았을 때 저장된 것이라 닫힌 채로 이어진다. 다음 회차에서는 진입 후 ${deadlineRule.hoursAfterChapterEntry}시간 안에 닿으면 된다.`
     : deadlineRule
     ? `이 장에 들어온 뒤 ${spentHours}시간이 흘렀고, 이 신호의 기한은 진입 후 ${deadlineRule.hoursAfterChapterEntry}시간이었다. 이동·선택마다 1~4시간, 휴식은 2~10시간이 흐른다(이 장에서 휴식 ${chapterRests}회, 거친 구역 ${visitedNodes.length}곳). 다음에는 브리핑에서 기한을 확인하고, 기한이 되기 전에 도착하도록 이동 순서를 정한다.`
     : null;
   const lateLine = deadlineRule
     ? leftEarly
       ? `「${deadlineRule.label}」 — 기한 ${deadlineRule.hoursAfterChapterEntry}시간이 오기 전에 이 장을 떠났다.`
+      : oldLimit ? `「${deadlineRule.label}」 — 이 장에서 ${spentHours}시간을 쓰는 사이 기한이 지났다.`
       : `「${deadlineRule.label}」 — 기한 ${deadlineRule.hoursAfterChapterEntry}시간, 이 장에서 ${spentHours}시간을 썼다.`
     : null;
   return (

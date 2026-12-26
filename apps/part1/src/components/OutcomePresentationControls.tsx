@@ -17,8 +17,10 @@ export const OutcomeAccessibilityStatus: React.FC<{
 export const OutcomeCopyReceipt: React.FC<{
   summary: string;
   bodyLines: readonly string[];
-}> = ({ summary, bodyLines }) => (
-  <section className="outcome-copy-receipt" role="status" aria-live="polite" aria-label={outcomeDeltaAnnouncement(summary, bodyLines)}>
+  /** r296: the scene title names this live region; the label below repeats its whole text, and aria-labelledby wins over it. */
+  labelledBy?: string;
+}> = ({ summary, bodyLines, labelledBy }) => (
+  <section className="outcome-copy-receipt" role="status" aria-live="polite" aria-label={outcomeDeltaAnnouncement(summary, bodyLines)} aria-labelledby={labelledBy}>
     {summary ? <strong>{summary}</strong> : null}
     <ul>
       {bodyLines.map((line, index) => <li key={`outcome-receipt-${index}`}>{line}</li>)}

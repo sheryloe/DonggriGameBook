@@ -95,18 +95,25 @@ export function closeChapterQuestLifecycle(chapter: Chapter, state: QuestLifecyc
  * `expireDeadlinesForState` uses (hour >= chapterEnteredAt.CH05 + hoursAfterChapterEntry). The hour is the one written on the failure record when there is one
  * (the hour the chapter was closed), else the current hour. null when the record has no CH05 entry hour (nothing to measure; callers keep the old wording).
  */
+// r276: the relay limit was 14 hours up to r275. A record whose clock ran out then holds a failure hour below today's 18.
+const RELAY_LIMIT_BEFORE_R276 = 14;
+/** True when that hour was the old clock and not the way out: leaving writes the failure one hour before the chapter closes (eventRunner.completeChapter), an old clock ran out earlier than that. */
+export function relayClosedByOldLimit(spentHours: number, closedHour: number, elapsedHours: number): boolean {
+  return spentHours >= RELAY_LIMIT_BEFORE_R276 && closedHour < elapsedHours - 1;
+}
 export function ch05RelayDeadlineState(state: Pick<GameState, "elapsedHours" | "chapterEnteredAt" | "questTerminalStates">): { reached: boolean; spentHours: number; limitHours: number } | null {
   const rule = PART1_DEADLINES.find((deadline) => deadline.questId === "qt_ch05_relay");
   const enteredAt = state.chapterEnteredAt?.[rule?.chapterId ?? "CH05"];
   if (!rule || typeof enteredAt !== "number" || !Number.isFinite(enteredAt)) return null;
   const terminal = state.questTerminalStates?.qt_ch05_relay;
   const hour = terminal && Number.isFinite(terminal.elapsedHours) ? terminal.elapsedHours : Number(state.elapsedHours ?? 0);
-  return { reached: hour >= enteredAt + rule.hoursAfterChapterEntry, spentHours: Math.max(0, Math.round(hour - enteredAt)), limitHours: rule.hoursAfterChapterEntry };
+  const reached = hour >= enteredAt + rule.hoursAfterChapterEntry || Boolean(terminal && relayClosedByOldLimit(hour - enteredAt, hour, Number(state.elapsedHours ?? 0)));
+  return { reached, spentHours: Math.max(0, Math.round(hour - enteredAt)), limitHours: rule.hoursAfterChapterEntry };
 }
 
 /** r266 (review M3): the result screen's line on why the relay record closed (shown only when `ch05RelayMissed`). Kept here so the unit tests read the same sentence. */
 export function ch05RelayClosedLine(state: Pick<GameState, "elapsedHours" | "chapterEnteredAt" | "questTerminalStates">): string {
-  const head = "필수 목표와 따로, 서버홀의 「아크-P 중계 기록」은";
+  const head = "중계 임무(서버홀의 「아크-P 중계 기록」)는 필수 목표에 들지 않습니다. 이번에는";
   if (state.questTerminalStates?.qt_ch05_relay?.reason === "mission_failure") return `${head} 작전 실패로 닫혔습니다.`;
   const clock = ch05RelayDeadlineState(state);
   if (clock && !clock.reached) return `${head} 기한 ${clock.limitHours}시간 중 ${clock.spentHours}시간째에 중계 기록을 남기지 않고 판교를 떠나 닫혔습니다.`;

@@ -126,7 +126,7 @@ for (const truth of ["truth", "silence"]) {
 check(!PART1_ENDING_CODAS[SIGNAL].beats.join(" ").includes("김아라가 잠가"), "lock: no unsupported actor");
 
 // 5. r266 (review M3): a relay failed past its clock vs. CH05 left before the clock ran out, on the signal-keeper record. Leaving closes the relay as a deadline
-// failure either way; only a record whose clock reached chapterEnteredAt.CH05 + 14h may say the deadline passed. The signal, mirror and smuggler codas say
+// failure either way; only a record whose clock reached chapterEnteredAt.CH05 + 18h (14h until r275) may say the deadline passed. The signal, mirror and smuggler codas say
 // 「중계 기록이 닫혀/비어」 and never name a deadline, so both records read the same there; the result-screen line is the one that differs.
 {
   const s = variant(() => {});
@@ -137,7 +137,7 @@ check(!PART1_ENDING_CODAS[SIGNAL].beats.join(" ").includes("김아라가 잠가"
   check(ch05RelayMissed(late) && ch05RelayMissed(early), "M3: both records miss the relay");
   check(ch05RelayDeadlineState(late)!.reached === true && ch05RelayDeadlineState(early)!.reached === false, "M3: late reached, early not");
   check(ch05RelayClosedLine(late).endsWith("기한이 지나 닫혔습니다."), "M3 late: result line says the deadline passed");
-  check(ch05RelayClosedLine(early).includes("기한 14시간 중 6시간째에 중계 기록을 남기지 않고 판교를 떠나 닫혔습니다.") && !ch05RelayClosedLine(early).includes("기한이 지나"), `M3 early: result line (${ch05RelayClosedLine(early)})`);
+  check(ch05RelayClosedLine(early).includes("기한 18시간 중 6시간째에 중계 기록을 남기지 않고 판교를 떠나 닫혔습니다.") && !ch05RelayClosedLine(early).includes("기한이 지나"), `M3 early: result line (${ch05RelayClosedLine(early)})`);
   for (const id of [SIGNAL, MIRROR, SMUGGLER]) {
     for (const [label, record] of [["late", late], ["early", early]] as const) {
       const closedEarly = !ch05RelayDeadlineState(record)!.reached;

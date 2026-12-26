@@ -7,7 +7,11 @@ export type Part1SaveStateDetail = {
 };
 
 const CURRENT_VERSION = 8;
-let currentState: Part1SaveStateDetail = { status: "ready", code: "saved", message: "진행 기록이 기기에 저장되었습니다." };
+// r295: with site data blocked, reading window.localStorage itself throws; the store then runs without any storage and never calls this adapter, so the badge kept saying 「저장됨」.
+const storageRefused = (() => { try { return typeof window !== "undefined" && !window.localStorage; } catch { return true; } })();
+let currentState: Part1SaveStateDetail = storageRefused
+  ? { status: "degraded", code: "access-denied", message: "기기 저장 권한이 없어 현재 진행을 저장하지 못했습니다." }
+  : { status: "ready", code: "saved", message: "진행 기록이 기기에 저장되었습니다." };
 
 function emit(detail: Part1SaveStateDetail): void {
   currentState = detail;
@@ -21,7 +25,7 @@ export function getPart1SaveState(): Part1SaveStateDetail {
 // r209: whether the most recent write of the run record failed (quota, permission, readback). Reading `currentState` is not enough: a later
 // notice about an unreadable record on start-up is also "degraded", but nothing the player did since is lost. The error screens use this to
 // stop promising that a reload resumes where the player is.
-let lastSaveFailed = false;
+let lastSaveFailed = storageRefused;
 export function getPart1LastSaveFailed(): boolean {
   return lastSaveFailed;
 }
@@ -114,15 +118,21 @@ export function removePart1PersistedState(storage: Storage, name: string): boole
 const ARRAY_FIELDS = ["completedEvents", "inventory", "visitedNodes", "failedQuestIds", "missedQuestIds"] as const;
 const OBJECT_FIELDS = ["stats", "flags"] as const;
 const NUMBER_FIELDS = ["day", "elapsedHours", "restCount"] as const;
+// r295: a gauge holding text ("abc") became NaN on the map and looped the render; null stays allowed (the store fills it).
+const GAUGE_FIELDS = ["injury", "infection", "noise", "stamina", "contamination", "mental"] as const;
 
 // r262: a chapter outside Part 1 (「CH99」) passed the check and left the player on the download-retry card with the good copy unused.
 const CHAPTER_IDS: readonly unknown[] = ["CH01", "CH02", "CH03", "CH04", "CH05"];
 
 /** The first core field of a saved state that holds the wrong kind of value (or a chapter this part does not have), or null when every core field present is usable. */
 export function part1SaveShapeProblem(state: Record<string, unknown>): string | null {
+  // r295: `{ state: {} }` opened a new game in silence, and its first write replaced the good copy.
+  if (Object.keys(state).length === 0) return "state";
   if (state.currentChapterId !== undefined && state.currentChapterId !== null && !CHAPTER_IDS.includes(state.currentChapterId)) return "currentChapterId";
   for (const key of ARRAY_FIELDS) if (state[key] !== undefined && !Array.isArray(state[key])) return key;
   for (const key of OBJECT_FIELDS) if (state[key] !== undefined && !(state[key] !== null && typeof state[key] === "object" && !Array.isArray(state[key]))) return key;
+  const stats = state.stats as Record<string, unknown> | undefined;
+  for (const key of GAUGE_FIELDS) if (stats && stats[key] !== undefined && stats[key] !== null && typeof stats[key] !== "number") return key;
   for (const key of NUMBER_FIELDS) if (state[key] !== undefined && !(typeof state[key] === "number" && Number.isFinite(state[key]))) return key;
   return null;
 }

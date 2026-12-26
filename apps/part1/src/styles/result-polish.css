@@ -42,7 +42,7 @@
 
 /* CTA: a lone button spans the row and never wraps its label (desktop squeezed it into a 150px column on two lines). */
 .result-screen:not(.result-screen--ending) .result-layout .result-cta-row:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
-.result-screen:not(.result-screen--ending) .result-layout .result-cta-row .primary-action { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.result-screen:not(.result-screen--ending) .result-layout .result-cta-row .primary-action { white-space: normal; word-break: keep-all; }
 @media (min-width: 641px) {
   .result-screen:not(.result-screen--ending) .result-layout .result-cta-row:has(> :only-child) > * { justify-self: center; width: min(100%, 440px); }
 }
@@ -80,14 +80,13 @@
   list-style: none;
 }
 .result-record-fold > summary::-webkit-details-marker { display: none; }
-.result-record-fold > summary::after {
+.result-record-fold > summary > .fold-word {
   grid-area: mark;
-  content: "펼치기";
   color: var(--accent-color);
   font-size: 0.78rem;
   font-weight: 700;
 }
-.result-record-fold[open] > summary::after { content: "접기"; }
+details:not([open]) > summary > .fold-word > .fold-word__close, details[open] > summary > .fold-word > .fold-word__open { display: none; }
 .result-record-fold > summary:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 .result-record-fold__title { grid-area: title; color: var(--text-main); font-weight: 800; font-size: 0.95rem; }
 .result-record-fold__meta { grid-area: meta; color: var(--text-muted); font-size: 0.8rem; line-height: 1.45; word-break: keep-all; }
@@ -302,8 +301,7 @@
 .ending-coda-fold { margin-top: 12px; }
 .ending-coda-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 6px 12px; background: rgba(156, 207, 214, 0.1); border: 1px solid var(--line-soft); color: var(--accent-color); font-weight: 800; cursor: pointer; list-style: none; }
 .ending-coda-fold > summary::-webkit-details-marker { display: none; }
-.ending-coda-fold > summary::after { content: "펴기"; font-size: 0.78rem; font-weight: 800; white-space: nowrap; flex: none; } /* r241: at 320px the two letters broke into 「펴 / 기」; the label keeps its width and the title beside it wraps instead. */
-.ending-coda-fold[open] > summary::after { content: "접기"; }
+.ending-coda-fold > summary > .fold-word { font-size: 0.78rem; font-weight: 800; white-space: nowrap; flex: none; } /* r241: at 320px the two letters broke into 「펴 / 기」; the label keeps its width and the title beside it wraps instead. */
 .ending-coda-fold > summary:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 
 /* r216 (gap #19): on a page narrower than 320px (a 375px phone at 200% zoom is 188px) the result column took its widest child's width and ran off the right edge. Only pages under 320px are affected. */
@@ -352,3 +350,29 @@
 .result-screen .result-next-note p { margin: 0; }
 .result-screen .result-detail-body { display: grid; gap: 12px; padding-top: 10px; }
 .result-screen .result-aimed-path { margin: 8px 0 0; padding: 10px 12px; border-left: 3px solid var(--gold-color); background: rgba(218, 178, 92, 0.08); line-height: 1.55; word-break: keep-all; }
+
+/* ===== r277 ===== */
+/* Ending title: a mark beside the name when no ending's conditions were all met, then the reason in one line. */
+.result-screen .result-title-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 14px; }
+.result-screen .result-title-row h1 { margin: 0; }
+.result-screen .result-ending-badge { padding: 4px 10px; border: 1px solid var(--line-soft); background: rgba(5, 7, 8, 0.6); color: var(--text-main); font-size: max(0.85rem, 13px); font-weight: 700; white-space: nowrap; }
+.result-screen .result-ending-why { margin: 8px auto 0; max-width: 40em; color: var(--text-muted); font-size: max(0.92rem, 13px); line-height: 1.55; word-break: keep-all; text-wrap: pretty; }
+.result-screen .ending-next .result-jump-new-game { flex: 1 1 auto; }
+
+/* ===== r275 ===== */
+.failure-screen .failure-card h1 { font-size: clamp(1.7rem, 4.4vw, 2.9rem); line-height: 1.12; }
+.failure-screen .failure-body { margin-bottom: 14px; }
+.failure-screen .failure-card > .failure-block--advice { margin-top: 16px; }
+/* Failure: sentences first. The recommended way back carries the gold edge and its word; the rest keep the quiet edge. */
+.failure-screen .failure-cause-line { display: block; color: var(--text-main); font-size: 1.05rem; font-weight: 700; line-height: 1.6; }
+.failure-screen .failure-way { border-left-color: var(--line-soft); }
+.failure-screen .failure-way p:not(.failure-block__label) { font-size: 0.92rem; }
+.failure-screen .failure-way p[data-failure-way-loss] { color: var(--text-muted); font-size: 0.86rem; }
+.failure-screen .failure-way .failure-block__label { color: var(--text-main); font-size: 0.95rem; letter-spacing: 0; }
+.failure-screen .failure-way--best { border-left-color: var(--gold-color); background: rgba(212, 175, 55, 0.1); }
+.failure-screen .failure-way .failure-block__label em { margin-right: 8px; padding: 1px 7px; border: 1px solid var(--gold-color); color: var(--gold-color); font-size: 0.78rem; font-style: normal; font-weight: 800; }
+.failure-screen .failure-detail-fold { margin-top: 16px; }
+@media (max-width: 560px) {
+  .failure-screen .failure-card h1 { font-size: clamp(1.7rem, 8vw, 2.1rem); line-height: 1.12; margin: 6px 0 8px; }
+  .failure-screen .failure-body { margin-bottom: 4px; line-height: 1.55; }
+}

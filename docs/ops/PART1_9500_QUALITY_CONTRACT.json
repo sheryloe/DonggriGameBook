@@ -1095,7 +1095,7 @@
     },
     "tts": {
       "files": 7,
-      "projection_sha256": "08cd0b00f3d1473a98e7206172733cc59cf089b044f7d5f8e92edd741a6ca9b6",
+      "projection_sha256": "ce9e1f93dc49f06924a841c3b978c9c71c3bc4e0d1fda7ae1a89aa2a1e89f1ed",
       "approved_voice_projection_sha256": "af143aab84dd54535e93b161c2cc12a5d6ce164589777b4b55b37354ac0212dc",
       "text_lock_content_sha256": "8eee3517f0d3bb2a60c4c95226daadfc99899bdc4b9652ebd6d037f15d03f9d6",
       "audio_set_fingerprint": "f50b39a7dbdf132df11e3c5e2ddd892a1def802d3a161c353e013ecb12c0d86a",
@@ -1113,8 +1113,8 @@
         },
         {
           "path": "apps/part1/src/content/prologueSequence.ts",
-          "bytes": 3550,
-          "sha256": "232038243979291e9d22525512c3112eefa721828f78951ea2f0fba1d332c32a"
+          "bytes": 3543,
+          "sha256": "1e30917b17d2566144a490d4d053090a7693f63c344f1d9222cd462d8ab740a3"
         },
         {
           "path": "apps/part1/src/screens/PrologueScreen.tsx",
@@ -11122,6 +11122,6 @@
   "integrity": {
     "canonicalization": "recursive-key-sorted compact JSON UTF-8",
     "auditor_source_sha256": "bc273a42d2ed2edd2074fe2d4914a446ef2e6c4c96b46084b689fcd7cfda5ead",
-    "contract_payload_sha256": "330ab8a2a18fef9e70aaa744f545dcfa6e20a04cd2b48cbe44473b4c059a9973"
+    "contract_payload_sha256": "9ec7baa403840463de47af41e1f368421cd78295c06b22ac8a2ec6492ddeb08a"
   }
 }

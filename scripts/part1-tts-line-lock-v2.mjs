@@ -9,6 +9,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { isUnrecordedBlock, readUnrecordedBlocks, staleUnrecordedBlocks } from "./part1-unrecorded-scene-blocks.mjs";
 
 const ROOT = process.cwd();
 const LOCK = "docs/ops/PART1_TTS_LINE_LOCK_V2.json";
@@ -21,15 +22,23 @@ const args = process.argv.slice(2);
 const arg = (p) => args.find((a) => a.startsWith(p))?.slice(p.length) ?? null;
 
 /** Current spoken lines in scene order, keyed CHxx.blockId.L<lineIndex>. */
-function currentLines(mutate) {
+function currentLines(mutate, mutateChapters) {
   const sources = [];
   const lines = [];
+  const unrecorded = readUnrecordedBlocks(ROOT);
+  const chapters = [];
   for (const file of CHAPTERS) {
     const raw = readFileSync(resolve(ROOT, file));
     const chapter = JSON.parse(raw.toString("utf8"));
+    chapters.push(chapter);
     sources.push({ chapter_id: chapter.chapter_id, path: file, bytes: raw.length, sha256: sha256(raw) });
+  }
+  if (mutateChapters) mutateChapters(chapters);
+  for (const chapter of chapters) {
     for (const event of chapter.events ?? []) {
       for (const block of event.text?.scene_blocks ?? []) {
+        // Only the blocks named one by one in PART1_UNRECORDED_SCENE_BLOCKS.json are left out.
+        if (isUnrecordedBlock(unrecorded, event.event_id, block)) continue;
         (block.lines ?? []).forEach((text, lineIndex) => {
           lines.push({
             id: `${chapter.chapter_id}.${block.block_id}.L${lineIndex}`,
@@ -47,7 +56,7 @@ function currentLines(mutate) {
     }
   }
   if (mutate) mutate(lines);
-  return { sources, lines };
+  return { sources, lines, unrecorded, stale: staleUnrecordedBlocks(unrecorded, chapters) };
 }
 
 function write() {
@@ -81,10 +90,11 @@ function write() {
   console.log(JSON.stringify({ written: LOCK, line_count: lock.line_count, kind_counts: counts, speaker_count: lock.speaker_count }));
 }
 
-function audit(mutate) {
+function audit(mutate, mutateChapters) {
   const lock = JSON.parse(readFileSync(resolve(ROOT, LOCK), "utf8"));
-  const { lines } = currentLines(mutate);
-  const failures = [];
+  const { lines, unrecorded, stale } = currentLines(mutate, mutateChapters);
+  const failures = stale.map((id) => `unrecorded_block_missing_or_changed:${id}`);
+  for (const entry of lock.entries) if (unrecorded.has(entry.block_id)) failures.push(`recorded_block_listed_as_unrecorded:${entry.id}`);
   if (lock.schema !== "donggrol.p1_tts_line_lock.v2") failures.push("schema");
   if (lock.line_count !== lines.length || lock.entries.length !== lines.length) failures.push(`line_count:${lock.line_count}->${lines.length}`);
   const byId = new Map(lock.entries.map((e) => [e.id, e]));
@@ -97,7 +107,7 @@ function audit(mutate) {
   }
   const tuple = digest(lock.entries.map(({ id, kind, speaker, transcript_sha256 }) => ({ id, kind, speaker, transcript_sha256 })));
   if (tuple !== lock.tuple_projection_sha256) failures.push("tuple_projection");
-  return { pass: failures.length === 0, line_count: lines.length, kind_counts: lock.kind_counts, failures: failures.slice(0, 20), failure_count: failures.length };
+  return { pass: failures.length === 0, line_count: lines.length, unrecorded_block_count: unrecorded.size, kind_counts: lock.kind_counts, failures: failures.slice(0, 20), failure_count: failures.length };
 }
 
 if (args.includes("--write")) write();
@@ -105,6 +115,21 @@ else if (args.includes("--self-test-text-drift")) {
   const result = audit((lines) => { lines[0].transcript += "x"; });
   if (result.pass || !result.failures.some((f) => f.startsWith("text_drift:"))) throw new Error("negative_not_rejected:text_drift");
   console.log("[P1 TTS line lock v2] PASS negative=text-drift");
+} else if (args.includes("--self-test-unrecorded")) {
+  // A line without a recording must be on the list by its own id, event and text; a familiar id prefix or an extra line in a listed block is not enough.
+  const returning = (chapters) => chapters.flatMap((chapter) => chapter.events.map((event) => event.text?.scene_blocks ?? [])).find((blocks) => blocks.some((block) => block.block_id.includes("_r286_")));
+  const listed = (blocks) => blocks.find((block) => block.block_id.includes("_r286_"));
+  const cases = {
+    "unlisted-block": [(chapters) => { const blocks = returning(chapters); blocks.push({ ...structuredClone(listed(blocks)), block_id: `${listed(blocks).block_id}_extra` }); }, "unlocked_line:"],
+    "changed-text": [(chapters) => { listed(returning(chapters)).lines[0] += " 변조"; }, "unlocked_line:"],
+    "extra-line": [(chapters) => { listed(returning(chapters)).lines.push("목록에 없는 줄."); }, "unlocked_line:"],
+    "missing-block": [(chapters) => { const blocks = returning(chapters); blocks.splice(blocks.indexOf(listed(blocks)), 1); }, "unrecorded_block_missing_or_changed:"],
+  };
+  for (const [name, [mutateChapters, code]] of Object.entries(cases)) {
+    const result = audit(undefined, mutateChapters);
+    if (result.pass || !result.failures.some((f) => f.startsWith(code))) throw new Error(`negative_not_rejected:${name}`);
+    console.log(`[P1 TTS line lock v2] PASS negative=${name} (${result.failures[0]})`);
+  }
 } else {
   const result = audit();
   console.log(JSON.stringify(result, null, 2));

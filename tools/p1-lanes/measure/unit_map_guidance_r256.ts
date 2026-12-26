@@ -49,7 +49,7 @@ const ch5 = chapter("ch05");
 // These two-hour edges spend the full deadline budget on arrival, even without an objective loss.
 for (const [chapter, from, to, elapsedHours, questId] of [
   [ch2, "NR-03", "NR-04", 29, "qt_ch02_sluice"],
-  [ch5, "PG-02", "PG-03", 12, "qt_ch05_relay"],
+  [ch5, "PG-02", "PG-03", 16, "qt_ch05_relay"], // r276: limit 14 -> 18
 ] as const) {
   const clock = { ...state, elapsedHours, chapterEnteredAt: { [chapter.chapter_id]: 0 } };
   const [next] = getActiveDeadlines(clock, chapter.chapter_id);

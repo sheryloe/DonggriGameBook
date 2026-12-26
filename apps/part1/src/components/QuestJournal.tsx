@@ -5,13 +5,14 @@ import { getQuestStates, type QuestStatus } from "../utils/questState";
 import { getCompactQuestJournalEntries, QUEST_TAG_LABELS } from "../utils/questJournalModel";
 import { questDisplayTitle } from "../utils/survival";
 import { ch02Recovery } from "../utils/deadlineEventPolicy";
+import { strainDisplayName } from "../utils/koreanLabels";
 
 // The source payoff also describes authoring and handoff details. Show what the player can affect.
 const JOURNAL_PAYOFF: Readonly<Record<string, string>> = {
   qt_ch01_main: "방송동에서 챙긴 장비와 보급품을 수몰시장으로 가져갑니다.",
   qt_ch01_side_access: "방송을 유지하면 원본 테이프를 챙길 수 있지만 옥상에 소리가 퍼집니다.",
   // r266 (review S11): was the only second-person line here. Numbers from ch01.json EV_CH01_WRITER_RESCUE (ch01_writer_rescue / ch01_writer_leave).
-  qt_ch01_writer: "필자를 데려가면 윤해인 신뢰와 기록국 평판이 1씩 오르고, 남겨 두면 기록국 평판이 1 내려갑니다.",
+  qt_ch01_writer: "강민재를 데려가면 윤해인 신뢰와 기록국 평판이 1씩 오르고, 남겨 두면 기록국 평판이 1 내려갑니다.",
   qt_ch02_side_diagnose: "백도형의 장부를 공개하면 피해자 이름도 드러납니다. 위조 설비만 부수면 명단은 숨길 수 있습니다.",
   qt_ch02_scan: "물속에서 상자를 찾으면 오염에 노출되고, 천막을 들추면 소리가 납니다.",
   qt_ch02_sluice: "난간에 안전선을 묶으면 고리가 울리고, 배관실로 돌면 오염수를 지나야 합니다.",
@@ -95,7 +96,7 @@ export const QuestJournal: React.FC<{ variant?: "journal" | "result" }> = ({ var
       </header>
       <ol className="quest-journal__list" data-compact={mobile && !expanded ? "true" : "false"}>
         {listedQuests.map(({ quest, status, objectives, completedObjectives, totalObjectives, resolutionOutcome, failureText, payoffText: sourcePayoff }) => {
-          const payoffText = JOURNAL_PAYOFF[quest.quest_track_id] ?? sourcePayoff;
+          const payoffText = JOURNAL_PAYOFF[quest.quest_track_id] ?? (sourcePayoff ? strainDisplayName(sourcePayoff) : sourcePayoff);
           const locked = status === "locked";
           // r251: the relay card is the record, not the rescue (its locked meta tag is rescue); the rescue gets its own row below.
           const tag = quest.quest_track_id === "qt_ch05_relay" ? "evidence" : quest.player_surface?.primary_tag;

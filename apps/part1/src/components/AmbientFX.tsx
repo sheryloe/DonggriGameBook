@@ -272,29 +272,28 @@ function placeSentence(description: string | null | undefined): string | null {
 
 // Module scope, not a ref: the strip is remounted when the screen changes (event → map), and a ref forgot the sentence
 // the previous screen showed.
-// The last two scenes are avoided: a scene change often passes through a one-frame state (outcome → map → next event).
-let recentSceneSensory: Array<{ key: string; text: string }> = [];
+// r298 (r296 evals A, B and C): 「젖은 옷에 오염된 물이…」 stood on every scene of a chapter. A sentence is now said once in a chapter, and the pressure sentence again only when its degree changes.
+// The strip and the phone fold keep their own record (one of them is hidden at any width). A reload starts over.
+type SenseMemory = { chapterId: string; sceneKey: string; since: number; place: string | null; sensory: string | null; stage: string | null; pressure: string | null; said: string | null; saidBefore: string | null; spent: Set<string> };
+const senseMemory: Partial<Record<"strip" | "fold", SenseMemory>> = {};
+/** A scene change often passes through a one-frame state (outcome → map → next event); what stood there was not read. */
+const SENSE_READ_MS = 800;
 
-/** Picks the sensory sentence for this scene from the sentences that fit the place (indoor/outdoor; 「any」 off-place);
- *  a new scene never reuses the sentence of the two scenes before it. */
-function sceneSensoryLine(chapterId: string, fallback: string, sceneKey: string, kind: PlaceKind | null): string {
+/** Picks the sensory sentence for this scene from the sentences that fit the place (indoor/outdoor; 「any」 off-place) and were not said in this chapter. */
+function sceneSensoryLine(chapterId: string, fallback: string, sceneKey: string, kind: PlaceKind | null, spent: ReadonlySet<string>): string | null {
   const id = chapterId as ReadoutChapterId;
   const lines: SensoryLine[] = [{ text: fallback, kind: PROFILE_LINE_KIND[id] ?? "any" }, ...(SENSORY_POOL[id] ?? [])];
   const fitting = lines.filter((line) => line.kind === "any" || line.kind === kind).map((line) => line.text);
   const pool = fitting.length ? fitting : lines.map((line) => line.text);
-  const last = recentSceneSensory[0];
-  if (last && last.key === sceneKey && pool.includes(last.text)) return last.text;
-  const avoid = new Set(recentSceneSensory.map((entry) => entry.text));
-  let index = hashText(sceneKey) % pool.length;
-  for (let guard = 0; guard < pool.length && avoid.has(pool[index]); guard += 1) index = (index + 1) % pool.length;
-  recentSceneSensory = [{ key: sceneKey, text: pool[index] }, ...recentSceneSensory].slice(0, 2);
-  return pool[index];
+  const start = hashText(sceneKey) % pool.length;
+  return [...pool.slice(start), ...pool.slice(0, start)].find((text) => !spent.has(text)) ?? null;
 }
 
 function describePart1ReadoutProse(
+  where: "strip" | "fold",
   atmosphere: { chapterId: string; sensoryLine: string; stageLine: string },
   stats: Record<string, unknown>,
-  scene: { placeLine: string | null; sensoryLine: string } = { placeLine: null, sensoryLine: atmosphere.sensoryLine },
+  scene: { sceneKey: string; kind: PlaceKind | null; placeLine: string | null },
 ): string {
   const pressure = READOUT_PRESSURE[atmosphere.chapterId as ReadoutChapterId];
   let pressureLine: string | null = null;
@@ -322,7 +321,25 @@ function describePart1ReadoutProse(
   // At most three short sentences, so the strip stays one line on a desktop and is never cut mid-sentence: the place,
   // the senses, then the pressure that matters now (a near-limit 부상·감염 first). The chapter's stage line only fills
   // in where no place sentence is shown (map, briefing, result).
-  return [scene.placeLine, scene.sensoryLine, survivalLine ?? pressureLine ?? (scene.placeLine ? null : atmosphere.stageLine)]
+  const now = Date.now();
+  const bodyLine = survivalLine ?? pressureLine;
+  let memory = senseMemory[where];
+  if (!memory || memory.chapterId !== atmosphere.chapterId) {
+    memory = { chapterId: atmosphere.chapterId, sceneKey: "", since: 0, place: null, sensory: null, stage: null, pressure: null, said: null, saidBefore: null, spent: new Set() };
+    senseMemory[where] = memory;
+  }
+  if (memory.sceneKey !== scene.sceneKey) {
+    if (now - memory.since >= SENSE_READ_MS) for (const line of [memory.place, memory.sensory, memory.stage]) { if (line) memory.spent.add(line); }
+    else memory.said = memory.saidBefore;
+    const { spent } = memory;
+    const unsaid = (line: string | null) => (line && !spent.has(line) ? line : null);
+    Object.assign(memory, {
+      sceneKey: scene.sceneKey, since: now, saidBefore: memory.said, pressure: null, place: unsaid(scene.placeLine), stage: scene.placeLine ? null : unsaid(atmosphere.stageLine),
+      sensory: sceneSensoryLine(atmosphere.chapterId, atmosphere.sensoryLine, scene.sceneKey, scene.kind, spent),
+    });
+  }
+  if (bodyLine !== memory.said) { memory.pressure = bodyLine; memory.said = bodyLine; }
+  return [memory.place, memory.sensory, memory.pressure ?? (bodyLine ? null : memory.stage)]
     .filter((line): line is string => Boolean(line))
     .map((line) => line.trim())
     .join(" ");
@@ -337,9 +354,9 @@ export const Part1AtmosphereFoldLine: React.FC = () => {
   const atPlace = Boolean(node) && ["EVENT", "CHAPTER_MAP", "BATTLE", "SAFEHOUSE", "DEADLINE_CONSEQUENCE"].includes(String(currentScreenId));
   const sceneKey = `${currentChapterId ?? "none"}|${atPlace ? node?.node_id : "none"}|${currentEventId ?? currentScreenId ?? "none"}`;
   if (!atmosphere || currentScreenId === "PROLOGUE") return null;
-  const sensoryLine = sceneSensoryLine(atmosphere.chapterId, atmosphere.sensoryLine, sceneKey, atPlace ? placeKind(node) : null);
   const placeLine = atPlace && currentScreenId !== "CHAPTER_MAP" ? placeSentence(node?.description) : null;
-  const prose = describePart1ReadoutProse(atmosphere, stats, { placeLine, sensoryLine });
+  const prose = describePart1ReadoutProse("fold", atmosphere, stats, { sceneKey, kind: atPlace ? placeKind(node) : null, placeLine });
+  if (!prose) return null;
   const placeName = atPlace && node ? node.name : atmosphere.place;
   const stageLabel = atmosphere.stage === "payoff" ? "후폭풍" : atmosphere.stage === "pressure" ? "고조" : "진입";
   return (
@@ -354,14 +371,14 @@ export const Part1AtmosphereReadout: React.FC = () => {
   const node = chapter?.nodes.find((entry) => entry.node_id === currentNodeId) ?? null;
   // The node only names the scene on screens that happen at that place.
   const atPlace = Boolean(node) && ["EVENT", "CHAPTER_MAP", "BATTLE", "SAFEHOUSE", "DEADLINE_CONSEQUENCE"].includes(String(currentScreenId));
-  // A fight is one scene over several exchanges; each exchange spends 기력, so the senses move on with it.
-  const fightBeat = currentScreenId === "BATTLE" ? `|fight:${Math.round(Number(stats.stamina ?? 0))}` : "";
+  // A fight is one scene: its sentence stands through every exchange.
+  const fightBeat = currentScreenId === "BATTLE" ? "|fight" : "";
   const sceneKey = `${currentChapterId ?? "none"}|${atPlace ? node?.node_id : "none"}|${currentEventId ?? currentScreenId ?? "none"}${fightBeat}`;
+  if (currentScreenId === "PROLOGUE") { delete senseMemory.strip; delete senseMemory.fold; }
   if (!atmosphere || currentScreenId === "PROLOGUE") return null;
-  const sensoryLine = sceneSensoryLine(atmosphere.chapterId, atmosphere.sensoryLine, sceneKey, atPlace ? placeKind(node) : null);
   // The map already prints the place's description beside the board.
   const placeLine = atPlace && currentScreenId !== "CHAPTER_MAP" ? placeSentence(node?.description) : null;
-  const prose = describePart1ReadoutProse(atmosphere, stats, { placeLine, sensoryLine });
+  const prose = describePart1ReadoutProse("strip", atmosphere, stats, { sceneKey, kind: atPlace ? placeKind(node) : null, placeLine });
   const placeName = atPlace && node ? node.name : atmosphere.place;
 
   const stageLabel =
@@ -379,12 +396,13 @@ export const Part1AtmosphereReadout: React.FC = () => {
       data-stage={atmosphere.stage}
       data-visual-signature={atmosphere.visualSignature.signatureId}
       aria-label={`${atmosphere.place} 현장 환경`}
-      title={`${prose}\n${atmosphere.soundscape}`}
+      title={[prose, atmosphere.soundscape].filter(Boolean).join("\n")}
       data-scene-node={atPlace && node ? node.node_id : undefined}
     >
       <span>현장 감각 · {stageLabel}</span>
       <strong>{placeName}</strong>
-      <p>{prose}</p>
+      {/* r295: the screen header says the place line too, so it was read twice from 561px up; phones already hide this line. */}
+      {prose ? <p aria-hidden="true">{prose}</p> : null}
       <small>{atmosphere.soundscape}</small>
     </aside>
   );

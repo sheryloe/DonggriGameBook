@@ -1,4 +1,5 @@
 // r254: the CH02 entry amplifier line is shown only when the record holds the amplifier.
+// r277: route.control=bypass reads 「통제 우회」 on every screen (it read 「우회」, the same word as bypassing the line at the server hall); only that word changed in the expectations below.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { applyConditionalSceneLines, ch02Recovery, choiceCardLabel, CONDITIONAL_SCENE_LINES } from "../../../apps/part1/src/utils/deadlineEventPolicy";
@@ -118,7 +119,7 @@ const matrix = chapters.CH05.ending_matrix;
 const seenStore: Record<string, string> = {};
 (globalThis as any).localStorage = { getItem: (key: string) => seenStore[key] ?? null, setItem: (key: string, value: string) => { seenStore[key] = value; }, removeItem: (key: string) => { delete seenStore[key]; } };
 const names = matrix.map((rule: any) => endingNameFor(matrix, rule.ending_id));
-assert.deepEqual(names, ["진실 · 구조 · 우회 쪽 결말", "진실 · 통제 유지 쪽 결말", "위조 · 우회 · 침묵 쪽 결말", "통제 유지 · 침묵 쪽 결말", "누적 부담 쪽 결말"]);
+assert.deepEqual(names, ["진실 · 구조 · 통제 우회 쪽 결말", "진실 · 통제 유지 쪽 결말", "위조 · 통제 우회 · 침묵 쪽 결말", "통제 유지 · 침묵 쪽 결말", "누적 부담 쪽 결말"]);
 matrix.forEach((rule: any, index: number) => assert.ok(!names[index].includes(rule.title), names[index]));
 seenStore["donggri-part1-endings-seen-v1"] = JSON.stringify(matrix.map((rule: any) => rule.ending_id));
 assert.deepEqual(matrix.map((rule: any) => endingNameFor(matrix, rule.ending_id)), matrix.map((rule: any) => `「${rule.title}」`));
@@ -128,7 +129,7 @@ assert.equal(routeMoveEndingLine(matrix, [{ key: "route.control", before: null, 
 // The pointed name: 「진실」 is not met here (the truth route is 「침묵」), so it is not in the name; with nothing met the title stands alone.
 const rescued = { stats: { "route.truth": "silence", "route.control": "bypass", "route.compassion": "rescue" }, flags: { ch05_kim_ara_alive: true } };
 const pointedMirror = endingNameFor(matrix, matrix[0].ending_id, { ...rescued, inventory: [] });
-assert.equal(pointedMirror, "구조 · 우회 쪽 결말 「거울의 증언」");
+assert.equal(pointedMirror, "구조 · 통제 우회 쪽 결말 「거울의 증언」");
 assert.equal(endingNameFor(matrix, matrix[0].ending_id, { stats: {}, flags: {}, inventory: [] }), "「거울의 증언」");
 const settledAra = new Set(["ch05_kim_ara_alive"]);
 assert.ok(closestEndingBriefingLine(matrix, rescued.stats, rescued.flags, [], settledAra)?.includes(`${pointedMirror} · 조건 3/5`));
@@ -136,9 +137,9 @@ assert.equal(endingIfEndedNowLine(matrix, rescued.stats, rescued.flags, [], sett
 const vent = chapters.CH05.events.find((event: any) => event.event_id === "EV_CH05_COOLING_BREAK").choices[0];
 const ventLine = choiceEndingShiftLine(matrix, { "route.truth": "truth", "route.control": "lock", "route.compassion": "pragmatic", "route.strain": 6 }, {}, [], vent.effects);
 // r269 review: before the rescue scene the card says 「예상 결말」, because 「지금 이대로 끝나면」 on the briefing names another ending for the same record (「통제된 통로」). Once the scene is passed both say 「이대로 끝나면」.
-assert.match(ventLine?.text ?? "", / · 예상 결말 진실 · 통제 유지 쪽 결말 「신호 수호자」 → 진실 · 우회 쪽 결말 「거울의 증언」$/);
+assert.match(ventLine?.text ?? "", / · 예상 결말 진실 · 통제 유지 쪽 결말 「신호 수호자」 → 진실 · 통제 우회 쪽 결말 「거울의 증언」$/);
 assert.doesNotMatch(ventLine!.text, /미발견|이대로 끝나면/);
-assert.match(choiceEndingShiftLine(matrix, { "route.truth": "truth", "route.control": "lock", "route.strain": 6 }, { ch05_kim_ara_alive: true }, [], vent.effects, { settledFlags: settledAra })?.text ?? "", /이대로 끝나면 진실 · 통제 유지 쪽 결말 「신호 수호자」 → 진실 · 우회 쪽 결말 「거울의 증언」 \(예상\)$/);
+assert.match(choiceEndingShiftLine(matrix, { "route.truth": "truth", "route.control": "lock", "route.strain": 6 }, { ch05_kim_ara_alive: true }, [], vent.effects, { settledFlags: settledAra })?.text ?? "", /이대로 끝나면 진실 · 통제 유지 쪽 결말 「신호 수호자」 → 진실 · 통제 우회 쪽 결말 「거울의 증언」 \(예상\)$/);
 // r269 review: 「조건 충족」 is said only when every condition of that ending holds, 김아라 생존 included, whatever the rescue scene's state (every CH05 card, truth × control × strain × hidden evidence).
 const finaleEvents = chapters.CH05.events as any[];
 let fulfilledLines = 0;

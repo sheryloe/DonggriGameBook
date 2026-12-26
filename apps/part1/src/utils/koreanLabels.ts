@@ -75,12 +75,12 @@ export const ROUTE_AXIS_LABELS: Record<string, string> = {
   "route.control": "통제 경로",
   "route.compassion": "구조 경로",
   "route.underworld": "거래 경로",
-  "route.current": "현재 노선",
+  "route.current": "지나는 길",
 };
 
 const ROUTE_VALUE_LABELS: Record<string, string> = {
   force: "강행", careful: "신중", truth: "진실", control: "통제", compassion: "구조", rescue: "구조", underworld: "지하",
-  silence: "침묵", pragmatic: "실리", lock: "통제 유지", bypass: "우회", clean: "정식 거래", forge: "위조", service: "대피 통로",
+  silence: "침묵", pragmatic: "실리", lock: "통제 유지", bypass: "통제 우회", clean: "정식 거래", forge: "위조", service: "대피 통로",
   broker: "복구 거래", dongjak_fast: "빠른 동작선", dongjak_safe: "안전 동작선", suseo_rail: "수서 철로", pangyo_delivery_tunnel: "판교 배송 터널",
 };
 
@@ -88,15 +88,13 @@ export function routeAxisLabel(key: string): string | null {
   return ROUTE_AXIS_LABELS[key] ?? null;
 }
 
-/** One route shift as a player reads it. 「진실 경로 → 진실」 repeated itself; when the value names the axis, say 「진실 쪽으로」. */
-export function routeShiftText(key: string, after: unknown): string {
-  const axis = routeAxisLabel(key) ?? "경로";
-  const value = routeValueLabel(after);
-  return axis.includes(value) ? `${value} 쪽으로` : `${axis} → ${value}`;
+/** The moved routes as one clause. r296 (r295 evals B and C): 「구조 경로가 「구조」로 바뀌었다」 said one word twice; r270's 「구조 쪽으로」 read easier. Card, result, toast and map share it. */
+export function routeShiftText(shifts: ReadonlyArray<{ after: unknown }>, ending = "기울었다"): string {
+  return `경로가 ${shifts.map((shift) => routeValueLabel(shift.after)).join("·")} 쪽으로 ${ending}`;
 }
 
 export function routeValueLabel(value: unknown): string {
-  if (value == null || value === "") return "미정";
+  if (value == null || value === "") return "아직 없음";
   return ROUTE_VALUE_LABELS[String(value)] ?? "변경됨";
 }
 
@@ -159,6 +157,10 @@ export function strainDisplayName(text: string): string {
   return text.replace(/긴장(?=(?:이|가|은|는)?\s*[+-]?\d)/gu, "누적 부담").replace(/지하층 평판/gu, "아래층 평판").replace(/(연민|진실|통제|암시장|지하) 점수/gu, (_, axis: string) =>
     // r270: score, leaning and route are one word on screen, 「경로」, with the four names the map uses (연민 = 구조, 암시장·지하 = 거래).
     `${axis === "연민" ? "구조" : axis === "암시장" || axis === "지하" ? "거래" : axis} 경로`).replace(/정신력/gu, "판단력").replace(/진실 루트/gu, "진실 경로").replace(/부상 누적/gu, "부상").replace(/기력 여분/gu, "기력")
+    // r275: 「노선」 of a choice is the same 「경로」. The five strings that name something else with it are said as what they are (a kept broadcast, the sluice way, the record office's standing); the rest take the word with its particle.
+    .replace(/방송 노선, 진실·평판 변화/gu, "방송 여부, 진실 경로·평판 변화").replace(/수문 노선/gu, "수문으로 가는 길").replace(/진실·기록국 노선/gu, "진실 경로·기록국 평판").replace(/공개 노선·평판/gu, "진실 경로·평판").replace(/통제 또는 우회 노선이/gu, "통제 경로의 유지 또는 우회가")
+    .replace(/연민 노선/gu, "구조 노선").replace(/노선 점수/gu, "경로 횟수").replace(/진실 공개 노선/gu, "진실 노선").replace(/노선(을|이|은|과|으로|도)?(?![가-힣])/gu, (_, particle?: string) => `경로${particle ? { 을: "를", 이: "가", 은: "는", 과: "와", 으로: "로", 도: "도" }[particle] : ""}`)
+    .replace(/^잠긴 경로: /u, "잠긴 길: ")
     // r268: the stored record lines begin 「Day 3 새벽: …」; they are drawn with the clock's 「D3 새벽」.
     .replace(/^Day (?=\d+ )/u, "D");
 }
@@ -167,9 +169,9 @@ export function strainDisplayName(text: string): string {
  * r234 (rubric 10/27): the one sentence that tells the two kinds of numbers apart. Facts: the chapter-5 ending table reads route.* values and flags only (no injury, infection, contamination or clock term), 부상·감염 위험 at 100% end the record
  * (HUD tooltip), 오염 raises 감염 위험 by a quarter, and the clock counts the deadlines. Long the first time it is opened in this browser, short afterwards.
  */
-export const AXIS_VS_STAT_LONG = "경로(진실·통제·구조·거래)는 결말 조건이 읽는 값입니다. 부상·감염 위험·오염·시간은 기록의 끝과 기한을 정하는 수치이고, 결말 조건에는 쓰이지 않습니다.";
-export const AXIS_VS_STAT_SHORT = "결말은 경로를 읽고, 부상·감염 위험·오염·시간은 따로 움직이는 수치입니다.";
-export const AXIS_VS_STAT_FIRST_MOVE_TAIL = "부상·감염 위험·오염·시간은 결말 조건과 별개입니다.";
+export const AXIS_VS_STAT_LONG = "결말은 경로(진실·통제·구조·거래)에 따라 갈립니다. 부상과 감염 위험은 100%가 되면 기록이 끝나는 수치입니다. 오염은 감염 위험을 올리고, 시간은 기한을 줄입니다.";
+export const AXIS_VS_STAT_SHORT = "결말은 경로에 따라 갈립니다. 부상·감염 위험은 100%면 기록이 끝나고, 오염은 감염 위험을 올립니다.";
+export const AXIS_VS_STAT_FIRST_MOVE_TAIL = "부상·감염 위험·오염·시간은 경로와 별개입니다.";
 /**
  * r245 (USER-20261206-P1-R245-LARGE-TEXT-TERMS, rubric 27): three short cause -> effect examples that follow the note above wherever it is opened (the phone HUD's opened bar, the map's 「이동 규칙 더 보기」). Engine facts:
  * contamination +N raises 감염 위험 by ceil(N x 0.25) (eventRunner.applyEffect add_stat contamination; the travel cost does the same), stamina 0 is 탈진: -10%p success (EXHAUSTION_CHANCE_PENALTY) and a card whose stamina cost is above
@@ -211,24 +213,24 @@ export const TERM_GUIDE: readonly TermGuideEntry[] = [
     key: "strain",
     label: "누적 부담",
     chips: ["누적 부담"],
-    short: "「누적 부담」은 선택으로 쌓이는 경로 수치입니다. 몸의 부상과 별개이며 휴식으로 줄지 않습니다. 쌓인 값은 결말 조건에도 쓰입니다. 풀이는 「내 정보」의 「용어 풀이」에 있습니다.",
-    body: ({ strainThreshold }) => `누적 부담은 결말에 쓰이는 경로 수치입니다. 몸의 부상과 따로 기록되며 카드의 「누적 부담 +N」만큼 쌓입니다. 휴식·치료·물자는 이 수치를 줄이지 않습니다. ${strainThreshold !== null
-      ? `${strainThreshold} 이상이면 이 값을 요구하는 결말의 조건 하나가 채워집니다. 그 결말은 같은 조건표의 다른 조건도 함께 채워져야 하므로, 이 값 하나로 결말이 정해지지는 않습니다. 지도 아래 띠에도 같은 수가 「누적 부담 N / ${strainThreshold}」로 표시됩니다.`
-      : "결말이 요구하는 값은 제5장 자료를 불러오면 이곳에 적힙니다."}`,
+    short: "부상은 몸이 다친 정도이고 100%면 기록이 끝납니다. 「누적 부담」은 선택으로 쌓이는 수치입니다. 쉬어도 줄지 않고, 많이 쌓이면 결말이 달라질 수 있습니다.",
+    body: ({ strainThreshold }) => `누적 부담은 카드의 「누적 부담 +N」만큼 쌓입니다. 몸의 부상과 따로 기록되며, 휴식·치료·물자로 줄지 않습니다. ${strainThreshold !== null
+      ? `${strainThreshold} 이상이면 이 수치를 보는 결말의 조건 하나가 채워집니다. 그 결말에는 다른 조건도 있어서, 이 수치 하나로 결말이 정해지지는 않습니다. 지도 아래 띠에도 같은 수가 「누적 부담 N / ${strainThreshold}」로 표시됩니다.`
+      : "결말에 필요한 수는 제5장 자료를 불러오면 이곳에 적힙니다."}`,
   },
   {
     key: "route",
     label: "경로",
     chips: ["진실 경로", "통제 경로", "구조 경로", "거래 경로"],
-    short: "「진실 경로 → 침묵」처럼 화살표가 붙은 선택은 경로의 값을 바꿉니다. 결말 조건은 이 값을 읽습니다. 「진실 경로 +1」은 그쪽을 고른 횟수이고 결말 조건에는 쓰이지 않습니다.",
-    body: () => "경로(진실·통제·구조·거래)는 이름이 붙은 값입니다. 진실 경로라면 「진실」이나 「침묵」이고, 뒤의 선택이 덮어씁니다. 결말 조건은 이 값을 읽습니다. 카드의 「진실 경로 +1」은 그쪽을 고른 횟수이고, 반대쪽을 고르면 -1이 됩니다. 이 횟수는 결말 조건에 쓰이지 않습니다. 지도에서 네 경로의 지금 값을 볼 수 있습니다.",
+    short: "경로는 진실·통제·구조·거래 넷입니다. 카드에 「경로가 침묵 쪽으로 기운다」고 적혀 있으면 결말이 달라질 수 있습니다. 뒤에 고른 카드가 다시 바꿀 수 있습니다.",
+    body: () => "경로는 진실·통제·구조·거래 넷이고, 넷이 어떻게 정해졌는지에 따라 결말이 갈립니다. 진실 경로는 「진실」이나 「침묵」, 통제 경로는 「통제 유지」나 「통제 우회」로 정해집니다. 뒤에 고른 카드가 다시 바꿀 수 있습니다. 「노리는 길」은 닿고 싶은 결말 하나를 골라 둔 것입니다. 지금 경로는 지도에서 볼 수 있고, 「진실 경로 +1」의 뜻은 설정에 있습니다.",
   },
   {
     key: "pressure",
     label: "압박",
     chips: [],
     short: "",
-    body: () => "교전에서 감염체가 얼마나 가까이 왔는지 보여 주는 막대입니다. 압박이 0%가 되면 이탈해 교전이 끝납니다. 카드가 실패하거나 숨을 고르는 동안에는 올라갑니다.",
+    body: () => "교전에서 감염체가 얼마나 가까이 왔는지 보여 주는 막대입니다. 압박이 0%가 되면 이탈해 교전이 끝납니다. 카드의 「→ 이탈」은 성공하면 바로 끝난다는 뜻이고, 「→ 이탈 가능」은 압박이 0%까지 내려가면 끝난다는 뜻입니다. 「잘 듣는다」는 위협의 다음 움직임에 맞는 카드로, 성공하면 압박이 더 줄고 실패해도 덜 다칩니다. 카드가 실패하거나 숨을 고르는 동안에는 올라갑니다.",
   },
   {
     key: "contamination",
@@ -242,13 +244,13 @@ export const TERM_GUIDE: readonly TermGuideEntry[] = [
     label: "치명·조우 손실·기록 끝",
     chips: [],
     short: "",
-    body: () => `교전 카드의 「실패하면 치명 N%」는 실패했을 때 그 확률로 치명 판정이 나온다는 뜻입니다. ${FATAL_LOSS_RECORD_RULE}`,
+    body: () => `교전 카드의 「치명 N% (부분도 M%)」는 실패했을 때 N%, 부분 성공이어도 M% 확률로 치명 판정이 나온다는 뜻입니다. 접힌 카드에는 위험할 때만 적고, 나머지는 「수치 펼치기」에 있습니다. ${FATAL_LOSS_RECORD_RULE}`,
   },
   {
     key: "stamina",
     label: "기력",
     chips: [],
     short: "",
-    body: () => "교전 카드와 무리한 행동을 쓸 때 줄어듭니다. 손패에서 성공률이 가장 낮은 카드보다 4%p 넘게 높은 카드는 성공해도 기력이 더 듭니다(카드에 「성공해도 기력 −N」, 그 위로 약 3%p마다 1, 6부터는 10%p마다 1, 많아야 8, 기력이 40 아래로 내려가면 줄어 10 이하에서는 없습니다). 가장 낮은 카드는 추가 비용이 없습니다. 「성공해도 기력 −N」은 기본 비용과 추가 비용을 합친 값입니다. 0이 되면 탈진해서 쓸 수 있는 카드가 줄어듭니다. 교전 중 숨 고르기, 은신처 휴식, 장이 바뀔 때의 하룻밤으로 회복합니다.",
+    body: () => "교전 카드와 무리한 행동을 쓸 때 줄어듭니다. 손패에서 성공률이 가장 낮은 카드보다 4%p 넘게 높은 카드는 성공하면 기력이 더 듭니다(그 위로 약 3%p마다 1, 6부터는 10%p마다 1, 많아야 8, 기력이 40 아래로 내려가면 줄어 10 이하에서는 없습니다). 가장 낮은 카드는 추가 비용이 없습니다. 카드의 「성공 시 기력 −N」은 성공했을 때 빠지는 기본 비용과 추가 비용의 합이고, 실패하면 추가 비용은 빠지지 않습니다. 「쓰면 기력 −N」은 어떤 결과든 같습니다. 0이 되면 탈진해서 쓸 수 있는 카드가 줄어듭니다. 교전 중 숨 고르기, 은신처 휴식, 장이 바뀔 때의 하룻밤으로 회복합니다.",
   },
 ];
