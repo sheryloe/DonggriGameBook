@@ -5430,6 +5430,11 @@ body {
   .prologue-screen--sequence.is-ready .prologue-sequence__archive-mark strong { white-space: normal; word-break: keep-all; }
 }
 
+/* r300: at 320 the fixed 설정·오디오 buttons covered this status text (decorative, aria-hidden). */
+@media (max-width: 359px) {
+  .prologue-sequence__transport-readout strong { display: none; }
+}
+
 @media (max-width: 390px) and (max-height: 820px) {
   .prologue-sequence__ready,
   .prologue-sequence__mission { width: min(calc(100% - 28px), 360px); }

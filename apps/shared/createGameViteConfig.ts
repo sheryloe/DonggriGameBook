@@ -500,6 +500,9 @@ function createPart1OgImagePlugin(workspaceRoot: string): Plugin {
       if (!row) throw new Error("part1_og_image_row_missing");
       const url = `${PART1_OG_ORIGIN}/${row.object_key}`;
       const tags = [
+        // r300: one address for search and sharing, also on a preview. Skipped when index.html already has the tag.
+        ...(/<link\b[^>]*\brel=["']canonical["']/iu.test(html) ? [] : [`<link rel="canonical" href="${PART1_OG_ORIGIN}/" />`]),
+        ...(/<meta\b[^>]*\bproperty=["']og:url["']/iu.test(html) ? [] : [`<meta property="og:url" content="${PART1_OG_ORIGIN}/" />`]),
         `<meta property="og:image" content="${url}" />`,
         `<meta property="og:image:alt" content="무너진 여의도 거리를 담은 동그롤 게임북 제1장 포스터" />`,
         `<meta name="twitter:card" content="summary" />`,
