@@ -642,11 +642,24 @@ let playerChoseSilence = false;
 export function choosePlayerSilence(): void {
   playerChoseSilence = true;
   stopStoryBgm();
+  publishPlayerSilence();
 }
 
 /** An explicit sound action (audio retry, mixer) ends the silent session. */
 export function clearPlayerSilence(): void {
+  if (!playerChoseSilence) return;
   playerChoseSilence = false;
+  publishPlayerSilence();
+}
+
+/** r301: whether the player is in a session started with 「소리 없이 계속」 (no recording plays in it). */
+export function isPlayerSilent(): boolean {
+  return playerChoseSilence;
+}
+
+function publishPlayerSilence(): void {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent("part1-audio-state", { detail: { kind: "player-silence-changed", silent: playerChoseSilence } }));
 }
 
 /**
